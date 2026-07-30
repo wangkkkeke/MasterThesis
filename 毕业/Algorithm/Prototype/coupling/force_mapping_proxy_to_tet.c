@@ -59,8 +59,5 @@ void force_mapping_proxy_to_tet(void)
         node_fx[n4i] += n4 * rx;
         node_fy[n4i] += n4 * ry;
         node_fz[n4i] += n4 * rz;
-
-        printf("[Mapping] proxy %d R=(%.6e,%.6e,%.6e) -> nodes\n",
-               s, rx, ry, rz);
     }
 }

@@ -44,9 +44,3 @@ void driver_fem_step(void)
     printf("[FEM] driver_fem_step t=%.6f node0_x=%.6f vx=%.6f\n",
            proto_time, node_x[0], node_vx[0]);
 }
-
-/* Case02+: real central difference — not implemented in Case01 */
-void fem_step(void)
-{
-    fprintf(stderr, "[FEM] fem_step: not used in Case01 (use driver_fem_step)\n");
-}

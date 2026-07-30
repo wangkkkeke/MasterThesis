@@ -56,6 +56,9 @@ double *bond_ks = 0;
 double *bond_L0 = 0;
 double *bond_fn = 0;
 double *bond_fs = 0;
+double *bond_ft = 0;
+int *bond_break_step = 0;
+double *bond_break_force = 0;
 
 int *cell_head = 0;
 int *cell_next = 0;
@@ -74,3 +77,10 @@ double proto_sphere_radius = 0.1;
 double proto_sphere_mass = 1.0;
 double proto_bond_rcut = 0.0;
 double proto_pack_spacing = 0.0;
+
+/* Prototype V2 FROZEN default: Initial Contact Bonding (see proto_types.h) */
+int proto_bond_policy = BOND_POLICY_CONTACT;
+double proto_bond_gap_tol = 0.0;
+
+/* G-MIG-1 default-off: legacy bond_compute_force remains production path */
+int proto_bond_emit_via_result = 0;

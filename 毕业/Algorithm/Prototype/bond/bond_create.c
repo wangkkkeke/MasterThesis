@@ -43,9 +43,10 @@ int bond_create(void)
         bond_L0[b] = dist;
         bond_fn[b] = 0.0;
         bond_fs[b] = 0.0;
-
-        printf("[Bond] create id=%d A=%d B=%d active=%d L0=%.6f\n",
-               b, a, c, (int)bond_active[b], bond_L0[b]);
+        bond_ft[b] = 0.0; /* set by driver; 0 => no break */
+        bond_break_step[b] = -1;
+        bond_break_force[b] = 0.0;
     }
+    printf("[Bond] create done: bonds=%d\n", bond_num);
     return 0;
 }

@@ -3,9 +3,10 @@
 #include "proto_api.h"
 
 /*
- * Stage 5 — Architecture Freeze:
- * Only interpolate Position / Velocity from host Tet nodes.
- * No force, no mapping, no bond.
+ * Proxy geometric update (L1–L4 / Phase-3 S2):
+ *   x = Σ Ni xi ,  v = Σ Ni vi ,  a = Σ Ni ai
+ * Only MOTION_PROXY. No force / bond / mapping / FEM / DEM.
+ * Batch = same loop over all PROXY spheres (S2).
  */
 void proxy_update(void)
 {
@@ -15,6 +16,7 @@ void proxy_update(void)
     double n1, n2, n3, n4;
     double px, py, pz;
     double vx, vy, vz;
+    double ax, ay, az;
 
     for (s = 0; s < sphere_num; ++s) {
         if (sphere_motion_mode[s] != MOTION_PROXY) {
@@ -51,11 +53,21 @@ void proxy_update(void)
         shape_function_tet(n1, n2, n3, n4,
                            node_vz[n1i], node_vz[n2i], node_vz[n3i], node_vz[n4i], &vz);
 
+        shape_function_tet(n1, n2, n3, n4,
+                           node_ax[n1i], node_ax[n2i], node_ax[n3i], node_ax[n4i], &ax);
+        shape_function_tet(n1, n2, n3, n4,
+                           node_ay[n1i], node_ay[n2i], node_ay[n3i], node_ay[n4i], &ay);
+        shape_function_tet(n1, n2, n3, n4,
+                           node_az[n1i], node_az[n2i], node_az[n3i], node_az[n4i], &az);
+
         sphere_x[s] = px;
         sphere_y[s] = py;
         sphere_z[s] = pz;
         sphere_vx[s] = vx;
         sphere_vy[s] = vy;
         sphere_vz[s] = vz;
+        sphere_ax[s] = ax;
+        sphere_ay[s] = ay;
+        sphere_az[s] = az;
     }
 }

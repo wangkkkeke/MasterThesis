@@ -66,6 +66,9 @@ extern double *bond_ks;
 extern double *bond_L0;
 extern double *bond_fn;
 extern double *bond_fs;
+extern double *bond_ft;          /* tensile strength (normal only, G6-5) */
+extern int *bond_break_step;     /* first break step; -1 if never */
+extern double *bond_break_force; /* Fn at first break; frozen after */
 
 /* ---- Neighbor (Cell Linked List; Stage 6+ may use) ---- */
 extern int *cell_head;
@@ -86,5 +89,12 @@ extern double proto_sphere_radius;
 extern double proto_sphere_mass;
 extern double proto_bond_rcut;
 extern double proto_pack_spacing;
+
+/* Prototype V2 — DEM Bond generation policy (see proto_types.h) */
+extern int proto_bond_policy;     /* BOND_POLICY_DISTANCE (default V1) or BOND_POLICY_CONTACT (V2) */
+extern double proto_bond_gap_tol; /* CONTACT: surface_gap <= proto_bond_gap_tol; numerical tolerance, not frozen */
+
+/* G-MIG-1: 0 = legacy bond_compute_force (default); 1 = dual-record emit path */
+extern int proto_bond_emit_via_result;
 
 #endif /* PROTO_SOA_H */

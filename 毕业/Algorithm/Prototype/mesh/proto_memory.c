@@ -92,6 +92,9 @@ int proto_alloc_arrays(int max_node, int max_tet, int max_sphere, int max_bond)
     ok |= alloc_doubles(&bond_L0, max_bond);
     ok |= alloc_doubles(&bond_fn, max_bond);
     ok |= alloc_doubles(&bond_fs, max_bond);
+    ok |= alloc_doubles(&bond_ft, max_bond);
+    ok |= alloc_ints(&bond_break_step, max_bond);
+    ok |= alloc_doubles(&bond_break_force, max_bond);
 
     /* neighbor arrays sized with sphere for Stage 6 cell list */
     ok |= alloc_ints(&cell_next, max_sphere);
@@ -166,6 +169,9 @@ void proto_free_arrays(void)
     free(bond_L0); bond_L0 = 0;
     free(bond_fn); bond_fn = 0;
     free(bond_fs); bond_fs = 0;
+    free(bond_ft); bond_ft = 0;
+    free(bond_break_step); bond_break_step = 0;
+    free(bond_break_force); bond_break_force = 0;
 
     free(cell_head); cell_head = 0;
     free(cell_next); cell_next = 0;
