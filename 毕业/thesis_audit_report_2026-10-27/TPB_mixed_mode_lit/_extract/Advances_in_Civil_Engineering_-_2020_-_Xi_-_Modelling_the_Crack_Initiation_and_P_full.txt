@@ -1,0 +1,1098 @@
+
+
+===== PAGE 1 =====
+Hindawi
+Advances in Civil Engineering
+Volume 2020, Article ID 8810023, 11 pages
+https://doi.org/10.1155/2020/8810023
+Research Article
+Modelling the Crack Initiation and Propagation of Notched Rock
+Beam under the Three-Point Bending Load
+Xun Xi,1,2 Xu Wu,3 Qifeng Guo ,1 and Meifeng Cai1
+1SchoolofCivilandResourceEngineering,Universityof ScienceandTechnology Beijing,Beijing100083,China
+2Departmentof CivilandEnvironmentalEngineering,Universityof Strathclyde,GlasgowG1 1XJ,UK
+3BeijingMunicipalEngineeringResearch Institute,Beijing 100037,China
+CorrespondenceshouldbeaddressedtoQifengGuo;guoqifeng@ustb.edu.cn
+Received 19 June 2020; Revised 29 July 2020; Accepted 26 August 2020; Published 7 September 2020
+AcademicEditor:FengqiangGong
+Copyright©2020XunXietal.)isisanopenaccessarticledistributedundertheCreativeCommonsAttributionLicense,which
+permitsunrestricteduse,distribution,andreproductioninanymedium,providedtheoriginalworkisproperlycited.
+Predictionofrockfractureisessentialtounderstandtherockfailuremechanism.)ethree-pointbendingtesthasbeenoneofthe
+mostpopularexperimentsforthedeterminationofrockfractureparameters.However,thecrackinitiationandpropagationof
+rockbeamwiththecenternotchandoffsetnotchhavenotbeenfullyunderstood.)ispaperdevelopsanumericalmethodfor
+modelling thenotchedbeamcrackingbasedonnonlocalextended finiteelementmethod (i.e.,XFEM)andmixedmode rock
+fracturemodel.Anexampleisworkedouttodemonstratetheapplicationofthenumericalmethodandverifiedwithexperimental
+results.)ecracklengthdevelopment,crackpattern,crackopeningandslippingdisplacements,andtheload-crackmouthof
+displacement(P-CMOD)curveareobtained.)eeffectsofoffsetnotchlocationandmechanicalpropertiesonthecracklength
+development, P-CMOD curve, and crack pattern are investigated and discussed. It has been found that the peak load of the
+notchedbeamnearlylinearlyincreaseswiththeincreaseofthenotchoffsetratio.)ecrackingofrockbeamwithoffsetnotchis
+dominated by mode I fracture, but mode II fracture contributesmore when crackdeflection occurs. )e fracture energy sig-
+nificantlyaffects thepeak load,whileit haslittleeffectonthe prepeakandpostpeak slopesin the P-CMODcurve.
+1.Introduction throughinvestigatingthecrackinitiationandpropagationof
+rock beam with the center notch or offset notch under the
+)efailureofrockorrockmassindeeprockengineeringis three-point bending load.
+closely related to the crack initiation, propagation, coales- Asastandardorsuggestedmethodfordeterminingthe
+cences, and nucleation from micro- to macroscales [1–3]. strength,fractureenergy,andfracturetoughnessofrockand
+)e energy storage and dissipation during rock cracking concretefromRILEM(InternationalUnionofLaboratories
+significantly affect deep rock failure behaviour [4]. Predic- and Experts in Construction Materials, Systems, and
+tion of rock fracture is important to understand the rock Structures) [8], ASTM (American Society for Testing and
+mechanicalbehavioursandrockfailuremechanism[5].Due Materials) [9], and ISRM (International Society for Rock
+tothedifficultiesincontrollingtherockcrackingfordirect Mechanics) [10], the central notched beams have been
+tensile tests, some indirect tensile tests (e.g., Brazilian test, widely employed to investigate the fracture properties of
+three-point bending beam test, and semicircular bending rockandconcrete[2,7,11–13].Gongetal.[4]investigated
+test) have been widely used to obtain the tensile failure the storage and dissipation evolution process during rock
+properties of rock [4, 6–8]. )rough controlling the crack tensilefailurebasedontheBraziliantest,pointloadtest,and
+mouth of displacement (CMOD) of the notch, the whole semicircular bending test. )ey found that there were
+load-CMODcurveincludingthepostpeaksofteningpartcan strongly linear relationships between the elastic energy,
+beobtainedbythree-pointbendingbeamtests[8].Further, dissipatedenergy,andtotalinputenergy[4].Fakhimietal.
+animprovedunderstandingofrockfracturecanbeachieved [2, 12] compared the characterization of fracture process
+
+
+===== PAGE 2 =====
+2 AdvancesinCivilEngineering
+zone around the crack tip by granite beams with single continuum-baseddiscreteelementmethod.Dongetal.[23]
+center notch for four different sizes and found that the modelled the interface cracking of the rock-concrete
+length and width of the process zone increased with the composite beam with offset notch by remeshing finite el-
+increaseofthespecimensize.Dongetal.[6]investigatedthe ementmethodandfoundthatshearfracturecontributedto
+fracture properties of rock-concrete interfaces by making a thefractureprocessofbeam.JiaandZhang[26]modelled
+notchatthegeometriccenteroftherock-concretebeamand thethree-pointbendingbeamtestsbythedamagemodelin
+foundthefractureenergyoftheinterfacewasmuchsmaller RFPA (rock failure process analysis) software and found
+thanthatforconcreteorrock.Furthermore,thefractureof that the location of the offset notch affected the failure
+rock beam with offset notches attracted more attention for mode of the rock beam. Among the existing pieces of
+understanding the nominal strength and crack patterns for literature on numerical modelling of three-point bending
+offset notched rock under the three-point bending load testsofrockbeam,mostwerefocusedonthebeamwiththe
+[14–17]. Zuo et al. [14] employed the scanning electron central notch and others discussed more about the crack
+microscopetoinvestigatetheeffectoftheoffsetnotchonthe patternsandfailuremodeforthebeamwithoffsetnotches.
+cracking of basalt beam with dimensions of Itisofsignificancetopredictrockcrackingandunderstand
+25mm×10mm×5mm. )ey found that the distance be- rockfracturebehaviourfornotchedthree-pointbeamtests.
+tweentheoffsetnotchandthebeamcenterlinesignificantly )e extended finite element method (XFEM) provided a
+affectedthecrackpatterns[14].Furthermore,Zuoetal.[18] very helpful tool for modelling rock arbitrary cracking
+investigatedtheeffectsofshalebeddingoncrackbehaviour withouttherequirementforremeshing[31].Moreover,the
+andfracturingmechanismbyscanningelectronmicroscope nonlocal stress averaging for cracking can make the pre-
+(SEM)withaloadingsystemandfoundthatthepeakload, dictionofmaterialscrackingmoreaccurate[32].)erefore,
+fracturetoughness,andfractureenergyallincreasedwiththe it is worth modelling the cracking of notched rock beam
+beddinganglefrom0°to90°.LuoandGong[19]carriedout underthethree-pointbendingloadbythenonlocalXFEM
+a series of single cyclic loading-unloading flexural fracture and mixed mode fracture model.
+tests on marble, red sandstone, and granite and proposed )is paper attempts to develop a numerical method
+flexural energy storage coefficient and flexural energy dis- basedonnonlocalXFEMformodellingnotchedrockbeam
+sipation coefficient to represent rock capacities for storing crackingunderthethree-pointbendingload.Cohesivecrack
+energy and dissipating energy, respectively. Guo et al. [15] behaviour is used to describe the mixed mode fracture of
+made granite beams with single center notch and offset rock.Anexampleofrockbeamswiththenotchatdifferent
+notch with dimensions of 145mm×50mm×18mm and locations is worked out to demonstrate the numerical
+carried out three-point bending tests. )ey found that the method.)ecracklengthdevelopment,crackpattern,crack
+larger the offset ratio was, the larger the peak load and opening and slipping displacements, and load-CMOD (P-
+nominalstrengthofthespecimenwere[15].XuandCao[17] CMOD) curve are obtained. )e numerical results are
+carried out three-point bending tests by rock-like material compared with those from experiments. Finally, the effects
+beams with single offset notch at different locations and of offset notch location and mechanical parameters on the
+foundthatthepeakloadincreasedlinearlywiththeincrease crack initiation, prorogation, crack pattern, and P-CMOD
+oftheoffsetratio.However,itisnoteasytomakeanintact curves are investigated and discussed.
+large-scale rock beam without preexisting cracks because
+lots of natural fractures or joints exist in rock mass.
+2.Constitutive Model for Rock Fracture
+Moreover,experimentalobservationsofcrackinitiationand
+propagation of rock beam, especially for the postpeak
+Rock exhibits the tensile strain-softening behaviour due to
+softening stages, are time-consuming, technically chal-
+an inelastic zone being developed ahead of the crack tip,
+lenging, and expensive. )erefore,theeffect ofoffset notch
+oftenreferredtoasfractureprocesszone(FPZ)[7,25].)e
+onthecrackinitiationandpropagationofrockbeamhasnot
+cohesive crack model first proposed by Jia and Zhang [26]
+been fully understood.
+has been employed to simulate discrete cracking in the
+Computational simulations of rock fracture have been
+fracture process zone of rock and concrete. Before crack
+anactiveresearchfield,whichenhancedtheunderstanding initiation, the stress of rock linearly develops as a linear
+offailuremechanismofrock[16–18,20–30].Fakhimietal. function:
+[2] employed a bonded particle model to investigate the
+fracture process of rock beam with a center notch and σ n �K n δ n ,
+(1)
+found that a cohesionless crack can develop at peak load. σ �K δ ,
+s s s
+XuandCao[17]modelledthecrackingofcementedtailings
+backfillbeamwithoffsetnotchesandfoundthattheoffset where σ and σ are the normal and shear stresses, re-
+n s
+ratio affected the crack patterns of the beam by PFC spectively; δ and δ are corresponding normal and shear
+n s
+software.Huangetal.[28]employedcohesiveelementsto strains,respectively;K andK arethenormalandtangential
+n s
+modelthecrackingoflayeredrockunderthesemicircular stiffness, respectively.
+bendingtestandfoundthatthefractureloadofsandstone When the maximum principal stress reaches the crite-
+increased with the increase of inclination angle between rionvalue(i.e.,cohesivestrength),crackinitiationwilloccur
+loading direction and bedding plane. Wei et al. [30] andadamagevalueisintroducedtoreducethestiffnessfor
+modelled the cracking of rock with multiple flaws by stress softening, i.e.,
+7074,
+2020,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2020/8810023,
+Wiley
+Online
+Library
+on
+[08/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 3 =====
+AdvancesinCivilEngineering 3
+σ �(1−D)K δ , symmetry. As shown in Figure 2, in XFEM, the Heaviside
+n n n
+(2) enrichmentfunctionandthecracktipenrichmentfunctions
+σ �(1−D)K δ ,
+s s s are introduced to represent discontinuities and crack tip
+fields,respectively.Furthermore,thetotaldisplacementcan
+where D is the overall damage variable which is 0 before
+be expressed as follows [37, 38]:
+damageinitiationand1aftercompletefailure.Asshownin
+Figure1,thedamageevolutionbetweeninitiationofdamage N 4
+andfinalfailurecanfollowalinearorexponentialfunction
+u�􏽘N
+I
+(x)⎡⎣uc
+I
+on+H(x)a
+I
++􏽘F
+α
+(x)bα
+I
+⎤⎦, (7)
+[33, 34]. )e areas under the normal stress-displacement I�1 α�1
+curve and shear stress-displacement curve are mode I and
+whereµisthedisplacementinthecomputationaldomain;N
+mode II fracture energy, respectively.
+is the number of the Gauss integral points in the domain;
+)e mixed mode fracture is considered and the mixed N (x) is the continuous nodal shape functions; µcon is the
+I I
+mode fracture energy is defined as follows [34]:
+continuous nodal displacement for the traditional finite
+1 element solution; H(x) is the Heaviside function for
+G � , (3)
+c (cid:0)(cid:0)m/G􏼁+(cid:0)m /G 􏼁􏼁 achievingthedisplacementjumpacrossthecracksurface;a I
+I I II II
+is the nodal enriched degree of freedom; F (x) is the as-
+α
+whereG isthemixedmodefractureenergy;G andG are ymptoticcracktipfunction;bα isthenodalenricheddegree
+C I II I
+the pure mode I and pure mode II fracture energies, re- of freedom.
+spectively.m andm aretheworkratiosdonebythenormal )e Heaviside function is expressed as follows:
+I II
+and shear forces, respectively.
+1, if(cid:0)x−x∗􏼁·n>0,
+)e relationship between the fracture energy and the H�􏼨 (8)
+fracture toughness can be established by Irwin’s formula −1, otherwise,
+[35]:
+􏽳�������� wherexisaGausspoint;x∗ istheclosestpointtoxonthe
+E crackface;nistheunitoutward normaltothecrackatx∗.
+K � G , (4)
+C C 1−]2 Inapolarcoordinatesystem(r,θ),theasymptoticcrack
+tip function is expressed as follows:
+whereK C isthefracturetoughness;Eistheelasticmodulus; √� θ √� θ √� θ √� θ
+and ] is Poisson’s ratio. F �􏼢 r sin , r cos , r sinθsin , r sinθcos 􏼣.
+α 2 2 2 2 Furthermore,thedamagevaluecanbecalculatedbythe
+following equation: (9)
+δ 􏼐δ −δ 􏼑
+D�
+m,f m,max m,0
+, (5)
+δ m,max 􏼐δ m,f −δ m,0 􏼑 3.2. Nonlocal Averaging of Stress Field near the Crack Tip.
+Once the crack initiation criteria are satisfied, a new crack
+whereδ isthemaximumeffectiverelativedisplacement
+m,max will be created in the enriched element. )e newly intro-
+during the loading history; δ is the critical effective rel-
+m,0 ducedcrackisalwaysorthogonaltothemaximumprincipal
+ative displacement when the damage starts; δ is the ef-
+m,f stress direction. However, the direction will be affected by
+fective relative displacement when complete failure occurs;
+the local element in the mesh. To reduce the mesh depen-
+δ canbecalculatedbythemixedmodefractureenergyas
+m,f dency and improve the accuracy of crack direction, a
+follows:
+nonlocal calculation technique is used as illustrated in
+2G Figure3.)eelementsinthedefinedradiuswillbeusedto
+δ � c . (6)
+m,f Kδ calculate the crack direction. Furthermore, a Gaussian
+m,0
+functionisusedtodefinetheweightingschemesfornonlocal
+Once the damage value is determined, the residual averaging as follows [38]:
+stressescanbeobtained.Bytheaboveequations,thestress-
+strain relationship of rock under mixed mode fracture is w(r)�
+1 e−(r2/2r2
+c
+)
+, (10)
+(2π)3/2r3
+established. c
+wherer istheradiusaroundthecracktipforaveragingand
+c
+3.XFEM Simulation r is the location of the element in the averaging region.
+)roughthisnonlocalandnonuniformcalculation,ahigher
+3.1. Basic Principles of XFEM. To overcome the problem weighting is given to elements close to the crack tip.
+associatedwithmatchingthegeometryofthediscontinuity
+as the crack propagation, the extended finite element
+4.Worked Example and Verification
+method was first introduced by Belytschko and Black [36].
+)e presence of discontinuities is ensured by the special Arockbeammodelwithsinglenotchatdifferentlocationsis
+enrichedfunctionsinconjunctionwithadditionaldegreesof used to demonstrate the application of the developed nu-
+freedom while the continuous displacements are derived mericalmethod.AsshowninFigure4,thedimensionsofthe
+from the traditional FEM with the retained sparsity and beamare145mminlength,50mminheight,and18mmin
+7074,
+2020,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2020/8810023,
+Wiley
+Online
+Library
+on
+[08/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 4 =====
+4 AdvancesinCivilEngineering
+σ n σ s
+Crack initiation Crack initiation
+Linear softening Linear softening
+Exponential softening Exponential softening
+Complete failure
+G Complete failure G
+I II
+δ n δ s
+(a) (b)
+Figure1: Constitutivemodel forrock fracture.
+Mesh
+r
+c
+n
+Crack
+tip
+s
+n
+r
+θ
+s
+Gauss point Crack tip enrichment
+Figure3:Illustrationofnonlocalaveragingofthestressaroundthe
+Points on the crack Heaviside enrichment cracktip.
+Figure2:Illustrationofnormalandtangentialcoordinatesforthe
+fine. By moving the location of the preexisting notch, the
+crack.
+numericalmodelsforthefivecaseswithdifferentoffsetratio
+canbeobtained.)erefore,themeshfortherockbeamwith
+width. A notch of 10mm in height is created in the rock the center and offset notch is the same, which avoids the
+beam.)espanlengthis127mm.)egeometricparameters effectofmeshingonrockcracking.)emodeIandmodeII
+of the beam keep the same as the granite beam from the fracture energies are set at the same value. All the basic
+experiments[15].)eoffsetratiofordescribingthelocation parameters and their sources in the model are listed in
+of offset notch is expressed as follows: Table 1.
+Figure 6 illustrates the cracking process and the maxi- 2c
+r� , (11) mumprincipalstressoftherockbeamwith20%offsetratio
+S
+notch with the loading displacement increasing. It can be
+whereristheoffsetratio;cisthedistancebetweenthenotch seen that, with the loading displacement increasing, the
+and the centerline of the beam; S is the length of the span. stress firstly concentrates around the crack tip. After
+Fivecasesforthebeamwithoffsetratiosofthenotch0,10%, reaching the maximum allowable principal stress, a new
+20%, 30%, and 40% are considered in this paper. crack is initialized and propagated towards the top of the
+Figure 5 shows the numerical model for the beam with beam. )e crack is inclined to the loading point from the
+thenotchof20%offsetratio.)ebendingloadsareapplied notch while it becomes straight at the final stage. Figure 7
+by therigidbodies which frictionally contact with therock shows the opening and slipping displacements of the final
+beam.)ereare19,404elementsinthemodelandthesizeof crack.Itcanbefoundthattheopeningdisplacementcloser
+element in the interest area is 0.5mm which is sufficiently topreexistingnotchislarger.However,thelargevaluesfor
+7074,
+2020,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2020/8810023,
+Wiley
+Online
+Library
+on
+[08/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 5 =====
+Center
+line
+theslippingdisplacementdiscretelyoccurinthemiddlepart smaller the notch offset ratio is, the faster the crack prop-
+oftheinclinedcrack.Moreover,theslippingdisplacementis agationis.)elargerthenotchoffsetratiois,thelargerthe
+muchsmallerthantheopeningdisplacement.)erefore,the finalcracklengthis.Figure9showsthefinalcrackpatterns
+cracking of rock beam with offset notch is dominated by fortherockbeamswithdifferentnotchofoffsetratios.)e
+modeIfracturebutmodeIIfracturecontributesmorewhen crack patterns are obtained from every single numerical
+crackdeflectionoccurs.Andthecrackingofrockbeamwith modelandthencombinedtogether.Itcanbeseenthat,for
+offset notch transfers from mixed mode fracture to mode I every offset notched beam, the new crack obliquely prop-
+fracture. agates from the preexisting notch to the loading point and
+To investigate the effect of offset notch location on the then deflects to a straight crack. )e larger the offset ratio,
+cracking, numerical simulations for the beams with offset the farther the final crack away from the loading point,
+notch ratios 0, 10%, 20%, 30%, and 40% are carried out. which has a good agreement with crack patterns from
+Figure 8 illustrates the crack length development with the previous experiments [14].
+bendingload(displacement)increasing.)ecracklengthis )eload-CMODcurvesfromthenumericalsimulations
+obtained by calculating the overall length of the damaged are obtained as Figure 10. )e values of CMOD are cal-
+elements,whichisachievedbyanin-housePythonscript.It culatedbytheenrichednodesatthebottomofnotch.Itcan
+can be seen that the loading displacement to crack initially be found that, with the increase of crack mouth of dis-
+increasingisalmostthesameforallthebeams.However,the placement,theloadgraduallyincreasestothepeakandthen
+mm05
+=
+H
+AdvancesinCivilEngineering 5
+L = 145mm
+Notch
+c
+10mm
+W = 18mm S = 127mm
+Figure4: Geometryoftheworked example.
+Notch
+(a) (b)
+Figure5:Numericalmodelforthebeamwiththenotchof20%offsetratio:(a)thewholemodeland(b)enlargedpartaroundthenotch.
+Table 1: )ebasicparametersforthenumerical simulations.
+Symbols Description Value
+E Young’s modulus 30GPa [15]
+v Poisson’s ratio 0.25 [15]
+σ Cohesive strength 9 MPa[15]
+max
+G ModeI fracture energy 100N/m[15]
+I
+G ModeIIfracture energy 100N/m[15]
+II
+r Radius ofnonlocalaveraging 0.5mm
+c
+7074,
+2020,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2020/8810023,
+Wiley
+Online
+Library
+on
+[08/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 6 =====
++5.908e + 00 +1.070e + 01
++4.686e + 00 +7.607e + 00
++3.463e + 00 +4.513e + 00
++2.241e + 00 +1.419e + 00
++1.018e + 00 –1.675e + 00
+–2.040e – 01 –4.769e + 00
+–1.426e + 00 –7.863e + 00
+–2.649e + 00 –1.096e + 01
+–2.649e + 00 –1.405e + 01
+–3.871e + 00 –1.715e + 01
+–6.316e + 00 –2.024e + 01
+–7.539e + 00 –2.333e + 01
+–8.761e + 00 –2.643e + 01
+(a) (b)
++1.809e + 01 +1.417e + 01
++1.229e + 01 +1.291e + 01
++6.483e + 00 +1.164e + 01
++6.798e – 01 +1.038e + 01
+–5.123e + 00 +9.109e + 00
+–1.093e + 01 +7.843e + 00
+–1.673e + 01 +6.578e + 00
+–2.253e + 01 +5.312e + 00
+–2.834e + 01 +4.046e + 00
+–3.414e + 01 +2.780e + 00
+–3.994e + 01 +1.514e + 00
+–4.574e + 01 +2.485e – 01
+–5.155e + 01 –1.017e + 00
+(c) (d)
+Figure6:)ecrackprocessesandmaximumprincipalstressundertheloadingdisplacement:(a)0.018mm;(b)0.036mm;(c)0.073mm;
+(d) 0.38mm.
+Crkopen assembly_xfem_surface/assembly_xfem_surface Crkslip1 assembly_xfem_surface/assembly_xfem_surface +3.984e – 01 +1.186e – 01
++3.652e – 01 +1.030e – 01
++3.320e – 01 +8.753e – 02
++2.988e – 01 +7.202e – 02
++2.656e – 01 +5.650e – 02
++2.324e – 01 +4.099e – 02
++1.992e – 01 +2.547e – 02
++1.660e – 01 +9.957e – 03
++1.328e – 01 –5.558e – 03
++9.960e – 02 –2.107e – 02
++6.640e – 02 –3.659e – 02
++3.320e – 02 –5.210e – 02
++0.000e + 00 –6.762e – 02
+(a) (b)
+Figure7: )edisplacements ofthe finalcrack:(a) openingdisplacement;(b) slippingdisplacement.
+50
+40
+30
+20
+10
+0
+0.0 0.1 0.2 0.3 0.4 0.5
+Loading displacement (mm)
+)mm(
+htgnel
+kcarc
+detaerc
+ylweN
+6 AdvancesinCivilEngineering
+Notch offset ratio 0 Notch offset ratio 30% Notch offset ratio 0 Notch offset ratio 30%
+Notch offset ratio 10% Notch offset ratio 40% Notch offset ratio 10% Notch offset ratio 40%
+Notch offset ratio 20% Notch offset ratio 20%
+Figure 8: )e crack length developments with the loading dis- Figure9:Crackpatternsfortherockbeamswithdifferentnotch
+placementincreasing fordifferentnotch offsetratios. offset ratios.
+7074,
+2020,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2020/8810023,
+Wiley
+Online
+Library
+on
+[08/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 7 =====
+5
+4
+3
+2
+1
+0
+decreasestozero.)epostpeakcurvesareinbilinearshapes.
+)elargertheoffsetratiois,thegreatertheprepeakslopeis
+ratio of the rock beam is 20% for the parametric studies.
+and the larger the peak load is.
+Figure 12 shows the crack length developments with the
+Figure11illustratesthecomparisonofpeakloadsfrom loading displacement increasing for the different values of
+the numerical simulations and experiments [15]. It can be Young’s modulus. It can be found that the larger Young’s
+seenthatthepeakloadisclosetolinearlyincreasewiththe
+modulus is, the smaller the loading displacement to crack
+increaseofthenotchoffsetratioforbothexperimentaland
+initiationisandthefasterthecrackpropagationis.)efinal
+numerical results. )e numerical results have a very good cracklengthisthesameforallthemodels.)erefore,Young’s
+agreement with those from experiments [15].
+modulus has little effect on the final crack length. Figure 13
+illustrates the P-CMOD curves for the rock beams with
+5.Parametric Studies and Discussion different Young’s modules. It can be seen that the larger
+Young’smodulusis,thegreatertheprepeakslopeisandthe
+)e effects of Young’s modulus on the crack length devel- largerthepeakloadis.Itisinterestingtofindthatthesmaller
+opment and P-CMOD curve are investigated. All the other Young’s modulus is, the slower the decreasing stages are.
+parameterskeepthesameaslistedinTable1.)enotchoffset )erefore, Young’s modulus significantly affects the crack
+)Nk(
+ecroF
+0.0 0.1 0.2 0.3
+CMOD (mm)
+Notch offset ratio 0 Notch offset ratio 30%
+Notch offset ratio 10% Notch offset ratio 40%
+Notch offset ratio 20%
+Figure 10: P-CMOD curves for the rock beams with different
+notchoffset ratios.
+5.0
+4.5
+4.0
+3.5
+3.0
+2.5
+2.0
+Numerical results
+Experimental results (Guo et al., 2020)
+)Nk(
+ecrof
+mumixaM
+50
+40
+30
+20
+10
+0
+0.0 0.1 0.2 0.3 0.4 0.5
+Loading displacement (mm)
+0 10 20 30 40
+Notch offset ratio (%)
+Figure11: Experimentalverificationofthe peak load.
+)mm(
+htgnel
+kcarc
+detaerc
+ylweN
+Young’s modulus 20GPa
+Young’s modulus 30GPa
+Young’s modulus 40GPa
+Figure 12: Effect of Young’s modulus on the crack length
+development.
+)Nk(
+ecroF
+AdvancesinCivilEngineering 7
+3.5
+3.0
+2.5
+2.0
+1.5
+1.0
+0.5
+0.0
+0.00 0.05 0.10 0.15 0.20 0.25 0.30
+CMOD (mm)
+Young’s modulus 20GPa
+Young’s modulus 30GPa
+Young’s modulus 40GPa
+Figure13: EffectofYoung’s modulusonthe P-CMODcurve.
+7074,
+2020,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2020/8810023,
+Wiley
+Online
+Library
+on
+[08/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 8 =====
+50
+40
+30
+20
+10
+0
+0.0 0.1 0.2 0.3 0.4 0.5
+Loading displacement (mm)
+propagation, peak load, prepeak slopes, and postpeak slopes
+oftheP-CMODcurves.Itisnecessarytoaccuratelydetermine
+Young’smodulusofrockforpredictionoftherockfracture. seen that the loading displacements to crack initiation are
+Figure 14 illustrates the crack length development for almostthesame.)efractureenergyhasverylittleeffecton
+different cohesive strengths. It can be found that the larger thefinalcracklength.However,thecrackpropagationspeed
+thestrengthis,thelargertheloadingdisplacementtocrack isslightlysmallerforlargerfractureenergy.Figure17shows
+initiation is. )e strength has little effect on the final crack P-CMODcurvesfortherockbeamwithdifferentvaluesof
+length. Figure 15 shows the P-CMOD curves for the rock fracture energy. It can be seen that the fracture energy
+beamwithdifferentcohesivestrength.Itcanbeseenthatthe significantly affects the peak load. )e larger the fracture
+larger the strength is, the larger the peak load is. However, energyis,thelargerthepeakloadis.However,thefracture
+the strength has little effect on the prepeak slope and energyhaslittleeffectontheincreasingandpostpeakslope
+postpeak slope in the P-CMOD curves. in the P-CMOD curves.
+Figure16illustratesthecracklengthdevelopmentforthe Figure 18 shows the final crack patterns for the rock
+rockbeamwithdifferentvaluesoffractureenergy.Itcanbe beams discussed previously. It can be seen that the
+)mm(
+htgnel
+kcarc
+detaerc
+ylweN
+Strength 6 MPa
+Strength 9 MPa
+Strength 12 MPa
+Figure 14: Effect of cohesive strength on the crack length
+development.
+)Nk(
+ecroF
+50
+40
+30
+20
+10
+0
+0.0 0.1 0.2 0.3 0.4 0.5
+Loading displacement (mm)
+3.5
+3.0
+2.5
+2.0
+1.5
+1.0
+0.5
+0.00
+0.00 0.05 0.10 0.15 0.20 0.25 0.30
+CMOD (mm)
+Strength 6 MPa
+Strength 9 MPa
+Strength 12 MPa
+Figure15: Effectof cohesivestrengthonthe P-CMODcurve.
+)mm(
+htgnel
+kcarc
+detaerc
+ylweN
+G f = 80N/m
+G f = 100N/m
+G f = 120N/m
+Figure 16: Effect of fracture energy on the crack length
+development.
+)Nk(
+ecroF
+8 AdvancesinCivilEngineering
+3.5
+3.0
+2.5
+2.0
+1.5
+1.0
+0.5
+0.0
+0.00 0.05 0.10 0.15 0.20 0.25 0.30
+CMOD (mm)
+G = 80N/m
+f
+G = 100N/m f
+G = 120N/m
+f
+Figure17: Effectof fractureenergyonthe P-CMODcurve.
+7074,
+2020,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2020/8810023,
+Wiley
+Online
+Library
+on
+[08/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 9 =====
+AdvancesinCivilEngineering 9
+(a) (b)
+(c) (d)
+(e) (f)
+(g)
+Figure 18: Crack patterns for the rock beams with the notch of 20% offset ratio for different mechanical parameters: (a) E�20GPa;
+σ �9MPa; G �100N/m; (b) E�30GPa; σ �9MPa; G �100N/m; (c) E�40GPa; σ �9MPa; G �100N/m; (d) E�30GPa;
+max f max f max f
+σ �6MPa; G �100N/m; (e) E�30GPa; σ �12MPa; G �100N/m; (f) E�30GPa; σ �9MPa; G �80N/m; (g) E�30GPa;
+max f max f max f
+σ �9MPa; G �120N/m. max f
+material mechanical parameters, i.e., Young’s modulus, modulus, strength, and fractureenergy onthecracklength
+strength,andfractureenergy,havealmostnoeffectonthe development, crack pattern, and P-CMOD curves were
+crack pattern. investigated and discussed. Conclusions can be given as
+follows:
+6.Conclusions (1) )e derived method based on nonlocal XFEM and
+rock mixed mode fracture is suitable for modelling
+In this paper, a numerical method for notched rock beam thecrackinitiationandpropagationofnotchedrock
+cracking under the three-point bending load has been de- beam under the three-point bending load. )e ar-
+veloped based on the nonlocal XFEM and mixed mode bitrary crack is produced without the limitations of
+fracturemodel.)ecohesivecrackbehaviourinthefracture the mesh.
+processzonewasemployedtodescribetherockcracking.A
+workedexampleforrockbeamswithnotchoffsetratioof0, (2) )e peak load of the notched rock beam is close to
+10%,20%,30%,and40%hasbeenpresentedtodemonstrate linearly increase with the increase of notch offset
+theapplicationofthederivedmethodandthenverifiedwith ratio. )e numerical results have a good agreement
+experimentalresults.)eeffectsoftheoffsetratio,Young’s with those from experiments.
+7074,
+2020,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2020/8810023,
+Wiley
+Online
+Library
+on
+[08/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 10 =====
+10 AdvancesinCivilEngineering
+(3) )e cracking of rock beam with offset notch is [9] ASTMC78-02,StandardTestMethodforFlexuralStrengthof
+dominated by mode I fracture but mode II fracture Concrete (Using Simple Beam with :ird-Point Loading),
+contributesmorewhencrackdeflectionoccurs.)e ASTM, West Conshohocken,PA,USA, 2002.
+cracking of rock beam with offset notch transfers [10] ISRM, “Suggested methods for determining the fracture
+from mixed mode fracture to mode I fracture. toughnessofrock,”InternationalJournalofRockMechanics
+and Mining Sciences and Geomechanics Abstracts, vol. 25,
+(4) )ematerialmechanicalparameters,thatis,Young’s
+p. 71,1988.
+modulus, strength, and fracture energy, have no
+[11] K.Ohno, K.Uji,A.Ueno,andM. Ohtsu, “Fractureprocess
+effectonthecrackpattern.)epeakloadofnotched zoneinnotchedconcretebeamunderthree-pointbendingby
+rock beam increases with the increase of Young’s acoustic emission,” Construction and Building Materials,
+modulus,strength,andfractureenergy.)efracture vol. 67, pp.139–145,2014.
+energy has little effect on the prepeak and postpeak [12] A. Tarokh, R. Y. Makhnenko, A. Fakhimi, and J. F. Labuz,
+slopes in the P-CMOD curves. “Scaling of the fracture process zone in rock,” International
+JournalofFracture,vol. 204,no.2, pp.191–204, 2016.
+[13] M. Elices, C. Rocco, and C. Rosello´, “Cohesive crack mod-
+Data Availability
+elling of a simple concrete: experimental and numerical re-
+sults,” Engineering Fracture Mechanics, vol. 76, no. 10,
+)e data used to support the findings of this study are
+pp.1398–1410,2009.
+available from the authors upon request.
+[14] J.-P.Zuo,X.-S.Wang,andD.-Q.Mao,“SEMin-situstudyon
+the effect of offset-notch on basalt cracking behavior under
+Conflicts of Interest three-point bending load,” Engineering Fracture Mechanics,
+vol.131, pp. 504–513, 2014.
+)e authors declare that there are no conflicts of interest [15] Q.Guo,X.Wu,M.Cai,andS.Miao,“Experimentalstudyon
+regarding the publication of this paper. theeffectofoffsetnotchonfracturepropertiesofrockunder
+three-point bending beam,” Advances in Materials Science
+andEngineering,vol.2020,ArticleID2781928,7pages,2020. Acknowledgments
+[16] H.Gao,X.Yang,andC.Zhang,“Experimentalandnumerical
+analysis of three-point bending fracture of pre-notched as-
+)is work was supported by Fundamental Research Funds
+phalt mixture beam,” Construction and Building Materials,
+for the Central Universities (no. FRF-TP-18-015A3).
+vol. 90, pp.1–10,2015.
+[17] W. Xu and P.Cao, “Fracture behaviour of cemented tailing
+References backfillwithpre-existingcrackandthermaltreatmentunder
+three-point bending loading: experimental studies and par-
+[1] Q.Guo,J.Pan,M.Cai,andY.Zhang,“Investigatingtheeffect ticleflowcodesimulation,”EngineeringFractureMechanics,
+ofrockbridgeonthestabilityoflockedsectionslopesbythe
+vol.195,pp.129–141, 2018.
+direct shear test and acoustic emission technique,” Sensors,
+[18] J.Zuo,J.Lu,R.Ghandrizetal.,“Mesoscalefracturebehavior
+vol. 20,no.3, p.638, 2020.
+of Longmaxi outcrop shale with different bedding angles:
+[2] A.Fakhimi,Q.Lin,andJ.F.Labuz,“Insightsonrockfracture
+experimental and numericalinvestigations,” Journalof Rock
+fromdigitalimagingandnumericalmodeling,”International
+Mechanics and Geotechnical Engineering, vol. 12, no. 2,
+Journal of Rock Mechanics and Mining Sciences, vol. 107,
+pp. 297–309,2020.
+pp.201–207, 2018.
+[19] S. Luo and F. Gong, “Linear energy storage and dissipation
+[3] X.Xi,X.Wu,Q.Guo,andM.Cai,“Experimentalinvestigation
+lawsduringrockfractureunderthree-pointflexuralloading,”
+and numerical simulation on the crack initiation and prop-
+EngineeringFractureMechanics,vol.234,ArticleID107102,
+agationofrockwithpre-existingcracks,”IEEEAccess,vol.8,
+2020.
+pp.129636–129644,2020.
+[20] Y. Huang, Y. Guan, L. Wang, J. Zhou, Z. Ge, and Y. Hou,
+[4] F.-q. Gong, S. Luo, and J.-y. Yan, “Energy storage and dis-
+“Characterization of mortar fracture based on three point
+sipation evolution process and characteristics of marble in
+bendingtestandXFEM,”InternationalJournalofPavement
+three tension-type failure tests,” Rock Mechanics and Rock
+Researchand Technology, vol.11,no.4, pp.339–344, 2018.
+Engineering,vol. 51, no.11,pp. 3613–3624,2018.
+[21] V. Diana, J. F. Labuz, and L. Biolzi, “Simulating fracture in [5] A.Bobet,“)einitiationofsecondarycracksincompression,”
+rock using a micropolar peridynamic formulation,” Engi-
+Engineering Fracture Mechanics, vol. 66, no. 2, pp.187–219,
+neeringFractureMechanics,vol.230,ArticleID106985,2020.
+2000.
+[22] J.Duriez,L.Scholte`s,andF.-V.Donze´,“Micromechanicsof
+[6] W.Dong,Z.Wu,X.Zhou,N.Wang,andG.Kastiukas,“An
+experimental study on crack propagation at rock-concrete wing crack propagation for different flaw properties,” Engi-
+interface using digital image correlation technique,” Engi- neeringFractureMechanics,vol.153,pp. 378–398,2016.
+neeringFractureMechanics,vol.171, pp.50–63, 2017. [23] W.Dong,Z.Wu,X.Zhou,L.Dong,andG.Kastiukas,“FPZ
+[7] W. Dong, D. Yang, B. Zhang, and Z. Wu, “Rock-concrete evolution of mixed mode fracture in concrete:experimental
+interfacialcrackpropagationundermixedmodei-iifracture,” and numerical,” Engineering Failure Analysis, vol. 75,
+Journal of Engineering Mechanics, vol. 144, Article ID pp. 54–70,2017.
+04018039, 2018. [24] S.-Q. Yang, Z. Yang, P.-C. Zhang, and W.-L. Tian, “Experi-
+[8] B.I.G.Barr,M.K.Lee,E.J.dePlaceHansenetal.,“Round- mentandperidynamicsimulationoncrackingbehaviorofred
+robinanalysisoftheRILEMTC162-TDFbeam-bendingtest: sandstone containing a single non-straight fissure under
+Part 1-Test method evaluation,” Materials and Structures, uniaxial compression,” :eoretical and Applied Fracture
+vol. 36,no.9, pp.609–620, 2003. Mechanics, vol.108, ArticleID102637,2020.
+7074,
+2020,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2020/8810023,
+Wiley
+Online
+Library
+on
+[08/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 11 =====
+AdvancesinCivilEngineering 11
+[25] W. Zeng, S.-Q. Yang, and W.-L. Tian, “Experimental and
+numerical investigation of brittle sandstone specimens con-
+tainingdifferentshapesofholesunderuniaxialcompression,”
+EngineeringFractureMechanics,vol.200,pp.430–450,2018.
+[26] J.H.JiaandY.B.Zhang,“Relationsbetweenthelocationof
+thenotchandthefailuremodeinthree-pointbendingbeam
+under the dynamic loads,” Journal of Wuhan University of
+Technology, vol. 34,pp. 84–87, 2012.
+[27] P.Zhang,X.Hu,S.Yang,andW.Yao,“Modellingprogressive
+failureinmulti-phasematerialsusingaphasefieldmethod,”
+EngineeringFractureMechanics,vol.209,pp.105–124,2019.
+[28] D.Huang,B.Li,W.-Z.Ma,D.-F.Cen,andY.-X.Song,“Effects
+of bedding planes on fracture behavior of sandstone under
+semi-circularbendingtest,”:eoreticalandAppliedFracture
+Mechanics,vol.108,Article ID102625, 2020.
+[29] Y. Li, H. Wang, W. Cai, S. Li, and Q. Zhang, “Stability
+monitoring of surrounding rock mass on a forked tunnel
+using both strain gauges and FBG sensors,” Measurement,
+vol.153, ArticleID107449,2020.
+[30] C. Wei, Y. Li, W. Zhu, S. Li, S. Wang, and H. Wang, “Ex-
+perimental observation and numerical investigation on
+propagation and coalescence process of multiple flaws in
+rock-like materials subjected to hydraulic pressure and far-
+field stress,” :eoretical and Applied Fracture Mechanics,
+vol.108, ArticleID102603,2020.
+[31] X. Zhuang, J. Chun, and H. Zhu, “A comparative study on
+unfilled and filled crack propagation for rock-like brittle
+material,”:eoreticalandAppliedFractureMechanics,vol.72,
+pp.110–120,2014.
+[32] D. Huang, G. Lu, and Y. Liu, “Nonlocal peridynamic mod-
+eling and simulation on crack propagation in concrete
+structures,”MathematicalProblemsinEngineering,vol.2015,
+ArticleID858723,11 pages,2015.
+[33] X.Xi,S.Yang,andC.-Q.Li,“Anon-uniformcorrosionmodel
+andmeso-scalefracturemodellingofconcrete,”Cementand
+ConcreteResearch,vol.108, pp.87–102, 2018.
+[34] X. Xi, S. Yang, C.-Q. Li, M. Cai, X. Hu, and Z. K. Shipton,
+“Meso-scale mixed-mode fracture modelling of reinforced
+concrete structures subjected to non-uniform corrosion,”
+EngineeringFractureMechanics,vol.199,pp.114–130,2018.
+[35] B.CarrierandS.Granet,“Numericalmodelingofhydraulic
+fractureprobleminpermeablemediumusingcohesivezone
+model,”EngineeringFractureMechanics,vol.79,pp.312–328,
+2012.
+[36] T. Belytschko and T. Black, “Elastic crack growth in finite
+elementswithminimalremeshing,”InternationalJournalfor
+NumericalMethodsinEngineering,vol.45,no.5,pp.601–620,
+1999.
+[37] Y.Xie,P.Cao,J.Liu,andL.Dong,“Influenceofcracksurface
+friction on crack initiation and propagation: a numerical
+investigation based on extended finite element method,”
+Computersand Geotechnics,vol.74, pp.1–14,2016.
+[38] ABAQUS 2016, User Documentation, Dessault systems,
+Ve´lizy-Villacoublay, France,2016.
+7074,
+2020,
+1,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1155/2020/8810023,
+Wiley
+Online
+Library
+on
+[08/11/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License

@@ -1,0 +1,487 @@
+
+
+===== PAGE 1 =====
+RockMechRockEng(2014)47:267–274
+DOI10.1007/s00603-013-0422-7
+ISRM SUGGESTED METHOD
+ISRM-Suggested Method for Determining the Mode I Static
+Fracture Toughness Using Semi-Circular Bend Specimen
+M. D. Kuruppu • Y. Obara • M. R. Ayatollahi •
+K. P. Chong • T. Funatsu
+Received:6April2013/Accepted:10April2013/Publishedonline:23April2013
+(cid:2)Springer-VerlagWien2013
+Abstract The International Society for Rock Mechanics exhibit fracture properties that depend on the orientation
+has so far developed two standard methods for the deter- and therefore measurements in more than one material
+mination of static fracture toughness of rock. They used direction may be necessary. The fracture toughness mea-
+three different core-based specimens and tests were to be surementsareexpectedtoyieldasize-independentmaterial
+performed on a typical laboratory compression or tension property if certain minimum specimen size requirements
+load frame. Another method to determine the mode I are satisfied.
+fracture toughness of rock using semi-circular bend spec-
+imen is herein presented. The specimen is semi-circular in Keywords Rock fracture mechanics (cid:2) Mode I fracture
+shape and made from typical cores taken from the rock toughness (cid:2) Semi-circular bend specimen (cid:2) Fracture
+with any relative material directions noted. The specimens testing (cid:2) Sedimentary rock (cid:2) In situ environment
+are tested in three-point bending using a laboratory com-
+pression test instrument. The failure load along with its
+dimensions is used to determine the fracture toughness. 1 Introduction
+Mostsedimentaryrockswhicharelayeredinstructuremay
+Rock fracture mechanics can be used to identify and pre-
+dict the imminent failure of rock mass structures thereby
+M.D.Kuruppu(&)
+providingguidelinestoimprovethestabilityandthesafety
+CurtinUniversity,LockedBag30,Kalgoorlie,
+of these structures. Another application is for the exploi-
+WA6433,Australia
+e-mail:M.Kuruppu@curtin.edu.au tation of mineral resources by adopting techniques such as
+mechanical mining, blasting and hydraulic fracturing. In
+Y.Obara
+fractureprocesseswhicharenotassociatedwithhighstrain
+GraduateSchoolofScienceandTechnology,Kumamoto
+rates, the mode I plane-strain static fracture toughness
+University,2-39-1Kurokami,Kumamoto860-8555,Japan
+givesthecriticalvalueofthestressintensityfactorleading
+M.R.Ayatollahi totheonsetofcrackgrowthinthatmode(Liu1983).Some
+SchoolofMechanicalEngineering,IranUniversityofScience
+of the applications of fracture toughness include index of
+andTechnology,Narmak,16846Tehran,Iran
+fragmentationprocesseslikethoseusedintunnelboring,a
+K.P.Chong modelling parameter in processes such as rock cutting and
+NationalInstituteofStandardsandTechnology,Stop8615, hydraulic fracturing and for the stability analysis of civil,
+Gaithersburg,MD20899,USA
+mining and earthen structures (Whittaker et al. 1992).
+A number of standard methods have been proposed to
+K.P.Chong
+DepartmentofMechanicalEngineering,GeorgeWashington determine the mode I fracture toughness of rock. They
+University,WashingtonDC20052,USA include those based on short rod (SR) specimen, chevron
+bend (CB) specimen and cracked chevron notched Brazil-
+T.Funatsu
+ian disk (CCNBD) specimen (ISRM 2007). The semi-cir-
+InstituteforGeo-ResourcesandEnvironment,AIST,
+Central71-1-1Higashi,Tsukuba,Ibaraki305-8567,Japan cular bend (SCB) specimen has been widely used for
+123
+
+
+===== PAGE 2 =====
+268 M.D.Kuruppuetal.
+fracture toughness determination of geomaterials owing to 3 Specimen Preparation
+inherent favourable properties such as its simplicity, min-
+imal requirement of machining and the convenience of The circular disks required to make the SCB specimen are
+testing that can be accomplished by applying three-point prepared by sawing or slicing standard rock cores using a
+compressive loading using a common laboratory load high-precision diamond tool. The geometry of the SCB
+frame (Chong and Kuruppu 1984; Chong et al. 1987; Lim specimen is shown in Fig. 1. The specimen diameter
+et al. 1993, 1994; Ayatollahi and Aliha 2007; Aliha et al. (D = 2R)shouldberelatedtotheaveragegrainsizeinthe
+2012;KarfakisandAkram1993;Obaraetal.2006,2007a, rockbyaratioofatleast10:1orshouldbeatleast76 mm
+b,2009;Molenaretal.2002).Asgeomaterialsareweakin andtheminimumspecimenthicknessshallbethelargerof
+tension, fracture tests should preferably be conducted with 0.4D or 30 mm. Caution should be exercised to minimise
+compressiveloadinginsuchawaythattensilefracturesare the micromechanical damage of the specimens as it can
+induced. The CB and CCNBD specimens used for the affectthefracturetoughness.Waterorothercoolantshould
+standard methods as well as the SCB specimen satisfy be used while machining, in order to avoid heat damage
+thoserequirements.Useofmorethanonetypeofspecimen that can alter the fracture toughness. Slow drilling is rec-
+is regarded as appropriate when it is required to measure ommended in case that the cores are drilled from a large
+the fracture toughness of anisotropic materials in different rock sample.
+material directions of a rock sample (Chong et al. 1987). Each of the circular disks should be sawn into two
+An ISRM-suggested method for mode I static fracture halves which may be carried out using the same cutting
+toughness determination of rock and other geomaterials toolusedtomakethecirculardisks.Thefinaloperationof
+using SCB specimen is herein presented. introducing a notch should be performed using a thin cut-
+ting blade of thickness B1.5 ± 0.2 mm, or preferably,
+using a diamond-impregnated fine wire saw that will pro-
+2 Scope duce a straight notch of the required length. The radius of
+the notch tip should be less than the average grain size of
+This test method is intended to measure the mode I static the rock material. The notch length should be such that
+fracture toughness K under slow and steady loading 0.4 B a/R B 0.6.
+Ic
+where dynamic effects are negligible. However, another The plane surface along the thickness direction should
+suggested method developed by the ISRM should be fol- beflatto0.01 mm.Theplaneofthenotchshall notdepart
+lowediftheloadingrateishigh,asinthecaseofexplosive from perpendicularity to the plane surface in the thickness
+fragmentation ofrock (Zhou et al. 2012).Thegeometryof direction by more than 0.5(cid:3). The dimensions of the test
+thetestspecimenisdesignedtousestandardcorematerial. specimen are given in Table 1.
+A minimum specimen diameter D is suggested to be
+min
+used in order to satisfy the minimum size requirement as
+explained in Sect. 7. If the rock material is known to be
+anisotropic,thecoreaxisshouldbeorientedeitherparallel
+or perpendicular to any anisotropic feature, such as a
+bedding plane. If required, the remaining material from
+mode I fracture toughness tests performed using CB and
+SR methods can be used to find fracture toughness in
+orthogonaldirections(Chongetal.1987).Forexample,for
+sedimentary rocks that exhibit transversely isotropic
+materialproperties,acombinationoftestsperformedusing
+SR, CB, CCNBD and/or SCB specimen with cores taken
+perpendicular and parallel to bedding planes, will give the
+complete information of fracture toughness. Alternatively,
+SCB specimens themselves can be made from cores such
+thatthenotchdirectionsareeitheralignedorperpendicular
+to the bedding planes.
+The advantages of using the SCB specimens are
+(a) material requirement per specimen is small, Fig.1 SCBspecimengeometryandschematicloadingarrangement
+(R radius of the specimen, B thickness, a notch length, s distance
+(b) machining is relatively simple and (c) only the maxi-
+between the two supporting cylindrical rollers, P monotonically
+mumcompressiveloadisrequiredtodeterminethefracture
+increasingcompressiveloadappliedatthecentralloadingrollerofthe
+toughness. three-pointbendloading)
+123
+
+
+===== PAGE 3 =====
+DeterminingtheModeIStaticFractureToughness 269
+Table1 Recommended geometrical dimensions of SCB specimen
+(seeFig.1)
+Descriptions Valuesorrange
+Diameter(D) Largerof109grainsizeor76mm
+Thickness(B) Largerof0.4Dor30mm R
+Cracklength(a) 0:4(cid:3) að¼bÞ(cid:3)0:6 a
+R
+Spanlength(s) 0:5(cid:3) s (cid:3)0:8 Δ r
+2R
+When slicing a core, the plane of the resulting disks a
+R
+should not deviate from the perpendicularity to the core
+axis by more than 0.5(cid:3).
+When cutting a disk into two halves to form two semi-
+circulardisks,caremustbegivennottodeviatethecutting
+plane from a diametral plane by more than 0.2 mm. Also,
+the perpendicularity to the plane of the disk should be
+assured to be within 0.5(cid:3). Fig.2 Correctionfora,Rwhenthethicknessofthesawbladeisnot
+The specimens must be marked with a reference that negligible (i.e. 2DrC0.05D, where Dr is the half thickness of the
+sawbladeusedforcutting)
+gives the details of its orientation with respect to any
+directions of material anisotropy (e.g. inclination of the
+notch plane to bedding planes). Specimens of the same mechanics laboratories. While a servo-hydraulic test sys-
+sample should have identical notch orientation. tem is preferable, a mechanically driven compressive
+The notch length should be measured as an average testing machine may be adequate if the capacity and the
+taken on both the semi-circular planar surfaces which are precision of the load measurement is as given below. The
+perpendiculartothecoreaxis.Thetworeadings shouldbe loadframeshouldbeequippedwithasystemtorecordthe
+within 2 % of each other. load, the axial displacement and any other measuring sig-
+The thickness should be uniform and shall not deviate nal of interest.
+by more than 0.2 mm. The load application is performed via a conventional
+Thedimensionsofthespecimensshouldbemeasuredto three-point bend fixture. The specimen is to be placed on
+thenearest0.1 mm.Therequireddimensionsaretheradius the two bottom loading cylindrical rollers which are kept
+R, the thickness B and the notch length a. apart at a predetermined distance commensurate with the
+If the thickness of the saw blade used to cut the disks sizeofthespecimenasshowninFig. 3.Therollersshallbe
+into semi-circular specimens is greater than 0.05D, where placed on the bottom loading plate so that they can rotate
+D is the disk diameter, then the values of the measured and move apartslightlywhen the specimen is loaded, thus
+radius R0 and the measured notch length a0 should be permitting roller contact at supports offering no frictional
+corrected as shown in Fig. 2 (i.e. the corrected radius resistance.Asuitablespanlengthshouldbeselectedwithin
+R = R0 ? Dr and corrected notch length a = a0 ? Dr). the range of span (s) to diameter ratio (D), s/D of 0.5 B
+Note that the radius measurement shall be taken aligned s/D B 0.8. The parallel positioning of the two bottom
+with the notch direction. support rollers should be ensured. It may help to mark the
+Thespecimenshouldbestoredafterspecimenpreparation positionsofthetwobottomsupportrollersoneithersideof
+foranappropriateperiodoftimethatissufficienttoachieve the semi-circular faces of the specimen prior to its posi-
+the desired conditions (e.g. moisture content). The condi- tioning on the support rollers. These positions should be
+tions of storage, moisture adjustment or drying, as well as drawnsymmetricaltotheplaneofthenotch.Atoploading
+any macroscopically noticeable features of the specimen cylindricalrollerisattachedtothetoploadingplatesothat
+surfaces,shallbereportedwithfracturetoughnessresults. theloadapplicationoccurssymmetricallybetweenthetwo
+Thetensilestrengthofthematerialshouldbeknown(or bottom support rollers. A suitable recess made on the top
+measured) (ISRM 2007). loadingplatemayberequiredtoholdtherollerinposition.
+The diameter of the rollers should be chosen in relation
+to the specimen diameter. A ratio of 1:20 is recommended
+4 Experimental Setup (i.e. 10 mm diameter rollers are used for testing 200 mm
+diameter specimens). However, the minimum diameter of
+Thetestshouldbeperformedusingastandardcompressive the rollers used for testing specimens\100 mm diameter
+or universal test frame commonly available in most rock should be 5 mm.
+123
+
+
+===== PAGE 4 =====
+270 M.D.Kuruppuetal.
+positionsduringthetestisrecommendedinordertoverify
+that the load has increased continuously with increasing
+displacement until reaching the point of fracture as shown
+in Fig. 4 (Kataoka et al. 2010, 2011). It is appropriate to
+gather data at a rate of four data sets per second if digital
+data acquisition is used.
+The testing should be done at a constant displacement
+rate of not greater than 0.2 mm/min to avoid any dynamic
+effect (Backers and Stephansson 2012; Khan and
+Al-Shayea 2000). Data acquisition should begin prior to
+closing the gap between the specimen and the top loading
+roller and continue until the specimen fails completely.
+When the gap is closed and a small load is applied, the
+testmaybestoppedmomentarilytocheckthealignmentof
+support/loading rollers and that they are in touch with the
+specimen along the entire thickness of the specimen.
+After the test is completed, the two parts of the broken
+specimen should be kept for further observation of failure
+Fig.3 SCBspecimenloadingfixture mode.Theresultsshallbeconsideredinvalidiftheplaneof
+the cracked ligament deviates from the notch plane by
+Alignment ofthe notchplanewiththe loading direction more than 0.05D.
+should be carefully controlled. The number of specimens tested per sample should be
+The load frame should be equipped with a load cell determinedbypracticalconsiderations.Aminimumoffive
+havingaresolutionof0.01 kNorgreater.Alinearvariable specimens are recommended. All specimens of the sample
+displacement transducer (LVDT) set up between the top ought to be tested subjected to the same conditions.
+and bottom loading roller positions is the preferred
+arrangement for measuring the displacement. Crack open-
+ing displacement measurement by a clip gauge is also
+6 Calculations
+useful (Karfakis and Akram 1993). A successful test is
+usually associated with a monotonically increasing and
+Mode I fracture toughness K shall be determined using
+Ic
+continuous load–displacement graph. Moreover, the load
+the observed peak load P such that:
+max
+versus displacement behaviour reveals the degree of non- p
+ffiffiffiffiffiffi
+P pa
+linearity of the rock material. K ¼Y0 max ð1Þ
+Iftestingisrequiredtobeperformedatconditionsother Ic 2RB
+thantheambient,thenthespecimenmaybekeptinsidean where,
+environment chamber that will provide those conditions.
+For example, moisture content measured by water vapour
+Y0 ¼(cid:4)1:297þ9:516ðs=2RÞ(cid:4)ð0:47þ16:457ðs=2RÞÞb
+pressure may be set at a predetermined level and main- þ ð1:071þ34:401ðs=2RÞÞb2
+taineduntilreachingsaturationunderthatcondition(Obara
+ð2Þ
+et al. 2010). Temperature may be set at a predetermined
+level and maintained until the specimen is heated uni- andb = a/R.Equation(2)givesthenon-dimensionalstress
+formly(Funatsuetal.2004;KuruppuandSeto2001).They intensity factor Y0 derived using the finite element method
+may be controlled independently from the axial load while assuming plane-strain conditions. Further details
+application that would perform the three-point bend load- about the numerical analyses performed for deriving Eq.
+ing of the specimen. (2) can be found in the Appendix. Table 2 gives some of
+the values calculated for Y0. Equation (2) is valid for
+b C 0.2. However, a relatively deep notch is required for
+5 Testing Procedure the bending effect to produce a strong mode I stress field
+near the tip of the notch. Hence, a normalised length b in
+Theminimumdatarequiredduringtestingisthepeakload the range 0.4 B b B 0.6 is recommended to be used.
+P max andanyotherenvironmentalconditions,ifapplicable. The suggested range of s/2R is 0.5 B s/2R B 0.8. For
+However, a continuous measurement of the load and the testing strong materials, it is preferable to use a value
+displacement between the top and bottom loading roller approaching 0.8. However, this may not be practical for
+123
+
+
+===== PAGE 5 =====
+1000
+800
+600
+400
+200
+0
+0 0.05 0.1 0.15 0.2 0.25
+toughness test specimens. While it is up to the user to
+decidewhichcombinationofspecimensistobeemployed,
+one combination is to use the straight edge cracked round
+bar in bending (SECRBB), SCB and centrally cracked
+Brazilian disk (CCBD) specimens madewith their notches
+aligned to form divider, arrester and short transverse con-
+figurations, respectively. These specimens must be made
+with cores taken in the direction of bedding planes.
+specimens made of weak geomaterials in which case a
+value at the lower end of the range should be used. 7 Size Effects
+Someofthepreviouslypublishedsuggestedmethodsare
+meant to determine two levels of fracture toughness of Asgeomaterialstendtoformrelativelylargeprocesszones
+rock. Level I is based on the maximum failure load and prior to fracture, certain minimum specimen sizes need to
+level II further incorporates a nonlinearity correction to be satisfied to achieve the requirements for linear elastic
+take any non-linear material behaviour into account. fracture mechanics, according to which the concept of K
+Ic
+However, this suggested method only addresses level I isdefined.Theprocesszoneislargelyaffectedbythegrain
+fracture toughness. size of the material; those consisting of relatively small
+AsdescribedinSect.2theSCBspecimencanbeusedto grains have small size requirements and vice versa
+determine the fracture toughness of sedimentary rock in (Ouchterlony 1990; Kuruppu and Chong 2012; Bazant
+which major planes of anisotropy can be found. Those 1984).
+rocks mostly exhibit transversely isotropic properties. For Chong et al. (1987) suggested the following size
+complete characterization, specimens with their notches requirement for the SCB specimen:
+aligned in three mutually perpendicular directions should (cid:3)
+K
+(cid:4)2
+be tested (Fig. 5). One possibility is to use three sets of D(cid:5)2:0 Ic ð3Þ
+r
+SCB specimens having the notches oriented in each of the t
+arrester, divider and short transverse directions. However, where r is the tensile strength of the material. However,
+t
+it may be more practical to use a combination of fracture this may be a conservative estimate as the size
+N
+,daoL
+2500
+2000
+1500
+1000
+500
+0
+0 0.05 0.1 0.15 0.2 0.25
+Displacement, mm
+N
+,daoL
+2000
+1500
+1000
+500
+0
+0 0.05 0.1 0.15 0.2 0.25
+Displacement, mm
+N
+,daoL
+DeterminingtheModeIStaticFractureToughness 271
+Displacement, mm
+Kimachi sandstone Kumamoto andesite Africa granodiorite
+Fig.4 Typicalloadversusdisplacementplotsshowingthecriticalfracturepoint
+Table2 Non-dimensionalstressintensityfactorY0
+s/2R b=0.4 b=0.5 b=0.6
+0.5 2.905 3.679 4.819
+0.6 3.748 4.668 6.022
+0.7 4.592 5.657 7.224
+0.8 5.436 6.645 8.427
+Fig.5 Principalcrack
+orientationswithrespectto
+beddingplanes(lefttoright
+arrester,dividerand,short
+transverseconfigurations)
+123
+
+
+===== PAGE 6 =====
+272 M.D.Kuruppuetal.
+requirements applicable for chevron notched CB and SR of the specimens then the results of those specimens
+specimens are much lower (Ouchterlony 1989). No defin- will not be valid.
+itive size requirement can be given for SCB specimens. 11. The average value of mode I fracture toughness of
+Onewaytodeterminethesizerequirementforaparticular each sample disregarding any invalid results. State-
+material is by comparing K values deduced using a ment of any associated environmental conditions.
+Ic
+number of specimens of different diameters D. The
+smallest specimen diameter D , that generates K value
+min Ic Acknowledgments The authors thankfully acknowledge the guid-
+consistent with larger diameter specimens, will be the anceandencouragementgivenbyProf.ResatUlusay,Presidentofthe
+minimum size required to give a valid fracture toughness ISRM commissionontestingmethods,andother commissionmem-
+test. bersinordertodevelopthissuggestedmethod.
+Appendix: Details of Numerical Analysis Used
+8 Reporting of Results
+for Deriving Eq. (2)
+The report should include the following:
+The SCB specimens of different crack lengths were sim-
+1. Source of specimens as precisely as possible (e.g.
+ulatedandanalyzedusingeight-nodeplane-strainelements
+material, location, date and orientation).
+inthefiniteelementcodeAbaqusUnifiedFEA(2012).The
+2. Lithological description of the rock type including
+loading, the boundary conditions and a typical finite ele-
+grain size.
+ment mesh used for the simulations are shown in Fig. 6.
+3. Dimensions of the specimens. Any particular obser-
+Singular elements with nodes at quarter-point positions
+vations about macroscopic appearance of the speci-
+wereusedforthefirstringofelementsaroundthecracktip.
+men surface.
+In the circular partitions surrounding the crack tip where
+4. Ifapplicable,theorientationofthenotchwithrespect
+the contour integrals are calculated, the mesh was biased
+tothespecimenanisotropy(e.g.directionofbedding
+toward the crack tip. The stress intensity factors K were
+planes, etc.). I
+5. History and environment of test specimen storage extracted directly from ABAQUS which makes use of the
+(e.g. temperature, water vapour pressure). J-integral method to compute the stress intensity factors.
+6. Conditionsatthetimeoftest(e.g.temperature,water The numerical results showed that there was negligible
+vapour pressure). variation in the J-integral values calculated for successive
+7. Detailsofthetestequipmentandtestprocedureused, contours surrounding the crack tip.
+particularly if the method employed deviated from
+the suggested method and the reasons for such Table3 Numerical values of Y0, present results compared with
+deviation. thoseofTutluogluandKeles(2011)
+8. Record of all signals measured, loading rate and any b¼a=R s/2R Presentresults Tutluogluand
+other relevant parameters not included in this list. Keles(2011)
+9. The calculated value of fracture toughness of each
+0.3 0.5 2.495 2.538
+specimen.
+0.5 0.5 3.679 3.550
+10. Description of the broken specimens after testing. If
+0.67 0.5 5.835 6.209
+therearefracturesotherthanthenear-symmetricsplit
+Fig.6 Asamplemeshpattern
+usedforsimulatingtheSCB
+specimen
+123
+
+
+===== PAGE 7 =====
+DeterminingtheModeIStaticFractureToughness 273
+Fig.7 Thecurvesplotted
+basedonEqs.(2)and(A2)
+UsingafixedarbitraryloadP,thestressintensityfactor Having checked our finite element results by different
+K was determined for each set of b and s, and the non- mesh designs andelement numbers,we concluded that the
+I 2R
+dimensional stress intensity factor Y0 was calculated from observed discrepancy can be due to less accurate method
+usedbyLimetal.(1994)fordeterminingthestressintensity
+s 2RBK factors of the SCB specimen. The displacement/stress
+Y0ðb; Þ¼ p I ðA1Þ
+2R P ffi p ffiffi a ffiffiffi extrapolationmethodemployedbyLimetal.wasacommon
+technique in the 1990s for deriving stress intensity factors
+thenEq.(2)wasderivedbyfittingasecondorderpolynomial
+fromfiniteelementresults.But,latermoreaccuratemethods
+tothenumericalresultsobtainedforY0.TutluogluandKeles
+were proposed like the contour integral techniques (e.g.
+(2011)recentlyreportedlimitednumericalresultsforY0 in J-integral method). It is now well established that the
+theSCBspecimen.AsshowninTable 3,verygoodagree- numericalerrorsintheregionofhighstressgradientaround
+mentexistsbetweenthepresentresultsandthosereportedby thecracktipaffectstheJ-integralmethodmuchlessthanthe
+TutluogluandKeles(2011).Table 3canalsobeconsidered displacement/stressextrapolationtechnique.
+as validation for the finite element results obtained in
+this study, particularly for the ranges 0.4 B b B 0.6 and
+0.5 B s/2R B 0.8,assuggestedinSect.6. References
+It is noteworthy that a number of investigators have
+presented mode I stress intensity factors of the SCB AbaqusUnifiedFEA(2012)Dassaultsystems
+Aliha MRM, Sistaninia M, Smith DJ, Pavier MJ, Ayatollahi MR
+specimen (Chong et al. 1987; Lim et al. 1994; Basham
+(2012) Geometry effects and statistical analysis of mode I
+1989). For instance, Lim et al. (1994) extracted the stress fracture in Guiting limestone. Int J Rock Mech Min Sci
+intensity factors of the SCB specimen from finite element 51:128–135
+analysis and suggested a fifth order polynomial for Y0 as. Ayatollahi MR, Aliha MRM (2007) Wide range data for crack tip
+parameters in two disc-type specimens under mixed mode
+loading.ComputMaterSci38:660–670
+Y0 ¼ s (cid:5) 2:91þ54:39b(cid:4)391:4b2þ1210:6b3 Backers T, Stephansson O (2012) ISRM suggested method for the
+2R determination of mode II fracture toughness. Rock Mech Rock
+(cid:4)1650b4þ875:9b5(cid:6) ðA2Þ Engng45:1011–1022
+BashamKD(1989)Nonlinearfracturemechanicsusingsemi-circular
+Figure 7showsacomparisonbetweenthecurvesplotted specimens and tension softening behaviour. PhD dissertation,
+Department ofCivil Engineering, TheUniversity ofWyoming,
+basedonEqs.(2)and(A2)fordifferentvaluesofband s.
+2R USA
+Significant discrepancies can be seen between these two BazantZP(1984)Sizeeffectinbluntfracture:concrete,rock,metal.
+sets of results. JEngngMechDivASCE110:518–535
+123
+
+
+===== PAGE 8 =====
+274 M.D.Kuruppuetal.
+ChongKP,KuruppuMD(1984)Newspecimenforfracturetoughness LiuHW(1983)Onthefundamentalbasisoffracturemechanics.Eng
+determination of rock and other materials. Int J Fract 26:R59– FractMech17:425–438
+R62 MolenarAAA,ScarpasA,LiuX,ErkensSMJG(2002)Semi-circular
+Chong KP, Kuruppu MD, Kuszmaul JS (1987) Fracture toughness bending test; simple but useful? J Assoc Asph Paving Technol
+determinationoflayeredmaterials.EngFractMech28:43–54 71:794–815
+Funatsu T, Seto M, Shimada H, Matsui K, Kuruppu M (2004) ObaraY,SasakiK,MatusyamaT,YoshinagaT(2006)Influenceof
+Combinedeffectsofincreasingtemperatureandpressureonthe water vapour pressure of surrounding environment on fracture
+fracturetoughnessofclaybearingrocks.IntJRockMechMin toughnessofrock.In:ProceedingsofARMS2006,AsianRock
+Sci41:927–938 MechanicsSymposium,Singapore,7thchapter(onCD)
+ISRM (2007) The complete ISRM suggested methods for rock Obara Y, Sasaki K, Yoshinaga T (2007a) Estimation of fracture
+characterization,testingandmonitoring:1974–2006.In:Ulusay toughnessofrocksunderwatervapourpressurebysemi-circular
+R, Hudson JA (eds) Suggested methods prepared by the bend(SCB)test.JofMMIJ123:145–151
+commission on testing methods, International Society for Rock ObaraY,SasakiK,YoshinagaT(2007b)Influenceofwatervapour
+Mechanics,compilationarrangedbytheISRMTurkishNational pressureofsurrounding environmentonfracture toughnessand
+Group.KozanOfset,Ankara crack velocity of rocks. In: Proceedings of 11th congress of
+KarfakisMG,AkramM(1993)Effectsofchemicalsolutionsonrock ISRM,Vol1.Lisbon,pp51-54
+fracturing. Int J Rock Mech Min Sci Geomech Abstr ObaraY,YoshinagaT,HirataA(2009)FracturetoughnessinmodeI
+30(7):1253–1259 and II of rock under water vapour pressure. In: Vrkljan I (ed)
+Kataoka M, Obara Y, Yoshinaga T, Kuruppu M (2010) Fracture Proceedings of ISRM regional symposium EUROCK, Cavtat,
+toughnessofrockunderwatervapourpressure.In:Proceedings pp333–338
+oftheISRMInternationalSymposium onRockMechanicsand Obara Y, Kuruppu M, Kataoka M (2010) Determination of fracture
+6th Asian Rock Mechanics Symposium, New Delhi, Paper No. toughness of anisotropic rocks under water vapour pressure by
+12(onCD) semi-circular bend test. In: Topal E, Kuruppu MD (eds)
+Kataoka M, Obara Y, Kuruppu M (2011) Estimation of fracture Proceedings of mine planning and equipment selection, The
+toughnessofanisotropicrocksbySCBtestandvisualizationof Australasian Institute of Mining and Metallurgy, Victoria,
+fracture by means of X-ray CT. In: Qian Q, Zhou Y (eds) Australia,pp599–610
+Proceedings of the ISRM 12th International Congress on Rock Ouchterlony F (1989) Fracture toughness testing of rock with core
+Mechanics,Beijing,pp667–670 based specimens, the development of an ISRM standard. In:
+Khan K, Al-Shayea NA (2000) Effect of specimen geometry and Mihashi H, Takahashi H (eds) Fracture toughness and fracture
+testing method on mixed mode I–II fracture toughness of a energy. A. A. Balkema, Rotterdam, The Netherlands, pp 231–
+limestone rock from Saudi Arabia. Rock Mech Rock Engng 251
+33(3):179–206 Ouchterlony F (1990) Fracture toughness testing of rock with core
+KuruppuMD,ChongKP(2012)Fracturetoughnesstestingofbrittle basedspecimens.EngFractMech35:351–366
+materials using semi-circular bend (SCB) specimen. Eng Fract TutluogluL,KelesC(2011)ModeIfracturetoughnessdetermination
+Mech91:133–150 withstraightnotcheddiskbendingmethod.IntJRockMechMin
+KuruppuMD,SetoM(2001)Determinationoffracturetoughnessof Sci48:1248–1261
+rock under in situ conditions using semi-circular specimen. In: WhittakerBN,SinghRN,SunG(1992)Rockfracturemechanics—
+Proceedings of ICF10, 10th International Conference on Frac- principles, design and applications. Elsevier Sci Publisher,
+ture,Hawaii,pp651(abstractsvol) Amsterdam
+Lim IL, Johnston IW, Choi SK (1993) Stress intensity factors for Zhou YX,Xia K, LiXB, Li HB, Ma GW, Zhao J,Zhou ZL,Dai F
+semi-circular specimens under three-point bending. Eng Fract (2012)Suggestedmethodsfordeterminingthedynamicstrength
+Mech44(3):363–382 parametersandmode-Ifracturetoughnessofrockmaterials.IntJ
+LimIL,JohnstonIW,ChoiSK,BolandJN(1994)Fracturetestingof RockMechMinSci49:105–112
+a soft rock with semi-circular specimens under three-point
+loading,part1-modeI.IntJRockMechMinSci31:185–197
+123

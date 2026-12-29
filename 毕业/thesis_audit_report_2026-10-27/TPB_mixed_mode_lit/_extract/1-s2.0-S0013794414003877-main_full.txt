@@ -1,0 +1,865 @@
+
+
+===== PAGE 1 =====
+EngineeringFractureMechanics134(2015)286–303
+ContentslistsavailableatScienceDirect
+Engineering Fracture Mechanics
+journal homepage: www.elsevier.com/locate/engfracmech
+Three-dimensional numerical evaluation of the progressive
+fracture mechanism of cracked chevron notched semi-circular
+bend rock specimens
+M.D. Weia, F. Daia,⇑ , N.W. Xua, Y. Xua, K. Xiab
+aStateKeyLaboratoryofHydraulicsandMountainRiverEngineering,CollegeofWaterResourcesandHydropower,SichuanUniversity,Chengdu,Sichuan
+610065,China
+bDepartmentofCivilEngineering,UniversityofToronto,Toronto,ONM5S1A4,Canada
+a r t i c l e i n f o a b s t r a c t
+Articlehistory: Thecrackedchevronnotchedsemi-circularbending(CCNSCB)methodforMode-Ifracture
+Received31May2014 toughnessmeasurementhasadoptedthestraight-throughcrackpropagationassumption
+Receivedinrevisedform22November2014 butneverbeingfullyverified.Inthisstudy,three-dimensionalprogressivefracturepro-
+Accepted25November2014
+cessesofCCNSCBspecimensarenumericallyevaluatedforthefirsttimeconsideringdiffer-
+Availableonline3December2014
+entsupportingspansandheterogeneities.ResultsshowthatthecrackfrontoftheCCNSCB
+specimenisnotstraight-throughbutconsiderablycurved,whichinevitablyinduceserrors
+Keywords:
+forfracturetoughnessmeasurement;andthedamaged/fracturedzonecanbeprominently
+CCNSCB
+confinedinthechevronnotchedligamentforaCCNSCBspecimenwithalargesupporting
+Progressivefracture
+span.
+Chevronnotch
+Acousticemission (cid:2)2014ElsevierLtd.Allrightsreserved.
+Heterogeneity
+1.Introduction
+Rockfracturemechanicshasbeenwidelyadoptedinmanyengineeringapplicationsrelatedtorockbreakageorfailure
+such as rockbursts, rock mass slope stability, rock cutting, hydraulic fracturing, tunneling, underground excavation, oil
+exploration and deep burial of nuclear waste. As an intrinsic property of rocks to resist fracture, the fracture toughness
+is of great significance in the research of rock fracture mechanics. Among the three basic fracture modes (i.e. Mode-I,
+the tensile mode; Mode-II, the shear mode; Mode-III, the tear mode), Mode-I (opening mode) fracture is the most fre-
+quentlyencounteredfailuremodeofrocksagainstfracture;andthustheMode-Ifracturetoughnesshasbeenmostlystud-
+ied and an accurate determination of the Mode-I fracture toughness has attracted broad interests in rock fracture
+mechanics community.
+Myriadsofmethodswithvaryingsample configurations havebeenadoptedinrockfracture toughness measurements
+includingBraziliandisc(BD)method[1],notchedsemi-circularbend(NSCB)method[2]and[3],crackedchevronnotched
+semi-circularbend(CCNSCB)method[4–6],crackedstraightthroughBraziliandisc(CSTBD)method[7–11],crackedchevron
+notchedBraziliandisc(CCNBD)method[12–16],diametriccompression(DC)test[17],doubleedgecrackedBraziliandisc
+(DECBD)method[18],edgecracktriangulartest[19],flattenedBraziliandisc(FBD)method[20],hollowcentercrackeddisc
+(HCCD) method [21], holed-cracked flattened Brazilian disc (HCFBD) method [22], holed-flattened Brazilian disc (HFBD)
+method[23],modifiedring(MR)test[24],radialcrackedring[25]and[26],straightedgecrackedroundbarbend(SECRBB)
+⇑
+Correspondingauthor.Tel.:+862885406701.
+E-mailaddress:fengdai@scu.edu.cn(F.Dai).
+http://dx.doi.org/10.1016/j.engfracmech.2014.11.012
+0013-7944/(cid:2)2014ElsevierLtd.Allrightsreserved.
+
+
+===== PAGE 2 =====
+M.D.Weietal./EngineeringFractureMechanics134(2015)286–303 287
+Nomenclature
+a cracklength
+a initialcracklength
+0
+a finalcracklength
+1
+a criticalcracklength
+m
+AE acousticemissions
+B specimenthickness
+BD Braziliandisc
+CB chevronbending
+CCNBD crackedchevronnotchedBraziliandisc
+CCNSCB crackedchevronnotchedsemi-circularbend
+CSTBD crackedstraightthroughBraziliandisc
+D damagevariable
+DC diametriccompression
+DECBD doubleedgecrackedBraziliandisc
+E elasticmodulusofthedamagedelement
+E elasticmodulusoftheundamagedelement
+0
+f0;f0 compressiveandtensilefailurestrengthoftheelement,respectively
+c t
+FBD flattenedBraziliandisc
+HCCD hollowcentercrackeddisc
+HCFBD holed-crackedflattenedBraziliandisc
+HFBD holed-flattenedBraziliandiscmethod
+ISRM InternationalSocietyofRockMechanics
+k currentcalculationsteps
+K ModeIstressintensityfactor
+I
+K ModeIfracturetoughness
+IC
+m heterogeneityindex
+MR modifiedring
+N totalnumberofallelementsinthemodel
+n numberofdamagedelementsintheithstep
+i
+NSCB notchedsemi-circularbend
+P load
+P maximumload
+max
+R radiusofthedisc
+RFPA RockFailureProcessAnalysis
+RQD rockqualitydesignation
+R radiusofrotarysaw
+s
+S spanofthetwosupportrollers
+SECRBB straightedgecrackedroundbarbend
+SHPB splitHopkinsonpressurebar
+SIF stressintensityfactor
+SNDB straightnotcheddiskbending
+SR shortrod
+W(x) Weibulldistribution
+Y⁄ dimensionlessstressintensityfactor
+Y(cid:2) minimumdimensionlessstressintensityfactor
+min
+a dimensionlessinitialcracklength
+0
+a dimensionlessfinalcracklength
+1
+a dimensionlessthickness
+B
+a dimensionlesscriticalcracklength
+m
+a dimensionlessradiusofrotarysaw
+s
+b theratioofspantodiameter
+r0;r0 majorandminorprincipalstress,respectively
+1 3
+r ,r uniaxialcompressiveandtensilestrength,respectively
+c0 t0
+r ,r elementalresidualcompressiveandtensilestrength,respectively
+rc rt
+e strain
+(cid:2)e equivalentstrain
+e thresholdstrainattheelasticlimit
+t0
+e ultimatetensilestrain
+ut
+k residualstrengthcoefficient
+u0 angleoffriction
+
+
+===== PAGE 3 =====
+288 M.D.Weietal./EngineeringFractureMechanics134(2015)286–303
+method[27]andstraightnotcheddiskbending(SNDB)method[28].Atpresent,therearenostandardmethodsofmeasuring
+Mode-Ifracturetoughnessofrocks;onlyfoursuggestedmethodsareproposedbyInternationalSocietyofRockMechanics
+(ISRM),namelychevronbending(CB)methodandshortrod(SR)method[29],CCNBDmethod[13]andNSCBmethod[30]
+and[31].ItisnotedthatallthesedocumentedmethodsonMode-Ifracturetoughnessmeasurementscanbecategorizedinto
+twogroups(groupIandgroupII).IngroupI,testingsamplesarefabricatedwithasharpnotch,whichisthecriticalcrackto
+determinethefracturetoughnessbyvirtueofthefailureload.TheISRMsuggestedNSCBmethod[30]and[31]belongsto
+thisgroup.WhileallsamplesingroupIIfeatureachevronnotch.Thecrackinginitiatesandgrowsfirstinastableandthen
+unstablemannerastheloadisapplied;thecriticalcrackoccurssomewhereinthemiddleofthechevronnotchligament.The
+ISRMsuggestedCBmethodandSRmethod[29]andCCNBDmethod[13]fallintothisgroupII.
+The cracked chevron notched semi-circular bending (CCNSCB) method, originally initiated by Kuruppu [4] and later
+developed by Dai et al. [5], appears to have retained the merits of the ISRM suggested CCNBD method [13] and the
+ISRM suggested NSCB method [30] and [31] such as larger number of core specimens can be prepared by halving
+the cores, simple specimen installation and loading fixture, adaptation of high strain rates, easier sample preparation,
+andavailabilityofpureormixedmode(Mode-IandMode-II)fracturestudiesofrockmaterials.Inaddition,thisCCNSCB
+method overcomes major weaknesses of the CCNBD method [13] and the NSCB method [30,31]. The CCNSCB sample
+geometry can be essentially considered as half CCNBD and it inherently avoids the symmetrical fracture propagation
+assumptionoftheCCNBDmethod;andthesaw-cutchevronnotchavoidsthefabricationofasharpcrackforNSCBsam-
+ples.Moreover,in themeasurementofdynamicrockfractureparameters,thehalfCCNBDsamplegeometry(halfdisc)is
+especially favored with the shortened length than CCNBD sample (full disc), because a shorter sample facilitates the
+dynamicforce balancein the sample, which is the prerequisiteto employ the classic quasi-static data reduction method
+in SHPB test [30]. Indeed, the availabilities and advantages of CCNSCB method in dynamic tests are confirmed by Dai
+et al. [5].
+GivenitsmeritsonbothstaticanddynamicMode-Ifracturetoughnessmeasurements,theCCNSCBmethodcanbeagood
+candidateformoreaccuratelydeterminingtoughnessvalues,andthusitischosentobeanalyzedinthisresearch.Itisnoted
+thatforallchevronnotchedfracturesamplesinvolvingboththeCCNSCBandCCNBDmethods,theassumedprogressivefrac-
+turemechanismhasrarelybeenfullyassessed;butthisassumptioniscrucialtodeterminetheexactlocationandfracture
+shapeofthecriticalcracklengthusingwhichthefracturetoughnesscanbeaccuratelymeasured.Inthisstudy,anumerical
+codeRFPA3DisadoptedtosystematicallyandrealisticallysimulatetheprogressivefractureoftheCCNSCBspecimencon-
+sidering the rock heterogeneity [32]; the acoustic emissions (AE) associated with microcracking are numerically demon-
+strated as well. This paper is organized as follows. In Section 2, the testing principle and postulation of CCNSCB method
+areintroduced.TheRFPA3DcodeandthemodelsetuparedescribedinSection3.InSection4,numericalsimulationofpro-
+gressivefracturesofCCNSCBspecimenswithdifferentheterogeneityindexesanddifferentsupportingspansarepresentedin
+detail;thisisfollowedbyacomprehensivediscussiononthefailuremechanismsinSection5.Theresultsaresummarizedin
+Section6.
+2.TheprincipleandpostulationofCCNSCBmethod
+Fig.1showsthegeometricdetailsofCCNSCBspecimen,whichcanbefabricatedfromaCCNBDspecimenbyadiametrical
+cut. All the restrictions and geometrical relationships for CCNBD [13] are assumed to be applicable to CCNSCB. P is the
+appliedloadduringthetest.BandRarethethicknessandradiusofthespecimenrespectively.Sisdefinedasthespanof
+thetwosupportrollersandbistheratioofSto2Rinthispaper.aisthecracklength.a (=a /R),a (=a /R)anda (=a/R)
+0 0 1 1 m
+are the dimensionless initial, final and critical crack length, respectively. a is equal to R (radius of rotary saw) divided
+s s
+by R. a (=B/R) is the dimensionless thickness. In order to have extensive and valid tests, the dimensions a and a of a
+B 1 B
+specimenshouldsatisfythefollowingrestrictions[13]:
+P B
+R
+a
+1
+R Rs b a
+a a
+0
+S
+Fig.1. SchematicoftheCCNSCBsamplegeometry.
+
+
+===== PAGE 4 =====
+M.D.Weietal./EngineeringFractureMechanics134(2015)286–303 289
+8a P0:4
+>>>>>>>><
+a
+a
+1
+1
+6
+P
+0
+a
+:8
+=2
+1 B ð1Þ
+>>>>>>>>: a
+a
+a
+B
+B
+P
+6
+P
+1
+0
+1
+:
+:
+:
+0
+4
+1
+4
+4
+729(cid:3)a1:6666
+B 1
+SimilartothecalculationmethodsuggestedbyISRMforCCNBDspecimen[13],thestressintensityfactor(SIF)ofacrack(in
+CCNSCBwithacertainspantodiameterratiob)atlengthacanbedeterminedby:
+P
+K I ¼ p ffiffiffi Y(cid:2) ð2Þ
+B R
+For determining the Mode-I fracture toughness, the minimum dimensionless SIF, denoted as Y(cid:2) , is the most important
+min
+valueforthespecimen.Itcorrespondstothefailureloadrecordedduringtesting.Then,thefracturetoughnesscanbecal-
+culatedas:
+(cid:3) P (cid:4)
+Y(cid:2)¼K
+I
+= p
+ffiffiffi
+ð3Þ
+B R
+P
+K IC ¼ B pma ffi R x ffiffi Y(cid:2) min ð4Þ
+whereK istheMode-ISIFofthesample;Y⁄isthedimensionlessstressintensityfactor;K istheMode-Ifracturetoughness
+I IC
+ofrockmaterial;P istherecordedmaximumloadatfailureandY(cid:2) isthecriticaldimensionlessstressintensityfactorof
+max min
+thesemi-circularspecimen.
+ThetestingprincipleoftheCCNSCBmethodassumesthat,cracksinitiatefromthetipofthejagnotch,andthengrow
+towardthetoploadingplatewithperfectstraight-throughcrackfronts.Additionally,cracksalwayspropagatealongcenter
+ofthenotchwidthh,asillustratedinFig.2.Duringthethewholeprocessofthisdiametrical-compressiontestontheCCNSCB
+sample,thevariationofY(cid:2) asthecrackpropagatesisschematicallyshowninFig.2e.Thevaluefeaturesatransitionfrom
+decreasingtrendtoincreasingtrendwithincreasingcracklength.TheA,BandCinbothFig.2dandecorrespondtothree
+progressivefractureprocessesshowninFig.2a–c,respectively.Theoretically,thefracturetoughnessvaluecanbemeasured
+usingEq.(2)atanyloadingorunloadingstage(e.g.,pointAorCinFig.2e),aslongastherecordedforceatgivenstageand
+correspondingdimensionlessSIFofthefracturecanbeobtained.However,althoughtheloadcanberecordedfromexper-
+iments,itisimpossibletodeterminethecorrespondingcracklengthandY(cid:2) simultaneously.
+Fortunately,whentheloadingforcePreachesitsmaximumvalueofP (pointBinFig.2d),thedimensionlessSIFY(cid:2)
+max
+shouldmeetitsminimumofY(cid:2) (pointBinFig.2e),i.e.thecriticaldimensionlessSIF.Atthismoment,thedimensionless
+min
+fracturelengthaisthecriticalvaluea .Thus,thefracturetoughnesscanbecalculatedviaEq.(4)usingtherecordedpeak
+m
+force P and the calibrated minimum dimensionless SIF Y(cid:2) determined numerically before the experiments are
+max min
+performed.
+3.BriefdescriptionofRFPA3Dandmodelsetup
+3.1.TheRFPA3Dcode
+TheRFPA3D(RockFailureProcessAnalysis-3D)codeisdevelopedbyTangetal.[33]basedonfiniteelementmethod.To
+simulate the progressive process, failure induced stress redistribution, seismic events, and initial random distribution of
+micro features are considered in the deformation of an elastic material. To take the mesoscopic properties of rocks into
+account,theelementalmechanicalparameters(e.g.,theelasticmodulusanduniaxialcompressivestrength)aredescribed
+tofollowacertainstatisticaldistributionsuchastheWeibulldistribution[34]:
+m(cid:3)x(cid:4)m(cid:4)1 (cid:5) (cid:3)x(cid:4)m(cid:6)
+WðxÞ¼ exp (cid:4) ð5Þ
+x x x
+0 0 0
+wherexisamechanicalpropertysuchasthestrengthofelements,x isthemeanvalueofthecorrespondingmechanical
+0
+parameter, and m determines the shape of the distribution function and it can be deemed as the heterogeneity index of
+materials.AccordingtotheWeibulldistribution,withalargerm,elementalmechanicalpropertiesgetclosertothemean
+values;thisdepictsamorehomogeneousrockspecimen(seeFig.3),andviceversa[35].
+Inthiscode,eachelementissupposedtobeisotropic,linearelastic,anddamage-freebeforeitfails.Asanelementdam-
+ages,itselasticmodulusdegradesgraduallyasdamagedevelopsaccordingtotherelation[36,37]:
+E¼ð1(cid:4)DÞE ð6Þ
+0
+
+
+===== PAGE 5 =====
+∆a
+∆a
+∆a
+h h h
+whereE andErepresenttheelasticmodulusoftheundamagedanddamagedelement,respectively.Ddenotesthedamage
+0
+variable.Tensilefailureinanelementoccurswhentheminimumprincipalstressreachestheuniaxialtensilestrength,as
+describedby:
+ecroF
+P
+B max
+Y*
+min
+C
+A A
+C
+B
+Time α(a/R)
+*Y
+290 M.D.Weietal./EngineeringFractureMechanics134(2015)286–303
+Fig.2. Schematicsoftheidealpostulationofthechevronnotchedsampleaboutfractureinitiationandgrowth.
+m=1.1 m=2 m=10
+Fig.3. ExamplesofrockmodelsinRFPA3Dwithdifferentheterogeneity.
+
+
+===== PAGE 6 =====
+M.D.Weietal./EngineeringFractureMechanics134(2015)286–303 291
+r0 6(cid:4)f0 ð7Þ
+3 t
+wherer0 istheminorprincipalstress.f0 isthetensilefailurestrengthoftheelement.ThedamagevariableDcanthusbe
+3 t
+summarizedasfollows:
+80; e<e
+>< t0
+D¼ >: 1 1; (cid:4) e r E r 0 t; e t e 0 > 6 e e6e ut ð8Þ
+ut
+wherer istheelementalresidualtensilestrength,andr =kr .kandr aretheresidualstrengthcoefficientanduniaxial
+rt rt t0 t0
+tensilestrength,respectively.e isthethresholdstrainattheelasticlimit,e istheultimatetensilestrainwhentheelement
+t0 ut
+iscompletelydamaged,andeisthestrain.Tojudgethesheardamageofanelement,theMohr–Coulombfailurecriterionis
+employed:
+1þsinu0
+r0 (cid:4)r0 Pf0 ð9Þ
+1 31(cid:4)sinu0 c
+wherer0 isthemajorprincipalstress,/0istheangleoffriction,andf0 isthecompressivefailurestrengthoftheelement.The
+1 c
+correspondingdamagevariableDcanbedeterminedas:
+( 0; e <e
+1 c0
+D¼
+1(cid:4) e r 1 r E c 0 ; e 1 Pe c0
+ð10Þ
+wherer istheresidualcompressivestrength,r =kr andr istheuniaxialcompressivestrengthande isthethreshold
+rc rc c0 c0 t0
+strainwhilesheardamageoccurs.Althoughonlyuniaxialtensileandcompressivedamageareintroducedabove,theconsti-
+tutivelawfortheelementsubjectedtomulti-axialstresscanalsobeobtainedbyreplacingthestraininEqs.(7)and(9)with
+theequivalentstrain,definedas:
+qffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffi
+e¼ he i2þhe i2þhe i2 ð11Þ
+1 2 3
+where,
+(cid:7)e ðe 60;i¼1;2;3Þ
+hei¼ i i ð12Þ
+i 0 ðe >0;i¼1;2;3Þ
+i
+Anelementreleasesitsstoredelasticenergyaslongasitfailsordamages,thustheelementcanberegardedasanAE
+source[36].Byrecordingthenumberofdamagedelementsandtheassociatedquantityofreleasedenergy,RFPA3Dcansim-
+ulateAEeventsincludingtheAEoccurrencerate,magnitudeandlocation.TheaccumulativedamageDcanthusbeexpressed
+as:
+1Xk
+D¼ n ð13Þ
+N i
+i¼1
+wherekisthecurrentcalculationstepandn referstothenumberofdamagedelementsintheithstep.Nisthetotalnumber
+i
+ofelementsinatypicalmodel[37].
+Comparedwithothernumericalmethods,theRFPA3Dcodehastwodistinctivefeatures:(1)byintroducingthehetero-
+geneityofmaterialpropertiesintoelements,itcansimulatenon-lineardeformationofquasi-brittlebehaviorswithanideal
+brittleconstitutivelawatthelocalscale;(2)byintroducingreductionsofmechanicalparametersaselementfails,itcansim-
+ulatestrain-softeningandnon-continuummechanicsproblemswithcontinuummethods.Therobustnessofthecodeinsim-
+ulatingrockfailureandfracturehasbeenevaluatedbyvariousstudies,includingthefailuremechanismofrocksunderstatic
+tension/compressionloads[36,38],theresearchofthreedimensionalfractureinitiationandgrowth[35,37],andengineering
+applicationsinvolvingrockslopestabilityanalysis[39,40].
+3.2.Modelsetup
+SeveralCCNSCBspecimenconfigurationsaresimulated.Toillustratetheprogressivefracturemechanismunderdifferent
+configurations,astandardCCNSCBsample(denotedasS)withthesamesamplegeometryastheISRMsuggestedCCNBD
+I
+specimen[13]isdemonstratedthroughoutthisstudy.TocomparethefracturemechanismbetweentheCCNSCBandCCNBD
+method[42],specimenS ,whichhasamoreslendernotchligamentthanS,isalsosimulated.Thedimensionparametersof
+II I
+S andS aretabulatedinTable1,bothofwhichsatisfythedimensionalrequirementofchevronnotchedsamplesdescribed
+I II
+inEq.(1).
+The two CCNSCB samples S and S are meshed with 592166 and 613324 elements, respectively. A typical numerical
+I II
+modelcomposedofhexahedralelementsisshowninFig.4.Mechanicalparametersofthesimulatedmarblearetakenfrom
+testsonmarblesamples.Young’smodulusis16.5GPa;Poisson’sratiois0.25;uniaxialtensileandcompressivestrengthsare
+9MPa and 93MPa, respectively. The loading platen and support rollers are rigid. In this numerical study, displacement
+
+
+===== PAGE 7 =====
+292 M.D.Weietal./EngineeringFractureMechanics134(2015)286–303
+Table1
+DimensionparametersoftheCCNSCBspecimenSIandSII.
+Parameters(mm) Standardspecimen(SI) SII
+R 40 40
+B 32 B/R=0.8 32 B/R=0.8
+RS 27.732 RS/R=0.6933 32 RS/R=0.8
+a1 26 a1/R=0.65 28 a1/R=0.7
+a0 10.55 a0/R=0.2637 5.68 a0/R=0.142
+Displacement control
+Fig.4. ThenumericalmodelforCCNSCBsampleSI.
+loadingwithanincrementof0.001mmperstepisappliedverticallytothetoploadingplatewhilethesupportrollersare
+fixed.Alowdisplacementincrementfacilitatesastablecrackgrowthinphysicalexperiments.
+4.Numericalresults
+4.1.ProgressivefractureoftheCCNSCBsample
+Fig.5ashowstheminimumprincipalstressfieldofthediametriccutplanethroughthenotchtipofthestandardCCNSCB
+sampleS withb=0.8(ratioofthespantodiameter)andm=10(heterogeneityindex).Notethatthenumericalmodelhereis
+I
+ratherhomogeneousduetoarelativelylargevalueofm.Thefractureprocessesatsixtypicalloadingstages(Fig.5b)show
+thatthemaincrackinitiatesfromthenotchtipduetothehighstressconcentrationandthengrowsalongthenotchliga-
+ment.TheassociatedAEdistributionsinsimulatingthefractureofthesampleS inthediametriccutplanethroughthenotch
+I
+tipandinthesemi-circularfaceofthesampleareillustratedinFigs.6and7,respectively.TheblueandredcirclesofAE
+distributiondenotethetensileandshearfailureoftheelementsrespectively.ItisevidentthattherepresentingAEcircles
+(Figs.6and7)areinblue,whichrevealsthatthefractureoftheCCNSCBspecimenisinducedbytension,consistentwith
+themeasurementtheoryofMode-Ifracturetoughness.
+BothFigs.5and6showclearlytheprogressivecrackingmechanismduringthesixtypicalloadingstages(i.e.20%peak
+force,40%peakforce,60%peakforce,80%peakforce,100%peakforceandpost-50%peakforce).AtstageI(20%peakforce),
+nofractureoccursatall.AtstageII(40%peakforce),visiblecracksareseentoappear.ThroughstageIII(60%peakforce)to
+stageV(100%peakforce),thefracturefurtherdevelopsnotonlyfromthenotchtipbutalsofromtwochevronedges,forming
+awingcracksurface.Asthecrackgrowswithinthechevronnotchedligament,thecrackfrontisobservedtobeconsiderably
+curvedandnotstraightatall.AtthepostfailurestageVI(post50%peakforce),thefracturehassurpassedthewholenotch
+ligamentinastraight-throughmanner,propagatingfurthertowardthetoploadingplate.
+SpecialattentionsshouldbepaidtothefracturedCCNSCBsampleatthecriticalstage(i.e.,100%peakforce),sinceitpro-
+videsthenecessaryinformation(i.e.,dimensionlesscracklengthandtheshapeofcrackfront)tocalibratethecriticalSIF
+giveninEq.(2).Indeed,thecrackfrontatthecriticalstageisconsiderablycurved,whichmarkedlyviolatesthestraight-
+throughcrackassumptionbyOuchterlony[41]forallchevronnotchedsamplesforfracturetoughnessmeasurements.
+AcomparisonoftheminimumprincipalstressdistributionsandAEdistributionsbetweenS andS isdisplayedinFig.8
+I II
+astherecordedforcesreachthepeak.TheprogressivefractureofS issimilartothatofS butaslightlymorecurvedcrack
+II I
+frontcanbeobservedforS thanthatforS.
+II I
+
+
+===== PAGE 8 =====
+M.D.Weietal./EngineeringFractureMechanics134(2015)286–303 293
+(a)
+20%peakforce 40% peak force 60%peakforce
+80% peak force 100% peak force post 50% peak force
+(b)
+Fig.5. (a)Positionoftheselectedcrosssectionand(b)theminimumprincipalstressdistributionduringthewholefractureprocess.
+4.2.ProgressivefractureofCCNSCBspecimenswithdifferentb
+Figs. 9 and 10 show the numerically simulated force–displacement curve and associated accumulative AE counts-dis-
+placementcurveofthestandardCCNSCBsamplewiththesameheterogeneityindex(m=10)butdifferentspans(b=0.8,
+0.5, 0.3). At initial stages, the force–displacement curves are nearly straight. When the force approaches the peak value,
+thecorrespondingaccumulativeAEcountsquicklyincrease.Afterthepeak,theforceisquicklyreleased,butthecracksprop-
+agatefurtherinanunstablemannerandtheassociatedAEactivityincreasemoresharply.Theincreasingandthendecreas-
+ing nature of the loading force corresponds to the stable-unstable fracture transition point of the CCNSCB specimen test
+records according to the measurement principles described in Fig. 2. Comparing the three curves in Figs. 9 and 10, with
+decreasingb,wecanfind:
+(1) Therecordedforceincreasesmorequicklyatthelinearstages.
+(2) Thepeakvalueishigherintheforce–displacementcurve.
+
+
+===== PAGE 9 =====
+294 M.D.Weietal./EngineeringFractureMechanics134(2015)286–303
+20%peakforce 40% peak force 60%peakforce
+80% peak force 100% peak force post 50% peak force
+Fig.6. TheAEactivitiesinsampleSIduringthewholefractureprocess.
+(3) TheAEeventsincreasesharplyduringthestable-unstablefracturetransitionandtheaccumulatedAEeventsfurther
+increaseafterattainingthepeakload.
+Fig.11showsthemaximumprincipalstressdistributionoftheaforementioneddiametriccutplaneandAEdistributions
+ofCCNSCBspecimenS underthreedifferentsupportingspans.Takingthedashedlinesasreferences,itisevidentthatthe
+I
+criticalcracklengtha increasesasbdecreases.Surprisingly,incaseofb=0.3,thecrackfrontofthecriticalcrackexceeds
+m
+therootofthenotchligament.Forchevronnotchedsamplesfeaturingthestable–unstablefracturepropagation,thecritical
+cracklengthisexpectedtooccursomewhereinthemiddleofthechevronnotchedligamentaccordingtothemeasuring
+principlesillustratedinFig.2.
+TheprojectionofAEeventsalongtheinitialnotchfrontisillustratedinFig.12.Atthisstage,thespecimenfailscom-
+pletely. It is evident that for the case of b=0.8 the AE activities are restricted extremely in the ligament; for b=0.5, the
+AEactivitiessomehowdeviatefromtheligament;andforb=0.3,AEeventsremarkablyappeartospreadoutsidetheliga-
+ment.ThisexplainswhythecumulativenumberofAEisgreaterforasmallerb,asshowninFig.10.Therealfracturesdiverge
+fromtheidealsituationsatdifferentextentsforCCNSCBspecimenswithdifferentloadingspans;andthemaincrackprop-
+agationisfinelyrestrictedinthenotchligamentforarelativelylargerspanbetweenthetwosupportingrollers(e.g.,b=0.8).
+ThesamecircumstanceofdeviatingdamagesoutsidethenotchligamentoccursfortheprogressivefractureofCCNBD
+specimen[42].Fig.13showsthestressfieldandAEprojectionsalongtheinitialnotchfrontofCCNBDspecimen.Herein,
+mis10andotherdimensionsareidenticaltothoseofCCNSCBsampleS.Comparedwiththecaseofb=0.3forCCNSCBspec-
+I
+imeninFig.12,AEactivitiesoftheCCNBDspecimenaresimilar.AEeventsinbothspecimensdeviatesubstantiallyfromtheir
+notchligamentsandthisindicatestheirpracticalfracturesdeviatefromtheidealcase.Overall,therealfractureofCCNSCB
+withasmallspantodiameterratio(e.g.,b=0.3)issimilartothatofCCNBD,bothofwhichdiffersignificantlyfromtheideal
+fracturepropagation(Fig.2).
+4.3.FracturesofCCNSCBspecimenswithdifferentheterogeneityindexm
+Thenumericallysimulatedforce–displacementcurveandtheassociatedaccumulativeAEcounts-displacementcurveof
+thestandardCCNSCBsamplewiththesamespan(b=0.8)butdifferentheterogeneityindex(m=1.1,2,5,10)areillustrated
+
+
+===== PAGE 10 =====
+M.D.Weietal./EngineeringFractureMechanics134(2015)286–303 295
+20% peak force 40% peak force
+60% peak force 80% peak force
+100% peak force post 50% peak force
+Fig.7. AEprojectionsofSIalongtheirdisc-rotatingaxisduringthewholefractureprocess.
+S
+I
+S
+Fig.8. AcomparisonoftheminimumprincipalstressdistributionsandAEdistributionsbetweenSIandSII.
+
+
+===== PAGE 11 =====
+4000
+3500
+3000
+2500
+2000
+1500
+1000
+500
+0
+0.00 0.01 0.02 0.03 0.04 0.05
+inFigs.14and15respectively.Inthecasesofm=10,5and2,theforce–displacementcurvesaresimilartothoseinFig.9.For
+m=1.1,theforce–displacementcurvehasagentlerpost-peakbehavior,consistentwiththatreportedbyTangetal.[33].In
+thiscase,theAEcountsmostlyincreaseastheloadincreases.Figs.14and15alsoshowthattherecordedforce–displace-
+mentrelationshipandthepeakforceheavilydependonheterogeneity.Themorehomogeneousasampleis,themoresig-
+nificant the linearly elastic behavior that the sample shows; and the higher the peak force that is attained. In addition,
+fracture characteristics also depend on heterogeneity. For more heterogeneous sample, AE events increase more rapidly
+atinitialloadingstageandtheaccumulativeAEactivitiesaregreaterafterthefinalfailureofthespecimen.Formorehomo-
+geneousrocks,theaccumulatedAEcountsincreasequiterapidlybeyondthepeakforce.Alsonotethatthereisnegligible
+differencebetweencurvesofheterogeneityshowninFig.14whenmP5,andtheAEcurves(Fig.15)arealmostthesame
+inthecasesofm=5andm=10.
+Fig.16showstheminimumprincipalstressdistributionofthecentralcross-sectionthroughthenotchtipfortheCCNSCB
+samplewithm=1.1.Forthissevereheterogeneouscase,inthelocalscale,individualmicrocracksmaynotinitiatefromthe
+notchtip,butscatterinthewholesample.Intheglobalscale,themacrofractureformsinthevicinityofthenotchtipand
+notchligamentandthenpropagatesupwardtothetoploadingpoint.Itisobservedthatthecracking/fracturingseriously
+deviates from the ideal route in a discontinuous manner; and more micro-fractures appear compared to the cases with
+greaterhomogeneity.Fig.17showstheminimumprincipalstressdistributionoftheaforementioneddiametriccuttingplane
+atthepeakforcestageforthefourcaseswithdifferentheterogeneities,visuallyindicatingthesignificantimpactofheter-
+ogeneity.Obviously,inamoreheterogeneousspecimen,thestressdistributionismorecomplicated;andthecrackfrontis
+rougherandmorediscontinuouslycurved.TheactualfracturingofaheterogeneousCCNCSBspecimenisdistinctlydifferent
+fromtheidealassumption.
+Thelocalfailurecanfirstoccurinaregionwitheitherhighstressconcentrationorwithlowerassignedstrength.Ina
+very homogeneous CCNSCB specimen, the notch tip generates severe stress concentration due to the particular chevron
+notched sample configuration, thus initiating the crack and then it grows along the prescribed fracture route of the lig-
+ament.Notethat,therearenomicro-fracturesintheremainingpartsofthespecimen.Butinaheterogeneousspecimen,
+micro fractures first occur in the parts where stress intensity might not be the highest. The reason is that due to het-
+erogeneity, more elements are endowed with lower strength; these elements fail first under certain loads leading to
+increasing AE numbers.
+)N(
+ecroF
+β=0.8
+β=0.5
+β=0.3
+Displacement (mm)
+Fig.9. Thenumericallysimulatedforce–displacementcurvesoftheCCNSCBspecimenswithdifferentb.
+20000
+18000
+16000
+14000
+12000
+10000
+8000
+6000
+4000
+2000
+0
+0.00 0.01 0.02 0.03 0.04 0.05
+Displacement(mm)
+stnuoc
+EA
+evitalumuccA
+296 M.D.Weietal./EngineeringFractureMechanics134(2015)286–303
+β=0.8
+β=0.5
+β=0.3
+Fig.10. SimulatedaccumulativeAEcounts-displacementcurvesoftheCCNSCBspecimenswithdifferentb.
+
+
+===== PAGE 12 =====
+M.D.Weietal./EngineeringFractureMechanics134(2015)286–303 297
+β=0.8 β=0.5 β=0.3
+(a)
+β=0.8 β=0.5 β=0.3
+(b)
+Fig.11. (a)Maximumprincipalstressfieldsand(b)AEactivitiesofCCNSCBspecimenswithdifferentb.
+5.Discussions
+Forchevronnotchedsamples,themeasurementofMode-Ifracturetoughnessusuallyneedsthecriticaldimensionless
+stressintensityfactor,whichiscommonlycalibratedbyanalyticornumericalmeans.Accordingtothemeasuringprinciple,
+theCCNSCBspecimenisassumedtofracturewithanidealstraightcrackfront[41],atypicaltwo-dimensionalproblemin
+fracturemechanics.Actually,themainfractureinitiatesnotonlyfromthenotchtipbutalsofrombothsidesofthenotch
+duetolocalstressconcentration.ForeitherCCNSCBsampleS orS ,nomattertherockspecimenishomogeneousornot,
+I II
+thecrackfrontneverfollowsthestraightthroughcrackassumption[41],butratherparabolic.Further,forthesamplewith
+amoreslenderchevronnotch(S ),thecurvatureofcrackfrontismoreseverethanthatforS,asshowninFig.18.Thatfigure
+II I
+alsoillustratestherealcrackfront(inred)ofS andS (m=10,b=0.8)atthreetypicalstagesduringtheprogressivefractures
+I II
+ofCCNSCBtests,namelythestageswith90%peakforce,100%peakforceandpost90%peakforce.Thetheoreticalcritical
+cracklength(a )ismarkedwiththebluedashedline,calibratedviafiniteelementmethodadoptingthestraight-through
+m
+crackassumption[13,41,43];thedifferencebetweentheidealcriticalcrackfrontandtherealoneisobvious.Atthecritical
+stage,thebluedashedlinesarebelowthelowestpointsoftheredcurves,whichdenotethattheequivalentcriticalcrack
+length in the realistic fracture should be greater than that calibrated in the ideal situations. In other words, the critical
+dimensionless cracklength(a ), the minimalstress intensityfactor(Y(cid:2) ) as well as theMode-I fracture toughness (K )
+m min IC
+determinedwithcurrentstraight-throughcrackpropagationassumptionareunderestimated.Thisexplainswhythemea-
+suredvaluesoffracturetoughnessviachevronnotchedmethodsaregenerallysmallerthanthosefromothercomparable
+methodsinacertaindegree[42,44–46].Conventionally,forsamplesS andS ,whileb=0.8,a arecalibratedas0.48and
+I II m
+0.41;andY(cid:2) are7.951and8.044respectively,basedonthestraight-throughcrackassumption.Amoreaccuratecalibration
+min
+ofa andY(cid:2) fortestingfracturetoughnessvaluesshouldemploythecrackfrontatcurvyshape,whichfollowsamore
+m min
+objectivethree-dimensionalfractureresponseofthechevronnotchedsamples;andthesewillbestudiedinfutureresearch.
+
+
+===== PAGE 13 =====
+298 M.D.Weietal./EngineeringFractureMechanics134(2015)286–303
+β=0.8
+β=0.5
+β=0.3
+Fig.12. AEprojectionsoftheCCNSCBspecimenswithdifferentbalongtheinitialnotchfront.
+100% peak force 100% peak force post 50% peak force
+Fig.13. ThemaximumprincipalstressfieldandAEprojectionsoftheCCNBDspecimen.
+Available numerical methods for chevron notched samples usually simplify the crack growth into a two-dimensional
+problem. Cracks are assumed to initiate from tips of the jag notches and grow along half of the notch width. However,
+duetoarelativelycomplexconfigurationandrealisticfractureprocessofchevronnotchedsamples,thatproblemistypically
+three-dimensionalinfracturemechanics.Numericalresultsindicatethatthefailuremodeofthechevronnotchedsample
+remainstillMode-I,whiletheveryfirstcrackneverformsfromthecenterofthenotchtip,butmostlyfromtwoflanksof
+
+
+===== PAGE 14 =====
+900
+800
+700
+600
+500
+400
+300
+200
+100
+0
+0.00 0.01 0.02 0.03 0.04 0.05
+Displacement (mm)
+thenotchtip.Crackpropagationpathcanbefoundsomewhatzigzag,notcompletelystraighteventhoughtheselectedrocks
+arequitehomogeneous,asevidencedinaphotoofrecoveredCCNSCBsample(Fig.19a)byAyatollahiandAlborzi[6].Espe-
+ciallyfortheCCNSCBspecimenwithasmallersupportingspan(b=0.3),markeddamage/fracturesinthezonesoccuradja-
+centtotheligament(Fig.12);insharpcontrast,thedamaged/fracturedzoneinthesimulationofasamplewithalargerspan
+(b=0.8)isdominantlyconfinedintheligamentregion.Furthermore,asshowninFig.11,thelargerthespanb,thelessthe
+criticalcracklengthisdevelopedandthecrackingzoneisdisturbedasthebearingloadmeetsitsmaximum;andthebetter
+therealisticfractureapproachestheassumedone.Intheconventionalthree-pointbendingtests,thespanusuallyranges
+from0.5to0.8;andoursimulationrevealsthatwhenadoptingCCNSCBmethod,arelativelargespan(e.g.,0.8)appearto
+be more reliable in the Mode-I fracture toughness determination because it causes less biased damages off the notch
+ligament.
+TheAEactivitiesfortheCCNSCBspecimenwithsmallsupportingspanofb=0.3isquitesimilartothatoftheCCNBD
+specimen.ItisworthstressingthatforCCNBDsamples,thedamaged/fracturedzonedeviatessignificantlyfromthenotch
+ligamentregionatthecriticalstage(Fig.13).Thesedamages/fracturesarenotpremeditatedandmayleadtoerrorsforfrac-
+turetoughnessmeasurement.ThisisindistinctcontrastwiththeCCNSCBsamplewiththesamegeometrybutwithrelative
+largesupportingspansuchasb=0.8,wherethedamagedzoneadjacenttothenotchligamentisgreatlymitigated.Daietal.
+[42]reportedthatvalidCCNBDsampledimensionsintheISRMsuggestedrangeofgeometryshouldstillbeselected;anda
+CCNBDwithratherslenderchevronnotchismoredesirable.Insharpcontrast,forCCNSCBsampleswithb=0.8,bothsample
+S orS showsfavorablefailuremechanismwithdamagedzonehighlylimitedinthenotchligament,quitefollowingthe
+I II
+measuringprinciple.Thissuggeststhatwithrelativelargesupportingspan(e.g.,0.8)theCCNSCBmethodcanaccommodate
+amuchwiderrangeofsamplegeometriesthantheCCNBDmethodandthusitcouldbemoreconvenientforMode-Ifracture
+toughnessmeasurements.
+ItisalsoworthnotingthattheproposedRFPAcodecanpotentiallybeusedtodelineatethefractureprocesszone(FPZ)in
+therockfracturingprocess,especiallyduringtheprogressivefracturingofheterogeneousrocks,wherethemicro-cracking
+regionaroundtheadvancingcrackfrontisfeatured.ResearchershavereportedthattheFPZcaninducesizeeffectoffracture
+toughnessandresultinthevariationofmeasuredtoughnessinawiderangeforthespecimenswithdifferentsizes[47–50].
+Thelinearelasticfracturemechanics(LEFM),inwhichallthefractureprocessisassumedtooccurinonepoint,mightnotbe
+)N(
+ecroF
+m=10
+m=5
+m=2
+m=1.1
+Fig.14. Force–displacementcurvesoftheCCNSCBspecimenswithdifferentm.
+35000
+m=10
+30000 m=5
+m=2
+25000
+m=1.1
+20000
+15000
+10000
+5000
+0
+0.00 0.01 0.02 0.03 0.04 0.05
+stnuoc
+EA
+evitalumuccA
+M.D.Weietal./EngineeringFractureMechanics134(2015)286–303 299
+Displacement (mm)
+Fig.15. AccumulativeAEcounts-displacementcurvesofthefourCCNSCBspecimenswithdifferentm.
+
+
+===== PAGE 15 =====
+300 M.D.Weietal./EngineeringFractureMechanics134(2015)286–303
+20% peak force 40% peak force
+60% peak force 80% peak force
+100% peak force post 50% peak force
+Fig.16. Theminimumprincipalstressdistributionofthecentralcross-sectionthroughthenotchtipfortheCCNSCBspecimenwithm=1.1.
+m=10 m=5 m=2 m=1.1
+Fig.17. StressfieldsofthefourCCNSCBspecimenswithdifferentmatthestageofpeakforce.
+
+
+===== PAGE 16 =====
+M.D.Weietal./EngineeringFractureMechanics134(2015)286–303 301
+90% peak force 110000%% ppeeaakk ffoorrccee post 90% peak force
+(a)
+90% peak force 110000%% ppeeaakk ffoorrccee post 90% peak force
+(b)
+Fig.18. Simulatedrealisticcrackfront(redcurvedline)andthestraight-throughcrackfront(bluedashedstraightline)of(a)specimenSIand(b)specimen
+SII.(Forinterpretationofthereferencestocolorinthisfigurelegend,thereaderisreferredtothewebversionofthisarticle.)
+Asperous crack
+growth path
+Deflected growth
+Secondary crack
+(a) (b)
+Fig.19. (a)RecoveredsampleofaCCNSCBtest(reproducedafter[6])and(b)aCCNBDtest(reproducedafter[46]).
+suitableforanalyzingfailureofbrittlesolidswithalargeFPZ.Indeed,thesizeoftheFPZiscontrolledbythelocalhetero-
+geneityinthematerialaswellasbythespecimengeometryandthestressconditions[50],inaccordancewithournumerical
+simulation.Inthisstudy,theFPZinCCNSCBsamplewithb=0.8issmallerthanthatofasamplewithb=0.5or0.3,compar-
+ingtheAEactivities.Thus,theCCNSCBmethodwithasamplegeometryofalargesupportingspanbissuperiortotheones
+withlowerb.
+Althoughithasbeenwidelyrecognizedthatheterogeneityplaysanimportantroleonrockfracture,fewpeoplehasstud-
+iedtheinfluenceofheterogeneityonthethree-dimensionalrockfracturemechanismingeneralandforchevronnotched
+
+
+===== PAGE 17 =====
+302 M.D.Weietal./EngineeringFractureMechanics134(2015)286–303
+rockfractureinspecial.Inamoreheterogeneousspecimen,althoughthestressdistributionismorecomplicatedandthe
+microcracksdistributemorediscretely,themaincrackfrontsarestillparabolicbutinamorediscontinuousmanner.With
+afinelyhomogeneousspecimen,cracksapparentlyinitiatefromthenotchtips,wherethestressishighlyconcentrated.But
+thisisnotcertainlythecaseforaheterogeneousrockbecausetheweakelementsmightfailfirstevenifthestressconcen-
+trationistheseverest.Butevenforthelattercase,ingeneralmaincracksstillpropagateinthevicinityofthenotchregion
+andfurthergrowuptothecontactingpointsandtheirfractureprocessremaindiscrepantwiththeidealone.Additionally,
+the fracture of heterogeneous CCNSCB specimen is accompanied by secondary micro-fractures. Although some findings
+aboutheterogeneityinCCNSCBspecimensaregivenhere,thesignificanceofthissimulationliesinintroducingheterogene-
+ityintothefractureofCCNSCBsamplesforthefirsttime.Theprogressivefracturecharacteristicsofdifferentlyheteroge-
+neous specimens are presented in multi-perspectives. Stress distribution and internal fractures of the specimens, which
+arehardtoberevealedinphysicalexperiments,areintuitivelydisplayed.Thesimulationresultsalsofillthevacancyabout
+numericalstudiesforthechevronnotchedmethodsandtheycanprovideareferenceforrelatedphysicaltestsandtheoret-
+icalanalyses.
+6.Conclusions
+Thechevronnotchedsampleshavebeenwidelyutilizedtomeasuretherockfracturetoughnessduetomanyadvantages,
+amongwhich,theCCNSCBmethodhasinheritedthemeritsoftwoISRMsuggestedmethods,i.e.,theCCNBDmethodandthe
+NSCBmethodandthusreceivedmuchattentionrecently.However,thefracturebehavioroftheCCNSCBspecimenhasnot
+beenfullyexamined.Forthefirsttime,thisstudynumericallysimulatestheprogressivefractureprogressoftheCCNSCB
+specimen;theinternalfracturesarerevealedandsomefundamentalassumptions(e.g.,straight-thoughcrackassumption)
+areassessedconsideringtheinfluenceofheterogeneityanddifferentsupportingspans.
+ForCCNSCBspecimenswithvaryingheterogeneity,notonlythenotchtips,butalsothetwosaw-cutnotchedgescrack
+simultaneously.Asaresult,crackfrontsarenotstraight-through,butsignificantlycurved.Therealfractureprogressesof
+CCNSCB specimensare neverconsistent with the straight-though crack assumption; and thusa more reliable calibration
+for the critical dimensionless stress intensity factor should take into account of the curved crack front. Simulations with
+varying different supporting spans reveal that for the CCNSCB specimen with a smaller span, the crack deviates more
+severely from the prescript chevron notched ligament; while for a large span, the fracture initiates and develops within
+theligament.Thus,alargespan(e.g.,b=0.8)shouldbeadoptediftheCCNSCBmethodisemployed.Furthermore,acompar-
+isonofthefracturedetailsofCCNSCBwithCCNBDrevealsthat,amuchwiderangeofthesuggestedsamplegeometryby
+ISRMforCCNBDtestscanbepotentiallyemployedintheCCNSCBtests,aslongasthespanofthethreepointbendconfig-
+urationislargeenough.Thenumericalsimulationcallsforabetterunderstandingontherealisticprogressivefracturemech-
+anism of the chevron notched specimens (e.g., CCNSCB, CCNBD, SR, and CB) to more accurately determine the Mode-I
+fracturetoughnessofrocksconsideringsamplingortestingconfigurations(i.e.,samplegeometries,supportingspansetc.).
+Acknowledgments
+The authors are grateful for the financial support from the National Program on Key basic Research Project (No.
+2015CB057903),NationalNaturalScienceFoundationofChina(No.51374149),theProgramforNewCenturyExcellentTal-
+ents in University (NCET-13-0382), Youth Science and Technology Fund of Sichuan Province (2014JQ0004) and Doctoral
+FundofMinistryofEducationofChina(20130181110044).
+References
+[1] GuoH,AzizNI,SchmidtLC.RockfracturetoughnessdeterminationbytheBraziliantest.EngngGeol1993;33(3):177–88.
+[2] DaiF,ChenR,XiaK.Asemi-circularbendtechniquefordeterminingdynamicfracturetoughness.ExpMech2010;50(6):783–91.
+[3] Dai F, Xia K. Laboratory measurements of the rate dependence of the fracture toughness anisotropy of Barre granite. Int J Rock Mech Min
+2013;60:57–65.
+[4] KuruppuMD.Fracturetoughnessmeasurementusingchevronnotchedsemi-circularbendspecimen.IntJFract1997;86(4):L33–8.
+[5] Dai F,Xia K, Zheng H, WangY. Determination ofdynamic rock mode-I fracture parametersusing cracked chevron notchedsemi-circular bend
+specimen.EngngFractMech2011;78(15):2633–44.
+[6] AyatollahiMR,AlborziMJ.RockfracturetoughnesstestingusingSCBspecimen.In:13thInternationalConferenceonFracture.Beijing,China,16–21
+June;2013.p.1–7.
+[7] AwajiH,SatoS.Combinedmodefracturetoughnessmeasurementbydisktest.JEngngMaterTechnol1978;100(2):175–82.
+[8] AtkinsonC,SmelserRE,SanchezJ.CombinedmodefractureviathecrackedBraziliandisktest.IntJFract1982;18(4):279–91.
+[9] AlihaMRM,AyatollahiMR,SmithDJ,PavierMJ.Geometryandsizeeffectsonfracturetrajectoryinalimestonerockundermixedmodeloading.Engng
+FractMech2010;77(11):2200–12.
+[10] AlihaMRM,AyatollahiMR,AkbardoostJ.Typicalupperbound-lowerboundmixedmodefractureresistanceenvelopesforrockmaterial.RockMech
+RockEngng2012;45(1):65–74.
+[11] AlihaMRM,SistaniniaM,SmithDJ,PavierMJ,AyatollahiMR.GeometryeffectsandstatisticalanalysisofmodeIfractureinguitinglimestone.IntJRock
+MechMin2012;51:128–35.
+[12] XuC,FowellRJ.StressintensityfactorevaluationforcrackedchevronnotchedBraziliandiscspecimen.IntJRockMechMinSciGeomechAbstr
+1994;31:157–62.
+[13] FowellRJ.ISRMcommissionontestingmethods:suggestedmethodfordeterminingmodeIfracturetoughnessusingcrackedchevronnotched
+Braziliandisc(CCNBD)specimens.IntJRockMechMinSciGeomechAbstr1995;32(1):57–64.
+
+
+===== PAGE 18 =====
+M.D.Weietal./EngineeringFractureMechanics134(2015)286–303 303
+[14] WangQZ,JiaXM,KouSQ,ZhangZX,LindqvistPA.MoreaccuratestressintensityfactorderivedbyfiniteelementanalysisfortheISRMsuggestedrock
+fracturetoughnessspecimen-CCNBD.IntJRockMechMinSci2003;4(2):233–41.
+[15] WangQZ,FanH,GouXP,ZhangS.RecalibrationandclarificationoftheformulaappliedtotheISRM-suggestedCCNBDspecimensfortestingrock
+fracturetoughness.RockMechRockEngng2013;46(2):303–13.
+[16] DaiF,ChenR,IqbalMJ,XiaK.DynamiccrackedchevronnotchedBraziliandiscmethodformeasuringrockfractureparameters.IntJRockMechMin
+2010;47(4):606–13.
+[17] Szendi-Horvath G. Fracture toughness determination of brittle materials using small to extremely small specimens. Engng Fract Mech
+1980;13:955–61.
+[18] ChenF,SunZ,XuJ.ModeIfractureanalysisofthedoubleedgecrackedBraziliandiskusingaweightfunctionmethod.IntJRockMechMinSci
+2001;38(3):475–9.
+[19] AlihaMRM,HosseinpourGR,AyatollahiMR.Applicationofcrackedtriangularspecimensubjectedtothree-pointbendingforinvestigatingfracture
+behaviorofrockmaterials.RockMechRockEngng2013;46(5):1023–34.
+[20] Wang QZ, Xing L. Determination of fracture toughness KIc by using the flattened Brazilian disc specimen for rocks. Engng Fract Mech
+1999;64(2):193–201.
+[21] AmrollahiH,BaghbananA,HashemolhosseiniH.MeasuringfracturetoughnessofcrystallinemarblesundermodesIandIIandmixedmodeI–II
+loadingconditionsusingCCNBDandHCCDspecimens.IntJRockMechMinSci2011;48(7):1123–34.
+[22] Tang T, Bazˇant ZP, Yang S, Zollinger D. Variable-notch one-size test method for fracture energy and process zone length. Engng Fract Mech
+1996;55(3):383–404.
+[23] YangS,TangTX,ZollingerD,GurjarA.Splittingtensionteststodetermineconcretefractureparametersbypeak-loadmethod.AdvCemBasedMater
+1997;5:18–28.
+[24] ThiercelinM,RoegiersJC.Fracturetoughnessdeterminationwiththemodifiedringtest.In:Internationalsymposiumonengineeringincomplexrock
+formations.BeijingChina;1986.p.1–8.
+[25] ShiryaevAM,KotkisAM.Methodsfordeterminingfracture-toughnessofbrittleporousmaterials.IndLab1982;48(9):917–8.
+[26] ChenCH,ChenCS,WuJH.Fracturetoughnessanalysisoncrackedringdisksofanisotropicrock.RockMechRockEngng2008;41(4):539–62.
+[27] OuchterlonyF.Areviewoffracturetoughnesstestingofrocks.SolidMechArch1982;7:131–211.
+[28] Tutluoglu L, Keles C. Mode I fracture toughness determination with straight notched disk bending method. Int J Rock Mech Min Sci
+2011;48(8):1248–61.
+[29] OuchterlonyF.ISRMcommissionontestingmethods;suggestedmethodsfordeterminingfracturetoughnessofrock.IntJRockMechMinSciGeomech
+Abstr1988;25:71–96.
+[30] ZhouYX,XiaK,LiXB,LiHB,MaGW,ZhaoJ,etal.Suggestedmethodsfordeterminingthedynamicstrengthparametersandmode-Ifracturetoughness
+ofrockmaterials.IntJRockMechMin2012;49:105–12.
+[31] KuruppuMD,ObaraY,AyatollahiMR,ChongKP,FunatsuT.ISRM-SuggestedmethodfordeterminingthemodeIstaticfracturetoughnessusingsemi-
+circularbendspecimen.RockMechRockEngng2014;47(1):267–74.
+[32] TangCA,KaiserPK.Numericalsimulationofcumulativedamageandseismicenergyreleaseduringbrittlerockfailure-PartI:Fundamentals.IntJRock
+MechMinSci1998;35(2):113–21.
+[33] TangCA,LiuH,LeePKK,TsuiY,ThamLG.Numericalstudiesoftheinfluenceofmicrostructureonrockfailureinuniaxialcompression-partI:effectof
+heterogeneity.IntJRockMechMinSci2000;37:555–69.
+[34] WeibullW.Astatisticaltheoryofthestrengthofmaterials.IngVetAkHandl1939;151:5–44.
+[35] LiangZZ,XingH,WangSY,WilliamsDJ,TangCA.Athreedimensionalnumericalinvestigationoffractureofrockspecimencontainingapre-existing
+surfaceflaw.ComputGeotech2012;45:19–33.
+[36] TangCA,ThamLG,WangSH,LiuH,LiWH.Anumericalstudyoftheinfluenceofheterogeneityonthestrengthcharacterizationofrockunderuniaxial
+tension.MechMater2007;39:326–39.
+[37] WangSY,SloanSW,TangCA.Three-dimensionalnumericalinvestigationsofthefailuremechanismofarockdiscwithacentraloreccentrichole.Rock
+MechRockEngng2013.http://dx.doi.org/10.1007/s00603-013-0512-6.
+[38] WangSY,SloanSW,ShengDC,YangSQ,TangCA.Numericalstudyoffailurebehaviourofpre-crackedrockspecimensunderconventionaltriaxial
+compression.IntJSolidsStruct2014;51(5):1132–48.
+[39] XuNW,TangCA,LiLC,ZhouZ,ShaC,LiangZZ,etal.MicroseismicmonitoringandstabilityanalysisoftheleftbankslopeinJinpingfirststage
+hydropowerstationinsouthwesternChina.IntJRockMechMinSci2011;48(6):950–63.
+[40] XuNW,DaiF,LiangZZ,ZhouZ,ShaC,TangCA.Thedynamicevaluationofrockslopestabilityconsideringtheeffectsofmicroseismicdamage.Rock
+MechRockEngng2014;47:621–42.
+[41] OuchterlonyF.Compliancecalibrationofaroundfracturetoughnessbendspecimenwithchevronedgenotch.Stockholm:SwedishDetonicResearch
+Foundation;1984.
+[42] DaiF,WeiMD,XuNW,MaY,YangDS.Numericalassessmentoftheprogressiverockfracturemechanismofcrackedchevronnotchedbraziliandisc
+specimens.RockMechRockEngng2014.http://dx.doi.org/10.1007/s00603-014-0587-8.
+[43] ChangSH,LeeCI,JeonS.MeasurementofrockfracturetoughnessundermodesIandIIandmixed-modeconditionsbyusingdisc-typespecimens.
+EngngGeol2002;66(1):79–97.
+[44] DwivediRD,SoniAK,GoelRK,DubeAK.Fracturetoughnessofrockundersub-zerotemperatureconditions.IntJRockMechMinSci2000;37:1267–75.
+[45] IqbalMJ,MohantyB.ExperimentalcalibrationofISRMsuggestedfracturetoughnessmeasurementtechniquesinselectedbrittlerocks.RockMech
+RockEngng2007;40(5):453–75.
+[46] CuiZD,LiuDA,AnGM,SunB,ZhouM,CaoFQ.AcomparisonoftwoISRMsuggestedchevronnotchedspecimensfortestingmode-Irockfracture
+toughness.IntJRockMechMinSci2010;47:871–6.
+[47] BazˇantZP.Sizeeffectonbluntfracture:concrete,rock,metal.JEngngMech1984;110:518–35.
+[48] BazantZP,KazemiMT.Determinationoffractureenergy,processzonelengthandbrittlenessnumberfromsizeeffect,withapplicationtorockand
+concrete.IntJFract1990;44(2):111–31.
+[49] BazˇantZP.Sizeeffect.IntJSolidStruct2000;37:69–80.
+[50] GregoireD,Rojas-SolanoL,LefortV,GrasslP,Pijaudier-CabotG.Sizeandboundaryeffectsduringfailureinquasi-brittlematerials:experimentaland
+numericalinvestigations.ProcMaterSci2014;3:1269–78.

@@ -1,0 +1,307 @@
+
+
+===== PAGE 1 =====
+请针对以下硕⼠论⽂研究任务开展⼀轮完整的学术⽂献调研，并输出带有逐条论⽂引
+⽤的结构化报告。
+研究背景： 论⽂题⽬⽅向为“显式动⼒学有限元–离散元共⽣耦合⽅法及验证研究”。采⽤三维 FEM–DEM 共⽣耦合
+⽅法，拟开展连续响应、裂纹扩展和岩⽯破碎验证。断裂章节已初步确定四类算例：
+1. Irazu 变截⾯直接拉伸试样，最⼩截⾯布置 DEM 区域；
+2. 三点弯曲试样；
+3. 巴西劈裂试样；
+4. 滚⼑破岩； 第 5 个断裂算例未定。研究重点是确定三点弯曲试样形式，以及第五个算例应选 Mode I 还是混合型
+I–II 断裂。
+核⼼约束：
+• 所有模型均为三维结构/三维数值模型。
+• 需要优先选择能够提供明确解析解或可靠理论断裂参数、并可绘制数值与理论曲线直接对⽐的算例。
+• 严格区分闭式解析解、LEFM 理论关系、有限元标定的⼏何系数、经验公式、实验曲线及纯数值参考结果。不得
+将后⼏类误称为解析解。
+• 特别说明⼆维理论解应⽤于三维模型时的假设、适⽤范围和偏离来源。
+• 优先同⾏评审论⽂、经典理论⽂献、ISRM/ASTM 等标准⽅法及有实验数据的研究。
+• 对⽆法核实的 DOI、公式、全⽂获取情况明确标注，不要猜造。
+请按以下步骤完成：
+A. 三点弯曲试样体系的⽐较 系统检索并⽐较：
+1. 三维矩形预制缺⼝梁（SENB / notched beam）；
+2. 半圆弯曲试样（SCB），包括直缺⼝与倾斜缺⼝；
+3. Chevron 缺⼝弯曲试样（CB）。 对每⼀种提取：⼏何与尺⼨⽐例、缺⼝⼏何和⽅向、加载/⽀承⽅式、典型材
+料、推荐标准或建议⽅法、适⽤断裂模式（Mode I / Mode II / mixed-mode）、常⻅失效⻛险和三维建模注意事
+项。 特别关注 SCB 和 Chevron bend 是否存在 ISRM 建议⽅法，以及其版本与适⽤条件。
+B. 解析/理论依据与可对⽐曲线 针对上述试样，收集并核实：
+• 峰前载荷–跨中挠度 P–δ；
+• 载荷–裂纹⼝张开位移 P–CMOD；
+• KI、KII 以及相关⼏何校准系数；
+• 裂纹起裂条件、起裂⻆；
+• 断裂韧度 KIC、能量释放率 G；
+• 裂纹⻓度–载荷/位移关系（若有）。 每个公式必须给出原始来源及适⽤条件；注明它是闭式解析解、LEFM 理论
+式、有限元数值校准/⼏何系数、经验公式还是实验拟合关系。若没有完整的解析峰后曲线，请明确指出，建议
+可⽤何种辅助证据。 重点判断哪些模型能够真正满⾜“解析解—数值结果”的曲线对⽐要求，⽽不是仅有峰值指标
+或实验曲线。
+C. 岩⽯混合型 I–II 断裂候选 系统检索倾斜缺⼝ SCB、混合型断裂弯曲试样和其他适⽤于岩⽯/类岩材料的三维试
+样。 ⽐较⼏何参数、载荷⽅式、KI/KII ⽐例可调性、裂纹偏转预测、起裂⻆的理论准则，以及可⽤的三维实验和数
+值验证证据。 判断混合型 I–II 是否适合作为三点弯曲之后的独⽴第五个断裂算例，避免与三点弯曲发⽣物理⾏为或
+⼏何上的重复。
+1 / 8
+
+
+===== PAGE 2 =====
+D. 三维 FEM–DEM / FDEM 断裂验证经验 检索三维 FEM–DEM、FDEM、共⽣耦合或局部耦合⽅法在以下问题中的
+研究：
+• 预制缺⼝梁断裂；
+• SCB / Brazilian disc；
+• 直接拉伸；
+• 三点弯曲和混合型断裂；
+• 裂纹跨越 FEM–DEM 或连续–离散界⾯。 提取 DEM 区域位置和尺⼨选择原则、界⾯离裂纹尖端的距离、裂纹路
+径连续性、断键/损伤指标、P–δ/P–CMOD 曲线及界⾯敏感性处理。 清楚区分真正的 FEM–DEM 耦合证据与纯
+FDEM 或其他数值⽅法的证据，不能混为⼀谈。
+E. 现有四个断裂算例的互补性 从破坏物理⾏为⻆度评估：
+• Irazu 变截⾯直接拉伸（最⼩截⾯局部 DEM）；
+• 三点弯曲；
+• 巴西劈裂；
+• 滚⼑破岩。 指出四者各⾃主要验证什么，哪些存在重叠，哪种第五算例最能补⾜破坏机制覆盖。⽐较：
+1. 标准 Mode I 预制裂纹扩展；
+2. 混合型 I–II 裂纹扩展；
+3. 其他有可靠三维⼏何和理论依据的候选（如剪切梁/缺⼝剪切等）。 不要仅为追求数量⽽推荐重复算例。
+F. 最终推荐与证据矩阵 给出明确但有条件的推荐：
+1. 三点弯曲优先选择哪⼀种试样（矩形缺⼝梁、SCB 或 Chevron bend），为什么；
+2. 对应的三维尺⼨参数、缺⼝⽐例、⽀承跨度和加载⽅式有哪些⽂献依据；
+3. DEM 区域应该覆盖哪⾥，如何避免裂纹到达 FEM–DEM 界⾯后产⽣⼈为影响；
+4. 第五个算例建议选 Mode I 还是混合型 I–II，理由是什么；
+5. 每个推荐算例可输出哪些曲线，与哪些解析/理论公式/实验结果⽐较；
+6. 研究⻛险、尚未确定的信息和下⼀步验证计划。
+输出格式：
+1. 先给执⾏摘要和最终建议；
+2. 给“候选⽂献清单”表，⾄少列出题名、作者、年份、期刊/会议、DOI、Consensus/出版商⻚⾯、开放全⽂/PDF
+链接（仅在确认可获取时填写）、⽂献⽤途和证据等级；
+3. 给三点弯曲试样⽐较表；
+4. 给混合型 I–II 试样⽐较表；
+5. 给公式与曲线对照矩阵；
+6. 给 FEM–DEM/FDEM 断裂验证经验表；
+7. 给推荐的第五章算例矩阵及选型决策树；
+8. 给建议的精读顺序和可供 Cursor 使⽤的逐篇精读字段。 报告以中⽂撰写，保留论⽂英⽂原名、术语和公式。每
+项关键判断必须引⽤相应论⽂；多来源⽀持同⼀结论时并列引⽤。优先提供经典基础⽂献与近⼗年相关进展的结
+合，⽽⾮只罗列最新论⽂。
+2 / 8
+
+
+===== PAGE 3 =====
+三维 耦合 断裂验证体系与试样选型综合报告
+FEM–DEM
+三维 FEM–DEM 共⽣耦合⽅法的断裂验证需统筹纯张拉裂纹扩展与复合型剪切断裂机制 (Wei et al., 2017; Moazzami
+et al., 2020)。针对硕⼠论⽂研究⽬标，本报告围绕三点弯曲构型选型、解析与理论基准溯源、以及混合型 I–II 断裂
+验证展开系统论证 (Xie et al., 2024; Luo et al., 2017)。
+Executive Summary and Final Recommendations
+三点弯曲试样优先推荐采⽤直切缺⼝半圆弯曲（Straight-Through Notched Semi-Circular Bend, SCB）试样 (Obara
+et al., 2019; Kuruppu et al., 2013)。相⽐⼈字形切⼝（Chevron Bend, CB），直切⼝ SCB 避免了复杂的三维异形切⼝
+⽹格剖分与起裂前裂纹前缘显著弯曲导致的标定失真 (Obara et al., 2019; Wei et al., 2014)。其标准⼏何系数成熟，完
+全⽀持三维⽹格中的局部共⽣离散元嵌样 (Xie et al., 2024; Funatsu et al., 2014)。
+第五个算例强烈建议选择混合型 I–II 断裂算例（倾斜缺⼝ SCB 或偏置缺⼝深梁 NDB） (Luo et al., 2017; Moazzami
+et al., 2020)。现有四个既定算例（Irazu 拉伸、Mode I 三点弯曲、巴西劈裂、滚⼑破岩）对纯拉伸起裂与挤压破碎
+已有覆盖，但在张拉–剪切混合应⼒状态下的起裂⻆偏转与能量耗散机制上存在空⽩ (Xi et al., 2020; Moazzami et
+al., 2020)。引⼊混合型断裂算例可闭环验证共⽣界⾯与离散键在⾮共线扩展时的⼏何适应性与剪切断裂韧度演化
+(Funatsu et al., 2014; Luo et al., 2017)。
+Fig 4. Typical load versus displacement plots showing the critical fracture point (Kuruppu et al., 2013)
+How to read: The plot displays typical compressive load versus displacement curves under three-point bending.
+The peak represents the critical failure point corresponding to unstable crack propagation.
+Candidate Literature List
+第⼀作者与年 开放全⽂/
+题名 份 期刊/会议与 DOI 链接 ⽂献⽤途与等级
+ISRM-Suggested Kuruppu RMRE; 10.1007/s00603-013- Open 国际标准；⼏何
+Method for Mode I (2014) 0422-7 (Kuruppu et al., 2013) Access 校准与尺⼨效应
+Static Fracture (Kuruppu et (Funatsu et 约束 (A级)
+Toughness (Kuruppu al., 2013) al., 2014) (Kuruppu et al.,
+et al., 2013) 2013)
+3 / 8
+
+
+===== PAGE 4 =====
+第⼀作者与年 开放全⽂/
+题名 份 期刊/会议与 DOI 链接 ⽂献⽤途与等级
+Semi-circular bend Wei (2017) IJRMMS; ⻅出版商⻚ FPZ 理论估算与
+specimens with (Wei et al., 10.1016/j.ijrmms.2017.09.004 ⾯ 三维裂纹稳态分
+chevron and straight 2017) (Wei et al., 2017) 析 (A级) (Wei et
+notches (Wei et al., al., 2017)
+2017)
+Crack Front Obara (2019) RMRE; 10.1007/s00603-019- ⻅出版商⻚ 三维 XFEM 裂纹
+Geometry and SIF (Obara et al., 01930-5 (Obara et al., 2019) ⾯ 扩展与直切⼝对
+of SCB Specimens 2019) ⽐ (A级) (Obara
+(Obara et al., 2019) et al., 2019)
+Stress Intensity Ayatollahi RMRE; 10.1007/s00603-015- ⻅出版商⻚ ⼏何标定公式与
+Factors of SCB with (2016) 0830-y (Ayatollahi et al., 2016) ⾯ SSM 切⽚综合理
+Straight and (Ayatollahi et 论 (A级)
+Chevron Notches al., 2016) (Ayatollahi et al.,
+(Ayatollahi et al., 2016)
+2016)
+Evaluation of Mode Funatsu RMRE; 10.1007/s00603-014- Open 离散元 DEM 模
+I Fracture (2014) 0550-8 (Funatsu et al., 2014) Access 拟与阻⼒曲线验
+Toughness by K- (Funatsu et (Funatsu et 证 (A级)
+Resistance (Funatsu al., 2014) al., 2014) (Funatsu et al.,
+et al., 2014) 2014)
+FIGURE 1 Candidate Literature Overview and Evidence Grading
+Three-Point Bending Specimen Comparison
+预制缺⼝梁（SENB）、半圆弯曲（SCB）以及⼈字形缺⼝梁（CB）在断裂测试中具有不同的⼏何适⽤边界 (Xie et
+al., 2024)。
+常⻅失效⻛险与三维建模要
+试样构型 ⼏何与典型尺⼨⽐例 推荐标准与适⽤模式 点
+单边直缺 跨⾼⽐ $S/W=4$，缺⼝⽐ ASTM E399 / ⾮标推荐； 需⻓⽅体原岩加⼯；下⽀座
+⼝梁 $a/W=0.2\sim 0.5$ (Xie et al., Mode I为主 (Xie et al., 摩擦引起刚度偏差 (Xie et
+(SENB) 2024) 2024) al., 2024; Aliha et al., 2018)
+直切⼝半 半径 $R=50$ mm，跨距 ISRM (2014) 建议⽅法； 跨中上加载点应⼒集中；需
+圆弯曲 $2S/R=1.2\sim 1.6$ (Xie et al., Mode I 及混合型 (Kuruppu 保证平⾯应变厚度 (Xie et
+(SCB) 2024; Muñoz-Ibáñez et al., 2021) et al., 2013; Moazzami et al., al., 2024; Ayatollahi et al.,
+2020) 2016)
+⼈字形缺 柱状圆棒 $L/D=4$，切⼝⻆ ISRM (1988) 建议⽅法；纯 裂纹尖端前缘三维弯曲剧
+⼝弯曲 $\theta=90^\circ$ (Muñoz-Ibáñez Mode I 测试 (Muñoz-Ibáñez 烈；⽹格剖分极复杂 (Wei
+4 / 8
+
+
+===== PAGE 5 =====
+常⻅失效⻛险与三维建模要
+试样构型 ⼏何与典型尺⼨⽐例 推荐标准与适⽤模式 点
+(CB) et al., 2021) et al., 2021; Funatsu et al., et al., 2014; Du et al., 2017)
+2014)
+FIGURE 2 Comparison of Three-Point Bending Specimen Systems
+Mixed-Mode Fracture Candidate Specimens
+混合型裂纹扩展要求在弯矩与剪⼒组合作⽤下精确控制 $K_\text{I}/K_\text{II}$ 的应⼒强度因⼦⽐例 (Luo et al.,
+2017; Moazzami et al., 2020)。
+候选试样 $K_\text{I}/K_\text{II}$ ⽐例调
+构型 加载与⼏何调节⽅式 控范围 理论起裂准则与验证重点
+倾斜缺⼝ 旋转缺⼝倾⻆ $\beta$ 纯 Mode I 连续过渡⾄纯 Mode II MTS / GMTS 准则；验证
+SCB 试样 （$0^\circ\sim 60^\circ$） (Moazzami et al., 2020) ⾮共线起裂⻆与偏转 (Xie
+(Moazzami et al., 2020) et al., 2024; Luo et al.,
+2017)
+偏置缺⼝ 改变缺⼝离跨中距离与跨⾼⽐ 全量程调节剪张组合度 (Luo et ⼴义最⼤切应⼒准则；验
+深梁 (Xi et al., 2020; Luo et al., 2017) al., 2017) 证 T 应⼒与脆性剪切 (Luo
+(NDB) et al., 2017; Aliha et al.,
+2018)
+偏置缺⼝ 缺⼝沿梁⻓⽅向平移偏置 $e$ 偏剪切作⽤，峰值随偏置增⼤ (Xi 最⼤切应⼒准则；裂纹沿
+矩形梁 (Xi et al., 2020) et al., 2020) 凹侧剪切向上偏折 (Xi et
+al., 2020)
+FIGURE 3 Comparison of Mixed-Mode I-II Candidate Specimens
+Formula and Response Curve Benchmarks
+各断裂参数的公式属性必须与可对⽐曲线严格区分，防⽌将数值校准多项式误当作闭式解析解 (Xie et al., 2024;
+Ayatollahi et al., 2016)。
+对应理论/解
+输出物理曲线 析/数值基准 公式数学形式与来源 公式属性分类
+峰前载荷–位移 弹性梁理论 $\delta = \frac{P S^3}{48 E I} + LEFM 叠加闭式解
+$P$–$\delta$ 结合柔度导 C_\text{crack}(a) P$
+数修正
+峰前 $P$–CMOD ⽆量纲张开 $\text{CMOD} = \frac{4 P S}{B W E'} 有限元数值标定经验式 (Xi
+曲线 位移柔度函 V_1(a/W)$ (Xie et al., 2024) et al., 2020)
+数
+5 / 8
+
+
+===== PAGE 6 =====
+对应理论/解
+输出物理曲线 析/数值基准 公式数学形式与来源 公式属性分类
+应⼒强度因⼦ ISRM 推荐标 $K_\text{I} = \frac{P \sqrt{\pi a}}{2 R B} 有限元数值标定⼏何系数
+$K_\text{I}$ 定公式 Y'(a/R, S/R)$ (Xie et al., 2024; Mahdavi et (Wei et al., 2016;
+al., 2015) Ayatollahi et al., 2016)
+起裂⻆ MTS 经典断 $K_\text{I}\sin\theta_0 + K_\text{II} LEFM 闭式理论准则 (Xie
+$\theta_0$ 预测 裂⼒学起裂 (3\cos\theta_0 - 1) = 0$ (Luo et al., 2017) et al., 2024)
+极值条件
+裂纹扩展阻⼒曲线 亚临界扩展 $K_\text{R}(\Delta a) = K_\text{IC} + 离散元反演半经验公式
+$K_\text{R}$ 稳态平衡理 \Delta K(\Delta a)$ (Funatsu et al., 2014) (Funatsu et al., 2014)
+论
+FIGURE 4 Theoretical Formulations and Curve Verification Matrix
+在三维建模中，平⾯应变理论假设厚度⽅向⽆变形，但三维试样⾃由表⾯存在应⼒松弛（平⾯应⼒转变），导致⾃由
+表⾯处的有效应⼒强度因⼦低于试样中⼼断⾯ (Obara et al., 2019; Ayatollahi et al., 2016)。此外，由于岩⽯断裂过程
+区（FPZ）的存在，裂纹前缘在三维空间中呈现向内部凹陷的弧形前缘，使⼆维解的峰值预测略显偏⾼或保守 (Wei
+et al., 2017; Wei et al., 2014; Wei et al., 2018)。
+FEM–DEM/FDEM Fracture Verification Practices
+在连续–⾮连续共⽣模型中，DEM 区域的合理划定对于消减连续介质与离散域间的假应⼒波反射⾄关重要 (Xi et al.,
+2020; Funatsu et al., 2014)。
+算例对象与
+算法模式 离散元 DEM 区域布置策略 界⾯⾄裂尖缓冲距离 关键验证指标与曲线
+三点弯曲预 跨中受拉与断裂带布置 建议 $\ge 2.0\sim 3.0$ 倍裂 $P$–$\delta$ 软化段；断键数
+制梁 DEM 区域 (Xi et al., 2020; 纹尖端 FPZ 尺⼨ (Moazzami ⽬与损伤耗散能 (Xie et al.,
+(SENB) Funatsu et al., 2014) et al., 2020) 2024; Funatsu et al., 2014)
+半圆弯曲试 沿缺⼝韧带及向两侧扩展域 韧带全宽布置，边缘留出 $P$–CMOD 曲线；裂纹稳态向
+样 (SCB) 局部嵌样 (Funatsu et al., 15% FEM 弹性基底 ⾮稳态扩展点 (Xie et al., 2024;
+2014) (Ayatollahi et al., 2016) Funatsu et al., 2014)
+倾斜缺⼝偏 沿预估⾮共线破坏路径预设 需覆盖最⼤可能偏转⻆对应 起裂⻆实测值；I/II 型断键能量
+折断裂 偏置 DEM 域 (Xi et al., 的包络⼏何扇区 (Luo et al., 占⽐曲线 (Xi et al., 2020; Luo et
+2020; Luo et al., 2017) 2017) al., 2017)
+FIGURE 5 FEM-DEM Interface Setup and Modeling Guidelines
+6 / 8
+
+
+===== PAGE 7 =====
+Evidence Coverage Across Fracture Mechanics
+Closed-form LEFM 3D FEM Calibration Discrete Modeling FPZ Assessment
+No papers No papers No papers
+SENB Beam 1 paper
+Potential gap Potential gap Potential gap
+SCB Straight 2 papers 3 papers 2 papers 3 papers
+No papers
+Chevron Bend 1 paper 7 papers 1 paper
+Potential gap
+No papers No papers No papers
+Mixed-Mode NDB 1 paper
+Potential gap Potential gap Potential gap
+⽂献分析表明，直切⼝ SCB 在有限元校准和离散元模拟中积累了充分的理论⽀撑与数值标定经验 (Wei et al., 2016;
+Funatsu et al., 2014)。但对于⼈字形缺⼝（Chevron Bend）三维⾮平⾯起裂前缘的演化机制以及复杂混合型加载下
+的闭式⼒学解析，现有研究仍主要依赖经验或⾼阶数值逼近，缺少纯解析的峰后软化模型 (Wei et al., 2014; Luo et
+al., 2017)。
+Decision Tree and Thesis Suite Recommendation
+现有的四个断裂算例形成了明确的⼒学互补：Irazu 变截⾯拉伸验证单轴均匀拉伸断键，SCB 验证纯 Mode I 弯曲张
+拉起裂，巴西劈裂验证对径压缩引发的局部间接拉裂，滚⼑破岩则验证⾼静⽔压伴随剪切粉碎的极端动态破碎 (Xie
+et al., 2024; Kuruppu et al., 2013)。若第五个算例仍采⽤ Mode I 梁，将造成机制严重冗余，强烈推荐采⽤倾斜缺⼝
+SCB 或偏置缺⼝深梁（NDB）作为第五算例 (Luo et al., 2017)
+These search results were found and analyzed using Consensus, an AI-powered search engine for research. Try it at
+https://consensus.app. © 2026 Consensus NLP, Inc. Personal, non-commercial use only; redistribution requires
+copyright holders’ consent.
+References
+Aliha, M., Mahdavi, E., & Ayatollahi, M. (2018). Statistical Analysis of Rock Fracture Toughness Data Obtained from
+Different Chevron Notched and Straight Cracked Mode I Specimens. Rock Mechanics and Rock Engineering, 51,
+2095-2114. https://doi.org/10.1007/s00603-018-1454-9
+Ayatollahi, M., Mahdavi, E., Alborzi, M., & Obara, Y. (2016). Stress Intensity Factors of Semi-Circular Bend
+Specimens with Straight-Through and Chevron Notches. Rock Mechanics and Rock Engineering, 49, 1161-1172.
+https://doi.org/10.1007/s00603-015-0830-y
+Du, H.-B., Dai, F., Xia, K., Xu, N.-W., & Xu, Y. (2017). Numerical investigation on the dynamic progressive fracture
+mechanism of cracked chevron notched semi-circular bend specimens in split Hopkinson pressure bar tests.
+Engineering Fracture Mechanics, 184, 202-217. https://doi.org/10.1016/j.engfracmech.2017.09.001
+Funatsu, T., Shimizu, N., Kuruppu, M., & Matsui, K. (2014). Evaluation of Mode I Fracture Toughness Assisted by the
+Numerical Determination of K-Resistance. Rock Mechanics and Rock Engineering, 48, 143-157.
+https://doi.org/10.1007/s00603-014-0550-8
+7 / 8
+
+
+===== PAGE 8 =====
+Kuruppu, M., Obara, Y., Ayatollahi, M., Chong, K., & Funatsu, T. (2013). ISRM-Suggested Method for Determining
+the Mode I Static Fracture Toughness Using Semi-Circular Bend Specimen. Rock Mechanics and Rock Engineering,
+47, 267-274. https://doi.org/10.1007/s00603-013-0422-7
+Luo, Y., Ren, L., Xie, L. Z., Ai, T., & He, B. (2017). Fracture Behavior Investigation of a Typical Sandstone Under
+Mixed-Mode I/II Loading Using the Notched Deep Beam Bending Method. Rock Mechanics and Rock Engineering,
+50, 1987-2005. https://doi.org/10.1007/s00603-017-1227-x
+Mahdavi, E., Obara, Y., & Ayatollahi, M. (2015). Numerical investigation of stress intensity factor for semi-circular
+bend specimen with chevron notch. Engineering Solid Mechanics, 3, 235-244.
+https://doi.org/10.5267/j.esm.2015.7.001
+Moazzami, M., A., & Akhavan-Safar, A. (2020). Assessment of the fracture process zone in rocks using digital image
+correlation technique: The role of mode-mixity, size, geometry and material. International Journal of Damage
+Mechanics, 29, 646 - 666. https://doi.org/10.1177/1056789519871334
+Muñoz-Ibáñez, A., Delgado-Martín, J., & Juncosa-Rivera, R. (2021). Size effect and other effects on mode I fracture
+toughness using two testing methods. International Journal of Rock Mechanics and Mining Sciences.
+https://doi.org/10.1016/j.ijrmms.2021.104785
+Obara, Y., Nakamura, K., Yoshioka, S., Sainoki, A., & Kasai, A. (2019). Crack Front Geometry and Stress Intensity
+Factor of Semi-circular Bend Specimens with Straight Through and Chevron Notches. Rock Mechanics and Rock
+Engineering, 53, 723-738. https://doi.org/10.1007/s00603-019-01930-5
+Wei, M.-D., Dai, F., Xu, N.-W., Zhao, T., & Liu, Y. (2017). An experimental and theoretical assessment of semi-circular
+bend specimens with chevron and straight-through notches for mode I fracture toughness testing of rocks.
+International Journal of Rock Mechanics and Mining Sciences, 99, 28-38.
+https://doi.org/10.1016/j.ijrmms.2017.09.004
+Wei, M.-D., Dai, F., Xu, N.-W., Xu, Y., & Xia, K. (2014). Three-dimensional numerical evaluation of the progressive
+fracture mechanism of cracked chevron notched semi-circular bend rock specimens. Engineering Fracture
+Mechanics, 134, 286-303. https://doi.org/10.1016/j.engfracmech.2014.11.012
+Wei, M.-D., Dai, F., Xu, N.-W., Liu, J.-F., & Xu, Y. (2016). Experimental and Numerical Study on the Cracked Chevron
+Notched Semi-Circular Bend Method for Characterizing the Mode I Fracture Toughness of Rocks. Rock Mechanics
+and Rock Engineering, 49, 1595-1609. https://doi.org/10.1007/s00603-015-0855-2
+Wei, M.-D., Dai, F., Liu, Y.-J., Xu, N.-W., & Zhao, T. (2018). An experimental and theoretical comparison of CCNBD
+and CCNSCB specimens for determining mode I fracture toughness of rocks. Fatigue & Fracture of Engineering
+Materials & Structures, 41, 1002-1018. https://doi.org/10.1111/ffe.12747
+Xi, X., Wu, X., Guo, Q.-F., & Cai, M. (2020). Modelling the Crack Initiation and Propagation of Notched Rock Beam
+under the Three-Point Bending Load. Advances in Civil Engineering, 2020, 8810023.
+https://doi.org/10.1155/2020/8810023
+Xie, Q., Liu, X., & Zhong, Y. (2024). Investigating the influence of various three-point bending specimen
+configurations on rock fracture parameters testing: an experimental study. IOP Conference Series: Earth and
+Environmental Science, 1331. https://doi.org/10.1088/1755-1315/1331/1/012023
+8 / 8

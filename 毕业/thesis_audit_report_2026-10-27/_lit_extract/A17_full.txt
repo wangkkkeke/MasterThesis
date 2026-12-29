@@ -1,0 +1,1159 @@
+
+
+===== PAGE 1 =====
+Received:24February2022 Revised:27July2022 Accepted:19August2022
+DOI:10.1111/ffe.13829
+ORIGINAL ARTICLE
+Experiments and numerical simulations on dynamic crack
+behavior at the interface of layered brittle material
+Jun Zhou1 | Zhongwen Yue1,2 | Chun Feng3 | Peng Wang1 | Xiaolei Yue1 |
+Tiejun Tao4
+1SchoolofMechanics&Civil
+Abstract
+Engineering,ChinaUniversityofMining
+andTechnology(Beijing),Beijing,China Crack behavior at the interface between two materials is the core problem of
+2InstituteofModernBlastingTechnology layered material fracturing. In this paper, first, experimental tests were
+Application,ChinaUniversityofMining
+conducted on layered material using a drop weight test system following the
+andTechnology(Beijing),Beijing,China
+causticsmethod.Thelayeredmaterialwasmadeofpoly(methylmethacrylate)
+3KeyLaboratoryforMechanicsinFluid
+SolidCouplingSystems,Instituteof (PMMA) and epoxy resin bonded with Loctite-330 at two inclination angles
+Mechanics,ChineseAcademyofSciences, (30(cid:1) and 60(cid:1)). A corresponding numerical simulation was carried out using
+Beijing,China
+continuum–discontinuum element methods. Crack propagation is found to
+4SchoolofCivilEngineering,Guizhou
+mainly occur in mode I in the PMMA and epoxy resin but follows a mixed
+University,Guiyang,China
+crackingmodeatthe interface.Thefracture parametersofthecracktipinthe
+Correspondence
+layered materials changed substantially owing to the existence and change
+ZhongwenYue,SchoolofMechanics&
+of the interface structure. After the crack enters the interface, the crack
+CivilEngineering,ChinaUniversityof
+MiningandTechnology(Beijing),Beijing, propagation speed increases significantly. Higher crack dip angles are
+100083,China.
+associated with greater crack propagation speed increases after entering the
+Email:zwyue75@163.com
+interface.The simulation resultsindicate that theinterfacestrength properties
+Fundinginformation affect crack behavior at the interface. This effect also varies as a function of
+NationalNaturalScienceFoundationof
+interfaceinclinationandimpactvelocity.
+China,Grant/AwardNumber:52174094
+KEYWORDS
+caustics,continuum–discontinuumelementmethod,dropweighttests,interfacecrack
+1 | INTRODUCTION Numerous experimental studies have investigated the
+fracturing behavior of layered brittle material using a
+Engineering structures or natural materials are usually varietyofmethods.Forexample,Hengetal.8investigated
+made of different media (layered material). Fractures in the effect of interface orientation on the shear fracturing
+layered brittle materials are one of the most general ofshalebasedondirectsheartests.Theirstudyindicated
+features that must be taken into account in solid that the anisotropy of shear failure is determined by the
+mechanics.1,2 Failure behavior and the deformation of interface orientation and normal stress of the shale. The
+brittle material are strongly affected by the presence of properties of the interface are affected by the cohesive
+layers3,4; crack behavior in such layered brittle materials strength and friction. Ma et al.9 proposed afracture pres-
+mustthereforebewellinvestigated. sure model to investigate the anisotropy of tensile failure
+Crack penetration and branching are controlled by in layered brittle materials and showed that the strength
+the material properties, which depend on the thickness of layered brittle materials increases with the loading
+andstiffnessofthelayersandthelayerinclinationangles angle. Dynamic photoelasticity was well applied by
+between the loading direction and bedding plane.5–7 Chalivendra and Rosakis10 to observe real-time optical
+3546 ©2022JohnWiley&SonsLtd. wileyonlinelibrary.com/journal/ffe FatigueFractEngMaterStruct.2022;45:3546–3558.
+
+
+===== PAGE 2 =====
+ZHOUETAL. 3547
+parametersassociatedwithcrackpropagation.Liuetal.11 demonstrated the advantage of the FDEM for modeling
+applied an electromagnetic impact setup to study fracturing in laminated glass. Ju et al.35 used the
+dynamic interlaminar crack propagation via mode I in continuum–discontinuum element method (CDEM) to
+compositematerial.Yanetal.12testedthedynamicinter- model multilayered heterogeneous rock strata in under-
+face tensile strength between tuff and basalt using a ground projects. Their study indicated that the CDEM
+SHPBimpactsystemandshowedthattheimpactloading combines the effectiveness of FEM in mining-induced
+rate has a notable effect on the dynamic tensile strength stress solutions with the accuracy of DEM results for
+of the interface. Sundaram and Tippur13 introduced handling the initiation and propagation of fractures in
+digital gradient sensing to evaluate the dynamic fracture multilayered rock mass. Conventionally, the CDEM
+behavior of layered architecture containing crack couples finite element calculations with discrete element
+penetration, trapping, and branching at an interface. calculations. It conducts finite element calculations
+Alneasanetal.14investigatedtheinterfacecrackproblem inside the block elements and conducts discrete element
+ofdissimilarlayeredrockandanalyzedtheeffectofcrack calculations at the block element boundaries, which is
+inclination angle on the fracture parameters and different from the domain decomposition methodology.
+mechanic characteristics of the interface crack tip. Qiu BasedonCDEM,thedeformationandforceofastructure
+et al.15 used the SMCT specimen to investigate the crack can be accurately calculated via the continuous element
+behavior of mortar–rock interfaces and determined the method. The interaction between adjacent blocks can be
+effect of loading rate and interface roughness on the transmittedbyacontactelement.
+interface crack. Layered rock is a common brittle mate- For the delamination analysis of laminated compos-
+rialinengineering;theeffectoflayeringonthemeasured ites, there are also many valuable research work.36,37 For
+peak strength, deformation, and fracture behavior of the example, Alfano and Crisfield applied the finite element
+rock has been well researched.16–19 However, because analysis to discuss the issues related with the numerical
+rock is an opaque material, transparent brittle materials solutionofthenon-linearproblemofthedelamination.38
+are widely used to replace rock to investigate brittle Torabi and Pirhadi proposed a newly concept, called the
+fractureproblems,forwhichitiseasiertoobtainfracture Virtual Isotropic Material Concept (VIMC), accompany-
+parametersusingopticalexperimentalmethods.20–24 ingwithtwowell-knownbrittlefailuremodels,topredict
+Appropriate numerical simulations are an alternative the theoretical LPF load under mixed mode I/II
+tooltoobtainusefulinsightonthestressdistributionand loading.39 Numerous studies have addressed the brittle
+fracture behavior and to interpret laboratory test results. fracture behavior of interfaces in layered material,
+Thepredictionofcrackinitiation,propagation,andcrack including theoretical analysis, numerical simulations,
+path into brittle material is a fundamental problem in and experimental
+studies.40–44
+The effect of mismatching
+fracture mechanics. An accurate numerical model of elastic moduli of the host materials on the interface
+these problems is therefore of great importance in cracking, macroscopic deformation, and failure charac-
+fracture mechanics. The mechanical response and teristics are the main factors considered in these studies.
+fracture characteristic of layered brittle materials have Micro-fractureparametersofthemovingcrackinlayered
+been previously simulated using a variety of numerical materials and the effect of interface strength properties
+methods (e.g., continuous method and discontinuous on the interface crack behavior require further study.
+method).25–30
+The strength, deformation, and failure Therefore, this paper using high-speed photography to
+behavior of layered brittle materials and the tensile investigate the fracture parameters of crack tips in
+fracture and shear fracture along bedding planes have layered materials following the caustics method. A
+been well simulated. Recently, to accurately reproduce numerical model for interface cracking was also
+the progressive damage and failure evolution of material developedbyimplementingthemixed-modefailurecrite-
+from a continuous to a discontinuous state, the coupled rion in the CDEM. The accuracy of the numerical model
+method (e.g., finite-discrete element method, FDEM) has is verified by the experimental results. Although many
+been applied to capture the failure process of layered papers in the existing literature already addressed this
+material, which combines advantagesofboth continuous subject with very similar experimental or numerical
+and discontinuous approaches.31,32 For example, Sun approaches,44,45 there are relatively few systematic
+et al.33 applied the FDEM to investigate the thermal studiesontheinfluenceofthemechanicalpropertiesand
+cracking process in anisotropic rock formations; and structural characteristics of the interface on layered
+material anisotropy, preexisting discontinuities, and materials. In addition, the numerical calculation in this
+multiple layers are simulated well in their model. Chen paper not only makes use of the computational advan-
+and Chan34 applied the FDEM to simulate the fracture tagesofCDEMincrackproblemsbutalsointroducesthe
+response of the interlayer of laminated glass and theoreticalcalculationformulaofspringstiffnessintothe
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 3 =====
+3548 ZHOUETAL.
+CDEM calculation framework for the first time, which using the adhesive, the activator was spread evenly on
+solves the disadvantages of the empirical value of spring the two bonding surfaces. Specimens were allowed to
+stiffnessintraditionalCDEMandFDEM. curefor48hpriortotheexperiment.
+As shown in Figure 1, the overall dimensions of
+the specimens are 220(cid:3)50(cid:3)5mm (width(cid:3)height(cid:3)
+2 | EXPERIMENTAL STUDY thickness). A pre-existing notch of 5mm in length and
+0.8mm in width is perpendicularly set at the edge of the
+2.1 | Sample preparation specimen. The notch tip is sharpened by a diamond wire
+saw to guarantee a typical mode I cracking path under
+Experimental tests for layered materials (poly (methyl the impact load. The materials A and B are epoxy resin
+methacrylate) (PMMA)/epoxy resin) were carried out and PMMA, respectively. Three specimens were tested
+using the combined caustic method and drop weight foreachconfiguration.
+experimental system. Two loading angles (ω=30(cid:1), 60(cid:1))
+are considered in this work, which are defined as the
+angle between the loading direction and the material 2.2 | Test apparatus
+interface. To create a strong interface, the interface
+between the PMMA and epoxy resin was bonded using The dynamic fracture behavior of materials is different
+Loctite-330 adhesive. For the adhesive, the adopted from the static fracture behavior. The dynamic fracture
+values were Young's modulus=800MPa, Poisson's strength of materials is often related to the dynamic
+ratio=0.15, shear strength=20.2MPa, tensile loading rate. Therefore, the dynamic crack behavior of
+strength=35MPa, mode I fracture energy=0.12N/mm, materials is different under different loading rates. This
+and mode II fracture energy=0.24N/mm.46 Additional study used a dynamic loading system based on a three-
+surface preparation was performed prior to bonding to point bend testing apparatus combined with a drop
+obtain an effective bonding surface of the two layers. weight.Inthedropweighttestsystem,theimpactenergy
+Sandpaper was first used to polish the surface of the is produced by the free fall of a hammer from a certain
+specimen to be bonded to maintain bonding surface flat, height. Theimpactvelocityofthe dropweightcanthere-
+and then cleaned of any residue on the surface. Before fore be controlled by designing the drop height. In this
+FIGURE 1 Schematicdiagramofalayered
+specimenloadedinthree-pointbendingbya
+dropweightimpactsystem[Colourfigurecanbe
+viewedatwileyonlinelibrary.com]
+FIGURE 2 Schematic
+diagramofthedynamiccaustics
+experimentalsystem[Colour
+figurecanbeviewedat
+wileyonlinelibrary.com]
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 4 =====
+ZHOUETAL. 3549
+experimental test, the weight of the hammer was 1.2kg.
+Thesetupofthedynamiccausticsexperimentalsystemis
+shown in Figure 2, including a high-speed camera
+(Fastcam-SA5-16G, Photron Co., Japan) used for data
+recording. To achieve accurate data acquisition, it is
+necessary to ensure that the surface of the layered
+specimen remains perpendicular to the parallel light
+beam. The length between the imaging plane of the
+camera and the specimen middle plane is 300cm, which
+FIGURE 3 (AandB)Causticimagepatternsofthetwo
+is represented by the symbol Z in classical caustics
+0 materialsunderdropweightloading[Colourfigurecanbeviewed
+theory.47 The recording speed of camera is 100,000
+atwileyonlinelibrary.com]
+framespersecond,andaresolutionof320(cid:3)192pixelsis
+usedinthephotography.
+2.3 | Fracture parameters measurement
+The caustics method was developed combining high-
+speed photography with optical theory of materials.48
+When a crack occurs in a transparent material in the
+beam, the thickness of the material around the crack tip
+changes. The light beam previously transmitted in
+parallel deflects around the crack tip, and a shadow
+spot around the crack tip occurs at some distance
+behind the specimen. There is an inherent relationship
+between these optical parameters and the stress state at
+the crack tip. The principle of caustics method is to
+establish the quantitative theoretical formula for this
+relationship.Thus,thefractureparametersofthemoving
+crack tip can be determined by the caustics method.23
+In this method, stress intensity factors (SIFs) can be
+obtained:
+pffiffiffi (cid:3) (cid:4)
+2 2π D
+K ¼ T,L fðvÞ ð1Þ
+I
+3Z 0 dc t
+λ3=2 δ
+T,L
+K ¼μK ð2Þ
+II I
+where D represents the maximum diameter of the
+T,L
+causticpatternandδ isacoefficientrelatedtoD ,the
+T,L T,L
+valuesofthemare3.1702and3,respectively.Termsd,c,
+t
+and λ denote the specimen thickness, stress optical
+constant,andscalefactor,respectively.Thevalueofthem
+are0.005m,0.85(cid:3)10 (cid:4)10m2/Nand 1,respectively. fðvÞ is
+the dynamic correction factor considering crack velocity,
+butchangeofcausticsgeometryduetocrackvelocitycan
+be ignored. The ratio of DT/DL increases with crack
+velocity; however, this increase is very small, below 0.4%
+at 400m/s20. Thus, in most cases, change of caustics
+geometry due to crack velocity can be ignored. μ is a
+FIGURE 4 (AandB)Causticimagepatternsoflayered
+coefficient related to ðD Lmax (cid:4)D Lmin Þ=D Lmax ,20 D Lmax specimenfortwoloadingangles[Colourfigurecanbeviewedat
+and D Lmin are the maximum longitudinal diameter and wileyonlinelibrary.com]
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the applicable
+Creative
+Commons
+License
+
+
+===== PAGE 5 =====
+3550 ZHOUETAL.
+the minimum longitudinal diameter of the asymmetrical
+causticspattern,respectively.
+Typical caustic images of the different monolithic
+specimens under drop weight loading are shown in
+Figure 3.Theimpact pointislocated onthecenterline of
+the specimen to ensure mode I loading conditions. The
+calculated values of the initial stress intensity factors of
+PMMA and epoxy are 1.1 and 0.68MPa(cid:5)m1/2,
+respectively.
+2.4 | Effect of loading angle on the
+fracture characteristics of the interfacial
+crack
+Figure 4 shows typical caustic spots of the specimens
+with two loading angles. The mode I moving crack tipin
+the PMMA material can be identified by the caustic
+shadow spot until it approaches the interface. The
+shadow spot of the interface of the moving crack
+correspondingtothePMMAissmall,andtheasymmetry
+in the shadow spot patterns of the interface cracks
+indicates mixed-mode cracking in the interface. The
+initial mode I crack propagates in the PMMA medium
+before approaching the interface. When approaching the
+interface, the propagation of the crack deflects along the
+interface for a distance, then emerges from the interface
+into the epoxy resin. Figure 5 shows that the travel
+distance of the moving crack in the interface is reduced
+from 12 to 6mm upon increasingthe loading angle from
+30(cid:1) to 60(cid:1). The final crack propagation path pattern in
+the layered specimen is shown in Figure 5. There are
+onlymarginaldifferencesforidenticalloadingangles.
+Figure 6 shows plots of the stress intensity factors in
+the two configurations. It is noted that t=0μs appears FIGURE 6 (AandB)Evolutionofstressintensityfactorsin
+thetwoconfigurations[Colourfigurecanbeviewedat
+to be the time of crack initiation at the pre-cut notch.
+wileyonlinelibrary.com]
+Figure 6A shows the stress intensity factor histories of
+the propagating crack in the case of a 30(cid:1) loading angle.
+The change curve of the stress intensity factor initially
+decreases and then increases. Before the crack reaches
+the interface, K increases to a peak value of
+I
+1.34MPa(cid:5)m1/2,whilethevalueofK remainsnearlyzero
+II
+in the PMMA material. As the crack reaches the inter-
+face, K decreases rapidly. When crack enters the inter-
+I
+facefromPMMA,K increasesprominently,suggestinga
+II
+mixed-mode crack in the interface. When cracks pene-
+trate epoxy resin material, K again approaches zero.
+II
+Figure 6B shows the stress intensity factor histories of a
+specimen in the case of a 60(cid:1) loading angle. The sample
+with the 60(cid:1) loading angle also shows similar distinct
+FIGURE 5 (AandB)Experimentrepeatability[Colourfigure characteristics.Beforethecrackapproachestheinterface,
+canbeviewedatwileyonlinelibrary.com] K reaches apeakvalueof1.24MPa(cid:5)m1/2,whichislower I
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the applicable
+Creative
+Commons
+License
+
+
+===== PAGE 6 =====
+ZHOUETAL. 3551
+than that in the case of the 30(cid:1) loading angle. Figure 7 IV, the crack velocities are much lower in the vicinity of
+shows the evolution of the velocity histories of the theloadingpin.
+moving crack tip in both specimen configurations. Four
+distinct regions can be identified in the crack velocity
+histories of the bi-material specimens. In region I, the 3 | NUMERICAL STUDY
+velocity of the initiating crack gradually reaches a
+constant level for propagation. A reduction of crack-tip 3.1 | Computational model description
+velocity is found in both configurations near the inter-
+face. In region II, the interface crack velocity increases The computational domain can be discretized into finite
+rapidly, and the measured crack velocity is considerably elements, which can be partially continuous, that is,
+higher in the case of the 30(cid:1) loading angle. In region III, CDEM domains.49 The CDEM domain can be used to
+a rapid velocity decrease occurs in both cases and simulate the evolution of block elements from a
+remains a constant value for a period of time. In region continuous to a discontinuous field by constructing
+contact interfaces between adjacent blocks.50 As shown
+in Figure 8, the discrete domain is created along the
+anticipated crack path, and the remaining part is set as
+thecontinuousdomain.Thisgreatlyreducestherequired
+computation time because thediscretizationofthe entire
+numericalmodelisavoided.
+The failure mechanism between the two blocks is
+interpreted by springs, which connect the FE and DE
+elements. A stress-based, mixed-mode failure criterion is
+implemented into the traditional CDEM framework to
+accurately simulate interface cracking.51 The maximum
+tensile-stress criterion and mixed-mode failure criterion
+areappliedtoinvestigatethefailureevolutionofthehost
+materialandtheinterface,respectively:
+Tensile failure criterion:σ ≥(cid:4)σ ð3Þ
+T T
+Mixed-modefailurecriterion36:
+ð4Þ
+ðmaxð0,σ Þ=σ Þ2þðσ =σ Þ2¼1
+T TI S SI
+where σ is the tensile strength of the host material, σ
+T T
+and σ are the normal and shear stresses in the current
+S
+time step, respectively, and σ and σ are the tensile
+TI SI
+and shearstrength ofthe interface, respectively,which is
+defined by the strength of the adhesive. This can be
+calculated fromthe stiffnessvaluebased onthetheoryof
+material strength in molecular mechanics and material
+fracturingas52
+8
+>>>>>>>< k n ¼ E 4G σ T I
+f
+Gσ
+k ¼ T ð5Þ
+>>>>>>>:
+G
+s
+¼
+4G
+E
+I
+f
+I
+2ð1þνÞ
+FIGURE 7 (AandB)Crackvelocityhistoriesofthetwo
+configurations[Colourfigurecanbeviewedatwileyonlinelibrary. where k n , k s , GI f , GI f I, E, G, ν, and σ T are the normal
+com] stiffness, shear stiffness, mode I fracture energy, mode II
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 7 =====
+3552 ZHOUETAL.
+FIGURE 8 Numericalmodelofthedrop
+weightsystem[Colourfigurecanbeviewedat
+wileyonlinelibrary.com]
+TABLE 1 Mechanicalpropertiesofthelayeredmaterial
+Material E(GPa) υ ρ(kg/m3) σ t(MPa)
+PMMA54 6.1 0.31 1,180 38
+Epoxy55 3.2 0.35 1,180 37.9
+Note:E=elasticmodulus;υ=Poisson'sratio;σ
+t
+=tensilestrength;
+ρ=density.
+fracture energy, Young's modulus, shear modulus,
+Poisson's ratio, and tensile strength, respectively. The
+procedure of the explicit scheme for the CDEM is not
+presented here; interested readers are referred to Yue
+etal53forarecentoverview.
+3.2 | Validation of numerical model
+FIGURE 9 Sizeeffectonfailureprocessfortheinterface
+A 3D numerical model is established according to the fractureoflayeredmaterials[Colourfigurecanbeviewedat
+real configuration of the experimental system, which wileyonlinelibrary.com]
+containsatetrahedron,wedge,andhexahedronelements.
+The mechanical properties of the host materials used in
+theexperimentsarelistedinTable1. mesh sizes the fracture is significantly different from
+To invest the effect of different finite element those in the simulations with smaller mesh sizes. There-
+dimensions on the numerically predicted crack path, fore, it is evident that the crack path converges with the
+firstly, we need perform a mesh size sensitivity analysis decrease of element size. The case of loading angle 60(cid:1) is
+for numerical model. Different finite element size h=1, simulated using the proposed numerical model to verify
+1.1, 1.2, 1.3, 1.4mm around the potential crack path are its accuracy. In addition, the mesh topology of the
+used in five numerical models for the loading angle 60(cid:1) numerical model is shown in Figure 10A, and the finite
+case. The effect of element size on the interface crack element size h=1mm around the potential crack path
+lengthisshowninFigure9.Itisfoundthatthelengthof areusedinthesenumericalmodels.
+interface crackinthesimulations with meshsizesof1to The simulation results are shown in Figure 10B,C.
+1.3mm is similar. While in the simulations with larger The interfacial crack length in the specimens with
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the applicable
+Creative
+Commons
+License
+
+
+===== PAGE 8 =====
+ZHOUETAL. 3553
+FIGURE 10 Experimental
+resultssimulationfor(A)mesh
+topology,(B)crackpath,and
+(C)crackvelocityhistory
+[Colourfigurecanbeviewedat
+wileyonlinelibrary.com]
+loading angles of 30(cid:1) and 60(cid:1) are 11.8 and 5.2mm, experiments.Theremaybetworeasonsforthiserror:the
+respectively. The simulated crack length shows little first is the error of experimental data measurement
+differencewiththatoftheexperimentalvalues,especially (shortcomings of caustic method); Second, in numerical
+in the case of the 60(cid:1) loading angle. The crack propaga- simulation, the calculation parameters of materials are
+tionpathcalculatedbythenumericalmethodisgenerally obtained by directly quoting the experimental data in
+consistentwiththeexperimentalresults,andcansuccess- others'articles,ratherthanfromlaboratorytests.
+fullysimulatetheeffectoftheloadingangleonthecrack
+path to a certain extent. This indicates that the proposed
+model can reasonably simulate the interface crack of 3.3 | Effect of interface strength
+layered materials in drop weight experiments. To further properties on the interface crack of layered
+verify the numerical model, the numerical simulation of materials
+crack velocity histories for the loading case 60(cid:1) is shown
+in Figure 10C, and the overall change law is consistent The interface fracture characteristics of layered materials
+with the experimental results. However, the crack are largely determined by the strength parameters
+velocity in numerical calculations is higher than that in (tensile strength and shear strength) of the interfacial
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the applicable
+Creative
+Commons
+License
+
+
+===== PAGE 9 =====
+3554 ZHOUETAL.
+FIGURE 11 Fractureoflayeredmaterials
+inconfigurationI(S:shearstrength;T:tensile
+strength)[Colourfigurecanbeviewedat
+wileyonlinelibrary.com]
+FIGURE 12 Fractureoflayeredmaterials
+inconfigurationII(S:shearstrength;T:tensile
+strength)[Colourfigurecanbeviewedat
+wileyonlinelibrary.com]
+bonding materials. Numerical test schemes that consider loading angle to 60(cid:1), when the interface strength
+different interface tensile strength and shear strength are increases to a certain value (S30T25), the original propa-
+designed to investigate the effect of adhesive strength on gating crack in the PMMA directly passes through the
+interface fracturing in the above two experimental interfaceintotheepoxyresinratherthanextendingalong
+configurations. The simulation results are shown in the interface (Figure 12). The crack propagation distance
+Figures 11 and 12. The numerical simulation results in at the interface generally decreases with increasing
+Figure 11 show that for a loading angle of 30(cid:1), the interfacestrength.Thisshowsthattheinterfaceproperty,
+original crackfirstverticallypenetrates thePMMAmate- similar to the interface loading angle, is an important
+rial and then extends a certain distance at the interface, factor that affects the fracture characteristics of the
+ultimately entering the epoxy resin. Upon increasing the interface. To more directly show the numerical
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the applicable
+Creative
+Commons
+License
+
+
+===== PAGE 10 =====
+ZHOUETAL. 3555
+calculation results, Figure 13 compares the interface interface crack propagation is greater than that of the
+cracklengthofthetwoloadingangles.Inbothconfigura- interface tensile strength. The effect of shear strength on
+tions, theinfluenceofthe interface shearstrengthon the the interface crack propagation gradually decreases with
+increasing loading angle, whereas the interface tensile
+strengthhasalmostnoeffect.
+3.4 | Effect of impact velocity on the
+interface crack of layered materials
+Three drop hammer impact velocities (1.5, 2.0, and
+2.5m/s) are selected in the numerical model to study its
+effect on the crack propagation law of interface fractur-
+ing. Here, only the configuration with a loading angle of
+30(cid:1) is considered, and the shear strength and tensile
+strength of the interface are taken as 25MPa. The
+numerical results areshown inFigure 14,indicating that
+the propagation length of the interfacial crack increases
+significantlywithincreasingvelocity.
+Corresponding numerical models are established to
+further investigate the effect of adhesive strength on the
+interface crack behavior at different impact velocities.
+The calculation results of the numerical models are
+displayedinFigure15andshowthatshearstrengthhasa
+more notable effect than tensile strength on crack
+behaviorattheinterface atanimpactvelocityof1.5m/s.
+However, with increasing impact velocity, the effect
+of tensile strength on the interface crack gradually
+increases.
+4 | LIMITATIONS AND FUTURE
+STUDIES
+Althoughthefracturecharacteristicsandcrackbehaviors
+of layered brittle materials is well investigated, there are
+severallimitationsinthepresentwork.Theexperimental
+resultsindicatethatthemeasurementofcausticspatterns
+isaffectedbytheadhesive,inparticular,theprofileofthe
+caustics pattern becomes unclear when the crack tip
+FIGURE 13 Interfacecracklengthinthetwoconfigurations
+atconstant(A)tensilestrengthand(B)shearstrength[Colour approaches to the interface. For the numerical method,
+figurecanbeviewedatwileyonlinelibrary.com] due to the inherent shortcoming of CDEM, crack
+FIGURE 14 Interfacefracturesdeveloped
+underdifferentimpactvelocities:(A)1.5,(B)2.0,
+and(C)2.5m/s[Colourfigurecanbeviewedat
+wileyonlinelibrary.com]
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 11 =====
+3556 ZHOUETAL.
+The effect of shear strength on the interfacial crack
+propagation length gradually decreases with increas-
+ingimpactvelocity,whiletheeffectoftensilestrength
+graduallyincreases.
+ACKNOWLEDGEMENTS
+This research was supported by the National Natural
+ScienceFoundationofChina(No.52174094).
+AUTHOR CONTRIBUTIONS
+Jun Zhou: Conceptualization, methodology, investiga-
+tion, formal analysis, visualization, data curation, and
+writing–original draft. Zhongwen Yue: Funding
+acquisition, supervision, resources, and writing–review
+and editing. Chun Feng: Software and writing–review
+and editing. Peng Wang: Investigation and data
+curation. Xiaolei Yue: Investigation and data curation.
+FIGURE 15 Interfacecracklengthfordifferentimpact TiejunTao:Investigationanddatacuration.
+velocities[Colourfigurecanbeviewedatwileyonlinelibrary.com]
+DATA AVAILABILITY STATEMENT
+The data that support the findings of this study are
+availablefromthecorrespondingauthoruponreasonable
+calculation is sensitive to the topology of the primary request.
+mesh. Further improvements are therefore underway to
+addresstheseshortcomings. NOMENCLATURE
+c stressopticalconstant
+t
+d denotethespecimenthickness
+5 | CONCLUSIONS D maximumdiametersofacausticspattern T,L
+E Young'smodulus
+This paper presents experiments and simulations on the fðvÞ dynamiccorrectionfactor
+fracture behavior of interface cracks using a drop weight G shearmodulus
+loading system. The fracture parameters of the propagat- GI modeIfractureenergy
+f
+ing crack are obtained by caustics analysis. The effect of GII modeIIfractureenergy
+f
+strength properties on interface crack behavior are K modeIstressintensityfactors
+I
+investigated using the CDEM. The main conclusions are K modeIIstressintensityfactors
+II
+asfollows. k normalstiffness
+n
+k shearstiffness
+s
+1. The crack mainly propagates in mode I in the host SIFs stressintensityfactors
+material (PMMA and epoxy resin) but enters the Z distance between specimen middle plane and
+0
+interfaceinamixedmode. cameraimagingplane
+2. Afterthecrackenterstheinterface,thecrackpropaga- δ coefficientrelatedtoD
+T,L T,L
+tion speed increases significantly. Higher crack dip λ scaledfactor
+angles are associated with greater crack propagation μ coefficientrelatedtoðD (cid:4)D Þ=D
+Lmax Lmin Lmax
+speedincreasesafterenteringtheinterface. v Poisson'srate
+3. Interface strength has a notable effect on interfacial ρ density
+crack propagation. The effect of shear strength on the σ normalstressincurrenttimestep
+T
+interface fracture is greater than that of tensile σ tensilestrengthofthehostmaterials T
+strength. With increasing interface inclination angle, σ shearstressincurrenttimestep
+S
+the effect of shear strength on the interface crack σ tensilestrengthoftheinterface TI
+propagation is more notable than that of tensile σ tensileandshearstrengthoftheinterface SI
+strength.
+4. The propagation length of the interface crack ORCID
+increasessignificantlywithincreasingimpactvelocity. JunZhou https://orcid.org/0000-0001-9180-3105
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the applicable
+Creative
+Commons
+License
+
+
+===== PAGE 12 =====
+ZHOUETAL. 3557
+REFERENCES 19. Tan X, Konietzky H, Frühwirt T, Dan DQ. Brazilian tests on
+transversely isotropic rocks: laboratory testing and numerical
+1. ShiX,YaoW,LiuD,XiaK,TangT,ShiY.Experimentalstudy
+simulations.RockMechRockEng.2015;48(4):1341-1351.
+of the dynamic fracture toughness of anisotropic black shale
+20. QiuYZ,YangR.ModeIstressintensityfactorsmeasurements
+using notched semi-circular bend specimens. Eng Fract Mech.
+inPMMAbycausticsmethod:acomparisonbetweenlowand
+2018;205:136-151.
+highloadingrateconditions.PolymTest.2019;76:273-285.
+2. WuH,PollardDD.Modelingafracturesetinalayeredbrittle
+21. YueZ,QiuP,YangR,ZhangS,YuanK,LiZ.Stressanalysisof
+material.EngFractMech.1992;42(6):1011-1017.
+theinteractionofarunningcrackandblastingwavesbycaus-
+3. Wu J. Calculation of mixed-mode stress intensity factors for a
+ticsmethod.EngFractMech.2017;184:339-351.
+cracknormaltoabimaterialinterfaceusingcontourintegrals.
+22. YaoXF,XuW,YehHY.Investigationofcracktipevolutionin
+EngFractMech.2003;70(13):1675-1695.
+functionallygradedmaterialsusingopticalcaustics.PolymTest.
+4. Gao Y, Feng XT. Study on damage evolution of intact and
+2007;26(1):122-131.
+jointed marble subjected to cyclic true triaxial loading. Eng
+23. YaoXF,XuW.Recentapplicationofcausticsonexperimental
+FractMech.2019;215:224-234.
+dynamicfracturestudies.FatigueFractEngMaterStruct.2011;
+5. SsaB,EdhB,TkB,HmnB.Theeffectofstressdistributionon
+34(6):448-459.
+theshapeanddirectionofhydraulicfracturesinlayeredmedia.
+24. Sanford RJ. Determining fracture parameters with full-field
+EngFractMech.2019;215:151-163.
+opticalmethods.ExperMech.1989;29(3):241-247.
+6. ZuoJP,LiYL,LiuC,LiuHY,LeiL.Meso-fracturemechanism
+25. Zhou YY, Feng XT, XuDP, Fan QX.An enhanced equivalent
+anditsfracturetoughnessanalysisofLongmaxishaleincluding
+continuummodelforlayeredrockmassincorporatingbedding
+different angles by means of M-SENB tests. Eng Fract Mech.
+structureandstressdependence.IntJRockMechMinSci.2017;
+2019;215:178-192.
+97:75-98.
+7. Wang J, Xie L, Xie H, et al. Effect of layer orientation on
+26. Bouhala L, Shao Q, Koutsawa Y, et al. An XFEM crack-tip acoustic emission characteristics of anisotropic shale in
+enrichment for a crack terminating at a bi-material interface.
+Braziliantests.JNatGasSciEng.2016;36(PartB):1120-1129.
+EngFractMech.2013;102:51-64.
+8. HengS,GuoY,YangC,DaemenJJK,LiZ.Experimentaland
+27. YangSQ,YinPF,HuangYH.Experimentanddiscreteelement
+theoretical study of the anisotropic properties of shale. Int J
+modelling on strength, deformation and failure behaviour of RockMechMinSci.2015;74:58-68.
+shaleunderBraziliancompression.RockMechRockEng.2019;
+9. MaT,WuB,FuJ,ZhangQ,ChenP.Fracturepressurepredic-
+52(7):4339-4359.
+tion for layered formations with anisotropic rock strengths.
+JNatGasSciEng.2017;38:485-503. 28. Liu Z, Xu H, Zhao Z, Chen Z. DEM modeling of interaction
+10. Chalivendra VB, Rosakis AJ. Interaction of dynamic mode-I between the propagating fracture and multiple pre-existing
+cracks with inclined interfaces. Eng Fract Mech. 2008;75(8): cemented discontinuities in shale. Rock Mech Rock Eng. 2019;
+2385-2397. 52(6):1993-2001.
+11. Liu H, Meng X, Zhang H, Nie H, Li Y. The dynamic crack 29. ParkB,MinKB.Bonded-particlediscreteelementmodelingof
+propagationbehaviorofmodeIinterlaminarcrackinunidirec- mechanical behavior of transversely isotropic rock. Int J Rock
+tional carbon/epoxy composites. Eng Fract Mech. 2019;215: MechMinSci.2015;76:243-255.
+65-82. 30. XiaoHT,YueZQ.Athree-dimensionaldisplacementdisconti-
+12. FeiY,FengXT,RongC,XiaK,JinC.Dynamictensilefailure nuity method for crack problems in layered rocks. Int J Rock
+ofthe rockinterface between tuffandbasalt. Rock MechRock MechMinSci.2011;48(3):412-420.
+Eng.2012;45(3):341-348. 31. Wang XE, Yang J, Pan ZF, Wang FL, Meng YR, Zhu YH.
+13. Sundaram BM, Tippur HV. Dynamic crack growth normal to Exploratory investigation into the post-fracture model of
+an interface in bi-layered materials: an experimental study laminated tempered glass using combined Voronoi-FDEM
+using digital gradient sensing technique. Exper Mech. 2016; approach.IntJMechSci.2021;190:1-11.
+56(1):37-57. 32. LisjakA,GaritteB,GrasselliG,MüllerHR,VietorT.Theexcava-
+14. Alneasan M, Behnia M, Bagherpour R. Analytical tionofacirculartunnelinabeddedargillaceousrock(Opalinus
+investigationsofinterfacecrackgrowthbetweentwodissimilar clay):short-termrockmassresponseandFDEMnumericalanal-
+rock layers under compression and tension. Eng Geol. 2019; ysis.TunnUndergrSpaceTechnol.2015;45(45):227-248.
+259:1-12. 33. Sun L, Liu Q, Grasselli G, Tang X. Simulation of thermal
+15. QiuH,ZhuZ,WangF,WangM,MaoH.Dynamicbehaviorof cracking in anisotropic shale formations using the combined
+a running crack crossing mortar-rock interface under impact- finite-discreteelementmethod.ComputGeotech.2020;117:1-14.
+ingload.EngFractMech.2020;240:1-18. 34. ChenX,ChanA.Modellingimpactfractureandfragmentation
+16. Duan K, Kwok CY. Discrete element modeling of anisotropic of laminated glass using the combined finite-discrete element
+rockunderBrazilian testconditions.Int JRock MechMinSci. method.IntJImpactEng.2018;112:15-29.
+2015;78:46-56. 35. Ju Y, Wang Y, Su C, Zhang D, Ren Z. Numerical analysis of
+17. Dan DQ, Konietzky H, Herbst M. Brazilian tensile strength thedynamicevolutionofmining-inducedstressesandfractures
+testsonsomeanisotropicrocks.IntJRockMechMinSci.2013; in multilayered rock strata using continuum-based discrete
+58:1-7. elementmethods.IntJRockMechMinSci.2018;113:191-210.
+18. Dan DQ, Konietzky H. Numerical simulations and interpreta- 36. Torabi AR, Pirhadi E. Notch failure in laminated composites
+tions of Brazilian tensile tests on transversely isotropic rocks. under opening mode: the virtual isotropic material concept.
+IntJRockMechMinSci.2014;71:53-63. Composites.2019;172(SEP.1):61-75.
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 13 =====
+3558 ZHOUETAL.
+37. TorabiAR, Pirhadi E.Failure analysis of round-tip V-notched 48. Theocaris PS. Elastic Stress Intensity Factors Evaluated by
+laminated composite plates under mixed mode I/II loading. Caustics.Netherlands:Springer;1981.
+TheoretApplFractMech.2019;104(2):1-16. 49. Ma K, Tang CA, Wang LX, et al. Stability analysis of under-
+38. AlfanoG,CrisfieldMA.Finiteelementinterfacemodelsforthe ground oil storage caverns by an integrated numerical and
+delamination analysis of laminated composites: mechanical microseismic monitoring approach. Tunn Undergr Space
+and computational issues. Int J Numer Methods Eng. 2001; Technol.2016;54:81-91.
+50(7):1701-1736. 50. Yue Z, Zhou J, Feng C, Li A, Qiu P, Gang M. Numerical
+39. Torabi AR, Pirhadi E. Extension of the virtual isotropic investigation of the effect of holes on dynamic fracturing in
+materialconcepttomixedmodeI/IIloadingforpredictingthe multi-flawed granite. Fatigue Fract Eng Mater Struct. 2021;
+last-ply-failure of U-notched glass/epoxy laminated composite 44(7):1883-1896.
+specimens.ComposPartBEng.2019;176:1-12. 51. Besant T, Davies G, Hitchings D. Finite element modelling
+40. Song JH, Kim DJ, Lee SH, et al. A comparative study on of low velocity impact of composite sandwich panels.
+dynamicfracturewithfiniteelementmethods.ComputatMech. Composites Part a Applied Science and Manufacturing. 2001;
+2008;42(2):239-250. 32(9):1189-1196.
+41. Maio UD, Greco F, Leonetti L, et al. A refined diffuse 52. Gui Y, Bui HH, Kodikara J. An application of a cohesive
+cohesive approach for the failure analysis in quasibrittle fracture model combining compression, tension and shear in
+materials—part I: theoretical formulation and numerical softrocks.ComputGeotech.2015;66(MAY):142-157.
+calibration.FatigueFractEngMaterStruct.2019;43(2):1-21. 53. Yue ZW, Zhou J, Chun F, Wang X, Linzhi P, Cong JY.
+42. Wang M, Gao K, Feng YT. An improved continuum-based Coupling of material point and continuum discontinuum
+finite–discrete element method with intra-element fracturing element methods for simulating blast-induced fractures in
+algorithm.ComputMethodsApplMechEng.2021;384:1-17. rock.ComputGeotech.2022;144:1-11.
+43. Torabi AR, Pirhadi E. On the ability of the notch fracture 54. Meng,Zhu,Zheming,etal.Studyoftheeffectofemptyholes
+mechanicsinpredictingthelast-ply-failureofbluntV-notched on propagating cracks under blasting loads. Int J Rock Mech
+laminatedcomposite specimens:ahardproblemcanbeeasily MinSci.2018;103:186-194.
+solved by conventional methods. Eng Fract Mech. 2019; 55. Wang PD, Lei HS, Zhu XL,Chen HS, Fang DN. Investigation
+217:1-15. on the mechanical properties of epoxy resin with void defects
+44. HaoW,ShengX,GuoG,ChenX,ZhuJ.Mixedmodedynamic using digital image correlation and image-based finite
+crack-fiberbundleinteractionusingcaustics.PolymTest.2016; elementmethod.PolymTest.2018;72:223-231.
+55:230-237.
+45. Xu C, Yuan Y, Zhao C, Tan PJ, Xu X, Li Y. Dynamic crack-
+interfaceinteractionsinSGPlaminatedglass:anexperimental
+investigation.MechMater.2018;122:76-84. Howtocitethisarticle:ZhouJ,YueZ,FengC,
+46. SteinN,Weißgraeber P, BeckerW. Amodelfor brittle failure WangP,YueX,TaoT.Experimentsandnumerical
+in adhesive lap joints of arbitrary joint configuration. Compos simulationsondynamiccrackbehavioratthe
+Struct.2015;133:707-718. interfaceoflayeredbrittlematerial.FatigueFract
+47. Qiu P, Yue Z, Yang R, Ju Y. Modified mixed-mode caustics EngMaterStruct.2022;45(12):3546‐3558.doi:10.
+interpretation to study a running crack subjected to obliquely
+1111/ffe.13829
+incidentblaststresswaves.IntJImpactEng.2021;150(3):1-19.
+14602695,
+2022,
+12,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1111/ffe.13829
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License

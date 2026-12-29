@@ -1,0 +1,704 @@
+
+
+===== PAGE 1 =====
+Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593
+www.elsevier.com/locate/cma
+Hybrid discrete element/finite element method for fracture analysis
+N. Monteiro Azevedo a, J.V. Lemos b,*
+aCAeMD,Av.D.RodrigodaCunha,10R/cB1700-141Lisboa,Portugal
+bLNEC,Av.Brasil101,1700-066Lisboa,Portugal
+Received12February2004;receivedinrevisedform10January2005;accepted7October2005
+Abstract
+ThediscreteelementmethodDEMhasbeenusedinfracturemechanicsstudiesofheterogeneousmedia,forexampleplainconcrete.
+Oneofthecurrentlimitationsofparticlemethodsforfractureanalysisisrelatedwiththehighnumberofparticlesthatarenecessaryin
+the discretization,which limits theuseof particlesystems inlarger structures.Inorderto applythe particlemethodto the analysisof
+largerstructures,ahybridmethodisproposedwhichusestheDEMinthediscretizationofthefracturezone,and,usesforthesurround-
+ing areas a discretization based on the finite element method. Test results of the hybrid model and two applications to notched beam
+fracture experimentsin mode Iand in mixedmodeare presented anddiscussed.
+(cid:2)2005Elsevier B.V.All rightsreserved.
+Keywords: Particlemethods;Discreteelement;Meso-levelanalysis;Concretefracture
+1. Introduction
+The discrete element method DEM was initially applied for the analysis of discontinuous media, e.g. rock mechanics
+and soil mechanics. Recently the DEM has been used in the fracture studies of continuous media, for example concrete.
+BysimulatingtheconcretemicrostructuretheDEMparticlemethodpreventslocalizationofdamageintoregions,notsuf-
+ficiently large, when compared to the inhomogeinity size [2].
+In [3], where an equivalent particle model to a DEM rigid circular particle scheme is used, the need of an interface
+methodwhichconnectstheparticlesystemusedonthecrackedzonetoafiniteelementmethodFEMdiscretizationapplied
+ontheremainingpartispointed outinordertoreducethenumberofparticlesusedin3Dproblemsorinlarge2Dprob-
+lems. In [19] the lattice method is used only in the zone where the fracture process is expected to take place and a FEM
+element mesh is used to discretize the surrounding areas. As proposed in [19] the bar finite elements are connected to
+the 4 node quadrilateral finite elements by imposing displacement compatibility between the bar element nodes and the
+finite elements edges to which they are found to belong.
+In the context of the DEM several improvements have been adopted which have introduced FEM technology in the
+DEMformulation.TheinitialDEMwhichwasbasedonrigidblocksnowallowsalsotheblockstodeformbydiscretizing
+each block with an internal FEM mesh. Simple elements are usually preferred, e.g. triangles in 2D and tetrahedra in 3D,
+whichcanbemadetofitarbitrarygeometriesandalsoallowtheblocktoretaintheinitialpolygonalorpolyhedralbound-
+ary after deformation, making contact definition simpler and more efficient [6].
+Other algorithms have been proposed in the literature coupling the DEM with the FEM by replacing the rigid blocks
+withfiniteelementsandadoptingtheoriginalDEMproceduresfortheinteractionoftheseveralblocks.Theincorporation
+* Correspondingauthor.
+E-mailaddress:vlemos@lnec.pt(J.V.Lemos).
+0045-7825/$-seefrontmatter (cid:2)2005ElsevierB.V.Allrightsreserved.
+doi:10.1016/j.cma.2005.10.005
+
+
+===== PAGE 2 =====
+4580 N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593
+oftheFEMtechnologyincreasesthedeformationcapabilitiesofthepreviouslyrigidblockmesh.Examplesofthesespro-
+cedurescanbefoundin[5]whichusessinglequadrilateralfiniteelements,in[15]forthestudyofimpact-inducedfragmen-
+tation of particles and in [11] for the fracture studies of solids.
+In[4]ispresentedanalgorithmwhichcoupledquadrilateralfiniteelementswithrigidblocksforthetransientanalysisof
+cavernsinjointedmedia.Boththefiniteandthediscreteelementequilibriumequationsareintegratedexplicitlybythecen-
+treddifferencemethod.AttheFEM/DEMboundary,theFEMboundarynodesareassumedtoberigidlyconnectedtothe
+intersecting DEM rigid boundary block.
+In[8]ispresentedahybridmethodfortheanalysisofarchdamsonrockfoundations.Itcombinesdeformablediscrete
+elements which model the rockfoundation with higher order hexahedral finite elementswhich areused tomodel thearch
+dam structure.
+AnexampleofDEM/FEMusingrigidcircularparticlescanbefoundin[14]wheremasonryarchbridgeswithgranular
+back-fillareassessed.Thegranularback-fillismodelledwithrigidcirculardiscreteparticleswhereasforthemasonryarch
+are adopted finite elements enhanced with DEM capabilities.
+In the context of fracture studies rigid circular particles models, which take directly into consideration the meso-struc-
+ture of concrete, have either been applied to experimental specimens with small dimensions or to a rather coarse particle
+assembly with consequences in terms of analysis [10]. Given computer restrictions, in order to be able to analyze large
+structures it is proposed a coupling algorithm which applies a DEM circular particle discretization only on the fracture
+zoneandaFEMbaseddiscretizationontheotherzoneswhereanelasticlinearbehaviourisacceptable.Eachfiniteelement
+is understood to be equivalent to a particle assembly which, on a given macro scale of observation, can be modeled as a
+linear elastic media.An interface element isdefined that enables the coupling between circular rigid particle elements and
+plane quadrilateral finite elements.
+The model is applied to the numerical study of a concrete beam in mode I fracture experiment in a notched beam of
+plain concrete tested by Petersson [13]. Also a mixed-mode concrete fracture experiment on a notched shear beam tested
+byArreaetal.[1]isstudied.Itisshownthatthehybridmodelisabletomodelelasticity,thenon-linearbehaviourandthe
+transitionphasefordifferent loading conditionsinanemergentway, thatiswithout includingthem directlyintheconsti-
+tutive model, a similar behaviour is found to occur in rock [16].
+2. DEM–FEM coupling
+2.1. Introduction
+The coupling of the FEM using quadrilateral finite elements and the DEM using rigid circular finite elements can be
+accomplished by adopting special interface elements which enable the interaction of the circular particles with the edge
+of the quadrilateral finite elements that they are contacting.
+In[7]arigidwallelementisdefinedinordertosetboundaryconditions:thewallisgivenbyalinesegmentandthebasis
+for a particle/line segment contact is defined. In this work, the same concept is used as the quadrilateral finite elements
+edges with only two nodes remain line segments after the element deformation. An equivalent procedure to the rigid wall
+algorithmisapplied,themainissuesthatneedtobedefinedaretheedgemotioninordertosettherelativedisplacementat
+the contact and the distribution of forces from the contact interface to the adjacent edge nodes.
+BoththeFEMandtheDEMequilibriumequationsareintegratedexplicitlybythecentreddifferencemethod.Forboth
+discretizations the same time increment is used, which is the smallest of the two. The influence of the interface element is
+alsoaccountedbeforetheapplicationoftheGershgorin(cid:2)stheorem[20]tothenodesandparticlespresentinthesimulation,
+in order to determine the time increment for numerical stability [10].
+The equation for the translational and rotational motion for the global problem (DEM+FEM), with no damping,
+is given by
+FðtÞ ¼mðx€ (cid:2)gÞ; ð1Þ
+i i i
+MðtÞ ¼Ix_ ¼ðbmR2Þx_ ; ð2Þ
+3 3 3
+whereFðtÞ isthe total appliedforce attime t,m isthetotal mass ofthe particle orthe node,x€ isthe particle translational
+i i
+acceleration,g isthebodyforceacceleration,MðtÞ isthetotalappliedmomentattimet,Iisthemomentofinertia,x_ isthe
+i 3 3
+particleangularacceleration,andbisacoefficientreflectingtheshapeoftheparticle,2/5forasphericalshapeand1/2fora
+disk shaped particle.
+The total applied force at a given instant t for a given particle has to include the contribution of all contacts that the
+particle has, including the contacts with the edges of the quadrilateral finite elements and the exterior applied force.
+The total applied force at a given instantt fora given node has to include theinternal forces resulting from the finite ele-
+mentsdeformationthatthenodeispartof,thecontactforcesoftheparticleswhichareinteractingthroughcommonedges
+and the exterior forces applied at the nodes.
+
+
+===== PAGE 3 =====
+N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593 4581
+Contactrelativedisplacement
+Bodyforces -
+Linearstiffnessmodel
+Force-displacementlaw Updatesetofcontacts
+Displacementsat
+Forces at
+theparticlecentroids
+theparticlecentroids
+andwallsmotion
+Lawofmotion
+Newton'slawofmotion Displacement
+- boundary
+Doubleintegration conditions
+Fig.1. GeneralDEMcalculationcycle.
+ADEM/FEMcycleashereproposedfollowstheprinciplesdefinedforaDEMcycle,seeFig.1.Themaindifferenceis
+that for the force displacement law the nodal internal forces and the interface contact forces for the DEM/FEM contact
+havetobeadded.Alsointhelawofmotion,themotionofthequadrilateralfiniteelementnodeshastobetakenintocon-
+sideration.Thefiniteelementnodesonlyhavetwodegreesoffreedompernodeasnorotationaldegreeoffreedomistaken
+into consideration for the nodes.
+2.2. Force displacement law
+Theboundaryedgesofthefiniteelementsthatareallowedtointeractwiththeparticleassemblyarerepresentedthrough
+wall/edgeelements.Theedgesofthe4-nodeplanestressfiniteelementsareequivalenttoatrussfiniteelementmodelwith
+two degree of freedom per node with a given length L, for this reason the associated edge shape functions are linear, see
+Fig. 2.
+Theforcedisplacementlawfortheinteractionofaparticlewithagivenedgeofaplanefiniteelementshouldbeableto
+definetheforcesdeveloped atthecontactinterfacewhicharerelatedtotheincrementalcontact displacement attheinter-
+faceandalsothemechanismthroughwhichtheforcesaretransferredtotheedgenodalpointsandtothecentreofgravity
+of the rigid circular particles.
+At a given simulation instant the wall/edge length and the wall/edge axial direction are given in function of the nodal
+positions by
+rffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffi
+(cid:3) (cid:4)(cid:3) (cid:4)
+L¼ xnode;j(cid:2)xnode;i xnode;j(cid:2)xnode;i ; ð3Þ
+i i i i
+xnode;j(cid:2)xnode;i
+a ¼ i i . ð4Þ
+i L
+The wall/edge transverse/normal direction, n, is defined based on the wall/edge axial direction through n=((cid:2)a ,a ).
+i 2 1
+Thecontactbetweenthewall/edgeandtheparticlefollowstheprinciplesdefinedin[7].Themainissuesthatneedtobe
+introducedarethedefinitionofthewall/edgevelocityatthecontactpointx_½C(cid:3) andthemechanismthroughwhichthecon-
+i
+tact forces are related to the nodal forces.
+Fig.2. FEMgeometryandassociatededgeshapefunctions.
+
+
+===== PAGE 4 =====
+4582 N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593
+Inordertodefinethevelocityofthewall/edgeentityatthecontactpoint,thenodalvelocitiesaredefinedinanewsetof
+local axes defined by the axial a and transverse directions n, here called the wall/edge reference axes. For a given node h
+i i
+the nodal velocities in the wall/edge reference axes are defined using:
+x_E;h ¼x_E;ha; ð5Þ
+a i i
+x_E;h ¼x_E;hn; ð6Þ
+n i i
+wherex_E;h andx_E;h are,respectively,theaxialandthetransversevelocityatnodehandx_E;h isthevelocityvectorofnodeh
+a n i
+relative to the global axes.
+Inordertodefinethewall/edgevelocityatthecontactpointitisnecessarytosettheaxialandthetransversevelocityof
+the edge. Given the transverse velocity at the edge nodal locations and assuming a rigid body motion in the transversal
+direction itispossibletodefinethecentreofgravityofthewallgiventhenewgeometry,theequivalentwallangularvelo-
+city and the wall translational velocity.
+The rigid body transverse velocity, x_CG;E, is given by
+rb
+x_E;iþx_E;j
+x_CG;E ¼ n n . ð7Þ
+rb 2:0
+The centre of gravity scalar, CG, in local coordinates is given by
+(cid:5) x_E;i(cid:2)x_CG;E(cid:6)
+L
+CG¼(cid:2) n rb . ð8Þ
+x_E;j(cid:2)x_E;i
+n n
+The centre of gravity local coordinates are then given by
+xCG;E ¼x_E;iþCGn. ð9Þ
+i n i
+The angular velocity of the wall/edge entity x½CG;E(cid:3) is defined as
+3
+x_E;i(cid:2)x_CG;E
+x½CG;E(cid:3) ¼ n rb . ð10Þ
+3 CG
+Inordertocompletelydefinethemotioninthetransversaldirectionitisnecessarytofurtherdefinetheequationofmotion
+in the simulation reference axes:
+x_CG;E ¼x_CG;En. ð11Þ
+i rb i
+The expressions for the wall velocity at the centre of gravity, see Eqs. (10) and (11), define the motion in the transverse
+direction forthefinite element edgeinteractingwiththeparticle.With thisformulationitispossibletodefinethevelocity
+at the contact point given the transverse motion of the wall and the particle motion.
+Inordertocompletelydefinethewallvelocityatthecontactpointitisnecessarytoaddthecontributionofthewallaxial
+motion. As an approximation the axial velocity at the contact point x_½C(cid:3) is defined as being the axial velocity at the wall/
+i
+edge contact point x_½C;E(cid:3).
+i
+GiventheshapefunctionsofeachnodeofthecontactedgeasdefinedinFig.2andthelocalpositionofthecontactpoint
+at the wall/edge, l¼x½E;1(cid:3)(cid:2)x½C;E(cid:3), the wall/edge axial velocity is given by
+i i
+x_½C(cid:3) ¼x_E;iN ðx¼lÞþx_E;jN ðx¼lÞ; ð12Þ
+a a i a j
+where N is the edge shape function associated with node h.
+h
+The contact velocity is defined as the relative velocity of the two entities, discrete particle/edge plane finite element, in
+contact at the contact point. The relative velocity of entity U2 relative to entity U1 at the contact point is given by
+(cid:3) (cid:4) (cid:3) (cid:4)
+x_½C(cid:3) ¼ x_½C(cid:3) (cid:2) x_½C(cid:3) ; ð13Þ
+i i i
+U2 U1
+where x_½Cj(cid:3) is the contact point velocity, ðx_½C(cid:3)Þ is the velocity of the entity Ui at the contact point.
+i i Ui
+The velocity of particle U1=B at the contact point is given by
+(cid:3) (cid:4) (cid:3) (cid:4)
+x_½C(cid:3) ¼x_½U1(cid:3)þ(cid:2) x½U1(cid:3) x½C(cid:3)(cid:2)x½U1(cid:3) ; ð14Þ
+i U1 i i3k 3 k k
+whereðx_½C(cid:3)Þ isthetranslationvelocityofdiscreteparticleU1andx½U1(cid:3) istherotationalvelocityofthediscreteparticleU1.
+i U1 3
+Thevelocityofthewall/edgeU2=Eatthecontactpointtakeninconsiderationboththetransverseandtheaxialwall/
+edge velocity is given by
+(cid:3) (cid:4) (cid:3) (cid:3) (cid:4)(cid:4)
+x_½C(cid:3) ¼ x_CG;Eþ(cid:2) x½CG;E(cid:3) x½C(cid:3)(cid:2)x½CG;E(cid:3) þx_½C(cid:3)a. ð15Þ
+i U2 i i3k 3 k k a i
+
+
+===== PAGE 5 =====
+N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593 4583
+(cid:3) (cid:4)
+The increment of the contact displacement Dx½C(cid:3) for a time increment of D is given by
+i t
+Dx½C(cid:3) ¼x_½C(cid:3)D. ð16Þ
+i i t
+Thedisplacementincrementatthecontactpointcanbedecomposedintoitsshear (cid:3) Dx½C(cid:3) (cid:4) andnormal (cid:5) Dx½C(cid:3) (cid:6) components:
+si n
+Dx½C(cid:3) ¼Dx½C(cid:3)n; ð17Þ
+n i i
+Dx½C(cid:3) ¼Dx½C(cid:3)(cid:2)Dx½C(cid:3)n. ð18Þ
+si i n i
+AsEqs.(17)and(18)indicate,thenormalcomponentisstoredasascalarandtheshearcomponentisstoredasavectorin
+global coordinates. Both the normal and shear components are given as the reaction forces to, respectively, the relative
+normal and shear displacements atthe contact. The normal component has a positive value if the interface is undercom-
+pression. The contact force increments are obtained by using the following linear incremental law:
+DF½C(cid:3) ¼(cid:2)k Dx½C(cid:3); ð19Þ
+n n n
+DF½C(cid:3) ¼(cid:2)k Dx½C(cid:3); ð20Þ
+si s si
+whereDF½C(cid:3) isthenormalcontactforce incrementgiven asascalar,k isthenormalcontactstiffness,relating normaldis-
+n n
+placementsincrementswithnormalcontactforcesincrements,DF½C(cid:3)istheshearcontactforceincrementgivenasavectorin
+si
+global coordinates and k is the shear contact stiffness.
+s
+Due to the fact that the shear contact force is stored as a vector in global coordinates it is necessary to define the old
+shearcontactforcereferredtotheoldcontactplaneinthenewcontactplane.Assumingthatbetweeneachtimeincrement
+the contact entities rotations are infinitesimal, the corrected shear force is given by
+F½C;corrected(cid:3) ¼F½C;old(cid:3)(cid:2)(cid:2) (cid:2) F½C;old(cid:3)noldn . ð21Þ
+si si ij3 3mn j m n
+The predicted normal and shear forces acting at the contact are then updated by applying the following equations:
+F½C(cid:3) ¼F½C;old(cid:3)þDF½C(cid:3); ð22Þ
+n n n
+F½C(cid:3) ¼F½C;corrected(cid:3)þDF½C(cid:3); ð23Þ
+si si si
+where F½C;old(cid:3) is the previous normal contact force (scalar storage) and F½C;corrected(cid:3) is the corrected previous shear contact
+n si
+force (vector storage).
+The contact forces are then tested against a given constitutive contact model. Given the corrected normal and shear
+component, the real contact force acting at the contact point is defined by
+F½C(cid:3) ¼F½C(cid:3)n þF½C(cid:3). ð24Þ
+i n i si
+The contribution of the contact force to the resulting force of the particle in contact U is obtained by applying the fol-
+1
+lowing expressions:
+F½U1(cid:3) ¼F½U1(cid:3)(cid:2)F½C(cid:3); ð25Þ
+i i i
+(cid:3) (cid:4)
+M½U1(cid:3) ¼M½U1(cid:3)(cid:2)(cid:2) x½C2(cid:3)(cid:2)x½U1(cid:3) F½C(cid:3); ð26Þ
+3 3 3jk j j k
+where F½U1(cid:3); M½U1(cid:3) is the applied force and moment sums for entity U particle B, Fig. 3.
+i 3 1
+Fig.3. Walldrivenbyforce—contactgeometry.
+
+
+===== PAGE 6 =====
+4584 N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593
+For the interface of a DEM/FEM contact it is further required to define how the contact forces are transmitted to the
+nodes.Theshearandthenormalcontactforcesaredistributedtotheedgenodesaccordingtothenodaledgeshapefunc-
+tions. It is possible to show that by applying the shape functions in the edge transverse direction the same distribution of
+forcesasthatassumingarigidbodymotionisobtained.Giventhis,thenodalforce vectorcanbeupdatedgiventhetotal
+contact force and the assumed axial shape function for the wall element:
+F½E;i(cid:3) ¼F½E;i(cid:3)þF½C(cid:3)N ðx¼lÞ; ð27Þ
+i i i i
+F½E;2(cid:3) ¼F½E;2(cid:3)þF½C(cid:3)N ðx¼lÞ. ð28Þ
+i i i j
+ThemomentM ¼jF½CjUn causedbytheshearcontactforceisnottakenintoconsideration.Itisassumedthatfortheprob-
+si 2
+lemstowhichtheformulationisgoingtobeappliedtheoverlapsaresmallsothatthiscontributiontothewall/edgenodal
+forces can be disregarded.
+TheforcedisplacementlawisappliedtoalltheDEM/FEMcontactspresentinthesimulation.Atendofthisprocedure
+the total applied forces ateach of the entities, discreteparticles/plane stressfinite elements areknown.The applied forces
+are then used to define the new particle positions and also to calculate energy terms.
+2.3. Global stiffness contribution
+In order to implement the discrete element/finite element contact interface in an explicit algorithm it is necessary to
+definetheglobalstiffnesscontributionofthecontactinterfacetoeachnodeandtoeachparticleinordertoobtainthecrit-
+ical time increment or the scaled mass.
+An expression for the node translational stiffness can be defined using the stiffness matrix of the discrete particle/edge
+planefiniteelementcontactwhichcanbeobtainedthroughequilibriumconsiderations.BasedontheconventionsofFig.4
+the local element stiffness matrix can be defined by
+2 k N2 0 k N N 0 (cid:2)k N 0 0 3
+n i n i j n i
+6 0 k N2 0 k N N 0 (cid:2)k N d k N 7
+6 s i s i j s i BC s i7
+6 6 6 k n N i N j 0 k n N2 j 0 (cid:2)k n N j 0 0 7 7 7
+½ke(cid:3)¼6 0 k N N 0 k N2 0 (cid:2)k N d k N 7. ð29Þ
+6 s i j s j s j BC s j7
+6 7
+6 (cid:2)k N 0 (cid:2)k N 0 k 0 0 7
+6 n i n j n 7
+6
+4
+0 (cid:2)k
+s
+N
+i
+0 (cid:2)k
+s
+N
+j
+0 k
+s
+(cid:2)d
+BC
+k
+s
+7
+5
+0 d k N 0 d k N 0 (cid:2)d k d2 k
+BC s i BC s j BC s BC s
+By applying Gershgorin(cid:2)s theorem to the stiffness matrix transformed to the global axes, the maximum translational and
+the maximum rotational stiffness contributions for the nodes and particle involved can be obtained [10]. The maximum
+particlerotationalstiffnessandanupperboundforthetranslationstiffnesswhichdoesnottakeintoconsiderationthecon-
+tact orientation of the nodes and particle can be defined by
+krot;particle ¼k d2 ; ð30Þ
+r s;c BC
+ktrans;node ¼2:0k N þ2:0k N ; ð31Þ
+t n Node s Node
+ktrans;particle ¼2:0k þ2:0k . ð32Þ
+t n s
+Inordertochecktheenergybalanceitisnecessarytodefinetheenergytermsrelatedtothenodesandparticles,e.g.strain
+energy, kinetic energy, exterior forces, damping forces [14].
+Fig.4. Forcesanddeformationsfordiscreteparticle/planefiniteelementcontact.
+
+
+===== PAGE 7 =====
+N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593 4585
+3. Examples
+3.1. Tensioned column
+In orderto investigate theversatility of thehybridmethod presented tomodel theinteraction between aFEM domain
+discretization and a DEM domain discretization a column loaded in tension is analyzed. The column was first modeled
+withaquadrilateralmeshoffiniteelementswiththreeelementsoveritsheightandsixplanefiniteelementsoveritslength
+withaunitthickness,Fig.5.Thefiniteelementsattheouterlayershaveanheightof0.33mwhilethefiniteelementsatthe
+innerlayerhaveanheightof0.34m.Thecolumnhasthefollowingmechanicalandgeometricproperties:lengthof4.80m,
+depth of 1.0m, width of 1.0m, Young(cid:2)s modulus of 20GPa and Poisson(cid:2)s ratio of 0.20.
+Thesamecolumnwasmodelledusingahybriddiscretizationadoptingbothplanequadrilateralfiniteelementsandcir-
+cularrigidparticles.Onthefirsthybriddiscretization,Hexagonal—H1,thefiniteelements3,9and15werereplacedbyan
+hexagonalassemblyofparticleswith0.02mradiusgenerating595particles.Thesamefiniteelementswerealsoreplacedby
+a random assembly of particles defined based on the principles defined in [6], 1258 particles were generated with a radius
+varying uniformly between 0.01m and 0.02m, Random—H1.
+For the second hybrid model only the plane quadrilateral element 9 of the initial finite element mesh was replaced by
+particle assemblies. An hexagonal particle assembly with 357 particles of 0.015 radius, Hexagonal—H2, and an uniform
+particle distribution based on the principles defined in [6], 773 particles were generated with a radius varying uniformly
+between0.0075mand0.015m,Random—H2.Onthesecondhybridmodel,theparticleassemblyinteractswiththefinite
+element mesh over all the particle boundaries. The hybrid discretizations are presented in Fig. 6.
+Thecolumnhasitsaxialmotionrestrainedononeendandanappliedaxialloadof10.0kN/montheotherend.Inorder
+tomodeltheadoptedmotionboundaryconditions,nodes1,8,15and22areassumedtohavetheirmotionrestrainedinthe
+axial direction. The applied load is modelled through nodal forces at the end tip, nodes 7 and 28 have an applied nodal
+force of 1.67kN and nodes 14 and 21 have an applied load of 3.33kN.
+Anelasticconstitutivemodelisadoptedforthequadrilateralplaneframefiniteelements,fortheinter-particlecontacts
+andfortheFEM/DEMinterfacecontacts.Thenormalk andthesheark contactstiffnessfortherandomassembliesare
+n s
+defined using:
+E0H E00H
+k ¼ t; k ¼ t; ð33Þ
+n L s L
+where L is the inter-particle distance, t is the thickness of the particle assembly, H is defined as the contact height being
+equal to the smaller diameter of the particles involved, and for plane stress E0 ¼ E and E00 ¼ E , where E and m are
+1(cid:2)m2 2ð1þmÞ
+the Young(cid:2)s modulus and the Poisson(cid:2)s ratio of the continuum material.
+Fig.5. FEMdiscretization.
+(a) (b)
+(c) (d)
+Fig.6. Hybriddiscretizationstested.(a)Hexagonal—H1,(b)Random—H1,(c)Hexagonal—H2and(d)Random—H2.
+
+
+===== PAGE 8 =====
+4586 N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593
+For the hexagonal particle assemblies the contact stiffness expressions are derived by assuming that the particle model
+and the equivalent continuum should produce the same strain energy [9,12]. For hexagonal arrangements the following
+formulas for the contact stiffnesses can be defined:
+p p
+ffiffiffi ffiffiffi
+3 3ð1(cid:2)3mÞ
+k ¼ E; k ¼ E. ð34Þ
+n 3ð1(cid:2)mÞ s 3ð1(cid:2)m2Þ
+ThecontactstiffnessoftheFEM/DEMinterfaceelementsaredefinedusingthesameformulasaspreviouslygivenforthe
+interparticlecontacts.FortheinterfaceelementsthedistanceLisdefinedasthedistanceoftheparticlecentreofgravityto
+the edge of the plane quadrilateral finite element. In order to simplify the generation process an initial particle overlap is
+adopted.Amassscalingalgorithmisadoptedinordertoreducethenumberofstepsnecessarytoreachthedesiredsteady-
+state solution [20].
+In Table 1(a) are presented the Young(cid:2)smodulusE and Poisson(cid:2)scoefficient m used todefine the interparticle contact
+c c
+stiffnessesandalsothemacroscopicvaluesoftheYoung(cid:2)smodulusandthePoisson(cid:2)scoefficientforeachglobaldirection,
+obtainedusinganumericalprocedurewheretheparticleassembliesareloadedoneachdirectionandthedeformationsand
+the applied stress are defined, plane stress constitutive equations are assumed.
+Table2(a)and(b)present,respectively,thenodaldisplacements attheloadedboundaryfortheglobalXandthereac-
+tionsattherestrainedboundaryforallthediscretizationsanalyzed.Forallthehybriddiscretizationsagoodagreementis
+foundwiththeFEMcaseinboththeglobaldisplacementsattheloadedtipandthereactionsforces.Astherandomassem-
+blies are not fully isotropic the problem symmetry is lost.
+Table1(b)presentsthe number oftimesteps necessaryforthedynamic relaxationalgorithm toreach convergence and
+the total execution time for each discretization. Itcan be verified that by introducing the particle assembly the number of
+timeincrementstoreachconvergenceincreases.Thisisrelatedtothefactthattheparticlesystemdecreasesthecriticaltime
+step and greatly increases the number of degrees of freedom.
+Table1
+Propertiesandsolutiontime
+E [GPa] m E [GPa] m E [GPa] m [GPa]
+c c x x y y
+(a)Micro/macroparticleassemblyproperties
+Hexagonal—H1 20.00 0.20 19.84 0.196 20.02 0.192
+Random—H1 15.00 0.30 19.45 0.181 20.65 0.194
+Hexagonal—H2 20.00 0.20 19.94 0.204 20.26 0.188
+Random—H2 14.00 0.35 19.75 0.201 19.96 0.198
+Timesteps Executiontime[s]
+(b)Solutiontime
+FEM 160 (cid:4)0.0
+Hexagonal—H1 816 7.0
+Random—H1 1123 26.0
+Hexagonal—H2 395 3.0
+Random—H2 1032 13.0
+Table2
+GlobalXnumericalvalues
+Node7[lm] Node14[lm] Node21[lm] Node28[lm]
+(a)Displacementsattheloadedboundary
+FEM 2.402 2.399 2.399 2.402
+Hexagonal—H1 2.406 2.403 2.403 2.406
+Random—H1 2.412 2.410 2.412 2.417
+Hexagonal—H2 2.411 2.408 2.408 2.411
+Random—H2 2.404 2.401 2.401 2.404
+Node1[kN] Node8[kN] Node15[kN] Node22[kN]
+(b)Reactionsattherestrainedboundary
+FEM (cid:2)1.650 (cid:2)3.350 (cid:2)3.350 (cid:2)1.650
+Hexagonal—H1 (cid:2)1.651 (cid:2)3.348 (cid:2)3.348 (cid:2)1.651
+Random—H1 (cid:2)1.652 (cid:2)3.350 (cid:2)3.349 (cid:2)1.652
+Hexagonal—H2 (cid:2)1.650 (cid:2)3.350 (cid:2)3.350 (cid:2)1.650
+Random—H2 (cid:2)1.650 (cid:2)3.350 (cid:2)3.350 (cid:2)1.650
+
+
+===== PAGE 9 =====
+N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593 4587
+(a) (b)
+Fig.7. Energytermshistory—5000steps.
+For the case study Random—H1 is presented in Fig. 7 the energy terms history. The energy terms involved for the
+undampedcasearethekineticenergy,thestrainenergyandthebodyworkatthenodeswheretheexteriorforceisapplied.
+Thesumofthekineticandstrainenergytermagreeswellwiththebodyworkwitha1%maximumerrorwhichshowsthat
+the hybrid solutions with the contact interfaces is conserving the total system energy.
+3.2. Mode I fracture in notched beam
+AmodeIfractureexperimentonannotchedbeamofplainconcretetestedin[13]wasanalyzedusingthehybridmethod
+hereproposed.The beamgeometryisshowninFig.8(a).The concretehadanaYoung(cid:2)smodulusof30GPa, aPoisson(cid:2)s
+ratio of 0.20 and a tensile stress f =3.33MPa.
+ct
+Theconcretebeamwasdiscretizedusingcircularrigidparticlesonthenotchedareaand4nodeplanequadrilateralfinite
+elementsontheremainingpart,seeFig.8(b).Thecircularrigidparticlezonehasawidthof0.20mbeingapproximately17
+timeshigherthanthemaximumrigidparticleusedwhichisequaltothemaximumaggregateused,12.0mmdiameter.For
+thefiniteelementsalinearelasticconstitutivemodelisadoptedusingaYoung(cid:2)smodulusof30GPaandaPoisson(cid:2)sratioof
+0.20.
+ThecircularparticleassembliesweregeneratedaccordingtotheaggregatecontentdefinedinTable3.Agiventhreshold
+forthe minimum particle diameter has been adopted. All theparticles with adiameter smaller than 2.0mm arenot taken
+intoconsideration.Alltheparticlecontentabovethethresholdvaluewasinsertedfollowedbyavoideliminationprocedure
+[10] using a fixed particle diameter of 2.00mm.
+(a)
+(b)
+Fig.8. Notchedbeam:(a)geometryand(b)hybridmodeldiscretization.
+Table3
+Aggregatecontent
+Aggregate[mm] 0.00–1.00 1.00–2.00 2.00–4.00 4.00–8.00 8.00–12.00
+1879kg/m3 32% 10% 14% 20% 24%
+
+
+===== PAGE 10 =====
+4588 N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593
+Theseveralrandom assemblieswerecreatedaccordingtotheprinciplesdefinedin[10]takingadvantageofthediscrete
+elementmethodcapabilitiesfordiscontinuousmedia.Inordertosimplifythegenerationprocessaninitialparticleoverlap
+is adopted.
+One of the particle assemblies used over the notched area is shown in Fig. 9 in terms of particle discretization and in
+terms of the particle/particle and particle/wall active contacts. The particle assembly shown in Fig. 9 has 3038 particles,
+8795 particle to particle contacts and 121 particle to finite element edge contacts.
+The particle method requires a previous calibration of the microscopic parameters in order to obtain the desired
+macroscopic parameters. For this reason uniaxial tensile and compression tests were carried out. The numerical tensile
+tests were performed on specimens of 200·100·100mm and the compression numerical tests on specimens of
+200·200·200mm.Bothtestswereconductedbyapplyingdisplacementincrementstotheupperboundary;azerofriction
+condition is adopted for the contact between the rigid walls and the particles.
+The calibration of the micro-parameters through tensile and compression tests enables the DEM particle model to be
+predictable. The same Young(cid:2)s modulus, Poisson(cid:2)s coefficient, tensile strength and cohesion are adopted for all the parti-
+cles.Table4(a)liststheadoptedYoung(cid:2)smodulusE andPoisson(cid:2)sratiom fortheinterparticlecontacts.Themacroscopic
+c c
+values of the Young(cid:2)s modulus E and the Poisson(cid:2)s coefficient m are numerically determined for both the uniaxial tensile
+and compression tests adopting plane stress constitutive equations, Table 4(a).
+The microscopic strength parameters also need to be calibrated. A Mohr–Coulomb failure criterion is adopted, after
+failure is reached, a one-fourth bilinear tension/shearsoftening model proposed by Rokugo [17] is adopted. A given soft-
+ening fracture energy is adopted for the tensile, G , and for the shear, G , direction, Table 4(b).
+ft fc
+Table 4(b) presents the microscopic strength values adopted for the contacts which give the best fit for the numerical
+models in terms of tensile uniaxial strength and compression uniaxial strength. In Table 4(b) are also presented the mac-
+roscopicuniaxialtensilestressr,themacroscopicuniaxialcompressionstressr andthefractureenergyvalueG obtained
+t c f
+given the area of the stress/deformation diagram for the tensile tests.
+ForthemodeInotchedteststhemicropropertiescalibratedfortheuniaxialtestswereadopted.TheFEM/DEMinter-
+face contacts properties are defined using the microparameters adopted for the particle to particle contacts. The load is
+appliedtothenotchedbeambyimposingdisplacementtoaplatenwhichissimulatedwitharigidwall.Theloadingplaten
+has a width of 16.5mm that is close to 0.10 of the beam height, 200mm.
+Fig.10presentsthenotchedbeamloaddeflectionresponse for4randomassemblies. Itisseenthatthecouplingmodel
+DEM/FEMshowsagoodagreementwiththeexperimentalbeforethepeakloadwhichshowsthatthemicroscopicstiffness
+scalewellwiththeproblem.Forarigidparticlesystemwithatensilestressaround3.3MPa,Table4(b),itisshownthatthe
+peakloadislowerthantheexperimentalresultofplainconcretewithsimilartensilestress.Alsotheresponseislessductile,
+a rigid circular particle 2D system shows higher brittleness when compared to the equivalent concrete material [10].
+(a) (b)
+Fig.9. Notchedbeamrandomparticleassemblies:(a)particlesand(b)contacts.
+Table4
+Micro/macroproperties
+E [GPa] m E[GPa] m
+c c
+(a)Elasticproperties
+21.90 0.25 30 0.19
+r [MPa] C[MPa] l G [N/m] G [N/m] r [MPa] r [MPa] G [N/m]
+t ft fc t c f
+(b)Strengthproperties
+1.80 6.50 0.2 10.0 500 3.28 37.20 57.3
+
+
+===== PAGE 11 =====
+N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593 4589
+(a) (b)
+Fig.10. LoaddeflectionresponsefornotchedbeaminmodeIfracture:(a)4assembliesand(b)average.
+(a) (b)
+Fig.11. Finalcrackpatterns:(a)Assembly1and(b)Assembly4.
+Fig.11showsthefinalcrackpatternsobtainedforrandomparticleassemblies1and4.Theyagreewellwiththeexper-
+imental data on plain concrete, the cracking process starts at the notch tip and than it grows towards the loaded zone
+around the rigid particles in a mode I type originating some tortuosity of the crack pattern.
+Given that the particle assemblies have a different spatial discretization, the crack initiation and further crack growing
+do not coincide as the crack in the particle system is only allowed to grow around the rigid particles. Different particle
+arrangements at the crack tip lead to different cracks, but the global load deflection response are relatively similar.
+3.3. Mixed mode fracture in shear notched beam
+A mixed-mode concrete fracture experiment on a notched shear beam tested by Arrea et al. [1] was analyzed using the
+hybridmethod.ThesameexperimentwasanalyzedbyRotsetal.[18]usingasmearedcrackfiniteelementapproach.The
+beamgeometryisshowninFig.12,inthesamefigureitisshowntheexperimentalcracksurface.Theloadwasappliedviaa
+steel beam which distributed the load to the concrete beam, the experimental steel beam had a height of 155mm and a
+width of 51mm. The concrete had a Young(cid:2)s modulus of 24.8GPa, a Poisson(cid:2)s ratio of 0.18 and a tensile strength
+f =2.80MPa.
+ct
+Theconcretebeamwasdiscretizedusingcircularrigidparticlesonthenotchedareaand4nodeplanequadrilateralfinite
+elementsontheremainingpart,seeFig.13.Thecircularrigidparticlezonehasawidthof0.30mbeingapproximately25
+timeshigherthanthemaximumrigidparticleusedwhichisequaltothemaximumaggregateused,12.0mmdiameter.For
+thequadrilateralfiniteelementsalinearelasticconstitutivemodelisadoptedusingaYoung(cid:2)smodulusof24.8GPaanda
+Poisson(cid:2)s ratio of 0.18. For the loading steel beam, a beam finite element model is used.
+The circular particle assemblies were generated according to the aggregate content defined in Table 3 and followed the
+principlespreviouslydefinedinSection3.2.OneoftheparticleassembliesusedoverthenotchedareaisdefinedinFig.14in
+terms of particle discretization and in terms of the particle/particle and particle/wall active contacts. The particle assem-
+blies adopted had in average 6908 particles, 20,212 particle to particle contacts and 195 particle to finite element edge
+contacts.
+
+
+===== PAGE 12 =====
+4590 N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593
+Fig.12. Notchedbeaminmixedmode:(a)geometryandloadingconditionsand(b)cracksurface.
+Fig.13. Notchedbeaminmixedmodefracturecouplingmodeldiscretization.
+Fig.14. Notchedbeamformixedmodefracture:(a)particlesand(b)contacts.
+AsmentionedinSection3.2theparticlemethodrequiresapreviouscalibrationofthemicroscopicparametersinorder
+toobtainthedesiredmacroscopicparameters.ThesameYoung(cid:2)smodulus,Poisson(cid:2)scoefficient,tensilestrengthandcohe-
+sion are adopted for all the particles. Table 5(a) presents the adopted Young(cid:2)s modulus and Poisson(cid:2)s coefficient for the
+interparticlecontacts,E andm .Table5(a)alsoshowsthemacroscopicvaluesoftheYoung(cid:2)smodulusEandthePoisson(cid:2)s
+c c
+coefficientmarenumericallydeterminedforboththeuniaxialtensileandcompressiontestsadoptingplanestressconstitu-
+tive equations.
+The microscopic strength parameters also need to be calibrated as mentioned in Section 3.2. Table 5(b) presents the
+microscopic adopted strength properties and the macroscopic strength properties obtained through tension and compres-
+sion numerical tests in particle assemblies. A Mohr–Coulomb failure criterion is adopted, after failure is reached, a one-
+fourth bilinear tension/shear softening model proposed by Rokugo [17] is adopted. The FEM/DEM interface contacts
+properties are defined using the microparameters adopted for the particle to particle contacts. The load is applied to
+
+
+===== PAGE 13 =====
+N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593 4591
+Table5
+Micro/macroproperties
+E [GPa] m E[GPa] m
+c c
+(a)Elasticproperties
+18.80 0.22 25 0.18
+r [MPa] C[MPa] l G [N/m] G [N/m] r [MPa] r [MPa]
+t ft fc t c
+(b)Strengthproperties
+1.85 5.00 0.2 10.0 500 2.74 30.40
+themixednotchedbeambyimposingdisplacementatthenodeofthebeamfiniteelementatthenotchlocationthatismod-
+elling the steel beam. The loading platens,see Fig. 13 have a width of30.0mm and are represented through flexible walls
+driven by force, see [10] for implementation details.
+Fig.15(a)and(b)showthefinalcrackpatternsobtainedfortwodifferentrandomparticleassemblies.Atmaximumload
+only a very few contacts are cracked, only after the peak load is reached the progressive cracking occurs. The crack pre-
+dicted with the hybrid contact model takes a large swing to the right and then it vertically grows towards the top of the
+beam to the right side of the load. An equivalent crack process was experimentally identified by Arrea et al. [1], see
+Fig.12(b).Itisalsonotedthatevenifthemodelincludescrackstooccurbyshearonlytensilecracksoccurintheparticle
+assemblies.
+Fig. 15(c) show the damaged contacts distributions in the notched area. It gives an indication of the fracture process
+area which occurs between the loaded and the fixed supports on the top and on the bottom of the beam. As shown in
+Fig.15(a)and(b),theparticlemodelcoupledwithaFEMmodelgivesaclearpictureofthefinallocalizedcrackandalso
+ofthefractureprocesszonerelatedwiththemicro-crackingzone.Itisalsoshownthatthecrackprocessislocalizedwithin
+thenothcedareadiscretizedwithDEMrigidparticles,whichagreeswiththefactthatanelasticbehaviourwasadoptedfor
+the remaining part of the beam.
+Fig. 16 presents the average load crack mouth sliding displacement, CMSD, behaviour obtained in the four random
+particle assemblies tested. In Fig. 16 the numerical values are compared with the experimental curves obtained by Arrea
+etal.[1]andwiththenumericalresultsobtainedinRotsetal.[18].Asshown,themaximumloadandthepre-peakloadare
+well captured by the numerical model given the calibration procedure.
+Fig.15. Finalcrackpatternsandcontactdamage:(a)AssemblyA—crackpattern,(b)AssemblyB—crackpattern,(c)AssemblyA—contactdamageand
+(d)AssemblyD—contactdamage.
+
+
+===== PAGE 14 =====
+4592 N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593
+Fig.16. Load-CMSDrelation.
+Fig. 16 also shows that the post-peak behaviour of the numerical model differs from the experimental behaviour, this
+can be partially explained by the fact that the experimental test was performed under CMSD-control. The CMSD was
+thefeedbackforthehydraulicactuatorontopofthesteelbeam,whereasthecomputationwascarriedunderthedisplace-
+ment control of the loading point on top of the steel beam. Also during the experiment, cycle loading was applied and
+holding stageswereintroducedso thatthe loadcould decreasewhile theCMSD waskeptconstant. Rots etal. [18],using
+a smeared crack finite element approach, also adopted a displacement control of the loading point on the steel beam and
+also obtained a ductile post-peak response.
+The width of the area with contact damage which is directly related to the fracture process width is close to the one
+obtained in [18]. The particle model with a Mohr–Coulomb failure criterion with bilinear tension/shear softening model
+allows both discrete cracks both and smeared damage throughout the assembly, Fig. 15.
+4. Conclusion
+ADEM/FEMcouplingalgorithm hasbeenpresentedwhichenablestheuseofrigidcircularparticlesonlyonthefrac-
+ture processes, being theremainingpartof thestructure modelledwithfinite elements. The coupling between thetwo dif-
+ferent discretizations is done by introducing interface elements with shear and normal springs in the boundaries between
+the two different discretizations.
+The rigid particle assemblies in2Dbehavelike an assemblyofrods. In ordertoassume planestrainorplane stress for
+therodassemblyitisnecessarytocalibratethecontactstiffnessesinordertoaobtainagivenmacroscopicYoung(cid:2)smod-
+ulus and Poisson(cid:2)s coefficient. The macroscopic coefficients are found using the plane stress or plane strain equations for
+the stress/strain relationships. In order to have a displacement compatibility between the two different discretizations it is
+required to have on both discretizations an equal macroscopic Young(cid:2)s modulus and Poisson(cid:2)s ratio.
+Thehybridmodelafterapre-calibrationprocedureusinguniaxialtensionandcompressiontestsisshowntogivegood
+resultsintermsofcrackpatterns,cracklocalizationprocessandpre-peakloaddisplacementrelationshipforbothmodeI
+and mixed mode fracture beam experiments. Further research is still required in order for the particle model to display a
+more ductile post-peak response in mode I.
+Assembliesofdiscretecircularrigidparticlesconnectedthroughsimpleinteractionlawsareshowntobeabletocapture
+the global behaviour of quasi-brittle macro-material, like concrete. When compared to continuum formulations particle
+methodsareconceptuallysimplerandthecreationofcracksandrupturesurfacesappearnaturallyaspartofthesimulation
+process given its discrete nature.
+Thehybridmodelisshowntoallowsignificantcomputersavings,bothinprocessingvelocityandmemoryrequirements,
+whencomparedtoapureDEMmodel.Finally,thehybridmodelhereproposedincreasesthedomainofapplicationofthe
+particle models allowing new possibilities of calibration/development of the DEM.
+ThroughtheapplicationofthehybridmodeltoconcretebeamsitisshownthattheDEMrigidparticlemodelisableto
+predict the behaviour of concrete beams under mode I and also under the more complex mixed mode state of stress.
+Finally, the coupling model here proposed for 2D fracture simulations can be easily extended to 3D, but instead of a
+contact edge one may have for example a triangular contact surface with three nodes and with the equivalent shape
+functions.
+
+
+===== PAGE 15 =====
+N.M.Azevedo,J.V.Lemos/Comput.MethodsAppl.Mech.Engrg.195(2006)4579–4593 4593
+Acknowledgments
+Partially supported by the Foundation for Science and Technology of Portugal (Praxis XXI-BD-18018-98).
+References
+[1] M.Arrea,A.R.Ingraffea,Mixed-modecrackpropagationinmortarandconcrete,ReportNo.81-13,DepartmentofStructuralEngineering,Cornell
+University,Ithaca,NewYork,1982.
+[2] Z.Bazant,Mechanicsofdistributedcracking,Appl.Mech.Rev.,ASME4(5)(1986)675–705.
+[3] Z.Bazant,M.Tabbara,M.Kazemi,G.Cabot,Randomparticlemodelforthefractureofaggregateorfibercomposites,J.Engrg.Mech.,ASCE116
+(8)(1990)1686–1705.
+[4] C. Dowding, T. Belystschko, H. Yen, A coupled finite element-rigid block method for transient analysis of rock caverns, Int. J. Numer. Anal.
+MethodsGeomech.7(1983)117–127.
+[5] J.Ghaboussi,Fullydeformablediscreteelementanalysisusingafiniteelementapproach,Comput.Geotech.5(1988)175–195.
+[6] ItascaConsultingGroup,Inc.1993,UDEC(UniversalDistinctElementCode),Version2.0,Minneapolis,USA.
+[7] ItascaConsultingGroup,Inc.1995a,PFC2D(ParticleFlowCodein2Dimensions),Version1.1,Minneapolis,Minnesota:ICG.
+[8] J.V. Lemos, Discrete element analysis of dam foundations, in: V.M. Sharma, K.R. Saxena, R.D. Woods (Eds.), Distinct Element Modelling in
+Geomechanics,Balkema,Rotterdam,1999,pp.89–115.
+[9] H.Masuya,Y.Kajikawa,Y.Nakata,Applicationofthedistinctelementmethodtotheanalysisoftheconcretemembersunderimpact,Nucl.Engrg.
+Des.150(1994)367–377.
+[10] N.MonteiroAzevedo,Arigidparticlediscreteelementmodelforthefractureanalysisofplainandreinforcedconcrete,Ph.D.thesis,Heriot-Watt
+University,Scotland,2003.
+[11] A.Munjiza,D.Owen,N.Bicanic,Acombinedfinite-discreteelementmethodintransientdynamicsoffracturingsolids,Engrg.Comput.12(1995)
+145–174.
+[12] M.Murat,M.Anholt,H.D.Wagner,Fracturebehaviourofshort-fiberreinforcedmaterials,J.Mater.Res.7(11)(1992)3121–3131.
+[13] P.Petersson,Crackgrowthanddevelopmentoffracturezonesinplainconcreteandsimilarmaterials,ReportNo.TVBM-1006,DivisionofBuilding
+Materials,UniversityofLund,ASCE,Sweden,1981.
+[14] N. Petrinic, Aspects of discrete element modelling involving facet-to-facet contact detection and interaction, Ph.D. thesis, University of Wales,
+Swansea,1996.
+[15] A.Potapov,C.Campbell,Ahybridfinite-elementsimulationofsolidfracture,Int.J.Mod.Phys.C7(2)(1996)155–180.
+[16] D.O.Potyondi,P.A.Cundall,Abonded-particlemodelforrock,Int.J.RockMech.MiningSci.41(2004)1329–1364.
+[17] K.Rokugo,Testingmethodtodeterminetensilesofteningcurveandfractureenergyofconcrete,Fracturetoughnessandfractureenergy,Balkema
+(1989)153–163.
+[18] J.Rots,P.Nauta,G.Kusters,J.Blaauwendraad,Smearedcrackapproachandfracturelocalizationinconcrete,Heron30(1)(1985)1–48.
+[19] E.Schlangen,Experimentalandnumericalanalysisoffractureprocessesinconcrete,Heron38(2)(1993)1–117.
+[20] P. Underwood, Dynamic relaxation, in: T. Belytschko, T. Hughes (Eds.), Computational Methods for Transient Analysis, North-Holland, New
+York,1983,pp.246–265.

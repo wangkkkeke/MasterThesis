@@ -1,0 +1,1490 @@
+
+
+===== PAGE 1 =====
+TYPE OriginalResearch
+PUBLISHED 26September2024
+DOI 10.3389/feart.2024.1461736
+Numerical calibration for fracture
+parameters of three-point
+OPENACCESS
+EDITEDBY bending semi-circular specimens
+SteliosM.Potirakis,
+UniversityofWestAttica,Greece
+REVIEWEDBY
+QibinLin, JunWang1,HaoyiWang2,3,ZongquanYao2,3*,QiLi4*and
+UniversityofSouthChina,China
+ChaodongWu5
+ZhengzhengCao,
+HenanPolytechnicUniversity,China
+1SINOPECGeophysicalResearchInstituteCo.,Ltd.,Nanjing,Jiangsu,China,2SchoolofGeologyand
+*CORRESPONDENCE MiningEngineering,XinjiangUniversity,Urumqi,Xinjiang,China,3KeylaboratoryofcentralAsian
+ZongquanYao, orogenicbeltsandcontinentaldynamics,Urumqi,Xinjiang,China,4SchoolofOceanSciences,China
+yzq@xju.edu.cn UniversityofGeosciences,Beijing,China,5SchoolofEarthandSpace,PekingUniversity,Beijing,China
+QiLi,
+liqi@cugb.edu.cn
+RECEIVED09July2024
+ACCEPTED21August2024 This study aims to refine the fracture characterization of three-point bending
+PUBLISHED26September2024
+semi-circular specimens used in rock fracture toughness assessments. The
+CITATION primaryobjectiveistoimprovetheaccuracyofsuchevaluationsbydeveloping
+WangJ,WangH,YaoZ,LiQandWuC(2024)
+numerical simulations of specimens with pre-engineered cracks of varying
+Numericalcalibrationforfractureparameters
+ofthree-pointbendingsemi-circular geometries. Numerical simulations were conducted using the finite element
+specimens. method. The interaction integral method was employed to quantify the stress
+Front.EarthSci.12:1461736.
+intensityfactors(SIFs)andT-stressatcracktips.Initially,themodel’saccuracy
+doi:10.3389/feart.2024.1461736
+was validated by replicating stress singularities at crack tips in a benchmark
+COPYRIGHT
+circular disk with a central straight crack. Following validation, dimensionless
+©2024Wang,Wang,Yao,LiandWu.Thisis
+anopen-accessarticledistributedunderthe fractureparametersspecifictothethree-pointbendingsemi-circularspecimens
+termsoftheCreativeCommonsAttribution werecalibrated.Thenumericalresultsdemonstratethatthedimensionlessstress
+License(CCBY).Theuse,distributionor
+intensity factor (Y) increases with both the relative crack length (a/R) and the
+reproductioninotherforumsispermitted, I
+providedtheoriginalauthor(s)andthe spacing between support points. Notably, for relative crack lengths a/R ≤ 0.5,
+copyrightowner(s)arecreditedandthatthe the dimensionless T-stress assumes negative values, initially decreasing and
+originalpublicationinthisjournaliscited,in
+thenincreasingastherelativecracklengthincreases.Thefindingsofthisstudy
+accordancewithacceptedacademicpractice.
+Nouse,distributionorreproductionis providevaluableinsightsintothefracturebehaviorofthree-pointbendingsemi-
+permittedwhichdoesnotcomplywith circularspecimenswithpre-engineeredcracks.Basedontheobservedtrends
+theseterms.
+inthedimensionlessfractureparameters,itisrecommendedthatrelativecrack
+lengths within the range of 0.2–0.6 be used to maintain the accuracy of rock
+fracture toughness tests. The finite element method used in this study serves
+as a robust tool for calibrating fracture parameters, thereby laying a strong
+foundation for the application of these specimens in rock fracture toughness
+evaluations.
+KEYWORDS
+fractureparameters,stressintensityfactors,t-stress,fracturetoughness,three-point
+bendingsemi-circularspecimens
+1 Introduction
+Numerousstudieshavedemonstratedthatthefracturetoughnessofrocksisacritical
+factor influencing both fracture mode and crack initiation pressure. As the geometric
+dimensions of engineering structures—particularly major infrastructure—continue to
+increase,andastheiroperatingenvironmentsbecomemorecomplexandtheirfunctions
+morespecialized,ensuringtheintegrityandviabilityofthesestructuresbecomesparamount
+(Aliha et al., 2010; Bazant and Chen, 1997; Bažant and Kazemi, 1991). This is essential
+not only for personnel safety and the normal operation of these systems but also for
+FrontiersinEarthScience 01 frontiersin.org
+
+
+===== PAGE 2 =====
+Wanget al. 10.3389/feart.2024.1461736
+minimizingthesignificantsocialandeconomicimpactsthatcould be fabricated from readily available core samples in engineering
+arisefromtheirfailure(Broek,1982;ErdoganandSih,1963).For applications,offerpracticaladvantagesfortestingpurposes.These
+example, cracks in large engineering structures and mechanical specimensaresmallinvolumeandcanwithstandhighloadsbefore
+equipment such as nuclear reactors, offshore drilling platforms, fracturing.Theloadingmethodissimple,allowingforconvenient
+oil and gas pipelines, and naval vessels can lead to the failure or testingofModeI,ModeII,andmixed-modeI-IIfractures(Lin et al.,
+disintegration of the rock mass or structure, potentially causing 2021; Lin et al., 2024). Due to the complex three-dimensional
+catastrophic accidents (Wang et al., 2023; Wei et al., 2017; Wu configurationofchevron-notcheddiscspecimens(CCNBD,cracked
+and Li, 1989; Wu et al., 2004; Xie et al., 2012; Xie et al., 2017). chevronnotchedBrazildisc),somescholarshaveproposedstraight-
+These concerns are at the heart of fracture mechanics research, notcheddiscspecimens(CSTBD,crackedstraightthroughBrazilian
+which plays a vital role in preventing and mitigating such risks. disc). Despite their simpler configuration, these specimens are
+Fracturemechanicsparametersofrockmaterials,suchasfracture difficulttomanufacture,especiallyincreatingacentralcrackwith
+toughness, are crucial in understanding rock fragmentation a consistent width. To prevent specimen failure due to crushing
+processes encountered in engineering challenges like petroleum or yielding at the loading points, which could invalidate the test
+drilling and tunnel excavation (Zhang et al., 2021a; Zhang et al., results, Miao et al. (2017) applied arcuate stress loads to the disc
+2021b; Zhang et al., 2021c; Zhang et al., 2024a; Zhang et al., specimens,buttheyoverlookedtheimpactoftheloadingangleon
+2024b).Theimportanceofrockfracturetoughnessisincreasingly thecrackinitiationlocation.Ensuringcrackinitiationatthecenter
+recognized in the fields of geotechnical and mining engineering. isessentialforthevalidityoftheK testingmethod.JiaandWang
+Ic
+Natural and engineering materials, such as rocks and concrete, (2003a, 2003b), Wu et al. (2004) proposed the flattened Brazilian
+inherently contain numerous joints and microcracks within their discspecimen(FBD)bycuttingtwoparallelplanesonaBrazilian
+structures,addingtothecomplexityoftheirmechanicalbehavior discasloadingsurfaces.Theyalsostudiedthefracturetoughnessof
+(Jia and Wang, 2003a; Kuruppu et al., 2013; Lan et al., 2013; Li, rockusingthisspecimenandsuggestedamethodtodeterminethe
+2012; Liang, 2011). These microstructural features are often the elasticmodulusandtensilestrengthofrockswhiletestingfracture
+primary contributors to geological or engineering disasters such toughnesswiththeFBD.AccordingtoGriffith’sstrengthcriterion,
+as earthquakes, landslides, and rock bursts. The stress states of theydemonstratedthattheloadinganglemustexceedacriticalvalue
+engineered or deep rock masses are complex, with crack tips (2α > 20°) to ensure that crack initiation occurs at the specimen
+subjected to both tensile and shear stresses, often leading to center during loading, and they determined the minimum width
+I-II mixed-mode fractures (Wang, 1998; Wang and Jia, 2002; oftheflattenedareaaccordingly.Tofacilitatecrackinitiation,some
+Xu et al., 2015; Xue et al., 2024). Therefore, investigating the I-II researchershaverecommendedintroducingacentralholeintothe
+mixed-mode fracture toughness and crack propagation paths in flattened Brazilian disc, resulting in the holed flattened Brazilian
+rocksisofsignificanttheoreticalandengineeringimportance. disc(holedFBD).Thismodificationreducestherequiredloading
+Various methods have been adopted to test the fracture forcefortestingrockfracturetoughnessbuttendstoproducemore
+toughness of rocks. These methods can be categorized by the scattered test data, making it challenging to achieve ideal central
+loadingtypeintodirecttensile,compressive,andbendingmethods. crackinitiation.Toaddresstheseissues,researchershaveexplored
+Indirecttensiletestingissimpleandconvenient,andthedisctest theuseofflattenedBraziliandiscswithcentralstraightcracksand
+is widely used in rock fracture toughness testing (Mirsayar, 2015; central holes. By applying parallel loading angles to traditional
+Sih, 1974; Yao, 2004; Zhang et al., 2017; Zhengzheng et al., 2024). Braziliandiscs,stressconcentrationissuesaremitigated,simplifying
+Accordingtotheshapeoftheprefabricatedcrack,specimenscanbe specimenfabricationwithsmallernotchwidthsandaidingplanar
+dividedintochevron-notched,straight-notched,andnon-notched problemanalysis.However,someshapeparametersofthisdisctype
+types.Todate,theInternationalSocietyforRockMechanics(ISRM, stillrequirefurtherinvestigation.
+1978) has endorsed four methods for testing Mode I fracture In2014,theISRMintroducedanewtypeoffracturetoughness
+toughnessofrocks:thechevron-notchedthree-pointbendinground testingmethod,namely,theSemi-CircularBendSpecimen(SCB).
+bar,thechevron-notchedshortrod,thechevron-notchedBrazilian Additionally,variousotherspecimentypeshavebeenproposedfor
+disc, and the straight-notched three-point bending semi-circular testing rock fracture toughness, such as circular ring specimens
+disc specimens (Fengjiao et al., 2023; Fowell, 1995; Jia and Wang, withasingleedgecrack,flattenedBraziliandiscswithasingleedge
+2003b).Recently,thestraight-notchedsemi-circulardiscspecimen crack,doublecrackedcircularholeplatesundercompression,and
+for three-point bending has become increasingly popular among single cracked circular hole plates under compression. In recent
+rockmechanicsresearchers,bothdomesticallyandinternationally, years, multiple methods have been adopted to test rock fracture
+duetoitsdistinctiveadvantages.However,theimpactofT-stresson toughness,whichcanbecategorizedbyloadingmethodsintodirect
+fracturetoughnessandcrackpropagationangletestresultsisoften tension,compression,andbending.Indirecttensionissimpleand
+overlookedinexperiments.In1988,theISRMrecommendedusing convenient,andthedisctesthasbeenwidelyusedinrockfracture
+thechevron-notchedthree-pointbendingroundbar(chevronbend, toughnesstesting.Basedontheshapeofprefabricatedcracks,the
+CB) to test the fracture toughness of rock materials. This type of specimenscanbedividedintochevronnotched,straightnotched,
+specimenfracturesunderverysmallloads,requiresalargenumber andunnotchedtypes.Todate,theISRMhasendorsedfourmethods
+ofintactcoresamples,hasashortstablecrackpropagationphase, fortestingModeIfracturetoughnessofrocks:thechevron-notched
+andnecessitatesnonlinearcorrectionofthetestresults,whichtend three-pointbendingroundbar,thechevron-notchedshortrod,the
+tobehigherthantheactualfracturetoughness.In1995,theISRM chevron-notchedBraziliandiscspecimen,andthestraight-notched
+alsointroducedtheuseofchevron-notchedBraziliandiscspecimens semi-circular disc specimen subjected to three-point bending. It
+for testing rock fracture toughness. These specimens, which can canbeobservedthatthreeoutofthefourmethodsrecommended
+FrontiersinEarthScience 02 frontiersin.org
+
+
+===== PAGE 3 =====
+Wanget al. 10.3389/feart.2024.1461736
+FIGURE1
+Thedistributionofstressfieldatthecracktip.
+FIGURE3
+Numericalmodelofacentercrackedcirculardiskspecimenwitha
+relativecracklengthof0.5.
+circular ring specimens for fracture toughness testing. Key issues
+includetheinitiationofcracksinthematerial,thepathofmicro-
+crackpropagationandarrest,andensuringthevalidityoftestsby
+specifying reasonable ranges for specimen geometry. Developing
+three-dimensionalmodelstosimulatethecrackpropagationpaths
+inrockremainsapopularresearchtopic(MaitiandPrasad,1980;
+FIGURE2 Zhengzheng et al.,2024;Zhuang et al.,2016).
+Interactingintegraldiagram.
+Whileinternationalmechanicalauthoritiesrecommendvarious
+methodsfortestingrockfracturetoughness,manyscientistshave
+actively pursued research on analytical expressions for stress
+by the International Society for Rock Mechanics involve chevron intensity factors in disc specimens under diverse conditions,
+notches. The chevron notch has its unique advantages, but the including variations in specimen size, temperature, confining
+calibration of dimensionless stress intensity factor parameters is pressure, and boundary conditions. Atkinson et al. (1982) used
+relativelycomplex. boundaryintegralequationstoderivetheanalyticalexpressionfor
+Throughoutthedevelopmentofrockfracturetoughnesstesting thestressintensityfactorofacentrallycrackeddisc.However,the
+methods,ithasbeenobservedthatwhiletheBraziliandiscmethod formulaprovidedhadoverlycomplexcoefficientsandonlyincluded
+hasbeenwidelyadoptedinrecentyears,italsohascertainloading the first five terms, resulting in low computational accuracy.
+methoddrawbacks.Stressconcentrationoccursatthecontactpoints Dong S et al.(2003)utilizedweightfunctionsandthedouble-angle
+betweentheloadingheadsandtheBraziliandisc.Duringtheloading formulaoftrigonometricfunctionstosolvetheprecisecalculation
+process, these stress concentration points may fail first, causing a ofK andK foranyrelativecracklengthorloadingangle.Xu J et al.
+I II
+reductionintheappliedload.TheBraziliandiscmethodonlyaligns (2014) derived the fracture parameters for a centrally cracked
+with the elastic mechanics theory for testing fracture toughness Braziliandiscunderbothconfiningpressureandradialconcentrated
+whenthecrackinitiatesatthecenterofthespecimen.Toaddressthis loadusingtheweightfunctiontheory.However,whenstudyingthe
+issue,severalmodificationshavebeenproposed,includingadding effectofconfiningpressureonthestressintensityfactor,theauthors
+a flat section to the Brazilian disc, introducing a circular hole, or only considered the effect of concentrated load, neglecting the
+combining both approaches. Research in this area remains active combinedeffectofconfiningpressureandradialconcentratedload,
+and has yielded a wide variety of results. Specimen shapes have thus making their method incorrect and unreasonable. Although
+diversified,rangingfromcompleteringstosemi-circularrings,and Sih et al. (1965) solved the stress field distribution solution for a
+from symmetrical to asymmetrical, as well as from concentric to Braziliandiscunderlinearexternalloading,subsequentresearchers
+eccentricdesigns,alltailoredtomeetvarioustestingrequirements. havestudiedstressfieldfunctionsundervariousloadingconditions,
+Additionally, the scope of material research has expanded from such as radially uniform loads on a small circular arc, parabolic
+isotropic materials to transversely isotropic materials, with some distributed loads, and elliptical distributed loads. In practice,
+studies distributing uniform loads in a parabolic manner. These however,itisverydifficulttomanufactureloadingheadsforcircular
+theoretical developments still have significant room for growth. orellipticalloads.Moreover,thecompressionoftheBraziliandisc
+Thereremainnumerousissuestoberesolvedregardingtheuseof specimenandtherigidityoftheloadingheadsdonotcompletely
+FrontiersinEarthScience 03 frontiersin.org
+
+
+===== PAGE 4 =====
+Wanget al. 10.3389/feart.2024.1461736
+FIGURE4
+Non-dimensionalstressintensityfactorofacenter-crackedcirculardiskspecimenwitharelativepre-cracklengthof0.5.
+FIGURE5
+Geometryofthethree-pointbendingsemicirculardiskspecimen.
+match. The assumed “arc segment” of a certain length cannot be
+guaranteed due to the numerous factors influencing the loading
+process, making it impossible to ensure that the contact surface
+forms an arc segment. Wang and Jia (2002) obtained empirical
+formulasforthestressdistributionofFBDspecimens.Huang Y et al.
+(2015) presented theoretical analytical expressions for the stress
+distribution in FBD specimens. Their analysis also demonstrated
+thatexcessivelysmallorlargeloadingplatformsarenotconducive
+to initiating cracks at the center of the flattened Brazilian
+disc specimen and achieving tensile opening failure. The study
+identified the optimal platform loading angle to be between
+FIGURE6 20°and30°.
+Finiteelementmodelofthethree-pointbendingsemicirculardisk. The calculation of rock fracture toughness involves using the
+maximumload,dimensionlessfractureparameters,andspecimen
+FrontiersinEarthScience 04 frontiersin.org
+
+
+===== PAGE 5 =====
+Wanget al. 10.3389/feart.2024.1461736
+FormodeIIcracks,theanalyticalexpressionforthestressfield
+inthecracktipregioncanbeexpressedasfollows,
+{{{{{{{{ σ
+σ
+x
+=
+=
+−
+−
+√
+K
+K
+2
+I
+I
+π
+I
+I
+r
+s
+s
+i
+i
+n
+n
+θ
+2
+θ (
+co
+2
+s
++
+θ
+c
+c
+o
+o
+s
+s
+2
+θ
+3
+c
+θ
+o
++
+s 3
+O
+2
+θ
+(
+)
+r1
++
+/2
+O
+)
+(r1/2)
+(2)
+{{{{{{{{
+τ
+y
+=−
+√2
+K
+π
+II
+r
+cos
+2
+θ (1−
+2
+sin θ
+2
+sin 3θ )+O(r1/2)
+{ xy √2πr 2 2 2
+Inwhich,K andK arethestressintensityfactorsforopening
+I II
+mode and sliding mode fractures, respectively, MPam1/2. θ is the
+crackangle,°;σ ,σ ,andτ arethestresscomponentsatthecrack
+x y xy
+tipinCartesiancoordinates,MPa;risthedistancefromthecrack
+tipinmeters,m.
+FIGURE7 The stress intensity factor is a critical parameter that governs
+Meshdivisionatthecracktip(Wen et al.,2024).
+the singular stress field at the crack tip. It was once thought that
+thissingularitywashighlypronouncedandthatthestressintensity
+factor alone was responsible for controlling crack initiation and
+propagation at the crack tip, the distribution of stress field at
+dimensions.Thesedimensionlessparameterstypicallyincludethe the crack tip is shown as Figure 1. Current research shows that
+stressintensityfactorsforModeIandModeII,aswellastheT-stress. higher-ordertermsintheWilliamsseriessolutionalsoaffectcrack
+Common methods for determining fracture parameters include initiation,especiallywhenModeIIcracksaredominant.In1957,
+analytical approaches, numerical analysis, and semi-analytical, based on the analysis of the stress field at the crack tip, Williams
+semi-numerical methods. These parameters are independent of providedaninfiniteseriesexpansionofthestressfieldatthecrack
+the specimen type and depend solely on specimen dimensions. tip,asexpressedinEquation 3,
+Sincethefractureparametersforthree-pointbendingsemi-circular
+specimens do not have analytical solutions, this study employs ∞
+t
+t s
+r
+h
+h
+e
+p
+v
+e
+e e
+e
+c
+a
+g
+s im t
+l
+e
+r
+n
+e e
+t
+e
+s
+h
+n s
+r
+e
+s
+a
+i
+l-
+n w
+v
+p
+t
+a
+i e
+u
+t
+r
+n h
+i
+r
+a
+p
+s
+t
+i
+o
+v
+i
+t
+o
+y a
+s
+n
+e
+ry fa
+fi
+i
+p
+n c
+n
+a
+t g o
+i
+t
+t
+t
+r
+e
+e
+c s
+r
+r
+e
+n
+a a
+l
+s
+c
+e
+n k
+m
+d
+o
+e
+f
+l T e
+n
+n -
+r
+t
+s
+o
+g t
+p
+t
+c
+r h
+k
+r
+e
+o
+s ss
+g
+f
+a
+r
+r
+v
+a
+n
+a
+a
+c
+m
+d l
+t
+u
+u
+s e
+r
+A
+p
+e
+s
+B
+a f n
+A
+p
+o s
+a
+Q
+r .
+ra
+U
+s Th
+m
+e
+S
+m
+e
+e
+t
+t
+i
+o
+e
+- fi c
+r
+n
+s
+i
+o
+r d
+b
+c
+w
+i u
+t
+n
+a
+i
+l
+t
+g
+i
+a
+n
+h
+r s
+{{{{{{{{{{{{{{{{{{{{{{{ σ
+σ
+r
+θ
+r
+θ
+=
+=
++
+n
+∑
+∑
+∞
+=
+n
+∑ ∞
+1
+=1
+n 2
+n 2
+n 2
+⁢A
+⁢A
+⁢B
+n
+n
+⁢r
+n
+⁢r
+⁢r
+n 2
+n 2
+−
+n 2
+−
+1
+−
+1
+⁢
+1
+{
+⁢{
+⁢{
+[
+(
+[
+n 2
+n 2
+n 2
++
++
+−
+(
+1
+−
+(
+)
+−
+1
+1
+⁢c
+)n
+o
+)
+]
+n
+s
+]
+⁢c
+(
+o
+⁢si
+n 2
+s
+n
+(
+−
+(
+n 2
+1
+n 2
+)
++
++
+θ
+1
+−
+1
+)
+)
+θ
+[
+θ
+−
+n 2
+−
+(
++
+(
+n 2
+(
+n 2
+−
+−
+1
+−
+)
+3
+n
+3
+)
+]
+)
+⁢c
+⁢c
+⁢s
+o
+o
+i
+s
+n
+s
+(
+(
+(
+n 2
+n 2
+n 2
+−
++
+−
+1
+1
+1
+)
+)
+)
+θ
+θ
+θ
+}
+}
+}
+changes in crack size and loading mode, and they calibrate the n=1
+f
+g
+2
+r
+e
+a
+o
+c
+T
+m
+tu
+e
+h
+r
+t
+e
+r
+e
+ic
+p
+o
+a
+s
+r
+h
+r
+a
+a
+m
+e
+pe
+e
+t
+s
+t
+i
+.
+e
+c
+rs
+a
+fo
+l
+r
+f
+t
+o
+ou
+u
+gh
+n
+n
+d
+ess
+a
+t
+t
+e
+i
+s
+o
+tin
+n
+g specimens of different
+{{{{{{{{{{{{{{{{{{{{{{{
+{
+τ rθ =
++
+−
+−
+n
+∑
+∑
+n
+∑
+∞
+∞
+∞ =
+=
+1
+1
+n
+n
+2
+2
+n 2
+⁢B
+⁢B
+⁢A
+n
+n
+n
+⁢r
+⁢r
+⁢r
+n
+n
+2
+2
+n 2
+−
+−
+−
+1
+1
+1
+⁢
+⁢
+{
+{
+⁢{
+(
+(
+[
+n
+n
+2
+2
+n 2
++
+−
++
+1
+1
+(−
+)
+)
+1
+⁢s
+⁢c
+i
+)
+o
+n
+n
+s
+]
+(
+(
+⁢si
+n 2
+n 2
+n
+−
+−
+(
+1
+1
+n 2
+)
+)
++
+θ
+θ
+−
+1
+−
+)
+(
+(
+θ
+n 2
+n 2
+−
+−
+−
+(
+(
+(
+n 2
+−
+−
+1
+−
+1
+)
+)
+1
+n
+n
+)
+)
+)
+⁢s
+⁢s
+⁢c
+i
+i
+o
+n
+n
+s
+(
+(
+(
+n 2
+n 2
+n 2
++
+−
++
+1
+1
+1
+)
+)
+)
+θ
+θ
+θ
+}
+}
+}
+n=1
+(3)
+2.1 Definition of fracture parameters at the Where,thefirst-ordercoefficientsA andB intheWilliamsseries
+1 1
+crack tip expansion correspond to the stress intensity factors K and K
+I II
+respectively, the second-order coefficient A corresponds to the
+2
+In 1957, Irwin introduced the concept of stress intensity T-stress, and the second-order term corresponding to B is zero,
+2
+factors and soon after defined fracture toughness as the inherent asshowninEquation 4,
+property of a material to resist crack propagation. This led to
+K =√2πA
+extensive research by scholars globally. According to Irwin’s {{{{ I 1
+theory, the stress near the crack tip varies with r−1/2, where {{{{ K II =√2πB 1 (4)
+r is the distance from the crack tip, making the stress field
+{T=4A
+2
+at the crack tip singular. To study crack propagation, the
+stress field near the crack tip must be analyzed. For Mode Intheequation,σ ,σ ,andτ arestresscomponentsatthe
+rr θθ rθ
+I cracks, the stress field near the crack tip can be expressed cracktipinpolarcoordinates,MPa.
+analyticallyas,
+{{{{{{{{ σ
+σ
+x
+=
+=
+√
+K
+K
+2π
+I
+I
+r
+c
+c
+o
+o
+s
+s
+θ
+2
+θ
+(
+(
+1
+1
++
+−
+s
+s
+i
+i
+n
+n
+θ
+2
+θ
+s
+s
+i
+i
+n
+n
+3
+3
+2
+θ
+θ
+)
+)
++
++
+O
+O
+(
+(
+r
+r
+1
+1
+/
+/
+2
+2
+)
+)
+(1)
+2.2
+Th
+F
+e
+ra
+A
+c
+m
+t
+e
+u
+ric
+r
+a
+e
+n
+p
+co
+a
+m
+r
+p
+a
+a
+m
+ny
+e
+H
+te
+KS
+r c
+ha
+a
+s
+lc
+de
+u
+v
+l
+e
+a
+lo
+t
+p
+i
+e
+o
+d
+n
+th
+m
+e A
+e
+B
+th
+AQ
+o
+U
+d
+S
+{{{{{{{{
+τ
+y
+=
+√2
+K
+π
+I
+r
+sin
+2
+θ cos θ cos
+2
+3θ +
+2
+O(r1/2)
+s
+p
+o
+o
+ft
+w
+w
+er
+a
+f
+r
+u
+e
+l
+b
+f
+a
+u
+se
+n
+d
+cti
+o
+o
+n
+nal
+fi
+it
+n
+ie
+it
+s
+e
+,
+e
+c
+l
+a
+e
+p
+m
+a
+e
+b
+n
+le
+t t
+o
+h
+f
+eor
+a
+y
+d
+.
+d
+Th
+res
+i
+s
+s
+in
+s
+g
+oft
+b
+w
+o
+a
+t
+r
+h
+e b
+li
+o
+n
+a
+e
+s
+a
+t
+r
+s
+{ xy √2πr 2 2 2 and complex nonlinear problems effectively. ABAQUS features
+FrontiersinEarthScience 05 frontiersin.org
+
+
+===== PAGE 6 =====
+Wanget al. 10.3389/feart.2024.1461736
+FIGURE8
+Finiteelementmodelofsemi-circulardiscswithdifferentcrackangles.
+FIGURE9
+GraphofthedimensionlessT-stressintegralresultsfordifferentencirclementpaths(Wen et al.,2024).
+FrontiersinEarthScience 06 frontiersin.org
+
+
+===== PAGE 7 =====
+Wanget al. 10.3389/feart.2024.1461736
+TABLE1 DimensionlessstressintensityfactorY forthree-pointbending modifiedtoEquation 7,
+I
+semi-circulardiscspecimen.
+(2) (1)
+∂(u ) ∂(u )
+a/R RelativesupportpointsspacingS/R I=∫ [ [W(1,2)δ −σ (1) i −σ (2) i ] ]qmdΓ (7)
+1j ij ∂x ij ∂x j
+1 1
+0.2 0.3 0.4 0.5 0.6 0.7 0.8 Γ[ ]
+Intheequation,qrepresentstheweightfunction,whichtakes
+0.2 0.14 0.223 0.416 0.678 1.160 2.203 4.341
+thevalueofoneinsideΓand0onC.m istheoutwardnormalof
+j
+0.3 0.854 1.030 1.284 1.632 2.344 3.940 7.195 contourC.
+0.4 1.569 1.837 2.151 2.585 3.527 5.677 10.048
+3 Establishment and validation of
+0.5 2.284 2.644 3.018 3.539 4.711 7.414 12.901
+finite element models
+0.6 2.998 3.451 3.886 4.492 5.895 9.151 15.754
+A review of existing literature and methods reveals that
+0.7 3.713 4.258 4.753 5.446 7.078 10.888 18.608
+preciseanalyticalsolutionsforfractureparameters,includingstress
+intensity factors and T-stress, for semi-circular bend specimens
+0.8 4.427 5.065 5.621 6.399 8.262 12.625 21.461
+under three-point bending have not yet been achieved. However,
+finite element methods for addressing stress-related issues have
+gained widespread acceptance. Consequently, this study utilizes
+finiteelementanalysistodeterminethefractureparametersofsemi-
+dedicatedmodulesforfracturemechanicsanalysis,employingstress circularbendspecimens.
+singularelementstosimulatethesingularstressfieldatcracktips.
+Itcansolvenumerousfractureparameterssuchasstressintensity
+factors, T-stress, and J-integral. The concept of the J-integral is 3.1 Simulation and verification of fracture
+rooted in the theory of energy conservation, meaning it is not parameters
+fundamentally reliant on the singular stress field at the crack tip.
+However, calculating stresses and strains along a closed path in Since the stress intensity factor for a center-cracked disc
+numericalanalysiscanbeimpractical.Toovercomethischallenge, has an accurate analytical solution, it serves as a benchmark
+Shih, Raju, and others proposed using area or volume integrals for validating the fracture mechanics finite element simulation
+instead of line integrals for the numerical computation of the J- techniquedevelopedinthisstudy.Followingtheprinciplesoutlined
+integral. Generally, the stress intensity factor K can be computed intheprevioussectionforcalculatingfractureparameters,afinite
+fromtheJ-integral.Similarlytothecalculationoffracturetoughness elementmodelofacenter-crackeddiscwasestablished.Thematerial
+K,theT-stressisalsocomputedbasedontheinteractionintegral properties were set to linear elasticity with an elastic modulus of
+method. In 1999, the interaction integral method was defined by 4.87 GPa and a Poisson’s ratio of 0.388. The diameter of the disc
+Moeset al.asshowninEquation 5, wassetto60 mm.Themodelelementsconsistedofeight-nodded
+quadrilateral plane strain elements (CPE8). The disc specimen
+(2) (1)
+∂(u ) ∂(u ) modelisillustratedinFigure 3.
+I=∫ [ [W(1,2)δ 1j −σ ( ij 1) ∂x i −σ ( ij 2) ∂x i ] ]n j dΓ (5) To simulate the stress singularity at the crack tip, a “collapse
+1 1
+Γ[ ] element”wasplacedatthecracktip.Thecontourintegralregionwas
+setwitharadiusof2 mmanddividedinto20segments.Previous
+(1) (1) (1)
+Inwhich,(σ ij ,ε ij ,u i )representsthetruedeformationfield researchhasshownthatthedimensionlessstressintensityfactoris
+variable,(σ (2) ,ε (2) ,u (2) )representstheadditionaldeformationfield solelyafunctionofspecimensizeandisindependentofmaterial
+ij ij i
+variable,Γistheintegrationpath;n denotestheoutwardnormalof properties such as elastic modulus and Poisson’s ratio. Therefore,
+j
+thepathΓ.m denotesthenormaltothesurfaceSofthepath. thesevariableswerenotfurtherinvestigatedinthenumericalmodel
+j
+The diagram in Figure 2 illustrates the concept of interaction presentedinthispaper.
+integral. Moes also proposed that as the integration path Γ Figure 4 presents a comparison between the numerical and
+approachesthevicinityofthecracktip,thereexiststhefollowing analyticalsolutionsforthedimensionlessstressintensityfactorin
+relationshipbetweentheinteractionintegralvariablesandthestress Mode I (opening mode) across varying crack inclination angles
+intensity factors of the true deformation field and the additional (theanglebetweenthecrackplaneandtheloadingdirection)and
+deformationfield, differentrelativecracklengths.Theblackcurveandsquaresillustrate
+thetrendofthedimensionlessstressintensityfactorasitdecreases
+I= 2 (K (1) K (2) +K (1) K (2) ) (6) graduallywithincreasingcrackinclinationangles.Conversely,the
+E I I II II
+bluecurveandcirclesdepicthowthedimensionlessstressintensity
+To facilitate the solution of the above equation, we typically factor increases progressively with greater relative crack lengths.
+convertEquation 6intoanareaintegral.AsshowninFigure 2,we ThenumericalresultsfortheModeIstressintensityfactor,across
+introduce a contour C outside the original path and enclose this differentcrackinclinationanglesandcracklengths,exhibitminimal
+path.WeusethesymbolStorepresenttheareaenclosedbythetwo discrepancies when compared to the analytical solutions, thereby
+paths.Thus,theexpressionfortheinteractionintegralvariablesis confirmingtheaccuracyofthemodelemployedinthisstudy.
+FrontiersinEarthScience 07 frontiersin.org
+
+
+===== PAGE 8 =====
+Wanget al. 10.3389/feart.2024.1461736
+FIGURE10
+VariationlawofthedimensionlessstressintensityfactorY forthethree-pointbendingdiscspecimenwithanopening-typecrack.
+I
+TABLE2 DimensionlessTstressforthethree-pointbendingsemi-circulardiscspecimenwithapuremodeIcrack.
+S/R a/R
+0.2 0.3 0.4 0.5 0.6 0.7 0.8
+0.2 −1.3471 −2.6657 −3.3418 −3.7898 −4.2365 −4.7537 −5.0428
+0.3 −0.405 −1.3223 −2.1103 −2.6704 −3.0411 −3.1193 −1.958
+0.4 −0.3495 −0.78516 −1.3371 −1.7664 −1.9322 −1.5106 1.1262
+0.5 −0.494 −0.6135 −0.8772 −1.0579 −0.9209 0.0624 4.2015
+0.6 −0.6646 −0.5669 −0.5671 −0.4646 0.0256 1.6105 7.278
+0.7 −0.821 −0.5406 −0.3 0.0884 0.9482 3.1505 10.356
+0.8 −0.9555 −0.4938 −0.0204 0.6486 1.877 4.6963 13.44
+3.2 Model establishment Inthisstudy,afiniteelementmodelofthethree-pointbending
+semi-circular disc specimen was developed based on the fracture
+The three-point bending semi-circular disc specimen is the parameter calculation method, as illustrated in Figure 6. The
+most commonly used type in Mode I fracture research and has materialpropertieswereconsistentwiththoseofthecenter-cracked
+broad applications in mechanical studies. However, the loading discspecimen.Theradiusofthesemi-circulardiscwasR=30 mm,
+configuration of the three-point bending test and the distinct andtheappliedconcentratedloadwassetto1 N.Withaselected
+geometryofthesemi-circulardiscspecimengeneratesignificantT- support point spacing of 2 S, the range of the initial crack length
+stress at the crack tip. Despite this, current practices for fracture toradiusratioa/Rvariedfrom0.1to0.9withastepsizeof0.1.In
+toughness testing with this specimen do not adequately consider thefiniteelementmodel,thecracktipwasdividedinto20segments
+the influence of T-stress on the test outcomes. To investigate the within a radius of 2 mm, and the singularity at the crack tip was
+effect of T-stress on the fracture toughness test results and crack simulatedusing“singularelements”.
+propagation in rock, it is necessary to determine the magnitude Enlargethemeshrefinementaroundthepre-existingcracktip,
+of T-stress. Previous studies have mostly overlooked T-stress. In asshowninFigure 7.
+thispaper,comprehensivecalibrationoffractureparametersforthis The pre-existing crack is set at angles of 0°, 10°, 20°,
+specimen,namely,stressintensityfactorandT-stress,isconducted. 30°, 40°, 43°, 47°, and 50° with respect to the loading
+Thegeometricschematicofthethree-pointbendsemi-circulardisc direction. The corresponding models are established as shown
+specimenisillustratedinFigure 5. inFigure 8.
+FrontiersinEarthScience 08 frontiersin.org
+
+
+===== PAGE 9 =====
+Wanget al. 10.3389/feart.2024.1461736
+FIGURE11
+VariationofdimensionlessTstressforthethree-pointbendingsemi-circulardiscspecimenwithapuremodeIcrack.
+Intheory,theassociatedintegralispath-independent,allowing MPa;Y,Y ,andT∗respectivelydenotethedimensionlessstress
+I II
+forarbitraryselectionoftheintegrationcontour.However,duetothe intensityfactorsanddimensionlessT-stressoftheSCBspecimen.
+stresssingularitynearthecracktip,integratingalongcontoursthat R is the radius of the semi-circular disc specimen, mm. B is the
+aretooclosetothecracktipcanintroducesignificanterrorsinthe thicknessofthesemi-circulardiscspecimen,mm.
+results.Toimprovetheaccuracyofthefiniteelementcalculations, Basedontheabovemodel,stressintensityfactorsKandT-stress
+this study adopts integration contours away from the crack tip. T werecalculatedfordifferentcracklengthsa,crackanglesθ,and
+The dimensionless T-stress simulation results for a semi-circular supportpointspacingsS.ThecalculatedresultsarelistedinTable 1
+disc with a relative crack length of 0.5 are shown in Figure 9. andplottedinFigure 10.
+It can be observed that the results of integration along different Table 1 and Figure 10 illustrate the variation of the
+contours are almost identical, ensuring the path-independence of dimensionless stress intensity factor Y for the three-point bend
+I
+theassociatedintegral. semi-circulardiscspecimenunderpuremodeIloading.Fromthese,
+thefollowingconclusionscanbedrawn,
+4 Results and analysis of fracture (1) For a specific support point spacing S, Y I increases with
+parameter calculations an increase in relative crack length a/R. Similarly, for a
+specificcracklength,Y increaseswithanincreaseinsupport
+I
+pointspacing.
+Theformulasforcalculatingfractureparametersofthethree-
+(2) The larger the relative crack length, the greater the increase
+pointbendsemi-circulardiscprovidedbytheInternationalSociety
+in Y . However, if the relative crack length becomes too
+forRockMechanicsaregivenasEquations 8,9, I
+large,itcanintroduceerrorsinfracturetoughnesstestresults.
+P√πa Therefore,itisrecommendedtochoosearelativecracklength
+K = Y(a/R,S/2R) (8)
+I 2RB I between0.2and0.6.
+P√πa Table 2 and Figure 11 illustrate the variation of the
+K = Y (a/R,S/2R,θ) (9)
+II 2RB II dimensionlessT-stressforthethree-pointbendsemi-circulardisc
+specimen under pure mode I loading. From these, the following
+TheformulaforcalculatingtheT-stressofthethree-pointbend
+semi-circulardiscspecimenisgivenbyEquation 10, conclusionscanbedrawn,(1)Whentherelativecracklengtha/Ris
+lessthanorequalto0.5,thedimensionlessT-stressisnegative.(2)
+P
+T= T∗(a/R,S/2R,θ) (10) Withthegradualincreaseinrelativecracklength,thedimensionless
+2RB
+T-stressofthethree-pointbendsemi-circulardiscspecimeninitially
+Inwhich,Prepresentsthemaximumloadonthedisplacement decreasesandthenincreases.
+curveoftherockfracturetest,N;K denotesthemodeIfracture Tables 3,alongwithFigures 12–14,illustratethevariationtrends
+I
+toughnessoftherock,MPam1/2;K representsthemodeIIfracture of fracture parameters (dimensionless stress intensity factors Y
+II I
+toughnessoftherock,MPam1/2;TrepresentstheT-stressoftherock, andY 、,anddimensionlessT-stressT∗ forthethree-pointbend
+II
+FrontiersinEarthScience 09 frontiersin.org
+
+
+===== PAGE 10 =====
+Wanget al. 10.3389/feart.2024.1461736
+TABLE3 Fractureparametersfordifferentpre-cracklengthswithasupportpointspacingof0.8
+Relativepre-crack Fracture Crackinclinationangle/°
+length/dimensionless parameters/dimensionless
+0 10 20 30 40 50 60
+T∗ −0.49 −0.23 0.45 1.32 2.13 2.76 3.16
+0.3 Y 4.83 4.67 4.24 3.61 2.91 2.23 1.62
+I
+Y 0 0.54 0.98 1.26 1.37 1.33 1.18
+II
+T∗ −0.02 0.36 1.26 2.21 2.92 3.29 3.36
+0.4 Y 5.43 5.2 4.57 3.73 2.85 2.06 1.42
+I
+Y 0 0.63 1.1 1.35 1.39 1.27 1.06
+II
+T∗ 0.65 1.26 2.47 3.42 3.85 3.91 3.7
+0.5 Y 6.53 6.16 5.22 4.06 2.93 1.96 1.21
+I
+Y 0 0.77 1.28 1.46 1.42 1.23 0.96
+II
+T∗ 1.88 2.97 4.52 5.09 4.96 4.59 4.2
+0.6 Y 8.51 7.86 6.38 4.74 3.22 1.94 0.96
+I
+Y 0 0.99 1.5 1.59 1.46 1.22 0.9
+II
+T∗ 4.69 6.86 8.31 7.71 6.53 5.43 4.7
+0.7 Y 12.36 11.08 8.61 6.17 3.97 2.1 0.62
+I
+Y 0 1.34 1.76 1.72 1.53 1.26 0.92
+II
+T∗ 13.44 17.97 16.79 13.34 10 7.16 5.06
+0.8 Y 21.63 18.59 14.01 9.75 5.93 2.65 −0.01
+I
+Y 0 2.04 2.22 2.05 1.8 1.5 1.13
+II
+FIGURE12
+VariationlawofdimensionlessTstressunderrelativesupportpointspacingof0.8.
+FrontiersinEarthScience 10 frontiersin.org
+
+
+===== PAGE 11 =====
+Wanget al. 10.3389/feart.2024.1461736
+FIGURE13
+VariationlawofdimensionlessstressintensityfactorYIunderrelativesupportpointspacingof0.8.
+FIGURE14
+VariationlawofdimensionlessstressintensityfactorY underrelativesupportpointspacingof0.8.
+II
+specimenwitharelativesupportpointspacingof0.8,concerning paralleltothecrackplane,whereasopeningmodefractureloadsare
+the crack angle and relative crack length. From the trend of the perpendiculartothecrackplane,makingtheinfluenceofT-stress
+dimensionless T-stress, it can be observed that when the relative lesssignificantinpurelyopeningmodefractures.
+supportpointspacingS/Ris0.8,thedimensionlessT-stressincreases
+with increasing relative crack length. This suggests that T-stress
+has a greater impact on rock fracture as the relative crack length 5 Conclusion
+increases.Therefore,itisadvisabletochooseappropriatespecimen
+dimensions to minimize the influence of T-stress on fracture The three-point bending semi-circular specimen is widely
+toughness. Additionally, as the crack loading angle increases, the recognizedfortestingrockfracturetoughness.However,analytical
+T-stress value also increases. This indicates that under mixed- solutions for the fracture parameters of these specimens are not
+modefractureconditions,T-stresshasamorepronouncedeffecton available.Tocalibratethefractureparametersofthree-pointbending
+fracturebehavior.ThisisbecauseT-stressisacomponentofstress semi-circularspecimens,thisstudydevelopsamodelincorporating
+FrontiersinEarthScience 11 frontiersin.org
+
+
+===== PAGE 12 =====
+Wanget al. 10.3389/feart.2024.1461736
+prefabricatedcracks.Numericalcalculationsprovidestressintensity Writing–original draft, Writing–review and editing. CW:
+factors and T-stress values for semi-circular specimens with Conceptualization, Data curation, Formal Analysis, Funding
+varying crack lengths and spans. The study reaches the following acquisition, Investigation, Methodology, Project administration,
+conclusions. Resources, Software, Supervision, Validation, Visualization,
+Writing–originaldraft,Writing–reviewandediting.
+(1) For a specific support distance S, the dimensionless stress
+intensityfactorY increaseswiththerelativecracklength.For
+I
+afixedcracklength,thedimensionlessstressintensityfactor
+Funding
+Y graduallyincreaseswiththesupportdistance.
+I
+(2) Astherelativecracklengthincreases,thedimensionlessstress
+The author(s) declare financial support was received for the
+intensity factor also increases. However, if the relative crack
+research,authorship,and/orpublicationofthisarticle.Theresearch
+length becomes too large, it may lead to increased error in
+isgrantedbyChinaPetrochemicalKeyLaboratoryofGeophysics
+fracture toughness test results. Therefore, it is advisable to
+Project,researchonPhysicalSimulationExperimentsofHydraulic
+maintaintherelativecracklengthwithintherangeof0.2–0.6.
+FracturinginTerrestrialShaleandExplorationofFractureInitiation
+(3) Whentherelativecracklengtha/R≤0.5,thedimensionlessT-
+and Propagation (KLP24030); and Tianshan Talent Training
+stress is negative. As the relative crack length increases, the
+Program,researchonHydrocarbonAccumulationMechanismand
+dimensionless T-stress in three-point bending semi-circular
+Efficient Exploration Techniques for Deep Marine Carboniferous
+specimensfirstdecreasesandthenbeginstoincrease.
+VolcanicRocksintheTuhaExplorationArea(2023TSYCCX0002).
+(4) InI-IImixed-modefractures,theinfluenceofT-stressismore
+significant. This is because T-stress is a stress component
+parallel to the crack plane, whereas the loading in opening
+Conflict of interest
+modefracturesisperpendiculartothecrackplane,rendering
+the impact of T-stress almost negligible in purely opening
+modefractures. AuthorJWwasemployedbySINOPECGeophysicalResearch
+InstituteCo.,Ltd.
+Theremainingauthorsdeclarethattheresearchwasconducted
+Data availability statement in the absence of any commercial or financial relationships that
+couldbeconstruedasapotentialconflictofinterest.
+Theoriginalcontributionspresentedinthestudyareincludedin
+thearticle/supplementarymaterial,furtherinquiriescanbedirected
+Publisher’s note
+tothecorrespondingauthors.
+All claims expressed in this article are solely those of the
+Author contributions
+authors and do not necessarily represent those of their affiliated
+organizations, or those of the publisher, the editors and the
+JW: Writing–original draft, Writing–review and editing. reviewers.Anyproductthatmaybeevaluatedinthisarticle,orclaim
+HW: Writing–original draft, Writing–review and editing. thatmaybemadebyitsmanufacturer,isnotguaranteedorendorsed
+ZY: Writing–original draft, Writing–review and editing. QL: bythepublisher.
+References
+Aliha,M.R.M.,Ayatollahi,M.R.,Smith,D.J.,andPavier,M.(2010).Geometryand technology:astudyofmoleculardynamicscombinedwithlaboratoryexperiments.
+sizeeffectsonfracturetrajectoryinalimestonerockundermixedmodeloading.Eng. Langmuir39(46),16628–16636.doi:10.1021/acs.langmuir.3c02634
+Fract.Mech.77(11),2200–2212.doi:10.1016/j.engfracmech.2010.03.009
+Fowell,R.J.(1995).SuggestedmethodfordeterminingmodeIfracturetoughness
+Atkinson,C.,Smelser,R.E.,andSanchez,J.(1982).Combinedmodefractureviathe usingCrackedChevronNotchedBrazilianDisc(CCNBD)specimens.Int.J.RockMech.
+crackedBraziliandisktest.Int.J.Fract.18(4),279–291.doi:10.1007/bf00015688 Min.Sci.andGeomechanicsAbstr.32(1),57–64.doi:10.1016/0148-9062(94)00015-u
+Bazant,Z.P.,andChen,E.P.(1997).Scalingofstructuralfailure.Appl.Mech.Rev.50 Huang, Y. G., Wang, L. G., Chen, J. R., et al. (2015). Theoretical analysis of
+(10),593–627.doi:10.1115/1.3101672 determiningrocktensilestrengthbyplatformBraziliansplittest.RockSoilMech.36(3).
+doi:10.16285/j.rsm.2015.s1.048
+Bažant, Z. P., and Kazemi, M. T. (1991). Size dependence of concrete fracture
+energydeterminedbyRILEMwork-of-fracturemethod.Int.J.Fract.51(2),121–138. Isrm,ISRM(1978).Suggestedmethodsfordeterminingtensilestrengthofrock
+doi:10.1007/978-94-011-3638-9_9 materials.Int.J.RockMech.andMin.Sci.andGeomechanicsAbstr.15(15),99–103.
+doi:10.1016/0148-9062(78)90025-4
+Broek, D. (1982). Elementary engineering fracture mechanics. Boston: Kluwer.
+Distributedby. Jia,X.M.,andWang,Q.Z.(2003a).StressintensityfactorcalibrationofISRMrock
+fracturetoughnessnewspecimenCCNBD.Chin.J.RockMech.Eng.22(8),1227–1233.
+Dong, S. M., Wang, Y., and Xia, Y. M. (2003). Stress intensity factor under
+doi:10.3321/j.issn:1000-6915.2003.08.005
+concentratedloadofcircularcrackdisc.J.Univ.Sci.Technol.China33(3),310–317.
+Jia,X.M.,andWang,Q.Z.(2003b).Widerangestressintensityfactorcalibration
+Erdogan,F.,andSih,G.C.(1963).Closuretoiscussionof‘onthecrackextension
+oftheCCNBDbrittlerockfracturetestspecimen.RockSoilMech.24(6),907–912.
+inplatesunderplaneloadingandtransverseshear’(1963,ASMEJ.Basiceng.,85,pp.
+doi:10.3969/j.issn.1000-7598.2003.06.009
+525–527).J.BasicEng.85(4),527.doi:10.1115/1.3656899
+Kuruppu, M. D., Obara, Y., Ayatollahi, M. R., et al. (2013) “ISRM-suggested
+Fengjiao,W.,He,Xu,Liu,Y.,Meng,X.,andLiu,L.(2023).Mechanismoflowchemical
+method for determining the mode I static fracture toughness using semi-circular
+agentadsorptionbyhighpressureforhydraulicfracturing-assistedoildisplacement
+bendspecimen,”inTheISRMsuggestedmethodsforrockcharacterization,testingand
+FrontiersinEarthScience 12 frontiersin.org
+
+
+===== PAGE 13 =====
+Wanget al. 10.3389/feart.2024.1461736
+monitoring:2007-2014.SpringerInternationalPublishing,107–114.doi:10.1007/978- Wu,X.,andLi,X.(1989).Analysisandmodificationoffracturecriteriaformixed-
+3-319-01928-9_10 modecrack.Eng.Fract.Mech.34(1),55–64.doi:10.1016/0013-7944(89)90242-7
+Lan,M.,Waisman,H.,andHarari,I.(2013).AHigh-orderextendedfiniteelement Xie,H.P.,Gao,F.,Ju,Y.,etal.(2012).Unconventionaltheoryandtechnicalideas
+methodforextractionofmixed-modestrainenergyreleaseratesinarbitrarycrack forshalereservoirfracturingreconstruction.J.SichuanUniv.Eng.Sci.Ed.44(6),1–6.
+settings based on Irwin’s integral. Int. J. Numer. Methods Eng.96 (12), 787–812. doi:10.15961/j.jsuese.2012.06.001
+doi:10.1002/nme.4584
+Xie, Y., Cao, P., Jin, J., and Wang, M. (2017). Mixed mode fracture analysis
+Li,Z.N.(2012).Engineeringfracturemechanics.BeijingUniversityofAeronautics of semi-circular bend (SCB) specimen: a numerical study based on extended
+andAstronauticsPress. finite element method. Comput. Geotechnics82, 157–172. doi:10.1016/j.compgeo.
+2016.10.012
+Liang,Y.L.(2011).Studyontheinfluenceofprefabricatedcrackshapeofcirculardisk
+specimensonthetestofrockfracturetoughness[D].HenanPolytechnicUniversity. Xu, J. G., Dong, S. M., and Hua, W. (2015). Influence analysis of confining
+pressureonstressintensityfactorofBraziliandisc.RockSoilMech.36(7),1959–1965.
+Lin,J.,Dong,C.,Lin,C.,Duan,D.,Ma,P.,Zhao,Z.,etal.(2024a).Theimpact
+doi:10.3724/SP.J.1077.2015.01959
+of tectonic inversion on diagenesis and reservoir quality of the oligocene fluvial
+sandstones:theupperhuagangformation,xihudepression,eastChinaseashelfbasin. Xu,J.G.,Hua,W.,andDong,S.M.(2014).Numericalanalysisoftheinfluence
+Mar.PetroleumGeol.165,106860.doi:10.1016/j.marpetgeo.2024.106860 ofconfiningpressureonstressintensityfactorofBraziliandisc.J.SolidMech.(S1),
+147–152.doi:10.3724/SP.J.1077.2014.00147
+Lin, Q., Cao, P., Wen, G., Meng, J., Cao, R., and Zhao, Z. (2021). Crack
+coalescenceinrock-likespecimenswithtwodissimilarlayersandpre-existingdouble Xue,Y.,Li,X.,Liu,J.,Ranjith,P.G.,Gao,F.,Cai,C.,etal.(2024).Anexperimental
+paralleljointsunderuniaxialcompression.Int.J.RockMech.Min.Sci.139,104621. studyonmechanicalpropertiesandfracturingcharacteristicsofgraniteunderhigh-
+doi:10.1016/j.ijrmms.2021.104621 temperature heating and liquid nitrogen cooling cyclic treatment. Geoenergy Sci.
+Eng.237,212816.doi:10.1016/j.geoen.2024.212816
+Lin,Q.,Zhang,S.,Liu,H.,andShao,Z.(2024b).Watersaturationeffectsonthe
+fracturingmechanismofsandstoneexcavatingbyTBMdisccutters.Arch.Civ.Mech. Yao, F. (2004). Rock fracture toughness during hydraulic fracturing extension
+Eng.24,154.doi:10.1007/s43452-024-00964-z process. Chin. J. Rock Mech. Eng.23 (14), 2346–2350. doi:10.3321/j.issn:1000-
+6915.2004.14.041
+Maiti,S.K.,andPrasad,K.S.R.K.(1980).Astudyonthetheoriesofunstablecrack
+extensionforthepredictionofcracktrajectories.Int.J.SolidsStruct.16(6),563–574. Zhang, J., Lin, C., Tang, H., Wen, T., Tannant, D. D., and Zhang, B. (2024a).
+doi:10.1016/0020-7683(80)90006-2 Input-parameteroptimizationusingaSVRbasedensemblemodeltopredictlandslide
+displacementsinareservoirarea–Acomparativestudy.Appl.SoftComput.150,111107.
+Miao,X.T.,Zhou,C.Y.,Lv,F.,andHe,X.H.(2017).Three-dimensionalfiniteelement
+doi:10.1016/j.asoc.2023.111107
+analysesofT-stressfordifferentexperimentalspecimens.Theor.Appl.Fract.Mech.91,
+116–125.doi:10.1016/j.tafmec.2017.04.018 Zhang,J.,Tang,H.,Li,C.,Gong,W.,Zhou,B.,andZhang,Y.(2024b).Deformation
+stagedivisionandearlywarningoflandslidesbasedonthestatisticalcharacteristics
+Mirsayar,M.M.(2015).Mixedmodefractureanalysisusingextendedmaximum
+oflandslidekinematicfeatures.Landslides21(4),717–735.doi:10.1007/s10346-023-
+tangentialstraincriterion.Mater.andDes.86,941–947.doi:10.1016/j.matdes.2015.07.135
+02192-7
+Sih,G.C.(1974).Strainenergydensityfactorappliedtomixedmodecrackproblems.
+Zhang,M.,Fan,X.,Zhang,Q.,Yang,B.,Zhao,P.,Yao,B.,etal.(2021a).Influenceof
+Int.J.Fract.10(3),305–321.doi:10.1007/bf00035493
+multi-planesofweaknessonunstablezonesnearwellborewallinafracturedformation.
+Sih,G.C.,Paris,P.C.,andIrwin,G.R.(1965).Oncracksinrectilinearlyanisotropic J.Nat.GasSci.Eng.93,104026.doi:10.1016/j.jngse.2021.104026
+bodies.Int.J.Fract.Mech.1(3),189–203.doi:10.1007/bf00186854
+Zhang, M., Fan, X., Zhang, Q., Yang, B., Zhao, P., Yao, B., et al. (2021b).
+Wang,F.,Xu,H.,Liu,Y.,Meng,X.,andLiu,L.(2023).Mechanismoflowchemical Parametric sensitivity study of wellbore stability in transversely isotropic
+agentadsorptionbyhighpressureforhydraulicfracturing-assistedoildisplacement medium based on poly-axial strength criteria. J. Petroleum Sci. Eng.197, 108078.
+technology:astudyofmoleculardynamicscombinedwithlaboratoryexperiments. doi:10.1016/j.petrol.2020.108078
+Langmuir39(46),16628–16636.doi:10.1021/acs.langmuir.3c02634
+Zhang,M.,Fan,X.,Zhang,Q.,Yang,B.,Zhao,P.,Yao,B.,etal.(2021c).Influenceof
+Wang,Q.Z.(1998).StressintensityfactorsoftheISRMsuggestedCCNBDspecimen multi-planesofweaknessonunstablezonesnearwellborewallinafracturedformation.
+usedformode-Ifracturetoughnessdetermination.Int.J.RockMech.andMin.Sci.35 J.Nat.GasSci.Eng.93,104026.doi:10.1016/j.jngse.2021.104026
+(7),977–982.doi:10.1016/s0148-9062(98)00010-2
+Zhang,M.,Liang,L.,andLiu,X.(2017).Analysisoftheinfluenceofdifferentrock
+Wang, Q. Z., and Jia, X. M. (2002). Determination of elastic modulus, tensile shearfailurecriteriaonwellborecollapsepressure.Chin.J.RockMech.Eng.36(S1),
+strengthandfracturetoughnessofbrittlerocksbyplatformBraziliandiscspecimens 3485–3491.doi:10.13722/j.cnki.jrme.2017.s1.03485
+-Part1:analyticalandnumericalresults.Chin.J.RockMech.Eng.21(9),1285–1289.
+Zhengzheng,C.,Xiangqian,Y.,Peiding,Z.,Zhenhua,L.,Feng,D.,Wenqiang,W.,etal.
+doi:10.3321/j.issn:1000-6915.2002.09.003
+(2024).Experimentalstudyonthefracturesurfacemorphologicalcharacteristicsand
+Wei,M.D.,Dai,F.,Xu,N.W.,Liu,Y.,andZhao,T.(2017).Fracturepredictionof permeabilitycharacteristicsofsandstoneswithdifferentparticlesizes.EnergySci.and
+rocksundermodeIandmodeIIloadingusingthegeneralizedmaximumtangential Eng.12(7),2798–2809.doi:10.1002/ese3.1768
+straincriterion.Eng.Fract.Mech.186,21–38.doi:10.1016/j.engfracmech.2017.09.026
+Zhengzheng,C.,Xiangqian,Y.,Zhenhua,L.,Cunhan,H.,Feng,D.,Wenqiang,W.,
+Wen,J.,Yin,Y.,andZhang,M.(2024).Experimentalstudyonfracturetoughnessof etal.(2024).Fracturepropagationandporepressureevolutioncharacteristicsinduced
+shalebasedonthree-pointbendingsemi-circulardisksamples.Processes12(7),1368. byhydraulicandpneumaticfracturingofcoal.Sci.Rep.14,9992.doi:10.1038/s41598-
+doi:10.3390/pr12071368 024-60873-2
+Wu, L. Z., Wang, Q. Z., and Jia, X. M. (2004). Determination of rock fracture Zhuang, Z., Liu, Z. L., Wang, T., Gao, Y., and Fu, H. (2016). The key
+toughnessanditsscalelawbyBraziliandisc(CCNBD)specimen.Chin.J.RockMech. mechanical problems on hydraulic fracture in shale. J. Solid Mech.61 (1), 72–81.
+Eng.23(3),383–390.doi:10.3321/j.issn:1000-6915.2004.03.015 doi:10.1360/n972015-00347
+FrontiersinEarthScience 13 frontiersin.org

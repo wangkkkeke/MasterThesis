@@ -1,0 +1,250 @@
+{
+  "fig4a": {
+    "combined": {
+      "0": {
+        "value_A": 2.9037,
+        "value_B": 2.8675,
+        "value_mean": 2.8856,
+        "repeat_half_range": 0.0181,
+        "beta_rec_A": 0.0,
+        "beta_rec_B": 0.0
+      },
+      "10": {
+        "value_A": 2.6586,
+        "value_B": 2.6203,
+        "value_mean": 2.6395,
+        "repeat_half_range": 0.0192,
+        "beta_rec_A": 10.01,
+        "beta_rec_B": 10.0
+      },
+      "20": {
+        "value_A": 2.0284,
+        "value_B": 1.9845,
+        "value_mean": 2.0065,
+        "repeat_half_range": 0.022,
+        "beta_rec_A": 20.02,
+        "beta_rec_B": 20.07
+      },
+      "30": {
+        "value_A": 1.1532,
+        "value_B": 1.1015,
+        "value_mean": 1.1273,
+        "repeat_half_range": 0.0259,
+        "beta_rec_A": 30.04,
+        "beta_rec_B": 30.14
+      },
+      "40": {
+        "value_A": 0.3479,
+        "value_B": 0.2892,
+        "value_mean": 0.3185,
+        "repeat_half_range": 0.0293,
+        "beta_rec_A": 40.05,
+        "beta_rec_B": 40.21
+      },
+      "45": {
+        "value_A": -0.0022,
+        "value_B": -0.064,
+        "value_mean": -0.0331,
+        "repeat_half_range": 0.0309,
+        "beta_rec_A": 45.09,
+        "beta_rec_B": 45.29
+      },
+      "50": {
+        "value_A": -0.2473,
+        "value_B": -0.3113,
+        "value_mean": -0.2793,
+        "repeat_half_range": 0.032,
+        "beta_rec_A": 50.06,
+        "beta_rec_B": 50.29
+      }
+    },
+    "axis_err": 0.0438,
+    "ann": "D:\\WK\\毕业\\thesis_audit_report_2026-10-27\\TPB_mixed_mode_lit\\_fig_digitize\\annot_v2_fig4a.png"
+  },
+  "fig5a": {
+    "combined": {
+      "0": {
+        "value_A": 0.0054,
+        "value_B": 0.0011,
+        "value_mean": 0.0033,
+        "repeat_half_range": 0.0022,
+        "beta_rec_A": 0.0,
+        "beta_rec_B": 0.0
+      },
+      "10": {
+        "value_A": -0.587,
+        "value_B": -0.5746,
+        "value_mean": -0.5808,
+        "repeat_half_range": 0.0062,
+        "beta_rec_A": 10.01,
+        "beta_rec_B": 10.0
+      },
+      "20": {
+        "value_A": -0.9674,
+        "value_B": -0.9583,
+        "value_mean": -0.9628,
+        "repeat_half_range": 0.0045,
+        "beta_rec_A": 20.03,
+        "beta_rec_B": 20.08
+      },
+      "30": {
+        "value_A": -1.1467,
+        "value_B": -1.1393,
+        "value_mean": -1.143,
+        "repeat_half_range": 0.0037,
+        "beta_rec_A": 30.04,
+        "beta_rec_B": 30.16
+      },
+      "40": {
+        "value_A": -1.0761,
+        "value_B": -1.068,
+        "value_mean": -1.072,
+        "repeat_half_range": 0.004,
+        "beta_rec_A": 40.05,
+        "beta_rec_B": 40.24
+      },
+      "45": {
+        "value_A": -0.913,
+        "value_B": -0.9035,
+        "value_mean": -0.9083,
+        "repeat_half_range": 0.0048,
+        "beta_rec_A": 45.06,
+        "beta_rec_B": 45.28
+      },
+      "50": {
+        "value_A": -0.7228,
+        "value_B": -0.7116,
+        "value_mean": -0.7172,
+        "repeat_half_range": 0.0056,
+        "beta_rec_A": 50.07,
+        "beta_rec_B": 50.32
+      }
+    },
+    "axis_err": 0.0136,
+    "ann": "D:\\WK\\毕业\\thesis_audit_report_2026-10-27\\TPB_mixed_mode_lit\\_fig_digitize\\annot_v2_fig5a.png"
+  },
+  "fig8a": {
+    "combined": {
+      "0": {
+        "value_A": 2.913,
+        "value_B": 2.8886,
+        "value_mean": 2.9008,
+        "repeat_half_range": 0.0122,
+        "beta_rec_A": 0.0,
+        "beta_rec_B": 0.0
+      },
+      "10": {
+        "value_A": 2.7391,
+        "value_B": 2.7126,
+        "value_mean": 2.7259,
+        "repeat_half_range": 0.0132,
+        "beta_rec_A": 10.04,
+        "beta_rec_B": 10.12
+      },
+      "20": {
+        "value_A": 2.1304,
+        "value_B": 2.0968,
+        "value_mean": 2.1136,
+        "repeat_half_range": 0.0168,
+        "beta_rec_A": 19.96,
+        "beta_rec_B": 20.12
+      },
+      "30": {
+        "value_A": 1.1739,
+        "value_B": 1.129,
+        "value_mean": 1.1515,
+        "repeat_half_range": 0.0224,
+        "beta_rec_A": 30.0,
+        "beta_rec_B": 30.25
+      },
+      "40": {
+        "value_A": 0.3043,
+        "value_B": 0.2493,
+        "value_mean": 0.2768,
+        "repeat_half_range": 0.0275,
+        "beta_rec_A": 40.04,
+        "beta_rec_B": 40.37
+      },
+      "45": {
+        "value_A": -0.0435,
+        "value_B": -0.1026,
+        "value_mean": -0.0731,
+        "repeat_half_range": 0.0295,
+        "beta_rec_A": 45.06,
+        "beta_rec_B": 45.43
+      },
+      "50": {
+        "value_A": -0.3913,
+        "value_B": -0.4545,
+        "value_mean": -0.4229,
+        "repeat_half_range": 0.0316,
+        "beta_rec_A": 49.96,
+        "beta_rec_B": 50.37
+      }
+    },
+    "axis_err": 0.0435,
+    "ann": "D:\\WK\\毕业\\thesis_audit_report_2026-10-27\\TPB_mixed_mode_lit\\_fig_digitize\\annot_v2_fig8a.png"
+  },
+  "fig8b": {
+    "combined": {
+      "0": {
+        "value_A": 0.0,
+        "value_B": 0.0,
+        "value_mean": 0.0,
+        "repeat_half_range": 0.0,
+        "beta_rec_A": 0.0,
+        "beta_rec_B": 0.0
+      },
+      "10": {
+        "value_A": -0.5176,
+        "value_B": -0.5048,
+        "value_mean": -0.5112,
+        "repeat_half_range": 0.0064,
+        "beta_rec_A": 10.04,
+        "beta_rec_B": 10.12
+      },
+      "20": {
+        "value_A": -0.9412,
+        "value_B": -0.9333,
+        "value_mean": -0.9373,
+        "repeat_half_range": 0.004,
+        "beta_rec_A": 19.96,
+        "beta_rec_B": 20.12
+      },
+      "30": {
+        "value_A": -1.1294,
+        "value_B": -1.1238,
+        "value_mean": -1.1266,
+        "repeat_half_range": 0.0028,
+        "beta_rec_A": 30.0,
+        "beta_rec_B": 30.25
+      },
+      "40": {
+        "value_A": -1.0353,
+        "value_B": -1.0286,
+        "value_mean": -1.032,
+        "repeat_half_range": 0.0034,
+        "beta_rec_A": 40.04,
+        "beta_rec_B": 40.37
+      },
+      "45": {
+        "value_A": -0.9412,
+        "value_B": -0.9333,
+        "value_mean": -0.9373,
+        "repeat_half_range": 0.004,
+        "beta_rec_A": 45.06,
+        "beta_rec_B": 45.43
+      },
+      "50": {
+        "value_A": -0.8,
+        "value_B": -0.7905,
+        "value_mean": -0.7953,
+        "repeat_half_range": 0.0048,
+        "beta_rec_A": 49.96,
+        "beta_rec_B": 50.37
+      }
+    },
+    "axis_err": 0.0118,
+    "ann": "D:\\WK\\毕业\\thesis_audit_report_2026-10-27\\TPB_mixed_mode_lit\\_fig_digitize\\annot_v2_fig8b.png"
+  }
+}

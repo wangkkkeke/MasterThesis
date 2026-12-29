@@ -1,0 +1,15 @@
+{
+  "v_Elastica_tip_mm": 112.5026788458598,
+  "v_ours_end10_tip_mm": 110.19656,
+  "v_ours_vtk_centerline_tip_mm": 108.69884947012984,
+  "v_LSDYNA_tip_mm": 109.4286599,
+  "v_transient_peak_mm": 168.459,
+  "e_ours_end10_vs_LSDYNA_pct": 0.7017358164686851,
+  "e_ours_end10_vs_Elastica_pct": -2.049834607955797,
+  "e_ours_vtk_tip_vs_Elastica_pct": -3.3811011566592093,
+  "e_LS_tip_vs_Elastica_pct": -2.7323962214904465,
+  "e_ours_rms_pct": 1.722746432050158,
+  "e_LS_rms_pct": 1.3177260432667037,
+  "Shape_RMS_mm": 1.936745344028792,
+  "Shape_Max_mm": 3.837915193363628
+}

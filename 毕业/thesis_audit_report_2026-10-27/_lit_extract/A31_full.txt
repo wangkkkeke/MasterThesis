@@ -1,0 +1,474 @@
+
+
+===== PAGE 1 =====
+第 55 卷第 9 期 中南大学学报(自然科学版) Vol.55 No.9
+2024 年 9 月 Journal of Central South University (Science and Technology) Sep. 2024
+DOI: 10.11817/j.issn.1672-7207.2024.09.016
+引用格式： 徐浩然, 刘平, 刘泉声, 等. 岩石类材料直接拉伸破坏的FDEM数值模拟[J]. 中南大学学报(自然科学版), 2024, 55(9):
+3416 3425.
+−
+Citation: XU Haoran, LIU Ping, LIU Quansheng, et al. Numerical simulation on direct tensile behavior of rock materials using FDEM
+[J]. Journal of Central South University(Science and Technology), 2024, 55(9): 3416 3425.
+−
+岩石类材料直接拉伸破坏的FDEM数值模拟
+徐浩然1，刘平2，刘泉声2，曹学1，黄兴3，罗鑫1，邓鹏海2
+(1. 中铁十一局集团有限公司，湖北 武汉，430072；
+2. 武汉大学 土木建筑工程学院，湖北 武汉，430072；
+3. 中国科学院 武汉岩土力学研究所岩土力学与工程国家重点实验室，湖北 武汉，430072)
+摘要：有限元 离散元耦合算法(FDEM)在岩石裂纹扩展模拟中广泛应用，尤其在直接拉伸模拟中用于参数
+−
+校核。然而，模拟结果通常受到拉伸速率和网格尺寸的影响。本文首先阐述FDEM基本原理；然后，建立
+直接拉伸数值计算模型，探究拉伸速率、网格尺寸及高径比对破坏模式和力学参数的影响；最后，给出直
+接拉伸模拟中建议采用的拉伸速率和网格尺寸。研究结果表明：随着拉伸速率增加，试样抗拉强度、破坏
+程度和峰值应变率增加，而平均弹性模量减小；在较低拉伸速率下(v 0.01 m/s)，试样仅产生1条主拉伸裂
+≤
+缝；当拉伸速率较高时，有分支裂缝出现在主拉伸裂缝上侧。网格尺寸对抗拉强度、峰值应变率和平均弹
+性模量的影响较小，但对破坏模式和破坏程度的影响较显著。随着高径比增加，试样的抗拉强度、破坏程
+度和峰值应变率增大，但平均弹性模量呈相反趋势，并且高径比对破坏程度的影响较为显著。建议在直接
+拉伸模拟中使用0.01 m/s的拉伸速率，并将网格尺寸限制在1.5 mm以内。
+关键词：直接拉伸模拟；有限元 离散元耦合算法；拉伸速率；网格尺寸；高径比
+−
+中图分类号：TU458 文献标志码：A
+文章编号：1672-7207（2024）09-3416-10
+Numerical simulation on direct tensile behavior of rock materials
+using FDEM
+XU Haoran1, LIU Ping2, LIU Quansheng2, CAO Xue1, HUANG Xing3, LUO Xin1, DENG Penghai2
+(1. China Railway No.11 Construction Bureau Group Co. Ltd, Wuhan 430072, China;
+2. School of Civil Engineering, Wuhan University, Wuhan 430072, China;
+3. State Key Laboratory of Geomechanics and Geotechnical Engineering, Institute of Rock and Soil Mechanics,
+Chinese Academy of Sciences, Wuhan 430072, China)
+收稿日期： 2023 12 08； 修回日期： 2024 03 10
+− − − −
+基金项目(Foundation item)：国家自然科学基金资助项目(U21A20153，52074258)；湖北省重点研发计划项目(2021BCA133)；
+中铁十一局集团有限公司科技创新项目(22-AI-06) (Projects(U21A20153, 52074258) supported by the National Natural
+Science Foundation of China; Project(2021BCA133) supported by the Key Research and Development Project of Hubei
+Province; Project(22-AI-06) supported by the Scientific and Technological Innovation Project of China Railway No.11
+Construction Bureau Group Co., Ltd)
+通信作者：刘平，博士研究生，从事地下工程围岩稳定性分析及灾害防控研究；E-mail：liuping19940321@163.com
+
+
+===== PAGE 2 =====
+第 9 期 徐浩然，等：岩石类材料直接拉伸破坏的FDEM数值模拟 3417
+Abstract: The combined finite-discrete element method(FDEM) is widely employed in simulating rock crack
+propagation, especially in direct tensile simulations for parameter validation. However, simulation results are often
+influenced by the tensile rate and mesh size. Firstly, the fundamental principles of FDEM was elucidated.
+Secondly, a direct tensile numerical model was established to investigate the effects of tensile rate, mesh size, and
+height-to-diameter ratio on failure patterns and mechanical parameters. Finally, recommendations for the
+appropriate tensile rate and mesh size in direct tensile simulations were provided. The results show that as the
+tensile rate increases, the tensile strength, degree of failure and peak strain rate of the specimen also increase,
+while the average elastic modulus decreases. When tensile rates are lower (v 0.01 m/s), the specimen develops
+≤
+only a single main tensile crack. When the tensile rates are higher, branch cracks appear on the upper side of the
+main tensile crack. The mesh size has a minimal impact on tensile strength, peak strain rate and average elastic
+modulus, but it significantly affects the failure pattern and degree of failure. With the increase of height-to-
+diameter ratio, the tensile strength, degree of failure and peak strain rate of the specimen increase, whereas the
+average elastic modulus shows an opposite trend. Moreover, the height-to-diameter ratio significantly influences
+the degree of failure. It is recommended to use a tensile rate of 0.01 m/s and limit the mesh size to within 1.5 mm
+in direct tensile simulations.
+Key words: direct tensile simulations; combined finite-discrete element method (FDEM); tensile rate; mesh size;
+the specimen height-to-diameter ratio
+有限元 离散元耦合算法(combined finite- 单元间插入零初始厚度的四边形黏结单元，利用
+−
+discrete element method，FDEM)是模拟岩石材料从 这些黏结单元的应力 位移状态来模拟岩石的裂
+−
+断裂至破坏全过程的一种高效方法。该方法自从 纹萌生和扩展。这一方法导致裂纹仅能沿着三角
+被MUNJIZA等[1]提出以来，已广泛应用于岩土工 形单元的边缘产生，因而，FDEM表现出明显的
+程领域，涵盖了隧道工程[2]、边坡工程[3]、采矿工 网格依赖性[1]。TATONE等[12]进行了单轴压缩和
+程[4]和能源工程[5]等。FDEM不受裂缝数量限制， 巴西劈裂的FDEM模拟实验，建议最大网格尺寸
+可模拟岩石材料在单轴压缩[6]、巴西劈裂[7]、直接 为1.0 mm。徐晓瑜[13]采用Delaunay非结构化网格
+剪切[8]和直接拉伸[9]等室内试验中的全过程。 开展了10种不同网格尺寸的单轴压缩模拟，研究
+FDEM在预测岩石材料裂纹扩展方面展现出了极强 结果表明在网格尺寸为0.4 mm到1.2 mm之间时，
+的数值模拟能力。 可获得与试验最为接近的结果。相对于单轴压缩
+运用FDEM进行实验室规模模拟时，会使用 和巴西劈裂模拟，直接拉伸条件下试样的破坏模
+不同的加载速率和网格尺寸。较低的加载速率可 式较简单，但网格尺寸对拉伸力学性能的影响鲜
+避免惯性效应，确保试样在整个试验过程中保持 有报道，因此，需要进一步开展相关模拟研究，
+准静态加载状态。然而，过低的加载速率会显著 以探究网格尺寸对抗拉强度、峰值应变等力学参
+增加计算时间。因此，在选择加载速率时需要权 数的影响。
+衡FDEM计算结果准确性与计算效率。为此， 本研究采用直接拉伸模拟，旨在分析拉伸速
+LISJAK等[10]采用FDEM进行了单轴压缩和巴西劈 率和网格尺寸对试样破坏模式、破坏程度及力学
+裂模拟实验，评估了加载速率对模拟结果的影响， 参数(如抗拉强度、峰值应变率、平均弹性模量)的
+发现加载速率不宜超过0.25 m/s。LIU等[11]开展了 敏感性，并提供适用于直接拉伸模拟的加载速率
+8种加载速率下的单轴压缩模拟实验，发现任意尺 和网格尺寸标准。随后，在确定的拉伸速率和网
+寸试样的最大加载速率不宜超过0.5 m/s，为谨慎 格尺寸下，进行高径比敏感性模拟研究。
+起见，建议加载速率为0.1 m/s。然而，该加载速
+率在直接拉伸模拟中的适用性尚未确定。因此，
+1 FDEM基本原理
+有必要开展不同加载速率下的拉伸模拟，以界定
+适用于该模拟的速率范围。
+FDEM将模型离散为三角形单元，并在相邻 FDEM 方法结合了有限元法(finite element
+
+
+===== PAGE 3 =====
+3418 中南大学学报(自然科学版) 第 55 卷
+method，FEM)在描述弹性变形方面的优势和离散 四边形黏结单元之间的法向黏结应力随张拉位移
+元法(discrete element method，DEM)在捕捉不连续 增大而呈线性增大，达到峰值应力后开始进入软
+变形方面的能力，可以有效地模拟岩石从连续到 化阶段，在此过程中，法向黏结应力σ与张拉位移
+不连续行为的过渡。图1所示为FDEM网格划分。 之间的关系如下[16 17]：
+−
+在FDEM中，计算模型被离散化为三节点三角形 ■ o
+|| f , o 0
+单元和零厚度四节点黏结单元。 || o p t ≤
+||
+σ= ■ o f , 0<o o (3)
+||o t ≤ p
+|| p
+( )
+||f D f , o <o o
+■ t p ≤ r
+式中：o为任意时刻的张拉位移；f为峰值抗拉强
+t
+度；o 为峰值拉伸应力时刻的拉伸位移；o 为拉伸
+p r
+破坏时刻的位移；s为任意时刻的剪切位移；f 为
+s
+峰值剪切强度；s 为峰值剪切应力时刻的剪切位
+p
+移；s为剪切破坏时刻的位移。
+r
+对于切向剪应力，其应力 位移关系类似于模
+−
+式Ⅰ，切向黏结应力τ同剪切位移之间的关系
+图1 FDEM网格划分
+如下[16 17]：
+Fig. 1 FDEM mesh division
+−
+■|s|
+其中，三角形单元仅发生弹性变形，计算模 τ= ■
+||||
+s p
+f
+s
+, |s|
+≤
+s
+p (4)
+型裂纹的萌生扩展采用四边形黏结单元的断裂来 | || | f ( D ) f , |s| >s
+■ s p
+模拟。与离散元方法相同，FDEM同样基于牛顿第
+如图2(b)所示，根据四边形黏结单元法向张开
+二定律来求解运动方程[14]：
+量与切向滑移量，当满足式(5)时，可认为四边形
+M
+∂2x
++C
+∂x
+=F
+(
+x
+)
+(1)
+黏结单元发生Ⅰ Ⅱ型混合断裂破坏：
+∂t2 ∂t ( − ) ( )
+2 2
+o-o |s| -s
+式中：M和C分别为单元质量矩阵和质量阻尼矩 p + p 1 (5)
+o -o s -s ≥
+阵；x为节点坐标向量；F(x)为单元结点力向量， r p r p
+其包括三角形单元柯西应力转化的结点力、四边 f(D)表示材料的软化系数，表达式为[18]
+( )
+形黏结单元黏结应力转化的结点力、罚函数接触 ( ) ■|| a+b-1 a+cb ■||
+力转化的结点力以及外部荷载分配到节点上的作 f D = ■ ||1- a+b exp D ( a+b )( 1-a-b ) ■ || ×
+用力[15]。 [
+a
+(
+1-D
+)
++b
+(
+1-D
+)c]
+(6)
+在计算三角形单元结点力之前，首先应计算
+式中：a、b和c根据拉伸试验曲线拟合得到，分别
+其变形后的柯西应力T[15]，由于FDEM采用常应变
+为0.63、1.8和6.0。D为损伤因子，根据不同损伤
+三角形单元，单元内各处的应力均相等，因而，
+程度，
+三角形单元柯西应力转换后的结点力f 为[15]：
+n ( ) ( )
+■ 2 2
+f = 1 Tnl= 1 ■|||| σ xx σ xy ■||||■|||| n x ■||||l (2) | || | o-o p + |s| -s p , o <o且s < |s|
+n 2 2 ■σ yx σ yy ■■n y ■ || o r -o p s r -s p p p
+||
+式中：n为三角形单元某边的外法线向量；l为三 o-o
+|| p , o <o且s > |s|
+角形单元边长。 ||o -o p p
+D= ■ r p (7)
+四边形黏结单元的破坏模式是对计算模型破 | | |s| -s
+| | s -s p , o p >o且s p < |s|
+坏模式的直接反映，在FDEM中，四边形黏结单 | | r p
+|
+元可分为拉伸破坏(模式Ⅰ)、剪切破坏(模式Ⅱ)和拉 | | | 0, o p >o且s p > |s|
+伸 剪切复合破坏。四边形黏结单元的应力 位移 ■ || 1, o r <o或s r < |s|
+− −
+关系见图2。对于拉伸破坏，在达到峰值应力前， FDEM用于计算接触力时，采用罚函数法求
+
+
+===== PAGE 4 =====
+第 9 期 徐浩然，等：岩石类材料直接拉伸破坏的FDEM数值模拟 3419
+(a) 模式Ⅰ和模式Ⅱ；(b) 复合破坏模式Ⅰ Ⅱ
+−
+图2 四边形黏结单元的应力 位移关系
+−
+Fig. 2 Stress displacement relationship of quadrilateral cohesive elements
+−
+解，与传统罚函数法不同的是，FDEM采用的是分 示。模型由岩石试样和刚性加载板2个部分组成，
+布式接触力算法，需要考虑重叠区域的面积 加载板与岩石试样之间采用强度较高的四边形黏
+(图3[19])，具体计算公式如下[14]： 结单元连接，对应直接拉伸试验中的胶结模式。
+( )
+f =p n φ -φ dΓ (8)
+c n Γ c t
+Γ∮
+βt∩βc
+式中：n 为重叠区域边界外法线向量；Γ 为重
+Γ β t∩β
+c
+叠区域的边界；P 为法向接触力罚值；φ 和φ分别
+n c t
+为主动单元与被动单元势函数。
+图4 数值计算模型
+Fig. 4 Numerical calculation model
+图3 主动单元与被动单元接触产生的接触力[19]
+在研究拉伸速率对岩石直接拉伸力学特性影
+Fig. 3 Contact force generated between contactor and
+响的模拟中，选取8种拉伸速率(0.004、0.006、
+target elements[19]
+0.008、0.010、0.050、0.100、0.200和0.300 m/s)进
+行分析。以0.010 m/s拉伸速率为例，在上下加载
+2 数值模拟对比方案及输入参数
+板分别施加0.005 m/s的速率并相向加载以达到
+0.010 m/s的总拉伸速率。在分析拉伸速率敏感性
+为揭示拉伸速率和网格尺寸对岩石力学特性 时，岩石试样和加载板均采用尺寸为1.5 mm的网
+的影响，采用直径×高为50 mm×100 mm的试样进 格进行划分。在开展网格尺寸敏感性分析时，保
+行直接拉伸模拟，构建的数值计算模型如图4所 持0.010 m/s的拉伸速率不变，选用0.5、1.0、1.5、
+
+
+===== PAGE 5 =====
+3420 中南大学学报(自然科学版) 第 55 卷
+2.0、3.0、4.0和5.0 mm共7种网格尺寸进行模拟
+研究。
+3 数值计算结果
+高径比也是影响拉伸力学特性的重要因素。
+为此，假定模型高为L，直径为D，选取模型高径
+比L/D为0.5、1.0、1.5、2.0和2.5进行分析，具体 3.1 拉伸速率的影响
+模型信息如图5所示。在开展不同高径比模型的直 对于网格数量相同的模型，监测裂纹数量是
+接拉伸模拟中，选取的拉伸速率为0.010 m/s，网 揭示裂纹发展的有效方法[21]，但对于网格数量不
+格尺寸为 1.5 mm。模拟中采用的材料参数 同的模型，裂纹数量并不具有对比性。为此，提
+见表1[20]。 出了破坏程度ξ，并将其定义为破坏黏结单元数目
+n 与总黏结单元数目n 之比，具体表达式见
+表1 FDEM输入参数 broken total
+式(9)。不同拉伸速率下的数值模拟结果如图6所
+Table 1 FDEM input parameters
+示。从图6(a)可以看出：在拉伸速率低于0.010 m/s
+输入参数 数值
+时，抗拉强度趋于一致，试样破坏程度的变化
+弹性模量E/GPa 12.5
+也相对较小；但当拉伸速率由0.010 m/s增大到
+泊松比v 0.25
+0.300 m/s时，抗拉强度近似直线增加，试样的破
+密度ρ/(kg m 3) 2 400
+−
+·
+坏程度也呈大幅增加，增加量约为60.5%。
+黏滞阻尼μ/(kg/(m s) 1) 16 431.7
+−
+·
+抗拉强度f/GPa 2.0 ξ=n broken /n total (9)
+t
+黏聚力c/GPa 3.0 图6(b)给出了峰值应变率和拉伸平均弹性模量
+内摩擦角/(°) 26.5 随拉伸速率的变化关系。平均弹性模量是峰值应
+法向接触刚度P /GPa 90.5 力与响应应变之比[22]。从图6(b)可以看出：在较低
+n
+切向接触刚度P/GPa 62.5 的拉伸速率下(v 0.01 m/s)，平均弹性模量趋于稳
+t
+≤
+黏结单元罚值P/GPa 625 定，约为11 GPa。当拉伸速率超过0.010 m/s时，
+f
+Ⅰ型断裂能G I /(J · m − 3) 3 000 平均弹性模量随着拉伸速率增大而近似呈线性减
+II型断裂能G II /(J · m − 3) 7 100 小，在拉伸速率由0.010 m/s增加到0.300 m/s的过
+(a) L/D=0.5；(b) L/D=1.0；(c) L/D=1.5；(d) L/D=2.5
+图5 不同高径比下的数值计算模型
+Fig. 5 Numerical calculation models with different specimen height-to-diameter ratio
+
+
+===== PAGE 6 =====
+第 9 期 徐浩然，等：岩石类材料直接拉伸破坏的FDEM数值模拟 3421
+程中，平均弹性模量的降低幅度约为30.5%。对于 位置。这与较低拉伸速率下(v 0.010 m/s)FDEM模
+≤
+峰值应变率，在较低的拉伸速率下(v 0.010 m/s)表 拟得到的破坏模式基本一致。
+≤
+现出与平均弹性模量相同的规律。但当拉伸速率 因此，对于直接拉伸模拟不宜采用较大的加
+由0.010 m/s增大到0.300 m/s的过程中，峰值应变 载速率，否则会造成试样破坏程度加重；然而，
+率近似直线增加，增加幅度约为50.2%。 也没必要采用非常小的加载速率，因为这会降低
+图7所示为不同拉伸速率下的FDEM模拟破坏 计算效率从而耗费大量的计算时间。在兼顾计算
+模式。从图7可以看出：在较低的拉伸速率下(v 结果准确性与计算效率的同时，建议采用0.010 m/s
+≤
+0.010 m/s)，试样的破坏模式基本一致，裂纹位于 的拉伸速率。
+试样中轴偏下的位置；当拉伸速率由0.010 m/s逐 3.2 网格尺寸的影响
+渐增大时，在试样中轴偏上的右侧位置开始出现 FDEM采用四边形黏结单元的变形和破坏来实
+裂纹，当拉伸速率达到0.200 m/s和0.300 m/s时， 现计算模型破坏过程的模拟，且裂纹只能沿三角
+该位置的裂纹进一步向试样中心汇聚扩展，加重 形单元边缘扩展，这就使得FDEM具有一定的网
+试样的破坏程度。图8所示为在实验室规模的直接 格尺寸依赖性。不同网格尺寸下的数值模拟结果
+拉伸试验中典型岩石的拉伸破坏模式[23]。从图8可 如图9所示。从图9(a)可以看出：当网格尺寸由
+以看出：无论是相对较软的砂岩还是相对较硬的 0.5 mm增大到4.0 mm时，抗拉强度几乎不变。但
+灰岩或花岗岩，试样只有1条主拉伸裂纹。对于砂 当网格尺寸增大至5.0 mm时，抗拉强度会大幅增
+岩和花岗岩，主拉伸裂纹位于试样中心或中心偏 加，增加幅度约为29.7%。在网格尺寸不断增大过
+下的位置。对于灰岩，主拉伸裂纹位于试样中心 程中，试样的破坏程度一直增大，并在网格尺寸
+(a) 抗拉强度和破坏程度；(b) 峰值应变和平均弹性模量
+图6 不同力学参数随拉伸速率的变化曲线
+Fig. 6 Variation curves of different mechanical parameters with tensile rates
+(a) v=0.004 m/s；(b) v=0.008 m/s；(c) v=0.010 m/s；(d) v=0.100 m/s；(e) v=0.200 m/s；(f) v=0.500 m/s
+图7 不同拉伸速率下的FDEM模拟破坏模式
+Fig.7 Failure modes under different tensile rates
+
+
+===== PAGE 7 =====
+3422 中南大学学报(自然科学版) 第 55 卷
+(a) 砂岩；(b) 灰岩；(c) 花岗岩
+图8 参考文献[23]中典型岩石在直接拉伸试验下的破坏模式
+Fig. 8 Failure modes of typical rocks under direct tensile test from Ref.[23]
+(a) 抗拉强度和破坏程度；(b) 峰值应变和平均弹性模量
+图9 不同力学参数随网格尺寸的变化曲线
+Fig. 9 Variation curves of different mechanical parameters with mesh size
+为4.0 mm时趋于稳定。 尺寸不宜过大。虽然在h 4.0 mm时，网格尺寸对
+≤
+从图9(b)可以看出：当网格尺寸小于4.0 mm 力学参数的影响较小，但对于试样的破坏模式及
+时，试样峰值应变率和平均弹性模量的变化幅度 破坏程度而言，网格尺寸对力学参数产生较大的
+均相对较小，但当网格尺寸增大到5.0 mm时，峰 影响，而试样破坏模式也是评价其力学性质的重
+值应变率大幅增加，增加幅度约为337%，平均弹 要指标，因此，用于直接拉伸模拟的网格尺寸不
+性模量则大幅度降低，降低幅度约为71%。 宜大于1.5 mm。
+图10所示为不同网格尺寸下的破坏模式。从图 3.3 高径比的影响
+10可以看出：当网格尺寸由0.5 mm增大到1.5 mm 不同高径比下的数值模拟结果如图11所示。
+时，拉伸破裂面由试样中轴位置逐渐向下偏移， 从图11(a)可以看出：随着高径比增大，抗拉强度
+且破裂面的粗糙度逐渐增大。在网格尺寸为2.0、 和破坏程度整体呈逐渐减小的趋势；相比于抗拉
+4.0和5.0 mm时，拉伸破坏位置位于试样顶端，且 强度，试样的破坏程度对于高径比的敏感性更强，
+破坏面更为粗糙。 当试样高径比0.5增大到2.5时，试样的破坏程度
+因此，对于直接拉伸模拟而言，试样的网格 降低约78.2%。从图11(b)可以看出：随着高径比
+
+
+===== PAGE 8 =====
+第 9 期 徐浩然，等：岩石类材料直接拉伸破坏的FDEM数值模拟 3423
+增大，峰值应变率逐渐减小，而平均弹性模量逐 平均弹性模量增加约39.7%。
+渐增大，并均在高径比为2.0时趋于稳定；当高径 图12所示为不同高径比下试样的破坏模式。
+比由0.5增大到2.0时，峰值应变率减小近30.4%， 从图12可以看出：在高径比为0.5时，裂纹由试样
+(a) h=0.5 mm；(b) h=1.0 mm；(c) h=1.5 mm；(d) h=2.0 mm；(e) h=4.0 mm；(f) h=5.0 mm
+图10 不同网格尺寸下的FDEM模拟
+Fig. 10 Failure modes simulated by FDEM under different mesh sizes
+(a) 抗拉强度和破坏程度；(b) 峰值应变和平均弹性模量
+图11 不同力学参数随高径比的变化曲线
+Fig. 11 Curves of different mechanical parameters with specimen height-to-diameter ratio
+(a) L/D=0.5；(b) L/D=1.0；(c) L/D=1.5；(d) L/D=2.5
+图12 不同高径比下的FDEM模拟破坏模式
+Fig. 12 Failure modes simulated by FDEM under different specimen height-to-diameter ratios
+
+
+===== PAGE 9 =====
+3424 中南大学学报(自然科学版) 第 55 卷
+顶部边角处萌生，呈下凹趋势向试样中轴位置汇 16 22.
+−
+集扩展，并最终导致试样破坏。对于高径比为1.0 [5] SUN Lei, LIU Quansheng, GRASSELLI G, et al. Simulation
+of thermal cracking in anisotropic shale formations using the
+的试样，裂纹虽没有在边角处萌生，但试样最终
+combined finite-discrete element method[J]. Computers and
+的破坏面也呈现出较明显的下凹状。当高径比为
+Geotechnics, 2020, 117: 103237.
+1.5、2.0和2.5时，破裂面均位于试样中轴线偏下
+[6] 田永超, 何璠, 殷源. 基于3D打印和FDEM算法的层状岩
+位置，相比于L/D=1.5的情况，高径比为2.0和2.5
+体力学特性研究[J]. 岩石力学与工程学报, 2023, 42(S1):
+的破裂面较光滑。
+3331 3343.
+−
+TIAN Yongchao, HE Fan, YIN Yuan. Study on mechanical
+properties of layered rock mass based on 3D printing and
+4 结论
+FDEM algorithm[J]. Chinese Journal of Rock Mechanics
+and Engineering, 2023, 42(S1): 3331 3343.
+−
+1) 随着拉伸速率增大，试样抗拉强度、破坏 [7] MAHABADI O K, GRASSELLI G, MUNJIZA A. Y-GUI: a
+程度和峰值应变率呈逐渐增大趋势，而平均弹性 graphical user interface and pre-processor for the combined
+finite-discrete element code, Y2D, incorporating material
+模量呈逐渐减小趋势。在兼顾计算结果准确性和
+heterogeneity[J]. Computers and Geosciences, 2010, 36(2):
+计算效率的同时，推荐拉伸速率采用0.010 m/s。
+241 252.
+2) 在网格尺寸小于4.0 mm时，网格尺寸对力 −
+[8] LIU Ping, LIU Quansheng, DENG Penghai, et al.
+学参数的影响较小，但对试样破坏模式及破坏程
+Anisotropic shearing mechanism of Kangding slate:
+度的影响较严重。经综合分析，直接拉伸模拟的 experimental investigation and numerical analysis[J]. Journal
+网格尺寸不宜大于1.5 mm。 of Rock Mechanics and Geotechnical Engineering, 2024,
+3) 随着高径比增大，试样抗拉强度、破坏程 16(5): 1487 1504.
+−
+[9] LIU Ping, LIU Quansheng, HUANG Xing, et al. Direct
+度和峰值应变率呈逐渐减小趋势，而平均弹性模
+tensile test and FDEM numerical study on anisotropic tensile
+量呈逐渐增大趋势，且试样高径比对破坏模式影
+strength of Kangding slate[J]. Rock Mechanics and Rock
+响较显著。
+Engineering, 2022, 55(12): 7765 7789.
+−
+[10] LISJAK A, GRASSELLI G, VIETOR T. Continuum-
+参考文献：
+discontinuum analysis of failure mechanisms around
+[1] MUNJIZA A, OWEN D R J, BICANIC N. A combined unsupported circular excavations in anisotropic clay shales
+finite-discrete element method in transient dynamics of [J]. International Journal of Rock Mechanics and Mining
+fracturing solids[J]. Engineering Computations, 1995, 12(2): Sciences, 2014, 65: 96 115.
+−
+145 174. [11] LIU Quansheng, DENG Penghai. A numerical investigation
+−
+[2] LIU Ping, LIU Quansheng, DENG Penghai, et al. A novel of element size and loading/unloading rate for intact rock in
+mixed-mode power exponent cohesive zone model for laboratory-scale and field-scale based on the combined finite-
+FDEM and its application to tunnel excavation in the layered discrete element method[J]. Engineering Fracture
+rock mass[J]. Rock Mechanics and Rock Engineering, 2024, Mechanics, 2019, 211: 442 462.
+−
+57(2): 1219 1243. [12] TATONE B S A, GRASSELLI G. A calibration procedure
+−
+[3] XU Chenyu, LIU Quansheng, TANG Xuhai, et al. Dynamic for two-dimensional laboratory-scale hybrid finite–discrete
+stability analysis of jointed rock slopes using the combined element simulations[J]. International Journal of Rock
+finite-discrete element method (FDEM)[J]. Computers and Mechanics and Mining Sciences, 2015, 75: 56 72.
+−
+Geotechnics, 2023, 160: 105556. [13] 徐晓瑜. 岩石节理力学性质的尺寸效应试验及FDEM模拟
+[4] 万串串, 郑志杰, 黄丹, 等. 基于二维FDEM的金属矿破碎 研究[D]. 武汉大学, 2022.
+矿体进路法开挖方式与参数优化研究[J]. 矿业研究与开 XU Xiaoyu. The experimental and numerical study on scale
+发, 2024, 44(3): 16 22. effect of rock joint mechanical properties[D]. Wuhan
+−
+WAN Chuanchuan, ZHENG Zhijie, HUANG Dan, et al. University, 2022.
+Research on excavation method and parameter optimization [14] MAEDA Y, OGATA S, FUKUDA D, et al. Development of a
+of broken ore in metal mine based on two-dimensional GPGPU-parallelized FDEM based on extrinsic cohesive
+FDEM[J]. Mining Research and Development, 2024, 44(3): zone model with master-slave algorithm[J]. Computers and
+
+
+===== PAGE 10 =====
+第 9 期 徐浩然，等：岩石类材料直接拉伸破坏的FDEM数值模拟 3425
+Geotechnics, 2024, 166: 105942. characteristics of GPU parallel FDEM[J]. Geomechanics
+[15] 蔡波. 基于FEMDEM的斜坡堤护面块体破坏的数值模拟 and Geophysics for Geo-Energy and Geo-Resources, 2023,
+[D]. 大连: 大连理工大学, 2013. 9(1): 110.
+CAI Bo. Numerical simulation of failure of armour blocks of [20] LIU Ping, XIE Xianqi, LIU Quansheng, et al. Influence of
+rubble mound breakwater based on FEMDEM[D].Dalian: the oval hole on rock mechanical mechanism under
+Dalian University of Technology, 2013. uniaxial and biaxial compression: insights from the
+[16] 刘泉声, 邓鹏海, 毕晨, 等. 深部巷道软弱围岩破裂碎胀过 combined finite-discrete element method[J]. European
+程及锚喷 注浆加固FDEM数值模拟[J]. 岩土力学, 2019, Journal of Environmental and Civil Engineering, 2023,
+−
+40(10): 4065 4083. 27(11): 3324 3342.
+− −
+LIU Quansheng, DENG Penghai, BI Chen, et al. FDEM [21] ZHANG Xiaoping, WONG L N Y. Choosing a proper
+numerical simulation of the fracture and extraction process loading rate for bonded-particle model of intact rock[J].
+of soft surrounding rock mass and its rockbolt-shotcrete- International Journal of Fracture, 2014, 189(2): 163 179.
+−
+grouting reinforcement methods in the deep tunnel[J]. Rock [22] CEN Duofeng, HUANG Da, SONG Yixiang, et al. Direct
+and Soil Mechanics, 2019, 40(10): 4065 4083. tensile behavior of limestone and sandstone with bedding
+−
+[17] HU Bo, XIAO Mingqing, FU Xiaodong, et al. FDEM planes at different strain rates[J]. Rock Mechanics and Rock
+numerical study of the influence law of geostress on state Engineering, 2020, 53(6): 2643 2651.
+−
+and pressure of tunnel surrounding rock[J]. Frontiers in [23] 张绪涛, 张强勇, 袁圣渤, 等. 岩石轴向直接拉伸试验装
+Ecology and Evolution, 2023, 11: 1237250. 置的研制及应用[J]. 岩石力学与工程学报, 2014, 33(12):
+[18] GUO Hui, YAN Chengzeng, ZHANG Guohua, et al. 2517 2523.
+−
+Mechanical analysis of toppling failure using FDEM: a case ZHANG Xutao, ZHANG Qiangyong, YUAN Shengbo, et al.
+study for soft-hard interbedded anti-dip rock slope[J]. Development of test device for direct axial tension on rock
+Computers and Geotechnics, 2024, 165: 105883. and its application[J]. Chinese Journal of Rock Mechanics
+[19] WANG Weiqin, REN Jianju, LIU Kaide, et al. Investigation and Engineering, 2014, 33(12): 2517 2523.
+−
+of the influence of model control parameters on fracture (编辑 秦明阳)

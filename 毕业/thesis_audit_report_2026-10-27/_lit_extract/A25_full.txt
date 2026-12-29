@@ -1,0 +1,538 @@
+
+
+===== PAGE 1 =====
+ComputationalParticleMechanics(2024)11:2235–2243
+https://doi.org/10.1007/s40571-024-00788-x
+Two-scale concurrent simulations for crack propagation using
+FEM–DEM bridging coupling
+Manon Voisin-Leprince1 ·Joaquin Garcia-Suarez1·Guillaume Anciaux1·Jean-François Molinari1
+Received:1September2023/Revised:15May2024/Accepted:26May2024/Publishedonline:27July2024
+©TheAuthor(s)2024
+Abstract
+The Discrete element method (DEM) is a robust numerical tool for simulating crack propagation and wear in granular
+materials.However,thecomputationalcostassociatedwithDEMhindersitsapplicabilitytolargedomains.Toaddressthis
+limitation,weemployDEMtomodelregionsexperiencingcrackpropagationandwear,andutilizethefiniteelementmethod
+(FEM)tomodelregionsexperiencingsmalldeformation,thusreducingthecomputationalburden.Thetwodomainsarelinked
+usingaFEM–DEMcoupling,whichconsidersanoverlappingregionwherethedeformationofthetwodomainsisreconciled.
+We employ a “strong coupling” formulation, in which each DEM particle in the overlapping region is constrained to an
+equivalentpositionobtainedbynodalinterpolationinthefiniteelement.Whilethecouplingmethodhasbeenprovedcapable
+of handling propagation of small-amplitude waves between domains, we examine in this paper its accuracy to efficiently
+model for material failure events. We investigate two cases of material failure in the DEM region: the first one involves
+modeIcrackpropagation,andthesecondonefocusesonroughsurfaces’shearingleadingtodebriscreation.Foreach,we
+considerseveralDEMdomainsizes,representingdifferentdistancesbetweenthecouplingregionandtheDEMundergoing
+inelasticityandfracture.TheaccuracyofthecouplingapproachisevaluatedbycomparingitwithapureDEMsimulation,and
+theresultsdemonstrateitseffectivenessinaccuratelycapturingthebehaviorofthepureDEM,regardlessoftheplacement
+ofthecouplingregion.
+Keywords Finiteelementmethod·Discreteelementmethod·Granular·Multiscale·Bridgingcoupling·Crackpropagation
+1 Introduction
+27,40].Pham-BaandMolinari[27]modeledwearformation
+usingDEM,withaformulationenablingattachmentandreat-
+The Discrete element method (DEM), originally devel- tachmentofparticles.Thiscontactlawenabled theauthors
+opedformodelinggranularmaterials,hasbeensuccessfully to replicate key wear mechanisms observed in MD simu-
+appliedtosimulatecrackpropagationindensematerials[10, lations while significantly reducing computational costs by
+12,18,21,41].FurtherDEMstudieshavefocusedoninvesti- usingparticlesthataretentimeslargerthanthebondlengths
+gatingthepropertiesandcharacteristicsofathird-bodylayer in MD. Mollon [26] modeled the wear formation consid-
+(TBL),commonlyknownas“gouge,”whichformswhentwo ering cohesion between particles, but also considering the
+bodiessliderelativetoeachotherincontact[1,17,22,23, deformability of the grains. While all these methods allow
+36].Thesestudiesconsiderednocohesioninthecontactlaw forin-depthanalysisofthegougeanditsformation,theystill
+betweenparticles,exceptfor[1,23]whichincorporatedan remaincostlyandarethereforelimitedtosmalldomains.
+initialcohesionbutdidnotaccountforparticlereattachment. Toreducethecomputationalcost,couplingmethodscan
+Ontheotherhand,otherstudiesfocusedontheformationof be employed to connect finite element method (FEM) with
+thethird-bodylayerthroughthewearformationprocess[26, DEM. These methods are inspired by others, which were
+developed to couple MD with FEM. The coupling meth-
+B odscanbeclassifiedintotwomaincategories:overlapping
+GuillaumeAnciaux
+methods (FEM–MD: [35, 38], FEM–DEM: [13, 34, 37],
+guillaume.anciaux@epfl.ch
+Material Point Method-DEM: [14, 39]) and edge-to-edge
+1 InstituteofCivilEngineering,InstituteofMaterialsScience methods(FEM–MD:[11,29,31],FEM–DEM:[9,20,25]).
+andEngineering,ÉcolePolytechniqueFédéraledeLausanne Overlappingmethodsofferseveraladvantagescomparedto
+(EPFL),1015Lausanne,Switzerland
+123
+
+
+===== PAGE 2 =====
+2236 ComputationalParticleMechanics(2024)11:2235–2243
+edge-to-edge methods, including reduced wave reflection Table1 Amorphoussilicaproperties(SiO2)
+[38] and lower computational cost as the continuum dis-
+SiO2
+cretizationdoesnotrequirerefinementdowntotheparticle
+scale,resultinginsavingsindegreesoffreedom.Thereare Young’smodulus,E 73GPa
+notabledifferencesinthecouplingbetweenDEMandFEM Graindensity,ρ 2200kg/m3
+compared to MD and FEM, especially with overlapping Poisson’sratio,μ 0.17
+methods that simulate the same material in both domains. Tensilestrength,σ N 16GPa
+A primary challenge is ensuring material property consis- Shearstrength,σ T 9GPa
+tency across FEM and DEM, due to the amorphous nature Surfaceenergy,γ 1.5N/m
+of the discrete domain with material properties assigned at Restitutioncoefficient,η 0.9
+theparticlescale(Hertzcontact).Toaddressthis,Wellmann Meangraindiameter,d0 1.3nm
+andWriggers[37]computedthebulkmechanicalbehaviorof
+afixed-sizerepresentativevolumeelement(RVE)ofDEM,
+and consequently fit the continuum. Subsequently, Voisin-
+themethodusedinthispaper,includingthecoarse-grained
+Leprince et al. explored various RVE sizes to identify the
+discreteelementmodel,theFEM–DEMbridgingcoupling,
+minimumRVEsizeatwhichelasticpropertiesconverge.This
+and the geometry of the simulations. Section3 shows the
+minimumRVEsizesettheelementsizetouseintheFEMto
+resultobtainedforthetwoinvestigatedcases.Section4pro-
+matchmaterialproperties.Voisin-leprinceetal.alsoexplored
+videsclosingremarks.
+theimpactofconsideringnon-cohesiveparticles,wherepre-
+stress must be applied in FEM to balance the DEM. The
+introductionofprestressleadtoghostforces,whichnecessi-
+2 Method
+tatestheimplementationofeffectivemitigationstrategies.
+In their study [34], the FEM and DEM were connected
+using an overlapping method also known as the Bridging 2.1 Discretedomain
+method [38],whichinvolvesa“reconciliationzone”where
+thediscreteandcontinuumdomainscoexistWithinthiszone, To model crack propagation and wear formation in the
+their deformations are harmonized thanks to the Arlequin discrete domain, we employ the coarse-grained approach
+method [16], which considers an energy weighting of both developed by Pham-Ba and Molinari [28], which enables
+domains,aswellaskineticconstraintsusingLagrangemul- detachmentandreattachmentofparticlesthankstoappropri-
+tipliers. Various forms of kinematic constraints, including ateadhesiveforces.Theparametersoftheinteractionforces
+weak and strong formulations, were considered. The study betweenparticlesaredeterminedsuchthattheassemblyof
+employed Hertz contact between the particles and focused severalparticlesexhibitscertainmechanicalproperties(see
+onthetransmissionofsmall-amplitudewaves.Bothformu- Ref.[28]andsupplementarymaterial).Therefore,employing
+lations were demonstrated to be effective, with the strong this contact law enables controlling the macroscopic mate-
+formulation exhibiting superior stability.Additionally, they rial properties exhibited by the DEM, which facilitates the
+showed the effect of incorporating a “force subtraction” matchingofmaterialpropertiesbetweentheFEMandDEM.
+methodattheFEM–DEMinterfacetomitigatetheinfluence SimilarlytoPham-BaandMolinari[28],weconsideredthe
+ofghostforces[30]. macroscopic material properties of SiO (see Table 1) for
+2
+In this manuscript, the previously described coupling the DEM and FEM. The critical particle size required by
+method[34]isemployedtocomputationallyinvestigatetwo thecontactlawtoachieveanaccuratematchofmacroscopic
+materialfailureeventsinaquasi-2Dsimulationbox:thefirst material properties is d = 1.7nm (see Eq. 16 in supple-
+c
+case involves mode I crack propagation, while the second mentary material). The minimum particle size determined
+caseinvolveswearleadingtodebrisformation.Weemploy by computational constraints is d = 0.37nm (see Eq.
+min
+thediscreteelementmethodtocapturebothcrackpropaga- 17 in supplementary material). If a particle is smaller than
+tionandwear,andutilizethefinite-elementmethodtosave thisvalue,itwillinteractwithmoreparticlesthanitsclosest
+computationalresourcesinmodelingtheregionsthatremain neighbors,increasingthecomputationalcost.Basedonthese
+linearandelastic.BothDEMandFEMrepresentthethird- values, we chose a log normal distribution of particle sizes
+bodylayerandthereforearemodeledwithmatchingmaterial with a mean grain diameter of d = 1.3nm, a maximum
+0
+properties.Tomodelthematerialportionthatundergoesfail- graindiameterofd = 1.2d ,aminimumgraindiameter
+max 0
+ure, we use the coarse-grained discrete element technique ofd =0.8d ,andavarianceof0.2(d −d )nm.
+min 0 max min
+developedbyPham-BaandMolinari[28].TheFEM–DEM ConsideringthataDEMparticleisanorderofmagnitude
+couplingisrealizedusingtheFEM–DEMbridgingcoupling largerthanthebondlengthsbetweenatomsinsilica(Si–O:
+developedbyVoisin-Leprinceetal.[34].Section2presents 0.16nm, O–O: 0.26nm, Si–Si:0.31nm) [33], Pham-Ba and
+123
+
+
+===== PAGE 3 =====
+ComputationalParticleMechanics(2024)11:2235–2243 2237
+⎧
+Molinari [28] already show a significant reduction in com- ⎨Mu¨ = F+λ· ∂g
+∂u
+putational time by using their DEM contact law compared . (4)
+⎩
+to MD. To further reduce computational costs and enable md ¨ = f +λ· ∂g
+∂d
+modelingoflargerdomains,aFEM–DEMbridgingcoupling
+approachisdeemednecessary. In these equations, u, F, and M represent the displace-
+ments,forces,andmassesofthecontinuumdomain,whiled,
+2.2 FEM–DEMcoupling f,andmrepresentthedisplacements,forces,andmassesof
+the discrete domain. Through energy weighing, the masses
+TheFEM–DEMbridgingcouplinginvolvesanoverlapping andforcesarealtered,givingriseto m, f and M, F.Con-
+region (cid:6) where the DEM and FEM are combined. This sideringtheVerlettimeintegrationscheme[4]thisresultsin
+region,alsoreferredtoasthe“bridging”zone,iswherethe solving:
+two discretized schemes are reconciled. The methodology
+employed in this paper for FEM–DEM bridging coupling g˙ =Aλ, (5)
+waspreviouslydescribedinVoisin-Leprinceetal.[34].Both
+where A is the constraint matrix, which is determined
+strongandweakformulationswerestudiedinthecontextof
+bytheconstraintfunctiong.Therefore,thevelocitiesofthe
+small deformations with Hertz contact between DEM par-
+nodes and particles in the overlapping region are corrected
+ticles.Considering theresultsof [34],astrongformulation
+usingtheLagrangemultipliervectorλ.
+andaforcesubtractionmethodattheFEM–DEMinterface
+Thesimulationsarelaunchedusingtheopen-sourceLib-
+willbeemployedinthispaper.Here,weprovideasummary
+MultiScalesoftware[5–8]thatrealizesthecouplingbetween
+ofthemethod(formoredetails,referto[34]).
+the discrete and continuum regions. This software utilizes
+Thefirststepinthecouplingprocessinvolvesdefiningan
+Akantu[3]forthecontinuumdomainandLAMMPS[32]for
+energyweightingthatcontrolstheinfluenceofeachdomain.
+thediscretedomain.ThecontactlawdevelopedbyPham-Ba
+TheglobalenergyisthendefinedasaHamiltonian:
+and Molinari [28] is incorporated in the LAMMPS version
+(cid:2)
+calledbyLibMultiScale.
+H = α(X)EC(X)+(1−α(X))ED(X) dX. (1)
+(cid:6)
+3 Results
+HereECandEDaretheenergydensitiesinthecontinuum
+anddiscreteregions,respectively.Theseareweightedusing
+a scaling function α(X) which defines the influence of the ThegeometriesofthesimulatedsystemareshowninFig.1.
+TheleftsideillustratesthegeometryofthemodeIcrackprop-
+continuumdomainforagivenspatiallocation X.However,
+agationsimulation,whiletherightsideshowsthegeometry
+theenergyweightingdoesnotensurekinematicconsistency
+of the shearing system that leads to wear debris formation.
+betweenthecoupledmodels.Toaddressthis,Lagrangecon-
+Both cases share common geometry parameters. The sys-
+straints are employed to link the two models. For a strong
+temsarequasi-2D,withathicknessinthezdirectionof3d .
+coupling,theconstraintappliedtotheparticlesisexpressed 0
+TheFEMelementshaveacharacteristicsizeinthex and y
+as:
+directions of h = 20d . The height of the bridging region
+e 0
+(indicatedinredinFig.1)ischosentobeequaltotheheight
+g= NTu−d =0. (2)
+ofoneFEMelement,h =20d .Thepadregion,indicatedin
+e 0
+purpleinFig.1,servesasboundaryconditionsfortheDEM
+Here u and d denote the displacement of the nodes and
+particlesbyconstrainingallcontainedparticlestotheFEM
+particles,respectively,whileNrepresentsthestandardfinite-
+displacement field. The height of the pad region is set to
+element shape functions evaluated at the positions of each h =3d .Periodicboundaryconditionsareappliedinthe
+pad 0
+particle. This means that each particle is constrained to an
+x andzdirectionsforbothsimulationsetups.
+interpolated position obtained from the finite element dis-
+cretization. Both the energy weighing and the Lagrange
+3.1 ModeIcrackpropagation
+constraintleadtoaLagrangian H :
+L
+The mode I crack simulations were conducted on three
+HL= H +λTg, (3) coupled systems with a total height of 500d , each having
+0
+differentDEMheights:small(110d ),medium(150d ),and
+0 0
+whereHistheweightedHamiltonian,andλtheLagrange large(190d ).TheseDEMheightsincludethebridgingand
+0
+multiplier vector. This modified Hamiltonian leads to new padregions.StudyingmultipleDEMheightsallowstoassess
+equationsofmotion: whetherthelocationofthecouplingregion/FEMregionhas
+123
+
+
+===== PAGE 4 =====
+2238 ComputationalParticleMechanics(2024)11:2235–2243
+Fig.1 Left:schemeofthemodeIcrackpropagation.Right:geometryoftheshearingsystem.Middle:illustrationoftheoverlappingzoneofthe
+couplingmethod,inredthebridgingregionwherethecouplingoccurs,andinpurplethepadregionwhichservesasboundaryfortheDEMparticles
+Fig.2 SchematicthatillustratesthethreeDEMcases:smallDEM(110d0),mediumDEM(150d0),andlargeDEM(190d0).Theregionwherethe
+kineticenergyiscomputedineachcaseisindicatedbyablackrectangle
+any influence on the DEM behavior. To ensure a fair com- ThemodeIcrackpropagationsimulationischaracterized
+parison of the coupling results, a pure DEM simulation of bytwostages.Thefirststagecorrespondstotheopeningof
+size500d wasalsoperformed.Forthesesimulations,atotal thecracklipsintheDEMregion.Then,thereisasecondstage
+0
+lengthofL =400d isconsidered.Animposedverticaldis- corresponding to the propagation of the crack. The kinetic
+x 0
+placementinducesanopeningofwidth2a wherethebonds energy during these two phases is represented in Fig.3. It
+between opposed particles in the upper and lower lips are canbeobservedthatthekineticenergyofthethreecoupled
+disabled. systemsandthepureDEMsimulationareincloseagreement
+Toassesstheconsistencyofthecouplingresultsinmode during both the opening phase and the crack propagation
+I crack propagation, the kinetic energy per particle is eval- phase. Note that a perfect match cannot be obtained for an
+uated. For each simulation, the kinetic energy is evaluated amorphousmaterialduetoarandomorganizationofparticles
+withinthesameregioncorrespondingtothesmallestDEM in parts of the simulation domain. This confirms that the
+portion, excluding the bridging and pad regions (refer to crack initiation occurs ata similartime ineach simulation.
+Fig.2). Thesimilarresultsbetweenthecoupledsystemsandthepure
+DEMsimulationvalidatetheaccuracyofthecoupledsystems
+123
+
+
+===== PAGE 5 =====
+ComputationalParticleMechanics(2024)11:2235–2243 2239
+Whilestudyingcrackpropagation,stressconcentrationis
+akeyaspect.IntheFEM,theCauchystresstensorσ is
+FEM
+computedusingtheconstitutiverelationσ = C :ε,with
+FEM
+ε theinfinitesimalstraintensorsand C theelasticmodulus
+tensor. Whereas in the DEM, the stress σ is computed
+DEM
+using the virial stress (see LAMMPS documentation [15]).
+DEMstressesareaveragedoverasphericalvolume,consid-
+ering spherical radii of: r = 3d , r = 6d , r = 8d , and
+0 0 0
+r = 10d . The largest radius considered leads to a diam-
+0
+eter similar to the size of the FEM element. For a radius
+of r = 3d , the stress is not averaged over a sufficiently
+0
+largeregion,resultinginnoisyresults(seeFigure9ainthe
+supplementarymaterial).Ontheotherhand,foraradiusof
+r = 8d andr = 10d ,thestressisaveragedoveraregion
+0 0
+Fig.3 Kineticenergyperparticleforthethreecoupledsystemswith
+thatistooextensive,leadingtosmootherresultsbutblurring
+initialDEMheights:110d0,150d0,190d0andforthepureDEMsim-
+ulation500d0.Totalheightofeachsimulationis500d0 thestressconcentrationatthecracktips(seeFigure9binthe
+supplementarymaterialwhichdepictsthestressforaradius
+ofr = 8d ;resultsforaradiusofr = 10d arenotshown
+0 0
+inreproducingthecrackpropagationkineticsobservedinthe because they are very similar to r = 8d 0 ). Therefore, for
+pureDEMsimulation.Additionally,itshowsthatthelocation representingthestress,wehavechosenaradiusofr =6d 0 ,
+oftheFEMregiondoesnotinfluencetheDEMbehavior. whichprovidesanotablecontinuityoftheisolinesbetween
+ToshowcasetheprecisionoftheFEM–DEMcouplingin the FEM and DEM domains (see Fig.4b). Thus, averaging
+mode I crack propagation, we visualized the velocity field. theDEMstressoveraproperlychosenregionleadstocompa-
+Figure4ashowsthevelocityfieldforthemediumDEMsize rableresultsinFEMandDEM.Consequently,ourapproach
+case.InFig.4a,weobserveapreciseconnectionofthecon- canbeusedforacomprehensivestudyofcrackpropagation.
+tourlinesbetweentheDEMandFEM,indicatingacontinuity Table 2 presents the time duration for each simulation
+ofthevelocityfieldfromonedomaintotheother. timestep(cid:9)t inthethreecoupledsimulations(DEMheight:
+Fig.4 aIllustratesthevelocityfield,whilebshowsthestressfieldσ yy (a),thetopandbottomlineelementshavebeenomittedtoenhancethe
+forthecoupledsystemcomposedofthemediumDEM(150d0).The visualizationofcrackpropagationovertheboundarylimits.Further-
+stressfieldisaveragedwithintheDEMoverasphericalvolumewith more,in(a),verticalblacklinesindicatetheboundarybetweenthetop
+aradiusofr =6d0.Isolinesforeachfieldarerepresentedinblack.In oftheDEMandtheFEM
+123
+
+
+===== PAGE 6 =====
+2240 ComputationalParticleMechanics(2024)11:2235–2243
+Table2 TimepersimulationtimestepforthemodeIcrackpropagation
+simulations.
+DEMheight N Timeper(cid:9)t(s)
+110d0 229120 1.71
+150d0 312360 2.14
+190d0 395800 2.57
+500d0 1243050 10.23
+N isthenumberofparticlesand,(cid:9)tthetimestep
+110d ,150d ,190d )andthepureDEMsimulation(DEM
+0 0 0
+height: 500d ). The computation of the time per timestep
+0
+wasperformedusingtheserialversionofLibMultiScaleand
+Fig.5 Kineticenergyperparticleforthefivecoupledsystemswith
+LAMMPS. As expected, it can be observed that the time
+initialDEMheights:110d0,150d0,190d0andforthepureDEMsim-
+per timestep is smaller in the coupled simulations com- ulation500d0.Totalheightofeachsimulationis500d0
+paredtothepureDEMsimulation.Additionally,thetimeper
+timestepincreaseswiththenumberofparticlesN.Therefore,
+theFEM–DEMcouplingaccuratelyrepresentsthebehavior specific region characterized by the smallest DEM height,
+expected from a pure DEM simulation, while significantly excludingthebridgingandpadregions.
+reducingcomputationaltime. Thecouplingsimulationscanbedividedintothreestages:
+uniformdeformationbeforecrackformation,debrisforma-
+tion,andsubsequentrollingwear.Figure5showsthekinetic
+3.2 Surfacewearduringrelativesliding energy evolution of the coupled and pure DEM systems. It
+canbeobservedthatthekineticenergymaintainsaconsis-
+For the shearing systems, a total length of L = 100d is tent level throughout the simulation. Additionally, both the
+x 0
+considered,androughsurfacesareintroducedintheDEM. coupled system’s kinetic energy and that of the pure DEM
+Theroughnessischaracterizedbytwomainparameters:the simulationcloselyalign.Thisconfirmsthatthecoupledsys-
+Hurst exponent H and the arithmetical mean deviation of tem accurately captures the velocity field, regardless of the
+heights S ,withchosenvaluesforthisstudybeingH=0.8 locationofthecoupling/FEMregion.
+a
+[24] and Sa = 5d . The choice of Sa is based on the criti- To confirm that the coupling is accurately representing
+0
+∗
+caljunctionsized whichrepresentsthesizeatwhichtwo the expected physics of the pure DEM, we examined the
+surfaces in shear motion begin to detach and form wear evolutionofthewholedomainthicknessovertime.Figure6
+particles [2]. Previous research by Pham-Ba and Molinari showsthisevolution,with(cid:9)h = h −h thechangeinthe
+t 0
+[28] has demonstrated that, based on their contact law and domain thickness through time, h being the total domain
+t
+∗
+the material properties of SiO , d falls within the range thicknessattimet,andh thetotaldomainthicknessatthe
+2 0
+∗
+of 10–20nm. Thus, to facilitate wear formation using d initialtimestep.Theevolutionofthedomainthickness,over
+as a reference, we select an arithmetical mean deviation time,canbeinterpretedasthesizeofthecreatedweardebris.
+of Sa = 5d , resulting in a DEM junction at the start Figure6demonstratesthatboththecoupledsystemsandthe
+0
+∗
+of the simulation of size d . The DEM is carved to the pure DEM simulation initiate debris formation at a similar
+desired roughness using Tamaas code [19]. In the simula- time(ataround50,000timesteps),withthedebrisreaching
+tion, the system is blocked at the bottom boundary. The acomparablesizeofapproximately15d .Thus,thecoupling
+0
+top nodes of the FEM are subjected to a constant normal approacheffectivelycapturestheweardebrisphysicsofthe
+pressure o√f 100MPa and a constant shearing velocity of pureDEMsimulation.Furthermore,thelocationoftheFEM
+v =0.01 E/ρ. regiondoesnotaffectwearformation.Inotherwords,launch-
+s
+To study the formation of wear particles, we considered ingthesimulationwiththesmallestDEMcoupledsystemis
+threecoupledsystems,eachwithatotalheightof500d ,and sufficient to represent the wear debris physics of the pure
+0
+different DEM heights: 110d , 150d , 190d . These DEM DEMsimulationwhilereducingcomputationalcost.
+0 0 0
+heights account for both the bridging and pad regions. To To illustrate the precision of the coupling in the case of
+make a proper comparison of the results obtained from the third body creation, we visualized the velocity field for an
+coupling, a pure DEM simulation of size 500d was also initial DEM height of 150d (Fig.7). The wear formation
+0 0
+performed. Similarly to the mode I crack propagation, the processintroducesperturbationsinthevelocityfield,which
+kineticenergyforeachcasewascomputedwithinthesame canbeobservedinFig.7.Importantly,weobserveaprecise
+123
+
+
+===== PAGE 7 =====
+ComputationalParticleMechanics(2024)11:2235–2243 2241
+Table3 Timepersimulationtimestepforthewearformationsimula-
+tions.
+DEMheight N Timeper(cid:9)t(s)
+110d0 42039 0.17
+150d0 58687 0.22
+190d0 75375 0.28
+500d0 206481 0.55
+N isthenumberofparticlesand,(cid:9)tisthetimestep
+Table 3 presents the time duration for each simulation
+timestep (cid:9)t in the five coupled simulations (DEM height:
+110d ,150d ,190d )andthepureDEMsimulation(DEM
+0 0 0
+Fig.6 Evolutionofthedomainthickness(cid:9)hovertime,normalizedby height: 500d
+0
+). Similar to the mode I simulations, the time
+themeangraindiameterd0.Theevolutionofthedomainthicknesswas per timestep was computed using the serial version of Lib-
+computedforthefivecoupledsystemswithinitialDEMheights:110d0,
+MultiScaleandLAMMPS.ConsistentwiththemodeIresults,
+150d0,190d0andforthepureDEMsimulation500d0.Totalheightof
+eachsimulationis500d0 the time per timestep is smaller in the coupled simulations
+comparedtothepureDEMsimulation,anditincreaseswith
+thenumberofparticles N.
+4 Conclusion
+Inthisexploratorystudy,wehavedemonstratedtheeffective-
+nessoftheFEM–DEMbridgingcoupling[34]insimulating
+discontinuous events involving material failure. We inves-
+tigated two scenarios: mode I crack propagation and wear
+debriscreationduringthecontactbetweenslidingroughsur-
+faces.
+FormodeIcrackpropagation,weobservedthatcrackini-
+tiationoccurredsimultaneouslyinboththecoupledsystem
+andthepureDEMsystem.Furthermore,byexploringmul-
+tipleDEMheightsinthecoupledsimulations,weconfirmed
+thatthelocationofthecoupling/FEMregiondoesnotinflu-
+encecrackpropagation.
+In the case of wear simulations, we observed that wear
+initiationandtheresultingdebrissizeweresimilarforboth
+Fig.7 Representationofthevelocityfieldforthecoupledsystemwith the coupled systems and the pure DEM system. Similarly
+aDEMheightof150d0.Theisolinesofthevelocityfieldareindicated tomodeIcrackpropagation,studyingvariousDEMheights
+inblack.Verticalblacklinesdenotetheboundarybetweenthetopof
+in the coupled simulations shows that the location of the
+theDEMandtheFEM
+coupling/FEMregionhasnoimpactonwearformation.
+In summary, we have effectively demonstrated that the
+connection of the velocity field and contour lines between couplingapproachaccuratelycapturesthecrackpropagation
+theDEMandFEM,indicatingthatthevelocityisaccurately and wear formation physics of the pure DEM. It is worth
+transmitted from one domain to the other. This confirms notingthatthecouplingregionwasintentionallypositioned
+the high level of precision achieved by the coupling. Fur- atasufficientdistancefromtheDEMregionundergoinglarge
+thermore,weanalyzedthestressfieldtovisualizethecrack deformationtopreventundesiredcrackpropagationintothe
+propagation during the wear formation process (see Figure bridging region. Given that it is challenging for the FEM
+ref8).SimilartothemodeIcracksimulation,wecalculated to precisely model the inelastic deformation of the DEM,
+theaveragestressofparticleswithinasphereofradius6d 0 . such an arrangement would lead to a physically inaccurate
+representation.
+123
+
+
+===== PAGE 8 =====
+2242 ComputationalParticleMechanics(2024)11:2235–2243
+Fig.8 Representationofthe
+stressfieldσ yyforthecoupled
+systemwithaDEMheightof
+150d0.Theisolinesofthestress
+fieldareindicatedinblack.
+Verticalblacklinesdenotethe
+boundarybetweenthetopofthe
+DEMandtheFEM.Onthe
+right,azoomed-inviewofthe
+weardebrisispresented
+References
+SupplementaryInformation Theonlineversioncontainssupplemen-
+tarymaterialavailableathttps://doi.org/10.1007/s40571-024-00788-
+x. 1. AbeS,MairK(2009)Effectsofgougefragmentshapeonfault
+friction:new3Dmodellingresults.GeophysResLett.https://doi.
+Acknowledgements J.-F.M.,G.A.,J.G.-S.,andM.V.-L.acknowledge org/10.1029/2009GL040684
+financialsupportfromtheSwissNationalScienceFoundation(Grant 2. Aghababaei RD, Warner H, Molinari J-F (2016) Critical length
+200021_197152,“Wearacrossscales”).TheauthorsthankSonPham- scalecontrolsadhesivewearmechanisms.NatCommun.https://
+BaforsharingstarterscriptsforDEMandforthediscussionsonhis doi.org/10.1038/ncomms11816
+contactlaw. 3. Akantu—Swiss-madeopen-sourcefinite-elementlibrary.https://
+akantu.ch/
+Funding OpenaccessfundingprovidedbyEPFLLausanne 4. Allen MP, Tildesley JD (2017) Computer simulation of liquids.
+OxfordUniversityPress,Oxford
+DataAvailability Datasetcorrespondingtothepaper:http://dx.doi.org/ 5. Anciaux G Libmultiscale. https://gitlab.com/libmultiscale/
+10.5281/zenodo.11654613. libmultiscale
+6. AnciauxG(2007)Simulationmulti-échellesdessolidesparune
+Declarations approche couplée dynamique moléculaire/éléments finis. De la
+modélisationàlasimulationhauteperformance.”PhDthesis.Uni-
+versitéSciencesetTechnologies—BordeauxI
+Conflictofinterest Onbehalfofallauthors,thecorrespondingauthor
+7. Anciaux G, Molinari J-F (2009) Contact mechanics at the
+statesthatthereisnoConflictofinterest.
+nanoscale,a3Dmultiscaleapproach.IntJNumerMethodsEng.
+https://doi.org/10.1002/nme.2590
+Open Access This article is licensed under a Creative Commons
+8. AnciauxG,RamisettiSB,MolinariJF(2012)Afinitetemperature
+Attribution4.0InternationalLicense,whichpermitsuse,sharing,adap-
+bridgingdomainmethodforMD-FEcouplingandapplicationto
+tation, distribution and reproduction in any medium or format, as
+acontactproblem.ComputMethodsApplMechEng.https://doi.
+long as you give appropriate credit to the original author(s) and the
+org/10.1016/j.cma.2011.01.012
+source, provide a link to the Creative Commons licence, and indi-
+9. AvciB,WriggersP(2012)ADEM–FEMcouplingapproachfor
+cateifchangesweremade.Theimagesorotherthirdpartymaterial
+the direct numerical simulation of 3D particulate flows. J Appl
+inthisarticleareincludedinthearticle’sCreativeCommonslicence,
+Mech10(1115/1):4005093
+unlessindicatedotherwiseinacreditlinetothematerial.Ifmaterial
+10. BobillierGetal(2021)Micro-mechanicalinsightsintothedynam-
+is not included in the article’s Creative Commons licence and your
+icsofcrackpropagation insnow fractureexperiments.SciRep.
+intended use is not permitted by statutory regulation or exceeds the
+https://doi.org/10.1038/s41598-021-90910-3
+permitteduse,youwillneedtoobtainpermissiondirectlyfromthecopy-
+11. BroughtonJQetal(1999)Concurrentcouplingoflengthscales:
+rightholder.Toviewacopyofthislicence,visithttp://creativecomm
+methodologyandapplication.PhysRevB.https://doi.org/10.1103/
+ons.org/licenses/by/4.0/.
+PhysRevB.60.2391
+123
+
+
+===== PAGE 9 =====
+ComputationalParticleMechanics(2024)11:2235–2243 2243
+12. CamonesLAM et al(2013) Applicationof thediscreteelement 28. Pham-Ba S, Molinari J-F (2022) Adhesive wear with a coarse-
+methodformodelingofrockcrackpropagationandcoalescence graineddiscreteelementmodel.ComputMethodsApplMechEng.
+inthestep-pathfailuremechanism.EngGeol.https://doi.org/10. https://doi.org/10.1016/j.cma.2022.115124
+1016/j.enggeo.2012.11.013 29. RuddRE,BroughtonJQ(1998)Coarse-grainedmoleculardynam-
+13. Chaudry MA et al (2022) A multiscale DEM–FEM coupled icsandtheatomiclimitoffiniteelements.PhysRevB.https://doi.
+approachfortheinvestigationofgranulesascrash-absorberinship org/10.1103/PhysRevB.58.R5893
+building.ComputPartMech.https://doi.org/10.1007/s40571-021- 30. Shenoy VB et al (1999) An adaptive finite element approach to
+00401-5 atomic-scalemechanics–thequasicontinuummethod.JMechPhys
+14. ChenPYetal(2021)Hybriddiscrete-continuummodelingofshear Solids.https://doi.org/10.1016/S0022-5096(98)00051-9
+localizationingranularmedia.JMechPhysofSolids.https://doi. 31. Tadmor EB, Ortiz M, Phillips R (1996) Quasicontinuum analy-
+org/10.1016/j.jmps.2021.104404 sis of defects in solids. Philos Mag A. https://doi.org/10.1080/
+15. compute stress/atom command—LAMMPS documentation. 01418619608243000
+https://docs.lammps.org/compute_stress_atom.html 32. ThompsonAPetal(2022)LAMMPS—aflexiblesimulationtool
+16. DhiaHB,RateauG(2005)TheArlequinmethodasaflexibleengi- forparticle-basedmaterialsmodelingattheatomic,meso,andcon-
+neeringdesigntool.IntJNumerMethodsEng.https://doi.org/10. tinuumscales.ComputPhysCommun.https://doi.org/10.1016/j.
+1002/nme.1229 cpc.2021.108171
+17. FerdowsiB,RubinAM(2020)Agranularphysics-basedviewof 33. VashishtaPetal(1990)InteractionpotentialforSiO2:amolecular-
+faultfrictionexperiments.JGeophysResSolidEarth.https://doi. dynamicsstudyofstructuralcorrelations.PhysRevB.https://doi.
+org/10.1029/2019JB019016 org/10.1103/PhysRevB.41.12197
+18. FerguenNetal(2019)DEMmodelforsimulationofcrackprop- 34. Voisin-LeprinceMetal(2022)Finiteelementmethod-discreteele-
+agationinplasma-sprayedaluminacoatings.SurfCoatTechnol. mentmethodbridgingcouplingforthemodelingofgouge.IntJ
+https://doi.org/10.1016/j.surfcoat.2018.07.065 NumerMethodsEng.https://doi.org/10.1002/nme.7171
+19. FrérotLetal(2020)Tamaas:alibraryforelastic-plasticcontactof 35. WagnerGJ,LiuWK(2003)Couplingofatomisticandcontinuum
+periodicroughsurfaces.JOpenSourceSoftw.https://doi.org/10. simulationsusingabridgingscaledecomposition.JComputPhys.
+21105/joss.02121 https://doi.org/10.1016/S0021-9991(03)00273-0
+20. GaoKetal(2018)Modelingofstick-slipbehaviorinshearedgran- 36. WangC,ElsworthD,FangY(2019)Ensembleshearstrength,sta-
+ularfaultgougeusingthecombinedfinite-discreteelementmethod. bility,andpermeabilityofmixedmineralogyfaultgougerecovered
+JGeophysResSolidEarth.https://doi.org/10.1029/2018JB015668 From3Dgranularmodels.JGeophysResSolidEarth.https://doi.
+21. HedjaziLetal(2012)Applicationofthediscreteelementmethodto org/10.1029/2018JB016066
+crackpropagationandcrackbranchinginavitreousdensebiopoly- 37. WellmannC,WriggersP(2012)Atwo-scalemodelofgranular
+mermaterial.IntJSolidsStruct.https://doi.org/10.1016/j.ijsolstr. materials. Comput Methods Appl Mech Eng. https://doi.org/10.
+2012.03.030 1016/j.cma.2010.12.023
+22. ItohR,HatanoT(2019)Geologicalimplicationofgrain-sizeseg- 38. XiaoSP,BelytschkoT(2004)Abridgingdomainmethodforcou-
+regationindensegranularmatter.PhilosTransRSocAMathPhys plingcontinuawithmoleculardynamics.ComputMethodsAppl
+EngSci.https://doi.org/10.1098/rsta.2017.0390 MechEng.https://doi.org/10.1016/j.cma.2003.12.053
+23. Mair K, Abe S (2008) 3D numerical simulations of fault gouge 39. Yue Y et al (2019) Hybrid grains: adaptive coupling of discrete
+evolutionduringshear:grainsizereductionandstrainlocalization. andcontinuumsimulationsofgranularmedia.ACMTransGraph
+EarthPlanetSciLett.https://doi.org/10.1016/j.epsl.2008.07.010 10(1145/3272127):3275095
+24. MilaneseEetal(2019)Emergenceofself-affinesurfacesduring 40. ZhangY,MollonG,DescartesS(2020)Significanceofthirdbody
+adhesivewear.NatCommun.https://doi.org/10.1038/s41467-019- rheologyinfrictionatadryslidinginterfaceobservedbyamulti-
+09127-8 body meshfree model: influence of cohesion between particles.
+25. Mollon G (2018) A unified numerical framework for rigid and TribolInt.https://doi.org/10.1016/j.triboint.2020.106188
+compliantgranularmaterials.ComputPartMech.https://doi.org/ 41. ZhouM,SongE(2016)ArandomvirtualcrackDEMmodelfor
+10.1007/s40571-018-0187-6 creepbehaviorofrockfillbasedonthesubcriticalcrackpropagation
+26. MollonG(2019)Solidflowregimeswithindryslidingcontacts. theory.ActaGeotech.https://doi.org/10.1007/s11440-016-0446-
+TribolLett.https://doi.org/10.1007/s11249-019-1233-0 8
+27. Pham-BaS,MolinariJ-F(2023)Roleofminimumadhesivewear
+particlesizeinthird-bodylayerproperties.TribolLett.https://doi.
+org/10.1007/s11249-023-01772-x
+Publisher’sNote SpringerNatureremainsneutralwithregardtojuris-
+dictionalclaimsinpublishedmapsandinstitutionalaffiliations.
+123

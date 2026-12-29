@@ -1,0 +1,37 @@
+{
+  "version": "2026-12-15 with matdem (aKN=2*kn, auto nSub=2)",
+  "steps_completed": 280000,
+  "runtime_s": 1777.665,
+  "peak_Fy_all_kN": 599.828,
+  "peak_Ux_m": 0.0572,
+  "window_Ux_m": [
+    0.083,
+    0.24
+  ],
+  "window_samples": 656,
+  "contact_persistence_P_Fy_gt_100N": 1.0,
+  "window_Fy_mean_kN": 108.664,
+  "window_Fy_sd_kN": 151.541,
+  "window_Fy_min_kN": 1.454,
+  "window_Fy_max_kN": 520.361,
+  "window_Fx_mean_kN": 2.274,
+  "window_Fx_sd_kN": 4.031,
+  "broken_bonds_250k": 10915,
+  "broken_bonds_280k": 10915,
+  "broken_particles_280k": 5571,
+  "layer_broken_particle_counts_280k": [
+    214,
+    352,
+    355,
+    354,
+    354,
+    370,
+    374,
+    379,
+    397,
+    404,
+    500,
+    813,
+    700
+  ]
+}

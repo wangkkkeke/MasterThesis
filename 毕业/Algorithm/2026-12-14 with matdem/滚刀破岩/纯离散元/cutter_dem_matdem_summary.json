@@ -1,0 +1,60 @@
+{
+  "case": "滚刀破岩纯离散元基准 (2.6.2-1 参考模型)",
+  "solver": "MatDEM-MultiFracS 2026-12-14 (GPU CalculationType=11, DetectionContactForce=1)",
+  "steps_completed": 280000,
+  "time_end_s": 0.112,
+  "Ux_end_m": 0.335238,
+  "particles": 10374,
+  "initial_bonds": 29531,
+  "window_Ux_m": [
+    0.083,
+    0.24
+  ],
+  "window_t_s": [
+    0.02768,
+    0.08008
+  ],
+  "window_samples": 656,
+  "contact_persistence_P_Fy_gt_100N": 1.0,
+  "window_Fy_mean_kN": 611.19,
+  "window_Fy_sd_kN": 115.527,
+  "window_Fy_min_kN": 304.482,
+  "window_Fy_max_kN": 737.828,
+  "window_Fx_mean_kN": 0.637,
+  "window_Fx_sd_kN": 8.548,
+  "window_Fz_mean_kN": -0.753,
+  "broken_bonds_250k": 7325,
+  "broken_particles_250k": 4807,
+  "broken_bonds_280k": 7326,
+  "broken_particles_280k": 4807,
+  "layer_y_mm": [
+    5.0,
+    10.6,
+    16.2,
+    21.8,
+    27.4,
+    33.0,
+    38.6,
+    44.2,
+    49.8,
+    55.4,
+    61.0,
+    66.6,
+    72.2
+  ],
+  "layer_broken_particle_counts_280k": [
+    118,
+    226,
+    252,
+    252,
+    258,
+    278,
+    302,
+    322,
+    358,
+    397,
+    453,
+    814,
+    777
+  ]
+}

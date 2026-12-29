@@ -1,0 +1,1228 @@
+
+
+===== PAGE 1 =====
+Received:30June2022 Revised:2October2022 Accepted:9October2022
+DOI:10.1002/nme.7171
+RESEARCH ARTICLE
+Finite element method–discrete element method bridging
+coupling for the modeling of gouge
+ManonVoisin-Leprince JoaquinGarcia-Suarez GuillaumeAnciaux
+Jean-FrançoisMolinari
+InstituteofCivilEngineering,Instituteof
+Abstract
+MaterialsScienceandEngineering,École
+PolytechniqueFédéraledeLausanne We discuss the multiscale modeling of a granular material trapped between
+(EPFL),Lausanne,Switzerland
+continuum elastic domains. The amorphous granular region, usually termed
+“gouge,”isunderhighconfinementpressure,torepresenttheloadingoffaults
+Correspondence
+GuillaumeAnciaux,InstituteofCivil atdepth.Wemodelthegranularityofgougeusingthediscreteelementmethod
+Engineering,InstituteofMaterials
+(DEM),whiletheelasticregionssurroundingitarerepresentedwithtwocon-
+ScienceandEngineering,École
+PolytechniqueFédéraledeLausanne tinuum domains modeled with the finite element method (FEM). We resort
+(EPFL),CH1015Lausanne,Switzerland. to a concurrent coupling of the discrete and continuum domains for a proper
+Email:guillaume.anciaux@epfl.ch
+transmissionofwavesbetweenthediscreteandcontinuumdomains.Thecon-
+Fundinginformation finementpressureresultsintheappearanceofanewkindofghostforces,which
+SwissNationalScienceFoundation, weaddressviatwodifferentoverlappingcouplingstrategies.Thefirstoneisa
+Grant/AwardNumber:200021_197152
+generalization to granular materials of the bridging method, which was origi-
+nallyintroducedtocouplecontinuumdomainstoregularatomiclattices.This
+methodimposesastrongformulationfortheLagrangeconstraintsatthecou-
+pling interface. The second strategy considers a weak formulation. Different
+DEMsamplessizesaretestedinordertodetermineatwhichscaleaconvergence
+of the elastic properties is reached. This scale sets the minimal mesh element
+sizeintheDEM/FEMinterfacenecessarytoavoidundesirableeffectsduetoan
+elasticpropertiesmismatch.Then,thetwoDEM/FEMstrategiesarecompared
+for a system initially at equilibrium. While the performance of both strategies
+isadequate,weshowthatthestrongcouplingisthemoststableoneasitgen-
+eratestheleastspuriousnumericalnoise.Finally,asapracticalexampleforthe
+strong coupling approach, we analyze the propagation of pressure and shear
+waves through the FEM/DEM interface and discuss dispersion as function of
+theincomingwavefrequency.
+KEYWORDS
+discreteelementmethod,finiteelementmethods,granularmedia,multiscale
+1 INTRODUCTION
+The behavior of seismic faults depends on the response of a gouge region squeezed between solid rock masses. The
+micro-constituents of the gouge play an important role in the fault friction stability.1 Numerical models representing
+granularmaterialssubjecttoshearingprovideusefulinsightstounderstandstabilityandemergingstick-slipbehavior.1-5
+1474 ©2022JohnWiley&Sons,Ltd. wileyonlinelibrary.com/journal/nme IntJNumerMethodsEng.2023;124:1474–1488.
+
+
+===== PAGE 2 =====
+VOISIN-LEPRINCEetal. 1475
+Such models generally utilize the discrete element method (DEM) to represent the gouge, which is composed of an
+amorphous grain structure subjected to high confining pressure. While the gouge is made of grains, the surrounding
+regions can be modeled as an elastic continuum domain to represent efficiently and accurately the far-field boundary
+conditions. To obtain a proper transmission of waves between the discrete and continuum domains, the discrete and
+continuum domains need to be coupled together. Here, we choose to handle the interaction between the surrounding
+solidsandthegougewithafiniteelementmethod(FEM)/DEMcoupling.6,7FEM/DEMcouplingshavetheadvantageof
+conservingthephysicalmechanismsofbothdomains,whiledrasticallyreducingthecomputationalcostwhencompared
+topureDEMsimulations.
+During the last decades, two main classes of coupling methods have emerged: overlapping methods8,9 and
+edge-to-edgemethods.10-12 Edge-to-edgemethodsdonotconsiderareconciliationzonebetweenthetwodomains.The
+coupling is implemented by imposing reciprocal boundary conditions. Contrariwise, overlapping methods consider a
+reconciliationzonewherethecoupleddomainsaremixedtogether.TheArlequinmethod13introducedbyDhiaconsid-
+ersanenergyweighinginordertocontroltheinfluenceofeachdomain,whileasetofkinematicconstraintsenforces
+coherencythankstoLagrangemultipliers.StrongandweakLagrangeconstraintsleadtodifferentformulationsofkinetic
+constraints.Thebridgingmethod9 isaclassicaloverlappingmethod,basedontheArlequinmethod,whichconsidersa
+strongconstraintand,hasbeenusedtocoupleatomisticandcontinuumdomains.Edge-to-edgeandoverlappingmeth-
+ods have been initially developed to couple perfect crystal structures (through molecular dynamics) with continuum
+domains(MD/FEM).
+DEM/FEMcouplingdiffersfromMD/FEMcouplingonseveralaspectsandbringsuniquechallenges.First,thetar-
+getedparticlesobeydifferentinteractionlaws:atomsinteractthroughenergypotentials(leadingtobothattractiveand
+repulsive forces that are function of the distance between particle centers), while discrete particles interact according
+to macroscopic contact laws (short range interactions), which require the consideration of rotational degrees of free-
+dom.AlocalFEMformulation,whichdoesnotaccountforpointwiserotationandtorques,cannotbecoupledtoaDEM
+thatconsidersangularvelocities.Todoso,onewouldneedtouseotherFEMformulations,suchastheCosserat.14 For
+the sake of simplicity, this was not investigated in this article, where only small deformations are considered. Second,
+MDismoreoftenthannotusedwithawell-organizedcrystalstructure,whileDEMconsidersgenerallyanamorphous
+structure,whichleadstoheterogeneouseffectiveelasticproperties.ThesedifferencesmaketheextensionofMD/FEMto
+DEM/FEMafar-from-trivialtask.Severalapproacheshavebeenputforwardtocouplecontinuumanddiscrete(DEM)
+domains,includingoverlapping15-19andedge-to-edgemethods.6,20
+Inthisarticle,weconsidertheFEMtobeanextensionofthegouge.Inthatcase,theDEMandFEMhavetobehave
+similarly.Anoverlappingmethodallowsachievingthis,evenwithlargefiniteelementsizes,whileanedge-to-edgecan-
+not,astherandomplacementofthespheresleadstoavariationofconstitutivebehaviors.Tothebestofourknowledge,
+noneofthepreviouslymentionedmethodshavebeentestedforathree-dimensionalamorphousarrangementofDEM
+particles(e.g.,agouge)subjectedtoaconfinementpressure.Theconfinementpressurehasadestabilizingeffect,which
+challengestheenforcementofLagrangemultipliersandresultsinghostforcesofanewkind,whichhavenotbeenpre-
+viouslyreportedintheliterature.Inthisarticle,wedemonstratetheemergenceofthesespuriouseffects,andprovidea
+simplemodificationofthebridgingmethodallowingtocancelallghostforcesbothforaweakandastrongformulationof
+theconstraints.Asaby-product,thisworkalsoprovidessimpleguidelinestothemultiscalemodelingofagougeatdepth.
+Section2presentstwoFEM/DEMcouplingmethods.Thefirstoneenforcesastrongcouplingandisanextensionofthe
+bridgingmethod9 developedforMD/FEMtoDEM/FEM.ThesecondoneconsidersaweakformulationoftheLagrange
+constraint.InSection3,thebehaviorofagranularmaterialisstudiedtodetermineitseffectiveelasticpropertiesandhelp
+choosethefinite-elementmeshsizeattheDEM/FEMinterface.Section4comparesthecouplingstrategiesinorderto
+determinethemostappropriateoneforstability.Then,inSection5,thepassingthroughofpressureandshearwavesis
+analyzedfordifferentwavefrequencies.
+2 COUPLING STRATEGY FOR FEM–DEM
+Overlappingmethodsconsiderareconciliationzone(alsocalledthebridgingzone),wherethecontinuumanddiscrete
+domainsare mixedtogether.Weconsidertwo differentoverlappingmethodformulations. The firstmethodimposesa
+strongcouplingwithaLagrangeconstraintwhereeachparticleisconstrainedtotheequivalentpositioncomingfromthe
+FEMinterpolation.Thesecondisaweakcouplingthatenforcessuchaconstraintinanaveragesensewithinthevolume
+ofeachelement.
+10970207,
+2023,
+6, Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 3 =====
+1476 VOISIN-LEPRINCEetal.
+ThefirststepofArlequincouplingsconsistsindefininganenergyweighting,whichpermitstocontroltherelative
+influenceofeachmodel.Thus,theglobalenergyinthesystemisdefinedusingtheHamiltonian
+H = 𝛼(X)EC(X)+(1−𝛼(X))ED(X)dX, (1)
+∫
+Ω
+whereECandEDaretheenergydensitiesinthecontinuumanddiscreteregions.Theseareweightedinthebridgingzone
+usingascalingfunction𝛼whichdefinestheinfluenceofthecontinuumdomain𝛼(X)foragivenspatiallocationX.
+However,kinematicconsistencybetweenthecoupledmodelscannotbeenforcedbytheenergyweighting.Therefore,
+thetwomodelsaretiedtogetherbymeansofLagrangeconstraints.TheenergyweightingandtheLagrangeconstraint
+(g=0)leadtoaLagrangianproblemwhichcanbesummarizedas:
+H =H+𝝀Tg, (2)
+L
+whereH istheoriginalHamiltonian, H itsexpandedversionincludingthecouplingrestrictions,and𝝀theLagrange
+L
+multipliermatrix.Thisleadstonewequationsofmotion:
+⎧
+⎪Mü=F+𝝀⋅ 𝜕g,
+⎨
+𝜕u
+(3)
+⎪md ̈ =f+𝝀⋅ 𝜕g,
+⎩ 𝜕d
+where u,F, and M are displacements, forces, and masses of the FEM domain, and d,f, and m are the displacements,
+forces,andmassesoftheparticles.TheenergyweightingleadstothealteredmassesmandM,whicharedefinedsuch
+thatm =(1−𝛼(X))m andM =𝛼(X )M withX andX theinitialpositionsofparticlesandcontinuumFEMnodes.
+i i i I I I i I
+Similarly,thekineticenergyweightingleadstothealteredforcesfandF.TheVerlet21schemeisemployedtoperformthe
+timeintegrationoftheuncoupleddomains,whichproducestestvelocities(u ̇⋆,d ̇⋆ )notrespectingthecouplingconstraint.
+| |u̇⋆,n+1∕2 =u̇⋆,n+ ΔtM−1Fn, | |d ̇⋆,n+1∕2 =d ̇⋆,n + Δtm−1fn, | 2 | 2
+| |un+1 =u⋆,n+Δtu̇⋆,n+1∕2, | |dn+1 =d ⋆,n+Δtd ̇⋆,n+1∕2,
+| | (4)
+| |
+|Computationof Fn+1, |Computationof fn+1,
+| |
+| |u̇⋆,n+1 =u̇⋆,n+1∕2+ ΔtM−1Fn+1, | |d ̇⋆,n+1 =d ̇⋆,n+1∕2 + Δtm−1fn+1.
+2 2
+ThecorrectionofthetestvelocitiesneedstobedonewithinthereconciliationzonethankstotheLagrangemultipliers,
+whichgivesatthenthstepthefollowingform:9
+| |u̇n+1 =u̇⋆,n+1−M −1𝜕gT ⋅𝝀,
+|
+|
+𝜕u
+(5)
+| |d ̇n+1 =d ̇⋆,n+1 −m −1𝜕gT ⋅𝝀.
+𝜕d
+The velocities produced by Equation (5) are chosen to satisfy the time derivative of the Lagrange constraint ġ =0.
+ThischoiceimposesthattheLagrangemultipliers𝝀areobtainedbysolving:
+ġ =A𝝀, (6)
+whereAistheconstraintmatrix,whichdependsontheconstraintfunctiongandcandeliverdistinctformulationsofthe
+coupling,suchasthestrongandweakcouplingdetailedinSections2.1and2.2.
+2.1 Strongcoupling
+ThestrongcouplingconsidersaLagrangeconstraint,whereeachparticleisconstrainedtothepositioninterpolatedfrom
+theFEMdisplacementfield.Therefore,theconstraintappliedtotheparticlesisexpressedas:
+g=NTu−d=0, (7)
+10970207,
+2023,
+6, Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 4 =====
+VOISIN-LEPRINCEetal. 1477
+whereNTuistheinterpolateddisplacementforallcoupledparticles,computedwiththestandardfinite-elementshape
+functionsevaluatedateachoftheparticles’positions(X):
+i
+⎡𝜑 (X ) ··· 𝜑 (X) ⎤ ⎢ 1 1 1 i ⎥
+N=⎢ ⋮ ··· ⋮ ⎥, (8)
+⎢ ⎥
+⎣𝜑 (X ) ··· 𝜑 (X)⎦
+I 1 I i
+where𝜑 istheFEMshapefunctionfornodeIemployedtodiscretizethecontinuumdomain.Theexpressionofcorrected
+I
+velocities from Equation (5) together with the time derivative of Equation (7) allows to identify the particular form of
+Equation(6)specifictothestrongcoupling:
+( )
+NTu̇⋆,n+1−d ̇⋆,n+1 = NTM −1 N−m −1 𝝀. (9)
+⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟
+⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟
+ġ
+A
+Additionally,toreducethecomputationalcostandprovideadissipativetreatmentofwavereflections,22theconstraint
+matrixAcanbelumped.Therefore,theLagrangemultiplierscanbeobtainedbysolvingEquation(9).Finally,theveloc-
+itiescanbecorrectedusingthecomputedLagrangemultipliers,whichleadstothefollowingalgorithmtobeappliedin
+thereconciliationzone:
+| |ġ =NTu̇⋆,n+1−d ̇⋆,n+1,
+|
+| |A=NTM −1 N−m −1,
+|
+|
+|Optionallumpingof A,
+| (10)
+| |𝝀=A−1ġ,
+|
+| |u̇n+1 =u̇⋆,n+1−M −1 N𝝀,
+|
+|
+|d
+̇n+1
+=d
+̇⋆,n+1
++m
+−1𝝀.
+2.2 Weakcoupling
+Theideabehindtheweakcouplingistorelaxtheconstraintsothatitisrespectedinanintegralsense.Theintendedeffect
+isthattheconstraintisimposedinaverageovereachelementandnotanymorepointwiseovertheparticles.Forthis,the
+standardcollocationmethodtakenfromfiniteelementsisemployed,leadingtothefollowingweakconstraint:
+∑
+gW = 𝜑 (X)G(X)dX = 𝜑 (X)g =0, (11)
+I ∫ I I i i
+Ω i
+wheretheintegralbecomesadiscretesumduetothediscretenature oftheconstraint,whichcanbeformally written ∑
+by defining the continuous constraint G(X)= 𝛿(X −X)g with Dirac 𝛿 distributions. Therefore, there are as many i i i
+LagrangeconstraintsasthenumberofcoupledFEMnodes,andittakesthefollowingmatricialform:
+( )
+gW =N NTu−d =0. (12)
+ThisleadstotheweakformulationofEquation(6):
+A
+⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞
+( ) ( )
+N NTu̇⋆,n+1−d ̇⋆,n+1 =N NTM −1 N+m −1 NT𝝀W. (13)
+⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟ ⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏞⏟
+ġW AW
+Inthecaseofweakcoupling,theconstraintmatrixAW cannotbelumpedasitwouldintroducetooimportantapproxi-
+mationsintheresolutionoftheLagrangemultipliers,apoorcontroloftheinfluenceofeachcoupledmodelandaspurious
+10970207,
+2023,
+6,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 5 =====
+1478 VOISIN-LEPRINCEetal.
+timeevolution.Consideringthepreviousdevelopments,thealgorithmemployedtocorrectweaklyforthevelocitiesin
+thereconciliationzonebecomes:
+( )
+| | |ġW =N NTu̇⋆,n+1−d ̇⋆,n+1 ,
+|
+| |A=NTM −1 N−m −1,
+|
+| |AW =NANT,
+| (14)
+|
+|
+𝝀W =[AW]−1ġ,
+|
+| |u̇n+1 =u̇⋆,n+1−MNNT𝝀W,
+|
+| |d ̇n+1 =d ̇⋆,n+1 +mN𝝀W.
+3 GRANULAR MEDIUM AND CONSTITUTIVE BEHAVIOR
+Inordertotestthepresentedcouplingapproaches,weconsiderasystemwherethecontinuumanddiscretedomainshave
+amatchingmaterialbehaviorwithintherangeofsmall(elastic)deformations.Itisthereforenecessarytodeterminethe
+macroscopicelasticpropertiesofthegranularensemble.
+Thegranularmediumrepresentsadrygouge,withnoadhesionbetweentheparticles,andsubjectedtoaspecificcon-
+finementpressurecomingfromthesurroundingmedium.Severaltri-periodicDEMboxsizesaregeneratedtodetermine
+ifthegranularmaterialcanbeconsideredaslinearelastic,andtoobserveiftheextractedmaterialpropertiesareconverg-
+ingwhenthesamplesizebecomeslargeenough.ThematerialpropertiesoftheFEMandthemeshsizeattheFEM/DEM
+interfacewillbechosenbasedonthesesinglescaleDEMresults,withtheambitiontoavoidanymismatchinthematerial
+responsebetweenthecoupleddomains.
+3.1 DEMspherepacking
+Ninedifferentboxsizes,withperiodicboundaryconditionsinthethreedirections,areconsidered.Inordertoaccountfor
+variabilityduetotherandomparticledistribution,twentysampleshavebeengeneratedforeachboxsize.TheDEMsim-
+ulationsarerunusingLAMMPSsoftware,23withDEMgrainsparameterscorrespondingtoglassbeadvaluesasdescribed
+inTable1.Glassbeadsarewidelyusedasamodelmaterialinsimulations2,24andinexperimentsaimingtorepresentthe
+behaviorofgranularmaterials.25,26
+TABLE 1 DEMgrainparameters
+Young’smodulus,E 50GPa
+Graindensity,𝜌 2500kg/m3
+Poisson’sratio,𝜇 0.3
+Overburdenpressure,𝜎 5MPa
+n
+Grainminimaldiameter,d 2.5⋅10−3m
+min
+Grainmaximaldiameter,d 3.5⋅10−3m
+max
+Grainmeandiameter,d 3⋅10−3m
+0
+Frictionbetweengrains,𝜇 0.5
+g
+Elasticconstantfornormalforce,k 3.663⋅1010N/m2
+n
+Elasticconstantfortangentialforce,k 4.5249⋅1010N/m2
+t
+Viscoelasticdampingconstantfornormalforce,𝛾 0.2(m⋅s)−1
+n
+Viscoelasticdampingconstantfortangentialforce,𝛾 0.1(m⋅s)−1
+t
+Timestep,dt 10−8s
+Note:Seethesupplementarymaterialforthedefinitionsofk ,k,𝛾 ,and𝛾.
+n t n t
+10970207,
+2023,
+6, Downloaded
+from https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 6 =====
+VOISIN-LEPRINCEetal. 1479
+Thegrainsinteractthroughthe Hertz–Mindlincontactlaw27,28 (detailsonthe contactlaw aregiveninthesupple-
+mentarymaterial).Twograinsizeswereconsidered,withanaveragediameterd =3 mm.Thedimensionlessstiffnessis
+0
+definedas𝜅 =(E∗∕𝜎 )2∕3withE∗ =E∕(1−𝜈2)29,30andischaracterizingtheequilibriumoverlapbetweenparticles𝛿,that
+n
+is,𝛿∕d ≃𝜅−1.29Tobeintheso-calledrigidlimit,𝛿 ≪d ,itisnecessarytohave𝛿∕d =𝜅−1 ≪1.Inourcase𝜅 =495≫1,
+0 0 0
+forwhichthegranularassemblycanbeconsideredfairlystiff.
+Notethatatoohighoverburdenpressurecouldleadtoanon-elasticbehavior.AgnolinandRoux29observedanelastic
+behavioruntilapressureof10MPa.Asweareconsideringanoverburdenpressureof𝜎 n√=5 MPa,itissafetoassume
+an elastic contact behavior. The time step is chosen according to the criterion Δt<0.14 m ∕k ,31 with m the
+min max min
+minimumgrainmassandk themaximumnormalcontactstiffness.
+max
+TogeneratetheDEMsamples,theinitialboxesarefirstfilledwithparticlessuchthattheyoccupyavolumefractionof
+60%.Then,theboxesarecompressedinthethreedirectionsandrelaxed,iteratively,untilanoverburdenpressureof5MPa
+is reached. During the process, the final equilibrium conditions are approached as the particles’ excess kinetic energy
+isdissipatedviaviscousdampingforces.Foraboxsizeof12d ,approximatelythreemilliontimestepsarenecessaryto
+0
+reachequilibriumatthedesiredoverburdenpressure.
+3.2 Homogeneouselasticproperties
+The boxes containing the particles are then subjected to positive and negative displacements equivalent to particular
+strainstates,whereeachcomponent(𝜀 ,𝜀 ,𝜀 ,𝛾 ,𝛾 ,𝛾 )isevaluatedseparately(seeelasticexamplesofLAMMPS23).
+xx yy zz xy xz yz
+Aftereachdisplacement,theboxesarerelaxed,beforemeasuringtheoverallstress.The36elastictensorcoefficients(C )
+ij
+arecomputedwiththecorrespondingappliedstraindirection(anaverageofpositiveandnegativestrainsisperformedto
+getabetteraccuracy).TheZener32anisotropyindex2C ∕(C −C )canbeextractedasameasureofanisotropy.
+44 11 12
+Figure1Ashowsthatthisanisotropycoefficientisveryclosetounityforaboxsizelargerthan6d .Thisimpliesthat
+0
+foralargeenoughbox,ourgranularsamplescanbeconsideredisotropic.Figure1Bshowstheelastictensorofaboxof
+length12d foraspecificrealization.Thestructureoftheelastictensorconfirmstheisotropyofthegranularmedium. 0
+Theelasticproperties(Young’smodulus,bulkmodulus,shearmodulus,andPoisson’sratio)arethendetermined.In
+Figure2A,theYoung’smodulusisshownasafunctionofthenumberofparticlesperboxlength,andreachesaplateau
+forboxsizeslargerthan12d .Theshearmodulusandthebulkmodulusarealsofollowingthesametrend(seeSupple-
+0
+mentaryFigureS9A,B),whilethePoisson’sratio(Figure2B)anddensity(SupplementaryFigureS9C)appearpractically
+constant with respect to the box size. The tests conducted suggest a convergence of the elastic properties for box sizes
+(A) (B)
+FIGURE 1 (A)TheZeneranisotropyindexintermsofthenumberofparticlesperboxlengthL ∕d .(B)Theelastictensoroftheboxof
+x 0
+length12d ataspecificrealization.Theverticalerrorbarsrepresentthestandarddeviationduetothe20boxgenerationsperboxlength. 0
+10970207,
+2023,
+6, Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 7 =====
+1480 VOISIN-LEPRINCEetal.
+(A) (B)
+FIGURE 2 Convergenceofelasticpropertiesasthesamplesizebecomeslarger.(A)TheYoung’smodulusintermsofthenumberof
+particlesperboxlengthL ∕d .(B)ThePoisson’sratiointermsofthenumberofparticlesperboxlengthL ∕d .Theverticalerrorbars x 0 x 0
+representthestandarddeviationduetothe20boxgenerationsperboxlength.
+TABLE 2 Effectiveconstitutiveparametersforagranulardomain.SuchvalueswillbeemployedasmaterialpropertiesfortheFE
+simulations.
+Young’smodulus,E 0.977GPa
+Density,𝜌 1543kg/m3
+Poisson’sratio,𝜇 0.255
+Overburdenpressure,𝜎 5MPa
+n
+largerthan12d .Therefore,anylinear-elasticcontinuumdomaindiscretizedusingacharacteristicmeshsizeequalor
+0
+largerthan12d shoulddisplaythesameconstitutivebehavior(seeTable2fornumericalvalues)thanthehomogenized
+0
+DEMsamples.
+4 SIMULATIONS OF COUPLED FEM/DEM
+4.1 Geometry
+The geometry considered in all the following coupled simulations is that of an elongated 3D bar of constant section,
+made of a DEM region surrounded by two finite-element meshes, as presented in Figure 3. According to the results
+fromtheprevioussection,finiteelementswithacharacteristicsizeh≈12d haveelasticpropertiesmatchingwithDEM 0
+granular packings. The DEM dimensions are chosen to ensure at least two elements, ≈24 d , in the section (x and z
+0
+directions), a gouge thickness ≈20d (the unconstrained DEM), and two bridging regions covering the length of one 0
+element along the y direction. The FEM dimensions are chosen in such a way that the dimensions in x and z match
+theDEMregion,whilethelengthofeachFEMmeshesare≈400d .Suchalongbarwillallowstudyingthepropagation
+0
+of large wave lengths. Periodic boundary conditions are imposed to the system in the lateral directions (x and z). As
+previously stated, the DEM particles are packed with a hydrostatic confinementpressure,which needsto be balanced
+withtheFEMsubdomains.Thisisachievedwitheigen-strainsprestressingtheFEMdomains.Theconcurrentcoupling
+willbeinchargeofexchangingforcesbetweeninterfacenodesandparticles.Aswillbediscussedbelow,theefficiencyof
+theproposedcouplingapproachesdiffernotably.
+10970207,
+2023,
+6,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 8 =====
+VOISIN-LEPRINCEetal. 1481
+FIGURE 3 SchematicoftheFEM/DEMcoupling.
+4.2 Strong/weakcouplingandghost-forcecorrection
+Thestrongandweakcouplingstrategieshavebeenimplementedintheopen-sourceLibMultiScalesoftware.22,33-35Note
+thataparallelversionofthestrongcouplingisavailableinLibMultiScale.
+Todeterminewhetherthestrongorweakcouplingismoreappropriate,thiscoupledgeometryisfirstconsideredwith
+noaddedperturbation,andrunoverlongsimulationtimes.Threedifferentcouplingset-ups,composedofthreediffer-
+entDEMregions,havebeentestedtoconsidertheeffectoftheamorphousstructure.Thedisplacementwithinachosen
+cross-sectionintheFEM(indicatedinreddashedlineinFigure3)ismonitoredinordertoestablishtheperformance
+ofeachcouplingstrategy.Fortheweakcoupling,afterasimulationtimeof500,000timesteps,adisplacementnoiseis
+observedtobeintheorderof10−5 m∼10−2⋅d (Figure4B),whileitisintheorderof10−6 m∼10−3⋅d (Figure4D)
+0 0
+forthestrongcoupling.Suchspuriousdisplacementswillkeepgrowingasaconsequenceofalackofequilibriuminthe
+couplingregion,duetotheimposedprestress.Theappliedeigen-strains,whichinduceforcesonthefreesurfaceofthe
+meshwherenodesshouldbeassociatedwithavanishingenergyweight,areattheoriginofthisissue.Theapproxima-
+tions in the integration of the Lagrange constraint led to the equations presented in Section 2, which precludes a null
+weightonthecontinuuminterface.ThisbecomesobviouswhenconsideringEquations(10)and(14),whereadivision
+bytheweightedmass(M)isperformed,forbiddingaperfectlynullweight.InReference22,itwasshownthatanade-
+quate,nonzero,choiceoftheweightfortheselimitingnodescouldalsodiminishwavereflectionssubstantially,inthe
+caseofcrystallinestructuresevolvingaroundtheirgroundstateconfiguration.Withthepresentedamorphousandpre-
+stressed configuration, the same coupling approach does not compensate well the interface forces, giving rise to ghost
+forces.
+Tobalancethese,astrategysimilartotheoneusedbyShenoyetal.36 hasbeenemployed:initialnodalforceswere
+saved at the simulation onset, and then subtracted throughout the entire simulation. With this force correction, the
+weakcouplingshowsadiminishednoisedisplacementintheorderof10−7 m∼10−4⋅d (Figure4A),andoftheorder
+0
+10−11 m∼10−8⋅d (Figure4C)forthestrongcoupling.Therefore,itappearsthatthestrongcouplingwithghostforce
+0
+correctionyieldsthemoststablesystem,whichwillbeusedinthefollowingsectiontostudypropagatingwavesthrough
+thecouplinginterface.
+10970207,
+2023,
+6,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 9 =====
+1482 VOISIN-LEPRINCEetal.
+(A) (B)
+(C) (D)
+FIGURE 4 Testingdifferentcouplingstrategies.(A,B)Theaveragedisplacementataspecificcross-sectionconsideringtheweak
+coupling.(C,D)Theaveragedisplacementataspecificcross-sectionconsideringthestrongcoupling.Thepanels(A,C)considerthe
+subtractionoftheinitialforcetocorrectghostforces,while(B,D)donot.Theshadedregionsrepresenttheminimumandmaximum
+displacementvaluesobtainedthroughthethreedifferentsimulations.
+5 WAVES PASSING THROUGH THE COUPLING INTERFACE
+5.1 Wavetraincharacterization
+Ricker37 demonstratedthataseismogramcanbedecomposedintoasuccessionofwavelets,whicharenowadayscalled
+Rickerwavelets.Toexciteourcoupledsystemandformacompressionalwavepropagatingalongtheydirection,weimpose
+throughtimeaGaussiandisplacementcorrespondingtoarickerwavelet:
+( )
+( )
+u (t)=Iexp − 1 2𝜋c(t−t 0 ) 2 , (15)
+y 2 𝜆
+withcthevelocityofthewave,𝜆itswavelength,Iitsintensity,andt =𝜆∕(2c).
+0
+TheFouriertransformisusedtoanalyzethespectrumofthewave:
+( )
+( )
+[u (y)](k)= √ 1 +∞ u (y)eiky dy= √ 1 +∞ Iexp − 1 2𝜋(y−ct 0 ) 2 eiky dy. (16)
+y 2𝜋 ∫ −∞ y 2𝜋 ∫ −∞ 2 𝜆
+10970207,
+2023,
+6,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 10 =====
+VOISIN-LEPRINCEetal. 1483
+The Fourier transform has a Gaussian shape localized around the fundamental wavelength 𝜆. If the fundamental
+wavelength 𝜆 is chosen to be much larger than the mean diameter of the particles d , all the harmonics of significant
+0
+intensity that are contained in the spectrum will be much larger than the diameter of a particle d . Additionally, if a 0
+wavelengthislargerthanthemeandiameteroftheparticlesd ,itwillbeexperiencedbytheDEMgrainsasasmooth
+0
+transitionfromonegraintoitsneighbors,anditwillnottriggerrearrangementsofthefabric.Therefore,theDEMportion
+willundergosmalldeformationsandwillbehaveasalinear-elasticmedium.Also,alargewavelengthreducesnumerical
+dispersionintheFEM.
+Letusnowderiveaconditionforacompressionalwavetobeconsideredlow-amplitude.Inwhatfollows,letusnote
+𝜉 = 2𝜋 (y−c(t−t )).Toquantifythemaximumvalueofthestrain,weapplythechainrule:
+𝜆 0
+𝜀= | | | 𝜕u y (y)| | |= | | | 𝜕u y (y)𝜕𝜉| | |∼ | |u y,𝜉(y) | | ∼ I . (17)
+| 𝜕y | | 𝜕𝜉 𝜕y| 𝜆 𝜆
+Theconditionforthecontinuumtoremainlinearandelasticis𝜀≪1(smallstrains),whichconsequentlyleadsto
+I∕𝜆≪1.Whilethisresultwasderivedforcompressionalwaves,asimilarapproachcanbepursuedforshearwaveswith
+identicalconclusions.
+5.2 Wavepropagation
+Awave propagationthroughthestrongcouplingsystempresentedearlier(seeFigure3)willbemonitoredinorderto
+characterize the artifacts produced by the coupling. A Ricker’s wavelet is generated at the extremity of the left FEM
+portion, by applying the displacement given by Equation (15) as a boundary condition. The propagation of the wave
+is studied for two different mesh sizes h: 12d and 3d , for both compressional and shear Ricker waves. We consider
+0 0
+twolargewavelengths(200d ,400d )andtwosmallstrains(8.3⋅10−4,8.3⋅10−5)forcompressionalandshearingwaves.
+0 0
+Table3summarizesthewavelengths,intensities,andstrainsofthegeneratedwaves.Consideringthesmallintensitiesof
+thewaves,thelittlefrictionoccurringintheDEMdoesnotinfluencethepropagation.Foralltheconductedsimulations,
+thedisplacementofthewavewillbemonitoredwithinthecross-sectionaty=0.138m.Thiscross-sectionishighlighted
+withadashedredlineinFigure3inthecaseofelementsize12d .
+0
+Inthecaseofcompressionalandshearwavesforalargemeshsizeof12d ,weobservethattheintensityofthewave 0
+afterpassingtheDEMiscloseto1foreverystrain(seeFigure5A,C).Thismeansthatwehaveanalmost-completetrans-
+missionofthewave,regardlessofitsstrainlevel.Contrariwise,forameshsizeof3d ,weobservethattheintensityofthe
+0
+transmittedwaveisdiminishedbyasmallfactor(∼0.88),independentlyofthestrain(seeFigure5B,D).Theless-accurate
+transmissionofthewaveinthecaseofthesmallestmeshsize3d isduetothemismatchofmaterialpropertiesbetween
+0
+FEM and DEM. In fact, it was shown in Section 3, that a mesh characteristic size greater than 12d is necessary to
+0
+homogenizetheelasticpropertiesoftheDEM.Ifthisisnotthecase,theconstitutivebehaviorvariesamongelements.
+Itcanbeobservedthatareflectedwavehasbeengeneratedinallcases(seeFigure5A–D).Inordertodeterminethe
+origin of the reflected wave we pursue an analogy with MD/FEM coupling. It has already been observed in MD/FEM
+coupling22thatareflectedwaveemergesatthecouplinginterface.Thedispersionrelationthatrelatesthewavefrequency
+toitswavelengthcandifferbetweentheMDandtheFEMdependingontheFEmeshsize(figure2.8inReference22).Ifthe
+meshsizeisequaltothedistancebetweenatoms,thedispersionrelationwillbethesame.However,whenthemeshsize
+increases,MDandFEMdomainsadmitdifferentwavevelocitiesforthesameharmonic.Thisdifferenceofpropagation
+velocities(dispersion)createstheimpedancecontrastthatisattheoriginofthereflectedwave. Thesamemechanism
+isattheoriginofthereflectedwavethatisobservedinourDEM/FEMsimulations,themaindifferencebeingthatthe
+dispersionrelationofthegranularmediumismuchmoreconvolutedthanthesimple1Datomicchainthatisusedin
+TABLE 3 Wavescharacteristics
+Wavelength,𝜆(m) 200d 200d 400d
+0 0 0
+Intensity,I(m) 5⋅10−4 5⋅10−5 1⋅10−4
+Strain,𝜀 8.3⋅10−4 8.3⋅10−5 8.3⋅10−5
+10970207,
+2023,
+6, Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 11 =====
+1484 VOISIN-LEPRINCEetal.
+(A) (B)
+(C) (D)
+FIGURE 5 Wavespassingthroughthecouplinginterface.Thepanels(A,C)consideracharacteristicmeshsizeof12d ,while(B,D)
+0
+consideracharacteristicmeshsizeof3d .Thetoprowfigures(A,B)havebeengeneratedconsideringpushwaves,whilethebottomrow
+0
+figures(C,D)havebeengeneratedconsideringshearwaves.TheredcurvesrepresentthewavesbeforereachingtheDEM,andthebluecurves
+correspondtothewavesafterpassingthroughtheDEM.ThedashverticallinesarevisualguidesforthelocationoftheFEM–DEMinterfaces.
+theillustrativeexampleofReference22.Theintensityofthereflectedwavecanbereducedbyincreasingthewavelength,
+asthedispersionrelationinbothdomainswillbesimilarinthelong-wavelengthlimitifthematerialpropertiesofthe
+homogenizedgranularmediumareassignedtothecontinuum.Byincreasingthewavelengthcomparedtothemeshsize,
+wereducethedifferenceofwavespeedsbetweenthetwodomainsandthereforereducetheintensityofthereflectedwave.
+In order to validate our discussion as to the origin of the reflected wave in the DEM/FEM coupled system, we
+studythepropagationoftwocompressionalwaves,eachwiththesmallstrain8.3⋅10−5,butwithdifferentwavelengths
+(200d ,400d ).Theconsidereddiscretizationusedcharacteristicelementsizes12d .Figure6showsthedisplacementof
+0 0 0
+thesetwocompressionalwavesinthesystem.Inbothcases,areflectedwaveiscreatedduringthepropagationthrough
+the coupling and DEM regions. Though, a higher reflected intensity is observed for 𝜆=200d , than for a wavelength
+0
+𝜆=400d . This indicates that the reflected wave is due to dispersion happening at the FEM/DEM interface, which is
+0
+stronglydependentonthewavelength.
+To strengthen our analysis, we plot the ct diagrams for 𝜆=200d . Figure 7 shows the results for a large mesh size
+0
+12d andFigure8forasmallmeshsize3d .Thesectdiagramsshowabettertransmissionofthecompressionalandshear
+0 0
+wavesforalargemeshsize.Onecannonethelessobservereflectedwavesinallcases.
+10970207,
+2023,
+6,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 12 =====
+VOISIN-LEPRINCEetal. 1485
+FIGURE 6 Transmissionthroughthecouplinginterfaceoftwocompressionalwaveswith𝜆=400d (redandlight-dashedredfor
+0
+beforeandaftertheinterface)and𝜆=200d (blueanddashed-lightblueforbeforeandaftertheinterface).Thedashverticallinesarevisual 0
+guidesforthelocationoftheFEM–DEMinterfaces.
+(A) (B)
+(C) (D)
+FIGURE 7 Wavetransmissionthroughthecouplinginterfaceforameshsizeof12d and𝜆=200d .(A,B)Thectdiagramsof
+0 0
+compressionalwavesatdifferentstrains.(C,D)Thectdiagramsofshearwavesatdifferentstrains.
+10970207,
+2023,
+6,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 13 =====
+1486 VOISIN-LEPRINCEetal.
+(A) (B)
+(C) (D)
+FIGURE 8 Wavetransmissionthroughthecouplinginterfaceforameshsizeof3d and𝜆=200d .(A,B)Thectdiagramsof
+0 0
+compressivewavesatdifferentstrains.(C,D)Thectdiagramsofshearwavesatdifferentstrains
+Note that a residual displacement at the unconstrained DEM region is observed for a large mesh size 12d , in the 0
+case of a compressional wave of strain 8.0⋅10−4. For the smallest mesh size 3d , a residual displacement is observed
+0
+independentlyofthestrain,withhighervaluesforcompressionalwavesthanforshearwaves.
+Overall,thepropagationofcompressionalandshearwavesconfirmsthatameshsizeofatleast12d isnecessaryto
+0
+avoidamismatchofmaterialpropertiesbetweenFEMandDEM.Italsoconfirmstheabilityofournumericalframework
+tosatisfactorilytransmitwavesofdifferentkindsyetonlyforsmallstrains,whichisastandardassumptionofconcurrent
+couplingmethods.
+6 CONCLUSIONS
+WehaveinvestigatedthetransmissionofelasticcompressionandshearwavesthroughaDEM/FEMinterface.Twodif-
+ferentcouplingstrategieshavebeenproposedwithregardtotheformulationofthekinematicconstraints,termed“strong
+coupling”and“weakcoupling.”TheeffectofsubtractingtheinitialforceattheFEMinterfacehasalsobeenstudied.
+Forverificationpurposes,wedevisedasimulationset-upinwhichbothDEMandFEMaremeanttorepresentthe
+same material when deforming in small strain conditions. We first determined that our granular samples can be con-
+sideredashomogeneous,linear-elasticandisotropicforsamplesizeslargerthan12timestherepresentativegrainsize.
+Thissizeconstrainstheminimumfinite-elementmeshsizetobeusedinordertomatchelasticpropertiesbetweenthe
+continuumandthediscretedomains.
+Next,wedevelopedatesttodeterminethemoststableapproach(inthesenseofintroducingtheleastnoiseinthe
+system).Weobservedthatthe“strong”versionofthecoupling(e.g.,constraintsdefinedexactlyateachgrainthatoverlaps
+withFEs)outperformsthe“weak”one(whichweightstheconstraintsdifferentlydependingontherelativepositionof
+thegrainswithrespecttothenodesoftheelementthatengulfsit).Additionally,correctingthespuriousforcesinduced
+10970207,
+2023,
+6,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 14 =====
+VOISIN-LEPRINCEetal. 1487
+byprestressedFEswasprovedremarkablybeneficialwhenitcomestostabilizetheDEM/FEMoverlappingregion.We
+concludedthatthestrongcouplingconsideringthesubtractionofinitialforceistheproperchoicefortheproblemathand.
+Finally,longitudinalandshearwavesweresentthroughcoupledDEM/FEMmodel.Theresultsrevealthepresence
+ofareflectedwave,duetothedispersionhappeningattheFEM/DEMinterface,whoseamplitudedecreasesasthewave-
+lengthincreases.Additionally,thepropagationofwavesconfirmsthatameshsizeofatleast12 isnecessarytoavoida
+0
+mismatchofmaterialpropertiesbetweenFEMandDEM.Overall,theresultsconfirmtheaptitudeofournumericalframe-
+workintheLibMultiScalesoftwaretosatisfactorilytransmitsmall-strainwavesofdifferentkinds(compressional/shear)
+betweenthetwodomains.
+ACKNOWLEDGMENTS
+Jean-FrançoisMolinari,GuillaumeAnciaux,JoaquinGarcia-Suarez,andManonVoisin-Leprinceacknowledgefinancial
+supportfromtheSwissNationalScienceFoundationunderthegrant“Wearacrossscales”(200021_197152).
+DATA AVAILABILITY STATEMENT
+ThedatathatsupportthefindingsofthisstudyareopenlyavailableinFEM–DEMbridgingcouplingat(https://doi.org/
+10.5281/zenodo.7333269).
+ORCID
+ManonVoisin-Leprince https://orcid.org/0000-0002-2054-3542
+REFERENCES
+1. CiamarraMP,LippielloE,DeArcangelisL,GodanoC.Statisticsofslippingeventsizesingranularseismicfaultmodels.EurophysLett.
+2011;95(5):54002.doi:10.1209/0295-5075/95/54002
+2. FerdowsiB,RubinAM.Agranularphysics-basedviewoffaultfrictionexperiments.JGeophysResSolidEarth.2020;125(6):e2019JB019016.
+doi:10.1029/2019JB019016
+3. AbeS,MairK.Effectsofgougefragmentshapeonfaultfriction:new3Dmodellingresults.GeophysResLett.2009;36(23):L23302.doi:10.
+1029/2009GL040684
+4. WangC,ElsworthD,FangY.Ensembleshearstrength,stability,andpermeabilityofmixedmineralogyfaultgougerecoveredfrom3D
+granularmodels.JGeophysResSolidEarth.2019;124(1):425-441.doi:10.1029/2018JB016066
+5. FryeKM,MaroneC.Theeffectofparticledimensionalityongranularfrictioninlaboratoryshearzones.GeophysResLett.2002;29(19):22.
+doi:10.1029/2002GL015709
+6. GaoK,EuserBJ,RougierE,etal.Modelingofstick-slipbehaviorinshearedgranularfaultgougeusingthecombinedfinite-discrete
+elementmethod.JGeophysResSolidEarth.2018;123(7):5774-5792.doi:10.1029/2018JB015668
+7. MollonG,AubryJ,SchubnelA.Reproducinglaboratoryearthquakeswithadiscretecontinuummodel.ProceedingsoftheEPJWebof
+Conferences;2021.doi:10.1051/epjconf/202124902013
+8. Wagner GJ, Liu WK. Coupling of atomistic and continuum simulations using a bridging scale decomposition. J Comput Phys.
+2003;190(1):249-274.doi:10.1016/S0021-9991(03)00273-0
+9. XiaoSP,BelytschkoT.Abridgingdomainmethodforcouplingcontinuawithmoleculardynamics.ComputMethodsApplMechEng.
+2004;193(17-20):1645-1669.doi:10.1016/j.cma.2003.12.053
+10. Tadmor EB, Ortiz M, Phillips R. Quasicontinuum analysis of defects in solids. Philos Mag A. 1996;73(6):1529-1563. doi:10.1080/
+01418619608243000
+11. BroughtonJQ,AbrahamFF,BernsteinN,KaxirasE.Concurrentcouplingoflengthscales:methodologyandapplication.PhysRevB.
+1999;60(4):2391.doi:10.1103/PhysRevB.60.2391
+12. RuddRE,BroughtonJQ.Coarse-grainedmoleculardynamicsandtheatomiclimitoffiniteelements.PhysRevB.1998;58(10):R5893.
+doi:10.1103/PhysRevB.58.R5893
+13. DhiaHB,RateauG.TheArlequinmethodasaflexibleengineeringdesigntool.IntJNumerMethodsEng.2005;62(11):1442-1462.doi:10.
+1002/nme.1229
+14. CosseratE,CosseratF.ThéoriedesCorpsDéformables.LibrairieScientifiqueA.HermannetFils;1909.
+15. WellmannC,WriggersP.Atwo-scalemodelofgranularmaterials.ComputMethodsApplMechEng.2012;205:46-58.doi:10.1016/j.cma.
+2010.12.023
+16. Chaudry MA, Woitzik C, Düster A, Wriggers P. A multiscale DEM-FEM coupled approach for the investigation of granules as
+crash-absorberinshipbuilding.ComputPartMech.2022;9(1):179-197.doi:10.1007/s40571-021-00401-5
+17. Avci B, Wriggers P. A DEM-FEM coupling approach for the direct numerical simulation of 3D particulate flows. J Appl Mech.
+2012;79(1):010901.doi:10.1115/1.4005093
+18. YueY,SmithB,ChenPY,ChantharayukhonthornM,KamrinK,GrinspunE.Hybridgrains:adaptivecouplingofdiscreteandcontinuum
+simulationsofgranularmedia.ACMTransGraph.2019;37(6):1-19.doi:10.1145/3272127.3275095
+10970207,
+2023,
+6, Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License
+
+
+===== PAGE 15 =====
+1488 VOISIN-LEPRINCEetal.
+19. ChenPY,ChantharayukhonthornM,YueY,GrinspunE,KamrinK.Hybriddiscrete-continuummodelingofshearlocalizationingranular
+media.JMechPhysSolids.2021;153:104404.doi:10.1016/j.jmps.2021.104404
+20. Mollon G. A unified numerical framework for rigid and compliant granular materials. Comput Part Mech. 2018;5(4):517-527.
+doi:10.1007/s40571-018-0187-6
+21. AllenMP,TildesleyDJ.ComputerSimulationofLiquids.OxfordUniversityPress;2017.
+22. AnciauxG.Simulationmulti-échellesdessolidesparuneapprochecoupléedynamiquemoléculaire/élémentsfinis.Delamodélisationàla
+simulationhauteperformance.PhDthesis.UniversitéSciencesetTechnologiesBordeauxI;2007.
+23. ThompsonAP,AktulgaHM,BergerR,etal.LAMMPS-aflexiblesimulationtoolforparticle-basedmaterialsmodelingattheatomic,
+meso,andcontinuumscales.ComputPhysCommun.2022;271:108171.doi:10.1016/j.cpc.2021.108171
+24. AgnolinI,RouxJ-N.Internalstatesofmodelisotropicgranularpackings.III.Elasticproperties.PhysRevE.2007;76(6):061304.doi:10.
+1103/PhysRevE.76.061304
+25. DomenicoSN.Elasticpropertiesofunconsolidatedporoussandreservoirs.Geophysics.1977;42(7):1339-1368.doi:10.1190/1.1440797
+26. Makse HA, Gland N, Johnson DL, Schwartz L. Granular packings: nonlinear elasticity, sound propagation, and collective relaxation
+dynamics.PhysRevE.2004;70(6):061302.doi:10.1103/PhysRevE.70.061302
+27. JohnsonKL.ContactMechanics.CambridgeUniversityPress;1985.doi:10.1017/CBO9781139171731
+28. MindlinRD.Complianceofelasticbodiesincontact.JApplMech.1949;16(3):259-268.doi:10.1115/1.4009973
+29. Agnolin I, Roux J-N. Internal states of model isotropic granular packings. II. Compression and pressure cycles. Phys Rev E.
+2007;76(6):061303.doi:10.1103/PhysRevE.76.061303
+30. AgnolinI,RouxJ-N.Internalstatesofmodelisotropicgranularpackings.I.Assemblingprocess,geometry,andcontactnetworks.Phys
+RevE.2007;76(6):061302.doi:10.1103/PhysRevE.76.061302
+31. OtsuboM,O’SullivanC,ShireT.Empiricalassessmentofthecriticaltimeincrementinexplicitparticulatediscreteelementmethod
+simulations.ComputGeotech.2017;86:67-79.doi:10.1016/j.compgeo.2016.12.022
+32. ZenerCM.ElasticityandAnelasticityofMetals.UniversityofChicagoPress;1948.
+33. AnciauxG,RamisettiSB,MolinariJF.AfinitetemperaturebridgingdomainmethodforMD-FEcouplingandapplicationtoacontact
+problem.ComputMethodsApplMechEng.2012;205:204-212.doi:10.1016/j.cma.2011.01.012
+34. AnciauxG,MolinariJ-F.Contactmechanicsatthenanoscale,a3Dmultiscaleapproach.IntJNumerMethodsEng.2009;79(9):1041-1067.
+doi:10.1002/nme.2590
+35. AnciauxG.Libmultiscale.https://gitlab.com/libmultiscale/libmultiscale.
+36. ShenoyVB,MillerR,TadmorEB,RodneyD,PhillipsR,OrtizM.Anadaptivefiniteelementapproachtoatomic-scalemechanics-the
+quasicontinuummethod.JMechPhysSolids.1999;47(3):611-642.doi:10.1016/S0022-5096(98)00051-9
+37. RickerN.Theformandnatureofseismicwavesandthestructureofseismograms.Geophysics.1940;5(4):348-366.doi:10.1190/1.1441816
+38. https://doi.org/10.5281/zenodo.7333269
+SUPPORTING INFORMATION
+AdditionalsupportinginformationcanbefoundonlineintheSupportingInformationsectionattheendofthisarticle.
+Howtocitethisarticle: Voisin-LeprinceM,Garcia-SuarezJ,AnciauxG,MolinariJ-F.Finiteelement
+method–discreteelementmethodbridgingcouplingforthemodelingofgouge.IntJNumerMethodsEng.
+2023;124(6):1474-1488.doi:10.1002/nme.7171
+10970207,
+2023,
+6,
+Downloaded
+from
+https://onlinelibrary.wiley.com/doi/10.1002/nme.7171
+by
+China
+University
+Of
+Geosciences
+(Hubei),
+Wiley
+Online
+Library
+on
+[09/06/2026].
+See
+the
+Terms
+and
+Conditions
+(https://onlinelibrary.wiley.com/terms-and-conditions)
+on
+Wiley
+Online
+Library
+for
+rules
+of
+use;
+OA
+articles
+are
+governed
+by
+the
+applicable
+Creative
+Commons
+License

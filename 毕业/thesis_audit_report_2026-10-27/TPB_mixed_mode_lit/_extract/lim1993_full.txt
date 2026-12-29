@@ -1,0 +1,722 @@
+
+
+===== PAGE 1 =====
+Engineering Fracnm Mechanics Vol. 44, No. 3, pp. 363-382, 1993 0013-7944/93 $6.00 + 0.00
+Printed in Great Britain. C 1993 Pergamon Press L&d.
+STRESS INTENSITY FACTORS FOR SEMI-CIRCULAR
+SPECIMENS UNDER THREE-POINT BENDING
+I. L. LIMf and 1. W. JOHNSTON
+department of Civil Engineering, Monash University, Clayton. Victoria 3i68, Australia
+S. K. &HOI
+Division of Geomechanics, Commonwealth Scientific and Industrial Research Organisation, Syndal,
+Victoria 3149, Australia
+Abstract-The semi-circular specimen under three-point bending technique is a versatile, cost-effective and
+reliable method for determining the mixed-mode (I and II) fracture toughness envelope of rocks.H owever,
+existing numerical results on the stress intensity factor variation with specimen geometry are very limited.
+This study extends previous numerical work to cover a wide range of possible specimen geometries of
+experimental interest. From this, a number of observations relevant to the practical use of this technique
+are discussed. Analytical functions are then provided as an approximation to the mode I variation of the
+stress intensity factors.
+1. INTRODUCTION
+DETERMINATION of mode I rock fracture toughness has received considerable attention in recent
+years. This has led to a better understanding of mode I fracture processes occurring during fracture
+initiation and propagation. However, there is a dearth of investigation into mixed-mode I and If
+fracture of rocks. Considering that a significant proportion of rock fracture propagates in a
+mixed-mode fashion and since this fracture mode plays an important role in many engineering
+problems of considerable commercial importance, there is a pressing need to address this problem.
+Fortunately, with the insurgence of interest into the mixed-mode fracture of concrete materials
+which has spilled over into the field of rock fracture, the research into mixed-mode rock fracture
+is now beginning to gather pace.
+An essential component for furthering the understanding of rock fracture is the availability
+of suitable expe~mental techniques for mixed-mode rock fracture toughness testing. Several
+techniques now exist [I]. In a review by Lim et al. [Z], it was proposed that only two experimental
+techniques are presently suitable. The first is the semi-circular specimen under three-point bend
+(SCB) developed by Chong and Kuruppu [3]. The second is the central cracked Brazilian disc under
+diametral compression (CCBD) advocated by Sun et af. [4]. The SCB approach is to be preferred
+as it is more cost-effective, reliable and versatile. However, the latter is more appropriate when
+fatigue precracking is a necessary requirement.
+This study will concentrate on the SCB specimen as depicted in Fig. 1. In the original work
+of Chong and Kuruppu [3] and Chong et al. [5], the variation in stress intensity factor (SIF) was
+determined numerically using the finite element method for mode I and mixed-mode loading
+respectively. However, only very limited ranges of crack lengths and spans were examined. Since
+the SCB technique has been advocated as a possible standard test method by Lim et al. [2], it is
+desirable to have available the SIF variation over a much wider range of crack lengths and spans.
+This paper seeks to address this through the use of the finite element method.
+2. COMP~ATI~N OF STRESS I~ENSIT~ FACTORS
+Prior to analysing the SCB geometry, it is useful to evaluate the accuracy of the SIF
+computation techniques employed in this study. Four techniques were examined here.
+tTo whom correspondence should be addressed at: CSIRO Division of Mineral and Process Engineering, P.O. Box 883,
+Kenmore, Queensland 4069, Australia.
+Abbreviations: CCP, centre-cracked panel; DCT, displacement correlation technique; DET, displacement extrapolation
+technique; ISE, inciined single edge crack specimen; LDET, limited displacement extrapolation technique; QPDT,
+quarter-point displacement technique; QPE, quarter-point element; SCB, semi-circular specimen under three-point bending;
+SIF, stress intensity factor; TPB, three-point bend specimen.
+EFM 44,3-C 363
+
+
+===== PAGE 2 =====
+364 1. L. LIM et al.
+a = crack length
+r = radius of specimen
+2s=supportspan
+a = crack inclination angle
+A6 = crack mouth opening displacement
+Fig. 1. Experimental set-up for a semi-circular specimen under three-point bending.
+2.1. Displacement correlation technique (DCT)
+The SIF is easily computed [6] using
+KDCT _
+I
+KD II C T__ - (1)
+where
+G = shear modulus
+K = (3 - v)/(l + v) for plane stress
+= 3-4~ for plane strain and axisymmetry
+v = Poisson’s ratio
+L, = length of quarter-point element (QPE) along crack face
+u’, u’ = local displacement along and normal to crack axis, as shown in Fig. 2.
+2.2. Quarter-point displacement technique (QPDT)
+The SIF is given [7] by
+2G
+@PDT = -
+ri+l
+2G
+K$PDT = - (2)
+Kfl
+
+
+===== PAGE 3 =====
+Stress intensity factors for semi-circular specimens 365
+Fig. 2. Nodal notation for QPE crack face.
+2.3. Displacement extrapolation technique (DET)
+This technique was first employed by Chan et al. [IS]w, ho estimated the SIF by extrapolating
+the nodal displacements along the crack face. The expression is given as
+(3)
+and
+G ~2(n !
+Kfi =- -
+V’(r*3
+k-+1 I*(
+G 2n
+Ki’=- U’(r*q
+Kfl r”i
+J( >
+where
+r*i = distance between the ith node and the crack tip.
+A “best fit” straight Iine is fitted through the nodal K*i and its intercept with the ordinate
+at r = 0 is KDET.A detailed description of obtaining a “best” fit through the use of linear regression
+can be found in Lim et al. 171.
+2.4. Limited displacement extrapolation technique (LDET)
+A variant to the DET was proposed by Lim et al. [7], whereby a restriction is applied to the
+possible combinations of K *i . Only the first three nodal K*’ values associated with an element
+immediately adjacent to the crack tip element are to be curve fitted. mathematically, it is expressed
+as
+KLDET= lim F(K*2, P3, K*4) (4)
+r-1-0
+where
+F = a “best” fitted line through K*2, K*3, IF4 and i ranges from 2 to 4.
+Only one linear regression analysis is required in this approach, thereby considerably reducing the
+computational effort relative to the DET.
+
+
+===== PAGE 4 =====
+366 1. L. LIM er al.
+3. ASSESSMENT OF SIF COMPUTATION TECHNIQUES
+Three test problems of increasing complexity were chosen to assess the four SIF computation
+techniques. The first is the centre-cracked panel (CCP) under uniform tension [9]. Second is the
+standard ASTM three-point bend (TPB) specimen [lo]. Last is the inclined single edge crack (ISE)
+2H
+H/w=1
+a/-w= 0.5
+K~=CaJiiiS
+(b)
+cx = &v = 0.5
+t p12
+1. QQ- a(1-a)(2.15 - 3.93a + 2.7a2)
+KI=: l$&(
+(1~2~)(1-a) ‘12 )
+Fig. 3(a,b)
+
+
+===== PAGE 5 =====
+Stress intensity factors for semi-circular specimens 367
+6MJE- 6Mm
+K-- 1 c - 1 KII = c2 b2 c,, c, = constants
+b”
+Fig. 3(c)
+Fig. 3. (a) Central cracked panel under uniform tension. (b) Three-point bend specimen. (c) Single inclined
+edge crack subjected to uniform bending moment.
+specimen subjected to a uniform bending moment [ll]. fixed-mode conditions apply to the ISE
+configuration. Both the CCP and TPB problems are of practical significance in fracture testing,
+whereas the ISE was chosen to provide indications of performance for more general problems,
+particularly the SCB. In all crack configurations, as depicted in Fig. 3, the finite element mesh was
+delineated into an outer and inner (shaded) mesh. The outer mesh was kept unchanged while all
+element size variations occurred within the inner mesh. The only mesh parameters modified were
+the number of element layers, the element type and their relative sizes. By so doing, the variation
+in SIF is dependent solely on changes within the inner mesh.
+The optimal shape and arrangement identified by Lim et al. [12] were employed. Eight
+equilateral triangular quarter-point elements (QPE) were arranged symmetrically in a rosette
+around the crack tip. Other additional layers of transition and/or normal elements may be placed
+symmetrically surrounding the QPE rosette. The outermost element layer within the inner mesh
+always consisted of normal elements designated as “buffer” elements. Double precision was utilised
+for all nodal coordinates and for the finite element analyses. Attention to such details was made
+to minimise all possible sources of SIF computation error. Three-point Gauss integration was
+employed for the QPE (consisting of natural isoparamet~~ triangular elements) and all other
+triangular elements. The remaining elements were isoparametric quadrilateral elements. Analyses
+were made employing both exact (3 x 3 Gauss) and reduced (2 x 2 Gauss) integration, but only
+the results for the former will be presented here for reasons of brevity. It should be noted, however,
+that essentially similar characteristics were observed between the two integration orders. The only
+notable difference was a slightly larger spread of errors evident for the analyses using reduced
+integration.
+A comprehensive investigation was carried out. However, an in-depth evaluation of the
+strengths and weaknesses of each computation technique has been reported in another publi-
+cation [7]. Hence, it will not be repeated here. For the purposes of this study, a typical set of results
+as tabulated in Table 1 should suffice. It should be noted that this particular set of analyses employs
+a smooth element size progression in the radial direction from the crack tip as well as adhering
+to the adjacent element size ratios advocated by Lim et al. [12]. The primary effect of this
+arrangement is to obtain more accurate SIF computations. It has little effect on the relative
+performances of the various techniques. In this table, the percentage error is defined as
+(5)
+
+
+===== PAGE 6 =====
+368 1. L. LIM et al.
+Table 1. Comparison between various SIF computation techniques
+No. of SIF computation technique errors I’%)
+element
+configuration &la layers QPDT DCT DET LDET
+CCP 0.05 5 - 0.07 1.30 -0.36 - 0.07
+TPB 0.05 4 -0.05 -1.81 I .37 1.37
+ISE (mode I) 0.005 4 0.08 0.34 -1.09 -0.50
+ISE (mode II) 0.005 4 -0.60 -2.40 I.01 1.24
+where
+K anal = analytical solution for the SIF
+K c,,mp= computed SIF.
+Clearly the QPDT appears to consistently provide the best results, followed by the LDET. The least
+accurate technique appears to be the DCT. The DET seems to give reasonable results although
+the authors have demonstrated in Lim et al. [12] that it can yield erratic results. The above
+observations reAect the overall conclusion reached by the authors[7] in their more extensive
+investigation. Most importantly, this study demonstrates that even though coarse meshes were
+employed, accuracies to within 2% are possible for all techniques, with the QPDT being accurate
+to well within 1%. In the rest of this study, all four techniques will be utilised. Should the computed
+SIFs for all four techniques be in good agreement, one may then be confident of the results
+obtained. Such was the case for all the analyses performed for the rest of this study.
+4. CONVERGENCE STUDIES
+A numerical convergence study was performed for the SCB test technique with the normalised
+crack length a/r = 0.5, the normalised span s/r = 0.8 and the crack inclination angle a = 0”. Four
+mesh densities were examined, as depicted in Fig. 4. As in the preceding section, an outer mesh
+and an inner mesh (shaded) were defined whereby for a given mesh density, the outer mesh
+remained unchanged while all mesh variations occurred within the inner mesh. For each mesh
+density, the number of element layers within the inner mesh was progressively increased from two
+to six. The first layer always consisted of the QPEs surrounded by up to five layers of transition
+elements. At all times, a smooth progression in element size from the crack tip element was observed
+as well as Lim et al.‘s [ 12] recommendations on element size ratios of adjacent layers radiating from
+the crack tip. The analyses were performed with exact integration and plane strain conditions were
+assumed. The SIFs computed by all four techniques were in excellent agreement with one another.
+With six element layers in the inner mesh, the SIF difference between the various techniques was
+less than 1%. Consequently, for the sake of brevity, only the QPDT results were chosen to be
+presented here as it appears to be more accurate than the other techniques.
+The results of the analyses are given in Fig. 5 in terms of the mode I normalised stress intensity
+factor Y,, which is defined as
+where
+k; = mode I stress intensity factor
+t = specimen thickness
+P = applied load.
+As the QPE size is reduced, Y, tends to converge almost linearly except for a slight dip for very
+small QPEs. As the mesh density increases, the dip disappears. It is worth noting that the difference
+in YEb etween different mesh densities becomes very small with increasing mesh density, as is
+
+
+===== PAGE 7 =====
+Stress intensity factors for semi-circular specimens 369
+Fig. 4, SCB fini te element meshes. {a] Coarse mesh. (b) tedium mesh. (c) Fine mesh. jd) Very fine me&.
+brought out more clearly in Fig. 6 for &/a = 0.0175. The difference in Y, between the fine and
+very fine mesh is less than 0.2%. Hence with this mesh density, the computed Y, appears to be
+converging very close to its final value+ It may be assumed that Y1w ould be computed to well within
+1% accuracy for the very fine mesh, Consequently, very fine meshes were employed for the
+remaining study.
+
+
+===== PAGE 8 =====
+370 1. L. LIM et al.
+6.60 t
+a
+Fig. 5. Variation of normalised stress intensity factor Y, for different mesh densities and QPE sizes.
+5. COMPARISON WITH EXISTING RESULTS
+Figure 7 depicts the numerical results obtained for the mode I loading with s/r = 0.5,0 .61,
+0.67 and 0.8. The results of Chong and Kuruppu [13] for s/r = 0.8 were found to be in excellent
+agreement. It should be noted that finer element meshes were employed in this study compared
+to Chong and Kuruppu’s [I 31, especially around the crack tip region. Consequently, a better
+accuracy (within 1% as noted above) is expected than with their analyses, where an accuracy within
+approximately 2% was estimated by Kuruppu [14].
+r
+6.60
+11
+.$- 6.55
+t
+ii
+I l I ,
+6.40 ’
+0 IOM! 2ooa 3coO 4cOo &o
+Degree6 of freedom
+Fig. 6. Convergence in Y, with increasing mesh density for &/a = 0.0175.
+
+
+===== PAGE 9 =====
+Stress intensity factors for semi-circular specimens 371
+I, 16
+>-- 16
+b
+z
+$ 14
+Strain Energy
+Elliptical Displacement Theory
+s/r = 0. 6
+s/r = 0. 67
+s/r = 0. 61
+s/r = 0. 5
+0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.6 0.9
+a
+T
+Fig. 7. Computed normalised mode I stress intensity factor Y, for a = 0
+A similar comparison was made for the mixed-mode loading with a/r = 0.5 and s/r = 0.67.
+Figure 8 shows definite differences between the present results and those of Chong and
+Kuruppu [15], although similar trends are discernible. As an additional check, a finite element run
+was performed on a commercial general-purpose finite element package, ABAQUS. The same mesh
+was employed but using only single precision. Its result appears to support the present results.
+Additional runs were not made with ABAQUS due to the limited access available to the authors.
+In addition the single run was felt to adequately affirm the present results. It should be noted that
+the analyses of Chong and Kuruppu [I 51 employed the conic-section displacement method of Woo
+6
+-1
+0 IO 20 30 40 50 60 70 60
+a (degree)
+Fig. 8. Comparison of computed normalised mixed-mode stress intensity factor Y for a,‘r = 0.5 and
+s/r = 0.67.
+
+
+===== PAGE 10 =====
+372 I. L. LIM ef al.
+Table 2. Normal&d mode I stress intensity factor for the SCB technique for s/r = 0.5 and 0.61
+air
+.~ ~__
+sir (:I 0.1 0.2 0.3 0.4 0.5 0.61 0.67 0.8
+0.5 0 2.7600 2.5140 2.5730 2.9180 3.6030 5.0060 6.3150 12.9300
+10 3.2370 4.3180 5.2760 9.9210
+15 2.6310 2.3310 2.2710 2.4300 2.8180 3.6010 4.2960 7.6160
+20 2.2940 2.7580 3.1800 8.4400
+30 2.2750 1.8730 1.5440 1.3100 1.1670 1.0810 1.0570 1.1070
+45 1.7720 1.3380 0.7805 0.1541 - 0.4506 - 1.1800 - 1.7410 - 4.4040
+60 1.2080 0.8856 0.3195 -0.6333 - 1.7670 - 3.0020 -3.9310 -8.6190
+70 -2.6480 -4.3190 -5.3150 - 10.6300
+75 0.6422 0.5131 0.2486 -0.6385 - 3.2490 - 5.4460 - 6.4540 - 11.6300
+0.61 0 3.4360 3.2610 3.3940 3.8340 4.6700 6.3790 7.9800 16.0900
+10 4.3050 5.6910 6.9360 13.0800
+15 3.2750 3.0550 3.0810 3.3430 3.8840 4.9750 5.9610 10.7700
+20 - 3.3560 4.1250 4.8350 8.4400
+30 2.8300 2.5220 2.3210 2.2200 2.2390 2.4560 2.7220 4.2610
+45 2.1950 1.8580 I .4880 1.0820 0.6692 0.2200 -0.0661 - 1.2520
+60 1.4800 1.2240 0.8729 0.3562 -0.3932 - 1.4460 -2.1820 - 5.4710
+70 - -0.6658 -2.3050 - 3.3300 - 7.4660
+75 0.7746 0.6633 0.4977 0.2044 -0.5995 -2.7810 -4.0720 -8.3650
+and Kuruppu [16] to compute the SIF. It is possible that this technique could be sensitive to the
+mode of loading [14]. Consequently, it was assumed that the present results were more reliable.
+6. MIXED-MODE STRESS INTENSITY FACTORS
+A total of 240 different geometries were analysed to cover a wide range of SCB geometries
+and the normalised stress intensity factor (Y) results are tabulated in Tables 2-5. In all the analyses,
+the Y values computed by the four SIF computation techniques differed by less than 1%. Therefore,
+as before, only the QPDT results are reported. Calculations were undertaken at 15” intervals of
+c1f or all geometries. In addition, for a/r = 0.5-4.8, analyses were performed at crack inclination
+angles of lo”, 20” and 70” in order to more clearly define the variations in Y.
+Graphical representations of the normalised mode I and II SIF variations are depicted in
+Figs 9 and 10 for s/r = 0.5, while Figs 11 and 12 are for s/r = 0.8. In each of these figures, the
+results are presented in two forms, as 2-D and 3-D graphs. The 2-D graphs indicate the actual
+magnitudes of SIF variations along isolines of a/r. As for the 3-D graphs, they are intended to
+Table 3. Norrnalised mode I stress intensity factor for the SCB technique for s/r = 0.67 and 0.8
+air
+c ir A n-1 0.2 0.3 0.4 0.5 0.61 0.67 0.8
+0.67 0 3.8210 3.6720 3.8410 4.3340 5.2450 7.1300 8.8890 17.8100
+10 4.8870 6.4420 7.8420 14.8000
+15 3.6430 3.4500 3.5180 3.8380 4.4650 5.7250 6.8700 12.4900
+20 - - 3.9330 4.8710 5.7390 10.1500
+30 3.1480 2.8720 2.7260 2.6980 2.8140 3.2050 3.6310 5.9830
+45 2.4390 2.1330 1.8300 1.5260 1.2380 0.9722 0.8452 0.4688
+60 1.6390 1.4040 1.1110 0.7280 0.1886 -0.6342 - 1.2270 -3.7490
+70 - - 0.0666 - 1.2610 -2.1920 - 5.7280
+75 0.8543 0.7488 0.6041 0.3954 -0.0387 - 1.4020 -2.6410 -6.5760
+0.8 0 4.7020 4.5870 4.8230 5.8230 6.5200 8.7570 10.8600 21.5400
+10 - - 6.1530 8.0690 9.8070 18.5300
+15 4.4850 4.3320 4.4760 4.9130 5.7260 7.3510 8.8410 16.2200
+20 - - 5.1840 6.4890 7.6980 13.8500
+30 3.8790 3.6530 3.6050 3.7240 4.0520 4.8260 5.6000 9.7140
+45 3.0050 2.7510 2.5600 2.4390 2.4130 2.5740 2.8080 4.2020
+60 2.0140 1.8160 1.6130 1.4150 1.2090 0.9342 0.7402 -0.0109
+70 - - 0.7284 0.3287 - 0.0706 - 1.9260
+75 1.0430 0.9519 0.8417 0.7210 0.5656 0.2098 - 0.2266 -2.5870
+
+
+===== PAGE 11 =====
+Stress intensity factors for semi-circular specimens 373
+Table 4. Normalised mode II stress intensity factor for the SCB technique for s/r =O.S and 0.61
+air
+~_ .^_ __.-.._ .. _~_.__
+u
+sir (“I 0.1 0.2 0.3 - 0.4 0.5 0.61 0.67 0.8
+0.5 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 o.oooo o.oooo
+10 - - 0.7211 0.9838 1.1800 1.8780
+15 0.4233 0.4524 0.5779 0.7619 0.9862 1.2960 1.4970 2.0470
+20 - - 1.1660 1.4510 1.6200 2.0130
+30 0.7409 0.7325 0.8652 1.0810 1.3070 I.5210 1.6200 1.8800
+45 0.8883 0.7829 0.7897 0.9267 1.1170 1.2730 1.3350 1.5210
+60 0.8427 0.6718 0.4982 0.4699 0.7350 1.0140 I .0690 1.1180
+70 - - 0.4956 I .2290 1.3300 1.0740
+15 0.6015 0.4821 0.2775 -0.0728 0.4058 I .7880 2.0100 1.5360
+0.61 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+IO - - - 0.7321 0.9871 1.1790 1.8790
+15 0.523 1 0.5396 0.6369 0.7937 1.0010 1.3030 1.5020 2.0500
+20 - 1.1810 1.4530 1.6170 2.0130
+30 0.9174 0.8977 0.9843 1.1410 1.3250 I .5230 1.6210 1.8820
+45 1.1000 1.0020 0.9743 1.0120 1.1040 1.2310 1.3010 1.5140
+60 1.0370 0.8925 0.7463 0.6184 0.5991 0.7568 0.8651 t .06?0
+70 - - 0.1937 0.4462 0.7038 0.8890
+1.5 0.7296 0.6215 0.4898 0.2856 0.0102 0.3323 0.8383 1.1060
+provide an overaIl visual appreciation of the SIF variation. The latter graphs were generated with
+a surface plotting routine which forms a surface grid from given data points through the use of
+various inte~olation functions. However, the routine is unable to guarantee a totally smooth fitted
+surface, which may lead to some tiny kinks on the surface plot, as is evident in Figs 9-12. It should
+also be noted that the axes for the mode II surface plots were rotated from those for the mode
+I plots. This was done to avoid certain parts of the surface from being obstructed from view. Note
+also that the shaded regions of the surface plots represent regions of negative K, . In these regions
+the crack faces experience a closing rather than opening mode. However, the interactions of the
+crack faces, when this occurs, were not modelled in this study.
+A number of observations are pertinent from Figs 9 and I 1. The regions of negative K1 shrink
+signi~cantly in size from s/v = 0.5 to 0.8. It follows that the mode II component becomes more
+dominant with decreasing span length. It is also observed that this mode increasingly dominates
+as the crack angle and length are increased.
+It was noted by Whittaker et al. [l] that to obtain pure mode II, the specimen preparation
+becomes extremely difficult as it is easily damaged. Presumably they employed the earlier numerical
+Table 5. Normalised mode II stress intensity factor for the SCB technique for s/r ~0.67 and 0.8
+sir (“I 0.1 0.2 0.3 0.4 0.5 0.61 0.67 0.8
+0.67 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+10 - --- - - 0.7424 0.9911 1.1800 1.8800
+15 0.5797 0.5906 0.6766 0.8201 1.0160 1.3110 1.5070 2.0520
+20 - I .2000 I .4590 1.6200 2.0090
+30 1.0180 0.9924 1.0630 1.1960 t .3570 1.5370 1.6290 1.8850
+45 1.2210 1.1230 1.0890 1.1010 1.1530 1.2450 1.3060 1.5150
+60 1.1490 1.0110 0.8773 0.1493 0.6721 0.7268 0.8111 1.0420
+70 - 0.3225 0.2964 0.4543 0.7754
+75 0.8055 0.7078 0.5855 0.4242 0.1934 0.057 1 0.3106 0.8524
+0.8 0 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+10 - - - 0.7678 1.0010 1.1830 1.8820
+15 0.7077 0.7037 0.7667 0.8330 1.0540 1.3300 1.5180 2.0560
+20 - - - 1.2490 1.4780 I .6270 2.0000
+30 1.2450 I .2020 1.2430 1.3320 I .4450 1.5820 1.6560 1.8910
+45 1.4970 1.3920 1.3450 1.3250 1.3180 1.3360 1.3620 1.5270
+60 I .4090 I .2760 1.1590 I .0470 0.9456 0.8845 0.8915 I .0430
+70 - - - 0.6714 0.5229 0.4798 0.6208
+75 0.9839 0.8936 0.7926 0.6810 0.5486 0.3611 0.2619 0.3798
+
+
+===== PAGE 12 =====
+I. L. LIM et al.
+(a) fs
+-1JI
+I ’ ’ I ’ ’ I ’ ’ ’ ’ ’ I ’ ’
+0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75
+CL (degrees)
+(b)
+a
+*
+Fig. 9. Variation of normakd mode I stress intensity factor Y, for s/r = 0.5. (a) 2-D graph. (b) 3-D
+graph.
+results of Chong and Kuruppu [ 151,w hereby to obtain pure mode II, a large crack inclination angle
+of 63” would have to be utilised. This large angle was the only option as Chong and Kuruppu [15]
+provided numerical results only for s/v = 0.67 with a/r = 0.5. This leaves a thin wedge of material
+beneath the crack (see Fig. 13) which is susceptible to damage. However, with the results of the
+present analysis, pure mode II can be obtained for a = 40” with a/r = 0.5 and s/r = 0.5. The
+considerably larger wedge of material would render the specimen more resistant towards being
+damaged.
+Another observation is that the rate of Y, variation increases as the crack length increases.
+Consequently, any slight change in crack length causes a significant change in Y,. As for the Y,,
+variation, its behaviour is more complicated. In general, however, for shorter crack Iengths, its rate
+of variation is less pronounced than for ionger crack fengths. This is evidenced by the increased
+curvatures in the surface plots for the longer crack lengths as seen, for example, in Fig. 11b . In
+
+
+===== PAGE 13 =====
+Stress intensity factors for semi-circular specimens 315
+I IllI II I I I I I II
+0 5 10 15 20 25 30 35 40 45 50 55 60 66 70 75
+a (degrees)
+Fig. 10. Variation of normalised mode II stress intensity factor Y,, for s/r = 0.5. (a) 2-D graph. (b) 3-D
+graph.
+practice, where a given ratio of mixed-mode conditions may be desired, the use of shorter crack
+lengths would provide more reliable results. This is because any errors in set-up or measurement
+of the specimen dimensions would not introduce as large an error in calculation of the SIF as when
+longer crack lengths are utilised.
+Lastly, a distinct kink is observed in the 3-D graph of Fig. lob near a/r = 0.4 at large crack
+inclination angles. A kink is also observed, to a lesser degree, in Fig. 9b at the same proximity.
+The kink in Fig. lob appears to be more prominent than the one in Fig. 9b due to the difference
+in scale of the Y-axis. These kinks led to an increase in the mode I surface plot elevation in the
+surrounding region while causing a decrease in the mode II surface plot elevation. These may be
+attributed to the proximity of the supports to the crack tip. With s/r = 0.5, and at large crack
+inclination angles, the crack tip would be close to the supports for a/r x 0.5. With s/r = 0.8, there
+do not appear to be any obvious kinks as is evidenced in Figs 1 lb and 12b. The reason for this
+is simple. At high crack inclination angles, a crack of length a/r cz 0.8 would be located closest to
+the supports. However, the interaction for this geometry would be considerably less than that for
+s/r = 0.5. This is because the distance between the crack tip and the nearest support may be
+expressed by 2s sin(45 - 1x/2), assuming a = s. Hence when a = s = 0.5r, the distance between the
+
+
+===== PAGE 14 =====
+I. L. LIM et al.
+r--7
+s/r = 0.0
+- a/re 0.8
+/ ,,,-- a/r = 0.7
+I I I I I I I II Ill II I i]
+0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75
+a (degrees)
+Fig. 11. Variation of normalised mode I stress intensity factor Y, for s/r = 0.8. (a) 2-D graph. (b) 3-D
+graph.
+crack tip and the supports is 0.5/0.X times nearer to each other than a = 2 = 0.G. As it seems that
+proximity to the supports affects the SIF variation, additional care must be taken when the crack
+inclination angle is large, especially when s/r is smaller; in those regions, the rate of SIF variation
+is locally higher, and thus more susceptible to errors.
+7. FITTING OF ANALYTICAL FUNCTIONS
+7.1. Pure mode I
+Deviations from the span lengths given in Tables 2-5 could well occur in practice. For example,
+instead of using s/r = 0.67, one may prefer to employ 0.7 or 0.65. Hence, an understanding of the
+effect which such deviations have on Y, would be useful. Singh and Sun [ 171 implicitly assumed
+that a direct linearly proportional reIationship exists between Y, and the span length s for pure
+
+
+===== PAGE 15 =====
+Stress intensity factors for semi-circular specimens 377
+(Cl) 3
+2
+=z
+Y 0 1
+li 0
+II
+y
+0
+-1
+0 5 10 15 20 25 30 35 40 45 50 55 60 65 70 75
+a Ww=)
+(b)
+Fig. 12. Variation of normalised mode II stress intensity factor Y,, for s/r = 0.8. (a) 2-D graph. (b) 3-D
+graph.
+mode I. In Fig. 4 of their paper, they employed a dimensionless SIF defined (with nomenclature
+more in keeping with this paper) as
+(7)
+where Y; is a function only of a/r. Rearranging this, and dividing throughout by the constant &‘,
+leads to
+_-
+(8)
+; - c$7co)
+where all variables are as defined previously. Now, as Y, is equal to the right hand side of eq. (8),
+it implies that
+(s >.
+r,=r;
+J;t
+
+
+===== PAGE 16 =====
+378 I. L. LIM et ul.
+thin wed@ suscaptible
+to damage
+Fig. 13. Thin wedge of material associated with a large crack inclination angle.
+In other words, Y, was assumed to be directly proportiona to s. However, is this asumption
+appropriate? For instance, for a given normalised crack length of a/r = 0.4 and s/r = 0.8, the
+associated Y, is found to be 5.823 from Table 3. According to eq. (9), when s/r is reduced to 0.5,
+Y, would be reduced by OSjO.8 times to 3.639. However, Table 2 clearly shows that Yi = 2.918,
+Hence, it would appear that the assumption made implicitly by Singh and Sun [17] is incorrect.
+In Fig. 14a, the variation of Y, for pure mode I (a = 0’) is clearly shown to be linear with
+respect to s/r for each crack length. However, the gradients of the lines vary as a function of the
+crack lengths. A more appropriate relationship may be expressed as
+KI
+- a = ,J (xa) Y%JN + “oB r ’ 05 . <% ’ 0 r 8 ’ . (10)
+8
+b
+* 10 -
+u
+t3 ___._-....t..
+____A- BJrs~*fJ__._.. ....-. -
+‘- ----
+g .__------::_:_-,-_,_ __,_.. _. . .__ .....‘.... -. -
+8irsO.5
+_ _ aJ=O& c
+., . . . . . .7
+a/r=o. 1
+0 I I
+0.5 0.6 0.7 0.8
+S
+r
+Fig. 14(a)
+
+
+===== PAGE 17 =====
+Stress intensity factors for semi-circular specimens 379
+0.6 0.7
+S
+T
+(cl
+I
+a= 45O
+elffO.0
+--_-_____ _____-_-------
+0.5 0.6 0.7 0.8
+s
+r
+Fig. 14(b,c)
+
+
+===== PAGE 18 =====
+380 I. L. LIM et al.
+5.0 ,
+(d)
+a/r=O.l 4rao.2 e/r =,O. 3
+\ \
+/
+,
+/
+/
+/ /
+air=o.a
+I
+-15.o
+0.5 0.6 0.7 0.8
+S
+r
+2.0
+‘\\(e)
+\
+\
+\ \ \ a= 75O
+\ \ i
+‘i, \\
+= 1.5 ‘.\ \,
+> ‘. .
+,\
++
+8
+‘\X
+, \wr
+g \ \ q2@
+.g 1.0 \ \ \ \ \ \ \ ..
+\ .
+‘. , .&so.\ ..,~_ _,~,.._..............‘.. _‘.
+.c- ‘. I __--
+‘. ,_,__!c_\. ,._.. . -.&;;‘O.
+_..:.;-.’ ___-g&&~:-_ - *
+z f 0.5 -r_l------ __-” : ;_ ‘. - _ _ . __A . ; -- /k- .
+,A-
+‘;;*/ ‘\. #&so.5 . ‘ . . :
+.P- . ’ ‘,.._ --____--7.t a “_-
+.. . Gg, _,_.....,..
+-..._.. .. ____._. ._’ _...
+2
+‘4
+P O e/r = 0.61
+-0.5
+0.5 0.6 0.7 0.6
+S
+T
+Fig. 14(d,e)
+Fig. 14. (a) Normalised mode I stress intensity factor variation for a = 0”. (b) Normalised mode I stress
+intensity factor variation for a = 45”. (c) Normalised mode II stress intensity factor variation for a = 45”.
+(d) Normal&d mode I stress intensity factor variation for a = 75”. (e) Norma&d mode II stress intensity
+factor variation for a = 75”.
+
+
+===== PAGE 19 =====
+Stress intensity factors for semi-circular specimens 381
+where
+s,/r = actual span ratio employed
+so/r = the nearest span ratio analysed in this paper to s,/r, i.e. so/r = 0.5,0.61,0.67 or 0.8
+As,,/r = deviation from so/r, i.e. (s, - x,)/r
+Yii%/,) = normalized stress intensity at a given span ratio so/r (as taken from Tables 2-5)
+B = 6.55676 + 16.64035(a/r)2.s + 27.97042(a/r)6.s + 215.0839(a/r)‘6, 0.03 < a/r < 0.8.
+An illustration of the use of this approximation may be obtained by considering a test specimen
+with a span ratio of 0.7 and a crack length ratio of 0.61. The nearest so/r would be 0.67 and this
+would given the appropriate value of Yi(,,,) (i.e. Y,ja.67j)f rom Table 3. Accordingly, the deviation
+AsO/r would be 0.03. For a/r = 0.61, B could be calculated as 12.597. Then by substituting
+Y, j0.67=j 7.130, As& = 0.03 and B - 12.597 into eq. (lo), Y, will be given as 7.508. An inspection
+of Table 3 and Fig. 7 shows this to be a reasonable approximation.
+It may also be useful to have available analytical expressions for the term Yi+O1g,ti ven in eq.
+(10). With this in mind, regression analyses were performed to fit analytical functions to Y,(,,,).
+A function of the form
+Y, ,,,,,=C,+C*(~)+C~exp(C~(4)) (11)
+was used, where Ci are constants. This resulted in the following analytical functions for the various
+span lengths:
+Y ,jO.s=l 4.782 - 1.219( ;-) + 0.063 exp ( 7.045 (;-) ) for: =0.8
+Yr (@67=) 3.638 - 0.139 (“I) + 0.039 exp ( 7.387 (“y) ) forT=0.67
+Y1 (0.61=1 3.286 - 0.432 (“;) + 0.039 exp ( 7.282 (~-) ) for:=0.61
+Y,{,.,)= 2.959 - 2.716 (“;) + 0.076 exp ( 6.305 (“r) ) for: =0.5
+within the range 0.03 < a < 0.8.
+An approximate analytical function may be obtained for Y, (s,,r)b y combining eqs ( 10) and ( 12).
+for example
+4
+-=
+Y,io.8+1 $3 for 3 = 0.8, (13)
+~OJ(~a) r
+where I;(,,) is as defined in eq. (12). In this instance, should the Y, for a span ratio of 0.75 be desired,
+then s,lr = 0.75 and As,,% = -0.05 should be used.
+With regard to mixed-mode conditions, with increasing crack angle ~1,t he relationship tends
+to become increasingly non-linear, as is shown by some typical results in Fig. 14be. For crack
+lengths shorter than a/r = 0.3, the relationship appears to remain basically linear while the greatest
+non-linearity occurs between a/r = 0.4 and 0.67. Consequently, extra precautions must be taken
+to carefully interpolate the calculated SIF within these regions should deviations from the given
+span lengths occur. Attempts to fit analytical functions to these curves were found to require
+substantially more involved equations. This level of complexity would Iargely negate the benefits
+of describing these curves with analytical functions. Consequently, it was decided not to fit any
+analytical functions for the mixed-mode conditions.
+
+
+===== PAGE 20 =====
+382 I. L. LIM et al.
+8. CONCLUSIONS
+The stress intensity factors for semi-circular specimens under three-point bending (SCB)
+technique were computed for a wide range of geometries to include the range of specimen
+geometries likely to be of experimental interest. It was observed that mode II loading becomes
+increasingly dominant as the support span length is reduced, or when the crack angle and length
+are increased. Whenever possible, shorter crack lengths are preferred for fracture testing as the
+stress intensity factor is not as sensitive to any variations in specimen geometry. The analyses
+demonstrated that the SCB technique enables the entire range of mixed-mode I and II to be applied.
+Acknowledgements-This paper forms part of the first author’s Ph.D. thesis under the supervision of the other authors.
+This study was supported by an Australian Research Council Small Grants Scheme.
+REFERENCES
+[I] B. N. Whittaker, R. N. Singh and G. X. Sun, Rock Fracture Mechanics-Concepts, Relationships and Applications.
+Elsevier, Amsterdam (in press).
+[2] I. L. Lim, I. W. Johnston and S. K. Choi, In search of a mixed-mode fracture toughness testing method for rocks.
+Submitted to Int. J. Rock Mech. Min. Sci. Geomech. Abstr. (1992).
+[3] K. P. Chong and M. D. Kuruppu, New specimen for fracture toughness determination for rock and other materials.
+Int. J. Fracture 26, R59-R62 (1984).
+[4] G. X. Sun, B. N. Whittaker and R. N. Singh, Use of the Brazilian disk test for determining the mixed-mode I-II fracture
+toughness envelope of rock. Proc. Int. Conf. on Mechanics of Jointed and Faulted Rocks, Austria, pp. 447454 (1990).
+[5] K. P. Chong, M. D. Kuruppu and J. S. Kuszmaul, Fracture toughness determination of rocks with core-based
+specimens. SEMIRILEM Ini. Conf on Fracture of Concrete and Rocks, Texas (Edited by S. P. Shah and S. E. Swartz),
+pp. 13-25 (1987).
+[6] N. A. B. Yehia and M. S. Shephard, On the effect of quarter-point element size on fracture criteria. Inf. J. numer.
+Meth. Engng 21, 191 l-1924 (1985).
+[7] I. L. Lim, I. W. Johnston and S. K. Choi, A comparison between various displacement-based stress intensity factor
+computation techniques. Int. J. Fracture (in press) (1992).
+[8] S. K. Chan, I. S. Tuba and W. K. Wilson, On the finite element method in linear fracture mechanics. Engng Fracfure
+Mech. 2, 1-17 (1970).
+[91 M. Isida, Effect of width and length on SIF of internally cracked plates under various boundary conditions. Int.
+J. Fracture 7, 301-306 (1971).
+[lOI I. E. Srawley, Wide range stress intensity factor expressions for ASTM E399 standard fracture toughness specimens.
+Int. J. Fracture 12, 475476 (1976).
+1111 W. K. Wilson, Research Report 69-lE7-FMECH-RI, Westinghouse Research Laboratories, Pittsburgh, PA (1969).
+El21 I. L. Lim, I. W. Johnston and S. K. Choi, Application of singular quadratic distorted isoparametric elements in linear
+fracture mechanics. Submitted to Int. J. numer. Mesh. Engng (1991).
+1131 K. P. Chong and M. D. Kuruppu, New method to determine the fracture toughness of rocks and oil shale. SME-AIME
+Fall Meeting, Colorado 278, 1853-1857 (1984).
+1141 M. D. Kuruppu, Private communications (1990 and 1991).
+1151 K. P. Chong and M. D. Kuruppu, A new specimen for mixed-mode fracture investigation of geomaterials. Engng
+Fracture Mech. 30, 701-712 (1988).
+I161 C. W. Woo and M. D. Kuruppu, Use of finite element method for determining stress intensity factor with a
+conic-section simulation model of crack surface. Inr. J. Fracture 20, 163-178 (1982).
+P71 R. N. Singh and G. X. Sun, A numerical and experimental investigation for determining fracture toughness of Welsh
+limestone. Mining Sci. Technol. 10, 61-70 (1990).
+(Received 19 March 1992)

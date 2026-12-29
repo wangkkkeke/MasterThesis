@@ -1,0 +1,1 @@
+﻿root_count	2	dir_count	4329	file_approx_via_ext	152	total_bytes	149065966665	elapsed_sec	43.7

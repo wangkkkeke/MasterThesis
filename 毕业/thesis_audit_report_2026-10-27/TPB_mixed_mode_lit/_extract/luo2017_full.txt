@@ -1,0 +1,1161 @@
+
+
+===== PAGE 1 =====
+RockMechRockEng
+DOI10.1007/s00603-017-1227-x
+ORIGINAL PAPER
+Fracture Behavior Investigation of a Typical Sandstone Under
+Mixed-Mode I/II Loading Using the Notched Deep Beam Bending
+Method
+Y. Luo1 • L. Ren1 • L. Z. Xie1,2 • T. Ai1 • B. He2
+Received:4July2016/Accepted:18April2017
+(cid:2)Springer-VerlagWien2017
+Abstract The brittle fracture behavior of rocks under theoretically estimated based on the MTS and GMTS cri-
+mixed-mode loading is important in rock engineering. teria. The critical radius of MCZ in the crack propagation
+First, a new configuration called the notched deep beam direction was not a constant for all mixed-mode loading
+(NDB) specimen was introduced for the fracture testing of conditions regardless of whether the T-stress was consid-
+rockmaterialsundermixed-modeI/IIloading,andaseries ered. This result suggests that the size of the core region
+of finite element analyses were performed to calibrate the used to predict the crack initiation direction and fracture
+dimensionlessfractureparameters(i.e.,Y,Y andT(cid:2)).The strength based on the GMTS criterion should be chosen
+I II
+results showed that an NDB specimen subjected to three- more carefully.
+pointbendingisabletogeneratepuremodeIloading,pure
+modeIIloading, andanymixed-modeloadinginbetween. Keywords Mixed-mode loading (cid:3) Notched deep beam
+Then, several NDB specimens made of sandstone were specimen (cid:3) Fracture strength (cid:3) Fracture surface (cid:3) Micro-
+used to investigate the brittle fracture behavior of rock crack zone
+undermixed-modeI/IIloading.Thefracturesurfaceswere
+theoretically described using a statistical method, and the List of symbols
+results indicated that all the fracture surfaces generated a Crack length
+under different mixed-mode loading were statistically B Thickness of an NDB specimen
+identical; to some extent, these results experimentally C =1/(2p)forthePScase, = 2/pfortheMS
+showedthatonlytensilefractureoccursundermixed-mode case
+I/II loading. The obtained fracture strengths were then d Half-distance between the two bottom
+analyzed using several brittle fracture criteria. The empir- supports for an NDB specimen
+ical criterion, maximum energy release rate criterion, E Young’s modulus of elasticity
+generalized maximum tangential stress (GMTS) criterion, f , f Parameters related to the scale of the
+1 2
+and improved R-criterion accurately predicted the fracture micro-crack zone
+strength envelope of the sandstone. Finally, based on the G Energy release rate
+concepts of point stress and mean stress, the micro-crack G Critical energy release rate
+c
+zones (MCZs) under different mixed-mode loading were h , h , h , h Heights corresponding to the four vertexes
+1 2 3 4
+of a grid cell on the surface
+K Mode I stress intensity factor
+I
+& L.Ren K Mode I fracture toughness
+Ic
+renli-scu@hotmail.com K Mode II stress intensity factor
+II
+K Mode II fracture toughness
+1 MOEKeyLaboratoryofDeepUndergroundScienceand IIc
+L Length of an NDB specimen
+Engineering,SchoolofArchitectureandEnvironment,
+SichuanUniversity,Chengdu610065,China P Applied load in an NDB three-point
+2 InstituteofNewEnergyandLow-CarbonTechnology, bending test
+SichuanUniversity,Chengdu610065,China
+123
+
+
+===== PAGE 2 =====
+Y.Luoetal.
+P Peak load in an NDB three-point bending wellbore to align with the preferred direction for fracture
+cr
+test growthrelativetothefar-fieldstresses(Zhangetal.2011).
+r, # Polar coordinates at the crack tip However, several important issues regarding rock fractur-
+r Critical radius of the core region in the ing under mixed-mode loading have yet to be addressed.
+0
+crack propagation direction Addressing these issues will allow significant progress to
+r Radius of the core region beachievedinunderstandingthefracturemechanismunder
+c
+R Fracture toughness ratio mixed-mode loading and can improve the application of
+II,I
+r Elastic–plastic boundary radius rock fracture mechanics in rock engineering.
+p
+r Critical elastic–plastic boundary radius The tensile strength of brittle rocks is generally much
+pc
+S Strain energy density factor smallerthantheircompressivestrengthandshearstrength.
+S Critical strain energy density factor Consequently, fracture toughness tests are usually sub-
+c
+T Nonsingular stress term jected to compressive loads in which tensile stresses are
+T(cid:2) Nondimensional nonsingular stress term induced (Chong and Kuruppu 1984). Currently, several
+W Width of an NDB specimen specimen configurations are frequently used for mixed-
+Y Nondimensional mode I stress intensity mode fracture toughness tests, including the cracked
+I
+factor chevron-notched Brazilian disk (CCNBD) specimen (Dai
+Y Nondimensional mode II stress intensity et al. 2014; Fowell 1995; Sheity et al. 1985), the centrally
+II
+factor cracked circular disk (CCCD, also known as CSTBD)
+a Crack inclination angle for an NDB specimen(Atkinsonetal.1982;AwajiandSato1978),the
+specimen semicircular bend (SCB) specimen containing an edge
+b, b Empirical parameters of the empirical crack (Chong and Kuruppu 1984; Dai et al. 2010; Funatsu
+I II
+criterion etal.2014;Limetal.1994;Renetal.2014),thechevron-
+d Scale of each grid cell notched semicircular bend (CNSCB) specimen (Kuruppu
+g, g Parameters of the loading mode mixity 1997),thecrackedstraightthroughflattenedBraziliandisk
+I II
+j = 3 - 4m for the plane strain (CSTFBD) specimen (Wang et al. 2011), and the recently
+case, = (3 - m)/(1 ? m) for the plane proposed edge cracked triangular (ECT) specimen sub-
+stress case jected to three-point bending (Aliha et al. 2013). Among
+m Poisson’s ratio these specimens, the International Society for Rock
+l Shear modulus Mechanics (ISRM) has recommended the CCNBD and
+n =2(1 - 2m(cid:2) )/3;m(cid:2) = mfortheplanestrain SCB specimens as the standard configurations for testing
+case, m(cid:2) = 0 for the plane stress case the mode I fracture toughness of rocks. Notably, all the
+r , r , r Stress components in polar coordinates specimens mentioned above have simple configurations
+rr ## r#
+r Tensile strength of a given material and loading setups, require inexpensive preparation, and
+t
+r , r , r StresscomponentsinCartesiancoordinates offer the ability to introduce all possible combinations of
+xx yy xy
+r Critical tangential stress mode I and II loading. Because disk-type specimens are
+##c
+typicallymachinedfromarockcore,somedifficultiesmay
+arise when preparing circular or disk samples with very
+1 Introduction large size (Aliha et al. 2013). Unlike circular disk-type
+specimens, ECT samples of any desired size can be easily
+Fractures are very common in various rock engineering obtained via simple cutting from rock blocks (Aliha et al.
+applications, including coal mining, blasting, tunnel exca- 2013). This paper proposes a novel configuration, namely
+vation, and hydraulic fracturing in unconventional gas the notched deep beam (NDB) specimen, for testing the
+exploitation (Chang etal.2002).Forinstance,coalmining mixed-mode fracture toughness of rock materials.
+canredistributelocalstressesinthesurroundingrockmass, Numerical analyses demonstrate that the NDB specimen
+whichultimatelyleadstomining-inducedfractures(Zhang can be used to test the mixed-mode fracture toughness of
+et al. 2013, 2015). Due to the complex in situ stresses and rocksunderafullrangeofmodemixities,frompuremode
+arbitrary orientations of rock fractures, both pre-existing ItopuremodeII.SimilartotheSCBandECTspecimens,
+and newly generated fractures are usually subjected to the NBD specimen achieves this range through different
+mixed-mode loading rather than pure mode loading. For combinations of the crack inclination angle a, the crack
+instance, under the influences of far-field in situ stresses length a and the half-distance d between the two bottom
+and perforation orientations, a hydraulic fracture usually supports. Moreover, NDB specimens of any size can be
+bears mixed-mode loading and will reorient itself during easilyobtainedviasimplecuttingfromrockblocks,similar
+fracture propagation as the fracture extends from the to ECT specimens.
+123
+
+
+===== PAGE 3 =====
+FractureBehaviorInvestigationofaTypicalSandstoneUnderMixed-ModeI/IILoadingUsing…
+During the rupture of a rock, complex rough fracture have confirmed that considering T-stress in the MTS cri-
+surfaces are generated as a result of the irregular grainy terion can indeed improve the mixed-mode fracture
+features of the material (Ai et al. 2014). Insight into the strength predictions for rock materials (Aliha and Aya-
+topographical characteristics of the fracture surface, tollahi 2011; Ayatollahi and Aliha 2007a). It should be
+especially a quantitative description, is significant for noted that all the criteria mentioned above use a constant
+better understanding the micro-failure mechanism (Zhou radiustodeterminethe crack initiationangleand fracture
+and Xie 2003). The fracture pattern under mixed-mode strengthandthatthevalueofthisconstantradiusdoesnot
+I/IIloadinghasbeenidentifiedastensilefracture(Backers affectthepredictionsformostofthesecriteria(Renetal.
+2005; Backers and Stephansson 2012; Rao et al. 2003). 2013b). However, for the GMTS criterion, the value of
+However, this conclusion requires experimental clarifi- the critical radius has a clear influence on the predicted
+cation.Recently,usingafractalmethod,Renetal.(2016) initiation direction and fracture load (as shown later in
+conductedaseriesofsurfacetopographymeasurementsof this paper). By contrast, Mro´z and Mro´z (2010) used a
+fracture surfaces obtained in mixed-mode I/II fracture variable critical radius to establish the MK-criterion; the
+tests on SCB specimens made of sandstone. Their inves- variable critical radius is defined with respect to the
+tigation indicated that at least on a scale of millimeters, damagezonerelatedtothehydrostaticportionofthetotal
+the investigated fracture surfaces were statistically simi- strain energy and can be obtained by combining the
+lar.Basedonthisresult,itwasconcludedthatthefracture criticalradiicorrespondingtopuremodeIandpuremode
+pattern observed in a mixed-mode I/II fracture test would II loading conditions. Similarly, based on the R-criterion
+alwayscorrespondtothetensilemode.However,theSCB proposedbyKhanandKhraisheh,Renetal.(2013a)used
+specimens used in that study were very small, with a a convex combination of the mode I and mode II critical
+radius of 25 mm, and the grain size was relatively large plastic radii to determine the fracture load under mixed-
+(almost 1 mm in diameter). Therefore, the surface area mode loading for an elastic–plastic material (2004), thus
+that could be addressed in that study was limited, and the proposing the improved R (IR)-criterion. Both the MK-
+conclusion regarding the fracture pattern requires further criterion and the IR-criterion have been experimentally
+examination. Therefore, the verification of the fracture verified to be reliable for predicting brittle fracture under
+pattern under mixed-mode I/II loading remains incom- mixed-mode loading. Two significant issues should be
+plete. To address this shortcoming, this study uses a sta- seriously discussed: (1) whether the critical radius of the
+tistical method to theoretically describe the fracture core region (which may be determined based on a speci-
+surfaces of large NDB specimens produced under differ- fied failure theory, e.g., the maximum tensile stress the-
+ent loading mixities. ory) in the crack propagation direction remains constant
+In fracture theory, it is desirable to have a reliable and and (2) how the critical radius affects the theoretical
+general fracture criterion that is able to predict both predictions of a criterion that assumes a constant radius.
+fracture load and growth direction under mixed-mode This paper investigates the applicability of several of the
+loading. The linear elastic fracture mechanics (LEFM) above-mentioned criteria for brittle rocks by comparing
+criteria have been extensively investigated, and many the results predicted by these criteria with test data of
+fracture criteria have been proposed for predicting brittle NDB specimens made of sandstone. Based on the con-
+fracture under mixed-mode I/II loading, such as the cepts of the point stress (PS) and mean stress (MS), the-
+maximum tangential stress (MTS) criterion (Erdogan and oretical estimates of the micro-crack zones (MCZs) that
+Sih1963),amodifiedversionoftheMTScriterion(Khan form under different mixed-mode loading are considered
+and Khraisheh 2000), the minimum strain energy density to address these issues.
+(MSED) criterion (Sih 1974), the maximum energy
+release rate (MERR) criterion (Palaniswamy and Knauss
+1972), the T-criterion (Theocaris and Andrianopoulos
+1983), the M-criterion (Kong et al. 1995), and the maxi- 2 BriefReviewoftheStressesAroundaCrackTip
+mum dilatational strain energy density criterion (Yehia in a Cracked Body
+and Shephard 1987). To better predict brittle fracture
+strength under mixed-mode loading, several researchers Thestressfieldaroundacracktipisthebasisforanalyzing
+haveproposedanonlocaltheorybyincorporatingT-stress the fracture behavior of a cracked structure and establish-
+into the original MTS criterion, which is now known as ing a fracture criterion. According to Williams (1957), the
+the generalized maximum tangential stress (GMTS) cri- in-plane stress field of a point near the crack tip in a
+terion (Seweryn 1998; Smith et al. 2006). Further exam- Cartesiancoordinate system (x,y)inthe planecase can be
+inations of the GMTS criterion have been performed and expressed as follows:
+123
+
+
+===== PAGE 4 =====
+Y.Luoetal.
+(cid:5) (cid:2) (cid:3) (cid:2) (cid:3)(cid:6)
+1 # # 3# # # 3#
+r ¼p K cos 1(cid:4)2sin sin (cid:4)K sin 2þcos cos þT
+xx ffiffiffiffiffiffiffiffi I II
+2pr 2 2 2 2 2 2
+(cid:5) (cid:2) (cid:3) (cid:6)
+1 # # 3# # # 3#
+r ¼p K cos 1þ2sin sin þK sin cos cos ð1Þ
+yy ffi 2 ffiffi p ffiffiffi r ffiffi I 2 2 2 II 2 2 2
+(cid:5) (cid:2) (cid:3)(cid:6)
+1 # # 3# # # 3#
+r ¼p K cos sin cos þK cos 1(cid:4)sin sin ;
+xy ffi 2 ffiffi p ffiffiffi r ffiffi I 2 2 2 II 2 2 2
+where r and # are the polar coordinates of a point, for rock blocks; no drilling is necessary. Pure mode I, pure
+which the origin is defined as the crack tip; K and K are mode II, and any intermediate mixed-mode loading con-
+I II
+the mode I and mode II stress intensity factors, respec- ditions can be achieved by employing different combina-
+tively; and T is a nonsingular term called the T-stress, tions of the crack length a, the crack inclination angle a,
+which is parallel to stress r . The stress field around a and the half-span distance d, as shown in the following
+xx
+crack tip can then be written in polar coordinates (r, #) as section.
+follows:
+(cid:5) (cid:2) (cid:3) (cid:2) (cid:3)(cid:6)
+1 K # 3# K # 3#
+r ¼p I 5cos (cid:4)cos (cid:4) II 5sin (cid:4)3sin þTcos2#
+rr ffiffiffiffiffiffiffiffi
+2pr 4 2 2 4 2 2
+(cid:5) (cid:2) (cid:3) (cid:2) (cid:3)(cid:6)
+1 K # 3# K # 3#
+r ¼p I 3cos þcos (cid:4) II 3sin þ3sin þTsin2# ð2Þ
+## ffiffiffiffiffiffiffiffi
+2pr 4 2 2 4 2 2
+(cid:5) (cid:2) (cid:3) (cid:2) (cid:3)(cid:6)
+1 K # 3# K # 3#
+s ¼p I sin þsin þ II cos þ3cos (cid:4)Tsin#cos#:
+r# ffiffiffiffiffiffiffiffi
+2pr 4 2 2 4 2 2
+Considering only the singular stresses in a fracture cri- Similar to the variables in an SCB or ECT specimen
+terion was once believed to be sufficient. However, Smith subjected to symmetrical three-point bending, the stress
+et al. (2006) noted that the nonsingular T-stress can also intensity factors K and K and the T-stress in the NDB
+I II
+affect crack initiation.Therefore, T andthe stress intensity specimen can be written as functions of the geometric
+factors K and K are the three important factors for pre- parameters and the applied load, i.e.,
+I II
+dicting brittle fracture under mixed-mode loading (Aya- (cid:2) (cid:3)
+a d K 2WB
+tollahi and Aliha 2007b). Y I W ; W ; a ¼p ffi p ffi I ffi a ffiffiffi P ; ð3Þ
+(cid:2) (cid:3)
+a d K 2WB
+Y ; ; a ¼pII ; ð4Þ
+3 NDB Bending Method for Fracture Testing II W W ffi p ffiffi a ffiffiffi P
+Under Mixed-Mode I/II Loading
+3.1 Fracture Parameters at the Crack Tip
+in the NDB Specimen
+TheproposedtestconfigurationfortheNDBspecimenisa
+brick-type rectangle with a length-to-width ratio (L/W) of
+2.0, an inclined edge crack of length a, and an angle of a
+relative to the loading direction, as shown in Fig. 1. The
+NDB specimen is subjected to a vertical load P under
+symmetricalthree-pointbending,andthedistancebetween
+the bottom supports of the loading fixture is 2d. NDB
+samples can be easily made by simply cutting them from
+Fig.1 Notcheddeepbeam(NDB)specimen
+123
+
+
+===== PAGE 5 =====
+FractureBehaviorInvestigationofaTypicalSandstoneUnderMixed-ModeI/IILoadingUsing…
+(cid:2) (cid:3)
+a d 2WB ratio(d/W)variedfrom0.5to0.8withanincrementof0.1.
+T(cid:2) ; ; a ¼T ; ð5Þ
+W W P Figures 3,4,and5showthevariationsinthedimensionless
+factors Y, Y , and T(cid:2) with a, respectively, for different
+where Pis theappliedload,Bis thethicknessofthe NDB I II
+crack length ratios in the modeled NDB specimens. Fig-
+specimen, Y and Y are the mode I and mode II nondi-
+I II ures 3and4showthatwhenthecrackinclinationangleais
+mensional stress intensity factors, respectively, and T(cid:2) is
+0(cid:3), Y [0 and Y = 0, i.e., the crack is subjected to pure
+the nondimensional form of the T-stress. The three geo- I II
+modeI(openingmode)loadingindependentofa/W.Asthe
+metrical parameters, Y, Y , and T(cid:2), depend on the crack
+I II angle a increases, Y decreases, whereas Y initially
+length ratio (a/W), the loading span ratio (d/W), and the I II
+increasesandthendecreases.Foragivencrackanglea,the
+crack inclination angle a. When the crack angle a is zero,
+value of Y increases as d/W increases. Specifically,
+the specimen is subjected to pure mode I loading. With I
+assuming that the angle a corresponds to pure mode II
+increasing angle a, the mode II deformation intensifies. II
+loadingintheNDBspecimen,acrackanglea thatresults
+Pure mode II fracture (Y = 0) occurs at a specific angle a II
+I in Y = 0 and Y = 0 can usually be found for a given
+that depends on a/W and d/W. I II
+combination of a/W and d/W. In other words, NDB spec-
+imens can be used to test the mixed-mode fracture tough-
+3.2 Numerical Calibration of the Fracture
+ness of a material over a full range of mode mixities from
+Parameters of NDB Specimens
+pure mode I to pure mode II. When a[a , Y will be
+II I
+negative, and the loading condition will correspond to the
+TocalculatethenondimensionalparametersY,Y ,andT(cid:2),
+I II compression shear mode. As shown in Table 1, a
+several numerical models of NDB specimens were estab- II
+increases as the crack length ratio a/W decreases or as the
+lished usingthe finiteelementmodel (FEM) code Abaqus.
+loading span ratio d/W increases. Specifically, for a small
+The Young’s modulus E and Poisson’s ratio m were set to
+a/W and a large d/W, pure mode II loading may not be
+3.90 GPa and 0.26, respectively, and the material was
+achieved.Thus,oneshoulduse a relatively long crackand
+assumedtobehaveinalinearelasticmanner.ThelengthL,
+ashortsupportspantoguaranteetherealizationofmodeII
+width W, and thickness B of each NDB specimen were set
+loading. Figure 5 shows that the normalized T-stress, T(cid:2),
+to 180, 90, and 76 mm, respectively. The displacement in
+increases with increasing a.
+theYdirectionwasconstrainedtozeroforthetwobottom
+supports, and the displacement in the X direction for the
+leftbottomsupportwasalsosettozero.Areferenceloadof
+4 Fracture Tests of Sandstone Under Various
+P = 30 kN was applied at the upper loading point. A
+Mixed-Mode Loadings
+singular6-nodequadraticplanestraintriangleelementtype
+(CPE6) was used for the first ring of elements around the
+4.1 Sample Preparation
+crack tip, and an 8-node biquadratic plane strain quadri-
+lateral element type (CPE8) was employed for the other
+Visual inspections indicated that the tested material, a
+elements. To smooth the curves of the J-integral paths, 20
+typical sandstone, was continuous, homogeneous, and
+rings of quadrilateral elements (36 elements for each ring)
+gray in color. In addition, X-ray diffraction (XRD) anal-
+around the crack tip were meshed using the sweep tech-
+ysis (see Fig. 6) indicated that the rock was mainly
+nique. Figure 2 shows a typical finite element mesh.
+composed of low albite (NaAlSi O ) and quartz (SiO ).
+In the numerical models, the crack inclination angle a 3 8 2
+According to 2 sets of uniaxial compression tests and
+varied in 5(cid:3) increments from 0(cid:3) to 60(cid:3); the crack length
+direct tensile tests, the sandstone had an elastic modulus
+ratios (a/W) were 0.4, 0.5, and 0.6; and the support span
+Fig.2 TypicalfiniteelementmeshforanNDBspecimen
+123
+
+
+===== PAGE 6 =====
+Y.Luoetal.
+(a)
+(a)
+(b)
+(b)
+(c)
+(c) Fig.4 VariationsinY II withaamongthemodeledNDBspecimens.
+aa/W=0.4,ba/W=0.5,ca/W=0.6
+Fig.3 VariationsinY withaamongthemodeledNDBspecimens.
+I
+aa/W=0.4,ba/W=0.5,ca/W=0.6
+Values of d/W = 0.5 and a/W = 0.4 were selected for all
+specimens. First, cutting and grinding machines were
+E of 3.90 GPa, a Poisson’s ratio m of 0.26, a uniaxial employedtomanufacturetheNDBspecimens.Duringthis
+compressive strength r c of 16.65 MPa and a direct tensile process,itisveryimportanttokeepanytwoadjacentfaces
+strength r t of 3.37 MPa. ofthespecimenperpendiculartoeachother.Anextremely
+To avoid any possible boundary effects, all specimens thin(0.5 mminthickness) fretsaw bladewasthen usedto
+were taken from the center of an intact sandstone block. create edge cracks in the NDB specimens at the required
+The NDB specimens were large in size, with a length of inclinationangles.Theinclinationangleacorrespondingto
+180 mm, a width of 90 mm, and a thickness of 76 mm. pure mode II loading for this specimen size is
+123
+
+
+===== PAGE 7 =====
+FractureBehaviorInvestigationofaTypicalSandstoneUnderMixed-ModeI/IILoadingUsing…
+Table1 Values of a corresponding to various combinations of a/
+II
+Wandd/WforNDBspecimens
+d/W=0.5 d/W=0.6 d/W=0.7 d/W=0.8
+a/W=0.4 45.9(cid:3) Null Null Null
+a/W=0.5 39.0(cid:3) 48.4(cid:3) 67.1(cid:3) Null
+a/W=0.6 35.4(cid:3) 42.4(cid:3) 51.3(cid:3) Null
+4.2 Mixed-Mode Fracture Tests
+TheMTS815RockMechanicsTestSystemwasemployed
+formixed-modefracturetesting,andtheloadingrateforall
+(a) specimens was set to a constant displacement value of
+0.03 mm/min to guarantee quasi-static loading. For all
+tests, the axial loading was controlled by a linear variable
+differential transformer (LVDT) sensor with a high accu-
+racy of 0.0002%. The specimens were placed inside a
+three-point bending fixture, as shown in Fig. 7, and all
+specimens were tested at room temperature. The half-dis-
+tance d between the two bottom supports was 45 mm.
+ThefailurepatternsoftheNDBspecimensunderdifferent
+mixed-modeloadingconditionsarepresentedinFig. 8.This
+figureshowsthatinallthespecimens,crackinginitiatedfrom
+theoriginalcracktipandthenpropagatedthroughthespeci-
+men toward the upper loading point. Under pure mode I
+loading(a = 0(cid:3)),thecrackextendedstraightalongtheorig-
+(b) inalcrackplane.Undermixed-modeorpuremodeIIloading,
+thefracturepathwascurvilinearanddeviatedfromtheorig-
+inalcracklinemoredistinctlywithalargercrackanglea.
+Figure 9 presents typical plots of the load versus the
+displacement under different loading conditions. For a
+largercrackinclinationangle,thepeakloadshowsalonger
+delay, i.e., the displacement required to induce a macro-
+fracture increases. The load–displacement curves instan-
+taneously decreased after reaching the peak values, indi-
+cating the brittle behavior of the tested rock. The peak
+loadsF measuredfromthetests—exceptthatofspecimen
+cr
+#30-1, which was destroyed during the preloading process
+because of operator error—are listed in Table 2. The crit-
+ical load gradually increased as the proportion of mode II
+loading increased. The peak load P is the parameter that
+(c) cr
+is required to determine the mixed-mode fracture tough-
+Fig.5 VariationsinT(cid:2) withaamongthemodeledNDBspecimens. ness of an NDB specimen. The critical stress intensity
+aa/W=0.4,ba/W=0.5,ca/W=0.6 factors, namely the mixed-mode fracture toughness of the
+sandstone and the critical T-stress, can be calculated by
+approximately 45.92(cid:3). Therefore, five different crack substitutingthemeasuredpeakloadP fortheappliedload
+cr
+inclination angles were selected: a = 0(cid:3) (pure mode I), P in Eqs. (3), (4), and (5); the results of these calculations
+10(cid:3),20(cid:3),30(cid:3),and45.9(cid:3)(puremodeII).Atotalof19NDB are also presented in Table 2. The mode I and mode II
+specimens were manufactured; five specimens each were fracture toughnesses K and K were obtained by calcu-
+Ic IIc
+tested for the crack angles of 0(cid:3) and 45.9(cid:3), and three lating the average critical stress intensity factors for the
+specimens each were tested for the crack angles 10(cid:3), 20(cid:3), NDBspecimenswithcrackanglesof0(cid:3)and45.9(cid:3)andwere
+and 30(cid:3). found to be 0.378 and 0.234 MPa m1/2, respectively.
+123
+
+
+===== PAGE 8 =====
+1500
+1000
+500
+0
+Therefore, the fracture toughness ratio K /K is approxi- (2003) indicated that the petrological–mineralogical and
+IIc Ic
+mately 0.62 for the tested sandstone. petrophysical properties of a rock sample exert a strong
+influence on the roughness of its fracture surface. In this
+study, all the NDB samples were collected from a single
+5 Topographical Characteristics of Fracture enormousblockofrock;thus,itwasreasonabletoanalyze
+Surfaces the topographical characteristics of their fracture surfaces
+depending on the loading mixity. A noncontact 3D laser
+A quantitative description of the fracture surface topogra- profilometer was employed to measure the fracture sur-
+phycanprovideabetterunderstandingofthemicro-failure faces of the NDB specimens. This laser probe had an ele-
+mechanism of the tested sandstone. Babadagli and Develi vation range of 300 mm with an accuracy of ±0.1 mm. A
+)stnuoC(ytisnetnI
+Y.Luoetal.
+[0090.rd] 0090
+84-0982> Albite low - Na(AlSi3O8)
+83-0539> Quartz - SiO2
+79-1270> Clinochlore - (Mg2.96Fe1.55Fe.136Al1.275)(Si2.622Al1.376O10)(OH)8
+10 20 30 40 50 60 70 80
+2θ(deg.)
+Fig.6 XRDresultsforthetestedsandstone
+Fig.7 Loadingdeviceandan
+NDBspecimen
+123
+
+
+===== PAGE 9 =====
+FractureBehaviorInvestigationofaTypicalSandstoneUnderMixed-ModeI/IILoadingUsing…
+Fig.8 Failurepatternsofthe
+sandstoneNDBspecimens.
+aa=0(cid:3),ba=10(cid:3),ca=20(cid:3),
+da=30(cid:3),ea=45.9(cid:3)
+(a) (b)
+(c) (d)
+(e)
+surface profile views corresponding to different mixed-
+mode loading conditions are illustrated in Fig. 10. This
+figure clearly shows that it is difficult to distinguish the
+fracture surfaces generated under various loading mixities
+simply through visual inspection.
+A statistical analysis was performed to mathematically
+describe the fracture surfaces. As shown in Fig. 11, a
+regular square grid was assumed to exist on the reference
+planeXOY,andthescaleofeachgridcellwastakentobe
+d. In each grid cell, four heights, namely h (i; j), h (i;
+1 2
+j ? 1), h (i ? 1; j), and h (i ? 1; j ? 1), define the four
+3 4
+vertexesofthecorrespondingsurface,whereiandjarethe
+numbers of the grid cell in the X and Y directions,
+Fig.9 Load–displacement curves of the NDB specimens with respectively, such that 1 B i, j B n - 1, where n is the
+differentcrackinclinationangles
+total number of sampling points in each direction on the
+fracture surface. The maximum difference Dh(i; j) among
+measureddatafilefromthefracturesurfacecomprisedboth the four heights in each grid cell was calculated using the
+theplanarcoordinates(xandycoordinates)ofthescanning following equation:
+field and the corresponding height (z coordinate) of the
+Dhði; jÞ¼maxðh ; h ; h ; h Þ(cid:4)minðh ; h ; h ; h Þ:
+1 2 3 4 1 2 3 4
+measured point. For each sample, the fracture surface was
+ð6Þ
+scannedwithina48 mm 9 48 mmareaaheadofthecrack
+tipalongthecrackpropagationpath.Thesamplinginterval Dh(i; j) reflects the asperity within the (i; j)th surface
+for each fracture surface was set to a constant value of area, and a steeper asperity corresponds to a larger
+0.1 mm; therefore, a total of 480 9 480 sampling points Dh.TakingsampleNo.0-2asanexample,asillustratedin
+was used to reconstruct the isometric view of the fracture Table 3,showsthatthestatisticalcharacteristicsofDhvary
+surfaceofeachNDBspecimen.Thereconstructedfracture with the grid cell scale d. As the measurement scale d
+123
+
+
+===== PAGE 10 =====
+Y.Luoetal.
+Table2 Resultsofmixed-
+Specimenno. a((cid:3)) P (kN) K (MPam(cid:2)) K (MPam(cid:2)) T-stress(MPa)
+modeI/IIfracturetestsonNDB cr I II
+specimensmadeofsandstone
+0-1 0 5.360 0.368 0.000 -0.409
+0-2 0 5.845 0.401 0.000 -0.446
+0-3 0 5.366 0.368 0.000 -0.410
+0-4 0 5.607 0.385 0.000 -0.428
+0-5 0 5.345 0.367 0.000 -0.408
+10-1 10 5.926 0.372 0.083 -0.255
+10-2 10 5.688 0.357 0.080 -0.245
+10-3 10 5.99 0.376 0.084 -0.258
+20-1 20 6.107 0.291 0.145 0.221
+20-2 20 6.626 0.316 0.157 0.239
+20-3 20 6.675 0.318 0.158 0.241
+30-1 30 – – – –
+30-2 30 7.616 0.216 0.206 0.934
+30-3 30 6.605 0.187 0.179 0.810
+45.9-1 45.9 11.304 0.000 0.250 2.512
+45.9-2 45.9 10.787 0.000 0.238 2.397
+45.9-3 45.9 10.563 0.000 0.233 2.348
+45.9-4 45.9 10.234 0.000 0.226 2.274
+45.9-5 45.9 10.172 0.000 0.225 2.261
+increases, the average value, standard deviation, and vari- the statistical parameters for each group of NDB speci-
+anceincrease,whereastheskewnessandkurtosisdecrease. mens, but no clear trend is universally observed between
+The measurement scale d strongly affects both Dh and the any given statistical parameter and the loading mode
+statisticalcharacteristicsofDh.Therefore,itwasnecessary mixity.Thisresultisconsistentwithpreviousfindings(Ren
+to perform the analysis for all fracture surfaces at a uni- et al. 2016). Moreover, the fracture patterns in Fig. 8
+versal measurement scale d, which was set to 0.1 mm in clearly show that after crack initiation, the crack growth
+this study. Table 4 presents the statistical analysis results was nearly self-similar, i.e., the cracks propagated in a
+for each fracture surface generated under different loading manner dominated by mode I fracture. Therefore, only
+mixities. The average values, standard deviations, and tensile mode failure occurred in the NDB specimens sub-
+variances of all the specimens are very close. The average jected to mixed-mode I/II loading.
+valueslieinarangeof0.5–0.7 mm,andtheaveragevalue
+of Dh for each sample is greater than the median. These
+results indicate that for each NDB specimen, the surface 6 Theoretical Prediction of Fracture Strength
+area that possesses an asperity that is steeper than average Using Several Criteria
+occupiesmorethan50%oftheentirefracturesurface.The
+skewness and kurtosis reflect the asymmetry and shape of 6.1 Theoretical Review
+the frequency distribution of Dh, respectively. Positive
+skewness values indicate that the frequency distribution of 6.1.1 MTS Criterion
+theheight difference Dh,which isgreater thantheaverage
+value, is more discrete. Kurtosis values of greater than 3.0 The MTS criterion proposed by Erdogan and Sih (1963)
+reveal that the frequency distribution of Dh is steeper than assumes that the crack propagation starts along the direc-
+the standard normal distribution. To some extent, the fre- tion # on which the tangential stress r becomes maxi-
+0 ##
+quency distributions for the fracture surfaces induced by mum and the occurrence of crack initiation once the MTS
+various mixed-mode loadings are approximate. Figure 12 reaches a critical value r , i.e.,
+##c
+shows the surface roughness distribution curves for 5
+or o2r K
+specimens; these curves depict the cumulative frequency ## ¼0; ##\0 at #¼# ; r ¼p Ic ; ð7Þ
+o# o#2 0 ##c ffi 2 ffiffi p ffiffiffi r ffiffiffi
+versustheheight difference Dh.Overall,thedifferencesin 0
+theroughnessdistributioncurvesamongthefivegroupsof where r isthe distance fromthe crack tiptotheboundary
+0
+NDB specimens are very small. There are differences in of the core region along the crack propagation direction.
+123
+
+
+===== PAGE 11 =====
+FractureBehaviorInvestigationofaTypicalSandstoneUnderMixed-ModeI/IILoadingUsing…
+Fig.10 Fracturesurface
+0 0
+topographyplots.aa=0(cid:3), 1 1
+ba=10(cid:3),ca=20(cid:3), 2 2
+da=30(cid:3),ea=45.9(cid:3) 3 3
+5 4 5 4
+5 5
+4 4
+3 3
+z z
+2 2
+1 40 1 40
+30 30
+0 20x 0 20x
+40 40
+30 10 30 10
+20 20
+y 10 0 0 y 10 0 0
+(a) (b)
+0 0
+1 1
+2 2
+3 3
+5 4 5 4
+5 5
+4 4
+3 3
+z z
+2 2
+1 40 1 40
+30 30
+0 20x 0 20x
+40 40
+30 10 30 10
+20 20
+y 10 0 y 10 0
+0 0
+(c) (d)
+0
+1
+2
+3
+5 4
+5
+4
+3
+z
+2
+1 40
+30
+0 20x
+40
+30 10
+20
+y 10 0
+0
+(e)
+RegardlessoftheT-stressterm,bysubstitutingEq. (2)into 1 #
+½Kð1þcos# Þ(cid:4)3K sin# (cid:5)cos 0 ¼K : ð9Þ
+Eq. (7),r 0 willbeeliminated,andthecrackinitiationangle 2 I 0 II 0 2 Ic
+and critical load can be calculated using the following
+Equations (8) and (9) are independent of r . Thus, the
+equations: 0
+valueofr doesnotaffect the calculationsoftheinitiation
+0
+K I sin# 0 þK II ð3cos# 0 (cid:4)1Þ¼0; ð8Þ angle and critical load.
+123
+
+
+===== PAGE 12 =====
+Y.Luoetal.
+Fig.12 Cumulativefrequencydistributions ofthesurface asperities
+forvariousloadingmodes
+6.1.2 GMTS Criterion
+The GMTS criterion incorporates the effect of the non-
+singular T-stress term into the MTS criterion (Smith et al.
+2006).WhentheT-stresstermisconsidered,thetangential
+Fig.11 Schematicviewoftheheightscorrespondingtoasquaregrid
+stress r near the crack tip can be written as follows:
+##
+Table3 Statisticalparameters
+Scaled(mm) Averagevalue(mm) SD Variance Skewness Kurtosis
+ofDhatvariousmeasurement
+scalesforsampleNo.0-2
+0.1 0.0538 0.0367 0.0013 1.3099 6.7752
+0.2 0.0946 0.0510 0.0026 1.0743 6.9071
+0.3 0.1284 0.0617 0.0038 0.9399 6.9051
+0.4 0.1585 0.0717 0.0051 0.8653 6.7715
+0.5 0.1859 0.0800 0.0064 0.7345 5.4501
+0.6 0.2119 0.0891 0.0079 0.7030 5.4347
+0.8 0.2599 0.1054 0.0111 0.6394 5.1046
+1.0 0.3036 0.1196 0.0143 0.6210 5.1243
+Table4 Statisticalparameters
+Specimencode Averagevalue(mm) Median(mm) SD Variance Skewness Kurtosis
+ofDhforeachfracturesurface
+atameasurementscaleof
+0-2 0.0538 0.0467 0.0367 0.0013 1.3099 6.7752
+0.1mm
+0-3 0.0463 0.0406 0.0315 0.0010 1.0796 4.6538
+0-5 0.0600 0.0526 0.0368 0.0014 1.2406 5.5689
+10-1 0.0639 0.0567 0.0371 0.0014 1.2162 5.3074
+10-2 0.0604 0.0529 0.0369 0.0014 1.3661 7.1903
+10-3 0.0628 0.0557 0.0366 0.0013 1.2383 5.5417
+20-1 0.0736 0.0644 0.0451 0.0020 1.5152 7.5199
+20-2 0.0548 0.0481 0.0338 0.0011 1.4921 7.4930
+20-3 0.0565 0.0500 0.0336 0.0011 1.1742 5.1807
+30-2 0.0640 0.0567 0.0375 0.0014 1.2111 5.3407
+30-3 0.0589 0.0524 0.0339 0.0011 1.1897 5.2722
+45.9-1 0.0583 0.0521 0.0337 0.0011 1.1046 4.7389
+45.9-2 0.0552 0.0489 0.0325 0.0011 1.1286 4.7601
+45.9-3 0.0656 0.0580 0.0396 0.0016 1.4923 7.7721
+123
+
+
+===== PAGE 13 =====
+FractureBehaviorInvestigationofaTypicalSandstoneUnderMixed-ModeI/IILoadingUsing…
+r ## ¼p ffi 2 ffi 1 ffi p ffiffiffi r ffi 0 ffiffi (cid:5) K 4 I (cid:2) 3cos # 2 þcos 3 2 # (cid:3) ð10Þ o o r # p ¼0; o o 2 # r 2 p [0 at #¼# 0 ð14Þ
+(cid:2) (cid:3)(cid:6)
+K # 3#
+(cid:4) II 3sin þ3sin þTsin2#: The R-criterion clearly employs a variable core region,
+4 2 2 unliketheabove-mentionedfracturecriteria.However,theR-
+criterion cannot predict the fracture load. To address this
+When using the GMTS criterion, a suitable value of r
+0
+shortcoming,Renetal.(2013a)proposedtheimprovedR(IR)-
+shouldbegiveninadvance.Then,thecrackinitiationangle
+criterion by expressing the critical value r of the elastic–
+and crack propagation condition are calculated using pc
+plasticboundaryradiusinthecrackgrowthdirectionasfollows:
+Eq. (7). The value of r will clearly affect the calculation
+0
+results of both the crack initiation angle and frac- r ¼2rgnK2 þrg ð1þn(cid:4)n2(cid:7) 12ÞK2 ; ð15Þ
+pc I Ic II IIc
+ture strength. In the GMTS criterion, r is regarded as a
+0
+where g and g are the parameters of the loading mode
+constant and can be estimated as I II
+mixity, i.e.,
+1
+(cid:2)
+K
+(cid:3)2
+r ¼ Ic : ð11Þ KK K K
+0 2p r t g I ¼ KK I þ I K Ic K ; g II ¼ KK I þ I K Ic K : ð16Þ
+I IIc II Ic I IIc II Ic
+6.1.3 MSED Criterion
+6.1.6 Empirical Criterion
+The MSED criterion formulated by Sih (1974) is based on
+Many researchers have formulated various forms of the
+the following assumptions: (1) The crack growth takes
+empirical criterion (Balzani et al. 2012; Swartz and Taha
+placeinthedirectionalongwhichthestrainenergydensity
+1990; Whitcomb 1986; Zhao 1990). The simple elliptic
+factor S possesses a minimum value, and (2) crack propa-
+form given by Swartz and Taha (1990) is expressed as
+gation occurs when this minimum value reaches a critical
+value S . Then, the MSED criterion can be expressed as (cid:2) K (cid:3)b I (cid:2) K (cid:3)b II
+c I þ II ¼1; ð17Þ
+oS o2S ðj(cid:4)1ÞK2 K Ic K IIc
+¼0 ; [0 at #¼# ; S ¼ Ic; ð12Þ
+o# o#2 0 c 8pl wherereasonablevaluesofb andb areusuallycalculated
+I II
+through fitting to the experimental data.
+where l is the shear modulus of elasticity and
+j = 3 - 4v for the plane strain problem or j = (3 - 4v)/
+6.2 Comparison of the Theoretical Predictions
+(1 ? v) for the plane stress case.
+with the Test Results
+6.1.4 MERR Criterion
+In this section, the fracture criteria summarized above are
+employed to theoretically investigate the fracture behavior
+TheMERRcriterionproposedbyPalaniswamyandKnauss
+ofthetestedsandstone.FortheGMTScriterion,thesizeof
+(1972) states that the crack extension will occur along the
+the fracture process zone (FPZ), r = 2 mm, was theoret-
+direction where the energy release rate possesses a maxi- 0
+ically determined using Eq. (10). Figure 13a depicts the
+mum value, and when the MERR reaches a critical value
+theoretical estimates alongside the test results in a plot of
+G . The criterion can be described as
+c
+K /K versus K/K . This figure clearly shows that the
+II Ic I Ic
+oG ¼0 ; o2G \0 at #¼# ; G ¼ ð1(cid:4)m2ÞK I 2 c: ð13Þ MERRcriterion,IR-criterion,andempiricalcriterion(with
+o# o#2 0 c E b = 1.21andb = 3.41)agreewellwiththeexperimental
+I II
+Several forms (Hussain et al. 1974; Kfouri and Brown data, whereas the MSED criterion significantly overpre-
+1995; Nuismer 1975; Wu 1978) of the MERR have been dicts the fracture strength of the sandstone even for the
+proposed; the expression formulated by Hussain et al. loadingcasesthataredominatedbymodeI.Underloading
+(1974) is the most widely adopted version. conditions that are dominated by mode II, the MTS crite-
+rion overestimates the fracture strength of the sandstone,
+6.1.5 IR-Criterion whereas the GMTS criterion (with r 0 = 2 mm) underesti-
+mates the fracture strength. Figure 13b presents the mea-
+The R-criterion proposed by Khan and Khraisheh (2004) sured critical loads and the results predicted by these
+states the direction of the crack initiation angle coincides criteria.ThisfigureshowsthatunderpuremodeIIloading,
+with thedirection oftheminimum distancefromthe crack the critical load predicted by the GMTS criterion with
+tiptotheelastic–plasticcoreregionboundary,anditcanbe r 0 = 2.0 mm is 7.68 kN, which is lower than the experi-
+expressed as mental result; the MTS criterion yields a larger fracture
+123
+
+
+===== PAGE 14 =====
+Y.Luoetal.
+consequently, the MERR criterion fails to predict the
+fracture loads of limestone for loading conditions domi-
+nated by mode II (Ren et al. 2016) despite providing good
+estimates for the sandstone tested in the current study.
+Therefore, these classical criteria cannot accurately esti-
+matethefracturestrengthofanarbitrarilychosenmaterial.
+By contrast, the empirical criterion uses both K and K
+Ic IIc
+and is therefore able to provide a better fitting to the
+experimental data (see Fig. 13). Similarly, both K and
+Ic
+K are applied for the IR-criterion, and a variable core
+IIc
+region is adopted. Hence, this criterion can also accurately
+predictthefractureloadofacrackedbody.Concerningthe
+GMTS criterion, as shown in Fig. 13, the theoretical pre-
+dictions obtained using r = 0.4 mm would exhibit good
+0
+(a) agreement with the results of the fracture tests instead of
+2.0 mm. Obviously, the value of r influences the relia-
+0
+bility of the GMTS criterion when predicting the mixed-
+modefractureofabrittlerock.Therefore,severalvaluesof
+r willbeusedtopredictthefractureloads.Then,themost
+0
+suitablevaluewillbeadopted;thisvaluedoesnottypically
+coincide with the theoretical estimation from Eq. (10) but
+doesresultinagoodestimationoftheexperimentalresults
+(Ayatollahi et al. 2006).
+7 Micro-Crack Zones Under Mixed-Mode I/II
+Loading
+Theprevioussectionshowedthatthesizeofthecoreregion
+used in a criterion may strongly affect the fracture strength
+(b)
+prediction.Thecoreregioncanbeobtainedbasedonvarious
+Fig.13 Comparison of the results predicted by the various fracture assumptions.Mro´zandMro´z(2010)employedthehydrostatic
+criteria and the test results. a Fracture envelopes, b critical loads portionofthetotalstrainenergytodefinethecoreregionwhen
+versuscrackangles
+proposingtheMK-criterion;KhanandKhraisheh(2004)used
+the plastic zone as the core region for an elastic–plastic
+loadof14.82 kN;andtheMSEDcriteriongivesavalueof
+material when proposing the R-criterion. These two criteria
+17.26 kN,whichismuchlargerthanthetestresult.Infact,
+employavariablecoreregiontoinvestigatefracturebehavior
+it has been demonstrated that the classical LEFM criterion
+under mixed-mode loading. Based on the idea proposed by
+with a constant core region radius may fail to predict the
+Schmidt (1980) for rock masses, it can be concluded that a
+fracture strength envelope of a given material. Khan and
+tensilestress-inducedmicro-crackzone(MCZ)iswellsuited
+Khraisheh (2004) noted that from a mathematical point of
+fordescribingacoreregionofarockfractureundermixed-
+view, if a constant radius is used in a conventional LEFM
+modeloading.IntheMTSandGMTScriteria,astheradiusr
+criterion that employs a singular elastic stress field, then
+approaches zero, the tangential stress r tends toward
+the value of the core region radius does not influence the ##
+infinity. Consequently, an MCZ induced by r must exist
+crack initiation angle. A later study reported that the ##
+aroundtherockcracktip,andthesizeofthisMCZreachesits
+dimension of core region radius does not influence the
+maximumatthe peakload. Inparticular, the criticalradius,
+fracture toughness envelope (Ren et al. 2013a). Conse-
+r ¼½1=ð2pÞ(cid:5)ðK =rÞ2,oftheMCZinthecrackpropagation
+quently, the MTS, MSED, and MERR criteria predict 0 Ic t
+directionunderpuremodeIloadingisadoptedandtreatedasa
+invariant fracture toughness ratios of 0.87,
+pffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffi constantin the GMTS criterion for all mixed-modeloading
+½3ð1(cid:4)2mÞ(cid:5)=½2ð1(cid:4)mÞ(cid:4)m2(cid:5) and 0.63, respectively.
+(AlihaandAyatollahi2011;AyatollahiandAliha2007a).One
+However, for different rocks, the fracture toughness ratios
+aspectofthismustbeclarified:doesthecriticalradiusr ofthe
+may differ. For instance, the fracture toughness ratio K / 0
+IIc MCZ determined by r in the crack propagation direction
+K of limestone is 0.74 (Hasanpour and Choupani 2009); ##
+Ic
+123
+
+
+===== PAGE 15 =====
+FractureBehaviorInvestigationofaTypicalSandstoneUnderMixed-ModeI/IILoadingUsing…
+under pure mode I loading equal that under mixed-mode r ¼Cf ð#Þ; and f ð#Þ
+c 2 2
+loading and that under pure mode II loading? If not, it is (cid:8)KIcos#ð1þcos#Þ(cid:4)3KIIsin#ð1þcos#Þ (cid:9)2
+inappropriatetouseaconstantvalueofr topredictthecrack ¼ 2 2 2 2 : ð20Þ
+0 ðr (cid:4)Tsin2#Þ2
+initiationangleandfractureloadintheMTSandGMTScri- t
+teria?Toaddressthisissue,itisnecessarytofurtherexamine For the MTS criteria, noting that C = 1/(2p) for the
+thecriticalradiiinthecrackgrowthdirectionoftheMCZfor PS assumption and C = 2/p for the MS concept in
+rocks under various mixed-mode loading, which may be Eq. (19), the size of the MCZ determined using MS is
+helpfulforapplyingtheMTSandGMTScriteriainpractice four times that estimated using the PS assumption.
+and reaching a clearer understanding of the mixed-mode Similarly, according to Eq. (20), the same conclusion
+fracturemechanismofrocks.Basedontheabovedescription can be reached for the GMTS criteria. According to
+and consideration, the core region is determined using the Eqs. (19) and (20), the critical radius of the MCZ in the
+MTSandGMTScriteriabasedonatangentialtensilestress crack growth direction, i.e., r , used in the MTS and
+0
+failuremodel. GMTS criteria can be determined by searching the
+Several researchers have assumed that macro-fracture maximum value of r , i.e.,
+c
+will occur once the mean stress (MS) within the charac-
+or o2r
+teristic fracture length exceeds the common maximum c ¼0; c\0; and r ¼ðr Þ ¼Cfð# Þ; i¼1;2:
+capacity of a brittle material (Carpinteri et al. 2009;
+o# o#2 0 c #¼#0 i 0
+ð21Þ
+Leguillon 2002; Luo and Wang 2009; Ritchie et al. 1973;
+Susmel and Taylor 2008; Wang et al. 2016). According to In the case of mode I fracture, the crack growth occurs
+the MS principle, the characteristic fracture length of a inthedirectionoftheoriginalcrack.Themaximumradius
+rock in the crack propagation direction can be regarded as oftheMCZinthedirection# = 0(cid:3)canthenbecalculated
+0
+the critical radius, r 0 , of the MCZ. Based on the MS con- using the mode I fracture toughness for both the MTS and
+cept, the boundary equation for the MCZ, in which the GMTS criteria:
+meanvalueofr alongtheradiusinthedirection#equals
+## (cid:2)
+K
+(cid:3)2
+the tensile strength of a given rock, can be written as r ¼C Ic ; ð22Þ
+0 r
+1Z t
+r dr ¼r; ð18Þ
+r ## t From the PS viewpoint, the value of r in the crack
+c rc 0
+growth direction calculated using Eq. (22) is
+wherer isthetangentialstresscorrespondingtothepeak
+## r ¼½1=ð2pÞ(cid:5)ðK =rÞ2, which is widely used for the
+load. In addition, from the perspective of the point stress 0 Ic t
+GMTS criterion.
+(PS),theMCZboundarycanbecalculatedtocorrespondto
+Noting thatC isaconstantinEqs. (19)and(20),only
+thepointswherer isexactlyequaltothetensilestrength
+## f and f , which are the characteristic MCZ parameters,
+of the rock material. Therefore, according to the MTS 1 2
+willbediscussedinthefollowing.Whenthepeakloadis
+criterion, the boundary of the MCZ induced by r can be
+## reached, the mixed-mode fracture toughness and the
+determined as follows:
+critical T-stress can be obtained; then, f and f can be
+1 2
+r ¼Cf ð#Þ; and f ð#Þ determined accordingly. As shown in Fig. 14, according
+c 1 1
+1 (cid:5) K # 3K # (cid:6)2 to the MTS criterion, the size of the MCZ of the inves-
+¼ Icos ð1þcos#Þ(cid:4) IIsin ð1þcos#Þ ;
+r2 2 2 2 2 tigated sandstone under pure mode II loading is much
+t
+smaller than that under mode I loading. By contrast, for
+ð19Þ
+the GMTS criterion, the size of the MCZ under pure
+where C = 1/(2p)when the PS is used, C = 2/p when the mode II loading is much larger than that in pure mode I
+MS is used, and K and K are the critical stress intensity loading. According to Eq. (21), the values of f and f in
+I II 1 2
+factorsforfractureundermixed-modeloading,namelythe the crack propagation direction can be easily calculated;
+mixed-mode fracture toughness of the rock material. This these calculation results are presented in Fig. 14. At
+toughness is a combination of the critical stress intensity inclinationanglesofa = 0(cid:3)(puremodeI),10(cid:3),20(cid:3),30(cid:3),
+factorsforfractureundermixed-modeloadingratherthana and 45.9(cid:3) (pure mode II), the maximum values of f are
+1
+constant, such as the mode I fracture toughness K and 12.57, 13.65, 13.72, 10.81, and 6.45 mm, respectively,
+Ic
+mode II fracture toughness K . and the maximum values of f are 12.57, 13.39, 14.62,
+IIc 2
+To determine the MCZ using the GMTS criterion, the 16.56, and 62.83 mm, respectively. When the T-stress is
+effect of the nonsingular T-stress should be considered. neglected,thecriticalradius,r ,oftheMCZinthecrack
+0
+Therefore, the MCZ boundary can then be determined as growth direction initially increases and then decreases
+follows: with increasing crack inclination angle. When the T-
+123
+
+
+===== PAGE 16 =====
+Y.Luoetal.
+Fig.15 Variationsinthecrackinitiationangle# determinedbythe
+0
+GMTScriterionwithdifferentr forpuremodeIIloading
+0
+stressaffectstheMCZ.Table 2showsthattheT-stressis
+positive for loading conditions that are dominated by
+mode II and negative for loading conditions that are
+dominated by mode I. In the case of a = 0(cid:3) (under pure
+mode I loading), the crack will propagate along the
+originalcrackplane.Therefore,themaximumvalueoff
+1
+in Eq. (19) equals that of f in Eq. (20), i.e., the T-stress
+2
+has no influence on r . Nevertheless, according to
+0
+Eq. (20), a negative T-stress will decrease the radius of
+the MCZ if # = 0(cid:3). For the case of a = 10(cid:3), the nega-
+tiveT-stresswillalsodecreasetheMCZandresultinthe
+maximumvalueoff beingsmallerthanthatoff .Inthe
+1 2
+case of a C 20(cid:3), the positive T-stress will clearly
+increase the dimensions of the MCZ, and the maximum
+value of f will become larger than that of f .
+1 2
+As mentioned above, in the GMTS criterion, r is
+0
+assumed to be a constant when predicting the crack
+initiation direction and the fracture strength. Taking the
+fracture problem under pure mode II loading as an
+example (see Fig. 15), the crack initiation angle #
+0
+increases as r increases. The crack initiation angle #
+0 0
+determined by the GMTS criterion is particularly sensi-
+tive to r when r is a relatively small number. However,
+0 0
+Fig.14 Valuesoff 1 andf 2 determinedbasedontheMTSandGMTS as indicated previously, r 0 is not a constant for all
+criteria,respectively:af ,bf
+1 2 loading mixities regardless of whether the T-stress is
+considered. Therefore, there is a lack of both theoretical
+and experimental support for using the constant
+stress is considered, r gradually increases with
+0
+increasingcrackinclinationangle;typically,thevalueof r 0 ¼½1=ð2pÞ(cid:5)ðK Ic =r t Þ2 in the GMTS criterion. Based on
+r 0 under mode II loading is nearly five times that under these results, r 0 must be chosen very carefully when
+mode I loading. These facts clearly demonstrate that the applying the GMTS criterion; furthermore, the procedure
+T-stresshasasignificantinfluenceonboththeshapeand for effectively and strictly determining the value of r
+0
+sizeoftheMCZaroundacracktip.Tobetterunderstand remains an important issue that should be further
+the above issues, it is necessary to determine how the T- addressed.
+123
+
+
+===== PAGE 17 =====
+FractureBehaviorInvestigationofaTypicalSandstoneUnderMixed-ModeI/IILoadingUsing…
+8 Conclusions considered.Basedonthisresult,itissuggestedthatthe
+value of r used in the GMTS criterion to predict the
+0
+In this paper, the test configuration of the NBD specimen crack initiation direction and fracture strength should
+was introduced for the fracture testing of rock materials be chosen more carefully; furthermore, the procedure
+under mixed-mode I/II loading, and a series of finite ele- for effectively determining the value of r for the
+0
+ment analyses were performed to determine the crack tip GMTS criterion should be further investigated.
+parameters. Several NDB specimens made of sandstone
+were used to investigate the brittle fracture behavior of
+Acknowledgements Theauthorsexpresstheirsinceregratitudetoall
+rocks under mixed-mode I/II loading, and the fracture the anonymous reviewers for their comments devoted to improving
+surfaces were theoretically described using a statistical thequalityofourpaper.Thispaperwasfinanciallysupportedbythe
+Major State Research Projects (2016YFC0600702) and Provincial
+method. The obtained fracture strength results were then
+Science and Technology Support Project of Sichuan Province
+analyzed using several fracture mechanics criteria. More-
+(2015JY0280).
+over, based on the concepts of the PS and MS, a detailed
+descriptionoftheMCZsthatwereformedinthesandstone
+samples under different mixed-mode loading conditions
+References
+was presented based on the MTS and GMTS criteria. The
+following conclusions can be obtained from the presented
+Ai T, Zhang R, Zhou HW, Pei JL (2014) Box-counting methods to
+theoretical and experimental data:
+directly estimate the fractal dimension of a rock surface. Appl
+SurfSci314:610–621.doi:10.1016/j.apsusc.2014.06.152
+1. The NDB specimen configuration with a length-to-
+AlihaMRM,AyatollahiMR(2011)MixedmodeI/IIbrittlefracture
+width ratio of 2.0 can enable the investigation of pure
+evaluation of marble using SCB specimen. Procedia Eng
+modeIloading, puremodeIIloading,andanymixed- 10:311–318.doi:10.1016/j.proeng.2011.04.054
+modeloadingconditionsinbetween.Inaddition,NDB AlihaMRM,HosseinpourGR,AyatollahiMR(2013)Applicationof
+crackedtriangularspecimensubjectedtothree-pointbendingfor
+specimens of any desired size can be easily obtained
+investigating fracture behavior of rock materials. Rock Mech
+bysimplycuttingthemfromblocksofrock.Moreover,
+RockEng46:1023–1034.doi:10.1007/s00603-012-0325-z
+NDB specimens were successfully employed in this AtkinsonC,SmelserRE,SanchezJ(1982)Combinedmodefracture
+study to conduct fracture tests of a typical sandstone via the cracked Brazilian disk test. Int J Fract 18:279–291.
+doi:10.1007/BF00015688
+under several mixed-mode loading conditions.
+Awaji H, Sato S (1978) Combined mode fracture toughness
+2. A statistical analysis of the topographical characteris-
+measurement by the disk test. J Eng Mater Technol
+tics of the fracture surfaces revealed that all the 100:175–182.doi:10.1115/1.3443468
+surfaces generated under different loading mixities Ayatollahi MR, AlihaMRM (2007a) Fracture toughnessstudyfora
+brittle rock subjected to mixed mode I/II loading. Int J Rock
+werestatisticallyidentical;itwasfurtherdemonstrated
+MechMinSci44:617–624.doi:10.1016/j.ijrmms.2006.10.001
+that only tensile mode failure occurred when the
+Ayatollahi MR, Aliha MRM (2007b) Wide range data for crack tip
+sandstone NDB specimens were subjected to mixed- parameters in two disc-type specimens under mixed mode
+mode I/II loading. loading. Comput Mater Sci 38:660–670. doi:10.1016/j.com
+matsci.2006.04.008
+3. The mixed-mode fracture test results of sandstone
+AyatollahiMR,AlihaMRM,HassaniMM(2006)Mixedmodebrittle
+using NDB specimens were consistent with the theo-
+fracture in PMMA—an experimental study using SCB speci-
+retical predictions obtained using the IR-criterion, mens.MaterSciEng,A417:348–356.doi:10.1016/j.msea.2005.
+using the empirical criterion with b = 1.21 and 11.002
+I
+Babadagli T, Develi K (2003) Fractal characteristics of rocks
+b = 3.41, and using the GMTS criterion with an
+II fractured under tension. Theor Appl Fract Mech 39:73–88.
+FPZ size of 0.4 mm. However, the MTS and MSED
+doi:10.1016/S0167-8442(02)00139-8
+criteria could not effectively estimate the mixed-mode Backers T (2005) Fracture toughness determination and microme-
+fracture envelope of the sandstone. chanics of rock under mode I and mode II loading. Doctoral
+Thesis,UniversityofPotsdam
+4. ForthetestedsandstoneNDBspecimens,atinclination
+Backers T, Stephansson O (2012) ISRM suggested method for the
+angles of a = 0(cid:3) (pure mode I), 10(cid:3), 20(cid:3), 30(cid:3), and
+determination of mode II fracture toughness. Rock Mech Rock
+45.9(cid:3) (pure mode II), the maximum values of f were Eng45:1011–1022.doi:10.1007/s00603-012-0271-9
+1
+12.57,13.65,13.72,10.81,and6.45 mm,respectively, Balzani C, Wagner W, Wilckens D, Degenhardt R, Bu¨sing S,
+Reimerdes H-G (2012) Adhesive joints in composite lami-
+and the maximum values of f were 12.57, 13.39,
+2 nates—a combined numerical/experimental estimate of critical
+14.62, 16.56, and 62.83 mm. The negative (positive)
+energyreleaserates.IntJAdhesAdhes32:23–38.doi:10.1016/j.
+T-stress could decrease (or increase) the size of the ijadhadh.2011.09.002
+MCZ around the crack tip. Carpinteri A, Cornetti P, Pugno N, Sapora A, Taylor D (2009)
+Generalized fracture toughness for specimens with re-entrant
+5. Theresultsclearlyshowthatr isnotaconstantforall
+0 corners: experiments vs. theoretical predictions. Struct Eng
+loading mixities regardless of whether the T-stress is
+Mech32:609–620
+123
+
+
+===== PAGE 18 =====
+Y.Luoetal.
+Chang S-H, Lee C-I, Jeon S (2002) Measurement of rock fracture Ren L, Zhu Z, Yang Q, Ai T (2013b) Investigation on the
+toughnessundermodesIandIIandmixed-modeconditionsby applicability of several fracture criteria to the mixed mode
+using disc-type specimens. Eng Geol 66:79–97. doi:10.1016/ brittle fractures. Adv Mech Eng 5:545108. doi:10.1155/2013/
+S0013-7952(02)00033-9 545108
+ChongKP,KuruppuMD(1984)Newspecimenforfracturetoughness RenL,XieLZ,LiCB,WangJ(2014)Compressivefractureofbrittle
+determinationforrockandothermaterials.IntJFract26:R59– geomaterial: fractal features of compression-induced fracture
+R62.doi:10.1007/BF01157555 surfaces and failure mechanism. Adv Mater Sci Eng
+Dai F, Chen R, Xia K (2010) A semi-circular bend technique for 2014:814504.doi:10.1155/2014/814504
+determiningdynamicfracturetoughness.ExpMech50:783–791. Ren L, Xie LZ, Xie H, Ai T, He B (2016) Mixed-mode fracture
+doi:10.1007/s11340-009-9273-2 behavior and related surface topography feature of a typical
+Dai F, Wei MD, Xu NW, Ma Y, Yang DS (2014) Numerical sandstone. Rock Mech Rock Eng 49:3137–3153. doi:10.1007/
+assessment of the progressive rock fracture mechanism of s00603-016-0959-3
+crackedchevron notchedBraziliandiscspecimens. RockMech Ritchie RO, Knott JF, Rice JR (1973) On the relationship between
+RockEng48:463–479.doi:10.1007/s00603-014-0587-8 criticaltensilestressandfracturetoughnessinmildsteel.JMech
+Erdogan F, Sih GC (1963) On the crack extension in plates under PhysSolids21:395–410.doi:10.1016/0022-5096(73)90008-2
+plane loading and transverse shear. J Fluids Eng 85:519–525. Schmidt RA (1980) Microcrack model and its significance to
+doi:10.1115/1.3656897 hydraulic fracturing andfracturetoughnesstesting. In:21stUS
+FowellRJ(1995)SuggestedmethodfordeterminingmodeIfracture symposium on rock mechanics (USRMS), American Rock
+toughness using cracked chevron notched Brazilian disc MechanicsAssociation,Rolla,Missouri,pp581–590
+(CCNBD)specimens.IntJRockMechMinSci32:57–64 Seweryn A (1998) A non-local stress and strain energy release rate
+Funatsu T, Shimizu N, Kuruppu M, Matsui K (2014) Evaluation of mixed mode fracture initiation and propagation criteria. Eng
+modeIfracturetoughnessassistedbythenumericaldetermina- FractMech59:737–760.doi:10.1016/S0013-7944(97)00175-6
+tionofK-resistance.RockMechRockEng48:143–157.doi:10. Sheity DK, Rosenfield AR, Duckworth WH (1985) Fracture tough-
+1007/s00603-014-0550-8 ness of ceramics measured by a chevron-notch diametral-
+Hasanpour R, Choupani N (2009) Rock fracture characterization compression test. J Am Ceram Soc 68:C325–C327. doi:10.
+using the modified Arcan test specimen. Int J Rock Mech Min 1111/j.1151-2916.1985.tb10135.x
+Sci46:346–354.doi:10.1016/j.ijrmms.2008.07.004 Sih GC (1974) Strain-energy-density factor applied to mixed mode
+HussainMA,PuSL,UnderwoodJ(1974)Strainenergyreleaserate crackproblems.IntJFract10:305–321.doi:10.1007/BF00035493
+for a crack under combined mode I and mode II. Fract Anal SmithDJ,AyatollahiMR,PavierMJ(2006)Ontheconsequencesof
+560:2–28.doi:10.1520/STP33130S T-stress in elastic brittle fracture. Proc Natl Acad Sci USA
+Kfouri AP, Brown MW (1995) Fracture criterion for cracks under 462:2415–2437.doi:10.1098/rspa.2005.1639
+mixed-mode loading. Fatigue Fract Eng Mater Struct SusmelL,TaylorD(2008)Thetheoryofcriticaldistancestopredict
+18:959–969.doi:10.1111/j.1460-2695.1995.tb00920.x staticstrengthofnotchedbrittlecomponentssubjectedtomixed-
+Khan SMA, Khraisheh MK (2000) Analysis of mixed mode crack mode loading. Eng Fract Mech 75:534–550. doi:10.1016/j.
+initiation angles under various loading conditions. Eng Fract engfracmech.2007.03.035
+Mech67:397–419.doi:10.1016/S0013-7944(00)00068-0 Swartz SE, Taha NM (1990) Mixed mode crack propagation and
+KhanSMA,Khraisheh MK(2004)Anewcriterionformixedmode fracturein concrete.Eng Fract Mech35:137–144.doi:10.1016/
+fractureinitiationbasedonthecracktipplasticcoreregion.IntJ 0013-7944(90)90191-I
+Plast20:55–84.doi:10.1016/s0749-6419(03)00011-1 TheocarisPS,AndrianopoulosNP(1983)Failuretheoriesforglassy
+Kong XM, Schlu¨ter N, Dahl W (1995) Effect of triaxial stress on polymers:theT-criterionforvariousyieldloci.PureApplChem
+mixed-modefracture.EngFractMech52:379–388.doi:10.1016/ 55:845–852.doi:10.1351/pac198355050845
+0013-7944(94)00228-A WangQZ,FengF,NiM,GouXP(2011)MeasurementofmodeIand
+KuruppuMD(1997)Fracturetoughnessmeasurementusingchevron mode II rock dynamic fracture toughness with cracked straight
+notchedsemi-circularbendspecimen.IntJFract86:L33–L38 through flattened Brazilian disc impacted by split Hopkinson
+LeguillonD(2002)Strengthortoughness?Acriterionforcrackonset pressure bar. Eng Fract Mech 78:2455–2469. doi:10.1016/j.
+atanotch.EurJMechASolids21:61–72.doi:10.1016/S0997- engfracmech.2011.06.004
+7538(01)01184-6 Wang J, Ren L, Xie LZ, Xie HP, Ai T (2016) Maximum mean
+LimIL,JohnstonIW,ChoiSK,BolandJN(1994)Fracturetestingof principal stress criterion for three-dimensional brittle fracture.
+a soft rock with semi-circular specimens under three-point IntJSolidsStruct102–103:142–154.doi:10.1016/j.ijsolstr.2016.
+bending. Part 2—mixed-mode. Int J Rock Mech Min Sci 10.009
+31:199–212.doi:10.1016/0148-9062(94)90464-2 WhitcombJD(1986)Parametricanalyticalstudyofinstability-related
+LuoL,WangQZ(2009)Concurrentmeasurementoftensilestrength delamination growth. Compos Sci Technol 25:19–48. doi:10.
+andfracturetoughnessofquasi-brittlematerialsusingU-notched 1016/0266-3538(86)90019-9
+beams:theoreticalanalysis.EngMech26:244–250 Williams ML (1957) On the stress distribution at the base of a
+Mro´z KP, Mro´z Z (2010) On crack path evolution rules. Eng Fract stationarycrack.JApplMech24:109–114
+Mech77:1781–1807.doi:10.1016/j.engfracmech.2010.03.038 WuC-H(1978)Fractureundercombinedloadsbymaximum-energy-
+NuismerRJ(1975)Anenergyreleaseratecriterionformixedmode release-rate criterion. J Appl Mech 45:553–558. doi:10.1115/1.
+fracture.IntJFract11:245–250.doi:10.1007/BF00038891 3424360
+Palaniswamy K, Knauss WG (1972) Propagation of a crack under Yehia NAB, Shephard MS (1987) The NT-criterion for predicting
+general, in-plane tension. Int J Fract 8:114–117. doi:10.1007/ crack growth increments. Eng Fract Mech 26:371–382. doi:10.
+BF00185207 1016/0013-7944(87)90019-1
+RaoQ,SunZ,StephanssonO,LiC,StillborgB(2003)Shearfracture ZhangX,JeffreyRG,BungerAP,ThiercelinM(2011)Initiationand
+(modeII)ofbrittlerock.IntJRockMechMinSci40:355–375. growth of a hydraulic fracture from a circular wellbore. Int J
+doi:10.1016/S1365-1609(03)00003-0 RockMechMinSci48:984–995.doi:10.1016/j.ijrmms.2011.06.
+RenL,ZhuZ,WangM,ZhengT,AiT(2013a)Mixed-modeelastic- 005
+plasticfractures:improvedR-criterion.JEngMech140:04014033
+123
+
+
+===== PAGE 19 =====
+FractureBehaviorInvestigationofaTypicalSandstoneUnderMixed-ModeI/IILoadingUsing…
+ZhangR,AiT,LiH,ZhangZ,LiuJ(2013)3Dreconstructionmethod Zhao Y (1990) Elliptic rule criterion for mixed mode crack
+and connectivity rules of fracture networks generated under propagation. Eng Fract Mech 37:283–292. doi:10.1016/0013-
+differentmininglayouts.IntJRockMechMinSci23:863–871. 7944(90)90041-E
+doi:10.1016/j.ijmst.2013.10.013 ZhouHW,XieH(2003)Directestimationofthefractaldimensions
+ZhangR,AiT,ZhouHW,JuY,ZhangZT(2015)Fractalandvolume ofafracturesurfaceofrock.SurfRevLett10:751–762.doi:10.
+characteristics of 3D mining-induced fractures under typical 1142/S0218625X03005591
+mining layouts. Environ Earth Sci 73:6069–6080. doi:10.1007/
+s12665-015-4376-9
+123
