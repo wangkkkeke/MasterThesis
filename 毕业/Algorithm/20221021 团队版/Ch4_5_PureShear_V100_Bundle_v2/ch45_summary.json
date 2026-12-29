@@ -1,0 +1,35 @@
+{
+  "SH0_PureFEM_ct11": {
+    "label": "SH0 \u7eaf FEM",
+    "ux_um": 30.0,
+    "fx_top_N": -7532.749,
+    "fy_top_N": -1.966213,
+    "fx_bot_N": 7583.365,
+    "closure_pct": 0.6719459257171583,
+    "vs_sh0_pct": -0.0,
+    "vs_ana_pct": 58.382541232638886,
+    "broken": 0
+  },
+  "SH1_Sym_Raw_ct11": {
+    "label": "SH1 \u5171\u751f\u672a\u6807\u5b9a",
+    "ux_um": 30.0,
+    "fx_top_N": -7708.453,
+    "fy_top_N": 1330.132,
+    "fx_bot_N": 7718.195,
+    "closure_pct": 0.12638074072708597,
+    "vs_sh0_pct": 2.3325349085705716,
+    "vs_ana_pct": 59.7443343874008,
+    "broken": 81
+  },
+  "SH2_Sym_Match_ct11": {
+    "label": "SH2 \u964d\u4f4e kn/kt",
+    "ux_um": 30.0,
+    "fx_top_N": -6678.395,
+    "fy_top_N": 912.4688,
+    "fx_bot_N": 6676.385,
+    "closure_pct": 0.030097051761691515,
+    "vs_sh0_pct": -11.341862047972121,
+    "vs_ana_pct": 51.76087394593254,
+    "broken": 15
+  }
+}

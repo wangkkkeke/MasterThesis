@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>8.7.97 滚刀全程对比</title>
+<style>
+body { max-width: 920px; margin: 24px auto; font-family: "Microsoft YaHei", Arial, sans-serif; line-height: 1.45; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #ccc; padding: 0.35rem 0.45rem; text-align: left; }
+img { width: 100%; height: auto; }
+</style></head><body>
+<h1>8.7.97 纯 DEM 与共生对比</h1>
+<p>两次都在 FemDem 8.7.97（Build 2026-11-16）上跑完 280000 步。预定窗口内接触不连续，平均竖向力不能当作破岩验收通过。</p>
+<table>
+<tr><th></th><th>共生</th><th>纯 DEM</th></tr>
+<tr><td>窗口接触比例（Fy&gt;100 N）</td><td>0.299</td><td>0.354</td></tr>
+<tr><td>窗口全部样本平均 Fy</td><td>0.396 kN</td><td>0.526 kN</td></tr>
+<tr><td>全程 Fy 峰值 / 所在 Ux</td><td>20.04 kN / 0.034 m</td><td>47.80 kN / 0.007 m</td></tr>
+<tr><td>窗口平均 Fx</td><td>-0.085 kN</td><td>-0.093 kN</td></tr>
+</table>
+<figure><img src="cutter_8797_forces_ux.png" alt="8.7.97 竖向力和水平力随刀具位移，灰带为预定窗口">
+<figcaption>灰带 Ux = 0.083–0.240 m，对应 t = 0.02768–0.08008 s。力在进入该段后已降到 1 kN 量级附近。</figcaption></figure>
+<p>文献链不把这组 0.4–0.5 kN 拿去和 Labra 等的约 191 kN 判通过或失败。刀径、岩样和本构都不同，而且这里没有持续切削力。</p>
+<p>数据：<a href="monitor_kN.csv">monitor_kN.csv</a></p>
+</body></html>

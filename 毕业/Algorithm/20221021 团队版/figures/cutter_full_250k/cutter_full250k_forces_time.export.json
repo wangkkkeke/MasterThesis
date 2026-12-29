@@ -1,0 +1,53 @@
+{
+  "notice": "Export completed with explicit settings. This report does not establish visual, accessibility, scientific-integrity, or journal-submission compliance.",
+  "outputs": [
+    {
+      "format": "pdf",
+      "kind": "vector-container",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\cutter_full250k_forces_time.pdf",
+      "size_bytes": 84632
+    },
+    {
+      "format": "png",
+      "kind": "raster",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\cutter_full250k_forces_time.png",
+      "size_bytes": 1147871
+    }
+  ],
+  "provenance": {
+    "missing_data": "monitor every 200 outer steps after step 1",
+    "publisher": "unspecified; 180 mm width is provisional",
+    "raw_data": [
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\disc_cutter_roll_sym_iface2_e104_100k_st158_collect.zip",
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\disc_cutter_roll_dem_formal_100k_st158_collect.zip"
+    ],
+    "transformations": [
+      "t_mech from the monitor; Fx, Fy, Fz divided by 1000",
+      "all 1251 rows; no smoothing",
+      "gray span is the recorded time of the predeclared Ux window 0.083-0.240 m"
+    ],
+    "uncertainty": "none drawn"
+  },
+  "schema_version": "1.0",
+  "settings": {
+    "bbox_inches": null,
+    "dpi": 600.0,
+    "facecolor": "white",
+    "figure_size_inches": [
+      7.086614173228347,
+      6.141732283464568
+    ],
+    "font_mode": "truetype",
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "pad_inches": 0.1,
+    "transparent": false
+  },
+  "versions": {
+    "matplotlib": "3.10.6",
+    "pillow": "12.3.0"
+  },
+  "warnings": []
+}

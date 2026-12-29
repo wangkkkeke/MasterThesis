@@ -1,0 +1,57 @@
+{
+  "notice": "Export completed with explicit settings. This report does not establish visual, accessibility, scientific-integrity, or journal-submission compliance.",
+  "outputs": [
+    {
+      "format": "pdf",
+      "kind": "vector-container",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_e104_8p4p80\\cutter_force_bonds.pdf",
+      "size_bytes": 49019
+    },
+    {
+      "format": "png",
+      "kind": "raster",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_e104_8p4p80\\cutter_force_bonds.png",
+      "size_bytes": 734220
+    }
+  ],
+  "provenance": {
+    "missing_data": "no monitor rows excluded; particles outside the layer or x grid are counted in the caption, not dropped silently",
+    "publisher": "unspecified; 180 mm width is a provisional double-column size",
+    "raw_data": [
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\out-disc_cutter_roll_sym_iface2_e104_100k_st158\\zMonitor-Node-cutter.csv",
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\out-disc_cutter_roll_dem_formal_100k_st158\\zMonitor-Node-cutter.csv",
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\out-disc_cutter_roll_sym_iface2_e104_100k_st158\\disc_cutter_roll_sym_iface2_e104_100k_st158-dem-bonds-100000.vtk",
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\out-disc_cutter_roll_dem_formal_100k_st158\\disc_cutter_roll_dem_formal_100k_st158-dem-bonds-100000.vtk"
+    ],
+    "transformations": [
+      "Fx and Fy divided by 1000 to convert N to kN; every monitor row retained",
+      "no smoothing or interpolation",
+      "broken particle = unique endpoint of a bond with broken=1 at step 100000",
+      "layer assignment: nearest center 0.0162+i*0.0056 m within 0.0028 m",
+      "x bins [0,0.14) m, width 0.02 m, left-closed right-open"
+    ],
+    "uncertainty": "window SD is the sample standard deviation of consecutive monitor samples, not a replicate SE"
+  },
+  "schema_version": "1.0",
+  "settings": {
+    "bbox_inches": null,
+    "dpi": 600.0,
+    "facecolor": "white",
+    "figure_size_inches": [
+      7.086614173228347,
+      5.826771653543307
+    ],
+    "font_mode": "truetype",
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "pad_inches": 0.1,
+    "transparent": false
+  },
+  "versions": {
+    "matplotlib": "3.10.6",
+    "pillow": "12.3.0"
+  },
+  "warnings": []
+}

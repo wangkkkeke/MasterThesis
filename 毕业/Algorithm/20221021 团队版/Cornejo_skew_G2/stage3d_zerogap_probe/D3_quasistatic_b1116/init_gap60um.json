@@ -1,0 +1,13 @@
+{
+  "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\Cornejo_skew_G2\\stage3d_zerogap_probe\\D3_quasistatic_b1116\\initcheck_gap60um.inp",
+  "exe": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-11-16\\FemDem.exe",
+  "pid": 26420,
+  "exit_code": 0,
+  "elapsed_s": 2.58,
+  "parsed_init": {
+    "dem_bonds": null,
+    "face_bonds": null,
+    "kn_line": null
+  },
+  "console_snapshot_head": ""
+}

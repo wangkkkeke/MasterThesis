@@ -1,0 +1,53 @@
+{
+  "notice": "Export completed with explicit settings. This report does not establish visual, accessibility, scientific-integrity, or journal-submission compliance.",
+  "outputs": [
+    {
+      "format": "pdf",
+      "kind": "vector-container",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_e104_8p4p80\\cutter_contact_monitor.pdf",
+      "size_bytes": 47467
+    },
+    {
+      "format": "png",
+      "kind": "raster",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_e104_8p4p80\\cutter_contact_monitor.png",
+      "size_bytes": 1041775
+    }
+  ],
+  "provenance": {
+    "missing_data": "no gaps in the recorded 200-step monitor sequence",
+    "publisher": "unspecified; 180 mm width is provisional",
+    "raw_data": [
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\out-disc_cutter_roll_sym_iface2_e104_100k_st158\\zMonitor-Node-cutter.csv",
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\out-disc_cutter_roll_dem_formal_100k_st158\\zMonitor-Node-cutter.csv"
+    ],
+    "transformations": [
+      "columns Ux, Fx, Fy, Fz; forces divided by 1000 to kN",
+      "all 501 monitor rows; sample interval is 200 outer steps",
+      "no smoothing, interpolation, or row exclusion"
+    ],
+    "uncertainty": "none drawn; window SD is a time-series sample SD, not a replicate SE"
+  },
+  "schema_version": "1.0",
+  "settings": {
+    "bbox_inches": null,
+    "dpi": 600.0,
+    "facecolor": "white",
+    "figure_size_inches": [
+      7.086614173228347,
+      5.905511811023622
+    ],
+    "font_mode": "truetype",
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "pad_inches": 0.1,
+    "transparent": false
+  },
+  "versions": {
+    "matplotlib": "3.10.6",
+    "pillow": "12.3.0"
+  },
+  "warnings": []
+}

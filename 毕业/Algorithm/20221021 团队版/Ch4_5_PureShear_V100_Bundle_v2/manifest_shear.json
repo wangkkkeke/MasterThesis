@@ -1,0 +1,50 @@
+[
+  {
+    "case": "SH0_PureFEM_ct11",
+    "mode": "pure_fem",
+    "n_fem_elems": 10800,
+    "n_dem": 0,
+    "phi": 0.74,
+    "kn_use": 65973884.4,
+    "kt_use": 26389553.8,
+    "y_face_top_mm": 40.0,
+    "d_bot_mm": 0.0,
+    "d_top_mm": 0.0,
+    "n_layer_bot": 0,
+    "n_layer_top": 0,
+    "V_ana_N": 12902.4,
+    "sha256_12": "fc1e7eda695c"
+  },
+  {
+    "case": "SH1_Sym_Raw_ct11",
+    "mode": "sym_raw",
+    "n_fem_elems": 7200,
+    "n_dem": 1845,
+    "phi": 0.56604,
+    "kn_use": 65973884.4,
+    "kt_use": 26389553.8,
+    "y_face_top_mm": 37.7469,
+    "d_bot_mm": 1.525,
+    "d_top_mm": 1.525,
+    "n_layer_bot": 270,
+    "n_layer_top": 270,
+    "V_ana_N": 12902.4,
+    "sha256_12": "c5be805579d6"
+  },
+  {
+    "case": "SH2_Sym_Match_ct11",
+    "mode": "sym_match",
+    "n_fem_elems": 7200,
+    "n_dem": 1845,
+    "phi": 0.56604,
+    "kn_use": 33141603.0,
+    "kt_use": 13256641.2,
+    "y_face_top_mm": 37.7469,
+    "d_bot_mm": 1.525,
+    "d_top_mm": 1.525,
+    "n_layer_bot": 270,
+    "n_layer_top": 270,
+    "V_ana_N": 12902.4,
+    "sha256_12": "e3f75e56f67c"
+  }
+]

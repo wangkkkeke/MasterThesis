@@ -1,0 +1,44 @@
+[
+  {
+    "case": "S0_PureFEM_ct11",
+    "mode": "pure_fem",
+    "n_fem_elems": 4395,
+    "n_dem_particles": 0,
+    "phi_dem": 0.74,
+    "kn_use": 87965179.22242434,
+    "foot_gap_mm": 0.01,
+    "net_indent_mm": 0.08,
+    "v_load_m_s": 0.0375,
+    "n_steps": 12000,
+    "dt_s": 2e-07,
+    "sha256_12": "e7e71e1ac732"
+  },
+  {
+    "case": "S1_Sym_Raw_ct11",
+    "mode": "sym_raw",
+    "n_fem_elems": 3895,
+    "n_dem_particles": 6120,
+    "phi_dem": 0.65935,
+    "kn_use": 87965179.22242434,
+    "foot_gap_mm": 0.22,
+    "net_indent_mm": 0.08,
+    "v_load_m_s": 0.125,
+    "n_steps": 12000,
+    "dt_s": 2e-07,
+    "sha256_12": "074de76cc542"
+  },
+  {
+    "case": "S2_Sym_Match_ct11",
+    "mode": "sym_match",
+    "n_fem_elems": 3895,
+    "n_dem_particles": 6120,
+    "phi_dem": 0.65935,
+    "kn_use": 34790592.60533841,
+    "foot_gap_mm": 0.22,
+    "net_indent_mm": 0.08,
+    "v_load_m_s": 0.125,
+    "n_steps": 12000,
+    "dt_s": 2e-07,
+    "sha256_12": "689bd835e8d8"
+  }
+]

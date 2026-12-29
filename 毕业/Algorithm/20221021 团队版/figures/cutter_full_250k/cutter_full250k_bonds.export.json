@@ -1,0 +1,53 @@
+{
+  "notice": "Export completed with explicit settings. This report does not establish visual, accessibility, scientific-integrity, or journal-submission compliance.",
+  "outputs": [
+    {
+      "format": "pdf",
+      "kind": "vector-container",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\cutter_full250k_bonds.pdf",
+      "size_bytes": 24695
+    },
+    {
+      "format": "png",
+      "kind": "raster",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\cutter_full250k_bonds.png",
+      "size_bytes": 295372
+    }
+  ],
+  "provenance": {
+    "missing_data": "particles outside a model's lattice or outside x [0, 0.24) are counted in the caption",
+    "publisher": "unspecified; 180 mm width is provisional",
+    "raw_data": [
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\source\\disc_cutter_roll_sym_iface2_e104_100k_st158-dem-bonds-250000.vtk",
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\source\\disc_cutter_roll_dem_formal_100k_st158-dem-bonds-250000.vtk"
+    ],
+    "transformations": [
+      "broken particle = unique endpoint of broken=1 at step 250000",
+      "layer tolerance 0.0028 m on each model's own lattice",
+      "x bins [0, 0.24) m, width 0.02 m"
+    ],
+    "uncertainty": "counts, not an error bar"
+  },
+  "schema_version": "1.0",
+  "settings": {
+    "bbox_inches": null,
+    "dpi": 600.0,
+    "facecolor": "white",
+    "figure_size_inches": [
+      7.086614173228347,
+      4.330708661417323
+    ],
+    "font_mode": "truetype",
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "pad_inches": 0.1,
+    "transparent": false
+  },
+  "versions": {
+    "matplotlib": "3.10.6",
+    "pillow": "12.3.0"
+  },
+  "warnings": []
+}

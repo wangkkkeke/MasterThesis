@@ -1,0 +1,11 @@
+250000 步，8.4.80。参考为本次纯 DEM。
+窗口 n=657，接触比例 1。
+Fy 均值 56.110 对 53.913 kN，相对误差 4.07%。
+Fy 样本标准差 3.479 对 3.749 kN，不是重复试验标准误。
+Fx 均值 -2.626 对 -2.437 kN。
+断键 688 对 769；断键颗粒 861 对 875。
+层外颗粒：共生 13，纯 DEM 11。
+x<0：共生 17，纯 DEM 2；x≥0.24：共生 0，纯 DEM 1。
+共生模型在 y=5.0 mm 和 10.6 mm 没有颗粒，这两层不画成零断键。
+力图：[{'path': 'D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\cutter_full250k_forces.pdf', 'format': 'pdf', 'kind': 'vector-container', 'size_bytes': 82705}, {'path': 'D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\cutter_full250k_forces.png', 'format': 'png', 'kind': 'raster', 'size_bytes': 1159319}]
+断键图：[{'path': 'D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\cutter_full250k_bonds.pdf', 'format': 'pdf', 'kind': 'vector-container', 'size_bytes': 24695}, {'path': 'D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\cutter_full250k_bonds.png', 'format': 'png', 'kind': 'raster', 'size_bytes': 295372}]

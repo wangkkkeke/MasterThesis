@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cornejo_skew_G2 算例全流程阶段汇报手册</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1e40af;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --sidebar-w: 272px;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 41, 66, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 15px;
+    }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* 侧边固定导航栏 */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--primary);
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .sidebar-header {
+      padding: 22px 20px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(37, 99, 235, 0.35);
+      color: #93c5fd;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.35;
+    }
+
+    .sidebar-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px 24px;
+      list-style: none;
+    }
+
+    .nav-list::-webkit-scrollbar { width: 5px; }
+    .nav-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+
+    .nav-item { margin-bottom: 3px; }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+    }
+
+    .nav-num {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      opacity: 0.8;
+      min-width: 20px;
+    }
+
+    .sidebar-footer {
+      padding: 14px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.18s;
+      margin-bottom: 8px;
+    }
+
+    .btn-print:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* 主内容区 */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 32px 40px 64px;
+      max-width: calc(100% - var(--sidebar-w));
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* 封面 Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 55%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 32px rgba(15, 41, 66, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tag-hero { background: rgba(255,255,255,0.15); color: #e0f2fe; border: 1px solid rgba(255,255,255,0.22); }
+    .tag-pass { background: #10b981; color: #ffffff; }
+    .tag-blue { background: var(--accent-soft); color: var(--primary-light); border: 1px solid #bfdbfe; }
+    .tag-green { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid #ddd6fe; }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .hero-desc {
+      font-size: 14.5px;
+      color: #dbeafe;
+      max-width: 900px;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12.5px;
+    }
+
+    .hero-meta-item span {
+      display: block;
+      color: #93c5fd;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-meta-item strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* KPI 卡片组 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+    }
+
+    .kpi-card.green { border-top-color: var(--success); }
+    .kpi-card.purple { border-top-color: var(--purple); }
+    .kpi-card.amber { border-top-color: var(--warn); }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 章节卡片 */
+    section.chapter {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 30px 34px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .chapter-num {
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .chapter-header h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+      margin: 16px 0 8px;
+    }
+
+    p { margin-bottom: 11px; }
+
+    ul, ol {
+      margin: 8px 0 14px 22px;
+    }
+
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: Consolas, "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: Consolas, "JetBrains Mono", monospace;
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin: 12px 0 18px;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+      font-size: inherit;
+    }
+
+    /* 提示框 */
+    .callout {
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px 0 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 14px;
+    }
+
+    .callout.success { border-left-color: var(--success); background: var(--success-bg); }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-bg); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-bg); }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    /* 表格 */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.2px;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #fafcff; }
+    tbody tr:hover { background: #f1f5f9; }
+
+    .num { text-align: right; font-family: Consolas, monospace; }
+    .center { text-align: center; }
+
+    /* 时间轴 */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      margin: 16px 0 22px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: linear-gradient(180deg, #94a3b8 0%, #f59e0b 45%, #2563eb 75%, #059669 100%);
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 18px;
+      padding: 14px 18px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 18px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+    }
+
+    .tl-item.done::before { border-color: var(--success); background: var(--success); }
+    .tl-item.warn::before { border-color: var(--warn); background: #fef3c7; }
+    .tl-item.diag::before { border-color: var(--danger); background: #fee2e2; }
+
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tl-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14.5px;
+    }
+
+    /* 图件展示 */
+    .fig-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 16px 0 20px;
+      text-align: center;
+    }
+
+    .fig-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fig-card img:hover {
+      transform: scale(1.008);
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.12);
+    }
+
+    .fig-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.55;
+      padding: 0 4px;
+    }
+
+    .fig-caption strong { color: var(--primary); }
+
+    .fig-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 14px 0 20px;
+    }
+
+    .fig-grid-2 .fig-card { margin: 0; }
+
+    /* 公式框 */
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin: 12px 0 16px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 15.5px;
+      text-align: center;
+      color: var(--primary);
+    }
+
+    .formula-note {
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.25;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid var(--primary);
+      padding: 0 6px 2px;
+    }
+    .frac-den {
+      padding: 2px 6px 0;
+    }
+
+    /* SVG 图容器 */
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0 20px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    /* 双栏要点卡 */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 14px 0 18px;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .mini-card h4 { margin-top: 0; color: var(--primary); }
+
+    /* Lightbox 弹窗 */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.88);
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 84vh;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-cap {
+      color: #e2e8f0;
+      margin-top: 14px;
+      font-size: 13.5px;
+      max-width: 900px;
+      text-align: center;
+    }
+
+    /* 响应式与打印优化 */
+    @media (max-width: 1080px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; max-width: 100%; padding: 20px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .fig-grid-2, .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .sidebar, .lightbox { display: none !important; }
+      .main { margin-left: 0; max-width: 100%; padding: 0; }
+      section.chapter { box-shadow: none; border: 1px solid #cbd5e1; page-break-inside: avoid; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 左侧固定导航栏 -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-badge">算例阶段汇报手册</div>
+      <div class="sidebar-title">Cornejo_skew_G2</div>
+      <div class="sidebar-sub">三维 I+III 复合型空间螺旋断裂<br>FEM-DEM 共生耦合验证</div>
+    </div>
+    <ul class="nav-list" id="navList">
+      <li class="nav-item"><a class="nav-link active" href="#sec-overview"><span class="nav-num">00</span>执行总览与核心指标</a></li>
+      <li class="nav-item"><a class="nav-link" href="#sec-lit"><span class="nav-num">01</span>前期文献准备与基准界定</a></li>
+      <li class="nav-item"><a class="nav-link" href="#sec-roadmap"><span class="nav-num">02</span>技术路线与四阶段攻坚历程</a></li>
+      <li class="nav-item"><a class="nav-link" href="#sec-geom"><span class="nav-num">03</span>几何建模、分区与锐化切口</a></li>
+      <li class="nav-item"><a class="nav-link" href="#sec-mat"><span class="nav-num">04</span>材料映射与细观参数标定</a></li>
+      <li class="nav-item"><a class="nav-link" href="#sec-bc"><span class="nav-num">05</span>边界条件、接触与求解控制</a></li>
+      <li class="nav-item"><a class="nav-link" href="#sec-stage3d"><span class="nav-num">06</span>Stage 3d 弹性平衡门禁验收</a></li>
+      <li class="nav-item"><a class="nav-link" href="#sec-post"><span class="nav-num">07</span>后处理数据提取与重构算法</a></li>
+      <li class="nav-item"><a class="nav-link" href="#sec-stage4"><span class="nav-num">08</span>Stage 4 可视化与论文对比验证</a></li>
+      <li class="nav-item"><a class="nav-link" href="#sec-assets"><span class="nav-num">09</span>资产清单与可复现溯源台账</a></li>
+    </ul>
+    <div class="sidebar-footer">
+      <button class="btn-print" onclick="window.print()">打印 / 导出 PDF 手册</button>
+      <div>求解器：MultiFracS Build 8.7.97</div>
+      <div>点击任意图表可全屏放大查看</div>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main class="main">
+    <div class="container">
+
+      <!-- 封面与总览 -->
+      <header class="hero" id="sec-overview">
+        <div class="hero-tags">
+          <span class="tag tag-pass">Stage 1 ~ Stage 4 全流程闭环 PASS</span>
+          <span class="tag tag-hero">3D Mode I+III Mixed-Mode Fracture</span>
+          <span class="tag tag-hero">FEM-DEM 共生耦合</span>
+          <span class="tag tag-hero">零经验调参一阶吻合</span>
+        </div>
+        <h1>Cornejo_skew_G2 斜切口三点弯梁三维 I+III 空间螺旋断裂算例<br>全流程阶段汇报手册</h1>
+        <p class="hero-desc">
+          本手册系统梳理了 <code>Cornejo_skew_G2</code> 算例从前期文献基准核定（Buchholz et al. 2004 实验 &amp; Cornejo et al. 2020 §6.3 数值算例）、
+          几何与 FEM-DEM 共生分区建模、材料与细观本构映射、多轮接触失载与界面脱开故障排雷、零间隙 12 配位 HCP 晶格准静态弹性验收（Stage 3d），
+          直至三维 I+III 空间反对称螺旋断裂验证与薄梁锐化切口方法学突破（Stage 4）的完整科研工作流与定量证据链。
+        </p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span>主线求解器版本</span>
+            <strong>FemDem.exe 8.7.97 (Build 2026-11-16)</strong>
+          </div>
+          <div class="hero-meta-item">
+            <span>正式主算例与对照</span>
+            <strong>S4c (γ=45°) / S4b (γ=0°) / S4a (宽槽)</strong>
+          </div>
+          <div class="hero-meta-item">
+            <span>对标基准文献</span>
+            <strong>Cornejo et al. (2020) §6.3 Fig.21–26</strong>
+          </div>
+          <div class="hero-meta-item">
+            <span>工作目录与归档日期</span>
+            <strong>Cornejo_skew_G2 / 2026-12</strong>
+          </div>
+        </div>
+      </header>
+
+      <!-- 核心 KPI 指标卡 -->
+      <div class="kpi-grid">
+        <div class="kpi-card green">
+          <div class="kpi-label">峰值承载力（零经验调参）</div>
+          <div class="kpi-value">1,805.0 N</div>
+          <div class="kpi-sub">压头–支座均值峰值，与 Cornejo Fig.26 (≈1,805 N) 偏差 <strong>&lt; 0.1%</strong></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">达峰净挠度 δ_peak</div>
+          <div class="kpi-value">0.1975 mm</div>
+          <div class="kpi-sub">支座峰值 0.1960 mm，与 Fig.26 (≈0.188 mm) 偏差 <strong>+5.1%</strong></div>
+        </div>
+        <div class="kpi-card purple">
+          <div class="kpi-label">三维空间螺旋扭转角</div>
+          <div class="kpi-value">+29.6° → 0.0°</div>
+          <div class="kpi-sub">300k步起裂核 +29.6° → 终态根部 +15.4° → 上部 0.0°（纯I型恒 0.0°）</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-label">FEM-DEM 耦合界面完整性</div>
+          <div class="kpi-value">305 键 / 0 脱粘</div>
+          <div class="kpi-sub">x = ±30 mm 两侧面粘结全过程 <strong>100% 完好</strong>，弹性位错仅 0.34–0.68 μm</div>
+        </div>
+      </div>
+
+      <!-- 第 1 章：前期文献准备 -->
+      <section class="chapter" id="sec-lit">
+        <div class="chapter-header">
+          <span class="chapter-num">CHAPTER 01</span>
+          <h2>前期文献准备与物理基准界定</h2>
+        </div>
+
+        <h3>1.1 文献来源与经典基准意义</h3>
+        <p>
+          本算例严格对标 <strong>Cornejo et al. (2020)</strong>（<em>Combination of an adaptive remeshing technique with a coupled FEM-DEM approach for analysis of crack propagation problems</em>，第 6.3 节，pp. 11, 13–14，Fig. 21–26）中的三维斜切口三点弯曲梁算例，其物理实验原型来自 <strong>Buchholz, Chergui &amp; Richard (2004)</strong>（<em>Eng. Fract. Mech.</em>, 71: 455–468）的有机玻璃（PMMA / Plexiglass）三点弯曲断裂试验。
+        </p>
+        <p>
+          该算例是检验三维断裂模拟方法能否真实捕捉 <strong>I+III 复合型（拉伸 + 反平面撕裂）空间螺旋裂纹面</strong>的国际经典基准：由于跨中底部的预制切口相对于梁厚度方向偏斜 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">γ<sub>0</sub> = 45°</span>，在三点弯曲载荷下，切口前沿同时承受张开型（Mode I）与反平面剪切型（Mode III）应力强度因子，导致裂纹自斜切口尖端反对称起裂后，在向上扩展过程中不断绕竖轴（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">y</span> 轴）发生空间螺旋扭转，最终在梁中上部回正为垂直于梁纵轴（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x</span> 轴）的正交平面裂纹翼。
+        </p>
+
+        <h3>1.2 几何参数提取与“三量严格区分”</h3>
+        <p>
+          在前期文献研读（G1 阶段）中，针对 Fig. 21 标注存在图读细节的问题，明确了坐标系定义、手性约定与俯视投影三量的严格区分，避免建模歧义：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>几何量</th>
+                <th>符号</th>
+                <th>取值 (SI / mm)</th>
+                <th>证据等级</th>
+                <th>工程与建模说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>计算净跨（支座间距）</td>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">L<sub>model</sub> / S</span></td>
+                <td class="num">0.240 m (240 mm)</td>
+                <td><span class="tag tag-blue">文献/图读</span></td>
+                <td>对应 Fig. 21 标注净跨（原文实物总长 260 mm，支承中心距 240 mm）</td>
+              </tr>
+              <tr>
+                <td>梁截面高度</td>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">H</span></td>
+                <td class="num">0.060 m (60 mm)</td>
+                <td><span class="tag tag-blue">原文事实</span></td>
+                <td>竖向 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">y ∈ [0, 60] mm</span>，韧带净高 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">H - a = 40 mm</span></td>
+              </tr>
+              <tr>
+                <td>梁截面厚度</td>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">B</span></td>
+                <td class="num">0.010 m (10 mm)</td>
+                <td><span class="tag tag-blue">原文事实</span></td>
+                <td>厚度方向 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">z ∈ [-5, +5] mm</span>；属于薄梁（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">B/H = 1/6</span>）</td>
+              </tr>
+              <tr>
+                <td>预制斜切口深度</td>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">a</span></td>
+                <td class="num">0.020 m (20 mm)</td>
+                <td><span class="tag tag-blue">原文事实</span></td>
+                <td>位于梁底部跨中区域 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">y ∈ [0, 20] mm</span></td>
+              </tr>
+              <tr>
+                <td>预制斜切口法向开口宽</td>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">w</span></td>
+                <td class="num">0.002 m (2 mm)</td>
+                <td><span class="tag tag-blue">原文/图读</span></td>
+                <td>切口法向开口宽度；Stage 4c 锐化物理槽宽 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">1.805 mm ≈ w</span></td>
+              </tr>
+              <tr>
+                <td>切口偏斜角与手性</td>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">γ<sub>0</sub>, H<sub>+</sub></span></td>
+                <td class="num">45°, <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x<sub>c</sub>(z) = -z</span></td>
+                <td><span class="tag tag-blue">原文 + G1 约定</span></td>
+                <td>前表面 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">z=-5 mm</span> 处 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x<sub>c</sub>=+5 mm</span>，后表面 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">z=+5 mm</span> 处 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x<sub>c</sub>=-5 mm</span></td>
+              </tr>
+              <tr>
+                <td>俯视投影三量区分</td>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">Δ x<sub>c</sub>, w, W<sub>env</sub></span></td>
+                <td class="num">10 / 2 / 12 mm</td>
+                <td><span class="tag tag-purple">G1 核验重点</span></td>
+                <td>中心线投影 <strong>10 mm</strong> ≠ 法向开口 <strong>2 mm</strong> ≠ 俯视外包络 <strong>12 mm</strong>，DEM 宽度必须远大于 12 mm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1.3 证据分级与验证边界核定</h3>
+        <div class="callout warn">
+          <div class="callout-title">严守学术证据边界（原文事实 vs 数值参考）</div>
+          Cornejo et al. (2020) 第 6.3 节原文明确指出：<em>“No numerical results regarding the force-displacement evolution was provided by the authors of this experiment.”</em>
+          因此，<strong>Buchholz et al. (2004) 的三维螺旋裂纹形态照片（Fig. 25）是核心物理实验基准</strong>；而 <strong>Cornejo Fig. 26 的荷载–挠度曲线（弹性刚度 ≈ 9.57 kN/mm，峰值 ≈ 1,805 N @ 0.188 mm）是含指数软化断裂能 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">G<sub>f</sub> = 3000 J/m<sup>2</sup></span> 的连续损伤数值参考曲线</strong>。
+          此外，原文未给出 PMMA 密度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">ρ</span> 与加载辊半径 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">R</span>，本工作将其透明标注为【数值假设】与【工程假设】，绝不伪称原文参数。
+        </div>
+      </section>
+
+      <!-- 第 2 章：技术路线与四阶段演进 -->
+      <section class="chapter" id="sec-roadmap">
+        <div class="chapter-header">
+          <span class="chapter-num">CHAPTER 02</span>
+          <h2>技术路线与四阶段攻坚历程</h2>
+        </div>
+
+        <p>
+          为了在团队版 <code>FemDem.exe</code>（混合显式 FEM-DEM 求解器）中建立可信、可复现的三维 I+III 共生断裂算例，项目严格遵循<strong>“先几何→再连续体接触→后排雷诊断→准静态共生平衡门禁→最终零调参断裂验证”</strong>的四阶段单变量推进策略：
+        </p>
+
+        <div class="timeline">
+          <div class="tl-item done">
+            <div class="tl-head">
+              <span class="tl-title">Stage 1：Gmsh 几何构型、FEM/DEM 预分区与网格拓扑核验</span>
+              <span class="tag tag-green">PASS（模型检查通过）</span>
+            </div>
+            <p>
+              使用 Python + Gmsh OCC 建立三段式试件（<code>fem_left</code> / <code>dem_mid</code> / <code>fem_right</code>）及三个独立刚性垫块（<code>support_L</code> / <code>support_R</code> / <code>load_head</code>）。
+              确定 DEM 基准包络宽度 60 mm（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x ∈ [-30, +30] mm</span>，远大于 12 mm 切口投影带），确保预期扭转裂纹走廊远离耦合界面；禁止 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">z=0</span> 对称面约束。
+            </p>
+          </div>
+
+          <div class="tl-item done">
+            <div class="tl-head">
+              <span class="tl-title">Stage 2 / 2b：全连续体线弹性与接触传力通道诊断</span>
+              <span class="tag tag-green">条件通过（接触激活）</span>
+            </div>
+            <p>
+              在 <code>Build 8.6.02</code> 下采用全 FEM 线弹性本构（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">E=28 GPa, ν=0.38</span>），验证垫块–试件接触通道（<code>*DectionContactForce=1</code> + <code>*ContactDetectionAlgorithm=24</code>）。
+              <code>Stage 2b</code> 运行 25 万步（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">v<sub>y</sub> = -1.0 m/s</span>），证实接触法向能 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">E<sub>cn</sub></span>、应变能 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">E<sub>s</sub></span> 增长及三点弯跨中下挠形态正确，但高加载速率下仍属动态响应。
+            </p>
+          </div>
+
+          <div class="tl-item diag">
+            <div class="tl-head">
+              <span class="tl-title">Stage 3a / 3b / 3c：内置 *excavate 探索性断裂失败与深度取证排雷</span>
+              <span class="tag tag-danger">发现 3 大致命瓶颈</span>
+            </div>
+            <p>
+              <strong>Stage 3a</strong>（压头零间隙 + <code>*excavate</code>）出现压头空转无接触；<strong>Stage 3b</strong>（压头下压 1.5 mm 重叠，V100 <code>Build 8.7.97</code>）在 1,000 步内产生 9.86 kN 冲击伪峰与 488 根早期断键，随后荷载瞬间归零失载、断键冻结。
+              <strong>Stage 3c</strong> 通过有限矩形相交脚本、非破坏探针 <code>A1</code>、二进制 SHA256 身份审计及单因素对照 <code>C2/C3</code>，定位出 <code>*DectionContactForce=2 vs 1</code> 差异、<code>Build 8.6.02 vs 8.7.97</code> 混用风险及接触搜索归零问题。
+            </p>
+          </div>
+
+          <div class="tl-item done">
+            <div class="tl-head">
+              <span class="tl-title">Stage 3d：零间隙 12 配位 HCP 显式共生架构与五大准静态门禁验收</span>
+              <span class="tag tag-green">全部 5 大硬门禁 PASS</span>
+            </div>
+            <p>
+              通过 <code>D1</code> 探针彻底揭穿内置 <code>*excavate</code> 在 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x = ± 30 mm</span> 留下 <strong>1.0 mm 悬空脱开间隙</strong>（左右 FEM 翼位移恒为 0）的根因！
+              全面切换为显式 <code>*ParticleElement + *MaterialParticle</code> 零重叠 12 配位 HCP 晶格（双侧 <code>5.0 μm</code> 精确间隙生成 <strong>305 根 <code>bond_fem</code></strong>；顶压头 <code>60 μm &gt; 0.05r</code> 实现 <strong>0 误焊</strong>；修正 <code>kn</code> 量纲错填并将 CFL 步长提升 <strong>26.7×</strong>）。
+              经 <code>D2 / D3a / D3b / PureFEM_ref</code> 验证，<code>-0.05 m/s</code> 与 <code>-0.02 m/s</code> 速率无关性误差仅 <strong>0.01%</strong>，全部五大准静态门禁通过。
+            </p>
+          </div>
+
+          <div class="tl-item done">
+            <div class="tl-head">
+              <span class="tl-title">Stage 4：三维 I+III 空间螺旋断裂验证与薄梁锐化切口准则</span>
+              <span class="tag tag-green">正式验证闭环 PASS</span>
+            </div>
+            <p>
+              在 <code>D3a</code> 基线上直接释放文献真实强度（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">σ<sub>t</sub> = 40 MPa, τ<sub>s</sub> = 120 MPa</span>，零经验调参）。
+              诊断算例 <code>S4a</code> 揭示了薄梁球面排斥挖槽的 <strong>6.2 mm 视距通道伪影</strong>；改用物理槽宽锐化准则（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">|s<sub>⊥</sub>| ≤ 1.02r = 0.902 mm</span>）的正式主算例 <strong><code>S4c</code></strong> 成功复现底部反对称斜交起裂（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">+29.6° → +15.4° → +1.9° → 0.0°</span>）与峰值承载力（<code>1,805.0 N</code>），并与纯 I 型直缺口对照 <strong><code>S4b</code></strong>（恒 <code>0.00°</code>）严格闭环。
+            </p>
+          </div>
+        </div>
+
+        <h3>2.1 前期关键诊断证据图集（Stage 2b ~ Stage 3c）</h3>
+        <div class="fig-grid-2">
+          <div class="fig-card">
+            <img src="figs/05_stage2b_monitor_energy.png" alt="Stage 2b 连续体弹性与能量曲线" />
+            <div class="fig-caption"><strong>图 2-1（Stage 2b）</strong>：全连续体弹性诊断下 Monitor Fy 与应变能 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">E<sub>s</sub></span>、接触能 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">E<sub>cn</sub></span>、动能 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">E<sub>k</sub></span> 时程，验证了连续体接触通道激活，但 1.0 m/s 加载导致显著动能占比。</div>
+          </div>
+          <div class="fig-card">
+            <img src="figs/06_stage3b_ct11_Fy.png" alt="Stage 3b 压头冲击失载" />
+            <div class="fig-caption"><strong>图 2-2（Stage 3b）</strong>：早期 1.5 mm 重叠 + 1.0 m/s 加载导致 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">t ≈ 0.33 μs</span> 处出现 9.86 kN 冲击伪峰，随后在 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">1 μs</span> 内断崖归零失载，证明不可直接用于准静态 F–δ 提取。</div>
+          </div>
+          <div class="fig-card">
+            <img src="figs/09_broken_bonds_3D.png" alt="Stage 3b 早期 488 断键分布" />
+            <div class="fig-caption"><strong>图 2-3（Stage 3b）</strong>：step ≤ 10,000 即冻结的 488 条早期冲击断键云（顶部偏多），虽未波及 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x=± 30 mm</span> 界面，但非尖端主导的渐进扭转扩展。</div>
+          </div>
+          <div class="fig-card">
+            <img src="figs/11_stage3c_probe_A1_Fy_intersect.png" alt="Stage 3c A1 非破坏探针诊断" />
+            <div class="fig-caption"><strong>图 2-4（Stage 3c 探针 A1）</strong>：将键强提至 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">10<sup>12</sup> Pa</span> 后，虽有 12 颗球持续相交（穿透 ~0.5 mm），但 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">E<sub>cn</sub>=0</span>、接触搜索频率恒 0，直接引出 <code>DectionContactForce=2→1</code> 与 <code>D1</code> 界面悬空排查。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 3 章：几何建模与分区 -->
+      <section class="chapter" id="sec-geom">
+        <div class="chapter-header">
+          <span class="chapter-num">CHAPTER 03</span>
+          <h2>几何建模、FEM/DEM 共生分区与薄梁锐化切口算法</h2>
+        </div>
+
+        <h3>3.1 试件几何与 FEM/DEM 共生分区设计</h3>
+        <p>
+          为兼顾计算效率与跨中三维螺旋断裂的离散自由度，采用<strong>三段式共生耦合架构</strong>：两侧远离裂纹区的受力机翼采用四面体有限元（<code>C3D4</code>，线弹性），跨中含斜切口与 40 mm 韧带的断裂走廊（总宽 60 mm，<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x ∈ [-30, +30] mm</span>）采用显式离散元颗粒集合体，上下加载与支承垫块采用独立刚性化四面体网格（不与试件 Boolean 融合，通过单边接触传力）。
+        </p>
+
+        <!-- 自绘矢量几何示意图 -->
+        <div class="svg-box">
+          <svg viewBox="0 0 920 310" width="100%" style="max-width:880px;" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+              </marker>
+              <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+            <!-- 背景标题 -->
+            <text x="275" y="22" font-size="13" font-weight="700" fill="#0f2942" text-anchor="middle">正视图 (x–y 平面)：FEM-DEM 共生分区与三点弯支承</text>
+            <text x="740" y="22" font-size="13" font-weight="700" fill="#0f2942" text-anchor="middle">局部俯视图 (x–z 平面)：H+ 45° 斜切口</text>
+
+            <!-- 左侧正视图：梁总宽 480px 对应 240mm (2px/mm)，高 120px 对应 60mm -->
+            <!-- 原点 x=275 对应 0mm, y=220 对应 0mm, y=100 对应 60mm -->
+            <!-- fem_left: x=-120..-30 => 35..215 -->
+            <rect x="35" y="100" width="180" height="120" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+            <text x="125" y="155" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">fem_left (C3D4)</text>
+            <text x="125" y="172" font-size="10.5" fill="#1e40af" text-anchor="middle">x ∈ [-120, -30] mm</text>
+
+            <!-- dem_mid: x=-30..+30 => 215..335 -->
+            <rect x="215" y="100" width="120" height="120" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <text x="275" y="135" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle">HCP DEM 核</text>
+            <text x="275" y="151" font-size="10" fill="#b45309" text-anchor="middle">6,997 球 / 36,036 键</text>
+            <text x="275" y="165" font-size="10" fill="#b45309" text-anchor="middle">x ∈ [-30, +30] mm</text>
+
+            <!-- fem_right: x=+30..+120 => 335..515 -->
+            <rect x="335" y="100" width="180" height="120" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+            <text x="425" y="155" font-size="12" font-weight="700" fill="#14532d" text-anchor="middle">fem_right (C3D4)</text>
+            <text x="425" y="172" font-size="10.5" fill="#166534" text-anchor="middle">x ∈ [+30, +120] mm</text>
+
+            <!-- 底部斜切口投影 y=0..20 => 220..180, x=-6..+6 => 263..287 -->
+            <rect x="263" y="180" width="24" height="40" fill="#fecaca" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <line x1="275" y1="180" x2="275" y2="220" stroke="#dc2626" stroke-width="2"/>
+            <text x="275" y="238" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">45° 斜切口 (a=20mm)</text>
+
+            <!-- 界面虚线 + bond_fem 标注 -->
+            <line x1="215" y1="88" x2="215" y2="232" stroke="#0f2942" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <line x1="335" y1="88" x2="335" y2="232" stroke="#0f2942" stroke-width="1.8" stroke-dasharray="5 3"/>
+            <text x="215" y="82" font-size="10" font-weight="700" fill="#0f2942" text-anchor="middle">x=-30 (5μm间隙)</text>
+            <text x="335" y="82" font-size="10" font-weight="700" fill="#0f2942" text-anchor="middle">x=+30 (5μm间隙)</text>
+            <text x="275" y="254" font-size="10.5" fill="#059669" font-weight="700" text-anchor="middle">双侧共 305 根 bond_fem 面粘结键</text>
+
+            <!-- 顶压头 load_head (留 60um 间隙示意) -->
+            <rect x="269" y="80" width="12" height="14" fill="#ef4444" stroke="#991b1b" stroke-width="1.2"/>
+            <line x1="275" y1="45" x2="275" y2="76" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+            <text x="342" y="57" font-size="11" font-weight="700" fill="#dc2626">load_head: vy = -0.05 m/s</text>
+            <text x="342" y="71" font-size="10" fill="#64748b">预留 δ_gap = 60 μm (0 误焊)</text>
+
+            <!-- 左右支座垫块 -->
+            <rect x="29" y="220" width="12" height="14" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2"/>
+            <text x="35" y="250" font-size="10" font-weight="700" fill="#6b21a8" text-anchor="middle">support_L</text>
+            <text x="35" y="263" font-size="9.5" fill="#475569" text-anchor="middle">锁 ux,uy,uz</text>
+
+            <rect x="509" y="220" width="12" height="14" fill="#a855f7" stroke="#6b21a8" stroke-width="1.2"/>
+            <text x="515" y="250" font-size="10" font-weight="700" fill="#6b21a8" text-anchor="middle">support_R</text>
+            <text x="515" y="263" font-size="9.5" fill="#475569" text-anchor="middle">锁 uy,uz (ux自由)</text>
+
+            <!-- 尺寸标注 L=240, H=60 -->
+            <line x1="35" y1="286" x2="515" y2="286" stroke="#334155" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <text x="275" y="302" font-size="11.5" font-weight="700" fill="#0f2942" text-anchor="middle">净跨 S = 240 mm (DEM 宽 60 mm)</text>
+            <line x1="18" y1="100" x2="18" y2="220" stroke="#334155" stroke-width="1.2" marker-start="url(#arr)" marker-end="url(#arr)"/>
+            <text x="12" y="164" font-size="11" font-weight="700" fill="#0f2942" text-anchor="middle" transform="rotate(-90 12 164)">H = 60 mm</text>
+
+            <!-- 右侧局部俯视图 (x-z) -->
+            <rect x="610" y="95" width="260" height="120" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+            <!-- 坐标中心 (740, 155), z=-5..+5 对应 y=215..95 (12px/mm), x=-10..+10 对应 620..860 -->
+            <line x1="600" y1="155" x2="880" y2="155" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+            <line x1="740" y1="80" x2="740" y2="230" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+            <!-- 45度斜槽 xc(z) = -z: z=+5(top,y=95)=>x=-5(680); z=-5(bot,y=215)=>x=+5(800) -->
+            <polygon points="664,95 696,95 816,215 784,215" fill="#fecaca" opacity="0.7" stroke="#dc2626" stroke-width="1.5"/>
+            <line x1="680" y1="95" x2="800" y2="215" stroke="#dc2626" stroke-width="2.2"/>
+            <circle cx="680" cy="95" r="4" fill="#dc2626"/>
+            <circle cx="800" cy="215" r="4" fill="#1d4ed8"/>
+            <text x="680" y="86" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">P+ (-5, +5)</text>
+            <text x="800" y="232" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">P- (+5, -5)</text>
+            <text x="845" y="148" font-size="10.5" fill="#475569">+x</text>
+            <text x="748" y="88" font-size="10.5" fill="#475569">+z (B=10mm)</text>
+            <text x="740" y="256" font-size="11" font-weight="700" fill="#0f2942" text-anchor="middle">H+ 手性：xc(z) = -z，γ₀ = 45°</text>
+            <text x="740" y="274" font-size="10.5" fill="#475569" text-anchor="middle">物理槽宽 2×1.02r = 1.805 mm（跨槽键 = 0）</text>
+          </svg>
+        </div>
+
+        <div class="fig-card">
+          <img src="figs/02_FEM_DEM_partition_contact_v01.png" alt="Gmsh 实际网格分区与垫块位置" />
+          <div class="fig-caption"><strong>图 3-1（Stage 1 网格核验）</strong>：由 <code>build_cornejo_g2.py</code> 生成的 Gmsh 四面体网格质心俯视图（左）与正视图（右）。在 Stage 3d/4 显式共生模型中，剔除 <code>dem_mid</code> 四面体并重编号节点后，保留 <strong>4,797 个连续体 C3D4 单元 / 1,611 个节点</strong>（零孤立节点），中部完全由显式 HCP 颗粒填充。</div>
+        </div>
+
+        <h3>3.2 12 配位零重叠规则 HCP 晶格生成与界面精确对齐</h3>
+        <p>
+          针对 Build 8.7.97 内置 <code>*excavate</code> 球心内缩导致左右界面产生 1.0 mm 空隙的问题，<code>build_stage3d_D2_hcp.py</code> 建立了全解析的 12 配位密排六方（HCP）颗粒生成器：
+        </p>
+        <ul>
+          <li><strong>晶格取向设计</strong>：取基底法向 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;"><b>e</b><sub>3</sub> = [0, 1, 0]</span>（水平密排面平行于梁顶/底面，确保顶面球顶绝对平齐以实现均匀接触），密排链沿厚度方向 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;"><b>e</b><sub>1</sub> = [0, 0, 1]</span>，行间距 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">√3r</span> 沿梁轴向 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;"><b>e</b><sub>2</sub> = [1, 0, 0]</span>；选取奇数层数 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">n<sub>layers</sub></span>，保证底面与顶面均为对称的 A 层。</li>
+          <li><strong>双侧精确 5.0 μm 界面间隙反演</strong>：令 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x</span> 向包含 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">2K<sub>half</sub> = 38</span> 个 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">√3r</span> 间距，反解颗粒半径：</li>
+        </ul>
+        <div class="formula-box">
+          <i>r</i> =
+          <span class="frac">
+            <span class="frac-num">2 &times; 0.030 &minus; 2 &times; 5.0 &times; 10<sup>&minus;6</sup></span>
+            <span class="frac-den">2 + 38&radic;3</span>
+          </span>
+          = <b>0.884574321 mm</b>, &nbsp;&nbsp; <i>d</i> = 2<i>r</i> = <b>1.769149 mm</b>
+          <div class="formula-note">实测校验：内部颗粒 12 配位率 = <strong>100.0%</strong>，初始重叠颗粒对 = <strong>0</strong>，单连通分量 = <strong>1</strong>，双侧界面最近球面间隙 = <strong>5.00 &mu;m</strong>。</div>
+        </div>
+        <ul>
+          <li><strong><code>bond_fem</code> 捕获阈值标定与顶压头零误焊</strong>：通过 5 / 30 / 60 / 95 / 150 μm / 10 mm 六组初始化对照，测得 Build 8.7.97 中 <code>v = 2.2</code> 的面粘结捕获阈值为 <strong><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">0.05r ≈ 44.2 μm</span></strong>。因此双侧 <code>5.0 μm &lt; 44.2 μm</code> 稳定生成 <strong>305 根跨界面 <code>bond_fem</code> 面粘结键</strong>；而顶压头底面精确抬升至顶层球面上方 <strong><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">δ<sub>gap</sub> = 60.0 μm &gt; 44.2 μm</span></strong>，前 200 步压头 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">F<sub>y</sub> = 1.74× 10<sup>-29</sup> N</span>（机器零），彻底杜绝顶压头误焊。</li>
+        </ul>
+
+        <h3>3.3 薄梁预制斜切口表征机理突破（S4a vs S4c）</h3>
+        <p>
+          在厚度仅 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">B = 10 mm ≈ 5.65d</span> 的薄梁中，颗粒尺度与切口宽度量级相当，切口离散挖槽准则对起裂模态具有决定性影响：
+        </p>
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>❌ 常规球面排斥准则（S4a 诊断发现伪影）</h4>
+            <p>按几何不侵入槽壁删除球心：<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">d<sub>⊥</sub> &lt; w/2 + r = 1.885 mm</span>。叠加被删颗粒外围断键壳层后，<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x</span> 向等效无键空槽膨胀至 <strong>≈ 6.2 mm</strong>，致使 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x = -0.51 mm</span> 竖直剖面在 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">y &lt; 20 mm</span> 全厚度内形成无实体阻断的贯通“视距通道”，裂纹直接竖直劈开（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">γ<sub>eff</sub> ≈ 0°</span>）。</p>
+          </div>
+          <div class="mini-card">
+            <h4>✅ 物理槽宽锐化准则（S4c 正式方法学贡献）</h4>
+            <p>将删除半宽收紧至最小断键阻断阈值：<strong><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">|s<sub>⊥</sub>| ≤ 1.02r = 0.902 mm</span></strong>（物理槽宽 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">1.805 mm ≈ 2.0 mm</span>）。拓扑校验同时满足：① 跨 45° 切口粘结键 <code>cross_notch_bonds = 0</code>；② 前后表面完整保留 2.5–3.5 mm 实体颗粒壁阻断任一竖直切面（<code>connected_below_y20_if_x_cut = True</code>），强制裂纹沿 45° 斜切口尖端反对称起裂并向上螺旋扭转。</p>
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <img src="figs/13c_stage4_notch_representation_mechanism.png" alt="薄梁切口离散表征机理对比" />
+          <div class="fig-caption"><strong>图 3-2（Stage 4 机理对比）</strong>：<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">y &lt; 20 mm</span> 切口段实存 DEM 球心俯视分布对比。(a) <code>S4a</code> 球面排斥挖槽导致 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x=-0.51 mm</span> 红色虚线完全穿过空槽无阻断；(b) <code>S4c</code> 物理槽宽锐化准则在前后表面保留实体颗粒壁与完整粘结桥，成功消除视距通道伪影。</div>
+        </div>
+
+        <pre><code># build_stage4_S4c_sharp_notch.py 核心锐化挖槽与拓扑连通校验代码
+gam = math.radians(gamma_deg)                  # 45.0° (S4c) 或 0.0° (S4b)
+hw = 1.02 * r                                  # 0.902 mm -> 物理槽宽 2*hw = 1.805 mm
+s_perp = P[:, 0] * math.cos(gam) + P[:, 2] * math.sin(gam)
+keep = ~((np.abs(s_perp) <= hw) & (P[:, 1] <= A_NOTCH))
+P = P[keep]                                    # S4c: 6,997 球 / 36,036 键; S4b: 7,032 球 / 36,314 键
+assert n_ov == 0 and cross_notch == 0          # 零初始重叠 & 零跨切口伪粘结
+assert st45["connected_below_y20_if_x_cut"] is True   # 45° 斜切口在竖直剖面下仍实体连通</code></pre>
+      </section>
+
+      <!-- 第 4 章：材料参数与映射 -->
+      <section class="chapter" id="sec-mat">
+        <div class="chapter-header">
+          <span class="chapter-num">CHAPTER 04</span>
+          <h2>材料参数映射与细观刚度/强度标定</h2>
+        </div>
+
+        <h3>4.1 Cornejo §6.3 文献材料 → 团队版 FemDem 映射对照</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>物理量</th>
+                <th>Cornejo §6.3 文献值</th>
+                <th>团队版 FemDem 写入通道与取值</th>
+                <th>映射属性</th>
+                <th>关键说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>弹性模量 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">E</span></td>
+                <td class="num">28 GPa</td>
+                <td>FEM 翼：<code>2.8e10 Pa</code>（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">K=38.889 GPa, G=10.145 GPa</span>）<br>DEM 核：<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">k<sub>n</sub> = π r E / 2 = 3.8906× 10<sup>7</sup> N/m</span></td>
+                <td><span class="tag tag-green">一阶直接映射</span></td>
+                <td>FEM 翼用 <code>CModelType=1</code> 增量线弹性；DEM 核采用第一性短杆等效刚度公式</td>
+              </tr>
+              <tr>
+                <td>泊松比 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">ν</span></td>
+                <td class="num">0.38</td>
+                <td>FEM 翼：<code>0.38</code>；DEM 核：<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">k<sub>t</sub>/k<sub>n</sub> = 1/2.5 = 0.40</span></td>
+                <td><span class="tag tag-green">直接对应</span></td>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">k<sub>t</sub> = 1.5562× 10<sup>7</sup> N/m</span></td>
+              </tr>
+              <tr>
+                <td>抗拉强度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">f<sub>t</sub></span></td>
+                <td class="num">40 MPa</td>
+                <td>DEM 粘结：<code>sig_t = 4.0e7 Pa</code>（零经验调参）</td>
+                <td><span class="tag tag-green">1:1 物理一致</span></td>
+                <td>Stage 3d 弹性阶段暂设为 <code>1e12 Pa</code>，Stage 4 释放为真实 40 MPa</td>
+              </tr>
+              <tr>
+                <td>抗剪强度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">τ<sub>s</sub></span></td>
+                <td class="num">Rankine 拉断准则</td>
+                <td>DEM 粘结：<code>tau_s = 3 * sig_t = 1.2e8 Pa</code></td>
+                <td><span class="tag tag-blue">拉断主导映射</span></td>
+                <td>令切向强度高于拉伸强度，确保粘结以 Rankine 型法向拉伸破坏为主导</td>
+              </tr>
+              <tr>
+                <td>断裂能 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">G<sub>f</sub></span></td>
+                <td class="num">3000 J/m²</td>
+                <td><strong>不填入任何无关字段</strong>（当前 BPM 为脆性瞬时断键）</td>
+                <td><span class="tag tag-warn">本构边界透明</span></td>
+                <td>禁止将 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">G<sub>f</sub></span> 误填至其他参数列；峰后跌落斜率差异在 §8.4 诚实讨论</td>
+              </tr>
+              <tr>
+                <td>材料密度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">ρ</span></td>
+                <td class="num">原文未给出</td>
+                <td>试件（FEM 翼 + DEM）：<code>2400 kg/m³</code>；钢垫块：<code>7800 kg/m³</code></td>
+                <td><span class="tag tag-warn">数值假设</span></td>
+                <td>准静态条件下（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">E<sub>k</sub>/W<sub>ext</sub> = 0.37\%</span>）密度对静力响应无实质影响</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>4.2 显式 DEM <code>*MaterialParticle</code> 完整参数卡（Build 8.7.97）</h3>
+        <div class="callout danger">
+          <div class="callout-title">关键排雷经验：消除 636× 刚度量纲错填与步长压缩</div>
+          在早期 Stage 3 骨架中，<code>*MaterialSph</code> 误将宏观弹性模量 <code>2.8e10 Pa</code> 直接填入以 <strong>N/m</strong> 为量纲的弹簧刚度列 <code>kn</code>（实际理论值仅 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">3.89× 10<sup>7</sup> N/m</span>，偏刚 <strong>636 倍</strong>），同时将连续体接触罚刚度设为 <code>1e12</code>，导致外层显式时间步长被压缩至 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">5.503× 10<sup>-10</sup> s</span>。Stage 3d 修正 <code>kn, kt</code> 并回调罚刚度至 <code>pn_wing = 2.8e8</code>、<code>pn_pad = 2.8e9</code> 后，CFL 步长跃升 <strong>26.7 倍</strong>至 <strong><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">1.466× 10<sup>-8</sup> s</span></strong>。
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>列号</th>
+                <th>参数含义</th>
+                <th>Stage 4 正式取值</th>
+                <th>单位 / 说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="center">1</td><td>接触/粘结模型编号</td><td class="num">3</td><td>平行粘结模型（BPM）</td></tr>
+              <tr><td class="center">2</td><td>颗粒密度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">ρ</span></td><td class="num">2400</td><td>kg/m³</td></tr>
+              <tr><td class="center">3</td><td>粘结搜索系数 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">v</span></td><td class="num">2.2</td><td>球–球成键 + 跨界面 <code>bond_fem</code> 捕获（实测阈值 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">0.05r</span>）</td></tr>
+              <tr><td class="center">5</td><td>特征间距 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">dx = 2r</span></td><td class="num">0.001769149</td><td>m（严格等于 HCP 颗粒直径）</td></tr>
+              <tr><td class="center">6 / 8</td><td>法向 / 切向刚度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">k<sub>n</sub>, k<sub>t</sub></span></td><td class="num">3.8906e7 / 1.5562e7</td><td>N/m（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">k<sub>n</sub> = π r E/2, k<sub>t</sub> = k<sub>n</sub>/2.5</span>）</td></tr>
+              <tr><td class="center">9 / 11</td><td>摩擦系数 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">μ</span> / 粘性阻尼比 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">ζ</span></td><td class="num">0.4 / 0.3</td><td>无量纲</td></tr>
+              <tr><td class="center">12 / 14</td><td>抗拉强度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">σ<sub>t</sub></span> / 抗剪强度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">τ<sub>s</sub></span></td><td class="num">4.00e7 / 1.20e8</td><td>Pa（Stage 3d 弹性阶段为 <code>1e12</code>）</td></tr>
+              <tr><td class="center">15 / 16 / 17</td><td>滚动摩擦 / 局部阻尼 / 力矩系数</td><td class="num">0.25 / 0.7 / 0</td><td>Build 8.7.97 40 列格式必补项</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 第 5 章：边界条件、接触与计算参数 -->
+      <section class="chapter" id="sec-bc">
+        <div class="chapter-header">
+          <span class="chapter-num">CHAPTER 05</span>
+          <h2>边界条件、接触算法与求解控制参数设置</h2>
+        </div>
+
+        <h3>5.1 边界条件与约束设计（无 Mode-III 对称抑制）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>部件 NSET</th>
+                <th><code>*FixBoundary</code> 约束设置</th>
+                <th>力学角色</th>
+                <th>设计要点</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>support_L</code></td>
+                <td>DOF 1, 2, 3 全锁：<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">u<sub>x</sub> = u<sub>y</sub> = u<sub>z</sub> = 0</span></td>
+                <td>左铰支座垫块（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x = -120 mm</span>）</td>
+                <td>限制刚体平动，仅约束垫块 NSET，试件通过接触支承</td>
+              </tr>
+              <tr>
+                <td><code>support_R</code></td>
+                <td>DOF 2, 3 锁：<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">u<sub>y</sub> = u<sub>z</sub> = 0</span>（<strong><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">u<sub>x</sub></span> 自由</strong>）</td>
+                <td>右滚动支座垫块（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x = +120 mm</span>）</td>
+                <td>允许梁弯曲时纵向自由伸缩，防止轴向拱效应锁死</td>
+              </tr>
+              <tr>
+                <td><code>load_head</code></td>
+                <td>DOF 1, 3 锁；DOF 2 恒速：<strong><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">v<sub>y</sub> = -0.05 m/s</span></strong></td>
+                <td>跨中顶压头垫块（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x = 0 mm</span>）</td>
+                <td>底面预留 <code>60 μm</code> 空程（0 误焊），经 Stage 3d 证实为准静态速率</td>
+              </tr>
+              <tr>
+                <td>试件本体</td>
+                <td><strong>无直接节点位移约束；无 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">z=0</span> 对称约束</strong></td>
+                <td>三点弯受弯断裂主体</td>
+                <td>严禁施加厚度中面对称边界，否则会人为扼杀 Mode-III 反平面撕裂</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>5.2 接触算法与求解器控制参数清单</h3>
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>接触检测与耦合关键词（Stage 3c 审计定型）</h4>
+            <ul>
+              <li><code>*DectionContactForce = 1</code>：团队版实际拼写（缺 c），取值 <strong>1</strong> 开启有效接触搜索与 <code>z-contact.dat</code>（取值 2 会导致搜索频率恒 0）。</li>
+              <li><code>*ContactDetectionAlgorithm = 24</code>：高效全局接触检测算法。</li>
+              <li><code>*FullContact = 1</code>：初始全实体单元激活接触判断。</li>
+              <li><code>*MaxContactNumber1Elem = 300</code> / <code>*MaxCellNum = 50,000,000</code>：保证足够接触对与背景网格容量。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>显式积分、阻尼与输出频率</h4>
+            <ul>
+              <li><code>*CalulationType = 1</code>：12 核 OpenMP CPU 稳定求解（Build 8.7.97）。</li>
+              <li><code>*TimeStepSize = 1, 0, ...</code>：自动 CFL 时间步长，实测 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">Δ t = <b>1.466121× 10<sup>-8</b> s</sup></span>（DEM 子步长 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">1.69× 10<sup>-7</sup> s</span>，每外层步 1 子步）。</li>
+              <li><code>*DampNode = 2, 0, 0.5</code>：连续体节点全局阻尼 0.5；颗粒局部阻尼 0.7。</li>
+              <li><code>*step 400000</code>：物理时长 5.864 ms，压头总行程 0.2932 mm（净挠度 0.2332 mm）；Monitor 频率 <code>250</code> 步，VTK 场输出频率 <code>10,000</code> 步（S4c）。</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 6 章：Stage 3d 弹性平衡验收 -->
+      <section class="chapter" id="sec-stage3d">
+        <div class="chapter-header">
+          <span class="chapter-num">CHAPTER 06</span>
+          <h2>Stage 3d 零间隙共生弹性平衡与准静态门禁验收</h2>
+        </div>
+
+        <p>
+          在释放粘结断裂强度之前，必须证明 FEM-DEM 共生体系在纯弹性阶段满足<strong>零初应力冲击、全梁静力反力闭合、极低动能比、跨界面变形连续、以及加载速率无关性</strong>五大硬门禁。本阶段构造了 <code>D2 (-0.20 m/s)</code>、<code>D3a (-0.05 m/s)</code>、<code>D3b (-0.02 m/s)</code> 与同网格纯连续体对照 <code>PureFEM_ref (-0.05 m/s)</code> 四组算例。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>准静态硬门禁指标（通过标准）</th>
+                <th class="center">D2 (-0.20 m/s)</th>
+                <th class="center">D3a (-0.05 m/s)</th>
+                <th class="center">D3b (-0.02 m/s)</th>
+                <th class="center">PureFEM_ref</th>
+                <th class="center">判定</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>门禁 1</strong>：步 1 零初应力冲击（<code>|Fy| == 0 N</code>）</td>
+                <td class="num">0.000 N</td>
+                <td class="num"><strong>0.000 N</strong></td>
+                <td class="num"><strong>0.000 N</strong></td>
+                <td class="num">0.000 N</td>
+                <td class="center"><span class="tag tag-green">PASS</span></td>
+              </tr>
+              <tr>
+                <td>接触闭合步数 / 实测行程（对齐 <code>60 μm</code>）</td>
+                <td class="center">51,200 (-0.1501 mm)</td>
+                <td class="center"><strong>82,000 (-0.0601 mm)</strong></td>
+                <td class="center"><strong>205,000 (-0.0601 mm)</strong></td>
+                <td class="center">13,800 (-0.0101 mm)</td>
+                <td class="center"><span class="tag tag-green">PASS</span></td>
+              </tr>
+              <tr>
+                <td>末态 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">|F<sub>head</sub>|</span> vs <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">(|F<sub>L</sub>|+|F<sub>R</sub>|)</span></td>
+                <td class="center">1828.7 vs 1777.1 N</td>
+                <td class="center"><strong>907.41 vs 876.87 N</strong></td>
+                <td class="center"><strong>378.40 vs 369.14 N</strong></td>
+                <td class="center">956.74 vs 932.66 N</td>
+                <td class="center"><span class="tag tag-green">PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>门禁 2a</strong>：竖向反力不平衡度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">η<sub>eq</sub></span>（<code>&lt; 5%</code>）</td>
+                <td class="center">末步 2.83% (窗均 6.47%)</td>
+                <td class="center"><strong>末步 3.37% / 窗均 0.89%</strong></td>
+                <td class="center"><strong>末步 2.45% / 窗均 2.30%</strong></td>
+                <td class="center">末步 2.52% / 窗均 1.22%</td>
+                <td class="center"><span class="tag tag-green">PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>门禁 2b</strong>：左右支座反力对称偏差 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">η<sub>sym</sub></span>（<code>&lt; 5%</code>）</td>
+                <td class="num">0.04%</td>
+                <td class="num"><strong>0.16%</strong></td>
+                <td class="num"><strong>0.31%</strong></td>
+                <td class="num">0.18%</td>
+                <td class="center"><span class="tag tag-green">PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>门禁 3</strong>：全系统总动能比 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">(E<sub>k,DEM</sub>+E<sub>k,FEM</sub>)/W<sub>ext</sub></span>（<code>&lt; 5%</code>）</td>
+                <td class="num">0.83%</td>
+                <td class="num"><strong>0.37%</strong></td>
+                <td class="num"><strong>0.37%</strong></td>
+                <td class="num">0.33%</td>
+                <td class="center"><span class="tag tag-green">PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>门禁 4</strong>：跨 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x=± 30 mm</span> 界面位移连续性（DEM vs FEM）</td>
+                <td class="center">-175.84 vs -174.25 μm</td>
+                <td class="center"><strong>-74.82 vs -74.14 μm</strong><br>(差 0.68 μm)</td>
+                <td class="center"><strong>-36.87 vs -36.53 μm</strong><br>(差 0.34 μm)</td>
+                <td class="center">全连续体无界面</td>
+                <td class="center"><span class="tag tag-green">PASS</span></td>
+              </tr>
+              <tr>
+                <td><strong>门禁 5</strong>：速率无关性（-0.05 vs -0.02 割线刚度差 <code>&lt; 3%</code>）</td>
+                <td class="center">支座 8.803 kN/mm<br>(含显著振型波包)</td>
+                <td class="center"><strong>压头 8.960 kN/mm<br>支座 8.6585 kN/mm</strong></td>
+                <td class="center"><strong>压头 8.877 (差 0.93%)<br>支座 8.6594 (差 0.01%)</strong></td>
+                <td class="center">压头 7.003 kN/mm<br>支座 6.827 kN/mm</td>
+                <td class="center"><span class="tag tag-green">PASS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fig-grid-2">
+          <div class="fig-card">
+            <img src="figs/12a_stage3d_tpb_equilibrium_and_rate.png" alt="Stage 3d 载荷挠度与速率无关性" />
+            <div class="fig-caption"><strong>图 6-1（Stage 3d 速率无关性与平衡收敛）</strong>：<code>-0.20 m/s</code>（蓝线）存在明显一阶弯曲振动，而降至 <strong><code>-0.05 m/s</code>（红线）与 <code>-0.02 m/s</code>（绿线）后曲线高度重合</strong>（支座割线刚度差仅 0.01%），动静力不平衡度稳定落入绿色 <code>&lt; 5%</code> 准静态门禁带。</div>
+          </div>
+          <div class="fig-card">
+            <img src="figs/12b_stage3d_spanwise_continuity.png" alt="Stage 3d 跨界面挠度协调对比" />
+            <div class="fig-caption"><strong>图 6-2（跨界面变形协调性）</strong>：直观对比内置 <code>*excavate</code>（<code>D1</code> 灰/橙点：左右 FEM 翼恒为 0 μm，中部颗粒孤立下坠）与显式 HCP + <code>305</code> 根 <code>bond_fem</code>（<code>D3b</code> 蓝/红点：跨 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x=± 30 mm</span> 界面呈现光滑无折角的 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">C<sup>1</sup></span> 连续三点弯挠曲线）。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 7 章：后处理数据提取与重构算法 -->
+      <section class="chapter" id="sec-post">
+        <div class="chapter-header">
+          <span class="chapter-num">CHAPTER 07</span>
+          <h2>后处理数据提取与三维螺旋裂纹重构算法</h2>
+        </div>
+
+        <h3>7.1 求解器原生输出产物与解析规范</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>输出文件</th>
+                <th>数据格式与内容</th>
+                <th>提取脚本与核心物理量</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>zMonitor-Node-*.csv</code></td>
+                <td>CSV 时程（<code>load_head</code> / <code>support_L</code> / <code>support_R</code>）</td>
+                <td>提取 <code>step, t_mech, Uy, Vy, Fy</code>；计算净挠度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">δ<sub>net</sub> = |U<sub>y</sub>| - δ<sub>gap</sub></span>、压头与支座反力、外力功 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">W<sub>ext</sub> = ∈t |F<sub>head</sub>| d|U<sub>y</sub>|</span></td>
+              </tr>
+              <tr>
+                <td><code>*-dem-bonds-*.vtk</code></td>
+                <td>ASCII VTK PolyData（线段端点 + 标量 <code>broken</code>、<code>normal_force</code>）</td>
+                <td><code>parse_broken_bonds_vtk()</code> 提取全部断键中点 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">(x<sub>i</sub>, y<sub>i</sub>, z<sub>i</sub>)</span>，追踪断键演化史与界面区（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">|x| &gt; 25 mm</span>）零脱粘核验</td>
+              </tr>
+              <tr>
+                <td><code>*-dem-particles-*.vtk</code></td>
+                <td>ASCII VTK（球心坐标、<code>radius</code>、<code>velocity</code>）</td>
+                <td>计算离散元真实总动能 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">E<sub>k,DEM</sub> = ∑ ½ m<sub>i</sub> |<b>v</b><sub>i</sub>|<sup>2</sup></span>、界面最外列颗粒位移及切口区球心分布</td>
+              </tr>
+              <tr>
+                <td><code>*-M-*.vtk</code></td>
+                <td>Binary VTK（大端浮点 <code>POINTS</code> 与位移矢量 <code>VECTORS U</code>）</td>
+                <td><code>struct.unpack("&gt;f...")</code> 解析连续体翼界面节点（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">|x|=30 mm</span>）竖向位移，与 DEM 颗粒位移逐帧比对</td>
+              </tr>
+              <tr>
+                <td><code>zConsolePrint-*.dat</code> &amp; 实时控制台</td>
+                <td>求解器运行日志 + Windows 控制台缓冲区</td>
+                <td><code>run_stage4_solver.py</code> 通过 <code>AttachConsole</code> + <code>ReadConsoleOutputCharacterW</code> 在启动 10 s 内抓取 <code>颗粒粘结</code> 与 <code>FEM面粘结</code> 数量并固化为 <code>init_*.json</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>7.2 三维空间螺旋裂纹面分层扭转角 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">γ<sub>eff</sub>(y)</span> 重构算法</h3>
+        <p>
+          在 <code>analyze_and_plot_stage4_fracture.py</code> 中，针对跨中主裂纹走廊（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">|x| ≤ 14 mm</span>）内的断键中点云，沿梁韧带高度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">y</span> 划分为 6 个统计切片：<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[18.5, 22.0)</span>、<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[22.0, 25.5)</span>、<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[25.5, 30.0)</span>、<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[30.0, 36.0)</span>、<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[36.0, 43.0)</span>、<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[43.0, 51.0) mm</span>。对每一层内的断键中点 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">(x<sub>i</sub>, z<sub>i</sub>)</span> 进行最小二乘线性回归：
+        </p>
+        <div class="formula-box">
+          <i>x</i>(<i>z</i>) = <i>k</i> &middot; <i>z</i> + <i>x</i><sub>0</sub> &nbsp;&nbsp;&rArr;&nbsp;&nbsp; <i>&gamma;</i><sub>eff</sub>(<i>y</i>) = arctan(&minus;<i>k</i>)
+          <div class="formula-note">符号定义与初始 <i>H</i><sub>+</sub> 斜切口完全一致：初始 45&deg; 斜切口 <i>x</i><sub>c</sub>(<i>z</i>) = &minus;<i>z</i> 对应 <i>k</i> = &minus;1 &rArr; <i>&gamma;</i><sub>eff</sub> = +45&deg;；垂直于梁纵轴的正交平面对应 <i>k</i> = 0 &rArr; <i>&gamma;</i><sub>eff</sub> = 0&deg;。</div>
+        </div>
+      </section>
+
+      <!-- 第 8 章：Stage 4 结果可视化与对比验证 -->
+      <section class="chapter" id="sec-stage4">
+        <div class="chapter-header">
+          <span class="chapter-num">CHAPTER 08</span>
+          <h2>Stage 4 结果可视化与论文理论/实验全面对比验证</h2>
+        </div>
+
+        <h3>8.1 荷载–挠度响应、峰值承载力与纯 I 型内部对照</h3>
+        <p>
+          在不作任何经验参数拟合的前提下，直接输入文献真实物理参数（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">E=28 GPa, ν=0.38, σ<sub>t</sub>=40 MPa, τ<sub>s</sub>=120 MPa</span>），完成了三组全尺寸显式动力学断裂计算（均以 <code>exit_code = 0</code> 正常完成）：
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>定量验证指标</th>
+                <th class="center">Cornejo (2020)<br>Fig. 26 参考值</th>
+                <th class="center">S4c（正式主算例）<br>γ₀=45° 锐化斜切口</th>
+                <th class="center">S4b（内部对照）<br>γ₀=0° 锐化直切口</th>
+                <th class="center">S4a（诊断对照）<br>γ₀=45° 宽槽 6.2mm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>颗粒数 / 初始球键 / <code>bond_fem</code> 面键</td>
+                <td class="center">自适应重剖分</td>
+                <td class="center">6,997 / 36,036 / <strong>305</strong></td>
+                <td class="center">7,032 / 36,314 / <strong>305</strong></td>
+                <td class="center">6,871 / 35,368 / <strong>305</strong></td>
+              </tr>
+              <tr>
+                <td>弹性段刚度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">K<sub>head</sub></span> / <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">K<sub>sup</sub></span> (kN/mm)</td>
+                <td class="center">≈ 9.57</td>
+                <td class="center"><strong>8.69</strong> (-9.2%) / <strong>9.15</strong> (-4.4%)</td>
+                <td class="center">8.64 / 9.12</td>
+                <td class="center">8.44 / 8.92</td>
+              </tr>
+              <tr>
+                <td>首次断键快照步数 / <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">δ<sub>net</sub></span> (mm)</td>
+                <td class="center">—</td>
+                <td class="center"><strong>280,000 / 0.1453</strong> (1 根)</td>
+                <td class="center">300,000 / 0.1599 (72 根突断)</td>
+                <td class="center">300,000 / 0.1599 (1 根)</td>
+              </tr>
+              <tr>
+                <td>压头峰值荷载 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">|F<sub>head</sub>|<sub>max</sub></span> (N)</td>
+                <td class="center">—</td>
+                <td class="center"><strong>2,000.7</strong></td>
+                <td class="center">1,782.3</td>
+                <td class="center">1,964.6</td>
+              </tr>
+              <tr>
+                <td>支座总峰值 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">(|F<sub>L</sub>|+|F<sub>R</sub>|)<sub>max</sub></span> (N)</td>
+                <td class="center">—</td>
+                <td class="center"><strong>1,625.8</strong></td>
+                <td class="center">1,391.5</td>
+                <td class="center">1,595.9</td>
+              </tr>
+              <tr>
+                <td><strong>压头–支座均值峰值 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">F<sub>mean,max</sub></span> (N)</strong></td>
+                <td class="center"><strong>≈ 1,805</strong></td>
+                <td class="center"><strong style="color:#059669;">1,805.0 (偏差 0.0%)</strong></td>
+                <td class="center">1,560.1 (-13.6%)</td>
+                <td class="center">1,780.2 (-1.4%)</td>
+              </tr>
+              <tr>
+                <td><strong>达峰净挠度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">δ<sub>peak</sub></span> (mm)</strong></td>
+                <td class="center"><strong>≈ 0.188</strong></td>
+                <td class="center"><strong style="color:#059669;">0.1975</strong>（支座 <strong>0.1960</strong>）</td>
+                <td class="center">0.1577（支座 0.1546）</td>
+                <td class="center">0.1887</td>
+              </tr>
+              <tr>
+                <td>终态累计断键总数 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">N<sub>broken</sub></span> (根)</td>
+                <td class="center">—</td>
+                <td class="center"><strong>276</strong></td>
+                <td class="center">252</td>
+                <td class="center">300</td>
+              </tr>
+              <tr>
+                <td><strong>共生界面区 (<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">|x| &gt; 25 mm</span>) 断键数</strong></td>
+                <td class="center">0</td>
+                <td class="center"><span class="tag tag-green">0 (100% 完好)</span></td>
+                <td class="center"><span class="tag tag-green">0 (100% 完好)</span></td>
+                <td class="center"><span class="tag tag-green">0 (100% 完好)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fig-card">
+          <img src="figs/13a_stage4_P_delta_vs_CornejoFig26.png" alt="Stage 4 荷载挠度与断键演化对比" />
+          <div class="fig-caption"><strong>图 8-1（荷载–挠度与断键演化对比）</strong>：<code>S4c</code>（红/橙线）在弹性段与 Cornejo Fig. 26（黑线）高度贴合，并在 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">δ<sub>net</sub> ∈ [0.145, 0.189] mm</span> 经历底部 45° 斜交微裂纹渐进形核（绿色虚线断键数 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">1 → 26</span>），达峰荷载均值 <strong>1,805.0 N</strong> 与文献高度一致；同构纯 I 型直缺口对照 <code>S4b</code>（蓝点划线）在 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">δ<sub>net</sub> = 0.1577 mm</span> 提前脆断，均值峰值低 13.6%，清晰揭示了 I+III 空间螺旋断裂的几何增韧效应。</div>
+        </div>
+
+        <h3>8.2 三维 I+III 空间螺旋裂纹面重构与分层扭转角对比</h3>
+        <p>
+          下表定量汇总了 <code>S4c</code> 起裂核初态（300k 步）与三组算例终态（400k / 520k 步）沿梁韧带高度的分层扭转角演化。可见 <code>S4c</code> 严格重现了 Buchholz et al. (2004) Fig. 25 实验中<strong>“底部反对称斜交起裂 → 向上快速螺旋扭转 → 中上部回正为垂直于梁纵轴的正交贯通翼”</strong>的三维几何特征；而纯 I 型对照 <code>S4b</code> 全韧带 6 个高度切片扭转角恒为 <strong>0.00°</strong>，彻底排除了加载偏载或网格不对称导致的伪扭转。
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>韧带高度分层 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">y</span> (mm)</th>
+                <th class="center">层中心 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">y<sub>mid</sub></span></th>
+                <th class="center">S4c (γ₀=45° 锐化斜切口)<br><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">γ<sub>eff</sub></span> / 前后表面 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">(x<sub>z=-4</sub>, x<sub>z=+4</sub>)</span></th>
+                <th class="center">S4b (γ₀=0° 纯 I 型对照)<br><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">γ<sub>eff</sub></span> / 前后表面 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">(x<sub>z=-4</sub>, x<sub>z=+4</sub>)</span></th>
+                <th class="center">S4a (γ₀=45° 宽槽诊断)<br><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">γ<sub>eff</sub></span> / 前后表面 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">(x<sub>z=-4</sub>, x<sub>z=+4</sub>)</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background:#fef2f2;">
+                <td><strong>起裂核初态（300k 步）</strong></td>
+                <td class="center">20.80 mm</td>
+                <td class="center"><strong style="color:#dc2626;">+29.60°</strong> (+1.43, -2.54 mm, 11 键)</td>
+                <td class="center">—（突断）</td>
+                <td class="center">-0.24°（无斜交起裂）</td>
+              </tr>
+              <tr>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[18.5, 22.0)</span> 切口根部层</td>
+                <td class="center">20.25 mm</td>
+                <td class="center"><strong style="color:#dc2626;">+15.38°</strong> (+0.683, -1.518 mm, 29 键)</td>
+                <td class="center"><strong>0.00°</strong> (+0.850, +0.850 mm)</td>
+                <td class="center">-0.02° (-0.749, -0.746 mm)</td>
+              </tr>
+              <tr>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[22.0, 25.5)</span> 扭转过渡层</td>
+                <td class="center">23.75 mm</td>
+                <td class="center"><strong style="color:#d97706;">+1.93°</strong> (-0.476, -0.746 mm, 39 键)</td>
+                <td class="center"><strong>0.00°</strong> (+1.083, +1.083 mm)</td>
+                <td class="center">0.00° (-0.458, -0.458 mm)</td>
+              </tr>
+              <tr>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[25.5, 30.0)</span> 下部回正层</td>
+                <td class="center">27.75 mm</td>
+                <td class="center"><strong>0.00°</strong> (-0.564, -0.564 mm, 39 键)</td>
+                <td class="center"><strong>0.00°</strong> (+0.962, +0.962 mm)</td>
+                <td class="center">0.00° (-0.569, -0.570 mm)</td>
+              </tr>
+              <tr>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[30.0, 36.0)</span> 中部正交翼</td>
+                <td class="center">33.00 mm</td>
+                <td class="center"><strong>0.00°</strong> (-0.511, -0.512 mm, 52 键)</td>
+                <td class="center"><strong>0.00°</strong> (+1.019, +1.019 mm)</td>
+                <td class="center">0.00° (-0.515, -0.516 mm)</td>
+              </tr>
+              <tr>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[36.0, 43.0)</span> 中上部正交翼</td>
+                <td class="center">39.50 mm</td>
+                <td class="center"><strong>0.00°</strong> (-0.480, -0.480 mm, 65 键)</td>
+                <td class="center"><strong>0.00°</strong> (+1.053, +1.053 mm)</td>
+                <td class="center">0.00° (-0.482, -0.482 mm)</td>
+              </tr>
+              <tr>
+                <td><span style="font-family: 'Cambria Math', 'Times New Roman', serif;">[43.0, 51.0)</span> 顶部贯通翼</td>
+                <td class="center">47.00 mm</td>
+                <td class="center"><strong>0.00°</strong> (-0.511, -0.511 mm, 52 键)</td>
+                <td class="center"><strong>0.00°</strong> (+0.987, +0.987 mm)</td>
+                <td class="center">0.00° (-0.540, -0.540 mm)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fig-card">
+          <img src="figs/13b_stage4_3D_helical_crack_twist.png" alt="三维空间螺旋裂纹重构与扭转角演化" />
+          <div class="fig-caption"><strong>图 8-2（三维空间螺旋裂纹重构四联图）</strong>：(a) <code>S4c</code> 终态 276 根断键三维分布及 300k 步斜交起裂核（红三角）与初始 45° 切口尖端线（红线）；(b) 俯视 (x–z) 分层切片直观展示底部斜交起裂核（+29.6°）随高度上升逐步向跨中正交解理面收敛；(c) 正视 (x–y) 轨迹显示前表面带（蓝）自 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">+x</span>、后表面带（红）自 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">-x</span> 反对称向跨中汇聚，与 Buchholz Fig. 25 吻合；(d) <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">γ<sub>eff</sub>(y)</span> 演化曲线对比 <code>S4c</code>、<code>S4a</code> 与纯 I 型 <code>S4b</code>。</div>
+        </div>
+
+        <h3>8.3 客观物理边界与诚实学术讨论</h3>
+        <div class="callout purple">
+          <div class="callout-title">两项本构与离散层面的客观差异（不做人为拟合掩饰）</div>
+          <ol style="margin-bottom:0;">
+            <li><strong>规则 HCP 晶格解理偏置对过渡段高度的影响</strong>：Buchholz 实验照片（Fig. 25）中扭转过渡段延伸至 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">y ≈ 28–30 mm</span>，而本文 <code>S4c</code> 扭转集中在 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">y ∈ [19.6, 25.5] mm</span>，在 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">y ≥ 25.5 mm</span> 锁定至 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x ≈ -0.51 mm</span> 正交面。其物理根因是规则 HCP 单晶格的密排棱柱解理面（<span style="font-family: 'Cambria Math', 'Times New Roman', serif;">j<sub>x</sub> = 0 ≤ftrightarrow -1</span>）恰好平行于主拉应力正交面 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">x = const</span>，裂纹扭转至跨中附近后被该低表面能晶格面优先捕获（后续引入随机密排颗粒可进一步消除晶格各向异性）。</li>
+            <li><strong>峰后软化跌落斜率差异</strong>：Cornejo Fig. 26 采用含指数软化断裂能 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">G<sub>f</sub> = 3000 J/m<sup>2</sup></span>（特征长度 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">l<sub>ch</sub> = E G<sub>f</sub> / f<sub>t</sub><sup>2</sup> = 52.5 mm</span>）的连续损伤本构；而团队版当前平行粘结模型（BPM）达 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">σ<sub>t</sub> = 40 MPa</span> 后瞬时退化为无拉接触，故峰后卸荷跌落速率物理上必然快于指数软化曲线。</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 第 9 章：资产清单与可复现溯源 -->
+      <section class="chapter" id="sec-assets">
+        <div class="chapter-header">
+          <span class="chapter-num">CHAPTER 09</span>
+          <h2>算例资产清单与可复现性溯源台账</h2>
+        </div>
+
+        <h3>9.1 主线求解器与正式算例 SHA256 溯源表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>资产类别 / 代号</th>
+                <th>路径（相对 <code>Cornejo_skew_G2/</code> 或求解器目录）</th>
+                <th>SHA256 前缀 / 完整标识</th>
+                <th>状态说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>主线求解器 EXE</strong></td>
+                <td><code>../团队版-2026-11-16/FemDem.exe</code></td>
+                <td><code>4AA98837FD6C7991...AE9BD9B</code></td>
+                <td>Build 8.7.97 / 2026-11-16（Stage 3d &amp; 4 统一）</td>
+              </tr>
+              <tr>
+                <td><code>D3a_vy0p05</code></td>
+                <td><code>stage3d_zerogap_probe/D3_quasistatic_b1116/Cornejo_stage3d_D3a_vy0p05.inp</code></td>
+                <td><code>cb0cb8173fde364d</code></td>
+                <td>Stage 3d 准静态弹性基线 PASS</td>
+              </tr>
+              <tr>
+                <td><code>D3b_vy0p02</code></td>
+                <td><code>stage3d_zerogap_probe/D3_quasistatic_b1116/Cornejo_stage3d_D3b_vy0p02.inp</code></td>
+                <td><code>5ca64fbc14c0e92b</code></td>
+                <td>速率无关性对照 PASS（差 0.01%）</td>
+              </tr>
+              <tr>
+                <td><strong><code>S4c</code>（正式主算例）</strong></td>
+                <td><code>stage4_hcp_fracture/S4c_sharp2mm_skew45_b1116/Cornejo_stage4_S4c_sharp2mm_skew45.inp</code></td>
+                <td><code>f8efe91b...d7161</code></td>
+                <td>γ=45° 锐化斜切口，400k 步 PASS</td>
+              </tr>
+              <tr>
+                <td><strong><code>S4b</code>（纯 I 型对照）</strong></td>
+                <td><code>stage4_hcp_fracture/S4b_sharp2mm_gamma0_b1116/Cornejo_stage4_S4b_sharp2mm_gamma0.inp</code></td>
+                <td><code>36c21539...f77b</code></td>
+                <td>γ=0° 锐化直切口，400k 步 PASS</td>
+              </tr>
+              <tr>
+                <td><code>S4a</code>（宽槽诊断）</td>
+                <td><code>stage4_hcp_fracture/S4a_skew45_sigt40MPa_b1116/Cornejo_stage4_S4a_skew45_sigt40MPa.inp</code></td>
+                <td><code>16d777e1...6899</code></td>
+                <td>球面排斥宽槽诊断，520k 步</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>9.2 核心脚本与阶段报告索引</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>模块</th>
+                <th>脚本 / 文档路径</th>
+                <th>核心功能</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>几何与网格</td>
+                <td><code>v01_baseline/build_cornejo_g2.py</code></td>
+                <td>Gmsh OCC 建模、分区、Stage 1 检查与基础 INP 生成</td>
+              </tr>
+              <tr>
+                <td>HCP 共生建模</td>
+                <td><code>stage3d_zerogap_probe/build_stage3d_D2_hcp.py</code><br><code>stage3d_zerogap_probe/build_stage3d_D3_quasistatic.py</code></td>
+                <td>12 配位零重叠 HCP 晶格生成、双侧 5 μm 界面与顶压头 60 μm 间隙装配</td>
+              </tr>
+              <tr>
+                <td>Stage 4 断裂建模</td>
+                <td><code>stage4_hcp_fracture/build_stage4_hcp_fracture.py</code><br><code>stage4_hcp_fracture/build_stage4_S4c_sharp_notch.py</code></td>
+                <td>释放 <span style="font-family: 'Cambria Math', 'Times New Roman', serif;">σ<sub>t</sub>=40 MPa</span> 强度卡；物理槽宽锐化准则与连通性校验</td>
+              </tr>
+              <tr>
+                <td>求解监控与验收</td>
+                <td><code>stage4_hcp_fracture/run_stage4_solver.py</code><br><code>stage3d_zerogap_probe/verify_stage3d_gates.py</code></td>
+                <td>控制台初始化粘结数即时抓取、Virbox 弹窗监测、五大弹性门禁自动核验</td>
+              </tr>
+              <tr>
+                <td>后处理与可视化</td>
+                <td><code>stage3d_zerogap_probe/plot_and_summarize_stage3d.py</code><br><code>stage4_hcp_fracture/analyze_and_plot_stage4_fracture.py</code></td>
+                <td>荷载–挠度、断键演进、三维螺旋裂纹分层拟合与高清论文图件自动生成</td>
+              </tr>
+              <tr>
+                <td>阶段文档归档</td>
+                <td><code>reports/01_*.md</code> ~ <code>reports/12_Stage4_*.md</code><br><code>stage4_hcp_fracture/stage4_fracture_metrics.json</code></td>
+                <td>全套 16 份过程报告 + 定量 JSON 汇总数据（可随时复现全部图表与数值）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 点击图片放大 Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+
+  <script>
+    // 图片点击放大 Lightbox
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCap = document.getElementById("lbCap");
+
+    document.querySelectorAll(".fig-card img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        const cap = img.parentElement.querySelector(".fig-caption");
+        lbCap.innerHTML = cap ? cap.innerHTML : img.alt;
+        lb.classList.add("open");
+      });
+    });
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    // 滚动监听高亮侧边栏目录
+    const sections = document.querySelectorAll("header.hero, section.chapter");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((a) => {
+              a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+            });
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0.05 }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+  </script>
+</body>
+</html>

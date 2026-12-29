@@ -1,0 +1,13 @@
+{
+  "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\Cornejo_skew_G2\\stage3d_zerogap_probe\\D2_hcp_cal_b1116\\Cornejo_stage3d_D2_hcp_cal.inp",
+  "exe": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-11-16\\FemDem.exe",
+  "pid": 6124,
+  "exit_code": 0,
+  "elapsed_s": 1023.22,
+  "parsed_init": {
+    "dem_bonds": 35368,
+    "face_bonds": 305,
+    "kn_line": "[DEM3D] 接触参数: kn=3.89e+07 kt=1.56e+07 mu=0.4 zeta=0.3 cfl=0.2 (mat0 bonded=1)"
+  },
+  "console_snapshot_head": "   __        __                           _____                       ___\n  |   \\    /   | _    _  _       _     _ | ____| _ ___ ___ _   ___  / .__|\n  | |\\ \\  / /| || |  | || |    _| |_  [_]| |___ | .__//   . |/ ___| \\ \\\n  | | \\ \\/ / | || |  | || |   |_   _| | || |___|| |  | |  | || |    _ \\ \\\n  | |        | || |__| || |____ | |__ | || |    | |  | __ | || |__ | |_| |\n  |_|        |_||____:_||______|\\____||_||_|    |_|  \\___ ._|\\____|\\___./ 8.7.97\n   A multiphysics finite-discrete element software for fracturing simulation\n                              Copyright (C) 2011-2026\n                              Build: 2026-11-16\n >>Cornejo_stage3d_D2_hcp_cal.inp\nCPU total core number: 12; CPU cores used by MultiFracS: 12\n开始处理!\ncpu Memory usage: 63.30 MB\n[DEM3D] 初始化完成: FEM四面体 4797, DEM填充区域四面体 0, 显式颗粒 6871, 颗粒总数 6871, 颗粒粘结 35368, FEM面粘结 305\n[DEM3D] 接触参数: kn=3.89e+07 kt=1.56e+07 mu=0.4 zeta=0.3 cfl=0.2 (mat0 bonded=1)\n[DEM3D] 子步长: 内部 CFL 自动计算=1.69e-07 s (cfl=0.2, dtdem=1.69e-07)"
+}

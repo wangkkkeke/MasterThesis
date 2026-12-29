@@ -1,0 +1,18 @@
+disc_cutter_roll_sym_iface2_e104_s5k_st158 health
+overlap uses the outer rim circle R=0.216 and |z|<0.0113, plus particle radius 0.0028.
+n_fly = displacement > 5 mm or center y > 0.09 m.
+step1_MN_impact=False Fx=0 Fy=0
+console_tail:
+copy_device_to_host-finished!
+copy_device_to_host-finished!
+
+step 5000 计算-完成!
+all-完成!
+
+step,Ux_m,Fx_N,Fy_N,Fz_N,Ncontact,max_overlap_mm,contact_xmin,contact_xmax,ymax_m,n_fly,Vcm_m_s
+1,1.201535E-06,0,0,0,0,0,,,0.0722,0,2.8964E-16
+1000,0.001201513,-2.282432E-11,1.488976E-11,-9.909878E-13,0,0,,,0.0722,0,1.64112E-12
+2000,0.002402981,-4.685614E-11,3.090472E-11,1.592021E-12,0,0,,,0.0722,0,1.85087E-12
+3000,0.003604404,-6.782081E-11,4.289595E-11,4.539458E-14,0,0,,,0.0722,0,2.53698E-13
+4000,0.004805784,-9.256682E-11,5.670928E-11,-4.688367E-13,0,0,,,0.0722,0,8.04364E-13
+5000,0.006007118,-602.9807,11919.45,13.02274,5,0.179803,0.0052210595,0.00524744167,0.0722005,0,0.0342301

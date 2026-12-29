@@ -1,0 +1,12 @@
+图. 8.4.80 正式滚刀算例的力时程与终态断键分布。
+灰带为预先规定的稳定段 Ux = 0.060–0.120 m。曲线使用监测表的全部样本，未平滑。
+稳定段样本数：共生 251，纯 DEM 251。
+Fy 均值 55.813 kN 对 50.069 kN，相对误差 11.47%。
+Fy 范围：共生 41.586–68.092 kN，纯 DEM 37.904–59.269 kN。
+Fy 的时间序列样本标准差：共生 6.693 kN，纯 DEM 4.478 kN。这不是重复试验的标准误。
+Fx 窗口均值：共生 -3.779 kN，纯 DEM -3.381 kN。Fx 是强制运动的约束反力。
+第 100000 步断键颗粒：共生 361，纯 DEM 330。
+未能归入 16.2–72.2 mm 层的断键颗粒：共生 1，纯 DEM 2。
+x < 0 的断键颗粒：共生 6，纯 DEM 3；x ≥ 0.14 m：共生 0，纯 DEM 0。
+期刊、栏宽和投稿阶段尚未指定。180 mm 宽度只是暂定的双栏尺寸。
+导出：[{'path': 'D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_e104_8p4p80\\cutter_force_bonds.pdf', 'format': 'pdf', 'kind': 'vector-container', 'size_bytes': 49019}, {'path': 'D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_e104_8p4p80\\cutter_force_bonds.png', 'format': 'png', 'kind': 'raster', 'size_bytes': 734220}]

@@ -1,0 +1,47 @@
+{
+  "K0_PureFEM_ct11": {
+    "mode": "pure_fem",
+    "label": "K0 纯 FEM (O-grid)",
+    "Fy_end_kN": 49.31,
+    "Fx_end_kN": 24.719,
+    "K0_eff": 0.5013,
+    "eq_y_pct": 0.0,
+    "eq_x_pct": 0.0,
+    "n_bonds": 0,
+    "n_broken": 0,
+    "ur_springline_um_at_rmin": -4.991,
+    "ur_crown_um_at_rmin": -25.098,
+    "sig_theta_springline_MPa_at_rmin": -39.85,
+    "sig_theta_crown_MPa_at_rmin": -13.14
+  },
+  "K1_Sym_Raw_ct11": {
+    "mode": "sym_raw",
+    "label": "K1 原始共生 (未标定)",
+    "Fy_end_kN": 53.471,
+    "Fx_end_kN": 26.335,
+    "K0_eff": 0.4925,
+    "eq_y_pct": 0.0,
+    "eq_x_pct": 0.003,
+    "n_bonds": 25702,
+    "n_broken": 21,
+    "ur_springline_um_at_rmin": -2.77,
+    "ur_crown_um_at_rmin": -14.9,
+    "sig_theta_springline_MPa_at_rmin": -16.0,
+    "sig_theta_crown_MPa_at_rmin": -10.94
+  },
+  "K2_Sym_Match_ct11": {
+    "mode": "sym_match",
+    "label": "K2 标定共生 (P1压缩标定)",
+    "Fy_end_kN": 48.15,
+    "Fx_end_kN": 23.775,
+    "K0_eff": 0.4938,
+    "eq_y_pct": 0.0,
+    "eq_x_pct": 0.0,
+    "n_bonds": 25702,
+    "n_broken": 0,
+    "ur_springline_um_at_rmin": -4.473,
+    "ur_crown_um_at_rmin": -24.988,
+    "sig_theta_springline_MPa_at_rmin": -20.61,
+    "sig_theta_crown_MPa_at_rmin": -10.71
+  }
+}

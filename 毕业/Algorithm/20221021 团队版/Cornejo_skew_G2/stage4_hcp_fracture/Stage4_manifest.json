@@ -1,0 +1,38 @@
+{
+  "S4a_skew45": {
+    "stats": {
+      "gamma_deg": 45.0,
+      "r_m": 0.0008845743211529953,
+      "N_total": 6871,
+      "N_carved": 224,
+      "N_bonds": 35368,
+      "n_overlap": 0,
+      "n_components": 1,
+      "gap_min_L_um": 4.999999847002715,
+      "gap_min_R_um": 4.999999847002715,
+      "y_surf_max_mm": 59.77465067315299
+    },
+    "deck": {
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\Cornejo_skew_G2\\stage4_hcp_fracture\\S4a_skew45_sigt40MPa_b1116\\Cornejo_stage4_S4a_skew45_sigt40MPa.inp",
+      "sha256": "16d777e1fea30b7735462c386270fdbe01d74a58b9b18cb49b2583835af86899"
+    }
+  },
+  "S4b_gamma0": {
+    "stats": {
+      "gamma_deg": 0.0,
+      "r_m": 0.0008845743211529953,
+      "N_total": 6941,
+      "N_carved": 154,
+      "N_bonds": 35803,
+      "n_overlap": 0,
+      "n_components": 1,
+      "gap_min_L_um": 4.999999847002715,
+      "gap_min_R_um": 4.999999847002715,
+      "y_surf_max_mm": 59.77465067315299
+    },
+    "deck": {
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\Cornejo_skew_G2\\stage4_hcp_fracture\\S4b_modeI_gamma0_sigt40MPa_b1116\\Cornejo_stage4_S4b_modeI_gamma0_sigt40MPa.inp",
+      "sha256": "82dbcbdbd5448d20d37631756f6c782b573153088c1df288ba74b398e0255437"
+    }
+  }
+}

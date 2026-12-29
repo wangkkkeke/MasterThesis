@@ -1,0 +1,12 @@
+图. 刀具节点接触力监测曲线，8.4.80。
+数据为 zMonitor-Node-cutter.csv 的全部 501 行，外层步间隔 200，未平滑。
+灰带为 Ux = 0.060–0.120 m。Fx 是强制平动和转动下的约束反力。
+sym_fx: n=251 mean=-3.779170 min=-6.754137 max=-2.244027 sd=0.660517 kN
+sym_fy: n=251 mean=55.813317 min=41.585840 max=68.092110 sd=6.693192 kN
+sym_fz: n=251 mean=-0.438421 min=-2.654802 max=1.721995 sd=0.594326 kN
+dem_fx: n=251 mean=-3.380943 min=-5.538609 max=-0.987698 sd=0.802243 kN
+dem_fy: n=251 mean=50.068975 min=37.903700 max=59.268750 sd=4.477767 kN
+dem_fz: n=251 mean=0.112335 min=-1.435077 max=2.833211 sd=0.498929 kN
+fy_rel_error=11.4729 percent
+期刊尚未指定。
+导出：[{'path': 'D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_e104_8p4p80\\cutter_contact_monitor.pdf', 'format': 'pdf', 'kind': 'vector-container', 'size_bytes': 47467}, {'path': 'D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_e104_8p4p80\\cutter_contact_monitor.png', 'format': 'png', 'kind': 'raster', 'size_bytes': 1041775}]

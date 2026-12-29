@@ -1,0 +1,21 @@
+Cornejo G2 Stage3b — V100 打包说明
+================================
+状态：探索性断裂；非正式 PASS
+本机已中止：约 step 76000/300000（剩余墙时 >10 min）
+
+文件
+----
+Cornejo_skew_v01_stage3b_fracture_ct11.inp
+  - CalulationType = 11（按要求）
+  - excavate dem_mid；压头重叠 1.5 mm；V=1.0 m/s；step=300000
+  - 材料：E=28GPa, nu=0.38；DEM sig_t=40e6【工程假设】；Gf 未写入
+
+运行（在含 FemDem.exe + DLL 的 2026-11-02 团队版目录）
+----
+FemDem.exe Cornejo_skew_v01_stage3b_fracture_ct11.inp
+
+输出目录（求解器自动创建）
+----
+out-Cornejo_skew_v01_stage3b_fracture_ct11/
+
+算完后请回传整个 out- 目录，便于本地后处理。

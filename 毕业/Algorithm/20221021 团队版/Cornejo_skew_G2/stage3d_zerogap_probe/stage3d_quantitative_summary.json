@@ -1,0 +1,46 @@
+{
+  "D2 (-0.20 m/s, HCP)": {
+    "gap_mm": 0.15,
+    "net_defl_end_mm": 0.201869,
+    "F_head_end_N": 1828.73,
+    "F_LR_end_N": 1777.0502000000001,
+    "stiffness_N_per_mm": 6535.14,
+    "r2": 0.09534,
+    "eta_eq_end_pct": 2.83,
+    "eta_eq_last15pct": 11.1,
+    "eta_sym_end_pct": 0.037
+  },
+  "D3a (-0.05 m/s, HCP)": {
+    "gap_mm": 0.060000000000000005,
+    "net_defl_end_mm": 0.10127329999999998,
+    "F_head_end_N": 907.4075,
+    "F_LR_end_N": 876.871,
+    "stiffness_N_per_mm": 7989.88,
+    "r2": 0.95459,
+    "eta_eq_end_pct": 3.37,
+    "eta_eq_last15pct": 2.64,
+    "eta_sym_end_pct": 0.157
+  },
+  "D3b (-0.02 m/s, HCP)": {
+    "gap_mm": 0.060000000000000005,
+    "net_defl_end_mm": 0.04262849999999999,
+    "F_head_end_N": 378.3952,
+    "F_LR_end_N": 369.1388,
+    "stiffness_N_per_mm": 8539.47,
+    "r2": 0.98495,
+    "eta_eq_end_pct": 2.45,
+    "eta_eq_last15pct": 3.52,
+    "eta_sym_end_pct": 0.308
+  },
+  "Pure FEM (-0.05 m/s)": {
+    "gap_mm": 0.01,
+    "net_defl_end_mm": 0.1366121,
+    "F_head_end_N": 956.7401,
+    "F_LR_end_N": 932.6647,
+    "stiffness_N_per_mm": 6590.29,
+    "r2": 0.95116,
+    "eta_eq_end_pct": 2.52,
+    "eta_eq_last15pct": 1.98,
+    "eta_sym_end_pct": 0.181
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "notice": "Export completed with explicit settings. This report does not establish visual, accessibility, scientific-integrity, or journal-submission compliance.",
+  "outputs": [
+    {
+      "format": "pdf",
+      "kind": "vector-container",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_8797_full\\cutter_8797_forces_ux.pdf",
+      "size_bytes": 41241
+    },
+    {
+      "format": "png",
+      "kind": "raster",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_8797_full\\cutter_8797_forces_ux.png",
+      "size_bytes": 497055
+    }
+  ],
+  "provenance": {
+    "missing_data": "monitor every 200 outer steps after step 1",
+    "publisher": "unspecified; 180 mm provisional",
+    "raw_data": [
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\out-disc_cutter_roll_dem_formal_full_st158\\zMonitor-Node-cutter.csv",
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\out-disc_cutter_roll_sym_iface2_e104_full_st158\\zMonitor-Node-cutter.csv"
+    ],
+    "transformations": [
+      "N to kN; all 1401 monitor rows; no smoothing"
+    ],
+    "uncertainty": "none"
+  },
+  "schema_version": "1.0",
+  "settings": {
+    "bbox_inches": null,
+    "dpi": 600.0,
+    "facecolor": "white",
+    "figure_size_inches": [
+      7.086614173228347,
+      4.724409448818898
+    ],
+    "font_mode": "truetype",
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "pad_inches": 0.1,
+    "transparent": false
+  },
+  "versions": {
+    "matplotlib": "3.10.6",
+    "pillow": "12.3.0"
+  },
+  "warnings": []
+}

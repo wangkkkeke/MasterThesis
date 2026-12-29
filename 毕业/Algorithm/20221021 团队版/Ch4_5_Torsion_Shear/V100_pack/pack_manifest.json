@@ -1,0 +1,44 @@
+[
+  {
+    "case": "T0_PureFEM_ct11",
+    "mode": "pure_fem",
+    "n_fem_elems": 10240,
+    "n_dem_particles": 0,
+    "phi_dem": 0.74,
+    "kn_base": 39393917.0763616,
+    "kt_use": 15757566.83054464,
+    "theta_rad": 0.005,
+    "T_analytical_Nm": 27.2067,
+    "n_steps": 20000,
+    "dt_s": 1e-07,
+    "sha256_12": "c21c43f74e4e"
+  },
+  {
+    "case": "T1_Sym_Raw_ct11",
+    "mode": "sym_raw",
+    "n_fem_elems": 6400,
+    "n_dem_particles": 1584,
+    "phi_dem": 0.62204,
+    "kn_base": 39393917.0763616,
+    "kt_use": 15757566.83054464,
+    "theta_rad": 0.005,
+    "T_analytical_Nm": 27.2067,
+    "n_steps": 20000,
+    "dt_s": 1e-07,
+    "sha256_12": "2fecfbf14a94"
+  },
+  {
+    "case": "T2_Sym_Match_ct11",
+    "mode": "sym_match",
+    "n_fem_elems": 6400,
+    "n_dem_particles": 1584,
+    "phi_dem": 0.62204,
+    "kn_base": 39393917.0763616,
+    "kt_use": 25606046.09963504,
+    "theta_rad": 0.005,
+    "T_analytical_Nm": 27.2067,
+    "n_steps": 20000,
+    "dt_s": 1e-07,
+    "sha256_12": "9f70dcc3be80"
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "case": "SH0_PureFEM_ct11",
+    "mode": "pure_fem",
+    "n_fem_elems": 10800,
+    "n_dem": 0,
+    "phi": 0.74,
+    "kn_use": 65973884.4,
+    "kt_use": 26389553.8,
+    "V_ana_N": 12902.4,
+    "sha256_12": "9c6b1e89c6d0"
+  },
+  {
+    "case": "SH1_Sym_Raw_ct11",
+    "mode": "sym_raw",
+    "n_fem_elems": 7200,
+    "n_dem": 1845,
+    "phi": 0.56604,
+    "kn_use": 65973884.4,
+    "kt_use": 26389553.8,
+    "V_ana_N": 12902.4,
+    "sha256_12": "67f75665dcb7"
+  },
+  {
+    "case": "SH2_Sym_Match_ct11",
+    "mode": "sym_match",
+    "n_fem_elems": 7200,
+    "n_dem": 1845,
+    "phi": 0.56604,
+    "kn_use": 33141603.0,
+    "kt_use": 13256641.2,
+    "V_ana_N": 12902.4,
+    "sha256_12": "01168f01a681"
+  }
+]

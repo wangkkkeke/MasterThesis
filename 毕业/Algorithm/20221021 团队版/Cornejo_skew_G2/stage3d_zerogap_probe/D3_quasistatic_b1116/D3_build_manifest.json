@@ -1,0 +1,28 @@
+{
+  "kn_scale": 1.0,
+  "head_gap_mm": 0.060000000000000005,
+  "fem_ref": {
+    "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\Cornejo_skew_G2\\stage3d_zerogap_probe\\D3_quasistatic_b1116\\Cornejo_stage3d_PureFEM_ref.inp",
+    "sha256": "9c7d8a9c2ea6c2b4a45ba36b1b07653fe809ecb879074fc84c2486e0c48f7ba6"
+  },
+  "d3a": {
+    "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\Cornejo_skew_G2\\stage3d_zerogap_probe\\D3_quasistatic_b1116\\Cornejo_stage3d_D3a_vy0p05.inp",
+    "sha256": "cb0cb8173fde364d52e994beb4999a5899b574b42c987ce6c1b3cd8a0c049321",
+    "kn": 38905610.644438,
+    "kt": 15562244.257775199,
+    "dx": 0.0017691486423059906,
+    "n_nodes": 1611,
+    "n_elems": 4797
+  },
+  "d3b": {
+    "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\Cornejo_skew_G2\\stage3d_zerogap_probe\\D3_quasistatic_b1116\\Cornejo_stage3d_D3b_vy0p02.inp",
+    "sha256": "5ca64fbc14c0e92b87474d45c47ccbf0909677b24e89ede332039aa001a2d514",
+    "kn": 38905610.644438,
+    "kt": 15562244.257775199,
+    "dx": 0.0017691486423059906,
+    "n_nodes": 1611,
+    "n_elems": 4797
+  },
+  "steps_d3a": 220000,
+  "steps_d3b": 550000
+}
