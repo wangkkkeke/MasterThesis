@@ -1,0 +1,102 @@
+{
+  "formula": "sigma=2F/(pi*D*t), D=0.05, t=0.025",
+  "consistency_checks": {
+    "d50_BD_vs_formula_max_rel": 4.414786877783272e-07,
+    "D_BD_vs_formula_max_rel": 6.61954604826395e-07,
+    "LS_file_vs_formula_max_rel": 0.00013732604834441748
+  },
+  "peaks": {
+    "d50": {
+      "i": 63,
+      "step": 126000.0,
+      "Uy_mm": 0.252,
+      "Fy_N": 1986.314,
+      "sigma_BD_MPa": 1.011621,
+      "sigma_formula_MPa": 1.0116214132244319,
+      "Ek": 1.0179e-06,
+      "last_Uy_mm": 0.48000000000000004,
+      "last_Fy_N": 549.7063,
+      "n": 121
+    },
+    "D": {
+      "i": 63,
+      "step": 126000.0,
+      "Uy_mm": 0.252,
+      "Fy_N": 1540.999,
+      "sigma_BD_MPa": 0.7848242,
+      "sigma_formula_MPa": 0.7848243460789364,
+      "Ek": 6.71176e-05,
+      "last_Uy_mm": 12.308,
+      "last_Fy_N": 9.160436,
+      "n": 3078
+    },
+    "LS": {
+      "i": 23,
+      "step": 45999.0,
+      "Uy_mm": 0.091999,
+      "Fy_N": 1863.44,
+      "sigma_BD_MPa": 0.949042,
+      "sigma_formula_MPa": 0.9490421988965165,
+      "Ek": null,
+      "last_Uy_mm": 0.127999,
+      "last_Fy_N": 41.8538,
+      "n": 33
+    }
+  },
+  "relative_pct": {
+    "sigma_D_vs_d50_pct": -22.41914709164797,
+    "sigma_LS_vs_d50_pct": -6.186012350475132,
+    "sigma_D_vs_LS_pct": -17.303533457950234,
+    "sigma_d50_vs_LS_pct": 6.593912598177957,
+    "Fy_D_vs_d50_pct": -22.419164341589497,
+    "denominator_note": "pct = (A-B)/B*100; B is the named baseline in key"
+  },
+  "D_bond_stages": {
+    "init": {
+      "request_step": 1,
+      "file_step": 1,
+      "file": "D_d50pack_symbiotic_v2p2_ctype11-dem-bonds-1.vtk",
+      "n_bonds": 20759,
+      "n_broken": 0,
+      "frac_broken": 0.0
+    },
+    "near_peak": {
+      "request_step": 126000,
+      "file_step": 100000,
+      "file": "D_d50pack_symbiotic_v2p2_ctype11-dem-bonds-100000.vtk",
+      "n_bonds": 20759,
+      "n_broken": 1099,
+      "frac_broken": 0.05294089310660437
+    },
+    "postpeak": {
+      "request_step": 326000,
+      "file_step": 300000,
+      "file": "D_d50pack_symbiotic_v2p2_ctype11-dem-bonds-300000.vtk",
+      "n_bonds": 20759,
+      "n_broken": 4767,
+      "frac_broken": 0.22963533888915652
+    }
+  },
+  "D_avSphV_near_peak": [
+    126000,
+    0.0837023158
+  ],
+  "D_avSphV_max": 0.108390781,
+  "processing": {
+    "smoothing": false,
+    "interpolation": false,
+    "downsampling": false,
+    "Fy_display": "absolute value",
+    "Uy_unit": "mm"
+  },
+  "frozen_objects": {
+    "partition": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\brazil共生-离散元-lsdyna对比\\z-BD-d50_fin_b255.csv",
+    "symbiotic": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\brazil共生-离散元-lsdyna对比\\共生\\out-D_d50pack_symbiotic_v2p2_ctype11\\z-BD-D_d50pack_symbiotic_v2p2_ctype11.csv",
+    "lsdyna": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\brazil共生-离散元-lsdyna对比\\bd_e569_cdpm4_curve.csv",
+    "excluded": [
+      "08_B",
+      "C_sym",
+      "C_partitioned_HCP_long/short"
+    ]
+  }
+}
