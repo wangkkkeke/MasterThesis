@@ -1,0 +1,507 @@
+{
+  "V_center_domain": 2.2603320720925875e-05,
+  "V_dem_body": 2.5212384796233002e-05,
+  "N_PHASE": 5,
+  "n_phases": 125,
+  "iface_definition": "gap=xin-|x|-r <= 0.0003 m (empirical); iface particle CN = DEM-DEM geometric degree at tol=1.005; empty-interface phases rejected in final selection",
+  "BCC": {
+    "a_m": 0.0011464335005201844,
+    "best": {
+      "idx": 96,
+      "sx": 0.0006878601003121106,
+      "sy": 0.0009171468004161475,
+      "sz": 0.00022928670010403688,
+      "sx_over_a": 0.6,
+      "sy_over_a": 0.7999999999999999,
+      "sz_over_a": 0.19999999999999998,
+      "score": 1.0419831664165703e-12,
+      "N": 30888,
+      "phi_center": 0.70025249297912,
+      "phi_dem_body": 0.6277879626365143,
+      "n_edges": 115928,
+      "cn_all": 7.5063455063455065,
+      "cn_int": 8.0,
+      "cn_bnd": 5.860830527497194,
+      "rattler": 0.0,
+      "largest_frac": 1.0,
+      "n_components": 1,
+      "n_top": 2926,
+      "n_bot": 2926,
+      "tb_rel": 0.0,
+      "n_iface_L": 880,
+      "n_iface_R": 880,
+      "lr_rel": 0.0,
+      "max_overlap": 4.5049597732771396e-13,
+      "n_overlap": 0,
+      "nn_mean": 0.0009928405347511516,
+      "nn_min": 0.000992840534749504,
+      "fab_e0": 0.33333333333828025,
+      "fab_e1": 0.33333333333386034,
+      "fab_e2": 0.3333333333278604,
+      "fab_aniso": 1.0419831664165703e-11,
+      "n_oob": 0,
+      "iface_L_upper": 110,
+      "iface_L_mid": 660,
+      "iface_L_lower": 110,
+      "iface_R_upper": 110,
+      "iface_R_mid": 660,
+      "iface_R_lower": 110,
+      "iface_L_cn_mean": 3.909090909090909,
+      "iface_R_cn_mean": 3.909090909090909
+    },
+    "best_shift": [
+      0.0006878601003121106,
+      0.0009171468004161475,
+      0.00022928670010403688
+    ],
+    "zero": {
+      "N": 30910,
+      "tb_rel": 0.024,
+      "lr_rel": 0.0,
+      "n_top": 2816,
+      "n_bot": 2684,
+      "n_iface_L": 902,
+      "n_iface_R": 902,
+      "rattler": 0.0,
+      "largest_frac": 1.0,
+      "score": 0.2400069008349696
+    },
+    "zero_vs_best": {
+      "dN": -22,
+      "dtb": -0.024,
+      "dlr": 0.0,
+      "dscore": -0.24000690083392762
+    },
+    "tol_sensitivity": [
+      {
+        "tol": 1.0,
+        "n_edges": 47872,
+        "cn_all": 3.0997150997150995,
+        "cn_int": 3.226178451178451,
+        "rattler": 0.002849002849002849,
+        "largest_frac": 0.000518000518000518,
+        "n_components": 2524,
+        "max_overlap": 4.5049597732771396e-13,
+        "n_overlap": 0
+      },
+      {
+        "tol": 1.001,
+        "n_edges": 115928,
+        "cn_all": 7.5063455063455065,
+        "cn_int": 8.0,
+        "rattler": 0.0,
+        "largest_frac": 1.0,
+        "n_components": 1,
+        "max_overlap": 4.5049597732771396e-13,
+        "n_overlap": 0
+      },
+      {
+        "tol": 1.005,
+        "n_edges": 115928,
+        "cn_all": 7.5063455063455065,
+        "cn_int": 8.0,
+        "rattler": 0.0,
+        "largest_frac": 1.0,
+        "n_components": 1,
+        "max_overlap": 4.5049597732771396e-13,
+        "n_overlap": 0
+      },
+      {
+        "tol": 1.01,
+        "n_edges": 115928,
+        "cn_all": 7.5063455063455065,
+        "cn_int": 8.0,
+        "rattler": 0.0,
+        "largest_frac": 1.0,
+        "n_components": 1,
+        "max_overlap": 4.5049597732771396e-13,
+        "n_overlap": 0
+      },
+      {
+        "tol": 1.02,
+        "n_edges": 115928,
+        "cn_all": 7.5063455063455065,
+        "cn_int": 8.0,
+        "rattler": 0.0,
+        "largest_frac": 1.0,
+        "n_components": 1,
+        "max_overlap": 4.5049597732771396e-13,
+        "n_overlap": 0
+      }
+    ],
+    "iface_detail": {
+      "definition": "iface_emp particle: gap=(xin-|x|-r) <= 0.0003 m (empirical FEM-face capture; NOT solver-confirmed). cn = DEM–DEM geometric candidate degree at TOL=1.005.",
+      "n_left": 880,
+      "n_right": 880,
+      "left_cn": {
+        "n": 880,
+        "cn_mean": 3.909090909090909,
+        "cn_sum": 3440,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 40,
+          "3": 0,
+          "4": 840
+        }
+      },
+      "right_cn": {
+        "n": 880,
+        "cn_mean": 3.909090909090909,
+        "cn_sum": 3440,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 40,
+          "3": 0,
+          "4": 840
+        }
+      },
+      "left_upper": {
+        "n": 110,
+        "cn_mean": 3.909090909090909,
+        "cn_sum": 430,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 5,
+          "3": 0,
+          "4": 105
+        }
+      },
+      "left_mid": {
+        "n": 660,
+        "cn_mean": 3.909090909090909,
+        "cn_sum": 2580,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 30,
+          "3": 0,
+          "4": 630
+        }
+      },
+      "left_lower": {
+        "n": 110,
+        "cn_mean": 3.909090909090909,
+        "cn_sum": 430,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 5,
+          "3": 0,
+          "4": 105
+        }
+      },
+      "right_upper": {
+        "n": 110,
+        "cn_mean": 3.909090909090909,
+        "cn_sum": 430,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 5,
+          "3": 0,
+          "4": 105
+        }
+      },
+      "right_mid": {
+        "n": 660,
+        "cn_mean": 3.909090909090909,
+        "cn_sum": 2580,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 30,
+          "3": 0,
+          "4": 630
+        }
+      },
+      "right_lower": {
+        "n": 110,
+        "cn_mean": 3.909090909090909,
+        "cn_sum": 430,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 5,
+          "3": 0,
+          "4": 105
+        }
+      },
+      "lr_abs_diff": 0,
+      "lr_rel_diff": 0.0
+    },
+    "verdict_note": "采用 shift=[0.0006878601003121106, 0.0009171468004161475, 0.00022928670010403688]（相对 a 归一化 [0.6, 0.7999999999999999, 0.19999999999999998]）；相对零相位 score 0.2400->0.0000，tb_rel 0.0240->0.0000，lr_rel 0.0000->0.0000；iface L/R 880/880（已排除空界面伪优）",
+    "improved_vs_zero": true,
+    "n_rows": 125,
+    "n_pass_hard": 125,
+    "selection_note": "hard filter requires n_iface_L+n_iface_R>=100 to avoid empty-interface false optimum"
+  },
+  "FCC": {
+    "a_m": 0.0014040885501536023,
+    "best": {
+      "idx": 22,
+      "sx": 0.0,
+      "sy": 0.0011232708401228819,
+      "sz": 0.0005616354200614409,
+      "sx_over_a": 0.0,
+      "sy_over_a": 0.8,
+      "sz_over_a": 0.4,
+      "score": 0.00040054834402473006,
+      "N": 32847,
+      "phi_center": 0.7446643886585456,
+      "phi_dem_body": 0.6676039629863243,
+      "n_edges": 186744,
+      "cn_all": 11.370536122020276,
+      "cn_int": 12.0,
+      "cn_bnd": 9.182722441749558,
+      "rattler": 0.0,
+      "largest_frac": 1.0,
+      "n_components": 1,
+      "n_top": 2957,
+      "n_bot": 2957,
+      "tb_rel": 0.0,
+      "n_iface_L": 1172,
+      "n_iface_R": 1172,
+      "lr_rel": 0.0,
+      "max_overlap": 1.0861689152263931e-13,
+      "n_overlap": 0,
+      "nn_mean": 0.0009928405350913857,
+      "nn_min": 0.0009928405350913831,
+      "fab_e0": 0.3355931114278547,
+      "fab_e1": 0.3328192605845278,
+      "fab_e2": 0.33158762798760744,
+      "fab_aniso": 0.0040054834402473,
+      "n_oob": 0,
+      "iface_L_upper": 140,
+      "iface_L_mid": 892,
+      "iface_L_lower": 140,
+      "iface_R_upper": 140,
+      "iface_R_mid": 892,
+      "iface_R_lower": 140,
+      "iface_L_cn_mean": 7.744027303754266,
+      "iface_R_cn_mean": 7.744027303754266
+    },
+    "best_shift": [
+      0.0,
+      0.0011232708401228819,
+      0.0005616354200614409
+    ],
+    "zero": {
+      "N": 33732,
+      "tb_rel": 0.04477611940298507,
+      "lr_rel": 0.0,
+      "n_top": 2880,
+      "n_bot": 3150,
+      "n_iface_L": 1188,
+      "n_iface_R": 1188,
+      "rattler": 0.0,
+      "largest_frac": 1.0,
+      "score": 0.4481624412765078
+    },
+    "zero_vs_best": {
+      "dN": -885,
+      "dtb": -0.04477611940298507,
+      "dlr": 0.0,
+      "dscore": -0.44776189293248303
+    },
+    "tol_sensitivity": [
+      {
+        "tol": 1.0,
+        "n_edges": 161736,
+        "cn_all": 9.847839985386793,
+        "cn_int": 10.448212325544928,
+        "rattler": 0.0,
+        "largest_frac": 0.03345815447377234,
+        "n_components": 54,
+        "max_overlap": 1.0861689152263931e-13,
+        "n_overlap": 0
+      },
+      {
+        "tol": 1.001,
+        "n_edges": 186744,
+        "cn_all": 11.370536122020276,
+        "cn_int": 12.0,
+        "rattler": 0.0,
+        "largest_frac": 1.0,
+        "n_components": 1,
+        "max_overlap": 1.0861689152263931e-13,
+        "n_overlap": 0
+      },
+      {
+        "tol": 1.005,
+        "n_edges": 186744,
+        "cn_all": 11.370536122020276,
+        "cn_int": 12.0,
+        "rattler": 0.0,
+        "largest_frac": 1.0,
+        "n_components": 1,
+        "max_overlap": 1.0861689152263931e-13,
+        "n_overlap": 0
+      },
+      {
+        "tol": 1.01,
+        "n_edges": 186744,
+        "cn_all": 11.370536122020276,
+        "cn_int": 12.0,
+        "rattler": 0.0,
+        "largest_frac": 1.0,
+        "n_components": 1,
+        "max_overlap": 1.0861689152263931e-13,
+        "n_overlap": 0
+      },
+      {
+        "tol": 1.02,
+        "n_edges": 186744,
+        "cn_all": 11.370536122020276,
+        "cn_int": 12.0,
+        "rattler": 0.0,
+        "largest_frac": 1.0,
+        "n_components": 1,
+        "max_overlap": 1.0861689152263931e-13,
+        "n_overlap": 0
+      }
+    ],
+    "iface_detail": {
+      "definition": "iface_emp particle: gap=(xin-|x|-r) <= 0.0003 m (empirical FEM-face capture; NOT solver-confirmed). cn = DEM–DEM geometric candidate degree at TOL=1.005.",
+      "n_left": 1172,
+      "n_right": 1172,
+      "left_cn": {
+        "n": 1172,
+        "cn_mean": 7.744027303754266,
+        "cn_sum": 9076,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 100,
+          "6": 0,
+          "7": 0,
+          "8": 1072
+        }
+      },
+      "right_cn": {
+        "n": 1172,
+        "cn_mean": 7.744027303754266,
+        "cn_sum": 9076,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 100,
+          "6": 0,
+          "7": 0,
+          "8": 1072
+        }
+      },
+      "left_upper": {
+        "n": 140,
+        "cn_mean": 7.464285714285714,
+        "cn_sum": 1045,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 25,
+          "6": 0,
+          "7": 0,
+          "8": 115
+        }
+      },
+      "left_mid": {
+        "n": 892,
+        "cn_mean": 7.831838565022421,
+        "cn_sum": 6986,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 50,
+          "6": 0,
+          "7": 0,
+          "8": 842
+        }
+      },
+      "left_lower": {
+        "n": 140,
+        "cn_mean": 7.464285714285714,
+        "cn_sum": 1045,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 25,
+          "6": 0,
+          "7": 0,
+          "8": 115
+        }
+      },
+      "right_upper": {
+        "n": 140,
+        "cn_mean": 7.464285714285714,
+        "cn_sum": 1045,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 25,
+          "6": 0,
+          "7": 0,
+          "8": 115
+        }
+      },
+      "right_mid": {
+        "n": 892,
+        "cn_mean": 7.831838565022421,
+        "cn_sum": 6986,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 50,
+          "6": 0,
+          "7": 0,
+          "8": 842
+        }
+      },
+      "right_lower": {
+        "n": 140,
+        "cn_mean": 7.464285714285714,
+        "cn_sum": 1045,
+        "cn_hist": {
+          "0": 0,
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 25,
+          "6": 0,
+          "7": 0,
+          "8": 115
+        }
+      },
+      "lr_abs_diff": 0,
+      "lr_rel_diff": 0.0
+    },
+    "verdict_note": "采用 shift=[0.0, 0.0011232708401228819, 0.0005616354200614409]（相对 a 归一化 [0.0, 0.8, 0.4]）；相对零相位 score 0.4482->0.0004，tb_rel 0.0448->0.0000，lr_rel 0.0000->0.0000；iface L/R 1172/1172（已排除空界面伪优）",
+    "improved_vs_zero": true,
+    "n_rows": 125,
+    "n_pass_hard": 125,
+    "selection_note": "hard filter requires n_iface_L+n_iface_R>=100 to avoid empty-interface false optimum"
+  }
+}

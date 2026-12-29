@@ -1,0 +1,172 @@
+{
+  "n_total_frames": 1000,
+  "n_dynamic_frames": 998,
+  "interior_step_range": [
+    2,
+    999
+  ],
+  "mass_kg": {
+    "m1": 1.04719755e-05,
+    "m2": 1.04719755e-05,
+    "mu": 5.23598775e-06
+  },
+  "threshold_N": 0.031415926535897934,
+  "peak": {
+    "max_abs_Fy_pair_N": {
+      "step": 484,
+      "t_s": 4.840000000000034e-05,
+      "value": -0.019390328714819036
+    },
+    "max_abs_Fy_pair_step_dy_m": 1.730408506e-05,
+    "max_abs_F1y_N": 0.019390328714819036,
+    "max_abs_F2y_N": 0.019390328714819036,
+    "max_abs_tangential_N": {
+      "step": 484,
+      "t_s": 4.840000000000034e-05,
+      "value": -0.019389980333871914
+    },
+    "max_abs_tangential_step_dy_m": 1.730408506e-05,
+    "max_abs_tangential_step_Delta_t_m": 1.7303401649150574e-05,
+    "max_abs_tangential_step_v_rel_y": 0.285810148,
+    "max_abs_tangential_step_Fn_N": 0.000123895295,
+    "max_abs_tangential_step_broken": 0,
+    "max_abs_tangential_over_threshold": 0.6172022433180708,
+    "max_abs_Fn_N": {
+      "step": 999,
+      "t_s": 9.990000000000159e-05,
+      "value": 0.000322579651
+    },
+    "max_abs_dy_m": {
+      "step": 999,
+      "t_s": 9.990000000000159e-05,
+      "value": 2.8143440320000003e-05
+    }
+  },
+  "transverse_force_y_N": {
+    "Fy_pair_first": -0.00015707963250015709,
+    "Fy_pair_last": 0.0018772115641174346,
+    "Fy_pair_min": -0.019390328714819036,
+    "Fy_pair_max": 0.0018772115641174346,
+    "F2y_min": -0.019390328714819036,
+    "F2y_max": 0.0018772115641174346
+  },
+  "tangential_component_N": {
+    "Ft_first": -0.0001570796324750228,
+    "Ft_last": 0.0018819453119141554,
+    "Ft_min": -0.019389980333871914,
+    "Ft_max": 0.0018819453119141554,
+    "sign_negative_fraction": 0.969939879759519
+  },
+  "normal_force_N": {
+    "Fn_min": 1.25662952e-09,
+    "Fn_max": 0.000322579651,
+    "delta_max_m": 2.053060490902342e-07,
+    "Fn_over_delta_at_max_delta": 1571.2135732455831,
+    "K_REF_empirical_N_per_m": 1570.7963267948965,
+    "fit_Fn_vs_delta_through0": {
+      "slope": 1570.2272372318942,
+      "intercept": 0.0,
+      "r2": 0.9999989699645245,
+      "rms_resid": 1.074190602506705e-07,
+      "n": 998
+    },
+    "fit_Fn_vs_delta": {
+      "slope": 1571.2276235394377,
+      "intercept": -1.4035114601733727e-07,
+      "r2": 0.999999603839272,
+      "rms_resid": 6.661790455048826e-08,
+      "n": 998
+    },
+    "corr_Fn_delta": 0.999999801919616
+  },
+  "closure": {
+    "rms_Fsum_x_N": 0.0,
+    "rms_Fsum_y_N": 0.0,
+    "max_abs_Fsum_y_N": 0.0,
+    "max_abs_Fsum_x_N": 0.0,
+    "rms_Fy_pair_minus_F2y_N": 0.0
+  },
+  "axial_sign_branch": {
+    "branch_A": "Fn>0 = tension; F_n,on_p2 = -Fn*n",
+    "branch_B": "Fn>0 = compression / opposite; F_n,on_p2 = +Fn*n",
+    "rms_axial_residual_A_N": 2.6372263483148593e-07,
+    "rms_axial_residual_B_N": 0.000352546702264393,
+    "corr_F2n_vs_minusFn": 0.9999996261839658,
+    "corr_F2n_vs_plusFn": -0.9999996261839658,
+    "Ft_direct_sign_invariant": true,
+    "note": "F_t along t_hat is identical in both branches because Fn acts along n only.",
+    "s3_calibration": "Fn>0 = TENSION; force on particle 2 = -Fn*n, force on particle 1 = +Fn*n",
+    "s3_rms_F2x_plus_Fn": 0.0006398380761476364,
+    "s3_rms_F2x_minus_Fn": 0.0393170396173261
+  },
+  "tangential_model_fits": {
+    "elastic_Ft_vs_Delta_t": {
+      "slope": -18.351994912563416,
+      "intercept": -0.011660776108920003,
+      "r2": 0.0005687822496371897,
+      "rms_resid": 0.006287997789040174,
+      "n": 998
+    },
+    "elastic_through0": {
+      "slope": -587.4100633320442,
+      "intercept": 0.0,
+      "r2": -0.6817763732090152,
+      "rms_resid": 0.008156804406689517,
+      "n": 998
+    },
+    "viscous_Ft_vs_v_rel_y": {
+      "slope": -0.007130725908983323,
+      "intercept": -0.009951322426885184,
+      "r2": 0.008614284025052599,
+      "rms_resid": 0.006262637202967883,
+      "n": 998
+    },
+    "mixed_Ft_vs_Delta_t_and_v_rel_y": {
+      "a_x1": -2948.230034624699,
+      "a_x2": -0.2970270406670759,
+      "c": 0.12021852661696741,
+      "r2": 0.4501982697692417,
+      "rms_resid": 0.004663789883967978,
+      "n": 998
+    },
+    "corr_Ft_Delta_t": -0.02384915616195259,
+    "corr_Ft_v_rel_y": -0.09281316730428184,
+    "apparent_tangential_stiffness_N_per_m": 587.4100633320442
+  },
+  "energy": {
+    "KE_first_J": 4.1887650672964994e-07,
+    "KE_last_J": 7.744407812542162e-08,
+    "dKE_J": -3.4143242860422833e-07,
+    "work_of_F2_on_v_rel_J": -3.412785201110066e-07,
+    "work_minus_dKE_J": 1.5390849322172625e-10,
+    "elastic_PE_if_fit_elastic_J": 2.3258226466758676e-07
+  },
+  "broken": {
+    "all_frames_zero": true,
+    "first_broken_step": null,
+    "n_bonds_set": [
+      1
+    ]
+  },
+  "kinematics": {
+    "v_rel_y_first": 0.3999964,
+    "v_rel_y_last": 0.1719542858,
+    "v_rel_x_first": 2.3999748e-11,
+    "v_rel_x_last": -0.000797024248,
+    "dy_first_m": 3.999963999999999e-08,
+    "dy_last_m": 2.8143440320000003e-05,
+    "dist_last_m": 0.002000205468469588,
+    "dist_first_m": 0.0020000000003999974,
+    "bond_axis_n_last": [
+      0.999900605976375,
+      0.014098871163259584,
+      0.0
+    ],
+    "bond_axis_t_last": [
+      -0.014098871163259584,
+      0.999900605976375,
+      0.0
+    ],
+    "bond_axis_tilt_deg_last": 0.8078325783076201
+  }
+}

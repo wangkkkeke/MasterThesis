@@ -1,0 +1,24 @@
+{
+  "status": "DONE",
+  "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\gate_200\\U0_FEM_T_gate200.inp",
+  "inp_sha256": "9b114f4fb82fecbd51b324d0825646257637280e67c400f432864d0ce8d3b873",
+  "exe": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-11-16\\FemDem.exe",
+  "exe_sha256": "4aa98837fd6c79916d1908c33b0943ed3e7f342812da495f018902339ae9bd9b",
+  "vboundary_dll_sha256": "388fc9e26b55428e12b4dd9084ad91018b9a737e6f8082f3cd38eb9975f4f769",
+  "user_solver_dll_sha256": "ddef14f76eb3368309af66da8c25fc5dd98b65af7c1429754385d4f813eea7c9",
+  "pid": 25504,
+  "exit_code": 0,
+  "elapsed_s": 7.188,
+  "out_dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\gate_200\\out-U0_FEM_T_gate200",
+  "out_dir_exists": true,
+  "windows": [],
+  "parsed_dem_console": {
+    "fem_tets": 12960,
+    "explicit_particles": 0,
+    "dem_bonds": 0,
+    "face_bonds": 0,
+    "kn_line": "[DEM3D] 接触参数: kn=1e+06 kt=5e+05 mu=0 zeta=0.1 cfl=0.2 (mat0 bonded=1)",
+    "substep_line": null
+  },
+  "console_snapshot": "   __        __                           _____                       ___\n  |   \\    /   | _    _  _       _     _ | ____| _ ___ ___ _   ___  / .__|\n  | |\\ \\  / /| || |  | || |    _| |_  [_]| |___ | .__//   . |/ ___| \\ \\\n  | | \\ \\/ / | || |  | || |   |_   _| | || |___|| |  | |  | || |    _ \\ \\\n  | |        | || |__| || |____ | |__ | || |    | |  | __ | || |__ | |_| |\n  |_|        |_||____:_||______|\\____||_||_|    |_|  \\___ ._|\\____|\\___./ 8.7.97\n   A multiphysics finite-discrete element software for fracturing simulation\n                              Copyright (C) 2011-2026\n                              Build: 2026-11-16\n >>U0_FEM_T_gate200.inp\nCPU total core number: 12; CPU cores used by MultiFracS: 12\n开始处理!\n[FemToDem] 未检测到 *MaterialSph/*MaterialParticle，已从 *Material 自动生成 DEM 物性： rho=2400 kn=1e+06 kt=5e+05 mu=0 s\nigma_t=1e+06 v=2.0（转化形态默认单个等体积球，可用 *AdaptConvertShape 改为 1 内切球/4 集合体/5 密排裁切）。 接触 kn/kt/μ\n 仍按父单元 pn/pt/d1efr 映射；无需 *ParticleElement 种子。\ncpu Memory usage: 97.44 MB\n[DEM3D] 初始颗粒为空，等待 FEM→DEM 自适应转化注入颗粒\n[DEM3D] 初始化完成: FEM四面体 12960, DEM填充区域四面体 0, 显式颗粒 0, 颗粒总数 0, 颗粒粘结 0, FEM面粘结 0\n[DEM3D] 接触参数: kn=1e+06 kt=5e+05 mu=0 zeta=0.1 cfl=0.2 (mat0 bonded=1)\nstep:                1  2026/12/08 08:17:47     time:  0.0390s\n速度:    3.323077e+05 次/秒  得分:     33.231 万次/秒  单元: 12960\n接触搜索频率:    2.564103e+01 次/秒  本段: 1 次\navV:  1.56250000e-04  avSigma:  0.00000000e+00"
+}

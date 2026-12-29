@@ -1,0 +1,24 @@
+﻿
+7-Zip 19.00 (x64) : Copyright (c) 1999-2018 Igor Pavlov : 2019-02-21
+
+Scanning the drive for archives:
+1 file, 99609540 bytes (95 MiB)
+
+Extracting archive: D:\��ɢԪ���myDEM����ͽ�ѧ��Ƶ(1).rar
+--
+Path = D:\��ɢԪ���myDEM����ͽ�ѧ��Ƶ(1).rar
+Type = Rar5
+Physical Size = 99609540
+Solid = -
+Blocks = 7
+Encrypted = -
+Multivolume = -
+Volumes = 1
+
+
+No files to process
+Everything is Ok
+
+Files: 0
+Size:       0
+Compressed: 99609540

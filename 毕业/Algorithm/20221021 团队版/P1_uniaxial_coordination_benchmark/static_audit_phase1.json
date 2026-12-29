@@ -1,0 +1,426 @@
+{
+  "geometry_meta": {
+    "n_cells_dem": 8,
+    "m_layers_dem": 17,
+    "n_particles": 1092,
+    "n_A_layer": 68,
+    "n_B_layer": 60,
+    "r_m": 0.0007467956532875543,
+    "L_wing_m": 0.02,
+    "L_dem_m": 0.021015786428526327,
+    "L_tot_m": 0.06101578642852633,
+    "y_iface1_m": -0.02,
+    "y_iface2_m": -0.041015786428526324,
+    "gap_top_um": 5.0,
+    "gap_bot_um": 5.0
+  },
+  "gate_200": {
+    "U0_FEM_T_gate200": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\gate_200\\U0_FEM_T_gate200.inp",
+      "sha256": "85fbdf5f99bb0f0563a69cce838ca63b917db2d22a8ad73048c5d193b54321e0",
+      "size_bytes": 265776,
+      "n_nodes": 1519,
+      "n_elems": 6480,
+      "tet_components": 1,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 8.786273245776002e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,-0.041666667,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": null
+    },
+    "U1_Raw_T_gate200": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\gate_200\\U1_Raw_T_gate200.inp",
+      "sha256": "cf8b4fc19435eb63a89246cf60fc4ef2a85aa8bc9853e81321b180fa4271c385",
+      "size_bytes": 253886,
+      "n_nodes": 1078,
+      "n_elems": 4320,
+      "tet_components": 2,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 5.7599999999999965e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,-0.041666667,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": {
+        "n_particles": 1092,
+        "pp_nearest_pairs": 5491,
+        "overlap_pairs": 0,
+        "min_center_dist_mm": 1.493591,
+        "gap_iface1_um": 5.0,
+        "gap_iface2_um": 5.0,
+        "min_lateral_margin_um": 25.6348,
+        "material_particle_line": "3,2400,2.0,-3,0.001493591,3.2845788e+07,-6,1.3138315e+07,0.4,-9,0.35,1.000000e+12,0.2,3.000000e+12,0.0,0.25,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,"
+      }
+    }
+  },
+  "formal_phase1": {
+    "U0_FEM_T": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U0_FEM_T.inp",
+      "sha256": "134c5e8b7658ec09a5911e3602e48d6a1513295dbc131e111ef46eae5bae66fb",
+      "size_bytes": 265780,
+      "n_nodes": 1519,
+      "n_elems": 6480,
+      "tet_components": 1,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 8.786273245776002e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,-0.041666667,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": null
+    },
+    "U0_FEM_C": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U0_FEM_C.inp",
+      "sha256": "5df37375770741cad4cac86b857c8269394aee506a7ead2daf5f297a7123f69e",
+      "size_bytes": 265782,
+      "n_nodes": 1519,
+      "n_elems": 6480,
+      "tet_components": 1,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 8.786273245776002e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,0.041666667,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": null
+    },
+    "U1_Raw_T": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U1_Raw_T.inp",
+      "sha256": "9e83ef62021883a33dc0caf60d24745b68d7e810c02b666100ab489468e88573",
+      "size_bytes": 253890,
+      "n_nodes": 1078,
+      "n_elems": 4320,
+      "tet_components": 2,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 5.7599999999999965e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,-0.041666667,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": {
+        "n_particles": 1092,
+        "pp_nearest_pairs": 5491,
+        "overlap_pairs": 0,
+        "min_center_dist_mm": 1.493591,
+        "gap_iface1_um": 5.0,
+        "gap_iface2_um": 5.0,
+        "min_lateral_margin_um": 25.6348,
+        "material_particle_line": "3,2400,2.0,-3,0.001493591,3.2845788e+07,-6,1.3138315e+07,0.4,-9,0.35,1.000000e+12,0.2,3.000000e+12,0.0,0.25,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,"
+      }
+    },
+    "U1_Raw_C": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U1_Raw_C.inp",
+      "sha256": "dac8f53dc91adeb56289cc8ff6887891d59129d77ac98447d87689d5b648a1ab",
+      "size_bytes": 253892,
+      "n_nodes": 1078,
+      "n_elems": 4320,
+      "tet_components": 2,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 5.7599999999999965e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,0.041666667,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": {
+        "n_particles": 1092,
+        "pp_nearest_pairs": 5491,
+        "overlap_pairs": 0,
+        "min_center_dist_mm": 1.493591,
+        "gap_iface1_um": 5.0,
+        "gap_iface2_um": 5.0,
+        "min_lateral_margin_um": 25.6348,
+        "material_particle_line": "3,2400,2.0,-3,0.001493591,3.2845788e+07,-6,1.3138315e+07,0.4,-9,0.35,1.000000e+12,0.2,3.000000e+12,0.0,0.25,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,"
+      }
+    },
+    "U2_P0Match_T": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U2_P0Match_T.inp",
+      "sha256": "88013600b130ed93d48ea6f4ed447b821170799e540e2facd7964aef94f8e9a7",
+      "size_bytes": 253901,
+      "n_nodes": 1078,
+      "n_elems": 4320,
+      "tet_components": 2,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 5.7599999999999965e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,-0.041666667,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": {
+        "n_particles": 1092,
+        "pp_nearest_pairs": 5491,
+        "overlap_pairs": 0,
+        "min_center_dist_mm": 1.493591,
+        "gap_iface1_um": 5.0,
+        "gap_iface2_um": 5.0,
+        "min_lateral_margin_um": 25.6348,
+        "material_particle_line": "3,3774.730533,2.0,-3,0.001493591,1.2990729e+07,-6,5.1962916e+06,0.4,-9,0.35,1.000000e+12,0.2,3.000000e+12,0.0,0.25,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,"
+      }
+    },
+    "U2_P0Match_C": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U2_P0Match_C.inp",
+      "sha256": "e2f8d88f9522f3a67a0e4fd5472c5a80b1f6e8958b8b30406403823985007ac9",
+      "size_bytes": 253903,
+      "n_nodes": 1078,
+      "n_elems": 4320,
+      "tet_components": 2,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 5.7599999999999965e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,0.041666667,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": {
+        "n_particles": 1092,
+        "pp_nearest_pairs": 5491,
+        "overlap_pairs": 0,
+        "min_center_dist_mm": 1.493591,
+        "gap_iface1_um": 5.0,
+        "gap_iface2_um": 5.0,
+        "min_lateral_margin_um": 25.6348,
+        "material_particle_line": "3,3774.730533,2.0,-3,0.001493591,1.2990729e+07,-6,5.1962916e+06,0.4,-9,0.35,1.000000e+12,0.2,3.000000e+12,0.0,0.25,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,"
+      }
+    }
+  }
+}

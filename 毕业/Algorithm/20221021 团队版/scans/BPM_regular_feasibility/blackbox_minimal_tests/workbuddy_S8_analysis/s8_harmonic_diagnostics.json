@@ -1,0 +1,40 @@
+{
+  "label": "MODEL-DEPENDENT INFERENCE - not a verified solver formula",
+  "kinematic_fit": {
+    "model": "v_rel_y(t) = c0 + c1*cos(w*t) + c2*sin(w*t)",
+    "omega_rad_s": 32402.0,
+    "period_s": 0.00019391350247452584,
+    "quarter_period_step": 484.78375618631463,
+    "c0_drift_m_s": 0.28570941804848526,
+    "c1": 0.11428780303071606,
+    "c2": -0.0009298207241698053,
+    "amplitude_m_s": 0.11429158537778207,
+    "v0_model_m_s": 0.3999972210792013,
+    "v0_observed_step1_m_s": 0.3999988,
+    "r2": 0.9999999999842643,
+    "rms_resid_m_s": 3.2475424398073925e-07,
+    "drift_over_v0": 0.714278507429714,
+    "ratio_5_over_7": 0.7142857142857143,
+    "rel_diff_vs_5_over_7": 1.0089598400431221e-05
+  },
+  "mechanical_inference": {
+    "assumption": "two free solid spheres, I=(2/5)m r^2, tangential contact spring, one zero-frequency rolling mode + one oscillatory slip mode",
+    "omega2_equals_7k_over_m": true,
+    "k_implied_N_per_m": 1570.6311729703862,
+    "K_REF_kn_pi_r_over_2_N_per_m": 1570.7963267948965,
+    "k_implied_over_K_REF": 0.9998948598098346,
+    "note": "The 7/... factor and the 5/7 drift ratio are consequences of the ASSUMED rotational inertia, NOT measured from VTK (no angular-velocity field)."
+  },
+  "energy_partition_inferred": {
+    "KE_trans_initial_J": 4.1887650672964994e-07,
+    "KE_trans_final_J": 7.744407812542162e-08,
+    "KE_trans_loss_J": 3.4143242860422833e-07,
+    "KE_rotational_inferred_J": 3.4035947998115694e-07,
+    "elastic_PE_inferred_J": 1.3217948354207295e-09,
+    "sum_final_plus_storage_J": 4.1912535294199926e-07,
+    "balance_residual_J": -2.4884621234932187e-10,
+    "balance_rel_to_KE0": -0.0005940801366306549
+  },
+  "predicted_F_t_amplitude_N": 0.019390307505985065,
+  "observed_max_abs_F_t_N": 0.019389980333871914
+}

@@ -1,0 +1,222 @@
+{
+  "kn_tens_N_m": 24515900.0,
+  "kt_tens_N_m": 9806360.0,
+  "formal_phase2": {
+    "U3_TensMatch_T": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U3_TensMatch_T.inp",
+      "sha256": "7445dddb1ee33cfa7a01f440e8301fa9f4bd65d632b4b2ab29bdc5fac4c0ba6d",
+      "size_bytes": 253903,
+      "n_nodes": 1078,
+      "n_elems": 4320,
+      "tet_components": 2,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 5.7599999999999965e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,-0.041666667,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": {
+        "n_particles": 1092,
+        "pp_nearest_pairs": 5491,
+        "overlap_pairs": 0,
+        "min_center_dist_mm": 1.493591,
+        "gap_iface1_um": 5.0,
+        "gap_iface2_um": 5.0,
+        "min_lateral_margin_um": 25.6348,
+        "material_particle_line": "3,3774.730533,2.0,-3,0.001493591,2.4515900e+07,-6,9.8063600e+06,0.4,-9,0.35,1.000000e+12,0.2,3.000000e+12,0.0,0.25,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,"
+      }
+    },
+    "U3_TensMatch_C": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U3_TensMatch_C.inp",
+      "sha256": "7749cc8f24772287c774d6bafea50f0b78f34a3e73593bf752a19e9fa0a6dcfe",
+      "size_bytes": 253905,
+      "n_nodes": 1078,
+      "n_elems": 4320,
+      "tet_components": 2,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 5.7599999999999965e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,0.041666667,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": {
+        "n_particles": 1092,
+        "pp_nearest_pairs": 5491,
+        "overlap_pairs": 0,
+        "min_center_dist_mm": 1.493591,
+        "gap_iface1_um": 5.0,
+        "gap_iface2_um": 5.0,
+        "min_lateral_margin_um": 25.6348,
+        "material_particle_line": "3,3774.730533,2.0,-3,0.001493591,2.4515900e+07,-6,9.8063600e+06,0.4,-9,0.35,1.000000e+12,0.2,3.000000e+12,0.0,0.25,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,"
+      }
+    },
+    "U3_TensMatch_T_slow": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U3_TensMatch_T_slow.inp",
+      "sha256": "5b3db92daebe675e4bd9f96ec3cdecc7f7e02536935ef446c40d91aee8101497",
+      "size_bytes": 253909,
+      "n_nodes": 1078,
+      "n_elems": 4320,
+      "tet_components": 2,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 5.7599999999999965e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,-0.020833333,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": {
+        "n_particles": 1092,
+        "pp_nearest_pairs": 5491,
+        "overlap_pairs": 0,
+        "min_center_dist_mm": 1.493591,
+        "gap_iface1_um": 5.0,
+        "gap_iface2_um": 5.0,
+        "min_lateral_margin_um": 25.6348,
+        "material_particle_line": "3,3774.730533,2.0,-3,0.001493591,2.4515900e+07,-6,9.8063600e+06,0.4,-9,0.35,1.000000e+12,0.2,3.000000e+12,0.0,0.25,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,"
+      }
+    },
+    "U4_TensMatch_T_v3": {
+      "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U4_TensMatch_T_v3.inp",
+      "sha256": "28c64bfa161228e225ee546c7f2b42247387dff512fe82aa1b85965f77ae3c79",
+      "size_bytes": 253906,
+      "n_nodes": 1078,
+      "n_elems": 4320,
+      "tet_components": 2,
+      "min_tet_vol_m3": 1.3333333333333322e-09,
+      "sum_tet_vol_m3": 5.7599999999999965e-06,
+      "fix_boundaries": [
+        [
+          "end_fix",
+          "2,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "end_load",
+          "2,-0.041666667,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_top_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "1,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_c",
+          "3,0,-1,-2,-3,-4,-5,"
+        ],
+        [
+          "pin_bot_x",
+          "3,0,-1,-2,-3,-4,-5,"
+        ]
+      ],
+      "dem_audit": {
+        "n_particles": 1092,
+        "pp_nearest_pairs": 5491,
+        "overlap_pairs": 0,
+        "min_center_dist_mm": 1.493591,
+        "gap_iface1_um": 5.0,
+        "gap_iface2_um": 5.0,
+        "min_lateral_margin_um": 25.6348,
+        "material_particle_line": "3,3774.730533,3.0,-3,0.001493591,2.4515900e+07,-6,9.8063600e+06,0.4,-9,0.35,1.000000e+12,0.2,3.000000e+12,0.0,0.25,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,"
+      }
+    }
+  }
+}

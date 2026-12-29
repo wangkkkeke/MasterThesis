@@ -1,0 +1,24 @@
+{
+  "status": "DONE",
+  "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U4_TensMatch_T_v3.inp",
+  "inp_sha256": "28c64bfa161228e225ee546c7f2b42247387dff512fe82aa1b85965f77ae3c79",
+  "exe": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-11-16\\FemDem.exe",
+  "exe_sha256": "4aa98837fd6c79916d1908c33b0943ed3e7f342812da495f018902339ae9bd9b",
+  "vboundary_dll_sha256": "388fc9e26b55428e12b4dd9084ad91018b9a737e6f8082f3cd38eb9975f4f769",
+  "user_solver_dll_sha256": "ddef14f76eb3368309af66da8c25fc5dd98b65af7c1429754385d4f813eea7c9",
+  "pid": 10432,
+  "exit_code": 0,
+  "elapsed_s": 215.578,
+  "out_dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\out-U4_TensMatch_T_v3",
+  "out_dir_exists": true,
+  "windows": [],
+  "parsed_dem_console": {
+    "fem_tets": 4320,
+    "explicit_particles": 1092,
+    "dem_bonds": 5491,
+    "face_bonds": 308,
+    "kn_line": "[DEM3D] 接触参数: kn=2.45e+07 kt=9.81e+06 mu=0.4 zeta=0.35 cfl=0.2 (mat0 bonded=1)",
+    "substep_line": "[DEM3D] 子步长: dtdem=2e-08 s (inp/自动估算) < 内部CFL 2.07e-07 s, 采用 dtdem"
+  },
+  "console_snapshot": "avSphV:  8.52772473e-03  avSphRho:  3.77473053e+03  avSphP:  0.00000000e+00\nstep:            30000  2026/12/08 09:09:25     time: 23.0850s\n速度:    4.688759e+05 次/秒  得分:     46.888 万次/秒  单元: 5412\n接触搜索频率:    4.331817e-02 次/秒  本段: 1 次\navV:  1.86182527e-02  avSigma:  1.15613389e+07\navSphV:  1.51022963e-02  avSphRho:  3.77473053e+03  avSphP:  0.00000000e+00\nstep:            32000  2026/12/08 09:09:36     time: 10.9260s\n速度:    9.906645e+05 次/秒  得分:     99.066 万次/秒  单元: 5412\n接触搜索频率:    9.152480e-02 次/秒  本段: 1 次\navV:  2.24853747e-02  avSigma:  1.23147782e+07\navSphV:  2.33052093e-02  avSphRho:  3.77473053e+03  avSphP:  0.00000000e+00\nstep:            34000  2026/12/08 09:09:46     time: 10.3530s\n速度:    1.045494e+06 次/秒  得分:    104.549 万次/秒  单元: 5412\n接触搜索频率:    9.659036e-02 次/秒  本段: 1 次\navV:  2.62307114e-02  avSigma:  1.30721362e+07\navSphV:  3.14209853e-02  avSphRho:  3.77473053e+03  avSphP:  0.00000000e+00\nstep:            36000  2026/12/08 09:09:57     time: 10.7290s\n速度:    1.008855e+06 次/秒  得分:    100.885 万次/秒  单元: 5412\n接触搜索频率:    9.320533e-02 次/秒  本段: 1 次\navV:  2.91954766e-02  avSigma:  1.38424526e+07\navSphV:  3.73826875e-02  avSphRho:  3.77473053e+03  avSphP:  0.00000000e+00\nstep 36000 计算-完成!\nall-完成!"
+}

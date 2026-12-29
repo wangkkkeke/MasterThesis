@@ -1,0 +1,299 @@
+{
+  "meta": {
+    "scope": "P3 independent re-check; READ-ONLY on all originals",
+    "source_vtk_frames": 1000,
+    "independent_of": "workbuddy_S8_analysis/_s8_shear_reconstruction.py"
+  },
+  "P0_inp_fields": {
+    "S8": {
+      "itype": 3.0,
+      "rho0": 2500.0,
+      "v_mode": 1.0,
+      "dx": 0.002,
+      "kn": 1000000.0,
+      "kt": 1000000.0,
+      "mu": 0.0,
+      "zeta": 0.0,
+      "sig_t": 10000.0,
+      "cfl": 0.2,
+      "tau_s": 10000.0,
+      "mp_ncols": 40
+    },
+    "S8_particleelements": [
+      {
+        "raw": "-0.001,0.0,0.0,0.001,0,0.0,-0.20,0.0,0,-9,",
+        "x": -0.001,
+        "y": 0.0,
+        "z": 0.0,
+        "r": 0.001,
+        "matid": 0,
+        "vx": 0.0,
+        "vy": -0.2,
+        "vz": 0.0,
+        "ifix": 0,
+        "tail": "-9"
+      },
+      {
+        "raw": "0.001,0.0,0.0,0.001,0,0.0,0.20,0.0,0,-9,",
+        "x": 0.001,
+        "y": 0.0,
+        "z": 0.0,
+        "r": 0.001,
+        "matid": 0,
+        "vx": 0.0,
+        "vy": 0.2,
+        "vz": 0.0,
+        "ifix": 0,
+        "tail": "-9"
+      }
+    ],
+    "S3": {
+      "itype": 3.0,
+      "rho0": 2500.0,
+      "v_mode": 1.0,
+      "dx": 0.002,
+      "kn": 1000000.0,
+      "kt": 1000000.0,
+      "mu": 0.0,
+      "zeta": 0.0,
+      "sig_t": 10000.0,
+      "cfl": 0.2,
+      "tau_s": 100000.0
+    },
+    "S3_particleelements": [
+      {
+        "raw": "-0.001,0.0,0.0,0.001,0,-0.20,0.0,0.0,0,-9,",
+        "x": -0.001,
+        "y": 0.0,
+        "z": 0.0,
+        "r": 0.001,
+        "matid": 0,
+        "vx": -0.2,
+        "vy": 0.0,
+        "vz": 0.0,
+        "ifix": 0,
+        "tail": "-9"
+      },
+      {
+        "raw": "0.001,0.0,0.0,0.001,0,0.20,0.0,0.0,0,-9,",
+        "x": 0.001,
+        "y": 0.0,
+        "z": 0.0,
+        "r": 0.001,
+        "matid": 0,
+        "vx": 0.2,
+        "vy": 0.0,
+        "vz": 0.0,
+        "ifix": 0,
+        "tail": "-9"
+      }
+    ]
+  },
+  "time_axis": {
+    "dt_mean_s": 1.000000000000016e-07,
+    "dt_min_s": 9.999999999999227e-08,
+    "dt_max_s": 1.0000000000001598e-07,
+    "dt_rel_spread": 2.371692252312003e-13,
+    "t_first_s": 1e-07,
+    "t_last_s": 0.0001000000000000016
+  },
+  "identity": {
+    "mass_kg": 1.0471975499999997e-05,
+    "radius_m": 0.0010000000000000005,
+    "mu_reduced_kg": 5.2359877499999985e-06,
+    "rho_check_kg": 2499.99999714333,
+    "broken_values": [
+      0
+    ],
+    "n_bonds_all_frames": [
+      1
+    ]
+  },
+  "independent_harmonic_fit": {
+    "omega_rad_s": 32402.029999998715,
+    "c0": 0.2857093994137119,
+    "c1": 0.11429137909231646,
+    "c2": -0.00018898550014183335,
+    "amplitude_m_s": 0.1142915353398617,
+    "period_s": 0.00019391332293624305,
+    "r2": 0.9999999999841189,
+    "rms_resid_m_s": 3.2655846938563296e-07,
+    "ss_res": 1.066404339274874e-10
+  },
+  "P3_checks": {
+    "1_period_steps": {
+      "omega_rad_s": 32402.029999998715,
+      "period_s": 0.00019391332293624305,
+      "period_steps": 1939.1332293623996,
+      "quarter_period_steps": 484.7833073405999,
+      "half_period_steps": 969.5666146811998,
+      "observed_F_t_peak_step": 484,
+      "observed_Fy_pair_peak_step": 484,
+      "observed_v_rel_y_min_step": 969,
+      "observed_v_rel_y_min_m_s": 0.1714173406,
+      "F_t_zero_crossing_steps": [
+        969
+      ],
+      "peak_step_minus_quarter": -0.7833073405998903,
+      "min_step_minus_half": -0.5666146811997805
+    },
+    "2_velocity_ratios": {
+      "v0_obs_step1_m_s": 0.3999988,
+      "v_at_step484_m_s": 0.285810148,
+      "ratio_484": 0.7145275135825407,
+      "v_at_step969_m_s": 0.1714173406,
+      "ratio_969": 0.4285446371339114,
+      "target_5_over_7": 0.7142857142857143,
+      "target_3_over_7": 0.42857142857142855,
+      "rel_err_484_vs_5_7": 0.000338519015557015,
+      "rel_err_969_vs_3_7": -6.251335420670578e-05,
+      "note": "STEP 484 是力峰值步，此时 v_rel 应等于漂移 c0；STEP 969 对应半周期谷值"
+    },
+    "3_KE": {
+      "definition": "KE = 0.5*m*(|v1|^2+|v2|^2)，仅用 VTK 平动速度，无转动项",
+      "KE0_J": 4.188765067296498e-07,
+      "KE_end_step1000_J": 7.744407812542159e-08,
+      "KE_ratio": 0.1848852272237969,
+      "KE_ratio_percent": 18.48852272237969,
+      "target_9_over_49": 0.1836734693877551,
+      "rel_err_vs_9_49": 0.006597348218449795,
+      "KE_loss_J": 3.414324286042282e-07,
+      "KE_recomputed_from_vrel_check": {
+        "formula": "KE = 0.25*m*|v_rel|^2 (等质量、质心静止时)",
+        "KE0_from_vrel_J": 4.188765067296498e-07,
+        "KE_end_from_vrel_J": 7.744407812542159e-08
+      }
+    },
+    "4_effective_stiffness": {
+      "assumption": "w^2 = 7k/m, i.e. m_eff = m/7 (from I=(2/5)m r^2 rolling model)",
+      "m_eff_kg": 1.4959964999999995e-06,
+      "omega2": 1049891548.1208167,
+      "k_eff_N_per_m": 1570.634081368323,
+      "k_eff_alt_N_per_m": 1570.634081368323,
+      "Fn_delta_slope_N_per_m": 1570.2272372416053,
+      "Fn_delta_slope_vs_keff_rel": -0.00025903177038109085
+    },
+    "5_k_vs_kt_pi_r_2": {
+      "kt_inp_N_per_m": 1000000.0,
+      "r_m": 0.0010000000000000005,
+      "kt_pi_r_over_2_N_per_m": 1570.7963267948971,
+      "k_eff_N_per_m": 1570.634081368323,
+      "abs_dev_N_per_m": -0.1622454265741453,
+      "rel_dev": -0.00010328864653331349,
+      "ratio_k_eff_over_ref": 0.9998967113534667,
+      "DIMENSIONAL_WARNING": "kt[N/m]*pi*r/2[m] has units N, NOT N/m. The 1570.796 number is only numerically equal; keyword doc gives kn=pn*pi*r/2 with pn in Pa."
+    },
+    "6_Fmax": {
+      "formula": "F_max = k_eff * v0 / omega (= m_eff*omega*v0)",
+      "k_eff_N_per_m": 1570.634081368323,
+      "v0_m_s": 0.3999988,
+      "omega_rad_s": 32402.029999998715,
+      "F_pred_N": 0.01938927122116906,
+      "F_measured_abs_N": 0.019389980333871907,
+      "rel_err": -3.6571089327503666e-05,
+      "independent_identity_check": "m_eff*omega*v0 = m*omega*v0/7",
+      "F_naive_k_times_dymax_N": 0.044203046533547424,
+      "F_naive_over_threshold": 1.407026671107027
+    },
+    "7_dy_vs_spring_slip": {
+      "dy_at_peak_m": 1.730408506e-05,
+      "dy_max_interior_m": 2.8143440320000003e-05,
+      "s_max_v0_over_omega_m": 1.2344868515954582e-05,
+      "s_amp_from_fit_amp_over_omega_m": 3.5272955225294906e-06,
+      "dy_max_over_s_max": 2.2797683331845335,
+      "F_t_vs_dy_linear_r2": 0.0005667845224742729,
+      "F_t_vs_dy_origin_r2_vs_zero": 0.6357178960036299,
+      "F_t_vs_dy_origin_r2_vs_mean": -0.6818904639777046,
+      "R2_NOTE": "两种分母口径：-0.682 用 Σ(y-ȳ)²；+0.636 用 Σy²。二者不矛盾，上一轮报告采用前者。结论一致：F_t 不与 dy 成线性弹簧关系。",
+      "note": "dy 是两颗粒中心相对横向位移（含零频滚动/漂移）；s 是推断的接触点切向滑移（弹簧变形），二者不等价"
+    }
+  },
+  "observed_extrema": {
+    "F_t_peak_step": 484,
+    "F_t_peak_N": 0.019389980333871907,
+    "Fy_pair_peak_step": 484,
+    "Fy_pair_peak_N": 0.01939032871481903,
+    "Fn_max_N": 0.000322835053,
+    "Fn_max_step": 1000,
+    "broken_any": false,
+    "Fsum_max_abs_N": 0.0
+  },
+  "cross_check_previous": {
+    "csv_rows": 1000,
+    "step_484": {
+      "v_rel_y": 0.285810148,
+      "F_t_direct_N": -0.019389980333871914,
+      "KE_J": 2.1385738260719966e-07,
+      "dy_m": 1.730408506e-05
+    },
+    "step_969": {
+      "v_rel_y": 0.1714173406,
+      "F_t_direct_N": -5.0006243743881526e-08,
+      "KE_J": 7.692784653465789e-08,
+      "dy_m": 2.762862512e-05
+    },
+    "step_1000": {
+      "v_rel_y": 0.171990735,
+      "F_t_direct_N": null,
+      "KE_J": 7.744407812542162e-08,
+      "dy_m": 2.816063932e-05
+    },
+    "harmonic": {
+      "label": "MODEL-DEPENDENT INFERENCE - not a verified solver formula",
+      "kinematic_fit": {
+        "model": "v_rel_y(t) = c0 + c1*cos(w*t) + c2*sin(w*t)",
+        "omega_rad_s": 32402.0,
+        "period_s": 0.00019391350247452584,
+        "quarter_period_step": 484.78375618631463,
+        "c0_drift_m_s": 0.28570941804848526,
+        "c1": 0.11428780303071606,
+        "c2": -0.0009298207241698053,
+        "amplitude_m_s": 0.11429158537778207,
+        "v0_model_m_s": 0.3999972210792013,
+        "v0_observed_step1_m_s": 0.3999988,
+        "r2": 0.9999999999842643,
+        "rms_resid_m_s": 3.2475424398073925e-07,
+        "drift_over_v0": 0.714278507429714,
+        "ratio_5_over_7": 0.7142857142857143,
+        "rel_diff_vs_5_over_7": 1.0089598400431221e-05
+      },
+      "mechanical_inference": {
+        "assumption": "two free solid spheres, I=(2/5)m r^2, tangential contact spring, one zero-frequency rolling mode + one oscillatory slip mode",
+        "omega2_equals_7k_over_m": true,
+        "k_implied_N_per_m": 1570.6311729703862,
+        "K_REF_kn_pi_r_over_2_N_per_m": 1570.7963267948965,
+        "k_implied_over_K_REF": 0.9998948598098346,
+        "note": "The 7/... factor and the 5/7 drift ratio are consequences of the ASSUMED rotational inertia, NOT measured from VTK (no angular-velocity field)."
+      },
+      "energy_partition_inferred": {
+        "KE_trans_initial_J": 4.1887650672964994e-07,
+        "KE_trans_final_J": 7.744407812542162e-08,
+        "KE_trans_loss_J": 3.4143242860422833e-07,
+        "KE_rotational_inferred_J": 3.4035947998115694e-07,
+        "elastic_PE_inferred_J": 1.3217948354207295e-09,
+        "sum_final_plus_storage_J": 4.1912535294199926e-07,
+        "balance_residual_J": -2.4884621234932187e-10,
+        "balance_rel_to_KE0": -0.0005940801366306549
+      },
+      "predicted_F_t_amplitude_N": 0.019390307505985065,
+      "observed_max_abs_F_t_N": 0.019389980333871914
+    },
+    "summary_keys": [
+      "n_total_frames",
+      "n_dynamic_frames",
+      "interior_step_range",
+      "mass_kg",
+      "threshold_N",
+      "peak",
+      "transverse_force_y_N",
+      "tangential_component_N",
+      "normal_force_N",
+      "closure",
+      "axial_sign_branch",
+      "tangential_model_fits",
+      "energy",
+      "broken",
+      "kinematics"
+    ]
+  }
+}

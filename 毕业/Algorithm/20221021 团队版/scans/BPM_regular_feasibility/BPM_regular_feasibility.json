@@ -1,0 +1,259 @@
+{
+  "V_center_domain": 2.2603320720925875e-05,
+  "V_dem_body": 2.5212384796233002e-05,
+  "random": {
+    "N": 26767,
+    "r": 0.0004964202676,
+    "phi_center_domain": 0.6068265501026968,
+    "phi_dem_body": 0.5440300568470465,
+    "cn_mean_all": 4.852392871819778,
+    "cn_mean_interior": 5.143251392650892,
+    "cn_mean_boundary": 4.061944444444444,
+    "rattler_frac": 0.002017409496768409,
+    "n_edges_geom": 64942,
+    "connectivity": {
+      "n_components": 56,
+      "largest_frac": 0.9979078716329809,
+      "sizes_top5": [
+        26711,
+        2,
+        1,
+        1,
+        1
+      ]
+    },
+    "fabric": {
+      "F": [
+        [
+          0.33126509965668655,
+          -0.0003847322398493562,
+          0.0008875280494045183
+        ],
+        [
+          -0.0003847322398493562,
+          0.3310336945365873,
+          -0.0009822814574675896
+        ],
+        [
+          0.0008875280494045183,
+          -0.0009822814574675896,
+          0.337701205806726
+        ]
+      ],
+      "eigvals": [
+        0.33797295781483927,
+        0.33129304719113095,
+        0.3307339949940299
+      ],
+      "anisotropy": 0.00723896282080938
+    },
+    "iface": {
+      "n_touch": 0,
+      "n_emp_capture": 1715,
+      "n_left_emp": 873,
+      "n_right_emp": 842,
+      "gap_pos_min": 3.999994779846361e-13,
+      "gap_pos_mean_emp": 3.901375591486834e-05,
+      "note": "emp_capture uses 0.30mm empirical FEM-face capture from prior audits; NOT source-confirmed"
+    },
+    "overlap_nn": {
+      "max_overlap_m": 4.869558142550634e-07,
+      "n_overlap_pairs": 54746,
+      "nn_mean": 0.0009928469768137394,
+      "nn_min": 0.000992353579385745,
+      "nn_std": 1.512076650719871e-07,
+      "n_isolated_no_cand": 54
+    },
+    "load_ends": {
+      "n_top_band": 2801,
+      "n_bot_band": 2761,
+      "y_thr_m": 0.020002863785920002
+    },
+    "source": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\Brazil_boundary_matrix\\B1_flat_DEM_only\\B1_fulldisk_matrix.inp"
+  },
+  "BCC": {
+    "meta": {
+      "kind": "BCC",
+      "a_m": 0.0011464335005201844,
+      "nn_ideal_m": 0.0009928405352,
+      "phi_ideal": 0.6801747615878316,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orientation": "identity (crystal axes // xyz)",
+      "n": 30910
+    },
+    "N": 30910,
+    "phi_center_domain": 0.7007512483159997,
+    "phi_dem_body": 0.6282351050600445,
+    "porosity_center": 0.29924875168400034,
+    "n_edges_geom": 115928,
+    "cn_mean_all": 7.501002911679068,
+    "cn_mean_interior": 8.0,
+    "cn_mean_boundary": 5.830661040787623,
+    "rattler_frac": 0.0,
+    "n_boundary": 7110,
+    "n_interior": 23800,
+    "connectivity": {
+      "n_components": 1,
+      "largest_frac": 1.0,
+      "sizes_top5": [
+        30910
+      ]
+    },
+    "fabric": {
+      "F": [
+        [
+          0.3333333333276279,
+          -7.189803333913907e-14,
+          2.8257845997578926e-13
+        ],
+        [
+          -7.189803333913907e-14,
+          0.3333333333384132,
+          -3.4504174848003955e-05
+        ],
+        [
+          2.8257845997578926e-13,
+          -3.4504174848003955e-05,
+          0.33333333333395904
+        ]
+      ],
+      "eigvals": [
+        0.333367837511034,
+        0.3333333333276279,
+        0.33329882916133813
+      ],
+      "anisotropy": 6.900834969586489e-05
+    },
+    "overlap_nn": {
+      "max_overlap_m": 4.5049597732771396e-13,
+      "n_overlap_pairs": 0,
+      "nn_mean": 0.0009928405347519726,
+      "nn_min": 0.000992840534749504,
+      "nn_std": 3.7648473006261334e-14,
+      "n_isolated_no_cand": 0
+    },
+    "iface": {
+      "n_touch": 0,
+      "n_emp_capture": 1804,
+      "n_left_emp": 902,
+      "n_right_emp": 902,
+      "gap_pos_min": 3.999994779846361e-13,
+      "gap_pos_mean_emp": 8.211172839999932e-05,
+      "note": "emp_capture uses 0.30mm empirical FEM-face capture from prior audits; NOT source-confirmed"
+    },
+    "load_ends": {
+      "n_top_band": 2816,
+      "n_bot_band": 2684,
+      "y_thr_m": 0.020002863785920002
+    },
+    "n_out_of_domain": 0,
+    "verdict": "几何网络可行"
+  },
+  "FCC": {
+    "meta": {
+      "kind": "FCC",
+      "a_m": 0.0014040885501536023,
+      "nn_ideal_m": 0.0009928405352,
+      "phi_ideal": 0.7404804896930609,
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "orientation": "identity (crystal axes // xyz)",
+      "n": 33732
+    },
+    "N": 33732,
+    "phi_center_domain": 0.7647279556193886,
+    "phi_dem_body": 0.6855912832056105,
+    "porosity_center": 0.23527204438061144,
+    "n_edges_geom": 191902,
+    "cn_mean_all": 11.378038657654452,
+    "cn_mean_interior": 12.0,
+    "cn_mean_boundary": 9.464039647044602,
+    "rattler_frac": 0.0,
+    "n_boundary": 8273,
+    "n_interior": 25459,
+    "connectivity": {
+      "n_components": 1,
+      "largest_frac": 1.0,
+      "sizes_top5": [
+        33732
+      ]
+    },
+    "fabric": {
+      "F": [
+        [
+          0.33156767517293884,
+          -2.7769749758734934e-20,
+          -2.6054965555334497e-06
+        ],
+        [
+          -2.7769749758734934e-20,
+          0.3355801398660071,
+          -2.605496555533424e-06
+        ],
+        [
+          -2.6054965555334497e-06,
+          -2.605496555533424e-06,
+          0.332852184961044
+        ]
+      ],
+      "eigvals": [
+        0.3355801423545416,
+        0.3328521877574773,
+        0.3315676698879707
+      ],
+      "anisotropy": 0.004012472466570924
+    },
+    "overlap_nn": {
+      "max_overlap_m": 1.0861689152263931e-13,
+      "n_overlap_pairs": 0,
+      "nn_mean": 0.0009928405350913855,
+      "nn_min": 0.0009928405350913831,
+      "nn_std": 1.022200383902781e-18,
+      "n_isolated_no_cand": 0
+    },
+    "iface": {
+      "n_touch": 0,
+      "n_emp_capture": 2376,
+      "n_left_emp": 1188,
+      "n_right_emp": 1188,
+      "gap_pos_min": 3.999994779846361e-13,
+      "gap_pos_mean_emp": 0.00012700415639999973,
+      "note": "emp_capture uses 0.30mm empirical FEM-face capture from prior audits; NOT source-confirmed"
+    },
+    "load_ends": {
+      "n_top_band": 2880,
+      "n_bot_band": 3150,
+      "y_thr_m": 0.020002863785920002
+    },
+    "n_out_of_domain": 0,
+    "verdict": "几何网络可行"
+  },
+  "density_match_theory": {
+    "note": "To match random phi_dem_body without changing r, expand lattice constant; NN gap opens and may fall outside geometric contact tolerance 2r*1.005.",
+    "random_phi_target_note": "see random.phi_dem_body",
+    "BCC_touching_phi_ideal": 0.6801747615878316,
+    "FCC_touching_phi_ideal": 0.7404804896930609,
+    "SC_touching_phi_ideal": 0.5235987755982988,
+    "scale_for_BCC": 1.0772897792886322,
+    "nn_gap_BCC_m": 7.67364258344155e-05,
+    "BCC_scaled_nn_within_tol": false,
+    "scale_for_FCC": 1.1082308662539224,
+    "nn_gap_FCC_m": 0.00010745599117670395,
+    "FCC_scaled_nn_within_tol": false
+  },
+  "verdict_BCC": "几何网络可行",
+  "verdict_FCC": "几何网络可行",
+  "bond_criterion": {
+    "dem_dem_source": "UNKNOWN — no solver source in workspace",
+    "dem_dem_analysis_convention": "d <= 2r*1.005",
+    "dem_fem_source": "UNKNOWN as code distance; docs only say nearby faces at init when v>1.5",
+    "dem_fem_empirical_m": 0.0003
+  }
+}

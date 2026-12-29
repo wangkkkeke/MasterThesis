@@ -1,0 +1,24 @@
+{
+  "status": "DONE",
+  "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\U0_FEM_T.inp",
+  "inp_sha256": "134c5e8b7658ec09a5911e3602e48d6a1513295dbc131e111ef46eae5bae66fb",
+  "exe": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-11-16\\FemDem.exe",
+  "exe_sha256": "4aa98837fd6c79916d1908c33b0943ed3e7f342812da495f018902339ae9bd9b",
+  "vboundary_dll_sha256": "388fc9e26b55428e12b4dd9084ad91018b9a737e6f8082f3cd38eb9975f4f769",
+  "user_solver_dll_sha256": "ddef14f76eb3368309af66da8c25fc5dd98b65af7c1429754385d4f813eea7c9",
+  "pid": 22532,
+  "exit_code": 0,
+  "elapsed_s": 333.589,
+  "out_dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\formal_run\\out-U0_FEM_T",
+  "out_dir_exists": true,
+  "windows": [],
+  "parsed_dem_console": {
+    "fem_tets": 6480,
+    "explicit_particles": 0,
+    "dem_bonds": 0,
+    "face_bonds": 0,
+    "kn_line": "[DEM3D] 接触参数: kn=1e+06 kt=5e+05 mu=0 zeta=0.1 cfl=0.2 (mat0 bonded=1)",
+    "substep_line": null
+  },
+  "console_snapshot": "速度:    7.219654e+05 次/秒  得分:     72.197 万次/秒  单元: 6480\n接触搜索频率:    5.570720e-02 次/秒  本段: 1 次\navV:  1.13737373e-02  avSigma:  9.17721053e+06\nstep:            26000  2026/12/08 08:38:54     time: 18.7370s\n速度:    6.916796e+05 次/秒  得分:     69.168 万次/秒  单元: 6480\n接触搜索频率:    0.000000e+00 次/秒  本段: 0 次\navV:  1.33223064e-02  avSigma:  9.94328986e+06\nstep:            28000  2026/12/08 08:39:11     time: 17.1350s\n速度:    7.563467e+05 次/秒  得分:     75.635 万次/秒  单元: 6480\n接触搜索频率:    5.836008e-02 次/秒  本段: 1 次\navV:  1.72285087e-02  avSigma:  1.07092854e+07\nstep:            30000  2026/12/08 08:39:29     time: 18.0330s\n速度:    7.186824e+05 次/秒  得分:     71.868 万次/秒  单元: 6480\n接触搜索频率:    5.545389e-02 次/秒  本段: 1 次\navV:  2.23540325e-02  avSigma:  1.14737061e+07\nstep:            32000  2026/12/08 08:39:47     time: 17.4910s\n速度:    7.409525e+05 次/秒  得分:     74.095 万次/秒  单元: 6480\n接触搜索频率:    5.717226e-02 次/秒  本段: 1 次\navV:  2.70414560e-02  avSigma:  1.22375927e+07\nstep:            34000  2026/12/08 08:40:04     time: 17.6270s\n速度:    7.352357e+05 次/秒  得分:     73.524 万次/秒  单元: 6480\n接触搜索频率:    5.673115e-02 次/秒  本段: 1 次\navV:  3.04813968e-02  avSigma:  1.30006538e+07"
+}

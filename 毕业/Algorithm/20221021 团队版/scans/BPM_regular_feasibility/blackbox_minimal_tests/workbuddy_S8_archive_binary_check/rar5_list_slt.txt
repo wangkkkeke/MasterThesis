@@ -1,0 +1,187 @@
+﻿
+7-Zip 19.00 (x64) : Copyright (c) 1999-2018 Igor Pavlov : 2019-02-21
+
+Scanning the drive for archives:
+1 file, 99609540 bytes (95 MiB)
+
+Listing archive: D:\��ɢԪ���myDEM����ͽ�ѧ��Ƶ(1).rar
+
+--
+Path = D:\��ɢԪ���myDEM����ͽ�ѧ��Ƶ(1).rar
+Type = Rar5
+Physical Size = 99609540
+Solid = -
+Blocks = 7
+Encrypted = -
+Multivolume = -
+Volumes = 1
+
+----------
+Path = ��ɢԪ���myDEM����ͽ�ѧ��Ƶ\8.1����Ĵ���ṹ.mp4
+Folder = -
+Size = 99407845
+Packed Size = 47896935
+Modified = 2023-11-17 16:40:00
+Created = 
+Accessed = 
+Attributes = A
+Alternate Stream = -
+Encrypted = -
+Solid = -
+Split Before = -
+Split After = -
+CRC = 9C5A3709
+Host OS = Windows
+Method = m3:25
+Characteristics = CRC Time:M
+Symbolic Link = 
+Hard Link = 
+Copy Link = 
+Volume Index = 
+Checksum = 
+NT Security = 
+
+Path = ��ɢԪ���myDEM����ͽ�ѧ��Ƶ\8.2����ball��Ĵ��ڳ���1.mp4
+Folder = -
+Size = 85472919
+Packed Size = 51675737
+Modified = 2023-11-17 16:54:24
+Created = 
+Accessed = 
+Attributes = A
+Alternate Stream = -
+Encrypted = -
+Solid = -
+Split Before = -
+Split After = -
+CRC = 975F5D0B
+Host OS = Windows
+Method = m3:25
+Characteristics = CRC Time:M
+Symbolic Link = 
+Hard Link = 
+Copy Link = 
+Volume Index = 
+Checksum = 
+NT Security = 
+
+Path = ��ɢԪ���myDEM����ͽ�ѧ��Ƶ\myDEM.mlapp
+Folder = -
+Size = 33964
+Packed Size = 33123
+Modified = 2023-11-16 11:57:32
+Created = 
+Accessed = 
+Attributes = A
+Alternate Stream = -
+Encrypted = -
+Solid = -
+Split Before = -
+Split After = -
+CRC = 4596F1AC
+Host OS = Windows
+Method = m3:25
+Characteristics = CRC Time:M
+Symbolic Link = 
+Hard Link = 
+Copy Link = 
+Volume Index = 
+Checksum = 
+NT Security = 
+
+Path = ��ɢԪ���myDEM����ͽ�ѧ��Ƶ\ball.m
+Folder = -
+Size = 2333
+Packed Size = 647
+Modified = 2023-11-16 10:25:56
+Created = 
+Accessed = 
+Attributes = A
+Alternate Stream = -
+Encrypted = -
+Solid = -
+Split Before = -
+Split After = -
+CRC = 1FDE12D0
+Host OS = Windows
+Method = m3:25
+Characteristics = CRC Time:M
+Symbolic Link = 
+Hard Link = 
+Copy Link = 
+Volume Index = 
+Checksum = 
+NT Security = 
+
+Path = ��ɢԪ���myDEM����ͽ�ѧ��Ƶ\fs.m
+Folder = -
+Size = 4916
+Packed Size = 1437
+Modified = 2023-11-15 23:15:16
+Created = 
+Accessed = 
+Attributes = A
+Alternate Stream = -
+Encrypted = -
+Solid = -
+Split Before = -
+Split After = -
+CRC = 742FA820
+Host OS = Windows
+Method = m3:25
+Characteristics = CRC Time:M
+Symbolic Link = 
+Hard Link = 
+Copy Link = 
+Volume Index = 
+Checksum = 
+NT Security = 
+
+Path = ��ɢԪ���myDEM����ͽ�ѧ��Ƶ\main.m
+Folder = -
+Size = 1070
+Packed Size = 627
+Modified = 2023-11-16 12:06:16
+Created = 
+Accessed = 
+Attributes = A
+Alternate Stream = -
+Encrypted = -
+Solid = -
+Split Before = -
+Split After = -
+CRC = 0B45F1B0
+Host OS = Windows
+Method = m3:25
+Characteristics = CRC Time:M
+Symbolic Link = 
+Hard Link = 
+Copy Link = 
+Volume Index = 
+Checksum = 
+NT Security = 
+
+Path = ��ɢԪ���myDEM����ͽ�ѧ��Ƶ
+Folder = +
+Size = 0
+Packed Size = 0
+Modified = 2024-05-08 08:14:47
+Created = 
+Accessed = 
+Attributes = D
+Alternate Stream = -
+Encrypted = -
+Solid = -
+Split Before = -
+Split After = -
+CRC = 00000000
+Host OS = Windows
+Method = m0
+Characteristics = Dir CRC Time:M
+Symbolic Link = 
+Hard Link = 
+Copy Link = 
+Volume Index = 
+Checksum = 
+NT Security = 
+

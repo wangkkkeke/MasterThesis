@@ -1,0 +1,79 @@
+{
+  "outdir": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\2026-11-02-FemDem-\u56e2\u961f\u7248\\out-case04A_two_particle_bond_break_orf1_short",
+  "n_particle_frames": 1000,
+  "n_bond_frames": 1000,
+  "init_bond_count": 1,
+  "init_broken": [
+    0
+  ],
+  "init_fn": [
+    1.57079633e-05
+  ],
+  "last_intact_step": 1000,
+  "first_broken_step": null,
+  "broke_within_window": false,
+  "first": {
+    "step": 1,
+    "t": 1e-07,
+    "v1": [
+      -0.04999985,
+      0.0,
+      0.0
+    ],
+    "v2": [
+      0.04999985,
+      0.0,
+      0.0
+    ],
+    "x1": [
+      -0.001000005,
+      0.0,
+      0.0
+    ],
+    "x2": [
+      0.001000005,
+      0.0,
+      0.0
+    ],
+    "dist": 0.00200001,
+    "v_rel": 0.0999997,
+    "px": 0.0,
+    "ke": 2.617978167060312e-08
+  },
+  "last": {
+    "step": 1000,
+    "t": 0.0001000000000000016,
+    "v1": [
+      0.00807057714,
+      0.0,
+      0.0
+    ],
+    "v2": [
+      -0.00807057714,
+      0.0,
+      0.0
+    ],
+    "x1": [
+      -0.00100284349,
+      0.0,
+      0.0
+    ],
+    "x2": [
+      0.00100284349,
+      0.0,
+      0.0
+    ],
+    "dist": 0.00200568698,
+    "v_rel": -0.01614115428,
+    "px": 0.0,
+    "ke": 6.820839075945392e-10
+  },
+  "stretch_stats": {
+    "max_elong_step": 905,
+    "max_elong": 5.763499999999946e-06,
+    "max_abs_fn_step": 907,
+    "max_abs_fn": 0.00906900008,
+    "first_vrel_negative_step": 907,
+    "any_broken": false
+  }
+}

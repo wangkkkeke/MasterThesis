@@ -1,0 +1,1183 @@
+{
+  "generated_utc": "2026-11-12T09:49:26+00:00",
+  "TASK": "P1 静态定位：仅在可读源码中定位七类逻辑；当前 DLL 对应源码不可得",
+  "CRITICAL_CAVEAT": "本 JSON 中所有文件路径/函数名/行号均属于【其它版本或其它项目】的可读源码，不是 2026-11-02 FemDem/User_solver.dll 的实现。当前运行 DLL 的源码树 D:\\MultiFracS-cursor\\fem_dem_only\\ 本机不存在，且全盘 123 个 PDB 中无与该 DLL CodeView GUID 匹配的实体。因此 P1 对『当前 DLL』的七类逻辑定位无法完成，严禁把这些行号写成当前程序实际定义，也严禁据 DLL 符号串推断执行流程。",
+  "roots": [
+    {
+      "root": "D:\\MultiFracS-User Developement",
+      "exists": true,
+      "n_source_files": 62,
+      "topics": {
+        "1_DEM_particle_angular_velocity_update": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "2_rotational_inertia": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "3_contact_or_bond_tangential_force": {
+          "n_hits": 13,
+          "sample": [
+            {
+              "file": "Moisture.c",
+              "line": 30,
+              "function": "Moisture_ft",
+              "text": "//��ftд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 35,
+              "function": "Moisture_co",
+              "text": "//��coд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 42,
+              "function": "Moisture_fric",
+              "text": "//��������ԪĦ��ϵ��fricд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 47,
+              "function": "Moisture_gi",
+              "text": "//��I�Ͷ�����giд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 52,
+              "function": "Moisture_gii",
+              "text": "//��II�Ͷ�����giiд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Seepage.c",
+              "line": 25,
+              "function": "Pore_seepage_ft",
+              "text": "//��ftд��p��nstep�ĺ��� *ft=f(p,nstep)"
+            },
+            {
+              "file": "Thermal.c",
+              "line": 49,
+              "function": "Thermal_ft",
+              "text": "//��ftд��T��nstep�ĺ��� *ft=f(T,nstep)"
+            },
+            {
+              "file": "Thermal.c",
+              "line": 54,
+              "function": "Thermal_co",
+              "text": "//��coд��T��nstep�ĺ��� *ft=f(T,nstep)"
+            }
+          ]
+        },
+        "4_torque_and_angular_acceleration": {
+          "n_hits": 1,
+          "sample": [
+            {
+              "file": "SBoundary.c",
+              "line": 40,
+              "function": "Mech_crack_force_boundary",
+              "text": "//double alpha = 1.55;"
+            }
+          ]
+        },
+        "5_ifix_branch": {
+          "n_hits": 9,
+          "sample": [
+            {
+              "file": "VBoundary.c",
+              "line": 137,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "VBoundary.c",
+              "line": 164,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "VBoundary.c",
+              "line": 195,
+              "function": "User_node_velocity_boundary_GPU",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "dll_generate_template\\VBoundary.c",
+              "line": 141,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "dll_generate_template\\VBoundary.c",
+              "line": 168,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "dll_generate_template\\VBoundary.c",
+              "line": 199,
+              "function": "User_node_velocity_boundary_GPU",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "dll_generate_template - 副本 (4)\\VBoundary.c",
+              "line": 141,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "dll_generate_template - 副本 (4)\\VBoundary.c",
+              "line": 168,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            }
+          ]
+        },
+        "6_bond_break_criterion": {
+          "n_hits": 39,
+          "sample": [
+            {
+              "file": "Ccjoint.c",
+              "line": 40,
+              "function": "Cjoint_continuum",
+              "text": "int* nfail, int mfail,"
+            },
+            {
+              "file": "Ccjoint.c",
+              "line": 70,
+              "function": "Cjoint_continuum",
+              "text": "*nfail = *nfail + 1;"
+            },
+            {
+              "file": "Ccjoint.c",
+              "line": 71,
+              "function": "Cjoint_continuum",
+              "text": "if ((*nfail > mfail) && (*ijebk <= 0))"
+            },
+            {
+              "file": "Ccjoint.h",
+              "line": 13,
+              "function": "Cjoint_continuum",
+              "text": "int* nfail, int mfail,"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 47,
+              "function": "Cjoint1",
+              "text": "int* nfail, int mfail,"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 77,
+              "function": "Cjoint1",
+              "text": "*nfail = *nfail + 1;"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 78,
+              "function": "Cjoint1",
+              "text": "if ((*nfail > mfail) /*&& (*ijebk <= 0)*/)"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 144,
+              "function": "Cjoint2",
+              "text": "int* nfail, int mfail,"
+            }
+          ]
+        },
+        "7_VTK_field_generation": {
+          "n_hits": 0,
+          "sample": []
+        }
+      },
+      "fingerprint_hits": [],
+      "file_mtime_range": [
+        "2025-09-04T10:27:45",
+        "2025-09-04T10:27:45"
+      ]
+    },
+    {
+      "root": "D:\\MultiFracS-User Developement-cpu",
+      "exists": true,
+      "n_source_files": 47,
+      "topics": {
+        "1_DEM_particle_angular_velocity_update": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "2_rotational_inertia": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "3_contact_or_bond_tangential_force": {
+          "n_hits": 11,
+          "sample": [
+            {
+              "file": "Moisture.c",
+              "line": 30,
+              "function": "Moisture_ft",
+              "text": "//��ftд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 35,
+              "function": "Moisture_co",
+              "text": "//��coд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 42,
+              "function": "Moisture_fric",
+              "text": "//��������ԪĦ��ϵ��fricд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 47,
+              "function": "Moisture_gi",
+              "text": "//��I�Ͷ�����giд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 52,
+              "function": "Moisture_gii",
+              "text": "//��II�Ͷ�����giiд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Seepage.c",
+              "line": 25,
+              "function": "Pore_seepage_ft",
+              "text": "//��ftд��p��nstep�ĺ��� *ft=f(p,nstep)"
+            },
+            {
+              "file": "Thermal.c",
+              "line": 49,
+              "function": "Thermal_ft",
+              "text": "//��ftд��T��nstep�ĺ��� *ft=f(T,nstep)"
+            },
+            {
+              "file": "Thermal.c",
+              "line": 54,
+              "function": "Thermal_co",
+              "text": "//��coд��T��nstep�ĺ��� *ft=f(T,nstep)"
+            }
+          ]
+        },
+        "4_torque_and_angular_acceleration": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "5_ifix_branch": {
+          "n_hits": 6,
+          "sample": [
+            {
+              "file": "VBoundary.c",
+              "line": 137,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "VBoundary.c",
+              "line": 164,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "VBoundary.c",
+              "line": 195,
+              "function": "User_node_velocity_boundary_GPU",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "dll_generate_template\\VBoundary.c",
+              "line": 141,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "dll_generate_template\\VBoundary.c",
+              "line": 168,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "dll_generate_template\\VBoundary.c",
+              "line": 199,
+              "function": "User_node_velocity_boundary_GPU",
+              "text": "//\t*ifix = 1;"
+            }
+          ]
+        },
+        "6_bond_break_criterion": {
+          "n_hits": 37,
+          "sample": [
+            {
+              "file": "Ccjoint.c",
+              "line": 40,
+              "function": "Cjoint_continuum",
+              "text": "int* nfail, int mfail,"
+            },
+            {
+              "file": "Ccjoint.c",
+              "line": 70,
+              "function": "Cjoint_continuum",
+              "text": "*nfail = *nfail + 1;"
+            },
+            {
+              "file": "Ccjoint.c",
+              "line": 71,
+              "function": "Cjoint_continuum",
+              "text": "if ((*nfail > mfail) && (*ijebk <= 0))"
+            },
+            {
+              "file": "Ccjoint.h",
+              "line": 13,
+              "function": "Cjoint_continuum",
+              "text": "int* nfail, int mfail,"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 47,
+              "function": "Cjoint1",
+              "text": "int* nfail, int mfail,"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 77,
+              "function": "Cjoint1",
+              "text": "*nfail = *nfail + 1;"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 78,
+              "function": "Cjoint1",
+              "text": "if ((*nfail > mfail) /*&& (*ijebk <= 0)*/)"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 144,
+              "function": "Cjoint2",
+              "text": "int* nfail, int mfail,"
+            }
+          ]
+        },
+        "7_VTK_field_generation": {
+          "n_hits": 0,
+          "sample": []
+        }
+      },
+      "fingerprint_hits": [],
+      "file_mtime_range": [
+        "2023-12-19T15:11:58",
+        "2026-11-12T09:32:02"
+      ]
+    },
+    {
+      "root": "D:\\User_solver",
+      "exists": true,
+      "n_source_files": 8,
+      "topics": {
+        "1_DEM_particle_angular_velocity_update": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "2_rotational_inertia": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "3_contact_or_bond_tangential_force": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "4_torque_and_angular_acceleration": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "5_ifix_branch": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "6_bond_break_criterion": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "7_VTK_field_generation": {
+          "n_hits": 4,
+          "sample": [
+            {
+              "file": "User_postprocess.c",
+              "line": 59,
+              "function": "Output_vtk_user",
+              "text": "//fprintf(pFile, \"DATASET UNSTRUCTURED_GRID\\n\");"
+            },
+            {
+              "file": "User_postprocess.c",
+              "line": 85,
+              "function": "Output_vtk_user",
+              "text": "//fprintf(pFile, \"VECTORS V %s\\n\", FloatType);"
+            },
+            {
+              "file": "User_postprocess.c",
+              "line": 91,
+              "function": "Output_vtk_user",
+              "text": "//fprintf(pFile, \"SCALARS p %s 1\\n\", FloatType);"
+            },
+            {
+              "file": "User_postprocess.c",
+              "line": 92,
+              "function": "Output_vtk_user",
+              "text": "//fprintf(pFile, \"LOOKUP_TABLE default\\n\");"
+            }
+          ]
+        }
+      },
+      "fingerprint_hits": [],
+      "file_mtime_range": [
+        "2025-12-18T09:07:57",
+        "2025-12-18T09:07:59"
+      ]
+    },
+    {
+      "root": "D:\\gpucontact",
+      "exists": true,
+      "n_source_files": 9,
+      "topics": {
+        "1_DEM_particle_angular_velocity_update": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "2_rotational_inertia": {
+          "n_hits": 2,
+          "sample": [
+            {
+              "file": "gpu_CD\\gpu_CD2.cu",
+              "line": 300,
+              "function": null,
+              "text": "\u0006���.�5\u0006�\u0019f�'\"�݌�vN��UPRn*\u0003��'Ә8;-Vy\u001f�Iz'u�Li�B��R������U�\u0006�G%ךPA�5[!ʒ*_�\u001f���|���@��'�_��\t\u001a�\u0003��\u001f�DL�\"��C3d"
+            },
+            {
+              "file": "gpu_CD\\gpu_CD3.cu",
+              "line": 323,
+              "function": null,
+              "text": "2\u000f�d\u001fQ��\u0012�e\u001b\u0000\u0012�o[9�J*t��m6�ʦSϗ���n;t��X]6\u0003�\\�k᧯�iZ\u0013\u0004E\b�\u0004]Xm�K\u0019"
+            }
+          ]
+        },
+        "3_contact_or_bond_tangential_force": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "4_torque_and_angular_acceleration": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "5_ifix_branch": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "6_bond_break_criterion": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "7_VTK_field_generation": {
+          "n_hits": 0,
+          "sample": []
+        }
+      },
+      "fingerprint_hits": [],
+      "file_mtime_range": [
+        "2025-09-02T15:37:56",
+        "2025-09-02T15:38:13"
+      ]
+    },
+    {
+      "root": "D:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\User_solver",
+      "exists": true,
+      "n_source_files": 26,
+      "topics": {
+        "1_DEM_particle_angular_velocity_update": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "2_rotational_inertia": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "3_contact_or_bond_tangential_force": {
+          "n_hits": 1,
+          "sample": [
+            {
+              "file": "User_preprocess.c",
+              "line": 274,
+              "function": "preprocess_cpuuser",
+              "text": "printf(\"[User_preprocess] Kn=%.3e Kt=%.3e ft=%.3e fs=%.3e phi=%.3f\\n\","
+            }
+          ]
+        },
+        "4_torque_and_angular_acceleration": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "5_ifix_branch": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "6_bond_break_criterion": {
+          "n_hits": 10,
+          "sample": [
+            {
+              "file": "InterfaceBond\\ibond_benchmark.c",
+              "line": 98,
+              "function": "ibond_benchmark_sphere_to_iface_dist",
+              "text": "return \"FAIL\";"
+            },
+            {
+              "file": "InterfaceBond\\ibond_benchmark.c",
+              "line": 100,
+              "function": "ibond_benchmark_sphere_to_iface_dist",
+              "text": "return (cpuuser->nibond == 1) ? \"OK_identify\" : \"FAIL_nibond\";"
+            },
+            {
+              "file": "InterfaceBond\\ibond_benchmark.c",
+              "line": 102,
+              "function": "ibond_benchmark_sphere_to_iface_dist",
+              "text": "return (cpuuser->nibond == 0) ? \"OK_beyond_rcut\" : \"FAIL_nibond\";"
+            },
+            {
+              "file": "InterfaceBond\\ibond_benchmark_vtk.c",
+              "line": 386,
+              "function": "ibond_benchmark_write_setup_log",
+              "text": "status = (cpuuser->nibond == 1) ? \"OK_identify\" : \"FAIL_nibond\";"
+            },
+            {
+              "file": "InterfaceBond\\ibond_benchmark_vtk.c",
+              "line": 388,
+              "function": "ibond_benchmark_write_setup_log",
+              "text": "status = (cpuuser->nibond == 0) ? \"OK_beyond_rcut\" : \"FAIL_nibond\";"
+            },
+            {
+              "file": "InterfaceBond\\ibond_benchmark_vtk.c",
+              "line": 390,
+              "function": "ibond_benchmark_write_setup_log",
+              "text": "status = (cpuuser->nibond == 1) ? \"OK_identify\" : \"FAIL_nibond\";"
+            },
+            {
+              "file": "InterfaceBond\\ibond_manager.c",
+              "line": 130,
+              "function": "ibond_mgr_identify_r2",
+              "text": "printf(\"[ibond_identify] R2 Benchmark-2: build C3D4 entity failed.\\n\");"
+            },
+            {
+              "file": "InterfaceBond\\ibond_manager.c",
+              "line": 137,
+              "function": "ibond_mgr_identify_r2",
+              "text": "printf(\"[ibond_identify] R2: build InterfaceEntity failed.\\n\");"
+            }
+          ]
+        },
+        "7_VTK_field_generation": {
+          "n_hits": 18,
+          "sample": [
+            {
+              "file": "User_postprocess.c",
+              "line": 59,
+              "function": "Output_vtk_user",
+              "text": "//fprintf(pFile, \"DATASET UNSTRUCTURED_GRID\\n\");"
+            },
+            {
+              "file": "User_postprocess.c",
+              "line": 85,
+              "function": "Output_vtk_user",
+              "text": "//fprintf(pFile, \"VECTORS V %s\\n\", FloatType);"
+            },
+            {
+              "file": "User_postprocess.c",
+              "line": 91,
+              "function": "Output_vtk_user",
+              "text": "//fprintf(pFile, \"SCALARS p %s 1\\n\", FloatType);"
+            },
+            {
+              "file": "User_postprocess.c",
+              "line": 92,
+              "function": "Output_vtk_user",
+              "text": "//fprintf(pFile, \"LOOKUP_TABLE default\\n\");"
+            },
+            {
+              "file": "InterfaceBond\\ibond_benchmark_vtk.c",
+              "line": 114,
+              "function": "ibond_benchmark_emit_vtk_cps3",
+              "text": "fprintf(fp, \"DATASET UNSTRUCTURED_GRID\\n\");"
+            },
+            {
+              "file": "InterfaceBond\\ibond_benchmark_vtk.c",
+              "line": 138,
+              "function": "ibond_benchmark_emit_vtk_cps3",
+              "text": "fprintf(fp, \"SCALARS radius float 1\\nLOOKUP_TABLE default\\n\");"
+            },
+            {
+              "file": "InterfaceBond\\ibond_benchmark_vtk.c",
+              "line": 143,
+              "function": "ibond_benchmark_emit_vtk_cps3",
+              "text": "fprintf(fp, \"SCALARS sphere_marker float 1\\nLOOKUP_TABLE default\\n\");"
+            },
+            {
+              "file": "InterfaceBond\\ibond_benchmark_vtk.c",
+              "line": 148,
+              "function": "ibond_benchmark_emit_vtk_cps3",
+              "text": "fprintf(fp, \"SCALARS sphere_radius_vis float 1\\nLOOKUP_TABLE default\\n\");"
+            }
+          ]
+        }
+      },
+      "fingerprint_hits": [],
+      "file_mtime_range": [
+        "2025-12-18T09:07:57",
+        "2026-08-14T20:40:44"
+      ]
+    },
+    {
+      "root": "D:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\Source\\MultiFracS-User Developement-cpu",
+      "exists": true,
+      "n_source_files": 47,
+      "topics": {
+        "1_DEM_particle_angular_velocity_update": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "2_rotational_inertia": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "3_contact_or_bond_tangential_force": {
+          "n_hits": 11,
+          "sample": [
+            {
+              "file": "Moisture.c",
+              "line": 30,
+              "function": "Moisture_ft",
+              "text": "//��ftд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 35,
+              "function": "Moisture_co",
+              "text": "//��coд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 42,
+              "function": "Moisture_fric",
+              "text": "//��������ԪĦ��ϵ��fricд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 47,
+              "function": "Moisture_gi",
+              "text": "//��I�Ͷ�����giд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Moisture.c",
+              "line": 52,
+              "function": "Moisture_gii",
+              "text": "//��II�Ͷ�����giiд��w��nstep�ĺ��� *ft=f(w,nstep,dtw)"
+            },
+            {
+              "file": "Seepage.c",
+              "line": 25,
+              "function": "Pore_seepage_ft",
+              "text": "//��ftд��p��nstep�ĺ��� *ft=f(p,nstep)"
+            },
+            {
+              "file": "Thermal.c",
+              "line": 49,
+              "function": "Thermal_ft",
+              "text": "//��ftд��T��nstep�ĺ��� *ft=f(T,nstep)"
+            },
+            {
+              "file": "Thermal.c",
+              "line": 54,
+              "function": "Thermal_co",
+              "text": "//��coд��T��nstep�ĺ��� *ft=f(T,nstep)"
+            }
+          ]
+        },
+        "4_torque_and_angular_acceleration": {
+          "n_hits": 1,
+          "sample": [
+            {
+              "file": "SBoundary.c",
+              "line": 40,
+              "function": "Mech_crack_force_boundary",
+              "text": "//double alpha = 1.55;"
+            }
+          ]
+        },
+        "5_ifix_branch": {
+          "n_hits": 6,
+          "sample": [
+            {
+              "file": "VBoundary.c",
+              "line": 137,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "VBoundary.c",
+              "line": 164,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "VBoundary.c",
+              "line": 195,
+              "function": "User_node_velocity_boundary_GPU",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "dll_generate_template\\VBoundary.c",
+              "line": 141,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "dll_generate_template\\VBoundary.c",
+              "line": 168,
+              "function": "User_node_velocity_boundary",
+              "text": "//\t*ifix = 1;"
+            },
+            {
+              "file": "dll_generate_template\\VBoundary.c",
+              "line": 199,
+              "function": "User_node_velocity_boundary_GPU",
+              "text": "//\t*ifix = 1;"
+            }
+          ]
+        },
+        "6_bond_break_criterion": {
+          "n_hits": 37,
+          "sample": [
+            {
+              "file": "Ccjoint.c",
+              "line": 40,
+              "function": "Cjoint_continuum",
+              "text": "int* nfail, int mfail,"
+            },
+            {
+              "file": "Ccjoint.c",
+              "line": 70,
+              "function": "Cjoint_continuum",
+              "text": "*nfail = *nfail + 1;"
+            },
+            {
+              "file": "Ccjoint.c",
+              "line": 71,
+              "function": "Cjoint_continuum",
+              "text": "if ((*nfail > mfail) && (*ijebk <= 0))"
+            },
+            {
+              "file": "Ccjoint.h",
+              "line": 13,
+              "function": "Cjoint_continuum",
+              "text": "int* nfail, int mfail,"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 47,
+              "function": "Cjoint1",
+              "text": "int* nfail, int mfail,"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 77,
+              "function": "Cjoint1",
+              "text": "*nfail = *nfail + 1;"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 78,
+              "function": "Cjoint1",
+              "text": "if ((*nfail > mfail) /*&& (*ijebk <= 0)*/)"
+            },
+            {
+              "file": "Cjoint.c",
+              "line": 144,
+              "function": "Cjoint2",
+              "text": "int* nfail, int mfail,"
+            }
+          ]
+        },
+        "7_VTK_field_generation": {
+          "n_hits": 0,
+          "sample": []
+        }
+      },
+      "fingerprint_hits": [],
+      "file_mtime_range": [
+        "2023-12-19T15:11:58",
+        "2026-01-31T18:33:27"
+      ]
+    },
+    {
+      "root": "D:\\WK\\毕业\\Algorithm\\Prototype",
+      "exists": true,
+      "n_source_files": 411,
+      "topics": {
+        "1_DEM_particle_angular_velocity_update": {
+          "n_hits": 45,
+          "sample": [
+            {
+              "file": "driver\\driver_b6e_e0_disc_kinematics.c",
+              "line": 58,
+              "function": "disc_init",
+              "text": "d->omega = V_ROLL / R_D; /* scheme A: R_roll = R_d */"
+            },
+            {
+              "file": "driver\\driver_b6e_e0_disc_kinematics.c",
+              "line": 171,
+              "function": "main",
+              "text": "int gate_slip = 1, gate_traj = 1, gate_vtk = 1, gate_omega = 1;"
+            },
+            {
+              "file": "driver\\driver_b6e_e0_disc_kinematics.c",
+              "line": 197,
+              "function": "main",
+              "text": "printf(\"[B6-E0] scheme A: R_roll=R_d=%.6e V=%.6e omega=%.6e\\n\","
+            },
+            {
+              "file": "driver\\driver_b6e_e0_disc_kinematics.c",
+              "line": 211,
+              "function": "main",
+              "text": "if (fabs(disc.omega * disc.R_roll - disc.V) > SLIP_TOL) gate_omega = 0;"
+            },
+            {
+              "file": "driver\\driver_b6e_e1_puredem_roll.c",
+              "line": 128,
+              "function": "disc_init",
+              "text": "d->omega = 0.0;"
+            },
+            {
+              "file": "driver\\driver_b6e_e1_puredem_roll.c",
+              "line": 141,
+              "function": "disc_set_pose",
+              "text": "d->omega = 0.0;"
+            },
+            {
+              "file": "driver\\driver_b6e_e1_puredem_roll.c",
+              "line": 148,
+              "function": "disc_set_pose",
+              "text": "d->omega = V_ROLL / R_D;"
+            },
+            {
+              "file": "driver\\driver_b6e_e2_r3d_sym_roll.c",
+              "line": 143,
+              "function": "disc_sync_from_time",
+              "text": "g_disc.omega = 0.0;"
+            }
+          ]
+        },
+        "2_rotational_inertia": {
+          "n_hits": 638,
+          "sample": [
+            {
+              "file": "dem\\dem_solver.c",
+              "line": 9,
+              "function": null,
+              "text": "* PARALLEL_MIN: also integrate omega when sphere_inertia > 0."
+            },
+            {
+              "file": "dem\\dem_solver.c",
+              "line": 45,
+              "function": "dem_step",
+              "text": "if (sphere_inertia && sphere_wx && sphere_tx) {"
+            },
+            {
+              "file": "dem\\dem_solver.c",
+              "line": 46,
+              "function": "dem_step",
+              "text": "I = sphere_inertia[s];"
+            },
+            {
+              "file": "driver\\driver_adr025_f1_cantilever.c",
+              "line": 54,
+              "function": "build_mesh",
+              "text": "int ix, iy, iz;"
+            },
+            {
+              "file": "driver\\driver_adr025_f1_cantilever.c",
+              "line": 67,
+              "function": "build_mesh",
+              "text": "for (iz = 0; iz < nzp; ++iz) {"
+            },
+            {
+              "file": "driver\\driver_adr025_f1_cantilever.c",
+              "line": 70,
+              "function": "build_mesh",
+              "text": "int id = ix + nxp * (iy + nyp * iz);"
+            },
+            {
+              "file": "driver\\driver_adr025_f1_cantilever.c",
+              "line": 73,
+              "function": "build_mesh",
+              "text": "node_z[id] = dz * (double)iz - 0.5 * H;"
+            },
+            {
+              "file": "driver\\driver_adr025_f1_cantilever.c",
+              "line": 82,
+              "function": "build_mesh",
+              "text": "for (iz = 0; iz < nz; ++iz) {"
+            }
+          ]
+        },
+        "3_contact_or_bond_tangential_force": {
+          "n_hits": 335,
+          "sample": [
+            {
+              "file": "bond\\bond_break_mc.c",
+              "line": 74,
+              "function": "bond_check_break_mc",
+              "text": "ft = bond_ft[b];"
+            },
+            {
+              "file": "contact\\contact_plate.c",
+              "line": 475,
+              "function": "plate_l3xbh_apply_dem",
+              "text": "int left = b - 1, right = b + 1;"
+            },
+            {
+              "file": "driver\\driver_adr027_phase43_never_vs_break.c",
+              "line": 283,
+              "function": "main",
+              "text": "fprintf(fp, \"Domain:    PP bond with Ft=%.1f broke when Fn=%.1f\\n\","
+            },
+            {
+              "file": "driver\\driver_b1r_cantilever_rerun.c",
+              "line": 366,
+              "function": "main",
+              "text": "const double tol_eb_soft = 0.60;"
+            },
+            {
+              "file": "driver\\driver_b1_cantilever_symbiotic.c",
+              "line": 397,
+              "function": "main",
+              "text": "const double tol_eb_soft = 0.60;"
+            },
+            {
+              "file": "driver\\driver_b4_brazilian.c",
+              "line": 781,
+              "function": "main",
+              "text": "printf(\"[B4] step=%d t=%.3e uy=%.3e react_fy=%.3e broken=%d largest=%d/%d max_ff_fn=%.3e (Ft=%.3e)\\n\","
+            },
+            {
+              "file": "driver\\driver_b4_brazilian.c",
+              "line": 821,
+              "function": "main",
+              "text": "fprintf(rep, \"  spacing=%.4f R=%.4f kn=%.3e Ft=%.3e (uniform, no weak band)\\n\\n\","
+            },
+            {
+              "file": "driver\\driver_bond_mc_unit.c",
+              "line": 5,
+              "function": null,
+              "text": "*   ft=1 MPa, c=2 MPa, phi=30 deg"
+            }
+          ]
+        },
+        "4_torque_and_angular_acceleration": {
+          "n_hits": 73,
+          "sample": [
+            {
+              "file": "contact\\contact_plate.c",
+              "line": 49,
+              "function": "plate_contact_set_arc",
+              "text": "p->arc_alpha = alpha_rad;"
+            },
+            {
+              "file": "contact\\contact_plate.c",
+              "line": 56,
+              "function": "plate_contact_set_convex_arc",
+              "text": "p->arc_alpha = alpha_rad;"
+            },
+            {
+              "file": "contact\\contact_plate.c",
+              "line": 259,
+              "function": "plate_l3xbh_apply_dem",
+              "text": "alpha = p->arc_alpha;"
+            },
+            {
+              "file": "contact\\contact_plate.c",
+              "line": 263,
+              "function": "plate_l3xbh_apply_dem",
+              "text": "if (a_band < alpha) alpha = a_band;"
+            },
+            {
+              "file": "driver\\driver_b5e_e2_sym_indent.c",
+              "line": 521,
+              "function": "main",
+              "text": "\"DEM/IF/FAR=%d/%d/%d fixed_fem=%d\\n\","
+            },
+            {
+              "file": "driver\\driver_b6e_e2_r3d_sym_roll.c",
+              "line": 554,
+              "function": "main",
+              "text": "\"DEM/IF/FAR=%d/%d/%d fixed_fem=%d\\n\","
+            },
+            {
+              "file": "driver\\driver_b6e_e2_sym_roll.c",
+              "line": 530,
+              "function": "main",
+              "text": "\"DEM/IF/FAR=%d/%d/%d fixed_fem=%d\\n\","
+            },
+            {
+              "file": "driver\\driver_bond_pb_bpm_stagec_xforce.c",
+              "line": 511,
+              "function": "main",
+              "text": "int sample_free = -1, omega_ok = 0, torque_seen = 0;"
+            }
+          ]
+        },
+        "5_ifix_branch": {
+          "n_hits": 0,
+          "sample": []
+        },
+        "6_bond_break_criterion": {
+          "n_hits": 3684,
+          "sample": [
+            {
+              "file": "bond\\bond_break.c",
+              "line": 9,
+              "function": null,
+              "text": "* G6-5 — Elastic → Fracture Transition (Normal tension only)"
+            },
+            {
+              "file": "bond\\bond_break_mc.c",
+              "line": 13,
+              "function": null,
+              "text": "* MC-Bond fracture (CS force already in bond_fn / bond_fs)."
+            },
+            {
+              "file": "bond\\bond_break_mc.c",
+              "line": 14,
+              "function": null,
+              "text": "* Sign: Fn>0 tension. Compression never fails on ft alone."
+            },
+            {
+              "file": "bond\\bond_break_mc.c",
+              "line": 82,
+              "function": "bond_check_break_mc",
+              "text": "/* tension only for ft; compression never fails on ft */"
+            },
+            {
+              "file": "bond\\bond_break_parallel.c",
+              "line": 9,
+              "function": null,
+              "text": "* PARALLEL_MIN v0.1 failure (PFC-style max peripheral stress):"
+            },
+            {
+              "file": "bond\\bond_pb_calibrate.c",
+              "line": 70,
+              "function": "bond_pb_calibrate_all",
+              "text": "fprintf(stderr, \"[BondPB] calibrate failed at bond %d\\n\", b);"
+            },
+            {
+              "file": "bond\\bond_search_interface.c",
+              "line": 71,
+              "function": "bond_search_interface",
+              "text": "fprintf(stderr, \"[Neighbor] interface candidate_list_init failed\\n\");"
+            },
+            {
+              "file": "bond\\bond_search_neighbor.c",
+              "line": 51,
+              "function": "bond_search_neighbor_run",
+              "text": "fprintf(stderr, \"[Neighbor] candidate_list_init failed\\n\");"
+            }
+          ]
+        },
+        "7_VTK_field_generation": {
+          "n_hits": 254,
+          "sample": [
+            {
+              "file": "driver\\driver_adr027_phase41_pc_attach.c",
+              "line": 64,
+              "function": "write_scene_vtk",
+              "text": "fprintf(fp, \"DATASET UNSTRUCTURED_GRID\\n\");"
+            },
+            {
+              "file": "driver\\driver_adr027_phase41_pc_attach.c",
+              "line": 85,
+              "function": "write_scene_vtk",
+              "text": "fprintf(fp, \"SCALARS cell_role int 1\\nLOOKUP_TABLE default\\n\");"
+            },
+            {
+              "file": "driver\\driver_adr027_phase41_pc_attach.c",
+              "line": 89,
+              "function": "write_scene_vtk",
+              "text": "fprintf(fp, \"SCALARS point_role int 1\\nLOOKUP_TABLE default\\n\");"
+            },
+            {
+              "file": "driver\\driver_adr027_phase41_pc_attach.c",
+              "line": 91,
+              "function": "write_scene_vtk",
+              "text": "fprintf(fp, \"SCALARS radius double 1\\nLOOKUP_TABLE default\\n\");"
+            },
+            {
+              "file": "driver\\driver_adr027_phase41_pc_attach.c",
+              "line": 93,
+              "function": "write_scene_vtk",
+              "text": "fprintf(fp, \"VECTORS force double\\n\");"
+            },
+            {
+              "file": "driver\\driver_adr027_phase41_pc_attach.c",
+              "line": 298,
+              "function": "main",
+              "text": "fprintf(fp, \"Glyph sphere by radius; show force vectors on sphere point.\\n\");"
+            },
+            {
+              "file": "driver\\driver_adr027_phase42_multi_attach.c",
+              "line": 148,
+              "function": "write_scene_vtk",
+              "text": "fprintf(fp, \"ASCII\\nDATASET UNSTRUCTURED_GRID\\n\");"
+            },
+            {
+              "file": "driver\\driver_adr027_phase42_multi_attach.c",
+              "line": 176,
+              "function": "write_scene_vtk",
+              "text": "fprintf(fp, \"SCALARS cell_role int 1\\nLOOKUP_TABLE default\\n\");"
+            }
+          ]
+        }
+      },
+      "fingerprint_hits": [
+        {
+          "file": "vtk\\vtk_write_detail.c",
+          "line": 191,
+          "text": "fprintf(fp, \"VECTORS velocity double\\n\");"
+        },
+        {
+          "file": "vtk\\vtk_write_detail.c",
+          "line": 304,
+          "text": "fprintf(fp, \"VECTORS velocity double\\n\");"
+        },
+        {
+          "file": "vtk\\vtk_write_detail.c",
+          "line": 591,
+          "text": "fprintf(fp, \"VECTORS velocity double\\n\");"
+        },
+        {
+          "file": "vtk\\vtk_write_detail.c",
+          "line": 686,
+          "text": "fprintf(fp, \"VECTORS velocity double\\n\");"
+        },
+        {
+          "file": "vtk\\vtk_write_detail.c",
+          "line": 1282,
+          "text": "fprintf(fp, \"SCALARS Broken int 1\\nLOOKUP_TABLE default\\n\");"
+        }
+      ],
+      "file_mtime_range": [
+        "2026-07-20T10:07:26",
+        "2026-10-09T14:56:20"
+      ]
+    }
+  ],
+  "n_fingerprint_hits_all_roots": 5,
+  "version_correspondence": "存在特征串命中，需进一步核对"
+}

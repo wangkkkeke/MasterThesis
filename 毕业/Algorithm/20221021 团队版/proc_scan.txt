@@ -1,0 +1,5 @@
+﻿PID=21108 NAME=FemDem.exe PATH=D:\WK\毕业\Algorithm\20221021 团队版\团队版-2026-09-18\团队版-2026-09-18\FemDem.exe START=10/07/2026 23:01:22
+   CMD="D:\WK\毕业\Algorithm\20221021 团队版\团队版-2026-09-18\团队版-2026-09-18\FemDem.exe" brazil_lat_s11.inp
+--- find log ---
+FOUND D:\WK\毕业\Algorithm\20221021 团队版\run_base_s5k.log 1493B 10/07/2026 22:18:52
+R-FOUND D:\WK\毕业\Algorithm\20221021 团队版\run_base_s5k.log

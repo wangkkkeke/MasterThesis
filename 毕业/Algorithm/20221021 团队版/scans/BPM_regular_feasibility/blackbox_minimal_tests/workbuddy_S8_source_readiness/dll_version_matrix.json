@@ -1,0 +1,2787 @@
+{
+  "generated_utc": "2026-11-12T09:40:16+00:00",
+  "note": "只读；CodeView GUID+Age 是 PE/PDB 配对的可验证依据",
+  "versions": [
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版",
+      "exists": true,
+      "dlls": [
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\Cd3D.dll",
+          "size": 23040,
+          "sha256": "33a07f0bf3469adeebe6c25738b99428b59e2d3f725ca521884a62fa31973675",
+          "mtime_local": "2026-09-13T10:55:20",
+          "TimeDateStamp_utc": "2026-09-10T13:44:33+00:00",
+          "GUID": "17F318CE-E383-4689-AE48-61C072542F0D",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb",
+          "n_strings": 149,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\Cf3D.dll",
+          "size": 48128,
+          "sha256": "8d0c3953de6e70cdcd925dbec4bdd4f7dff0145d7b7567fba88773e8cc2242b5",
+          "mtime_local": "2026-09-13T10:55:21",
+          "TimeDateStamp_utc": "2026-09-10T13:44:35+00:00",
+          "GUID": "D5C3C9AF-587D-4426-812E-CD22C4230AAD",
+          "Age": 13,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb",
+          "n_strings": 152,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\Exca.dll",
+          "size": 14336,
+          "sha256": "0654e6c577a5c55ec1bbf1485f56e89f7df1944add6d7b033c920477043dfc19",
+          "mtime_local": "2026-09-13T10:55:22",
+          "TimeDateStamp_utc": "2026-09-10T13:44:35+00:00",
+          "GUID": "298010EB-A097-409A-B3B5-B199C3C6EEE5",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb",
+          "n_strings": 106,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\FGM.dll",
+          "size": 14336,
+          "sha256": "e0e014e03083765c7f47de3648ad917d634ac619fbf7acbe647727eccefa2283",
+          "mtime_local": "2026-09-13T10:55:23",
+          "TimeDateStamp_utc": "2026-09-10T13:44:36+00:00",
+          "GUID": "342E98AD-ACFE-49DC-A4D0-7217A0239E7E",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb",
+          "n_strings": 108,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\gpu_Cf3D.dll",
+          "size": 1842688,
+          "sha256": "0f0950358138ca15596a87c16d2d0bdaaeafcb1572c13c790beec456ad5d9aac",
+          "mtime_local": "2026-09-13T10:55:34",
+          "TimeDateStamp_utc": "2026-09-10T13:45:01+00:00",
+          "GUID": "02826A0B-BF8B-4F01-BF47-3EA51157FC9F",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb",
+          "n_strings": 8056,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\gpu_Exca.dll",
+          "size": 77824,
+          "sha256": "45a49617d51ca56680e82308219fee7aaeb97d5b81c07d2b3749360fe6c1dc10",
+          "mtime_local": "2026-09-13T10:55:34",
+          "TimeDateStamp_utc": "2026-09-10T13:45:03+00:00",
+          "GUID": "A72AE8D6-F4CF-44F8-9868-CEF09710AED8",
+          "Age": 8,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb",
+          "n_strings": 599,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\gpu_Mech.dll",
+          "size": 93696,
+          "sha256": "10c696327ba47683cb951989715598631052480b330e83c241a4a8fc4f574856",
+          "mtime_local": "2026-09-13T10:55:35",
+          "TimeDateStamp_utc": "2026-09-10T13:45:06+00:00",
+          "GUID": "DDE46602-6DE9-4055-9A60-209DA01F5F58",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb",
+          "n_strings": 636,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\gpu_SBoundary.dll",
+          "size": 235520,
+          "sha256": "c66e00464eaf4ba55748fc420a87c5ce95e1f7b0fa042a59c8c8d30b82e6753d",
+          "mtime_local": "2026-09-13T10:55:35",
+          "TimeDateStamp_utc": "2026-09-10T13:45:07+00:00",
+          "GUID": "2FD924A8-097B-41A2-A7CA-9B3FE5DC0388",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb",
+          "n_strings": 785,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\gpu_User_solver.dll",
+          "size": 2334720,
+          "sha256": "020a73d84af2efb857563d0476a941e03dd132744a507d1d73a6f78e819610eb",
+          "mtime_local": "2026-09-13T10:55:36",
+          "TimeDateStamp_utc": "2026-09-10T14:37:23+00:00",
+          "GUID": "88D48C7A-FEE8-4FD4-942F-94820B60E0C5",
+          "Age": 22,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb",
+          "n_strings": 7008,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\gpu_VBoundary.dll",
+          "size": 416768,
+          "sha256": "7329353e99b7038cadf09369424ffcb1e11edd6e539b03fd82811749ddfacd9c",
+          "mtime_local": "2026-09-13T10:55:37",
+          "TimeDateStamp_utc": "2026-09-10T13:46:06+00:00",
+          "GUID": "FA0DF178-75CD-449D-8B7C-3ABE255589A3",
+          "Age": 6,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb",
+          "n_strings": 1631,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\InSitu.dll",
+          "size": 15872,
+          "sha256": "5e5faab011bdcdfd2c445458ef67f30f890084f600d68f1183052f9459b504d0",
+          "mtime_local": "2026-09-13T10:55:28",
+          "TimeDateStamp_utc": "2026-09-10T13:44:39+00:00",
+          "GUID": "7663A11B-ECCB-49C7-B6F3-E84984CB08D1",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb",
+          "n_strings": 114,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\Mech.dll",
+          "size": 14336,
+          "sha256": "ee4e69c2017b9d339d1e4ca13c82240800e74c3d894c1c3ee80d31c43c8336c1",
+          "mtime_local": "2026-09-13T10:55:29",
+          "TimeDateStamp_utc": "2026-09-10T13:44:41+00:00",
+          "GUID": "ACDED8E0-3893-4EFF-A751-BBFAEDC90568",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb",
+          "n_strings": 106,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\SBoundary.dll",
+          "size": 10752,
+          "sha256": "7939f896a64a618ee8390ac059332f3699d7cb8faa99d2bb0e04b9ab0834c9ad",
+          "mtime_local": "2026-09-16T11:34:18",
+          "TimeDateStamp_utc": "2026-09-16T03:34:18+00:00",
+          "GUID": "896CB997-6522-4F4C-864F-7D3A8591C53B",
+          "Age": 1,
+          "PDB_path": "D:\\MultiFracS-User Developement-cpu\\dll_generate_template\\x64\\Release\\SBoundary.pdb",
+          "n_strings": 81,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-User Developement-cpu\\dll_generate_template\\x64\\Release\\SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\SKE.dll",
+          "size": 16384,
+          "sha256": "169ec772308d82c9b3a07647fd5925a7b21ab80ae5aadd4ed124676d91fe19fb",
+          "mtime_local": "2026-09-13T10:55:30",
+          "TimeDateStamp_utc": "2026-09-10T13:44:50+00:00",
+          "GUID": "7CC21334-E6A3-41C2-B240-76DA69DC91AC",
+          "Age": 10,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SKE.pdb",
+          "n_strings": 108,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SKE.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\User_solver.dll",
+          "size": 106496,
+          "sha256": "2f549979a724faf08921d366190b90ffc159b231f36865f45ff19ed85ba50fc6",
+          "mtime_local": "2026-09-13T10:55:31",
+          "TimeDateStamp_utc": "2026-09-10T14:37:00+00:00",
+          "GUID": "F2F1081E-F886-4810-B7B7-CA3A42F78BA8",
+          "Age": 22,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+          "n_strings": 410,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\VBoundary.dll",
+          "size": 14336,
+          "sha256": "68796d829e7d1e31e43ae49e8275984d74a1a953fd0a0466c2742ca261dd8177",
+          "mtime_local": "2026-09-13T10:55:32",
+          "TimeDateStamp_utc": "2026-09-10T13:44:57+00:00",
+          "GUID": "06303EDA-535F-4C0A-895F-11A6CA8C2D87",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb",
+          "n_strings": 107,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        }
+      ],
+      "build_files": [],
+      "n_build_files": 0
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18",
+      "exists": true,
+      "dlls": [
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\Boundary.dll",
+          "size": 17920,
+          "sha256": "d46a221cfc8f8d7e04cbf556ce25e59650a8fe47492b7cf9f66f346f2679ab69",
+          "mtime_local": "2026-08-23T00:27:36",
+          "TimeDateStamp_utc": "2026-08-22T16:27:36+00:00",
+          "GUID": "D7475EFB-1455-44BE-8FBF-3AB6DDE545FB",
+          "Age": 1,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Boundary.pdb",
+          "n_strings": 143,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Boundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\Ccjoint.dll",
+          "size": 14848,
+          "sha256": "aa3fe0a6d499a72e9cf4f15c8c4be323ab9518cf6a365dff89f9413bbc349630",
+          "mtime_local": "2026-08-22T10:33:37",
+          "TimeDateStamp_utc": "2026-08-22T02:33:37+00:00",
+          "GUID": "682995EC-73F5-43A5-8469-FA24A031882B",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ccjoint.pdb",
+          "n_strings": 110,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ccjoint.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\Cd3D.dll",
+          "size": 23040,
+          "sha256": "33a07f0bf3469adeebe6c25738b99428b59e2d3f725ca521884a62fa31973675",
+          "mtime_local": "2026-09-10T21:44:33",
+          "TimeDateStamp_utc": "2026-09-10T13:44:33+00:00",
+          "GUID": "17F318CE-E383-4689-AE48-61C072542F0D",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb",
+          "n_strings": 149,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\Ce3D.dll",
+          "size": 18432,
+          "sha256": "3e0a700455ef5baba5878b30539f90ccd71aca8234923181f29716ac8cfad0be",
+          "mtime_local": "2026-08-26T15:50:56",
+          "TimeDateStamp_utc": "2026-08-26T07:50:56+00:00",
+          "GUID": "23A682DE-36DE-49EC-86B3-F54D9F685CB0",
+          "Age": 1,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ce3D.pdb",
+          "n_strings": 114,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ce3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\Cf3D.dll",
+          "size": 48128,
+          "sha256": "8d0c3953de6e70cdcd925dbec4bdd4f7dff0145d7b7567fba88773e8cc2242b5",
+          "mtime_local": "2026-09-10T21:44:35",
+          "TimeDateStamp_utc": "2026-09-10T13:44:35+00:00",
+          "GUID": "D5C3C9AF-587D-4426-812E-CD22C4230AAD",
+          "Age": 13,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb",
+          "n_strings": 152,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\Cjoint.dll",
+          "size": 18432,
+          "sha256": "36714c184e40f5f7516d7b86ac7a14a61c4957f8397c9a3e876acf6b34ef4ca2",
+          "mtime_local": "2026-08-22T10:33:43",
+          "TimeDateStamp_utc": "2026-08-22T02:33:43+00:00",
+          "GUID": "3EACF132-9D76-44C4-BA95-84B05334A124",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint.pdb",
+          "n_strings": 137,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\Cjoint3D.dll",
+          "size": 16384,
+          "sha256": "af9603aff2e9aae49078b6b6fe3a7409342760ebd063672659c6c579304147f9",
+          "mtime_local": "2026-08-22T10:33:43",
+          "TimeDateStamp_utc": "2026-08-22T02:33:43+00:00",
+          "GUID": "404D2A63-DEC1-4F60-A3DE-8770A706EC13",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint3D.pdb",
+          "n_strings": 117,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\Exca.dll",
+          "size": 14336,
+          "sha256": "0654e6c577a5c55ec1bbf1485f56e89f7df1944add6d7b033c920477043dfc19",
+          "mtime_local": "2026-09-10T21:44:35",
+          "TimeDateStamp_utc": "2026-09-10T13:44:35+00:00",
+          "GUID": "298010EB-A097-409A-B3B5-B199C3C6EEE5",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb",
+          "n_strings": 106,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\FGM.dll",
+          "size": 14336,
+          "sha256": "e0e014e03083765c7f47de3648ad917d634ac619fbf7acbe647727eccefa2283",
+          "mtime_local": "2026-09-10T21:44:36",
+          "TimeDateStamp_utc": "2026-09-10T13:44:36+00:00",
+          "GUID": "342E98AD-ACFE-49DC-A4D0-7217A0239E7E",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb",
+          "n_strings": 108,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\gpu_Cd3D.dll",
+          "size": 729600,
+          "sha256": "7a9f22e607a3ea877a2d1a1a5b2ee80653de037b66855524152d85c6e58388c8",
+          "mtime_local": "2026-08-25T04:51:35",
+          "TimeDateStamp_utc": "2026-08-24T20:51:35+00:00",
+          "GUID": "39274E2D-F309-441C-96AC-D8C075C892EE",
+          "Age": 11,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cd3D.pdb",
+          "n_strings": 2976,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cd3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\gpu_Ce3D.dll",
+          "size": 210432,
+          "sha256": "9f3385a8723caa400e25f23526371b0e9ebca57b59e620f0e131069446d7b446",
+          "mtime_local": "2026-08-26T15:51:28",
+          "TimeDateStamp_utc": "2026-08-26T07:51:28+00:00",
+          "GUID": "2103E0F1-132C-4897-B8AA-5FB497666C0D",
+          "Age": 1,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Ce3D.pdb",
+          "n_strings": 962,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Ce3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\gpu_Cf3D.dll",
+          "size": 1842688,
+          "sha256": "0f0950358138ca15596a87c16d2d0bdaaeafcb1572c13c790beec456ad5d9aac",
+          "mtime_local": "2026-09-10T21:45:01",
+          "TimeDateStamp_utc": "2026-09-10T13:45:01+00:00",
+          "GUID": "02826A0B-BF8B-4F01-BF47-3EA51157FC9F",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb",
+          "n_strings": 8056,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\gpu_Cjoint3D.dll",
+          "size": 1075200,
+          "sha256": "067c879d5b589baa4b983d86d4c96055992515915294ad855c5dbe58e90ffe92",
+          "mtime_local": "2026-08-22T10:35:11",
+          "TimeDateStamp_utc": "2026-08-22T02:35:11+00:00",
+          "GUID": "4B4C12A6-861D-49B9-9E5A-AE5E7B3A501A",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cjoint3D.pdb",
+          "n_strings": 3283,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cjoint3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\gpu_Exca.dll",
+          "size": 77824,
+          "sha256": "45a49617d51ca56680e82308219fee7aaeb97d5b81c07d2b3749360fe6c1dc10",
+          "mtime_local": "2026-09-10T21:45:03",
+          "TimeDateStamp_utc": "2026-09-10T13:45:03+00:00",
+          "GUID": "A72AE8D6-F4CF-44F8-9868-CEF09710AED8",
+          "Age": 8,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb",
+          "n_strings": 599,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\gpu_Mech.dll",
+          "size": 93696,
+          "sha256": "10c696327ba47683cb951989715598631052480b330e83c241a4a8fc4f574856",
+          "mtime_local": "2026-09-10T21:45:06",
+          "TimeDateStamp_utc": "2026-09-10T13:45:06+00:00",
+          "GUID": "DDE46602-6DE9-4055-9A60-209DA01F5F58",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb",
+          "n_strings": 636,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\gpu_SBoundary.dll",
+          "size": 235520,
+          "sha256": "c66e00464eaf4ba55748fc420a87c5ce95e1f7b0fa042a59c8c8d30b82e6753d",
+          "mtime_local": "2026-09-10T21:45:07",
+          "TimeDateStamp_utc": "2026-09-10T13:45:07+00:00",
+          "GUID": "2FD924A8-097B-41A2-A7CA-9B3FE5DC0388",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb",
+          "n_strings": 785,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\gpu_User_solver.dll",
+          "size": 2653696,
+          "sha256": "872febf240e3e21005b8241384f25e8f5c640bd8f765f749dead8eb3e0e7c39b",
+          "mtime_local": "2026-09-18T20:25:15",
+          "TimeDateStamp_utc": "2026-09-18T12:25:15+00:00",
+          "GUID": "88D48C7A-FEE8-4FD4-942F-94820B60E0C5",
+          "Age": 38,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb",
+          "n_strings": 7690,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\gpu_VBoundary.dll",
+          "size": 429056,
+          "sha256": "e6ba450324ea154be6eb8b19b37892543afe20c5d902b4227048650e142db4dd",
+          "mtime_local": "2026-09-16T00:13:16",
+          "TimeDateStamp_utc": "2026-09-15T16:13:16+00:00",
+          "GUID": "FA0DF178-75CD-449D-8B7C-3ABE255589A3",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb",
+          "n_strings": 1619,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\InSitu.dll",
+          "size": 15872,
+          "sha256": "5e5faab011bdcdfd2c445458ef67f30f890084f600d68f1183052f9459b504d0",
+          "mtime_local": "2026-09-10T21:44:39",
+          "TimeDateStamp_utc": "2026-09-10T13:44:39+00:00",
+          "GUID": "7663A11B-ECCB-49C7-B6F3-E84984CB08D1",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb",
+          "n_strings": 114,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\Mech.dll",
+          "size": 14336,
+          "sha256": "ee4e69c2017b9d339d1e4ca13c82240800e74c3d894c1c3ee80d31c43c8336c1",
+          "mtime_local": "2026-09-10T21:44:41",
+          "TimeDateStamp_utc": "2026-09-10T13:44:41+00:00",
+          "GUID": "ACDED8E0-3893-4EFF-A751-BBFAEDC90568",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb",
+          "n_strings": 106,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\SBoundary.dll",
+          "size": 14336,
+          "sha256": "d702c2ac7a97935617d19a78f576017536c7959c0ac5fd4f17a2de2d5614b63c",
+          "mtime_local": "2026-09-10T21:44:45",
+          "TimeDateStamp_utc": "2026-09-10T13:44:45+00:00",
+          "GUID": "A648CC4E-9214-4AD4-908E-4C59F3D7CE38",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb",
+          "n_strings": 109,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\SKE.dll",
+          "size": 16384,
+          "sha256": "169ec772308d82c9b3a07647fd5925a7b21ab80ae5aadd4ed124676d91fe19fb",
+          "mtime_local": "2026-09-10T21:44:50",
+          "TimeDateStamp_utc": "2026-09-10T13:44:50+00:00",
+          "GUID": "7CC21334-E6A3-41C2-B240-76DA69DC91AC",
+          "Age": 10,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SKE.pdb",
+          "n_strings": 108,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SKE.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\User_solver.dll",
+          "size": 117248,
+          "sha256": "359386cca13cc981fc915bd6a9f42511bfd36a1be56171e099526f856dd9c9d1",
+          "mtime_local": "2026-09-18T20:24:52",
+          "TimeDateStamp_utc": "2026-09-18T12:24:52+00:00",
+          "GUID": "F2F1081E-F886-4810-B7B7-CA3A42F78BA8",
+          "Age": 35,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+          "n_strings": 439,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18\\VBoundary.dll",
+          "size": 14336,
+          "sha256": "68796d829e7d1e31e43ae49e8275984d74a1a953fd0a0466c2742ca261dd8177",
+          "mtime_local": "2026-09-10T21:44:57",
+          "TimeDateStamp_utc": "2026-09-10T13:44:57+00:00",
+          "GUID": "06303EDA-535F-4C0A-895F-11A6CA8C2D87",
+          "Age": 9,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb",
+          "n_strings": 107,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        }
+      ],
+      "build_files": [],
+      "n_build_files": 0
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM",
+      "exists": true,
+      "dlls": [
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\Cd3D.dll",
+          "size": 23040,
+          "sha256": "cdb79bd7548cc9d59d7ac814ce582cceec5e1a3297ba02f4099ab2c60b7bf581",
+          "mtime_local": "2026-10-02T15:51:06",
+          "TimeDateStamp_utc": "2026-10-01T04:53:49+00:00",
+          "GUID": "17F318CE-E383-4689-AE48-61C072542F0D",
+          "Age": 19,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb",
+          "n_strings": 149,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\Cf3D.dll",
+          "size": 48640,
+          "sha256": "a249c9a502136f4e347564e7780ae5f8256a9b886f36fa0412e1041b0b109d2e",
+          "mtime_local": "2026-10-02T15:51:07",
+          "TimeDateStamp_utc": "2026-09-30T16:37:43+00:00",
+          "GUID": "D5C3C9AF-587D-4426-812E-CD22C4230AAD",
+          "Age": 21,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb",
+          "n_strings": 155,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\Exca.dll",
+          "size": 14336,
+          "sha256": "d993875026bfc94e1dfe6a53444a5972f0c53fafe614b69e84adeb696dc3bc9f",
+          "mtime_local": "2026-10-02T15:51:07",
+          "TimeDateStamp_utc": "2026-09-29T20:48:57+00:00",
+          "GUID": "298010EB-A097-409A-B3B5-B199C3C6EEE5",
+          "Age": 12,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb",
+          "n_strings": 106,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\FGM.dll",
+          "size": 14336,
+          "sha256": "e54f1f662ba91a68bbb56be4e8ace20b7e16df5bea438ba2c1c6029a2225db90",
+          "mtime_local": "2026-10-02T15:51:07",
+          "TimeDateStamp_utc": "2026-09-29T20:49:00+00:00",
+          "GUID": "342E98AD-ACFE-49DC-A4D0-7217A0239E7E",
+          "Age": 12,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb",
+          "n_strings": 108,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\gpu_Cf3D.dll",
+          "size": 1904640,
+          "sha256": "b8ad29d639e3c16ceb53aa64b2e62c0ae7e3489ac9ebae31216fc60579732e8e",
+          "mtime_local": "2026-10-02T15:51:16",
+          "TimeDateStamp_utc": "2026-09-30T17:51:13+00:00",
+          "GUID": "02826A0B-BF8B-4F01-BF47-3EA51157FC9F",
+          "Age": 28,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb",
+          "n_strings": 7925,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\gpu_Exca.dll",
+          "size": 77824,
+          "sha256": "b53ea8212f36c660b7f1df0b56a596228b4fe531b3c9cec77123e4fec21fd41a",
+          "mtime_local": "2026-10-02T15:51:17",
+          "TimeDateStamp_utc": "2026-09-29T20:50:19+00:00",
+          "GUID": "A72AE8D6-F4CF-44F8-9868-CEF09710AED8",
+          "Age": 11,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb",
+          "n_strings": 599,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\gpu_Mech.dll",
+          "size": 94208,
+          "sha256": "a1b600ca76d4480fffbaa528f42e079926a6d134746b7c94793d01df3748fd07",
+          "mtime_local": "2026-10-02T15:51:18",
+          "TimeDateStamp_utc": "2026-09-29T20:50:47+00:00",
+          "GUID": "DDE46602-6DE9-4055-9A60-209DA01F5F58",
+          "Age": 13,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb",
+          "n_strings": 629,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\gpu_SBoundary.dll",
+          "size": 238080,
+          "sha256": "8cbd307596a16260fef63c0214739a54394043465e47fb94995a3a214db214ca",
+          "mtime_local": "2026-10-02T15:51:18",
+          "TimeDateStamp_utc": "2026-09-30T16:38:33+00:00",
+          "GUID": "2FD924A8-097B-41A2-A7CA-9B3FE5DC0388",
+          "Age": 15,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb",
+          "n_strings": 780,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\gpu_User_solver.dll",
+          "size": 2898432,
+          "sha256": "3538cf27b61c3fddd3ebc01707d0090c3e29984370e0a055512fae6ecfee9d44",
+          "mtime_local": "2026-10-02T15:51:20",
+          "TimeDateStamp_utc": "2026-10-02T03:20:28+00:00",
+          "GUID": "F11F1978-3F67-4862-B7C2-0D4626450C70",
+          "Age": 74,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb",
+          "n_strings": 8787,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\gpu_VBoundary.dll",
+          "size": 428032,
+          "sha256": "a22f2ab933ce29a5b0edc68cd0403df7c7250806c8b15f573bdff5aa90a66b2a",
+          "mtime_local": "2026-10-02T15:51:21",
+          "TimeDateStamp_utc": "2026-09-29T20:51:59+00:00",
+          "GUID": "FA0DF178-75CD-449D-8B7C-3ABE255589A3",
+          "Age": 14,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb",
+          "n_strings": 1599,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\InSitu.dll",
+          "size": 14336,
+          "sha256": "f737e98a91c288e2c98971d11038c4b2ce4be9e8a8d3e3f6998f203f3da285a0",
+          "mtime_local": "2026-10-02T15:51:12",
+          "TimeDateStamp_utc": "2026-09-29T20:49:02+00:00",
+          "GUID": "7663A11B-ECCB-49C7-B6F3-E84984CB08D1",
+          "Age": 13,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb",
+          "n_strings": 107,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\Mech.dll",
+          "size": 14336,
+          "sha256": "86225e890f38af02429bed0a969fd573b528e9092338903501dc172fb54ed069",
+          "mtime_local": "2026-10-02T15:51:13",
+          "TimeDateStamp_utc": "2026-09-29T20:49:08+00:00",
+          "GUID": "ACDED8E0-3893-4EFF-A751-BBFAEDC90568",
+          "Age": 12,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb",
+          "n_strings": 106,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\SBoundary.dll",
+          "size": 14336,
+          "sha256": "27e376edb7985d3704c75d36f19f4863ed497c603d688f5605a0ce0e72cebc5e",
+          "mtime_local": "2026-10-02T15:51:13",
+          "TimeDateStamp_utc": "2026-09-29T20:49:10+00:00",
+          "GUID": "A648CC4E-9214-4AD4-908E-4C59F3D7CE38",
+          "Age": 12,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb",
+          "n_strings": 109,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\User_solver.dll",
+          "size": 143872,
+          "sha256": "5050110ff65d68a6886a7b13e165e9c48221227cb7946572450a1158904cf5b7",
+          "mtime_local": "2026-10-02T15:51:14",
+          "TimeDateStamp_utc": "2026-10-02T03:19:19+00:00",
+          "GUID": "CCBFF9EE-D754-4F39-93B5-25D3DF7CACF4",
+          "Age": 39,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+          "n_strings": 508,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM\\VBoundary.dll",
+          "size": 14336,
+          "sha256": "ce0938815780a314071318bf5361878bae567a742fb95e12ae3114317244e4b0",
+          "mtime_local": "2026-10-02T15:51:14",
+          "TimeDateStamp_utc": "2026-09-29T20:49:14+00:00",
+          "GUID": "06303EDA-535F-4C0A-895F-11A6CA8C2D87",
+          "Age": 14,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb",
+          "n_strings": 106,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        }
+      ],
+      "build_files": [],
+      "n_build_files": 0
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13",
+      "exists": true,
+      "dlls": [
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\Boundary.dll",
+          "size": 17920,
+          "sha256": "d46a221cfc8f8d7e04cbf556ce25e59650a8fe47492b7cf9f66f346f2679ab69",
+          "mtime_local": "2026-08-23T00:27:36",
+          "TimeDateStamp_utc": "2026-08-22T16:27:36+00:00",
+          "GUID": "D7475EFB-1455-44BE-8FBF-3AB6DDE545FB",
+          "Age": 1,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Boundary.pdb",
+          "n_strings": 143,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Boundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\Ccjoint.dll",
+          "size": 14848,
+          "sha256": "aa3fe0a6d499a72e9cf4f15c8c4be323ab9518cf6a365dff89f9413bbc349630",
+          "mtime_local": "2026-08-22T10:33:37",
+          "TimeDateStamp_utc": "2026-08-22T02:33:37+00:00",
+          "GUID": "682995EC-73F5-43A5-8469-FA24A031882B",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ccjoint.pdb",
+          "n_strings": 110,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ccjoint.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\Cd3D.dll",
+          "size": 23552,
+          "sha256": "5250e24d54c9df60178a8182036b35dbbe58c37f69a0ac82f7d3d026512f9cad",
+          "mtime_local": "2026-10-03T00:46:24",
+          "TimeDateStamp_utc": "2026-10-02T16:46:24+00:00",
+          "GUID": "17F318CE-E383-4689-AE48-61C072542F0D",
+          "Age": 20,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb",
+          "n_strings": 161,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\Ce3D.dll",
+          "size": 18432,
+          "sha256": "3e0a700455ef5baba5878b30539f90ccd71aca8234923181f29716ac8cfad0be",
+          "mtime_local": "2026-08-26T15:50:56",
+          "TimeDateStamp_utc": "2026-08-26T07:50:56+00:00",
+          "GUID": "23A682DE-36DE-49EC-86B3-F54D9F685CB0",
+          "Age": 1,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ce3D.pdb",
+          "n_strings": 114,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ce3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\Cf3D.dll",
+          "size": 49152,
+          "sha256": "1d191a4f368efa092bb35b2a615eba318740a23a9bac6e8a6a444752a11b6d14",
+          "mtime_local": "2026-10-13T16:23:06",
+          "TimeDateStamp_utc": "2026-10-13T08:23:06+00:00",
+          "GUID": "D5C3C9AF-587D-4426-812E-CD22C4230AAD",
+          "Age": 23,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb",
+          "n_strings": 163,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\Cjoint.dll",
+          "size": 18432,
+          "sha256": "36714c184e40f5f7516d7b86ac7a14a61c4957f8397c9a3e876acf6b34ef4ca2",
+          "mtime_local": "2026-08-22T10:33:43",
+          "TimeDateStamp_utc": "2026-08-22T02:33:43+00:00",
+          "GUID": "3EACF132-9D76-44C4-BA95-84B05334A124",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint.pdb",
+          "n_strings": 137,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\Cjoint3D.dll",
+          "size": 16384,
+          "sha256": "af9603aff2e9aae49078b6b6fe3a7409342760ebd063672659c6c579304147f9",
+          "mtime_local": "2026-08-22T10:33:43",
+          "TimeDateStamp_utc": "2026-08-22T02:33:43+00:00",
+          "GUID": "404D2A63-DEC1-4F60-A3DE-8770A706EC13",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint3D.pdb",
+          "n_strings": 117,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\Exca.dll",
+          "size": 14848,
+          "sha256": "af31d32ab5a41308873ea0f66861d3b7e9d3f0dfa1a39e28e6f43c69de8b6ef8",
+          "mtime_local": "2026-10-03T00:46:32",
+          "TimeDateStamp_utc": "2026-10-02T16:46:32+00:00",
+          "GUID": "298010EB-A097-409A-B3B5-B199C3C6EEE5",
+          "Age": 13,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb",
+          "n_strings": 123,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\FGM.dll",
+          "size": 14848,
+          "sha256": "096b7ecf9f334059a8d41e98225f0a12ed8dc16e18ca62374b17a2acab51967f",
+          "mtime_local": "2026-10-03T00:46:33",
+          "TimeDateStamp_utc": "2026-10-02T16:46:33+00:00",
+          "GUID": "342E98AD-ACFE-49DC-A4D0-7217A0239E7E",
+          "Age": 13,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb",
+          "n_strings": 125,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\gpu_Cd3D.dll",
+          "size": 729600,
+          "sha256": "7a9f22e607a3ea877a2d1a1a5b2ee80653de037b66855524152d85c6e58388c8",
+          "mtime_local": "2026-08-25T04:51:35",
+          "TimeDateStamp_utc": "2026-08-24T20:51:35+00:00",
+          "GUID": "39274E2D-F309-441C-96AC-D8C075C892EE",
+          "Age": 11,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cd3D.pdb",
+          "n_strings": 2976,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cd3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\gpu_Ce3D.dll",
+          "size": 210432,
+          "sha256": "9f3385a8723caa400e25f23526371b0e9ebca57b59e620f0e131069446d7b446",
+          "mtime_local": "2026-08-26T15:51:28",
+          "TimeDateStamp_utc": "2026-08-26T07:51:28+00:00",
+          "GUID": "2103E0F1-132C-4897-B8AA-5FB497666C0D",
+          "Age": 1,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Ce3D.pdb",
+          "n_strings": 962,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Ce3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\gpu_Cf3D.dll",
+          "size": 2469376,
+          "sha256": "e2e43a4299f826443702128c42ef6c9c680fc1a72d202d4888b8349db5766759",
+          "mtime_local": "2026-10-13T16:24:26",
+          "TimeDateStamp_utc": "2026-10-13T08:24:26+00:00",
+          "GUID": "02826A0B-BF8B-4F01-BF47-3EA51157FC9F",
+          "Age": 30,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb",
+          "n_strings": 9964,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\gpu_Cjoint3D.dll",
+          "size": 1075200,
+          "sha256": "067c879d5b589baa4b983d86d4c96055992515915294ad855c5dbe58e90ffe92",
+          "mtime_local": "2026-08-22T10:35:11",
+          "TimeDateStamp_utc": "2026-08-22T02:35:11+00:00",
+          "GUID": "4B4C12A6-861D-49B9-9E5A-AE5E7B3A501A",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cjoint3D.pdb",
+          "n_strings": 3283,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cjoint3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\gpu_Exca.dll",
+          "size": 78336,
+          "sha256": "88bea94009a5533e78d37886d347b7a26aee9eaae9bf7ad5ccbe605826caddbd",
+          "mtime_local": "2026-10-03T00:47:51",
+          "TimeDateStamp_utc": "2026-10-02T16:47:51+00:00",
+          "GUID": "A72AE8D6-F4CF-44F8-9868-CEF09710AED8",
+          "Age": 12,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb",
+          "n_strings": 609,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\gpu_Mech.dll",
+          "size": 94720,
+          "sha256": "15baa8963b072401599351a408632442ec3465a96a4a84c3eb938af5031b63e3",
+          "mtime_local": "2026-10-03T00:48:12",
+          "TimeDateStamp_utc": "2026-10-02T16:48:12+00:00",
+          "GUID": "DDE46602-6DE9-4055-9A60-209DA01F5F58",
+          "Age": 14,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb",
+          "n_strings": 643,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\gpu_SBoundary.dll",
+          "size": 239104,
+          "sha256": "521f8f63d4be447f33ea5acbdae60d062e501b0b3fc67f160a71b1f92d053c4c",
+          "mtime_local": "2026-10-03T00:48:23",
+          "TimeDateStamp_utc": "2026-10-02T16:48:23+00:00",
+          "GUID": "2FD924A8-097B-41A2-A7CA-9B3FE5DC0388",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb",
+          "n_strings": 790,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\gpu_User_solver.dll",
+          "size": 3091456,
+          "sha256": "f553ceab70593ba196eadd6caf7cd056723eac0af5027aa9c1b59278d33982fc",
+          "mtime_local": "2026-10-13T14:57:07",
+          "TimeDateStamp_utc": "2026-10-13T06:57:07+00:00",
+          "GUID": "B0F13CA3-3CD9-44B5-B37C-66D40FA8D41F",
+          "Age": 26,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb",
+          "n_strings": 12703,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\gpu_VBoundary.dll",
+          "size": 428544,
+          "sha256": "cb76ac75edd762379cde9251604ba2f9c1ff909c640629dca9dff6b13d78c67f",
+          "mtime_local": "2026-10-03T00:49:12",
+          "TimeDateStamp_utc": "2026-10-02T16:49:12+00:00",
+          "GUID": "FA0DF178-75CD-449D-8B7C-3ABE255589A3",
+          "Age": 15,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb",
+          "n_strings": 1609,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\InSitu.dll",
+          "size": 14848,
+          "sha256": "290a520e430761b48783824f6ba8fb1b010285178e92b812cfb2bde1d90a2c52",
+          "mtime_local": "2026-10-03T00:46:34",
+          "TimeDateStamp_utc": "2026-10-02T16:46:34+00:00",
+          "GUID": "7663A11B-ECCB-49C7-B6F3-E84984CB08D1",
+          "Age": 14,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb",
+          "n_strings": 124,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\Mech.dll",
+          "size": 14848,
+          "sha256": "04f33ce817368b7bbe4d71e0cfeda7db35bfd3cd8bc869e34f39703efa2da1ed",
+          "mtime_local": "2026-10-03T00:46:38",
+          "TimeDateStamp_utc": "2026-10-02T16:46:38+00:00",
+          "GUID": "ACDED8E0-3893-4EFF-A751-BBFAEDC90568",
+          "Age": 13,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb",
+          "n_strings": 123,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\SBoundary.dll",
+          "size": 15360,
+          "sha256": "891862dd9713ce2b3d67499ddb535b58ce86d594f191d990db5fbfcfcf93f695",
+          "mtime_local": "2026-10-03T00:46:39",
+          "TimeDateStamp_utc": "2026-10-02T16:46:39+00:00",
+          "GUID": "A648CC4E-9214-4AD4-908E-4C59F3D7CE38",
+          "Age": 13,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb",
+          "n_strings": 124,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\User_solver.dll",
+          "size": 152064,
+          "sha256": "4a7f1402caee44227a6aa955f2c5ef234ebd89eed1772042153e15760eba583e",
+          "mtime_local": "2026-10-13T14:56:17",
+          "TimeDateStamp_utc": "2026-10-13T06:56:17+00:00",
+          "GUID": "DBAA9618-4BDB-43DD-8335-21BF91EF3F84",
+          "Age": 6,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+          "n_strings": 537,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13\\VBoundary.dll",
+          "size": 14848,
+          "sha256": "df8d3fcf3e9979f1010ac937fdadeafba586a586ff83b3387e42a1b09898b447",
+          "mtime_local": "2026-10-03T00:46:50",
+          "TimeDateStamp_utc": "2026-10-02T16:46:50+00:00",
+          "GUID": "06303EDA-535F-4C0A-895F-11A6CA8C2D87",
+          "Age": 15,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb",
+          "n_strings": 119,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        }
+      ],
+      "build_files": [],
+      "n_build_files": 0
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22",
+      "exists": true,
+      "dlls": [
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\Boundary.dll",
+          "size": 17920,
+          "sha256": "d46a221cfc8f8d7e04cbf556ce25e59650a8fe47492b7cf9f66f346f2679ab69",
+          "mtime_local": "2026-10-22T15:47:15",
+          "TimeDateStamp_utc": "2026-08-22T16:27:36+00:00",
+          "GUID": "D7475EFB-1455-44BE-8FBF-3AB6DDE545FB",
+          "Age": 1,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Boundary.pdb",
+          "n_strings": 143,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Boundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\Ccjoint.dll",
+          "size": 14848,
+          "sha256": "aa3fe0a6d499a72e9cf4f15c8c4be323ab9518cf6a365dff89f9413bbc349630",
+          "mtime_local": "2026-10-22T15:47:16",
+          "TimeDateStamp_utc": "2026-08-22T02:33:37+00:00",
+          "GUID": "682995EC-73F5-43A5-8469-FA24A031882B",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ccjoint.pdb",
+          "n_strings": 110,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ccjoint.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\Cd3D.dll",
+          "size": 23040,
+          "sha256": "da85a14f02e31dd3f8eb2964701b68a7b5562b40758d34ded888b5c5ea73acd6",
+          "mtime_local": "2026-10-22T15:47:16",
+          "TimeDateStamp_utc": "2026-10-21T17:41:39+00:00",
+          "GUID": "17F318CE-E383-4689-AE48-61C072542F0D",
+          "Age": 24,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb",
+          "n_strings": 158,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\Ce3D.dll",
+          "size": 18432,
+          "sha256": "3e0a700455ef5baba5878b30539f90ccd71aca8234923181f29716ac8cfad0be",
+          "mtime_local": "2026-10-22T15:47:17",
+          "TimeDateStamp_utc": "2026-08-26T07:50:56+00:00",
+          "GUID": "23A682DE-36DE-49EC-86B3-F54D9F685CB0",
+          "Age": 1,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ce3D.pdb",
+          "n_strings": 114,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Ce3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\Cf3D.dll",
+          "size": 51712,
+          "sha256": "15ad92aa4c7c804a062100933997dc4feda117ced61ba8ddf52bf366f6d6c36a",
+          "mtime_local": "2026-10-22T15:47:17",
+          "TimeDateStamp_utc": "2026-10-21T17:41:42+00:00",
+          "GUID": "D5C3C9AF-587D-4426-812E-CD22C4230AAD",
+          "Age": 27,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb",
+          "n_strings": 164,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\Cjoint.dll",
+          "size": 18432,
+          "sha256": "36714c184e40f5f7516d7b86ac7a14a61c4957f8397c9a3e876acf6b34ef4ca2",
+          "mtime_local": "2026-10-22T15:47:18",
+          "TimeDateStamp_utc": "2026-08-22T02:33:43+00:00",
+          "GUID": "3EACF132-9D76-44C4-BA95-84B05334A124",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint.pdb",
+          "n_strings": 137,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\Cjoint3D.dll",
+          "size": 16384,
+          "sha256": "af9603aff2e9aae49078b6b6fe3a7409342760ebd063672659c6c579304147f9",
+          "mtime_local": "2026-10-22T15:47:19",
+          "TimeDateStamp_utc": "2026-08-22T02:33:43+00:00",
+          "GUID": "404D2A63-DEC1-4F60-A3DE-8770A706EC13",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint3D.pdb",
+          "n_strings": 117,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cjoint3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\Exca.dll",
+          "size": 14848,
+          "sha256": "d0a6e67aad8ff0309a6dd6d73b3084d802c818255aefae676fc02cb211610c39",
+          "mtime_local": "2026-10-22T15:47:19",
+          "TimeDateStamp_utc": "2026-10-14T20:30:52+00:00",
+          "GUID": "298010EB-A097-409A-B3B5-B199C3C6EEE5",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb",
+          "n_strings": 123,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\FGM.dll",
+          "size": 14848,
+          "sha256": "93d1e6c88d30c65441d8642cff4d6bf2b18175af52b105d924f55bca79a8eb72",
+          "mtime_local": "2026-10-22T15:47:20",
+          "TimeDateStamp_utc": "2026-10-14T20:30:54+00:00",
+          "GUID": "342E98AD-ACFE-49DC-A4D0-7217A0239E7E",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb",
+          "n_strings": 125,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\gpu_Cd3D.dll",
+          "size": 729600,
+          "sha256": "7a9f22e607a3ea877a2d1a1a5b2ee80653de037b66855524152d85c6e58388c8",
+          "mtime_local": "2026-10-22T15:47:27",
+          "TimeDateStamp_utc": "2026-08-24T20:51:35+00:00",
+          "GUID": "39274E2D-F309-441C-96AC-D8C075C892EE",
+          "Age": 11,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cd3D.pdb",
+          "n_strings": 2976,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cd3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\gpu_Ce3D.dll",
+          "size": 210432,
+          "sha256": "9f3385a8723caa400e25f23526371b0e9ebca57b59e620f0e131069446d7b446",
+          "mtime_local": "2026-10-22T15:47:28",
+          "TimeDateStamp_utc": "2026-08-26T07:51:28+00:00",
+          "GUID": "2103E0F1-132C-4897-B8AA-5FB497666C0D",
+          "Age": 1,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Ce3D.pdb",
+          "n_strings": 962,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Ce3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\gpu_Cf3D.dll",
+          "size": 2497536,
+          "sha256": "94309fb642ca2dc9597bb96cbe6ffdaa4b9f2676c8c4c88a5f5f45f5bd964e51",
+          "mtime_local": "2026-10-22T15:47:29",
+          "TimeDateStamp_utc": "2026-10-21T17:43:23+00:00",
+          "GUID": "02826A0B-BF8B-4F01-BF47-3EA51157FC9F",
+          "Age": 34,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb",
+          "n_strings": 8080,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\gpu_Cjoint3D.dll",
+          "size": 1075200,
+          "sha256": "067c879d5b589baa4b983d86d4c96055992515915294ad855c5dbe58e90ffe92",
+          "mtime_local": "2026-10-22T15:47:30",
+          "TimeDateStamp_utc": "2026-08-22T02:35:11+00:00",
+          "GUID": "4B4C12A6-861D-49B9-9E5A-AE5E7B3A501A",
+          "Age": 2,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cjoint3D.pdb",
+          "n_strings": 3283,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cjoint3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\gpu_Exca.dll",
+          "size": 73216,
+          "sha256": "d5ce3c42ab02b04eb4e63e6913720873a65f85d6fdcc2bcd4d7b49a6aa5a5a75",
+          "mtime_local": "2026-10-22T15:47:30",
+          "TimeDateStamp_utc": "2026-10-21T17:43:34+00:00",
+          "GUID": "A72AE8D6-F4CF-44F8-9868-CEF09710AED8",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb",
+          "n_strings": 603,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\gpu_Mech.dll",
+          "size": 94720,
+          "sha256": "186e9be5843b0e30812ca732eeb4dc1f431357d78de1d935173f3b0ab79c9299",
+          "mtime_local": "2026-10-22T15:47:30",
+          "TimeDateStamp_utc": "2026-10-14T20:33:11+00:00",
+          "GUID": "DDE46602-6DE9-4055-9A60-209DA01F5F58",
+          "Age": 17,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb",
+          "n_strings": 643,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\gpu_SBoundary.dll",
+          "size": 228864,
+          "sha256": "117b6341ca0d8b39d4a8a8e2285e388d61c65653c23bbf589baf7f0b3263e720",
+          "mtime_local": "2026-10-22T15:47:31",
+          "TimeDateStamp_utc": "2026-10-21T17:43:54+00:00",
+          "GUID": "2FD924A8-097B-41A2-A7CA-9B3FE5DC0388",
+          "Age": 20,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb",
+          "n_strings": 886,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\gpu_User_solver.dll",
+          "size": 3039744,
+          "sha256": "b0041e5141e72230dd097801d1f02d8b07904123db1478ec9253a902bdd550dc",
+          "mtime_local": "2026-10-22T15:47:32",
+          "TimeDateStamp_utc": "2026-10-21T17:44:53+00:00",
+          "GUID": "B0F13CA3-3CD9-44B5-B37C-66D40FA8D41F",
+          "Age": 32,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb",
+          "n_strings": 10487,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\gpu_VBoundary.dll",
+          "size": 422400,
+          "sha256": "f8cf127ed6b5a775e98cf6ee48ae7245dfdfa8287d43ac042b54410c5a559c3c",
+          "mtime_local": "2026-10-22T15:47:33",
+          "TimeDateStamp_utc": "2026-10-21T17:45:13+00:00",
+          "GUID": "FA0DF178-75CD-449D-8B7C-3ABE255589A3",
+          "Age": 19,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb",
+          "n_strings": 1569,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\InSitu.dll",
+          "size": 14848,
+          "sha256": "b68df5684ad81ff8ad9bc5aa7ff0ca2c55403282af7d5a83f0f552663be2621c",
+          "mtime_local": "2026-10-22T15:47:24",
+          "TimeDateStamp_utc": "2026-10-14T20:30:57+00:00",
+          "GUID": "7663A11B-ECCB-49C7-B6F3-E84984CB08D1",
+          "Age": 17,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb",
+          "n_strings": 124,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\Mech.dll",
+          "size": 14848,
+          "sha256": "82ad67cb9df715209488d8e9434f69e69f8e70a06db5169db02b9e6c719dcd09",
+          "mtime_local": "2026-10-22T15:47:25",
+          "TimeDateStamp_utc": "2026-10-14T20:31:02+00:00",
+          "GUID": "ACDED8E0-3893-4EFF-A751-BBFAEDC90568",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb",
+          "n_strings": 123,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\SBoundary.dll",
+          "size": 15360,
+          "sha256": "196ef405a9eeff1050e1fc1712ee71958d4b38d8670a141faacb0ca1f4e57aa7",
+          "mtime_local": "2026-10-22T15:47:25",
+          "TimeDateStamp_utc": "2026-10-14T20:31:05+00:00",
+          "GUID": "A648CC4E-9214-4AD4-908E-4C59F3D7CE38",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb",
+          "n_strings": 124,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\User_solver.dll",
+          "size": 123904,
+          "sha256": "5869dc6262f85cbfe6eb7722ceeec6ea7768efd353f2296ecdbd2c5047d1126c",
+          "mtime_local": "2026-10-22T15:47:26",
+          "TimeDateStamp_utc": "2026-10-21T17:41:54+00:00",
+          "GUID": "DBAA9618-4BDB-43DD-8335-21BF91EF3F84",
+          "Age": 12,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+          "n_strings": 471,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22\\VBoundary.dll",
+          "size": 14848,
+          "sha256": "20d13d80d65ab4b3bf3ff0a377fb6ffd732bf389f190e8fde26e177e2ded6dd3",
+          "mtime_local": "2026-10-22T15:47:27",
+          "TimeDateStamp_utc": "2026-10-14T20:31:19+00:00",
+          "GUID": "06303EDA-535F-4C0A-895F-11A6CA8C2D87",
+          "Age": 18,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb",
+          "n_strings": 119,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        }
+      ],
+      "build_files": [],
+      "n_build_files": 0
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM",
+      "exists": true,
+      "dlls": [
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\Cd3D.dll",
+          "size": 23040,
+          "sha256": "da85a14f02e31dd3f8eb2964701b68a7b5562b40758d34ded888b5c5ea73acd6",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-21T17:41:39+00:00",
+          "GUID": "17F318CE-E383-4689-AE48-61C072542F0D",
+          "Age": 24,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb",
+          "n_strings": 158,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\Cf3D.dll",
+          "size": 51712,
+          "sha256": "15ad92aa4c7c804a062100933997dc4feda117ced61ba8ddf52bf366f6d6c36a",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-21T17:41:42+00:00",
+          "GUID": "D5C3C9AF-587D-4426-812E-CD22C4230AAD",
+          "Age": 27,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb",
+          "n_strings": 164,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\Exca.dll",
+          "size": 14848,
+          "sha256": "d0a6e67aad8ff0309a6dd6d73b3084d802c818255aefae676fc02cb211610c39",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-14T20:30:52+00:00",
+          "GUID": "298010EB-A097-409A-B3B5-B199C3C6EEE5",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb",
+          "n_strings": 123,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\FGM.dll",
+          "size": 14848,
+          "sha256": "93d1e6c88d30c65441d8642cff4d6bf2b18175af52b105d924f55bca79a8eb72",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-14T20:30:54+00:00",
+          "GUID": "342E98AD-ACFE-49DC-A4D0-7217A0239E7E",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb",
+          "n_strings": 125,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\gpu_Cf3D.dll",
+          "size": 2497536,
+          "sha256": "94309fb642ca2dc9597bb96cbe6ffdaa4b9f2676c8c4c88a5f5f45f5bd964e51",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-21T17:43:23+00:00",
+          "GUID": "02826A0B-BF8B-4F01-BF47-3EA51157FC9F",
+          "Age": 34,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb",
+          "n_strings": 8080,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\gpu_Exca.dll",
+          "size": 73216,
+          "sha256": "d5ce3c42ab02b04eb4e63e6913720873a65f85d6fdcc2bcd4d7b49a6aa5a5a75",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-21T17:43:34+00:00",
+          "GUID": "A72AE8D6-F4CF-44F8-9868-CEF09710AED8",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb",
+          "n_strings": 603,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\gpu_Mech.dll",
+          "size": 94720,
+          "sha256": "186e9be5843b0e30812ca732eeb4dc1f431357d78de1d935173f3b0ab79c9299",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-14T20:33:11+00:00",
+          "GUID": "DDE46602-6DE9-4055-9A60-209DA01F5F58",
+          "Age": 17,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb",
+          "n_strings": 643,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\gpu_SBoundary.dll",
+          "size": 228864,
+          "sha256": "117b6341ca0d8b39d4a8a8e2285e388d61c65653c23bbf589baf7f0b3263e720",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-21T17:43:54+00:00",
+          "GUID": "2FD924A8-097B-41A2-A7CA-9B3FE5DC0388",
+          "Age": 20,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb",
+          "n_strings": 886,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\gpu_User_solver.dll",
+          "size": 2712064,
+          "sha256": "53fd079cd52ba858fa75b3a79bcdd442d54dd8004b693091a2818a469ceb6254",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-29T15:46:34+00:00",
+          "GUID": "B0F13CA3-3CD9-44B5-B37C-66D40FA8D41F",
+          "Age": 33,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb",
+          "n_strings": 8048,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\gpu_VBoundary.dll",
+          "size": 422400,
+          "sha256": "f8cf127ed6b5a775e98cf6ee48ae7245dfdfa8287d43ac042b54410c5a559c3c",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-21T17:45:13+00:00",
+          "GUID": "FA0DF178-75CD-449D-8B7C-3ABE255589A3",
+          "Age": 19,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb",
+          "n_strings": 1569,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\InSitu.dll",
+          "size": 14848,
+          "sha256": "b68df5684ad81ff8ad9bc5aa7ff0ca2c55403282af7d5a83f0f552663be2621c",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-14T20:30:57+00:00",
+          "GUID": "7663A11B-ECCB-49C7-B6F3-E84984CB08D1",
+          "Age": 17,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb",
+          "n_strings": 124,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\Mech.dll",
+          "size": 14848,
+          "sha256": "82ad67cb9df715209488d8e9434f69e69f8e70a06db5169db02b9e6c719dcd09",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-14T20:31:02+00:00",
+          "GUID": "ACDED8E0-3893-4EFF-A751-BBFAEDC90568",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb",
+          "n_strings": 123,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\SBoundary.dll",
+          "size": 15360,
+          "sha256": "196ef405a9eeff1050e1fc1712ee71958d4b38d8670a141faacb0ca1f4e57aa7",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-14T20:31:05+00:00",
+          "GUID": "A648CC4E-9214-4AD4-908E-4C59F3D7CE38",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb",
+          "n_strings": 124,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\User_solver.dll",
+          "size": 116736,
+          "sha256": "468d6669d7b38717be06955e7841ad8857202b33f6c5bfd5b5468ed8b3858f2d",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-29T15:45:21+00:00",
+          "GUID": "DBAA9618-4BDB-43DD-8335-21BF91EF3F84",
+          "Age": 13,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+          "n_strings": 457,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM\\VBoundary.dll",
+          "size": 14848,
+          "sha256": "20d13d80d65ab4b3bf3ff0a377fb6ffd732bf389f190e8fde26e177e2ded6dd3",
+          "mtime_local": "2026-10-30T00:43:38",
+          "TimeDateStamp_utc": "2026-10-14T20:31:19+00:00",
+          "GUID": "06303EDA-535F-4C0A-895F-11A6CA8C2D87",
+          "Age": 18,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb",
+          "n_strings": 119,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        }
+      ],
+      "build_files": [],
+      "n_build_files": 0
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版",
+      "exists": true,
+      "dlls": [
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\Cd3D.dll",
+          "size": 23040,
+          "sha256": "da85a14f02e31dd3f8eb2964701b68a7b5562b40758d34ded888b5c5ea73acd6",
+          "mtime_local": "2026-10-22T01:41:38",
+          "TimeDateStamp_utc": "2026-10-21T17:41:39+00:00",
+          "GUID": "17F318CE-E383-4689-AE48-61C072542F0D",
+          "Age": 24,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb",
+          "n_strings": 158,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cd3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\Cf3D.dll",
+          "size": 51712,
+          "sha256": "15ad92aa4c7c804a062100933997dc4feda117ced61ba8ddf52bf366f6d6c36a",
+          "mtime_local": "2026-10-22T01:41:42",
+          "TimeDateStamp_utc": "2026-10-21T17:41:42+00:00",
+          "GUID": "D5C3C9AF-587D-4426-812E-CD22C4230AAD",
+          "Age": 27,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb",
+          "n_strings": 164,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\Exca.dll",
+          "size": 14848,
+          "sha256": "d0a6e67aad8ff0309a6dd6d73b3084d802c818255aefae676fc02cb211610c39",
+          "mtime_local": "2026-10-15T04:30:52",
+          "TimeDateStamp_utc": "2026-10-14T20:30:52+00:00",
+          "GUID": "298010EB-A097-409A-B3B5-B199C3C6EEE5",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb",
+          "n_strings": 123,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\FGM.dll",
+          "size": 14848,
+          "sha256": "93d1e6c88d30c65441d8642cff4d6bf2b18175af52b105d924f55bca79a8eb72",
+          "mtime_local": "2026-10-15T04:30:54",
+          "TimeDateStamp_utc": "2026-10-14T20:30:54+00:00",
+          "GUID": "342E98AD-ACFE-49DC-A4D0-7217A0239E7E",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb",
+          "n_strings": 125,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\FGM.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\gpu_Cf3D.dll",
+          "size": 2497536,
+          "sha256": "94309fb642ca2dc9597bb96cbe6ffdaa4b9f2676c8c4c88a5f5f45f5bd964e51",
+          "mtime_local": "2026-10-22T01:43:22",
+          "TimeDateStamp_utc": "2026-10-21T17:43:23+00:00",
+          "GUID": "02826A0B-BF8B-4F01-BF47-3EA51157FC9F",
+          "Age": 34,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb",
+          "n_strings": 8080,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Cf3D.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\gpu_Exca.dll",
+          "size": 73216,
+          "sha256": "d5ce3c42ab02b04eb4e63e6913720873a65f85d6fdcc2bcd4d7b49a6aa5a5a75",
+          "mtime_local": "2026-10-22T01:43:34",
+          "TimeDateStamp_utc": "2026-10-21T17:43:34+00:00",
+          "GUID": "A72AE8D6-F4CF-44F8-9868-CEF09710AED8",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb",
+          "n_strings": 603,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Exca.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\gpu_Mech.dll",
+          "size": 94720,
+          "sha256": "186e9be5843b0e30812ca732eeb4dc1f431357d78de1d935173f3b0ab79c9299",
+          "mtime_local": "2026-10-15T04:33:10",
+          "TimeDateStamp_utc": "2026-10-14T20:33:11+00:00",
+          "GUID": "DDE46602-6DE9-4055-9A60-209DA01F5F58",
+          "Age": 17,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb",
+          "n_strings": 643,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\gpu_SBoundary.dll",
+          "size": 228864,
+          "sha256": "117b6341ca0d8b39d4a8a8e2285e388d61c65653c23bbf589baf7f0b3263e720",
+          "mtime_local": "2026-10-22T01:43:54",
+          "TimeDateStamp_utc": "2026-10-21T17:43:54+00:00",
+          "GUID": "2FD924A8-097B-41A2-A7CA-9B3FE5DC0388",
+          "Age": 20,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb",
+          "n_strings": 886,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\gpu_User_solver.dll",
+          "size": 2677760,
+          "sha256": "dfcbf62a031887959f210e12accf566145a500264091b1aaf5cc5bbcef750c1d",
+          "mtime_local": "2026-11-02T04:06:54",
+          "TimeDateStamp_utc": "2026-11-01T20:06:55+00:00",
+          "GUID": "B0F13CA3-3CD9-44B5-B37C-66D40FA8D41F",
+          "Age": 38,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb",
+          "n_strings": 8389,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\gpu_VBoundary.dll",
+          "size": 422400,
+          "sha256": "f8cf127ed6b5a775e98cf6ee48ae7245dfdfa8287d43ac042b54410c5a559c3c",
+          "mtime_local": "2026-10-22T01:45:12",
+          "TimeDateStamp_utc": "2026-10-21T17:45:13+00:00",
+          "GUID": "FA0DF178-75CD-449D-8B7C-3ABE255589A3",
+          "Age": 19,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb",
+          "n_strings": 1569,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\gpu_VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\InSitu.dll",
+          "size": 14848,
+          "sha256": "b68df5684ad81ff8ad9bc5aa7ff0ca2c55403282af7d5a83f0f552663be2621c",
+          "mtime_local": "2026-10-15T04:30:56",
+          "TimeDateStamp_utc": "2026-10-14T20:30:57+00:00",
+          "GUID": "7663A11B-ECCB-49C7-B6F3-E84984CB08D1",
+          "Age": 17,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb",
+          "n_strings": 124,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\InSitu.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\Mech.dll",
+          "size": 14848,
+          "sha256": "82ad67cb9df715209488d8e9434f69e69f8e70a06db5169db02b9e6c719dcd09",
+          "mtime_local": "2026-10-15T04:31:02",
+          "TimeDateStamp_utc": "2026-10-14T20:31:02+00:00",
+          "GUID": "ACDED8E0-3893-4EFF-A751-BBFAEDC90568",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb",
+          "n_strings": 123,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\Mech.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\SBoundary.dll",
+          "size": 15360,
+          "sha256": "196ef405a9eeff1050e1fc1712ee71958d4b38d8670a141faacb0ca1f4e57aa7",
+          "mtime_local": "2026-10-15T04:31:04",
+          "TimeDateStamp_utc": "2026-10-14T20:31:05+00:00",
+          "GUID": "A648CC4E-9214-4AD4-908E-4C59F3D7CE38",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb",
+          "n_strings": 124,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\SBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\User_solver.dll",
+          "size": 121344,
+          "sha256": "942b6364dc6f9825af1f32ff1ea1e05939dc919ec519cfc42b114faa5e5d2b5f",
+          "mtime_local": "2026-11-02T04:06:28",
+          "TimeDateStamp_utc": "2026-11-01T20:06:29+00:00",
+          "GUID": "DBAA9618-4BDB-43DD-8335-21BF91EF3F84",
+          "Age": 16,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+          "n_strings": 479,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS broken int 1",
+            "SCALARS friction double 1",
+            "SCALARS kn double 1",
+            "SCALARS kt double 1",
+            "SCALARS mass double 1",
+            "SCALARS mat int 1",
+            "SCALARS normal_force double 1",
+            "SCALARS radius double 1",
+            "SCALARS speed double 1",
+            "VECTORS displacement double",
+            "VECTORS velocity double"
+          ],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        },
+        {
+          "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版\\VBoundary.dll",
+          "size": 14848,
+          "sha256": "20d13d80d65ab4b3bf3ff0a377fb6ffd732bf389f190e8fde26e177e2ded6dd3",
+          "mtime_local": "2026-10-15T04:31:18",
+          "TimeDateStamp_utc": "2026-10-14T20:31:19+00:00",
+          "GUID": "06303EDA-535F-4C0A-895F-11A6CA8C2D87",
+          "Age": 18,
+          "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb",
+          "n_strings": 119,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\VBoundary.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        }
+      ],
+      "build_files": [],
+      "n_build_files": 0
+    },
+    {
+      "dir": "D:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\User_solver\\bin\\Release",
+      "exists": true,
+      "dlls": [
+        {
+          "path": "D:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\User_solver\\bin\\Release\\User_solver.dll",
+          "size": 54272,
+          "sha256": "e99049a6f3cd7ae7b7d559ffa74722a489fe6d67e40c26b7bcf52c1ddc160680",
+          "mtime_local": "2026-07-07T20:35:05",
+          "TimeDateStamp_utc": "2026-07-07T12:35:05+00:00",
+          "GUID": "6E1B5F4D-CE3C-4121-8A06-251F4E4C2DF0",
+          "Age": 3,
+          "PDB_path": "d:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\User_solver\\bin\\Release\\User_solver.pdb",
+          "n_strings": 421,
+          "vtk_writes": [
+            "LOOKUP_TABLE default",
+            "SCALARS point_role int 1",
+            "SCALARS radius float 1",
+            "SCALARS sphere_marker float 1",
+            "SCALARS sphere_radius_vis float 1",
+            "VECTORS node_force float",
+            "VECTORS sphere_force float"
+          ],
+          "pdb_paths": [
+            "\\MasterThesis\\02_MultiFracS\\User_solver\\bin\\Release\\User_solver.pdb"
+          ],
+          "diag_strings": [
+            "[ibond_force] R2 bond[%d] FaceForce=(%.3e,%.3e,%.3e) dun=%.6e",
+            "[ibond_force] warning: action-reaction residual=%.3e",
+            "[ibond_provider] Case N: cannot open bond_force_log.txt",
+            "[ibond_provider] Case N: wrote bond_force_log.txt nbond=%d",
+            "[ibond_provider] Case N: wrote bond_force_log.txt nibond=0",
+            "bond_force_log.txt"
+          ],
+          "is_debug_build": false
+        }
+      ],
+      "build_files": [
+        "User_solver.exp",
+        "User_solver.lib",
+        "User_solver.pdb"
+      ],
+      "n_build_files": 3
+    },
+    {
+      "dir": "D:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\备份dll",
+      "exists": true,
+      "dlls": [
+        {
+          "path": "D:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\备份dll\\User_solver.dll",
+          "size": 20992,
+          "sha256": "6c5bd3cff0be4a505f9d6a0517d783ba32092d32687fc23153aeab1a5119b314",
+          "mtime_local": "2026-07-01T17:16:52",
+          "TimeDateStamp_utc": "2026-07-01T09:16:50+00:00",
+          "GUID": "8FA4B533-8CD3-472E-BBF5-84E5AB949CA0",
+          "Age": 2,
+          "PDB_path": "D:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\User_solver\\bin\\Release\\User_solver.pdb",
+          "n_strings": 225,
+          "vtk_writes": [],
+          "pdb_paths": [
+            "\\MasterThesis\\02_MultiFracS\\User_solver\\bin\\Release\\User_solver.pdb"
+          ],
+          "diag_strings": [],
+          "is_debug_build": false
+        }
+      ],
+      "build_files": [],
+      "n_build_files": 0
+    }
+  ],
+  "user_solver_matrix": [
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版",
+      "size": 106496,
+      "sha256": "2f549979a724faf08921d366190b90ffc159b231f36865f45ff19ed85ba50fc6",
+      "TimeDateStamp_utc": "2026-09-10T14:37:00+00:00",
+      "GUID": "F2F1081E-F886-4810-B7B7-CA3A42F78BA8",
+      "Age": 22,
+      "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+      "n_strings": 410,
+      "vtk_writes": [
+        "LOOKUP_TABLE default",
+        "SCALARS broken int 1",
+        "SCALARS friction double 1",
+        "SCALARS kn double 1",
+        "SCALARS kt double 1",
+        "SCALARS mass double 1",
+        "SCALARS mat int 1",
+        "SCALARS normal_force double 1",
+        "SCALARS radius double 1",
+        "SCALARS speed double 1",
+        "VECTORS displacement double",
+        "VECTORS velocity double"
+      ],
+      "diag_strings": [],
+      "mtime_local": "2026-09-13T10:55:31"
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-09-18\\团队版-2026-09-18",
+      "size": 117248,
+      "sha256": "359386cca13cc981fc915bd6a9f42511bfd36a1be56171e099526f856dd9c9d1",
+      "TimeDateStamp_utc": "2026-09-18T12:24:52+00:00",
+      "GUID": "F2F1081E-F886-4810-B7B7-CA3A42F78BA8",
+      "Age": 35,
+      "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+      "n_strings": 439,
+      "vtk_writes": [
+        "LOOKUP_TABLE default",
+        "SCALARS broken int 1",
+        "SCALARS friction double 1",
+        "SCALARS kn double 1",
+        "SCALARS kt double 1",
+        "SCALARS mass double 1",
+        "SCALARS mat int 1",
+        "SCALARS normal_force double 1",
+        "SCALARS radius double 1",
+        "SCALARS speed double 1",
+        "VECTORS displacement double",
+        "VECTORS velocity double"
+      ],
+      "diag_strings": [],
+      "mtime_local": "2026-09-18T20:24:52"
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-02-FemDem-三维FEM-DEM",
+      "size": 143872,
+      "sha256": "5050110ff65d68a6886a7b13e165e9c48221227cb7946572450a1158904cf5b7",
+      "TimeDateStamp_utc": "2026-10-02T03:19:19+00:00",
+      "GUID": "CCBFF9EE-D754-4F39-93B5-25D3DF7CACF4",
+      "Age": 39,
+      "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+      "n_strings": 508,
+      "vtk_writes": [
+        "LOOKUP_TABLE default",
+        "SCALARS broken int 1",
+        "SCALARS friction double 1",
+        "SCALARS kn double 1",
+        "SCALARS kt double 1",
+        "SCALARS mass double 1",
+        "SCALARS mat int 1",
+        "SCALARS normal_force double 1",
+        "SCALARS radius double 1",
+        "SCALARS speed double 1",
+        "VECTORS displacement double",
+        "VECTORS velocity double"
+      ],
+      "diag_strings": [],
+      "mtime_local": "2026-10-02T15:51:14"
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-13",
+      "size": 152064,
+      "sha256": "4a7f1402caee44227a6aa955f2c5ef234ebd89eed1772042153e15760eba583e",
+      "TimeDateStamp_utc": "2026-10-13T06:56:17+00:00",
+      "GUID": "DBAA9618-4BDB-43DD-8335-21BF91EF3F84",
+      "Age": 6,
+      "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+      "n_strings": 537,
+      "vtk_writes": [
+        "LOOKUP_TABLE default",
+        "SCALARS broken int 1",
+        "SCALARS friction double 1",
+        "SCALARS kn double 1",
+        "SCALARS kt double 1",
+        "SCALARS mass double 1",
+        "SCALARS mat int 1",
+        "SCALARS normal_force double 1",
+        "SCALARS radius double 1",
+        "SCALARS speed double 1",
+        "VECTORS displacement double",
+        "VECTORS velocity double"
+      ],
+      "diag_strings": [],
+      "mtime_local": "2026-10-13T14:56:17"
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-10-22",
+      "size": 123904,
+      "sha256": "5869dc6262f85cbfe6eb7722ceeec6ea7768efd353f2296ecdbd2c5047d1126c",
+      "TimeDateStamp_utc": "2026-10-21T17:41:54+00:00",
+      "GUID": "DBAA9618-4BDB-43DD-8335-21BF91EF3F84",
+      "Age": 12,
+      "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+      "n_strings": 471,
+      "vtk_writes": [
+        "LOOKUP_TABLE default",
+        "SCALARS broken int 1",
+        "SCALARS friction double 1",
+        "SCALARS kn double 1",
+        "SCALARS kt double 1",
+        "SCALARS mass double 1",
+        "SCALARS mat int 1",
+        "SCALARS normal_force double 1",
+        "SCALARS radius double 1",
+        "SCALARS speed double 1",
+        "VECTORS displacement double",
+        "VECTORS velocity double"
+      ],
+      "diag_strings": [],
+      "mtime_local": "2026-10-22T15:47:26"
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-10-30-FemDem-三维FEM-DEM",
+      "size": 116736,
+      "sha256": "468d6669d7b38717be06955e7841ad8857202b33f6c5bfd5b5468ed8b3858f2d",
+      "TimeDateStamp_utc": "2026-10-29T15:45:21+00:00",
+      "GUID": "DBAA9618-4BDB-43DD-8335-21BF91EF3F84",
+      "Age": 13,
+      "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+      "n_strings": 457,
+      "vtk_writes": [
+        "LOOKUP_TABLE default",
+        "SCALARS broken int 1",
+        "SCALARS friction double 1",
+        "SCALARS kn double 1",
+        "SCALARS kt double 1",
+        "SCALARS mass double 1",
+        "SCALARS mat int 1",
+        "SCALARS normal_force double 1",
+        "SCALARS radius double 1",
+        "SCALARS speed double 1",
+        "VECTORS displacement double",
+        "VECTORS velocity double"
+      ],
+      "diag_strings": [],
+      "mtime_local": "2026-10-30T00:43:38"
+    },
+    {
+      "dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\2026-11-02-FemDem-团队版",
+      "size": 121344,
+      "sha256": "942b6364dc6f9825af1f32ff1ea1e05939dc919ec519cfc42b114faa5e5d2b5f",
+      "TimeDateStamp_utc": "2026-11-01T20:06:29+00:00",
+      "GUID": "DBAA9618-4BDB-43DD-8335-21BF91EF3F84",
+      "Age": 16,
+      "PDB_path": "D:\\MultiFracS-cursor\\fem_dem_only\\build\\bin\\Release\\User_solver.pdb",
+      "n_strings": 479,
+      "vtk_writes": [
+        "LOOKUP_TABLE default",
+        "SCALARS broken int 1",
+        "SCALARS friction double 1",
+        "SCALARS kn double 1",
+        "SCALARS kt double 1",
+        "SCALARS mass double 1",
+        "SCALARS mat int 1",
+        "SCALARS normal_force double 1",
+        "SCALARS radius double 1",
+        "SCALARS speed double 1",
+        "VECTORS displacement double",
+        "VECTORS velocity double"
+      ],
+      "diag_strings": [],
+      "mtime_local": "2026-11-02T04:06:28"
+    },
+    {
+      "dir": "D:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\User_solver\\bin\\Release",
+      "size": 54272,
+      "sha256": "e99049a6f3cd7ae7b7d559ffa74722a489fe6d67e40c26b7bcf52c1ddc160680",
+      "TimeDateStamp_utc": "2026-07-07T12:35:05+00:00",
+      "GUID": "6E1B5F4D-CE3C-4121-8A06-251F4E4C2DF0",
+      "Age": 3,
+      "PDB_path": "d:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\User_solver\\bin\\Release\\User_solver.pdb",
+      "n_strings": 421,
+      "vtk_writes": [
+        "LOOKUP_TABLE default",
+        "SCALARS point_role int 1",
+        "SCALARS radius float 1",
+        "SCALARS sphere_marker float 1",
+        "SCALARS sphere_radius_vis float 1",
+        "VECTORS node_force float",
+        "VECTORS sphere_force float"
+      ],
+      "diag_strings": [
+        "[ibond_force] R2 bond[%d] FaceForce=(%.3e,%.3e,%.3e) dun=%.6e",
+        "[ibond_force] warning: action-reaction residual=%.3e",
+        "[ibond_provider] Case N: cannot open bond_force_log.txt",
+        "[ibond_provider] Case N: wrote bond_force_log.txt nbond=%d",
+        "[ibond_provider] Case N: wrote bond_force_log.txt nibond=0",
+        "bond_force_log.txt"
+      ],
+      "mtime_local": "2026-07-07T20:35:05"
+    },
+    {
+      "dir": "D:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\备份dll",
+      "size": 20992,
+      "sha256": "6c5bd3cff0be4a505f9d6a0517d783ba32092d32687fc23153aeab1a5119b314",
+      "TimeDateStamp_utc": "2026-07-01T09:16:50+00:00",
+      "GUID": "8FA4B533-8CD3-472E-BBF5-84E5AB949CA0",
+      "Age": 2,
+      "PDB_path": "D:\\WK\\毕业\\MasterThesis\\02_MultiFracS\\User_solver\\bin\\Release\\User_solver.pdb",
+      "n_strings": 225,
+      "vtk_writes": [],
+      "diag_strings": [],
+      "mtime_local": "2026-07-01T17:16:52"
+    }
+  ],
+  "n_distinct_user_solver_builds": 9,
+  "any_diagnostic_writes": true,
+  "vtk_field_union": [
+    "LOOKUP_TABLE default",
+    "SCALARS broken int 1",
+    "SCALARS friction double 1",
+    "SCALARS kn double 1",
+    "SCALARS kt double 1",
+    "SCALARS mass double 1",
+    "SCALARS mat int 1",
+    "SCALARS normal_force double 1",
+    "SCALARS point_role int 1",
+    "SCALARS radius double 1",
+    "SCALARS radius float 1",
+    "SCALARS speed double 1",
+    "SCALARS sphere_marker float 1",
+    "SCALARS sphere_radius_vis float 1",
+    "VECTORS displacement double",
+    "VECTORS node_force float",
+    "VECTORS sphere_force float",
+    "VECTORS velocity double"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "S8_working_directory": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\2026-11-02-FemDem-\u56e2\u961f\u7248",
+  "S8_ctype": 1,
+  "S8_RUN_IDENTITY": {
+    "exe_sha1": "831FD031E6FFC141E3E62EAF8372A03AA09502DF",
+    "dll_sha1_recorded": "405238C6956811B494F92B16AEA778D71560CD6A",
+    "note": "RUN_IDENTITY.dll_sha1 was recorded as gpu_User_solver.dll in this chat workflow; ctype=1 is CPU"
+  },
+  "TARGET_User_solver": {
+    "GUID": "DBAA9618-4BDB-43DD-8335-21BF91EF3F84",
+    "Age": 16,
+    "sha256_from_prior_report": "942b6364dc6f9825af1f32ff1ea1e05939dc919ec519cfc42b114faa5e5d2b5f"
+  },
+  "current_binaries": [
+    {
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\2026-11-02-FemDem-\u56e2\u961f\u7248\\User_solver.dll",
+      "exists": true,
+      "size": 121344,
+      "mtime": "2026-11-02T04:06:28",
+      "sha256": "942b6364dc6f9825af1f32ff1ea1e05939dc919ec519cfc42b114faa5e5d2b5f",
+      "sha1": "CD39E514DC6CFABCC05543A6628D396E1D2EB507",
+      "is_target_User_solver_GUID_Age": true,
+      "GUID": "DBAA9618-4BDB-43DD-8335-21BF91EF3F84",
+      "Age": 16,
+      "PDB": "D:\\\\MultiFracS-cursor\\\\fem_dem_only\\\\build\\\\bin\\\\Release\\\\User_solver.pdb",
+      "sha256_matches_prior_report": true
+    },
+    {
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\2026-11-02-FemDem-\u56e2\u961f\u7248\\gpu_User_solver.dll",
+      "exists": true,
+      "size": 2677760,
+      "mtime": "2026-11-02T04:06:54",
+      "sha256": "dfcbf62a031887959f210e12accf566145a500264091b1aaf5cc5bbcef750c1d",
+      "sha1": "405238C6956811B494F92B16AEA778D71560CD6A",
+      "is_target_User_solver_GUID_Age": true,
+      "GUID": "B0F13CA3-3CD9-44B5-B37C-66D40FA8D41F",
+      "Age": 38,
+      "PDB": "D:\\\\MultiFracS-cursor\\\\fem_dem_only\\\\build\\\\bin\\\\Release\\\\gpu_User_solver.pdb",
+      "sha256_matches_prior_report": false,
+      "sha1_matches_RUN_IDENTITY": true
+    },
+    {
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\2026-11-02-FemDem-\u56e2\u961f\u7248\\FemDem.exe",
+      "exists": true,
+      "size": 12772352,
+      "mtime": "2026-11-02T20:47:54",
+      "sha256": "d2f215222cbad8cdcd04ba9d7b22e2eb3cf4bf5933d6d9acfd4dd0829eb58060",
+      "sha1": "831FD031E6FFC141E3E62EAF8372A03AA09502DF",
+      "is_target_User_solver_GUID_Age": false,
+      "sha1_matches_RUN_IDENTITY": true
+    }
+  ]
+}

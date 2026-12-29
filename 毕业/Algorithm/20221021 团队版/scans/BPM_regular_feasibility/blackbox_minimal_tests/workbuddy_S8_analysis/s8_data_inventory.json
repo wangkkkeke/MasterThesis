@@ -1,0 +1,102 @@
+{
+  "s8_outdir": "out-case04A_two_particle_bond_shear_tau1e4_vsep4x_orf1",
+  "s3_outdir": "out-case04A_two_particle_bond_break_sigT1e4_vsep4x_orf1",
+  "s8_inp": "case04A_two_particle_bond_shear_tau1e4_vsep4x_orf1.inp",
+  "s3_inp": "case04A_two_particle_bond_break_sigT1e4_vsep4x_orf1.inp",
+  "s8_frames_particles": 1000,
+  "s8_frames_bonds": 1000,
+  "s3_frames_particles": 1000,
+  "s3_frames_bonds": 1000,
+  "step_min": 1,
+  "step_max": 1000,
+  "steps_contiguous": true,
+  "particle_field_names_all_frames": [
+    "displacement",
+    "friction",
+    "kn",
+    "kt",
+    "mass",
+    "mat",
+    "radius",
+    "speed",
+    "velocity"
+  ],
+  "bond_field_names_all_frames": [
+    "broken",
+    "normal_force"
+  ],
+  "mass_values_unique": [
+    1.04719755e-05
+  ],
+  "radius_values_unique": [
+    0.001
+  ],
+  "n_points_per_frame": [
+    2
+  ],
+  "n_bonds_per_frame": [
+    1
+  ],
+  "broken_values": [
+    0.0
+  ],
+  "shear_force_field_present": false,
+  "angular_velocity_field_present": false,
+  "particle_force_field_present": false,
+  "time": {
+    "t_first": 1e-07,
+    "t_last": 0.0001000000000000016,
+    "dt_min": 9.999999999999227e-08,
+    "dt_max": 1.0000000000001598e-07,
+    "dt_mean": 1.000000000000016e-07,
+    "dt_std": 3.8340876470203885e-21,
+    "dt_rel_spread": 2.371692252312003e-13,
+    "dt_from_z_time_step_dat": 1e-07,
+    "dt_constant_within": true,
+    "diff_uses_actual_timestamps": true
+  },
+  "particle_identity": {
+    "id_basis": "POINT index (0/1) in dem-particles VTK; no explicit ID field",
+    "p0_x_all_negative": true,
+    "p1_x_all_positive": true,
+    "p0_vy_all_negative": true,
+    "p1_vy_all_positive": true,
+    "p0_step1": [
+      -0.001,
+      -1.999994e-08,
+      0.0
+    ],
+    "p1_step1": [
+      0.001,
+      1.999994e-08,
+      0.0
+    ],
+    "p0_step1_vel": [
+      0.0,
+      -0.1999994,
+      0.0
+    ],
+    "p1_step1_vel": [
+      0.0,
+      0.1999994,
+      0.0
+    ],
+    "bond_p0_step1": [
+      0.001,
+      1.999994e-08,
+      0.0
+    ],
+    "bond_p1_step1": [
+      -0.001,
+      -1.999994e-08,
+      0.0
+    ],
+    "note": "dem-bonds POINTS are in REVERSED order (bond p0 = particle at +x). Bond axis is therefore computed from dem-particles positions only."
+  },
+  "threshold": {
+    "tau_s_Pa": 10000.0,
+    "r_m": 0.001,
+    "F_shear_crit_N": 0.031415926535897934,
+    "formula": "tau_s * pi * r^2 (CANDIDATE, not verified)"
+  }
+}

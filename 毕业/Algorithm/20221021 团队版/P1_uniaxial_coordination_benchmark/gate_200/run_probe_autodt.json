@@ -1,0 +1,24 @@
+{
+  "status": "DONE",
+  "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\gate_200\\probe_autodt.inp",
+  "inp_sha256": "b662173f81ec3ff8654c6bd45ea30752decfc41a215284427c30090b907edc46",
+  "exe": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-11-16\\FemDem.exe",
+  "exe_sha256": "4aa98837fd6c79916d1908c33b0943ed3e7f342812da495f018902339ae9bd9b",
+  "vboundary_dll_sha256": "388fc9e26b55428e12b4dd9084ad91018b9a737e6f8082f3cd38eb9975f4f769",
+  "user_solver_dll_sha256": "ddef14f76eb3368309af66da8c25fc5dd98b65af7c1429754385d4f813eea7c9",
+  "pid": 25180,
+  "exit_code": 0,
+  "elapsed_s": 7.677,
+  "out_dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P1_uniaxial_coordination_benchmark\\gate_200\\out-probe_autodt",
+  "out_dir_exists": true,
+  "windows": [],
+  "parsed_dem_console": {
+    "fem_tets": 8640,
+    "explicit_particles": 2116,
+    "dem_bonds": 10811,
+    "face_bonds": 308,
+    "kn_line": "[DEM3D] 接触参数: kn=3.28e+07 kt=1.31e+07 mu=0.4 zeta=0.2 cfl=0.2 (mat0 bonded=1)",
+    "substep_line": "[DEM3D] 子步长: dtdem=1.43e-07 s (inp/自动估算) < 内部CFL 1.43e-07 s, 采用 dtdem"
+  },
+  "console_snapshot": "   __        __                           _____                       ___\n  |   \\    /   | _    _  _       _     _ | ____| _ ___ ___ _   ___  / .__|\n  | |\\ \\  / /| || |  | || |    _| |_  [_]| |___ | .__//   . |/ ___| \\ \\\n  | | \\ \\/ / | || |  | || |   |_   _| | || |___|| |  | |  | || |    _ \\ \\\n  | |        | || |__| || |____ | |__ | || |    | |  | __ | || |__ | |_| |\n  |_|        |_||____:_||______|\\____||_||_|    |_|  \\___ ._|\\____|\\___./ 8.7.97\n   A multiphysics finite-discrete element software for fracturing simulation\n                              Copyright (C) 2011-2026\n                              Build: 2026-11-16\n >>probe_autodt.inp\nCPU total core number: 12; CPU cores used by MultiFracS: 12\n开始处理!\ncpu Memory usage: 78.87 MB\n[DEM3D] 初始化完成: FEM四面体 8640, DEM填充区域四面体 0, 显式颗粒 2116, 颗粒总数 2116, 颗粒粘结 10811, FEM面粘结 308\n[DEM3D] 接触参数: kn=3.28e+07 kt=1.31e+07 mu=0.4 zeta=0.2 cfl=0.2 (mat0 bonded=1)\n[DEM3D] 子步长: dtdem=1.43e-07 s (inp/自动估算) < 内部CFL 1.43e-07 s, 采用 dtdem\nstep:                1  2026/12/08 08:30:29     time:  0.1310s\n速度:    8.210687e+04 次/秒  得分:      8.211 万次/秒  单元: 10756\n接触搜索频率:    7.633588e+00 次/秒  本段: 1 次\navV:  3.12500000e-04  avSigma:  0.00000000e+00\navSphV:  2.83601742e-07  avSphRho:  2.40000000e+03  avSphP:  0.00000000e+00"
+}
