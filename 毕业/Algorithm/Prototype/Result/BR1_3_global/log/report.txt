@@ -1,0 +1,60 @@
+BR1-Global / BR1-Strip — Brazilian Disc Static Elastic
+
+Frozen:
+  Generator = Global
+  Identity = Frozen
+  Interaction = Frozen
+  Solver = Frozen (ADR005; time_mode=SYNC)
+  Architecture = Freeze v0.2
+  Single variable = Generator only (Strip vs Global)
+
+Source: gmsh/brazilian/disk_br1.msh (disk_br1.geo, 3-body specimen only)
+E=6.000e+10 nu=0.200 rho=2000.0 kn_bond=3.000e+08 kn_wall=3.000e+08
+
+Topology: nodes=1008 tets=2015 spheres=311 (proxy=206 free=105) bonds=566 (PP=352 PF=38 FF=176)
+Geometry Equivalence (record, not hard fail):
+  sphere_total=311 proxy=206 free=105 bonds=566
+  bond_density_approx=bonds/spheres=1.8199
+  connected_components_expectation=1 (see Gate G0)
+
+Load Path Verification (Check 0):
+  Wall[Top]    FEM=22 DEM=0 Total=22
+  Wall[Bottom] FEM=11 DEM=0 Total=11
+  -> each wall must touch BOTH FEM lobes and the DEM strip (contacts_fem>0
+     AND contacts_dem>0); contact half-angle theta_c=25.0 deg, x in [-0.0211,0.0211].
+
+Loading: Wall[Top]    disp_max=-1.000e-05 (ramp T=4.00e-03), profile=disc boundary arc
+         Wall[Bottom] disp_max=0.000e+00 (fixed, rigid floor)
+
+converged=0 (step<=600000) settle_streak=188492
+
+R_top (Wall[Top] reaction, sum|F| fem+dem) = 4.993027e+04
+R_bot (Wall[Bottom] reaction, sum|F| fem+dem) = 1.573550e+03
+|R_top-R_bot|/|R_bot| = 30.7310 (tol=0.10, momentum balance)
+
+Lobe<->Strip (lateral) interface (inherited from BR0/B1R/P3.1, unaffected
+by the Wall Contact redesign):
+  right:  ux_FEM=1.1365e-06 ux_DEM=2.6649e-05 jump=2.5512e-05
+  left:   ux_FEM=-9.9046e-07 ux_DEM=-2.9717e-05 jump=2.8726e-05
+
+jump_max/u_span = 2.8726 (tol=0.25)
+
+E: KE_fem=5.465e-08 SE_fem=3.938e-02 PE_bond=1.559e-03
+
+coupling_step time_mode=SYNC  max_ke_tot=4.126e-01
+
+Checks:
+  0 Load Path Verification (contacts_fem>0 AND contacts_dem>0)  PASS
+  1 Topology (proxy/free/PF/FF)                                 PASS
+  2 Runtime stable (no NaN)                                     PASS
+  3 Converged to quasi-static                                   FAIL
+  4 Reaction != 0 (bottom wall)                                  PASS
+  5 Momentum balance (R_top ~= R_bot)                           FAIL
+  6 Displacement continuity (Lobe<->Strip)                      FAIL
+  7 Energy finite/non-negative                                  PASS
+  8 No Energy Birth (ke runaway)                                PASS
+RESULT: FAIL
+
+VTK: Result/BR1_3_global/vtk/br1_mesh.vtk (physical_id: 1=RightFEM
+3=LeftFEM), spheres/bonds under Result/BR1_3_global/vtk/.
+Next: if Global PASS, proceed BR2-Global (Generator only).

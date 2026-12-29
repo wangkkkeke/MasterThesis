@@ -43,15 +43,36 @@ void sphere_clear_force(void);
 void proxy_update(void);
 
 /* ---- Bond (Stage 6) ---- */
+/* Compatible shells: Neighbor → Candidate → legacy 1:1 Builder (ADR027 Ph2) */
 int bond_search_neighbor(void);
 /* Phase-3 S3: PROXY–FREE only (1-to-many Interface Bond topology) */
 int bond_search_interface(void);
 int bond_create(void);
 void bond_compute_force(void);
+void bond_compute_force_parallel(void);
+/* Phase AJ diagnostic (default 0): skip APPLY of C01 down-oblique compression.
+ * Topology/kn unchanged. bond_fn still stored. Product path must leave at 0. */
+extern int proto_aj_c01_down_comp_zero;
+extern int *proto_aj_c01_down_mark; /* NULL or [bond_num], 1=down-oblique C01 */
+extern int proto_aj_n_skip;
+/* AJ2: skip APPLY of cross_1_2 horiz tensile that pulls hop1 inward. */
+extern int proto_aj2_c12_ten_zero;
+extern int *proto_aj2_c12_in_mark;
+/* AJ2c: also skip tensile break on the same marked bonds. */
+extern int proto_aj2_c12_ten_skip_break;
 /* G-MIG-1: dual-record pack + assembly -> sphere_f (ADR023) */
 int bond_emit_force_via_result(void);
-/* G6-5: after force — Fn=kn*(L-L0)>Ft (tension) => ACTIVE->BROKEN + event log */
+/* G6-5: after force — Fn=kn*(L-L0)>Ft (tension) => ACTIVE->BROKEN + event log.
+ * PARALLEL_MIN / SPRING_MC: dispatch to stress criteria. */
 int bond_check_break(int step);
+int bond_check_break_parallel(int step);
+int bond_check_break_mc(int step);
+int bond_mc_fill_area(int b);
+int bond_mc_fill_area_all(void);
+void bond_mc_set_strength_all(double ft_pa, double c_pa, double phi_deg);
+int bond_pb_calibrate_bond(int b, double E, double nu);
+int bond_pb_calibrate_all(double E, double nu);
+const char *bond_pb_calibration_statement(void);
 
 /* ---- FEM / DEM / Coupling (Stage 7–8) ---- */
 void driver_fem_step(void);

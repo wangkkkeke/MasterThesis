@@ -1,0 +1,21 @@
+PARALLEL_MIN bending_scale probe (Mb channel only)
+sp=0.005 2x2; pb_kn/pb_ks formal; Fn/Fs/Mt unscaled
+proto_pb_bending_scale default=1 => formal v0.1
+EI_c=5.0000000000000000e+01
+
+scale=1     EI_dem/EI=9.866564e+01
+scale=0.1   EI_dem/EI=9.853311e+01
+scale=0.05  EI_dem/EI=9.852574e+01
+scale=0.01  EI_dem/EI=9.851985e+01
+
+Delta (scale 1 -> 0.01): EI_dem/EI only drops ~0.15 (absolute)
+Mb contribution fraction ~ (98.666-98.520)/98.666 ≈ 0.15% of total EI_dem
+
+CONCLUSION
+----------
+The ~100x EI_dem/EI is NOT from the Mb (pb_kn*I*theta) channel.
+It comes from the kinematic bending field through Fn/Fs (chord stretch /
+section geometry path). Lowering bending_scale cannot bring EI_dem/EI to 1.
+
+Formal PARALLEL_MIN v0.1 unchanged at proto_pb_bending_scale=1.
+No cantilever QS. No T10/V2/BR2.

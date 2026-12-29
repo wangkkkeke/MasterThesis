@@ -1,0 +1,68 @@
+﻿========================================================================
+BR2 LOADING BOUNDARY vs LITERATURE Brazilian configurations
+========================================================================
+
+[1] NOMINAL / CONTINUOUS CODE GEOMETRY
+  BR2_P2_ALPHA_DEG = 20  (Hondros half-angle a)
+  paper full contact angle 2a = 40 deg
+  Rd*sin(a) = 0.017101 m = 0.342 Rd
+  full arc length 2*Rd*a = 0.034907 m = 0.698 Rd
+  Literature classes (by full contact 2a):
+    A Point/very narrow   ~ 2a <~ 2-5 deg
+    B Narrow arc          ~ 2a ~ 5-15 deg
+    C Finite arc          ~ 2a ~ 15-30 deg
+    D Flattened/wider     ~ 2a >~ 30-40 deg
+  NOTE: some papers call 'contact angle' = 2a; BR2 a is half-angle.
+  CRITICAL clip: PUREDEM also gates |x|<=plate_x_half
+  strip025: plate_x_half=0.0125 -> a_band=14.48 deg
+            continuous a_eff=min(a,a_band)=14.48  2a_eff=29.0  Class C
+  V2:       plate_x_half=0.025  -> a_from_x=30.00 deg
+            continuous a_eff=min(a,a_x)=20.00  2a_eff=40.0  Class C/D
+
+[2] LITERATURE EXPECTATION (cited studies)
+  2019 FLAC (contact ~1-30 deg): small -> load-zone crack; larger -> center tension
+  Common guideline: loading arc ~20 deg often favors center / Hondros agreement
+  2018 PFC DEM: Scenario I center-out; Scenario II load-zone crush then inward
+  2025 BPM platen curvature: small curvature -> near platen; ~0.8 can shift to center
+  => Continuous BR2 strip/V2 sit in Class C (should allow center in continuum)
+  => Discrete few-sphere contact can still collapse to Scenario II
+
+[3] REALIZED CONTACT FROM RESULTS
+
+--- strip025  plate_x_half=0.0125 (0.25 Rd) ---
+      seed  |Yfb|    reg   demTB   nNear  aNearT  aNearB  nPair  aPairT  aPairB    2aP
+  20260819  0.813  polar  0/0  11/6    13.55   12.08  0/0      nan     nan    nan
+  20260820  0.927  polar  0/0   7/7    13.65   13.89  0/0      nan     nan    nan
+  20260821  0.599   band  0/0  11/10   13.40   13.24  0/0      nan     nan    nan
+  20260822  0.895  polar  0/0  10/9    13.40   13.86  0/0      nan     nan    nan
+  20260823  0.673   band  0/0   9/11   13.28   13.70  0/0      nan     nan    nan
+
+--- V2  plate_x_half=0.0250 (0.50 Rd) ---
+      seed  |Yfb|    reg   demTB   nNear  aNearT  aNearB  nPair  aPairT  aPairB    2aP
+  20260819  0.921  polar  0/0  11/6    13.60   12.11  0/0      nan     nan    nan
+  20260820  0.896  polar  0/0  11/9    14.26   14.32  0/0      nan     nan    nan
+  20260821  0.909  polar  0/0  11/10   13.45   13.25  0/0      nan     nan    nan
+  20260822  0.947  polar  0/0  10/9    13.40   13.84  0/0      nan     nan    nan
+  20260823  0.828  polar  0/0   9/11   13.28   13.68  0/0      nan     nan    nan
+
+[4] CLASSIFICATION OF CURRENT BR2
+  Continuous prescription: Class C finite arc
+    strip 2a_eff ~ 29 deg; V2 2a_eff ~ 40 deg (alpha-capped)
+  Discrete realization: if dem contacts = 1-few spheres,
+    effective loading collapses toward Class A/B (narrow pads)
+  Extra BR2 layer vs pure PFC Brazilian:
+    FEM OFF + local DEM subdomain edge = second artificial boundary
+
+[5] VERDICT / NEXT MOVE (no code change)
+  1. Outer first-break is literature-admissible (Scenario II),
+     especially when discrete contact is narrow.
+  2. Field R_co improve != first_break center: mean field vs local extreme.
+  3. PB switch alone will not fix location if loading BC dominates.
+  4. V3 (no FREE under plate) kills PUREDEM load path (P=0) until FEM/Proxy path.
+  5. Decide verification target before more packing:
+       (i) ideal Hondros center-tension  -> need DEM-felt distributed contact
+       (ii) realistic Brazilian          -> outer first-break may be OK;
+            judge by crack path / strength / P-delta, not |Y| alone.
+  6. If choose (i): next experiment should be LOADING, not packing
+       (wider effective arc / more contact spheres / flattened / FEM-on).
+  7. Do NOT implement Plate->Proxy (option B) until target (i)/(ii) chosen.

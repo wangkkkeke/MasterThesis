@@ -1,0 +1,12 @@
+PARALLEL_MIN v0.1 scale audit (calibrated pack, undeformed)
+Rb=min(Ri,Rj)=R=2.500000e-03  A=pi Rb^2  I=pi Rb^4/4  J=pi Rb^4/2
+pb_kn=E/L0  pb_ks=pb_kn/(2(1+nu))
+n_bond=1596  n_axial_like=796  n_sec=4
+mean Rb=2.500000e-03 A=1.963495e-05 I=3.067962e-11 J=6.135923e-11 L0=5.000000e-03
+mean pb_kn=1.200000e+13 pb_ks=5.000000e+12
+
+Continuum beam: EA=6.000000e+06 GA=2.500000e+06 EI=5.000000e+01
+DEM axial estimate (ny*nz)*E*pi*R^2 = 4.712389e+06
+EA_est/EA_beam = 7.853982e-01  (theory pi/4=7.853982e-01 for full disk fill)
+mean_I/I_beam = 3.681554e-02  (single bond I vs beam I)
+NOTE: sum(pb_kn*I) is not macro EI; use tip-based EI_dem for that.

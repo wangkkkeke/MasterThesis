@@ -1,0 +1,42 @@
+BR3-B Stress Correctness Observer (OBSERVE ONLY) — closed loop
+
+P definition (SAME for both phases):
+  P = wall_top.reaction_fem + wall_top.reaction_dem
+  Analytic uses EACH source's own P: sigma_t=2P/(pi*D*t)
+
+Wall seating (fixes P_pure<<P_cpl geometric gap):
+  Pure FEM: seat wall onto FEM nodes before ramp
+  Coupling: seat wall onto DEM Free sphere surface before ramp
+  Then same disp_max=-10um, gap_tol=0, kn, x_lo/x_hi.
+
+Loads (plateau):
+  P_pure = 1.411198e+03
+  P_cpl  = 5.280000e+04  (fem=5.280000e+04 dem=0.000000e+00)
+  P_pure/P_cpl = 0.027
+
+Analytic (own P):
+  sigma_t(P_pure)=1.796794e+06  sigma_t(P_cpl)=6.722705e+07
+
+Center (|x|,|y| < 0.1 Rd):
+  Pure FEM:  n=26 mean(sxx)=4.649e+05 max=4.736e+07 mean(s1)=1.004e+07 max=4.748e+07
+  Coupling DEM: n=4 mean(sxx)=2.497e+07 max=6.605e+07 mean(s1)=2.501e+07 max=6.620e+07
+
+Soft diagnostic (NOT Brazilian PASS/FAIL):
+  WARN: load mismatch and/or DEM stress OOM (ratio=0.372).
+
+Load mismatch note:
+  At t=0 both phases have FEM reaction ~8.4e3 (same contact window).
+  Pure FEM then loses wall contact (P->0 at step 5e4) and plateaus low.
+  Coupling FEM reaction grows and plateaus high (dem->0 by mid-ramp).
+  See Result/BR3_B/log/load_mismatch.txt
+  => NOT primarily x_lo/x_hi coverage; Pure FEM contact stability.
+
+VTK notes (ParaView):
+  - DEM is points+radius (not mesh). Use Glyph: Sphere, Scale By radius.
+  - Time series: Result/BR3_B/vtk/series/*_step######.vtk (every 100000 steps).
+  - File group: File->Open series folder, select *step*.vtk group.
+  - Profile CSV sorted by source, then x (for Brazilian sigma_xx(x) plot).
+
+Do not claim Brazilian stress field correct yet.
+Outputs: Result/BR3_B/
+Solver unchanged (SYNC/kn/kt/wall/packing/dt).

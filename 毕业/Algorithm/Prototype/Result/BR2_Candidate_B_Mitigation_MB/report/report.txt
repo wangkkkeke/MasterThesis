@@ -1,0 +1,5 @@
+BR2 Elastic Physical Consistency
+Geometry Loaded: YES
+Benchmark Loaded: YES
+Layer1=FAIL Layer2=FAIL VERDICT=FAIL
+residual=1.000000 gap/u=88.237933 tx_ratio=1.000 pfa_ratio=1.000 ratio_fem=0.0141 err_ratio=1.0423 steps=600000

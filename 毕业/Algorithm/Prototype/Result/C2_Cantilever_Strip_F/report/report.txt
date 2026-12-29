@@ -1,0 +1,3 @@
+C2A package=PASS phase2=PASS mode=PASS layer3=COMPLETE (C2B=NOT_CLAIMED)
+broken=0→5 events=5 first=28 type=0@8069 FF/PF/PP=5/0/0
+tip=-9.161844e-02 maxFn=7.063e+01 BAND=0.0125 Ft_FF=5.0e+01

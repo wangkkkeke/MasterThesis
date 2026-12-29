@@ -1,0 +1,20 @@
+Phase-2 G6-3 â€?Boundary-Controlled Dynamic DEM
+Mission: displacement/force propagate under BC drive.
+BC: left FIXED | right PRESCRIBED_DISPLACEMENT | mid FREE
+Velocity BC reserved (not enabled).
+
+N=125 bonds=300 steps=200 dt=1.000e-06 ux_final=1.000e-04 m
+probe_bond=231 final dL=9.932603e-05 Fn=9.933601e+01
+right_ux=1.000000e-04 vmax=9.884220e-03 dmax=1.000000e-04
+sumF=(8.811e-13,0.000e+00,0.000e+00) ET=1.245721e-01
+
+Checks:
+  1 Boundary displacement imposed     PASS
+  2 First bond elongated              PASS
+  3 Force propagates layer by layer   PASS
+  4 No oscillation explosion          PASS
+  5 Energy finite                     PASS
+  6 Internal force balance (AR)       PASS
+  Continuous run                      PASS
+RESULT: PASS
+Next: G6-4 Wave / G6-5 Bond Break (reuse BoundaryBC)

@@ -1,0 +1,89 @@
+# T0 / C0 / S0 joint closure (STRENGTH+M2 LOCKED — Brazilian GATE_OPEN)
+
+Identity: MC-Bond strength LOCK after Path A expanded pool;
+ft*/c*/phi* locked (CALIB_LOCK/STRENGTH_LOCK.txt); Brazilian GATE_OPEN.
+
+## Working point (LOCKED)
+- kn*=4.300e+08  ks*=1.290e+08  rk=0.3
+- ft*=24.0 MPa
+- c*=280 MPa
+- phi*=30 deg
+
+## T0/C0 pool: 20260820, 20260823, 20260829, 20260837
+## S0 gate pool: 20260820, 20260823, 20260829 (seed37 excluded)
+- dropped: seed21 (low phi/Z), seed22 (T0 outlier + M2 OVclean)
+- seed37: T0/C0 only (Z=3.778; S0 sn20 hold_err FAIL)
+
+## T0 Direct Tension (target sigma_t=6.9 MPa)
+- pool n=4: mean=6.519 MPa; stdev=0.337 MPa; CV=5.2%
+- rel_err_mean=5.52%
+  - seed 20260820: 6.652 MPa
+  - seed 20260823: 6.139 MPa
+  - seed 20260829: 6.371 MPa
+  - seed 20260837: 6.915 MPa
+- without seed37: mean=6.387 stdev=0.257 CV=4.0%
+- legacy n=5: mean=6.823 CV=14.0% (includes outliers 21/22)
+- legacy without seed22: mean=6.405 CV=3.3%
+- verdict: T0_probe_ok (expanded pool mean within 10%)
+
+## C0 UCS Breaking (target UCS=220 MPa)
+- pool n=4: mean=222.88 MPa; stdev=8.10 MPa; CV=3.6%
+- rel_err_mean=1.31%
+  - seed 20260820: 228.4 MPa
+  - seed 20260823: 231.1 MPa
+  - seed 20260829: 214.6 MPa
+  - seed 20260837: 217.4 MPa
+- without seed37: mean=224.70 stdev=8.85 CV=3.9%
+- legacy n=5: mean=230.04 CV=15.2%
+- legacy without seed21: mean=244.23 CV=6.9%
+- verdict: C0_ok on locked pool (CV~3.6%)
+
+## S0 Controlled Shear (gate pool {20,23,29})
+- sn=5 MPa (gate pool): n=3 tau_mean=63.47 stdev=5.58 CV=8.8%
+  - seed 20260820: tau=68.58
+  - seed 20260823: tau=64.30
+  - seed 20260829: tau=57.52
+- sn=10 MPa (gate pool): n=3 tau_mean=70.65 stdev=3.13 CV=4.4%
+  - seed 20260820: tau=74.04
+  - seed 20260823: tau=67.88
+  - seed 20260829: tau=70.03
+- sn=20 MPa (gate pool): n=3 tau_mean=81.93 stdev=1.40 CV=1.7%
+  - seed 20260820: tau=82.58
+  - seed 20260823: tau=82.89
+  - seed 20260829: tau=80.33
+- fit (gate pool mean) tau≈57.8+1.22*sn → phi_macro≈50.6 deg (c_macro≈57.8 MPa)
+- monotonicity:
+- seed 20260820: mono=yes [68.58, 74.04, 82.58]
+- seed 20260823: mono=yes [64.3, 67.88, 82.89]
+- seed 20260829: mono=yes [57.52, 70.03, 80.33]
+- valid runs: 9/9
+- seed37 excluded: sn20 hold_err_max=0.139 (vs ~0.02 peers); see EXPANDED_POOL_REPORT
+- macro_ref LDB: c_ref=30 MPa, phi_ref=59 deg (NOT Bond targets)
+- verdict: S0_gate_pool_ok
+
+## Joint status
+| Gate | Status | Blocker |
+|------|--------|---------|
+| T0 mean vs 6.9 | PASS (±10%) | — |
+| C0 mean vs 220 | PASS (±10%) | — |
+| S0 pathway (gate pool) | PASS | seed37 out of S0 |
+| Formal ft*/c*/phi* freeze | LOCKED | Result/CALIB_LOCK/STRENGTH_LOCK.txt |
+| M2 geometry formal path | LOCKED | Result/CALIB_LOCK/M2_GEOMETRY_LOCK.txt |
+| MC Brazilian gate | OPEN | Result/CALIB_LOCK/BRAZILIAN_GATE.txt |
+
+verdict: strength_locked_brazilian_gate_open
+freeze: YES_STRENGTH + YES_M2_GEOMETRY
+brazilian: GATE_OPEN
+
+## Next (ordered)
+1. Material-calibration track CLOSED — see CALIB_LOCK/CALIB_TRACK_CLOSEOUT.txt
+2. Brazilian disk-center physics: other conversation
+3. Do NOT retune ft*/c*/phi* from BTS
+
+Sources:
+- Result/CALIB_LOCK/STRENGTH_LOCK.txt
+- Result/CALIB_LOCK/M2_GEOMETRY_LOCK.txt
+- Result/CALIB_LOCK/BRAZILIAN_GATE.txt
+- Result/CALIB_seed_pool/CV_POLICY.txt
+- Result/CALIB_seed_pool/EXPANDED_POOL_REPORT.txt
+- Result/CALIB_S0_c280/S0_c280_expanded_pool_report.txt

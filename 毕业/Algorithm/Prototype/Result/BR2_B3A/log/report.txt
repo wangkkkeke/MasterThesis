@@ -1,0 +1,26 @@
+BR2-B.3A DEM Region & Stress Audit (OBSERVE ONLY)
+
+Fn convention (bond_force.c):
+  Fn = kn * (L - L0)
+  Fn > 0  => extension > 0  => TENSION
+  Fn < 0  => extension < 0  => COMPRESSION
+  Ft = bond_fs = 0 (no tangential spring)
+
+A1 Geometry (center band |x| < 0.005 m):
+  n_free_center = 45
+  n_FF_bonds_crossing_center_x = 80
+  n_PF = 38  n_FF = 176
+
+A2 Bond Fn sign (plateau):
+  PF: + 27 (71.1%)  - 11 (28.9%)  0 0
+  FF: + 96 (54.5%)  - 80 (45.5%)  0 0
+
+A3 Love-Weber center (|x|<0.005):
+  n_free=45  n(principal_max>0)=35  n(syy>0)=16
+  max(principal_max)=3.739e+08  max(syy)=2.264e+08
+
+Classification: Case 1
+  DEM covers center AND center has tensile principal_max>0
+  -> direction OK for BR3 Stress Field
+
+Solver unchanged. VTK/CSV under Result/BR2_B3A/

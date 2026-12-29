@@ -1,0 +1,34 @@
+BR2 center experiments seed=20260819 (final)
+
+SUMMARY TABLE
+=============
+case        first_r   first_x   on_axis  center_ff  center_ten  note
+baseline    0.298    -0.163     FAIL     ~2         0           —
+center_n3   0.298    -0.163     FAIL     2          0           vertical chain fn=0
+center_n7   0.298    -0.163     FAIL     2          0           longer chain still fn=0
+rscale075   0.264    +0.170     FAIL     5          1           util~1e-6; still off-center
+
+A) LONGER CENTER CHAIN (n3 / n7)
+================================
+Insert works (clear corridor + vertical chain).
+Chain bonds: Ft=300, vert_deg=0, but fn=util=0 before first break.
+Reason: corridor clear isolates the chain from surrounding fabric.
+=> topology disconnect, not missing particles / orientation / Ft.
+
+B) SMALLER R (scale 0.75) — valid after init-order fix
+======================================================
+R_mean 1.878 -> 1.419 mm; spheres after clip 194 -> 325; phi 0.80 -> 0.69.
+Center has more FF bonds (5) and 1 tensile, but util ~ 1e-6 (useless).
+First-break r/Rd: 0.298 -> 0.264 (slight inward), still off-axis |x|/Rd=0.17.
+Peak tensile util still in ring 0.25-0.30 / outer bins.
+
+OVERALL
+=======
+Neither longer forced chain nor 25% smaller particles fixes
+centrifugal first-break. Isolated seeding is the wrong topology fix;
+smaller R densifies but does not make geometric center the weakest link.
+
+Next options (not run yet):
+1. Connective center fill: insert without orphaning (relax into pack / no corridor wipe)
+2. Mesh-guided / SC center lattice (breaks Lock NO-SC)
+3. Accept BR2 as CORE-PASS / STRICT-FAIL for this Lock stack

@@ -1,0 +1,22 @@
+DEM pure-bend / four-point-bend QS
+PARALLEL_MIN v0.1 unchanged; sp=0.005 2x2; M_nom=1
+P: end +/- My, left u pinned, theta free (no cantilever tip P)
+F: 4PB supports @20%/80% L, loads @35%/65% L, mid M=M_nom
+EI_eff = |M|/|kappa|; kappa from ux(z) fit dtheta/dx @0.4-0.6L
+End-force tip QS reference EI_eff/EI = 23.6666
+
+P_pure_moment:
+  kappa=-4.163433e-03  kappa_EB=2.000000e-02  |k/kEB|=0.2082
+  EI_eff/EI=4.8037  (tip QS ref=23.6666)
+  sum|Fs|/sum|Mb|=53.5622  pe_Fs/pe_Mb=0.1822
+  mid_uz=-2.429781e-04
+
+F_four_point:
+  kappa=-9.543253e-03  kappa_EB=2.000000e-02  |k/kEB|=0.4772
+  EI_eff/EI=2.0957  (tip QS ref=23.6666)
+  sum|Fs|/sum|Mb|=101.7332  pe_Fs/pe_Mb=0.0375
+  mid_uz=-3.504100e-04
+
+Verdict (Bond Law/lattice vs end-force shear lock):
+  EI_eff/EI: P=4.80  F=2.10  tipQS=23.67
+  P/F much softer than tip QS => ~24x is mainly end-force BVP discrete shear path, not Bond Law alone.

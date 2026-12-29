@@ -1,0 +1,9 @@
+# Fig 4-2 cantilever mesh (Prototype left | Abaqus right)
+prototype_vtk_undeformed=D:\WK\毕业\Algorithm\Prototype\output\cantilever_wbs41_00000.vtk
+prototype_vtk_deformed=D:\WK\毕业\Algorithm\Prototype\output\cantilever_wbs41_final.vtk
+abaqus_odb=D:\WK\毕业\Algorithm\Prototype\cantilever_wbs41.odb
+abaqus_cae=D:\WK\毕业\Algorithm\Prototype\cantilever_wbs41.cae
+note=If ODB not in repo, use E:\cantilever_wbs41.odb from Abaqus PC
+mesh_nodes=117
+mesh_elements=240
+element_type=C3D4

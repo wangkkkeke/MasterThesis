@@ -1,0 +1,37 @@
+Prototype V2 - P3.1 Interface Static Continuity
+
+Layout: FEM[0,0.070] | DEM gap[0.070,0.130] | FEM[0.130,0.200]
+Load: axial tension Fx=2.0000e+03 at x=L, x=0 fully fixed
+kn=3.000e+08 spacing=0.0050 (B1R/B2 calibration)
+
+proxy=1792 free=768 bonds=6976 PF=128 FF=2048
+converged=1 (step<=200000) settle_streak=300
+
+u_total (x=L minus x=0)  = 4.220290e-06
+uxL_FEM(x=Lf)            = 1.419045e-06
+uxGap_L (DEM band @Lf)   = 1.532411e-06
+uxR_FEM(x=Lf+Ld)         = 2.694503e-06
+uxGap_R (DEM band @Lf+Ld)= 2.581204e-06
+jump_L=1.1337e-07 jump_R=1.1330e-07 jump_max=1.1337e-07
+jump_max/|u_total| = 0.0269 (tol=0.10)
+
+vmax_FEM=0.0000e+00 vmax_DEM=0.0000e+00 (velocity continuity @ settle)
+
+trac_L (LEFT iface, on gap DEM)  = -2.015446e+03
+trac_R (RIGHT iface, on gap DEM) = 2.011254e+03
+|trac_L+trac_R|/Fmax = 0.0021 (tol=0.10, momentum balance)
+|trac_L|/Fmax=1.0077 |trac_R|/Fmax=1.0056 (reference only)
+
+E: KE_fem=0.000e+00 SE_fem=2.872e-03 PE_bond=1.373e-03
+
+Checks:
+  1 Topology Proxy/Free/PF/FF        PASS
+  2 Runtime stable (no NaN)          PASS
+  3 Converged to quasi-static         PASS
+  4 Displacement continuity (jump)    PASS
+  5 Traction momentum balance         PASS
+  6 Energy finite/non-negative        PASS
+RESULT: PASS
+Note: trac_L/trac_R vs Fmax is reference only (DEM lattice
+discretization may not transmit 100% of axial load).
+Next: P3.2 Interface Dynamic Continuity.

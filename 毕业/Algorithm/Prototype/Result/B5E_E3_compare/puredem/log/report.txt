@@ -1,0 +1,31 @@
+identity,exploratory, not MultiFracS calibrated
+formal_acceptance,FORBIDDEN
+stage,E3_PureDEM_REF
+packing,rect_random_dense (same as E1-PACK/E2)
+seed,20260827
+architecture,PureDEM_full_block
+n_spheres,406
+n_fixed_bottom,20
+bond_num,806
+gap_tol,1.984188e-04
+kn_demo,2.400000e+08
+Ft_demo,5.000000e+01
+F_peak,1.282763e+03
+n_broken,69
+first_break_id,17
+first_break_step,681
+delta_first,4.086000e-04
+tip_first_id,17
+tip_first_step,681
+tip_first_xy,-2.027167e-03,-5.375162e-03
+W_damage,6.392621e-02
+D_damage,7.366552e-02
+n_broken_bbox,69
+n_detached,2
+gate_pack,1
+gate_bond,1
+gate_engage,1
+gate_break,1
+gate_nan,1
+gate_stop,1
+verdict,exploratory_ok

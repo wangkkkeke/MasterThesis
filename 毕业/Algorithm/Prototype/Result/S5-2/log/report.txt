@@ -1,0 +1,27 @@
+Phase-3 S5-2 â€?Coupled Loop (System Validation)
+
+for step:
+  FEM -> Proxy -> Bond -> DEM -> ForceReturn
+
+nstep              = 2000
+dt                 = 1.000e-07
+n_proxy / n_free   = 10 / 80
+n_iface (locked)   = 41
+max_AR             = 1.365500e-12
+max_map            = 9.122660e-13
+E0 / E_last / Emax = 1.047155e-01 / 1.046994e-01 / 1.049488e-01
+vtk_frames         = 21 (every 100 + final)
+pvd                = Result/S5-2/vtk/simulation.pvd
+
+Checks:
+  1 Runtime 2000 steps completed           PASS
+  2 Call order FPBDM each step           PASS
+  3 No NaN/Inf                           PASS
+  4 No out-of-bounds                     PASS
+  5 Energy finite (E <= 1e+03)            PASS
+  6 Interface bond count stable          PASS
+  7 Mapping err float-scale              PASS
+  8 Global Action-Reaction               PASS
+  9 VTK sequence + pvd                   PASS
+RESULT: PASS
+Phase-3 Symbiotic Coupling: FROZEN

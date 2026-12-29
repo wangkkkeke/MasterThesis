@@ -1,0 +1,43 @@
+BR2 D3 P3 multiseed verdict (T1b45+T2+P7t2+P8)
+Seeds: 20260819, 20260820, 20260821, 20260822, 20260823, 20260824, 20260825, 20260826
+Stack: unchanged physics; only BR2_PACK_SEED varied.
+
+FORMAL STATUS
+=============
+P3 CORE-PASS / BRAZILIAN-STRICT-FAIL
+First-break is DEM-controlled and consistently off-center (mean r/Rd = 0.245).
+Off-axis direction contains both stochastic packing variation and a mild systematic left bias.
+
+CHECKLIST
+=========
+P3:                          PASS (8/8)
+strict first-break:          FAIL (8/8 off-axis)
+interface-controlled:        NO (8/8 geom_zone=DEM)
+off-axis:                    YES (8/8, |x|/Rd in 0.11-0.22)
+off-center:                  YES (stable, r/Rd in 0.18-0.31)
+left bias:                   SECONDARY (x/Rd mean=-0.099, 6/8 negative)
+centrifugal first-break:     PRIMARY BLOCKER (mean r/Rd=0.245)
+
+MULTISEED FIRST-BREAK GEOMETRY
+==============================
+x/Rd: mean=-0.0986  std=0.1559  range=[-0.2204, +0.1860]
+y/Rd: mean=-0.0019  std=0.1895  range=[-0.2519, +0.2494]
+r/Rd: mean= 0.2452  std=0.0513  range=[ 0.1819, +0.3100]
+on_load_axis: 0/8
+
+INTERPRETATION
+==============
+1. Not InterfaceBond-controlled.
+2. Not pure random offset: RANDOM PACKING + MILD SYSTEMATIC BIAS.
+3. Core issue: stable off-center first-break (~0.2-0.3 Rd), not left-right alone.
+
+UPGRADED RESEARCH QUESTION
+==========================
+Why does the model systematically weaken away from the geometric center (ring-like
+weak zone near r~0.2-0.3 Rd) instead of breaking at disk center?
+
+NEXT INVESTIGATION (do not chase left bias first)
+=================================================
+- Center-neighborhood tensile bond-force radial distribution (pre-first-break)
+- Loading contact geometry (arc indentor, plate gaps)
+- DEM particle size / fabric near center

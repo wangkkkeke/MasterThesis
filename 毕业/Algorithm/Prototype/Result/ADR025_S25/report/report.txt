@@ -1,0 +1,3 @@
+ADR025-S25 far_field_no_sphere=PASS
+n_disk=282 n_mask=112 DEM=112 IFACE=0 FAR=0 OUT=0
+overlap=0 min_lambda=1.000000

@@ -1,0 +1,12 @@
+# S0 direct shear (c=280 MPa, phi=30, ft=24 MPa)
+
+ft=24.0 MPa c=280 MPa phi=30 deg seed=20260819
+macro_ref_only: c_ref=30 MPa phi_ref=59 deg
+n_points=3 n_ok_valid=3
+
+- sn_tgt=5 sn_peak=4.95 tau=55.69 MPa valid=1 post_peak (ref_tau~38.2 MPa)
+- sn_tgt=10 sn_peak=10.19 tau=66.96 MPa valid=1 cascade (ref_tau~47.0 MPa)
+- sn_tgt=20 sn_peak=20.34 tau=79.99 MPa valid=1 post_peak (ref_tau~63.9 MPa)
+
+tau_monotonic_in_sn=yes
+verdict=S0_probe_ok

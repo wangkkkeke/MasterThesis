@@ -1,0 +1,68 @@
+M2 Geometry Gate — FROZEN DEFINITION
+BUILD_STAMP=geom_gate_frozen_v2_20260826
+STATUS: definition frozen; Overall Geometry NOT declared PASS
+
+Scope of this freeze:
+  Gate DEFINITION and offline rejudgment rules only.
+  Does NOT change packing/OVclean algorithms, kn/ks, Ft, or lock.
+
+------------------------------------------------------------------------
+A. COMPOSITION GATE (hard)
+------------------------------------------------------------------------
+PASS iff for every arrangement seed in the cohort:
+  - N identical to master composition
+  - {Ri} multiset identical (Ri_match=1)
+Already satisfied by pack_repro_v2 lock_composition path.
+
+------------------------------------------------------------------------
+B. TOPOLOGY / STATISTICS GATE (hard)
+------------------------------------------------------------------------
+Metrics (CONTACT after OVclean, among cohort members that enter B):
+  - phi_int   (report span; band thresholds may be tightened later)
+  - Z_int     span <= Z_SPAN_MAX = 0.15
+  - Nb        span <= NB_SPAN_MAX = 20
+  - fabric_aniso span <= FAB_SPAN_MAX = 0.015
+
+RULES:
+  - fabric gate remains STRICT.
+  - arr23 is NOT waived (fabric proven to drive EA_ratio↑ → E↑).
+  - Cohort spans computed on arrangements that have valid post-clean
+    topology metrics.
+
+------------------------------------------------------------------------
+C. OVclean NUMERICAL CLEANLINESS GATE
+------------------------------------------------------------------------
+R_ref = R_MIN = 1.6e-3 m
+
+PASS C iff ALL:
+  (C1) ov_h           <= eps_abs = 1.0e-10 m
+  (C2) ov_h / R_ref   <= eps_rel = 6.25e-8
+  (C3) macroscopic hard-overlap gate NOT triggered (section M)
+
+n_ov:
+  - DIAGNOSTIC ONLY
+  - MUST NOT be used as sole FAIL criterion
+  - May be logged at cut=eps_abs for audit
+
+Intent:
+  Eliminate physically meaningful geometric penetration;
+  require only a scale-justified numerical cleanliness level.
+  Do NOT require driving residuals below 1e-11.
+
+------------------------------------------------------------------------
+M. MACROSCOPIC HARD-OVERLAP GATE (independent hard fail)
+------------------------------------------------------------------------
+FAIL (overrides C) if ANY:
+  (M1) ov_h / R_ref > eps_macro_rel = 1.0e-4
+  OR
+  (M2) ov_h         > eps_macro_abs = 1.0e-6 m
+
+------------------------------------------------------------------------
+OVERALL GEOMETRY
+------------------------------------------------------------------------
+Overall PASS only if A AND B AND C all PASS (and M not failed).
+Updating this definition does NOT by itself make Overall PASS.
+
+HOLD:
+  GO_lock_kn_ks: NO
+  GO_T2_Ft: HOLD

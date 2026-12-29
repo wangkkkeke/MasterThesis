@@ -1,0 +1,10 @@
+M2 formal kn->E round-1
+geom_exit=CLEAN ov_hard=0.000e+00
+phi_all=0.814027 phi_int=0.840200 N=299 n_bond=548
+ks_frozen=1.200000e+08
+map_points=3 mono=YES fit_ok=YES topo_ok=YES
+KN_TO_E_MAP: PASS (identifiable)
+kn_working_point: NOT_LOCKED
+GO_ks_to_nu: READY (after choosing kn later)
+GO_lock_kn: NO
+GO_T2_Ft: NO

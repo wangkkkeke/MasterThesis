@@ -1,0 +1,4 @@
+Phase-4 B2 PASS
+Uniaxial tension: kn calibrated to continuum E order.
+kn=3.000000e+08 (kn0=E*spacing, scale=1.000)
+Next: B1R or B3

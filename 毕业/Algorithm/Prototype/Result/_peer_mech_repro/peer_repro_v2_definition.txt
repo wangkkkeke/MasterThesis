@@ -1,0 +1,21 @@
+Peer reproduction v2 — definition (frozen D3)
+
+P1 Continuum capability (optional external anchor):
+  Pure FEM center tension (e.g. A1). Scores continuum ability only.
+  Does NOT prove D3 symbiotic sequencing.
+
+P2 D3 takeover (must be Lock-admissible symbiotic OUT):
+  Morphology = ADR025 freeze (far FEM + DEM strip + Proxy/Mapping/IB).
+  Before DEM fracture onset: continuum/FEM field shows center tension
+  dominant vs polar (Phase1 signature on the symbiotic case itself).
+  Interface continuous; PF polar cascade is FAIL mode, not success.
+
+P3 Center-near DEM fracture (same OUT as P2):
+  First break / primary crack center-near in DEM subdomain.
+  If P2 passes but P3 fails → Phase2-type (tension built, wrong break locus).
+
+Admissible evidence:
+  New Result dir under Calibration Lock (SPACING=0.004; Ft* not 50/500 archive).
+  Inadmissible: (archived) BR2_Strip_F, PureDEM dig trees, peer conversion copy.
+
+Pass rule: P2 ∧ P3 on admissible OUT. P1 alone never = Peer PASS.

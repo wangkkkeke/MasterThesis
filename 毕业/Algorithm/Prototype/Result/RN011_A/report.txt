@@ -1,0 +1,15 @@
+RN-011 Phase A -- Force Array Audit
+
+Setup: identical to BR1.3 (Boundary Completion ON, params frozen).
+Log window: steps 180000-220000 (fine every 100 in [208000,212000]).
+Output: Result/RN011_A/force_audit.csv
+
+Fail-fast scan:
+  after_clear_node   nonzero rows: 0 (expect 0)
+  after_sphere_clear nonzero rows: 0 (expect 0)
+
+Interpretation:
+  - If after_clear_node is always 0: clear works; check step_start for
+    residual node_f from previous step mapping.
+  - Compare after_fem_step vs after_wall_fem: internal force magnitude.
+  - Compare step_start node_f vs previous after_mapping.

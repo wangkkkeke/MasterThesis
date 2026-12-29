@@ -1,0 +1,6 @@
+BR1 - Brazilian Disc Static Elastic
+RESULT: PASS
+Reaction!=0, momentum balance, and displacement continuity at both
+Platen<->Strip and Lobe<->Strip interfaces verified under quasi-static
+diametral compression (Gmsh disk_br1.geo, 2 real loading platens).
+Manual VTK inspection in ParaView still recommended before BR2.

@@ -1,0 +1,12 @@
+Case W — Dynamic Wave-Transmission Benchmark
+layout: FEM[0,0.75] | DEM[0.75,1] tip pulse on DEM
+T10 NX=15 NY=2 NZ=2; BPM_PACKED CONTACT PARALLEL_MIN B.1
+P0=50 Tp=5.000e-05 T_sim=1.500e-03 dt=2.123e-08 steps=70656
+nnode=775 ntet=360 nsphere=5875 nbond=10576 tip=69
+scales s_n=2.84 s_s=1.21 s_b=0.50
+no bond failure: sig_c=tau_c=0; bond_check_break not called
+EB remark only (not pass gate):
+  c_bar~5477.23  c_g_EB_prior~2819  f0=20000  lambda~0.14095
+  L_DEM/lambda~1.77 (separability remark)
+Measure c_g from curve/Uz_xt.csv stations — not EB prior.
+vtk frames=252

@@ -1,0 +1,15 @@
+Consistent EB pure-bend probe (no QS)
+PARALLEL_MIN v0.1 unchanged; sp=0.005 2x2
+field: ux=+kappa*x*z, uz=-kappa*x^2/2, thy=kappa*x
+us=contact tang(u+th x r); kappa=1.000e-05
+
+EI_EB=5.0000000000000007e+01
+Full:  My=2.2089163727782987e-04  EI_dem=|My|/k=2.2089163727782985e+01  EI_dem/EI=4.417833e-01
+Fs_only (diag): My=-2.1582906611820156e-10  |My|/k/EI=4.316581e-07
+Mb_only (diag): My=-7.3631077818512526e-05  |My|/k/EI=1.472622e-01
+Fn_only (diag): My=2.9452293092540851e-04  |My|/k/EI=5.890459e-01
+Fs vs Mb |My| share (diag): Fs=0.00% Mb=100.00%
+
+Verdict:
+  No large spurious shear-bending stiffness under consistent EB.
+Note: Fs/Mb rows are frozen-field diagnostics; do not add as EI.

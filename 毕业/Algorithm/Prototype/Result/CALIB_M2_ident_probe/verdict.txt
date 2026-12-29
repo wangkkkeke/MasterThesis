@@ -1,0 +1,17 @@
+M2 identifiability probe AFTER rect void-fill densify
+NOT calibration; NOT T2; disk L1 is REFERENCE ONLY
+phi_jammed_TRUE=0.799110 phi_interior=0.819674 target_band=[0.83,0.85]
+N=299 n_inserted=3 Rmean=2.009296e-03 s_final=0.988857 conv=1
+overlap_max=0.000000e+00 overlap_sum=0.000000e+00 n_overlap_pairs=0
+caseA SPACING rcut = diagnostic only
+caseB 2Rmean rcut = secondary
+caseC alpha(Ri+Rj)=1.05 = preferred Z sense (PENDING)
+Z_caseC=3.993311 (smoke network)
+ks=0:  E=1.096687e+10 nu=-1.608863e-01 Es=0.000000e+00 sum_us=2.113182e-03 n_us=514
+ks=0.5kn: E=4.734528e+10 nu=-1.152060e-01 Es=3.985506e-02 sum_us=4.847958e-04 n_us=514
+nu_responds_to_ks=YES
+ks_enters_energy=YES
+phi_gate=FAIL
+overlap_gate=PASS
+Z_caseC_gate=PASS
+GO_M2_calib_driver=NO

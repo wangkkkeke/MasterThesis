@@ -1,0 +1,942 @@
+\n===== PAGE 1/21 =====\nComputational Particle Mechanics (2025) 12:1861–1881
+https://doi.org/10.1007/s40571-025-00903-6
+Numerical assessment of the rupture mechanisms in Brazilian test
+of brittle materials
+N. Rajaei Moghaddam1 · M. Bahaaddini2
+· H. Jalalifar1 · M. Serati3
+Received: 17 June 2024 / Revised: 29 December 2024 / Accepted: 17 January 2025 / Published online: 3 February 2025
+© The Author(s) under exclusive licence to OWZ 2025
+Abstract
+The Brazilian test is probably the most widely accepted method for estimating the tensile strength of brittle materials due
+to its simplicity in sample preparation and ease of testing. However, despite its widespread use, various shortcomings have
+been noted since its introduction in the early 1940s. Overlooking these ﬂaws has been shown to result in inaccuracies when
+determining the tensile strength of a given material. This study employs discrete element numerical simulations to explore
+some of these shortcomings in detail, with a particular interest in the loading platen curvature and stress distribution within
+the Brazilian disc and their impacts on the process of crack initiation and propagation. Micro-properties of the bonded particle
+model were ﬁrst calibrated for a typical brittle material under different loading conditions. Loading platens with different
+jaw curvatures (disc-to-jaw curvature ratio in the range of 0 to 0.8) were simulated and the cracking mechanism inside the
+Brazilian disc was investigated. Results show that for curvature ratios less than 0.67, cracks are almost always generated in the
+vicinity of loading platens. When the curvature ratio approaches 0.8, tensile cracks initiate from the disc centre possibly due
+to the longer contact length available. A sensitivity analysis on the effect of disc and loading platen parameters was further
+conducted and it was found that particle and bond modulus, wall modulus, and particle & bond normal/shear stiffness are the
+key parameters controlling the transition of the crack initiation point from underneath of loading platens to the disc centre.
+Keywords Tensile Strength · Brazilian Test · Jaw Curvature · Crack initiation · Bonded Particle Model
+1 Introduction
+The tensile strength of brittle materials is of great importance
+in several mining and civil engineering applications, such
+as rock blasting and fragmentation, slope stability, damage
+zone around mining openings, geothermal energy extraction,
+hydraulic fracturing and caprock failure. Around under-
+ground openings tensile damage may play dominant roles
+in development and progressive damages [1]. Determining
+the tensile strength of geomaterials has been a longstanding
+challenge for mining and rock engineers for decades. Direct
+measurement of this critical strength property has proven
+B M. Bahaaddini
+m.bahaaddini@ut.ac.ir
+1
+Department of Mining Engineering, Faculty of Engineering,
+Shahid Bahonar University of Kerman, Kerman, Iran
+2
+School of Mining Engineering, College of Engineering,
+University of Tehran, Tehran, Iran
+3
+School of Civil Engineering, The University of Queensland,
+Brisbane, Australia
+difﬁcult in practice, primarily due to challenges in sample
+preparation and conducting accurate tests on brittle rock-like
+materials.
+Various methods have been devised to instead indirectly
+assess the tensile strength of brittle and semi-brittle solids,
+with the Brazilian test method emerging as the most favoured
+test. The popularity of the Brazilian test primarily stems
+from its straightforward sample preparation and its use of
+compression-based loading conditions. The method was pre-
+sented by Carneiro [2] and Akazawa [3] in the early 1940s,
+but the validity of this approach has been questioned by many
+sinceitsearlyintroductionincludingFairhurst[4],Hobbs[5],
+Jaeger and Hoskins [6], Hudson [7], Hooper [8] and Hawkes
+andMellor[9],amongstothers.Themostimportantcomment
+refers to initiation of the tensile crack from the disc centre.
+According to the ASTM [10] and the ISRM standards [11],
+the applied diagonal compressive load (a line with a minimal
+contact width) at the point of failure can be used to determine
+the tensile strength of rock material according to Eq. 1:
+σt  2P
+π Dt  0.636 P
+Dt
+(1)
+123
+\n===== PAGE 2/21 =====\n1862
+Computational Particle Mechanics (2025) 12:1861–1881
+where P is the applied load at the failure point, D and t are
+the diameter and thickness of the disc, respectively.
+To provide a valid estimate of the tensile strength in the
+Brazilian test, it is vital to understand the stress distribution
+and mechanism of crack initiation inside a Brazilian sample.
+Some efforts have been made to eliminate the stress concen-
+tration at the loading points and enforce the crack to initiate
+at the disc centre. Such attempts include the use of ﬂattened
+Brazilian discs [12, 13], platens having identical curvature
+of the disc [14, 15], different types of spacers between platen
+and disc [16, 17], and incurved Brazilian disc [18]. How-
+ever, further validation of these methods is still required when
+applied to different types of brittle materials. Additionally,
+challenges in sample preparation pose another limitation for
+most of these approaches.
+Previous studies on the stress distribution and failure
+mechanism in Brazilian tests can be divided into three main
+categories: analytical, experimental and numerical mod-
+elling. Hondros [19] developed an analytical solution, based
+on plane stress condition, to calculate the radial and tan-
+gential stresses inside a Brazilian disc subjected to uniform
+pressure distribution on a short strip on the circumference
+of the sample. In addition, other researchers also tried to
+consider different forms of stress distribution at the loading
+platens to develop analytical models to calculate the stress
+ﬁeld and its distribution in the Brazilian disc [20–25].
+Some efforts have been carried out to understand the fail-
+ure mechanism using experimental tests. Wang et al. [12]
+proposed the ﬂattened Brazilian disc to guarantee crack ini-
+tiates at the disc centre. They noted that the width of the
+ﬂat end must be greater than a crucial value (2α ≥20° (α
+is the half of contact angle at the disc centre)) to ensure
+tensile crack initiates at the centre. However, their results
+were limited to a single type of material. Erarsalan et al. [14]
+and Erarsalan and Williams [15] designed platens having the
+curvature ratio (radius of loading platen to the disc radius)
+of 1. They deduced that a 20° arc provides a good estimate
+of the tensile strength. However, using the curvature ratio
+of 1 stress concentration occurs at the boundary of loading
+platens and the disc circumference. In a more recent study
+by Serati et al. [26], over 450 experiments were conducted
+on various types of brittle materials including hard rocks,
+ceramics, Poly(methyl methacrylate), and different polymer
+types. Using advance image processing and ultra-high-speed
+photography techniques, they observed eight different failure
+modes in Brazilian test. Their ﬁndings, supported by further
+theoretical formulations [27, 28], suggested that the diver-
+sity of failure modes could be attributed to factors such as
+jaw curvature, undesired friction mobilized at contact areas,
+material brittleness, heterogeneity, and pre-existing defects
+in the sample matrix. The above studies suggest that the key
+challenge lies in conducting experiments on various mate-
+rials with diverse origins and the necessity for large and
+diverse statistical populations. This makes it difﬁcult to thor-
+oughly investigate the impact of different parameters on
+stress distribution and failure mechanisms in the Brazilian
+test. Numerical modelling can provide a suitable alternative,
+e.g. the studies conducted by [12, 15, 29–40].
+Unlike the continuum-based numerical models, the dis-
+crete element method (DEM) is a powerful numerical tool for
+studying the cracking mechanism in geomaterials where the
+material is simulated using discrete bodies interacting at con-
+tact points. Particle ﬂow code (PFC), in particular, is a DEM
+software that has been successfully employed for studying
+the cracking mechanism under different loading conditions
+in brittle materials [41–43]. Ma et al. [44] studied the crack-
+ing mechanism in the Brazilian test to investigate the failure
+mechanism. They classiﬁed acoustic emission (AE) events
+into (microcracks) explosive (tensile), shear and implosive
+sources. Omidimanesh et al. [45] carried out mode I fracture
+toughness of cement sheath in Brazilian disc having hol-
+low centre cracked (HCC) and the cracked straight through
+(CST). The resulting HCC and the CST tests estimate a sim-
+ilar fracture toughness due to a tensile stress distribution.
+Sun et al. [46] investigated the failure mechanism of layered
+shaleintheBraziliansplittingtestusingtheparticleﬂowcode
+(PFC). Three types of failure mechanisms were observed in
+their experiments including; shale matrix tensile failure, ten-
+sile failure along the bedding plane and tensile–shear failure
+of mix along the shale matrix and bedding plane. Qi et al.
+[47] employed PFC to investigate the failure process of Beis-
+han granites under different temperature conditions. Based
+on their simulations, temperature can result in a decrease in
+the bond strength and makes it more apt to rupture. Similar
+studies have also been carried out to record generated crack
+registration in the Brazilian disc [48–52]. Farhidzadeh et al.
+(2014) separated two types of shear and tensile cracks based
+on the classiﬁcation of acoustic emission (AE) events using
+RA ratio (rise time to peak amplitude), as shown in Fig. 1.
+Ma et al. [44] used moment matrix calculations to separate all
+cracks into implosion, explosion, and shear cracks. Despite
+many such successful researches on the effect of pre-existing
+fracturesonthefailuremechanismsintheBraziliantest,stud-
+ies on crack evolution during the test and the effect of loading
+platen curvature on stress distribution and failure mechanism
+are largely understudied. In addition, the identiﬁcation of ten-
+sile and shear-generated cracks has been less explored. DEM
+offer a systematic approach to categorize total cracks gener-
+ated into shear and tensile types, presenting a robust solution
+to address many of the aforementioned limitations.
+This study aims to explore the impact of jaw curvature on
+the failure mechanism, crack initiation, and fracture propa-
+gation within the Brazilian test utilizing the bonded particle
+model (BPM). Initially, the micro-properties of the BPM
+were calibrated using experimental tests conducted on a brit-
+tle synthetic material. The accuracy of the numerical model
+123
+\n===== PAGE 3/21 =====\nComputational Particle Mechanics (2025) 12:1861–1881
+1863
+Fig. 1 Classiﬁcation of acoustic emission events a A typical AE signal [53, 54], b Conventional crack classiﬁcation method [55]
+in assessing stress distribution within the Brazilian tests was
+then evaluated through comparison with various analytical
+models. Next, the inﬂuence of jaw curvature on crack initia-
+tionandfailuremodeswasinvestigatedbysimulatingloading
+platens with disc-to-jaw curvature ratios ranging from 0 to
+0.8. A sensitivity analysis was ﬁnally conducted to assess
+the effects of micro-properties on the fracture mechanism
+and tensile strength, further exploring the impact of different
+parameters.
+2 Numerical model SET-UP
+In this study, the failure mechanism in Brazilian discs was
+investigated using the BPM in 2D. In the BPM, the intact
+material is simulated using elastic circular particles bonded
+at contact points and the rupture is simulated by breakage of
+bonds between particles. Three main elements of wall, par-
+ticle and bond are used for the simulation of the different
+phenomena in PFC. Particles obey Newton’s laws of motion
+while walls follow the force–displacement law. Particles are
+connected using bonds, resulting in a bonded material that
+can resist tension and restrict the free shear movement of the
+particles towards each other. Three main bonding approaches
+have been employed in PFC for the simulation of brittle mate-
+rials, namely contact bond (CB), parallel bond (PB) and ﬂat
+joint (FJ) models. Previous studies have shown that the CB
+and PB models result in an unrealistically low ratio of uniax-
+ial compressive strength to tensile strength as well as a low
+internal friction angle for rock materials. These deﬁciencies
+are due to the circular shape of particles and the excessive
+rotation of particles at contact points [56, 57]. However, these
+shortcomings have been improved by the induction of the
+FJ model, as shown in Fig. 2. In this model, the FJ contact
+bond is applied between particles with a distance less than
+an installation gap go. Notional skirted surfaces are assigned
+at these contact points and these surfaces can be divided into
+elements. The FJ elements can be bonded or unbonded. The
+strength of bonded element follows the Coulomb criterion
+with the tension cut-off. When the applied normal stress
+exceeds the element’s tensile strength, the element breaks
+in tension and a tensile crack is generated which is followed
+by changing the element state to unbonded. Likewise, the
+shear strength of the bonded element is deﬁned by micro-
+parameters of FJ cohesion and friction angle. When the shear
+stress exceeds the shear strength, the element breaks in shear.
+A shear crack is then generated and the element state is
+changed to unbonded with the residual shear strength [57].
+2.1 Calibration of micro-properties
+An essential step in the numerical simulation of the BPM
+prior to mechanical analysis is the calibration of micro-
+parameters [58]. The BPM micro-parameters cannot be mea-
+sured directly and they are commonly determined indirectly
+by mechanical properties of laboratory-scale experiments
+(Itasca Consulting Group Inc.) [59].
+In this study, the micro-properties of the numerical mod-
+els were calibrated based on the mechanical properties of
+a synthetic brittle material. The grout, cement-based and
+non-shrinking material manufactured by ITW Polymers and
+Fluids was used which is a compound of Portland cement,
+ﬂy ash (low quartz) and additives nonhazardous. The prepa-
+ration of samples involved mixing these mixtures with water
+based on the recommended ratio by the manufacturer (4 L of
+water to 20 kg). The mixtures were poured into moulds and
+after 24 h they were removed from the moulds and kept in
+an oven to cure at a temperature of 55 °C for 28 days with
+a constant temperature and humidity. The uniaxial, triaxial
+compressive tests, and Brazilian tests were undertaken using
+the MTS test machine.
+In numerical experiments, a vessel consisting of friction-
+less walls, with the same dimension as physical experiments,
+was generated. Particles having a minimum radius (Rmin)
+of 0.45 mm and a maximum to minimum radius ratio
+(Rmax/Rmin) of 1.5 with normal distribution were randomly
+123
+\n===== PAGE 4/21 =====\n1864
+Computational Particle Mechanics (2025) 12:1861–1881
+Fig. 2 Skirt-shaped contact of the
+ﬂat joint model [57]
+placed in the vessel. The mechanical properties of particles
+were then applied and an isotropic stress was applied between
+particles to achieve a dense packing of well-connected parti-
+cles. Finally, bonds are installed at grain-grain contacts with
+a distance less than or equal to the installation gap ratio [59].
+The micro-properties of particles and bonds were cali-
+brated based on the methodology developed by Bahaaddini
+et al. [56]. The calibration process involves determining
+the micro-properties in an iterative manner. First, indirect
+Brazilian tensile tests (according to ASTM standards) were
+performed to reproduce the tensile strength measured in the
+laboratory. The tensile strength is controlled by the FJ bonded
+fraction and the FJ tensile strength. Then, by undertaking
+the uniaxial compression test, the Poisson’s ratio and elas-
+tic modulus are calibrated. The Poisson’s ratio is affected
+by the normal stiffness-to-shear stiffness ratio of particles kn
+ks
+and bonds kn
+ks while the elastic modulus is controlled by the
+elastic modulus of particles Ec and bond Ec. The uniaxial
+compressive strength (UCS) is then reproduced by modify-
+ing the FJ cohesion. Finally, the internal friction angle is
+calibrated in triaxial compression tests at different normal
+stresses by altering the friction angle of the skirt-shaped bond
+andthefrictioncoefﬁcientoftheunbondedcontacts(formore
+details refer to Bahhaadini et al. [56]). The calibrated micro-
+properties are summarised in Table 1.
+The results of numerical tests for the calibrated model
+under indirect tensile, uniaxial and triaxial compression tests
+are shown in Figs. 3, 4 and 5. In the indirect tensile tests,
+samples failed by axial splitting along the loading direc-
+tion in both experimental and numerical tests. In the uniaxial
+compression test, both numerical and experimental samples
+failed by generation of tensile crack parallel to the loading
+direction while in triaxial compression tests, the shear fail-
+ure bands can be observed in specimens. A comparison of
+the strength under different loading conditions (see Fig. 5a)
+shows that the numerical model can reproduce the failure
+envelope under different loading conditions. The mechanical
+properties of the calibrated numerical model are compared
+with experimental tests in Table 2 which shows a good agree-
+ment between them.
+2.2 Validation study
+To investigate the validity of the numerical model in repro-
+ducing the stress state inside the Brazilian disc, the radial
+and tangential stresses along the loading direction were mea-
+sured and compared against the analytical model. Numerical
+specimens having a diameter of 54 mm and the mechan-
+ical properties noted in Table 1 were generated. Loading
+platens with different curvatures was simulated using the
+wall logic. The upper and lower walls moved towards each
+other with a constant displacement rate. The displacement
+rate was chosen small enough to ensure that the model remain
+in quasi-static condition. The vertical displacement was mea-
+sured by recording the position of the upper and lower walls
+123
+\n===== PAGE 6/21 =====\n1866
+Computational Particle Mechanics (2025) 12:1861–1881
+Table 1 Calibrated
+micro-parameters of the
+ﬂat-jointed model for grout
+Particle micro-properties
+Flat-joint micro-properties
+Density (kg/m3)
+1984
+Installation gap ratio (g/Rmin)
+0.4
+Ec(GPa)
+5.9
+Ec (GPa)
+5.9
+kn/ks
+2.6
+kn/ks
+2.6
+Friction coefﬁcient,μ
+0.5
+Bonded fraction ratio
+1.0
+Number of elements
+2
+Tensile strength (MPa)
+5.12
+Cohesion (MPa)
+11.0
+Friction angle (◦)
+28
+Table 2 Results of physical
+experiments and the calibrated
+numerical models
+σt (MPa)
+v
+E (GPa)
+UCS (MPa)
+ϕ (◦)
+C (MPa)
+Experimental tests
+3.88
+0.19
+7.9
+33.4
+44.2
+7.0
+Numerical models
+3.44
+0.19
+8.4
+35.1
+42.4
+7.3
+Fig. 6 Numerical simulation of the indirect Brazilian tests with differ-
+ent jaw curvatures (measurement areas are placed along the loading
+direction)
+during the experiment. By movement of walls, the applied
+force on specimens increases where the reaction force on
+these walls was measured as the applied normal force. Mea-
+surement areas were deﬁned in numerical models along the
+vertical diameter of the discs, as shown in Fig. 6. These mea-
+surement areas compute the stress state at different loading
+stages. As stresses in measurement areas are computed based
+on contact forces between particles, the size of measurement
+areas was chosen around 5 times of the particle size to ensure
+a uniform stress distribution in each measurement area. The
+vertical and horizontal stresses in the measurement areas cor-
+respond to radial and tangential stresses along the loading
+direction, respectively.
+The measured radial and tangential stresses along the
+loading direction at the failure point were compared against
+the analytical solution presented by Hondros [60] which
+was developed for a Brazilian disc subjected to a uniform
+pressure, p, distributed over a short strip on the specimen
+circumference:
+σr  −2p
+π
+
+α +
+n∞
+
+n1
+
+1 −
+
+1 −1
+n
+ r
+R
+2	
+ r
+R
+2n−2
+sin(2nα) cos(2nθ)
+
+(2)
+σθ  −2p
+π
+
+α −
+n∞
+
+n1
+
+1 −
+
+1 + 1
+n
+ r
+R
+2	
+ r
+R
+2n−2
+sin(2nα) cos(2nθ)
+
+(3)
+where σr and σθ are radial and tangential stresses, r and θ
+are the polar coordinates of a disc with the radius of R and α
+denotes half of the loading contact angle. Compressive stress
+is denoted by a negative sign, while tensile stress is denoted
+by a positive sign.
+In the validation study, loading platens with different jaw
+curvatures were generated. The radius of specimens was kept
+constant (RD  27 mm) while the radius of the jaw (RJ)
+was changed to make different jaw curvature ratios (ρ 
+RD/RJ). The contact loading angle 2α changes with the
+change in the jaw curvature. The contact angle was measured
+based on Eq. 4 developed by Markides and Kourkolis [22]
+as follows;
+α 
+
+2K p
+πwRD(1 −ρ)
+(4)
+123
+\n===== PAGE 7/21 =====\nComputational Particle Mechanics (2025) 12:1861–1881
+1867
+Fig. 7 Comparison of the measured radial and tangential stresses along the vertical diameter in numerical models against the analytical model inside
+the Brazilian disc for different jaw curvature ratios: a ρ  0, b ρ  0.25, c ρ  0. 5, d ρ  0.57, e ρ  0.67 and f ρ  0.8
+123
+\n===== PAGE 8/21 =====\n1868
+Computational Particle Mechanics (2025) 12:1861–1881
+Fig. 8 Crack evolution in the
+Brazilian disc for ﬂat loading
+platen (jaw curvature ratio 0)
+where K  (kD + 1)/(4μD) + (kJ + 1)/(4μJ) in which and
+μ is the shear moduli,k denote the corresponding Muskhe-
+lishvili’s constants and w is the thickness of the disc.
+Subscripts D and J denote the corresponding values for disc
+and jaw materials, respectively. The measured radial and tan-
+gential stresses are compared against the analytical model in
+Fig. 7. Results show that the tangential stress is compressive
+close to the loading platens and its sign changes to tensile as
+moves away from the loading platens. For all jaw curvatures,
+except that of 0.8, the radial stress at the top and bottom of
+the disc (adjacent to the loading rigs) is several times greater
+than the tangential stress (both compressive) and the stress
+values decrease with an increase in distance from the loading
+platens. With an increase in the jaw curvature ratio from 0
+to 0.8, the compressive stresses at the top and bottom of the
+samples gradually decrease and the tangential stresses at the
+centre of the disc reach the tensile strength of material. In
+this case, the accumulation of cracks will move towards the
+central part of the disc.
+The measured numerical radial and tangential stresses
+show a good agreement with analytical results at different
+jaw curvature ratios shown in Fig. 7. The slight difference of
+radial stress between the numerical and analytical model for
+jaw curvature ratios of 0.67 and 0.8 close to loading platens
+may be due to the discrete nature of numerical model when
+the applied load directly applied to the particles as well as
+the assumption of constant contact loading angle in the ana-
+lytical model. Further studies on the evolution of contact
+123
+\n===== PAGE 9/21 =====\nComputational Particle Mechanics (2025) 12:1861–1881
+1869
+Fig. 9 Crack evolution in the Brazilian disc for jaw curvature ratio of 0.25
+loading angle during loading regime are recommended for
+future studies. The presented results clearly show that the
+employed numerical model can be used to explore the stress
+distribution and cracking evolution in the Brazilian test.
+3 Eﬀect of the loading platen curvature
+on the failure mechanism
+To investigate the effect of the jaw curvature on the results
+of the Brazilian test and the failure mechanism, numerical
+models having different jaw curvature ratios in the range of
+0 to 0.8 were simulated. The calibrated micro-parameters
+of the BPM noted in Table 2 were used while the radius of
+the loading walls was changed to make jaws with different
+curvatures. The applied normal force and the crack evolution
+were recorded in the process of the movement of the platen.
+3.1 Process of crack initiation and propagation
+inside the Brazilian disc
+The process of crack initiation and propagation inside the
+disc for different jaw curvature ratios is shown in Figs. 8,
+9, 10, 11, 12 and 13. The generated cracks in the Brazilian
+disc at different stages of loading (blue circles on the stress-
+displacement graphs) are shown. For the ﬂattened loading
+frame (ρ  0), a tensile crack initiates underneath of loading
+plats when the applied load is around 60% of the peak load.
+At about 85% of the peak load (Fig. 8(e)), small damaged
+zones appear at each end which is followed by propagation of
+123
+\n===== PAGE 10/21 =====\n1870
+Computational Particle Mechanics (2025) 12:1861–1881
+Fig. 10 Crack evolution in the Brazilian disc for the jaw curvature of 0.5
+cracks along the loading direction. A limited number of shear
+cracks are generated in specimens only after a brittle failure
+and a sharp drop in the applied force. As the jaw curvature
+increases, the contact length of the loading platens with the
+sample increases and initiation and concentration of cracks
+transferred from under loading platens to centre of the disc. It
+can be observed that the contribution of tensile cracks to the
+failure is much greater than that of shear cracks. Therefore,
+shear cracks have less contribution to the failure process in
+the Brazilian test.
+3.2 Effect of jaw curvature
+on the stress-displacement curve
+The measured stress and displacement for different jaw cur-
+vatures are compared in Fig. 14. For the jaw curvature ratio
+of 0 and 0.25, no signiﬁcant difference can be observed in
+the measured peak stress while a slight increase in the peak
+stress is observed for the increase in the jaw curvature from
+0.25 to 0.67. A similar ﬁnding was observed in experimen-
+tal tests of Serati et al. [26] and Komurlu et al. [61] where
+an increase was observed in the strength with the change in
+the jaw curvature from 0 (ASTM standard) to the jaw curva-
+ture of 0.67 (ISRM standard). No signiﬁcant change can be
+observed in the measured displacement for a jaw curvature
+ratio less than 0.57. For jaw curvatures greater than 0.67, a
+123
+\n===== PAGE 11/21 =====\nComputational Particle Mechanics (2025) 12:1861–1881
+1871
+Fig. 11 Crack evolution in the Brazilian disc for the jaw curvature of 0.57
+signiﬁcant change can be observed in the stress-displacement
+curves where the failure occurs at a lower displacement and a
+higher peak stress. An increase in the jaw curvature from 0.67
+to 0.8 resulted in an increase in the measured peak strength
+from 3.76 to 4.57 MPa. A similar ﬁnding has been presented
+by Markides and Korkulis [22] using an analytical closed-
+from solution where they showed that for the jaw curvature
+ratio in the range of 0 to 0.67, the differences are not signif-
+icant and may not exceed more than 2%. However, they did
+not recommend the use of jaws with a curvature ratio greater
+than 0.67 which leads to erroneous increased estimation of
+tensile strength.
+4 Parametric study
+Results of previous studies have shown that the mechanical
+properties of the disc and loading platen may affect the mea-
+sured peak strength and the failure mechanism [26, 31]. To
+explorehowthestressdistributesinsidetheBraziliandiscand
+the failure occurs for different jaw curvatures, the mechani-
+cal properties of the calibrated model noted in Table 2 were
+used for the parametric study.
+4.1 Mechanical properties of the disc
+4.1.1 FJ Tensile strength
+Intheﬂat-jointbondedmodel,thegenerationoftensilecracks
+in the material is signiﬁcantly controlled by the FJ tensile
+123
+\n===== PAGE 12/21 =====\n1872
+Computational Particle Mechanics (2025) 12:1861–1881
+Fig. 12 Crack evolution in the Brazilian disc for the jaw curvature of 0.67
+strength. To investigate the effect of FJ tensile strength, the
+FJ tensile strength was varied in the range of 4 to 7 while
+other micro-parameters were kept constant (Table 1). The
+measured peak stress and the crack initiation stress were
+measured for the jaw curvatures of 0.57, 0.67 and 0.8 and
+the results are presented in Fig. 15. The results show that an
+increase in micro-scale tensile strength leads to an increase in
+the estimated tensile strength and the crack initiation stress.
+No signiﬁcant change was observed in the failure mecha-
+nism at different curvature ratios which are consistent with
+the results presented in Figs. 11, 12, and 13.
+4.1.2 FJ cohesion and FJ friction angle
+The shear strength of contacts in the BPM is controlled by the
+FJ cohesion and FJ friction angle. To investigate the effect of
+micro-scale cohesion, the FJ cohesion was varied in the range
+of 10 to 14 while other micro-parameters were kept constant
+(Table 1). The measured peak stress and the crack initiation
+stress were measured for the jaw curvatures of 0.57, 0.67 and
+0.8 and the results are presented in Fig. 16. Similarly, the FJ
+friction angle was varied in the range of 28 to 47 degrees
+and the results are presented in Fig. 17. Results show the FJ
+cohesion and friction angle have no signiﬁcant effect on both
+the estimated tensile strength and the crack initiation stress
+in the studied ranges for different jaw curvatures.
+123
+\n===== PAGE 13/21 =====\nComputational Particle Mechanics (2025) 12:1861–1881
+1873
+Fig. 13 Crack evolution in the Brazilian disc for the jaw curvature of 0.8
+Fig. 14 Effect of jaw curvature
+on estimated stress-displacement
+curves
+123
+\n===== PAGE 14/21 =====\n1874
+Computational Particle Mechanics (2025) 12:1861–1881
+Fig. 15 Effect of FJ tensile strength on a the estimated tensile strength and b the crack initiation stress at the centre of the disc
+Fig. 16 Effect of FJ cohesion on a the estimated tensile strength and b the crack initiation stress at the centre of the disc
+Fig. 17 The effect of FJ friction angle on a the estimated tensile strength and b the crack initiation stress at the centre of the disc
+123
+\n===== PAGE 15/21 =====\nComputational Particle Mechanics (2025) 12:1861–1881
+1875
+Fig. 18 Effect of particle and bond modulus on a the estimated tensile strength and b the crack initiation stress at the centre of the disc
+4.1.3 Particle and bond modulus
+To study how particle and bond modulus (Ec and E c) affect
+the tensile strength and the crack initiation stress, the parti-
+cle and bond modulus were varied between 5.9 -9.9 GPa and
+the results are presented in Fig. 18. The particle and bond
+modulus control the material deformability while they may
+not signiﬁcantly alter the estimated tensile strength or crack
+initiation stress in the studied range of modulus. Markides
+and Kourkoulis [22] investigated the role of material modu-
+lus in the range of 1.4 to 80 GPa for different jaw curvatures.
+They stated some differences in the results, in spite of no sig-
+niﬁcant difference between ﬂattening (ASTM standard) and
+jaw curvature of 0.67 (ISRM standard). However, for the jaw
+curvatures close to 1, these differences cannot be neglected.
+To explore the effect of material deformability on the failure
+mechanism, the cracking mechanism for two particles and
+bond modulus of 6.9 and 8.9 GPa for different jaw curva-
+tures are shown in Fig. 19. For the curvature ratios of 0.57
+and 0.67, it was observed that for the low modulus, tensile
+cracks initiated close to the loading rims, and then propagated
+along the disc diameter. While for the higher modulus, the
+tensile crack initiates at the disc centre, but still cracks propa-
+gate under the loading jaws. For the jaw curvature ratio of 0.8,
+tensile cracks initiated at the centre of disc for both particle
+and bond modulus, and it can be observed that the concentra-
+tion of tensile cracks at the disc centre. These results show the
+Elastic modulus of the material may alter the cracking mech-
+anism in the Brazilian test depending on the jaw curvature
+ratio.
+4.1.4 Particle and bond stiffness ratio
+Toexploretheeffectofparticleandstiffnessratio,thisparam-
+eter was varied between 1 and 3 and the results are shown
+in Fig. 20. The increase in the stiffness ratio leads to a slight
+reduction in the estimated tensile strength while no signiﬁ-
+cant effect was observed on the crack initiation stress. The
+stiffness ratio is directly related to the material Poisson’s ratio
+[56]. The same ﬁnding was observed in the study of Yoon
+[62] for hard rocks. The effect of stiffness ratio on the failure
+mechanism for the curvature ratios of 0.57, 0.67, and 0.8 was
+studied and the results are presented in Fig. 21. For the stiff-
+ness ratio of 1, shear cracks were initiated under the loading
+rims, while for the stiffness ratio of 3, tensile cracks were
+initiated from the disc centre in all three curvature ratios.
+4.2 Mechanical properties of the loading platen
+4.2.1 Loading platten modulus
+To investigate the effect of loading platen modulus, the wall
+modulus was varied within the range of 20 to 700 GPa and
+the results are presented in Fig. 22. The results indicate that
+the wall modulus has no signiﬁcant effect on the estimated
+tensilestrengthandthecrackinitiationstressforthecurvature
+ratio in the range of 0.57 to 0.8. To investigate the effect of
+loading platens modulus on the failure mechanism, the crack
+propagation mechanism at Elastic modulus of 20 and 700
+GPa for the curvature ratio of 0.67 is shown in Fig. 23. The
+ﬁrst tensile crack was initiated at the disc centre for the platen
+modulus of 20 GPa, while for the platen modulus of 700 GPa,
+the ﬁrst tensile crack was generated under the loading rims.
+123
+\n===== PAGE 17/21 =====\nComputational Particle Mechanics (2025) 12:1861–1881
+1877
+Fig. 20 Effect of particle and bond stiffness ratio on a the estimated tensile strength and b the crack initiation stress at the centre of the disc
+4.2.2 loading platen friction
+To investigate the effect of platten friction coefﬁcient, this
+parameter was varied in the range of 0 to 1 and the results
+are illustrated in Fig. 24. The results show that the friction
+coefﬁcient of interface between disc and loading rim has no
+effect on the measured stresses as well as the failure mecha-
+nism. Markides and Koukoulis [22] in their analytical study
+found similar ﬁndings with this research.
+5 Conclusions
+In this paper, the effect of jaw curvature ratios on the failure
+mechanism and stress distribution inside the Brazilian disc
+was investigated using the bonded particle model. First, the
+micro-properties of the BPM were calibrated using experi-
+mental tests undertaken on a typical brittle material. Then,
+the validity of the numerical model was investigated using
+analytical models which showed the ability of the numerical
+model to measure the stress state inside the Brazilian disc.
+Brazilian discs having jaw curvature ratios in the range of 0
+to 0.8 were simulated and the results showed that the increase
+in curvature ratio results in the change of failure mechanism
+from cracking under the loading platens to the central crack-
+ing. In addition, the increase in the jaw curvature from 0.67
+to 0.8 resulted in a signiﬁcant increase in the measured peak
+strength. To explore how the mechanical properties of disc
+and loading platens may affect the failure mechanism, a para-
+metric study was carried out. The results showed that the FJ
+tensile strength is the most effective parameter on the esti-
+mated tensile strength and the crack initiation stress while the
+FJ cohesion and the friction angle have no signiﬁcant effect
+at different jaw curvatures. The particle and bond modulus
+control the material deformability while they may not signiﬁ-
+cantlyalter theestimatedtensilestress andthecrackinitiation
+stress.Theincreaseinstiffnessratioleadstoaslightreduction
+in the estimated tensile strength while no signiﬁcant effect
+was observed on the crack initiation stress. Furthermore, it
+wasfoundthatthefrictioncoefﬁcientoftheinterfacebetween
+the disc and loading rim and the platten modulus have no sig-
+niﬁcant effect on the estimated tensile strength and the crack
+initiation stress, while the platten modulus may change the
+failure mechanism.
+123
+\n===== PAGE 19/21 =====\nComputational Particle Mechanics (2025) 12:1861–1881
+1879
+Fig. 22 Effect of loading wall modulus on a the estimated tensile strength and b the crack initiation stress at the centre of the disc
+Fig. 23 Effect of loading platten modulus on the cracking mechanism
+Fig. 24 Effect of loading frame friction coefﬁcient on a the tensile strength and b the crack initiation stress at the centre of the disc
+123
+\n===== PAGE 20/21 =====\n1880
+Computational Particle Mechanics (2025) 12:1861–1881
+Declarations
+Conﬂict of interests The authors declare that they have no known
+competing ﬁnancial interests or personal relationships that could have
+appeared to inﬂuence the work reported in this paper.
+References
+1. Han D, Zhu J, Leung Y-F (2022) Failure strength and fracture
+characteristics of rock with discontinuity under indirect ten-
+sion. Journal of Rock Mechanics and Geotechnical Engineering
+14(6):1810–1822
+2. Carneiro F, A new method to determine the tensile strength of con-
+crete. Proceedings of the 5th meeting of the Brazilian Association
+for Technical Rules 1943 p. 126–9
+3. Akazawa T (1943) New test method for evaluating internal stress
+due to compression of concrete (the splitting tension test)(part 1).
+Journal of Japan Society of Civil Engineers 29:777–787
+4. Fairhurst C, On the validity of the ‘Brazilian’test for brittle materi-
+als. International Journal of Rock Mechanics and Mining Sciences
+& Geomechanics Abstracts 1(4): p. 535–546; 1964. p. 535–46
+5. Hobbs D (1965) An assessment of a technique for determining the
+tensile strength of rock. Br J Appl Phys 16(2):259
+6. Jaeger J, Hoskins E (1966) Stresses and failure in rings of rock
+loaded in diametral tension or compression. Br J Appl Phys
+17(5):685
+7. Hudson J, Tensile strength and the ring test. International Journal of
+Rock Mechanics and Mining Sciences & Geomechanics Abstracts:
+6(1): p. 91–97; 1969. p. 91–7
+8. Hooper J (1971) The failure of glass cylinders in diametral com-
+pression. J Mech Phys Solids 19(4):179–188
+9. Mellor M, Hawkes I (1971) Measurement of tensile strength by
+diametral compression of discs and annuli. Eng Geol 5(3):173–225
+10. ASTM (1988) Standard method for splitting tensile strength of
+intact rock core specimens. 04.08, pp. 471–475.
+11. Ulusay R, Hudson J (2007) The complete ISRM suggested methods
+for rock characterization, testing and monitoring. ISRM Turkish
+National Group, Ankara, Turkey
+12. Wang Q, Jia X, Kou S, Zhang Z, Lindqvist P-A (2004) The ﬂat-
+tened Brazilian disc specimen used for testing elastic modulus,
+tensile strength and fracture toughness of brittle rocks: analytical
+and numerical results. Int J Rock Mech Min Sci 41(2):245–253
+13. Wang Q, Wu L (2004) The ﬂattened Brazilian disc specimen
+used for determining elastic modulus, tensile strength and fracture
+toughness of brittle rocks: experimental results. Int J Rock Mech
+Min Sci 41:26–30
+14. Erarslan N, Liang ZZ, Williams DJ (2012) Experimental and
+Numerical Studies on Determination of Indirect Tensile Strength
+of Rocks. Rock Mech Rock Eng 45(5):739–751
+15. Erarslan N, Williams DJ (2012) Experimental, numerical and ana-
+lytical studies on tensile strength of rocks. Int J Rock Mech Min
+Sci 49:21–30
+16. Andreev G (1991b) A review of the Brazilian test for rock tensile
+strength determination. Part II: contact conditions. Mining Science
+and Technology 13(3):457–65
+17. Andreev GE (1991a) A review of the Brazilian test for rock tensile
+strength determination. Part I: calculation formula. Mining Science
+and Technology 13(3):445–56
+18. Markides CF, Kourkoulis S (2023) The incurved Brazilian disc as
+an alternative to the standardized Brazilian disc test. Theoret Appl
+Fract Mech 127(5):104010
+19. Hondros G (1959) The evaluation of Poisson’s ratio and the modu-
+lus of materials of low tensile resistance by the Brazilian (indirect
+tensile) test with particular reference to concrete. Australian J Appl
+Sci 10(3):243–268
+20. Markides CF, Kourkoulis SK (2020) Mathematical formulation of
+an analytic approach to the stress ﬁeld in a ﬂattened Brazilian disc.
+Procedia Structural Integrity 28:710–719
+21. Serati M, Alehossein H, Erarslan N (2016) The Brazilian disc test
+under a non-uniform contact pressure along its thickness. Rock
+Mech Rock Eng 49(4):1573–1577
+22. Markides CF, Kourkoulis SK (2016) The inﬂuence of jaw’s cur-
+vature on the results of the Brazilian disc test. Journal of Rock
+Mechanics and Geotechnical Engineering 8(2):127–146
+23. Serati M, Alehossein H, Williams DJ (2014) 3D elastic solutions
+for laterally loaded discs: generalised Brazilian and point load tests.
+Rock Mech Rock Eng 47(4):1087–1101
+24. Wei X, Chau KT (2013) Three dimensional analytical solution for
+ﬁnite circular cylinders subjected to indirect tensile test. Int J Solids
+Struct 50(14–15):2395–2406
+25. Ma C-C, Hung K-M (2008) Exact full-ﬁeld analysis of strain and
+displacement for circular disks subjected to partially distributed
+compressions. Int J Mech Sci 50(2):275–292
+26. Serati M, Bahaaddini M, Roshan H, Zhang TT, Bryant N (2022)
+On assessing the tensile cracking pattern in brittle rocks and solids.
+Bulletin of Engineering Geology and the Environment:1–13
+27. Serati M, Alehossein H, Williams DJ (2016) Theoretical treatment
+of disc cutters subjected to general cutting forces. J Eng Math
+100:141–165
+28. Serati M, Alehossein H, Williams DJ (2012) Elastic stress analysis
+of partially loaded hollow discs. Int J Eng Sci 53:19–37
+29. Gutiérrez-Moizant R, Ramirez-Berasategui M, Sánchez-Sanz S,
+Santos-Cuadros S (2020) Experimental veriﬁcation of the bound-
+ary conditions in the success of the Brazilian test with loading
+arcs. An uncertainty approach using concrete disks. International
+Journal of Rock Mechanics and Mining Sciences 132:104380
+30. Li H, Lai B, Liu H (2019) Determination of tensile elastic parame-
+ters from Brazilian tensile test: theory and experiments. Rock Mech
+Rock Eng 52(8):2551–2568
+31. Bahaaddini M, Serati M, Masoumi H, Rahimi E (2019) Numeri-
+cal assessment of rupture mechanisms in Brazilian test of brittle
+materials. Int J Solids Struct 180:1–12
+32. Yuan R, Shen B (2017) Numerical modelling of the contact condi-
+tion of a Brazilian disk test and its inﬂuence on the tensile strength
+of rock. Int J Rock Mech Min Sci 93:54–65
+33. Jin X, Hou C, Fan X, Lu C, Yang H, Shu X et al (2017) Quasi-
+static and dynamic experimental studies on the tensile strength and
+failure pattern of concrete and mortar discs. Sci Rep 7(1):1–15
+34. Lin H, Xiong W, Zhong W, Xia C (2014) Location of the crack
+initiation points in the Brazilian disc test. Geotech Geol Eng
+32(5):1339–1345
+35. Haeri H, Shahriar K, FatehiMarji M, Moarefvand P (2014) On the
+crack propagation analysis of rock like Brazilian disc specimens
+containing cracks under compressive line loading. Latin American
+journal of solids and structures 11:1400–1416
+36. Li D, Wong LNY (2013) The Brazilian disc test for rock mechan-
+ics applications: review and new insights. Rock Mech Rock Eng
+46(2):269–287
+37. Yu Y, Zhang J, Zhang J (2009) A modiﬁed Brazilian disk tension
+test. Int J Rock Mech Min Sci 46(2):421–425
+38. Lanaro FST, Stephansson O (2009) Microcrack modelling of
+Brazilian tensile tests with the boundary element method. Inter-
+national Journal of Rock Mech Min Sci 46(3):450–461
+39. Yu Y, Yin J, Zhong Z (2006) Shape effects in the Brazilian tensile
+strength test and a 3D FEM correction. Int J Rock Mech Min Sci
+43(4):623–627
+40. Yue Z, Chen S, Tham L (2003) Finite element modeling of
+geomaterials using digital image processing. Comput Geotech
+30(5):375–397
+123
+\n===== PAGE 21/21 =====\nComputational Particle Mechanics (2025) 12:1861–1881
+1881
+41. Vaziri MR, Tavakoli H, Bahaaddini M (2022) Statistical analysis
+on the mechanical behaviour of non-persistent jointed rock masses
+using combined DEM and DFN. Bull Eng Geol Env 81(5):177
+42. Bahaaddini M, Rahimi M (2018) Distinct element modelling of
+the mechanical behaviour of intact rocks using voronoi tessella-
+tion model. International Journal of Mining and Geo-Engineering
+52(1):61–68
+43. Bahaaddini M, Sharrock G, Hebblewhite B, A comparison of phys-
+ical and numerical experiments on artiﬁcial jointed rock masses
+using PFC3D. Proceedings of the 2th International FLAC/DEM
+Symposium, Melbourne, Australia 2011. p. 321–30
+44. Ma J, Wu S, Zhang X-P, Gan Y (2020) Modeling acoustic emis-
+sion in the Brazilian test using moment tensor inversion. Comput
+Geotech 123:103567
+45. Omidi Manesh M, Sarfarazi V, Babanouri N, Rezaei A (2023)
+Investigation of External Work, Fracture Energy, and Fracture
+Toughness of Oil Well Cement Sheath using HCCD Test and
+CSTBD Test. Journal of Mining and Environment 14(2):619–634
+46. Sun F, Huang W, Zhao B, Xue S, Zhou B (2023) Particle ﬂow
+simulation of Brazilian splitting failure characteristics of layered
+shale. Journal of Petroleum Exploration and Production Technol-
+ogy:1–11
+47. Qi H, Shi-wan C, Fu-bo Y, Yun-lei T (2023) Crack Propagation of
+Beishan Granite under Brazilian Splitting Test at Different Tem-
+peratures. Journal of Yangtze River Scientiﬁc Research Institute
+40(2):115
+48. Esmaeilzadeh A, Nikkhah M, Eidivandi E (2023) An Experi-
+mental Study of Acoustic Emission Monitoring on Cement-based
+Material under Compressive and Tensile Indirect Tests. Geopersia
+13(1):49–65
+49. Shengxiang L, Qin X, Xiling L, Xibing L, Yu L, Daolong C (2022)
+Study on the acoustic emission characteristics of different rock
+types and its fracture mechanism in Brazilian splitting test. Fron-
+tiers in Physics:192
+50. Zha E, Zhang R, Zhang Z, Ai T, Ren L, Zhang Z et al (2020)
+Acoustic emission characteristics and damage evolution of rock
+under different loading modes. Energies 13(14):3649
+51. Du K, Li X, Tao M, Wang S (2020) Experimental study on acous-
+tic emission (AE) characteristics and crack classiﬁcation during
+rock fracture in several basic lab tests. Int J Rock Mech Min Sci
+133:104411
+52. Reinhardt H, Flink F, Grosse C, Kurz J (2007) Brazilian test of
+concrete evaluated by AE. Earthquakes and Acoustic Emission:139
+53. Farhidzadeh A, Mpalaskas AC, Matikas TE, Farhidzadeh H,
+Aggelis DG (2014) Fracture mode identiﬁcation in cementitious
+materials using supervised pattern recognition of acoustic emis-
+sion features. Constr Build Mater 67:129–138
+54. De Alwis D, Serati M, Martin D, Dyskin A, Pasternak E, Williams
+DJ, Acoustic Emission Characteristics of Mode I Rock Fracturing.
+ISRM Congress: ISRM; 2023. p. ISRM-15CONGRESS-2023–135
+55. JCMS-IIIB5706 (2003) Japan Construction Material Standards.
+Monitoring Method for Active Cracks in Concrete by Acoustic
+Emission Japan: The Federation of Construction Material Indus-
+tries
+56. Bahaaddini M, Sheikhpourkhani AM, Mansouri H (2021) Flat-
+joint model to reproduce the mechanical behaviour of intact rocks.
+Eur J Environ Civ Eng 25(8):1427–1448
+57. Potyondy DO (2015) The bonded-particle model as a tool for rock
+mechanicsresearchandapplication:currenttrendsandfuturedirec-
+tions. Geosystem Engineering 18(1):1–28
+58. Zhang T, Yu L, Su H, Zhang Q, Chai S (2022) Experimental
+and numerical investigations on the tensile mechanical behavior
+of marbles containing dynamic damage. Int J Min Sci Technol
+32(1):89–102
+59. Inc ICG (2019) PFC2D manual,version 6.0. Minneapolis, Min-
+nesota
+60. Hondros G (1959) The evaluation of Poisson’s ratio and the modu-
+lus of materials of a low tensile resistance by the Brazilian (indirect
+tensile) test with particular reference to concrete. Aust J Appl Sci
+10(3):243–268
+61. Komurlu E, Kesimal A, Demir S (2016) Experimental and numeri-
+cal analyses on determination of indirect (splitting) tensile strength
+of cemented paste backﬁll materials under different loading appa-
+ratus. Geomech Eng 10(6):775–791
+62. Yoon J (2007) Application of experimental design and optimization
+to PFC model calibration in uniaxial compression simulation. Int
+J Rock Mech Min Sci 44(6):871–889
+Publisher’s Note Springer Nature remains neutral with regard to juris-
+dictional claims in published maps and institutional afﬁliations.
+Springer Nature or its licensor (e.g. a society or other partner) holds
+exclusive rights to this article under a publishing agreement with the
+author(s) or other rightsholder(s); author self-archiving of the accepted
+manuscript version of this article is solely governed by the terms of such
+publishing agreement and applicable law.
+123

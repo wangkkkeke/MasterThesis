@@ -1,0 +1,5 @@
+verdict=KN_SECTION_OVERSTIFF_SUPPORTED nrun=4 n_ok=4
+R kn_scale=0.250 ks=0.050 kin=1 dth=2.0000e-02 Fn=1.5014e+04 Ft=1.2087e+03 Kb=-2.5977e+02 |Kb|/c=0.130
+R kn_scale=0.500 ks=0.050 kin=1 dth=2.0000e-02 Fn=3.0028e+04 Ft=2.4173e+03 Kb=-5.1955e+02 |Kb|/c=0.260
+R kn_scale=1.000 ks=0.050 kin=1 dth=2.0000e-02 Fn=6.0056e+04 Ft=4.8346e+03 Kb=-1.0391e+03 |Kb|/c=0.520
+R kn_scale=2.000 ks=0.050 kin=1 dth=2.0000e-02 Fn=1.2011e+05 Ft=9.6693e+03 Kb=-2.0782e+03 |Kb|/c=1.039

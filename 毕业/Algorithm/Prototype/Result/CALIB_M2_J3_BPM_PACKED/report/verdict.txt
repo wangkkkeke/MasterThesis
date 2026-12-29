@@ -1,0 +1,10 @@
+J3 as BPM_PACKED packing candidate (2D rect)
+Formal packing/harden/Lock: UNCHANGED
+E-nu / T2 / Ft / cantilever QS: HOLD
+
+Pack: J3 quench_mult=2 requench=2 harden=SKIP seed=20260819
+phi_all=0.814027 phi_int=0.840200 s=0.998044 (short of 0.83 band)
+Stage A (CONTACT census): PASS
+Stage B (short elastic): PASS
+Candidate usable for further M2 work: CONDITIONAL_YES
+GO_formal_E_nu=NO

@@ -1,0 +1,5 @@
+ADR027 Phase 2.5 case=SC
+Provenance: generator=SC neighbor=candidate_search builder=legacy_default bond_create=default
+n_sphere=276 n_cand=1014 n_bond=1014 n_active=1014
+overlap=0 min_lambda=1.000000 Z=7.3478
+illegal=0 dup=0 auto_ok=1

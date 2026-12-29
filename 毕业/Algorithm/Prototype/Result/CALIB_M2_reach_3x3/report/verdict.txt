@@ -1,0 +1,13 @@
+M2 reachability 3x3
+fit_ok=YES
+nu_min_r20=0.3001 nu_min_r25=0.2693 nu_min_r30=0.2415
+E_range=[4.698e+10,7.080e+10] cover60=YES
+nu_range=[0.2415,0.3349] cover0.26=YES approach=YES
+best_nu kn=4.000e+08 r=0.30 nu=0.2549 E=6.2200e+10
+REACHABILITY_PASS_ENCLOSED
+hint=target in window; GO local refine (still no lock)
+REACHABILITY_FAIL=NO
+STOP_RAISE_R=NO
+GO_lock_kn_ks: NO
+GO_T2_Ft: NO
+GO_local_refine: READY

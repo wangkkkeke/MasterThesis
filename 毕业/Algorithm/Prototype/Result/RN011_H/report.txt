@@ -1,0 +1,51 @@
+RN-011 Phase H -- Call-sequence / interface audit
+
+Call order (unchanged from BR1.3):
+  wall_fem -> fem_step -> clear_node -> mapping
+  -> clear_sphere -> proxy_update -> bond
+  -> damp -> wall_dem -> dem_step
+
+1) Force sequence
+  sum|F| sphere pre-bond (after clear): always 0
+  sum|F| sphere post-bond: grows (e.g. 6.9e4 @180k, 4.2e5 @220k)
+  sum|F| node post-map: grows in step with proxy reactions
+
+2) Action-reaction (PF bond ends)
+  max |Fp+Ff| = 0
+  First AR fail: NONE
+  Mapping vs prev PROXY sum: max |Sn-Sp_prev| ~ 1e-10
+  First map mismatch: NONE
+
+3) Work split @ step 220000
+  cum W_proxy_free (both PF ends) = -6.703e+01
+  cum W_free_free                 = -1.166e+00
+  cum W_mapping                   = +5.539e+01
+  cum W_interface (W_pf+W_map)    = -1.164e+01
+  cum (dKE_f+dSE+dKE_d)           = +1.108e+02
+  cum (W_iface - dE)              = -1.224e+02
+
+4) Double-entry check
+  PROXY bond force: NOT integrated by dem_step;
+    mapped to nodes NEXT step, then fem_step.
+  FREE bond force: integrated by dem_step same step;
+    never mapped (mapping skips non-PROXY).
+  Max PROXY spheres with |F|>0 after bond: 38
+  => same bond force does NOT enter sphere+node integrate
+     on the same body; it splits FREE(dem)/PROXY(map->fem).
+
+Accounting note (explains F'B W_interface ~886 J):
+  Mapping: F_node = N_i * F_proxy, and v_proxy = Σ N_i v_node,
+  so W_mapping ≈ F_proxy·v_proxy (same power, different place).
+  Therefore W_pf(both ends) + W_mapping DOUBLE-COUNTS proxy-side power
+  if both are summed into W_interface.
+  F'B used W_pf(FREE end only)+W_map; H logs W_pf(both)+W_map separately.
+  Solver is NOT double-integrating the same DOF (item 4 PASS).
+  The large F'B W_interface is largely an accounting identity of the
+  proxy force path (map power), not a second physical work source.
+
+5) Energy closure
+  W_interface vs ΔE does NOT close.
+  Mechanical energy growth is NOT explained by this W_interface
+  definition alone (FEM / wall / damp also act).
+
+See force_sequence.csv + interface_audit.csv.

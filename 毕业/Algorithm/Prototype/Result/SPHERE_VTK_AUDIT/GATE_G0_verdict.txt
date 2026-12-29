@@ -1,0 +1,18 @@
+# Gate G0 — Verdict (one page)
+
+**PASS** — 2026-07-23
+
+Question: Global Generator changes coverage only, not packing quality?
+
+| item | Strip | Global | OK |
+|------|-------|--------|----|
+| nn_mean | 4.395e-3 | 4.379e-3 | yes |
+| nn_max | 5.000e-3 | 5.000e-3 | yes |
+| components | 1 | 1 | yes |
+| dup_pairs | 4 | 4 | yes (L-001, not new) |
+| bbox_x | ±20mm | ±45mm | expected only change |
+
+Full write-up: `docs/GATE_G0_GeneratorRegression.md`  
+Sources: `strip_snapshot/` + `global_audit/` audit_summary (no re-run).
+
+Next: BR1-Global (Generator-only), after explicit go-ahead.

@@ -1,0 +1,534 @@
+FILE: 1-s2.0-S0013794423001170-main.pdf
+PAGES: 23
+
+Engineering Fracture Mechanics 282 (2023) 109159
+Available online 4 March 2023
+0013-7944/© 2023 Published by Elsevier Ltd.
+Rock fragmentation using the disc tool assisted by the 
+prefabricated kerf: Numerical modelling based on discrete element 
+method (DEM) 
+Xiaodi Zhang a, Hongxiang Jiang a,b,*, Hongsheng Li a,b,**, Congcong Gu a, 
+Liang Zhao c 
+a School of Mechatronic Engineering, China University of Mining and Technology, Xuzhou 221116, China 
+b Jiangsu Province and Education Ministry Co-sponsored Collaborative Innovation Center of Intelligent Mining Equipment, Xuzhou 221008, China 
+c Azure Mining Technology Pty Ltd, Chatswood, NSW 2067, Australia   
+A R T I C L E  I N F O   
+Keywords: 
+Rock fragmentation mechanism 
+Cracks propagation 
+Disc tool 
+DEM 
+Prefabricated kerf 
+A B S T R A C T   
+To improve the hard rock cuttability of disc tool and decrease its wear rate, a method of rock 
+fragmentation with the help of the prefabricated kerf formed by external waterjet is proposed. 
+Furthermore, a numerical model for rock/disc tool interaction based on the Discrete Element 
+Method (DEM) is established to reveal the mechanism of rock fragmentation mechanism by disc 
+tool and the effect of prefabricated kerf on rock fragmentation progress, and to investigate the 
+cutting depth of disc tool, kerf parameters and their combination relationships with rock frag­
+mentation performance. Firstly, the micro parameters of particles are calibrated by the uniaxial 
+compression strength (UCS) test of the rock, and the cutting force signals in tests and simulations 
+are compared, thus providing the effectiveness of the proposed model. Secondly, the rock/disc 
+tool interaction mechanism is revealed by analyzing the cracks initiation and propagation 
+microscopically and the variations in the cutting force macroscopically, and the cutting depth of 
+disc tool under the optimal rock fragmentation performance is determined as 20 mm. Finally, the 
+effect of different combinations of cutting depth and kerf parameters (including kerf depth and 
+kerf spacing) on rock fragmentation is considered, and the results indicate that when the diameter 
+of disc tool is equal to the kerf spacing, the rock can be deemed to be unconfined, and the cutting 
+force decreases by more than 30 % compared with that of rock fragmentation without pre­
+fabricated kerf. The relationship between the cutting depth and the kerf spacing exerts a signif­
+icant influence on the specific energy (SE), and the cutting depth and kerf spacing in the optimal 
+case is 20 mm and 100 mm, respectively. The relationship between fractal dimensions of rock 
+fragments and SE is also studied, with the SE increasing linearly with the fractal dimensions.   
+1. Introduction 
+In the tunnel excavation, the excavation method can be divided into full-face and partial-face tunneling according to different 
+* Corresponding author at: School of Mechatronic Engineering, China University of Mining and Technology, Xuzhou 221116, China. 
+** Corresponding author at: Jiangsu Province and Education Ministry Co-sponsored Collaborative Innovation Center of Intelligent Mining 
+Equipment, Xuzhou 221008, China. 
+E-mail address: jianghongxiang@cumt.edu.cn (H. Jiang).  
+Contents lists available at ScienceDirect 
+Engineering Fracture Mechanics 
+journal homepage: www.elsevier.com/locate/engfracmech 
+https://doi.org/10.1016/j.engfracmech.2023.109159 
+Received 17 December 2022; Received in revised form 6 February 2023; Accepted 23 February 2023   
+
+Engineering Fracture Mechanics 282 (2023) 109159
+2
+construction techniques. Tunnel Boring Machine (TBM) is adopted as the main equipment in full-face tunnelling [1,2], which pene­
+trates the disc cutter into the tunnel face through a huge thrust, and drives the disc cutter to roll on the rock face through the rotation of 
+the cutterhead. The partial-face tunnel excavation mainly relies on the roadheader [3], and the rock is broken by the cutterhead. 
+However, with the increase of tunnel construction projects, the mechanized tunnel excavation is severely challenged, mainly including 
+low excavation efficiency and rapid tool wear under hard rock conditions. As a heavy-duty tunneling equipment, TBM requires a huge 
+thrust to penetrate the disc cutter into the tunnel face, as well as a large turning radius. Compared with the TBM, the roadheader is 
+featured by lower rock breaking load, smaller equipment volume, and flexible movement. Therefore, the roadheader still plays an 
+important role in many working conditions with narrow construction space and higher requirements for the turning radius. However, 
+under hard rock conditions, especially when the rock strength exceeds 80 MPa, the conical pick is plagued by problems like low rock 
+breaking efficiency and serious wear [4–6]. To solve these problems [7], proposed an improved version of the robust disc cutters 
+(developed for use on boring machines) to attack the rock in an undercutting manner, which resembles the cutting action of a drag bit, 
+and proved that the undercutting can greatly increase the tensile damage rate of rock, further improve the rock fragmentation per­
+formance, and reduce the impact load of disc tool. The rock breaking modes of disc cutter in the rolling and undercutting manner are 
+shown in Fig. 1. In order to further the rock breaking performance of the disc tool, the undercutting technique has been improved by 
+many scholars, and the oscillating disc cutting (ODC) and actuated disc cutting (ADC) technologies have been put forward [8–15]. 
+The laboratory mechanical rock cutting experiments are time-consuming and the test bench are high-priced. In real-sample tests, 
+the internal stress distribution and cracks propagation cannot be observed and studied, which hinders the understanding of the rock/ 
+disc tool interaction and the presentation of the rock fragmentation mechanism. With the development of computer technologies, the 
+numerical modeling method is widely used in the field of rock cutting by mechanical tools to figure out the rock fracturing mechanism 
+and evolution law of cracks propagation. The commonly-used simulation methods for the rock fragmentation process include discrete 
+element method (DEM), finite element method (FEM), smooth particle hydrodynamic (SPH) and finite-discrete element method 
+(FDEM). Table 1 lists representative numerical studies on rock fragmentation by the disc cutter in rolling and undercutting manner in 
+the past five years, and summarizes specific numerical methods and software used, research objects, working manner and main 
+contents. As indicated, these studies focus mainly on the rolling manner, including linear rolling, rotary rolling and penetration, but 
+rarely on the undercutting manner. Moreover, it can be further seen from Table 1 that the numerical methods adopted are DEM- 
+dominated, which proves that the DEM excels in simulating the heterogeneous characteristics and large deformation of rock. 
+Although optimizing the cutting manner and strategy can improve the rock fragmentation performance to a certain extent, the disc 
+cutter still faces serious problems such as fast wear and high failure rate in hard rock and high geostress conditions due to the high 
+impact load and strong abrasion. Therefore, many scholars have proposed various methods to improve the hard rock crushing per­
+formance of mechanical tools, such as high-pressure waterjets [26,35–37], lasers [38,39], microwaves [40,41], and electric pulses 
+[42]. Compared with the above methods, the prefabricated kerf can be easily formed by waterjet, without higher requirements for 
+equipment, and is of great engineering application prospect. Moreover, the kerf creates a new free face on the rock mass, which 
+promotes the release of internal stress and crack propagation. Therefore, this paper focuses on the working performance of disc tool 
+cutting the rock with prefabricated kerf formed by waterjet in an undercutting manner, and reveals the influence mechanism of 
+prefabricated kerf on rock/disc tool interaction. 
+According to different waterjet positions and interaction mechanisms, how the high-pressure waterjet assists the disc tool to break 
+the rock can be divided into two cases. First, in the external mounted method, namely the linearly slotting method, the nozzles are 
+mounted on both sides of the disc tool and move forward with the disc tool together, the waterjet impacts the free face of rock 
+inclinedly or vertically. The kerfs are fabricated by the waterjet before the disc tool contacts the rock and the new free faces of the kerf 
+are constructed, which helps the cracks propagation and the rock fragments removing from the rock mass, as shown in Fig. 2a. Second, 
+Fig. 1. Rock breaking modes of disc cutter. (a) Rolling. (b) Undercutting.  
+X. Zhang et al.                                                                                                                                                                                                          
+
+Engineering Fracture Mechanics 282 (2023) 109159
+3
+in the internal mounted method, namely the rotationally slotting method, the waterjet channel is processed inside the disc tool, and 
+multiple nozzles are arranged on the rim of the disc tool. The jets rotate with the disc tool, impact the cutting face of the rock in turn, 
+and create an arc-shaped kerf, helping the disc tool to wedge the rock, as shown in Fig. 2b. Due to the rotation of the disc tool, the large 
+tangential velocity of jets brings about a shorter impacting time. Hence, the by increasing the number of nozzles, the impacting 
+performance can often be enhanced. However, increased waterjet holes and internal waterjet channels are not favorable for the 
+structural strength of the disc tool itself and further shorten its service life. In addition, most jets cannot impact the rock when the disc 
+tool rotates, resulting in a serious waste of water resources, and further increasing the energy consumption. 
+Therefore, based on the above analyses, this paper investigates the effect of kerf parameters on rock fragmentation mechanism and 
+disc tool performance improvement based on DEM by adopting the external waterjet method. The numerical model of disc tool is 
+demonstrated in Fig. 2c. This paper is organized as follows. In Section 2, the microparameters of particles are calibrated and the 
+dynamical responses of the disc tool in tests and simulations are compared, which verify the effectiveness of the proposed numerical 
+model. In Section 3, the mechanism of rock fracturing and failure induced by the disc tool is revealed, and the influence of cutting 
+depth on rock cutting performance is obtained. In Section 4, the effects of factors including kerf depth, kerf spacing and the re­
+lationships of cutting depth and kerf spacing on rock fragmentation performance are analyzed and discussed, and the optimal 
+Table 1 
+Representative numerical studies on rock fragmentation by disc cutter.  
+Method and 
+software 
+Research object and 
+equipment 
+Cutting mode 
+Main contents and factors involved 
+Sources 
+DEM; MatDEM 
+Disc cutter; TBM 
+Linear rolling 
+Joint rock; joint spacing, joint orientation, SE 
+[16] 
+CDEM; P-dyna 
+Disc cutter; TBM 
+Linear rolling 
+Penetration depth, cutter spacing; SE 
+[17] 
+FEM; Abaqus, Ls- 
+dyna 
+Disc cutter; TBM 
+Linear rolling 
+Cutter spacing, free face; cutter force, SE 
+[18,19] 
+SPH-FEM; Abaqus 
+Disc cutter; TBM 
+Linear rolling 
+Cracks propagation; cutter force 
+[20] 
+DEM; PFC 
+Disc cutter; TBM 
+Rotary rolling 
+Cutter spacing, penetration depth; SE, cutter force, torque 
+[21] 
+DEM; PFC 
+Disc cutter; TBM 
+Rotary rolling 
+Mixed ground; rolling force, SE, penetration depth 
+[22] 
+FEM; Abaqus 
+cutter head; TBM 
+Rotary rolling 
+Thrust, torque, penetration force 
+[23] 
+DEM; PFC 
+Disc cutter; TBM 
+Penetration 
+Penetration process, cracks propagation, cutting mode, kerf depth; penetration 
+force, rock fragments 
+[24–26] 
+DEM; PFC 
+Disc cutter; TBM 
+Penetration 
+Free face, inclined angle; penetration force, cracks, stress distribution 
+[27,28] 
+DEM; 3DEC 
+Disc cutter; TBM 
+Penetration 
+Kerf spacing, kerf depth, cracks propagation, rock failure mode 
+[29,30] 
+FDEM; Ls-dyna, 
+Abaqus 
+Disc cutter; TBM 
+Penetration 
+Confining pressure, cutter spacing; cutter force, cracks 
+[31,32] 
+DEM; PFC 
+Disc tool; boring machine 
+Undercutting 
+Cutting depth, cutter tip, kerf depth; cutter force, SE 
+[33] 
+DEM; Ls-dyna 
+Disc tool; boring machine 
+Undercutting 
+Rock type; cutting depth; cutter force 
+[34]  
+Fig. 2. Rock breaking of disc tool assisted by different prefabricated kerf methods: (a) Linearly slotting. (b) Rotationally slotting. (c) The structural 
+parameters of disc tool in simulations. 
+X. Zhang et al.                                                                                                                                                                                                          
+
+Engineering Fracture Mechanics 282 (2023) 109159
+4
+parameters are introduced. Finally, the main conclusions are drawn in Section 5. 
+2. DEM contact model and verification of effectiveness of numerical model 
+2.1. DEM contact model 
+Compared to FEM, the DEM is more intuitive and convenient for heterogeneous rock modeling and large deformation simulation 
+during rock breaking process [43]. By adopting the DEM, the cohesion structure of rock is reproduced by creating bond keys between 
+particles [44], and how the particles contact with each other is shown in Fig. 3. The linear parallel bond model was widely used for 
+investigating the rock failure problems in relation to the bonding strength which can resist the shear and tension, which consists of 
+spring elements, bonding elements, and friction elements [45]. The characteristic parameters of these rheological components are 
+referred to as the micro-property parameters. The macroscopic mechanical properties of the rock are determined by the micro-property 
+parameters of the contact model. The bond key will break when the normal force or tangential force between particles exceeds the 
+bond strength, which is manifested macroscopically as the rock damage and cracks initiation and propagation and microscopically as 
+the bond property between the particles being removed, and then the contact model between the particles automatically changes to the 
+linear contact model. 
+The constitutive model of linear parallel bond model is shown in Fig. 4, and the mechanical behavior of bond key is calculated by 
+Eq. (1): 
+⎧
+⎪
+⎪
+⎨
+⎪
+⎪
+⎩
+Fn ←Fn + ΔFn = Fn + knAΔδn
+Fs ←Fs + ΔFs = Fs + ksAΔδn
+Mn ←Mn + ΔMn = Mn + ksJΔθn
+Ms ←Ms + ΔMs = Ms + knIΔθs
+(1) 
+wherein ΔFn, ΔFs, ΔMn and ΔMs refer to the increments of normal force Fn, shear force Fs, torque Mn and bending moment Ms, 
+respectively. Δδn is the relative normal-displacement increment, Δδs as the relative shear-displacement increment, Δθn as the relative 
+twist-rotation increment, and Δθs as the relative bend rotation increment. 
+The normal stiffness kn, shear stiffness ks, cross-sectional area A, the moment of inertia I of the parallel bond cross-section and the 
+polar moment of inertia J of the parallel bond cross section in Eq. (1) are expressed in Eq. (2) to Eq. (5): 
+{
+kn = E
+*/L
+ks = kn/k
+*
+(2)  
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+A = πR
+2
+I = 1
+4 πR
+4
+J = 1
+2 πR
+4
+(3)  
+R = λmin(R(1), R(2))
+(4)  
+L = R(1) + R(2)
+(5) 
+wherein E
+* is the effective modulus, k
+* is the normal-to-shear stiffness ratio, λ is the radius multiplier, and R(1) and R(2) are the 
+radiuses of bonded particles. 
+According to the elastic beam theory, the maximum normal and shear stresses at the parallel-bond periphery can be expressed in 
+Fig. 3. Schematic drawing of contact model.  
+X. Zhang et al.                                                                                                                                                                                                          
+
+Engineering Fracture Mechanics 282 (2023) 109159
+5
+Eq. (6): 
+σ = Fn
+A
++ ‖Ms‖R
+I
+τ = ‖Fs‖
+A
++ ‖Mn‖R
+J
+(6)  
+2.2. Microscopic parameters calibration  
+(a) Ratio of normal and tangential stiffness kn/ks 
+The rock’s macroscopic property is determined by the microscopic property of particles, and the index kn/ks has an impact on the 
+Poisson’s ratio of the rock. Therefore, the standard cylinder rock sample (ϕ50 × 100 mm) is created and the simulations of uniaxial 
+Fig. 4. Constitutive model of linear parallel bond model.  
+Fig. 5. Microscopic stiffness ratio of particle versus macroscopic Poisson’s ratio of rock.  
+X. Zhang et al.                                                                                                                                                                                                          
+
+Engineering Fracture Mechanics 282 (2023) 109159
+6
+compressive test are executed. The ratio of radial and axial strain under half of peak stress were regarded as the Poisson’s ratio of the 
+rock model, and its changes with different kn/ks are shown in Fig. 5. As indicated, the Poisson’s ratio has a linear relationship with 
+stiffness ratio. The macroscopic Poisson’s ratio of white sandstone rock sample is determined to be 0.22 by the unconfined UCS tests, so 
+the microscopic stiffness ratio of particles in simulations is 1.7 by comparing the fitting lines.  
+(b) Microscopic elastic modulus 
+The macroscopic elastic modulus of rock sample is determined to be 22.97 GPa according to the stress–strain relationship by UCS 
+tests. Therefore, the above simulations of uniaxial compressive test were repeated to keep the particle stiffness ratio 1.7 unchanged and 
+change the microscopic elastic modulus to obtain the relationship between the microscopic elastic modulus of particles and the 
+macroscopic elastic modulus of rock samples in simulations, as shown in Fig. 6. As indicated, the microscopic elastic modulus is 
+linearly in good agreement with the macroscopic elastic modulus of rock sample, and the microscopic elastic modulus of particle is 
+calculated to be 16.7 GPa according to the fitting line.  
+(c) Tensile strength and cohesion strength 
+The macroscopic damage and fracture of rock is a result of the microscopically broken bond keys between particles, and the bond 
+strength is determined by the tensile and cohesion strength. The microscopic bond strength can be calibrated by the macroscopic 
+uniaxial compression stress, and the UCS results of experiments and simulations are shown in Fig. 7. The experimental peak stress of 
+white sandstone is 102.88 MPa and the corresponding strain is 1.332. In simulations, the stress–strain results of rock that are in good 
+agreement with the experimental results are obtained through continuous combination of tensile and cohesion strength, as shown in 
+Fig. 7. Moreover, the corresponding tensile and cohesion strength are 20 MPa and 60 MPa, respectively. The numerical results of peak 
+stress are 103.98 MPa and 103.83 MPa and the corresponding strains are 1.330 and 1.314, whose errors are tiny compared with 
+experimental result. The calibrated microscopic parameters are shown in Table 2. 
+2.3. Verification of effectiveness of numerical model  
+(a) Modeling of rock cutting by disc tool 
+The numerical model of rock/disc tool interaction is established based on particle flow code, as shown in Fig. 8. The radius of 
+particles is within 0.5–1.0 mm; the dimensions of rock sample are 100 × 200 × 60 mm; the total particle number is 39,884. The upper 
+surface is defined as the free face, and the degree of freedom (DOF) of particles on the four side faces and the bottom face are set as zero. 
+Considering that the wear and deformation of disc tool will not be discussed in the present study, the disc tool is regarded as a rigid 
+body. The disc tool cuts the rock along X-direction and its moving speed is set to be constant as 0.05 m/s. The dimensions of disc tool 
+are shown in Fig. 2c.  
+(b) Comparison of numerical modeling and experimental results 
+The linear cutting machine (LCM) of disc tool is shown in Fig. 9, which includes rock cutting system and hydraulic driving system. 
+Fig. 6. Microscopic elastic modulus of particle versus macroscopic elastic modulus of rock.  
+X. Zhang et al.                                                                                                                                                                                                          
+
+Engineering Fracture Mechanics 282 (2023) 109159
+7
+Fig. 7. Comparison of experimental and numerical rock UCS results.  
+Table 2 
+Microscopic parameters of particles in DEM.  
+Particle properties  
+Parallel bond parameter  
+Parameters 
+Values 
+Parameters 
+Values 
+Density (kg/m3) 
+2,650 
+Modulus (GPa) 
+16.7 
+Modulus (GPa) 
+16.7 
+Stiffness ratio (kn/ks) 
+1.7 
+Stiffness ratio (kn/ks) 
+1.7 
+Tensile strength (MPa) 
+20 
+Friction coefficient 
+0.7 
+Cohesion strength (MPa) 
+60  
+Fig. 8. Numerical model of rock fragmentation induced by disc tool.  
+X. Zhang et al.                                                                                                                                                                                                          
+
+Engineering Fracture Mechanics 282 (2023) 109159
+8
+Specifically, the rock cutting system consists of disc tool, rock sample, three-dimensional torque sensor, magneto-displacement sensor, 
+and hydraulic cylinder. The disc tool used in the experiments has the same dimensions with that in the numerical simulations. To 
+ensure the unity of the disc tool cutting conditions in simulation and experiment, the cutter is reset to the initial position before each 
+test is performed and a new rock specimen replaces the broken one rather than repeated cutting. 
+Numerical and experimental results of cutting force signal under the same cutting parameters are demonstrated in Fig. 10. Due to 
+the high sampling frequency of the sensor in the experiment, the experimental cutting force signal is smoothed. As indicated, the 
+smoothed experimental cutting force is consistent with the numerical result, which the peak and mean cutting force of the experi­
+mental results are 17.96 kN and 7.888 kN, and the value are 16.15 kN and 7.170 kN in the simulation correspondingly. The error of the 
+peak and mean cutting force between the experimental and numerical results are 10.08 % and 9.10 %, which is within an acceptable 
+range. The cutting forces under two conditions vary with the disc tool displacement basically in the same way, with a small error of 
+peak force between them during the penetration phase. Since there is a gap between the rock and the disc tool in the simulations, the 
+numerical results lag behind the experimental ones to some extent. The effectiveness of the numerical rock/disc tool interaction model 
+is further verified by the UCS tests and the rock fragmentation tests. 
+3. Mechanism of rock fragmentation by disc tool 
+3.1. Mechanism of rock/disc tool interaction and rock fragmentation 
+It is of great significance to reveal the rock/disc tool interaction mechanism during the rock fragmentation process induced by disc 
+tool to optimize the cutting depth and kerf parameters. The cutting force of disc tool, macroscopic cracks propagation of rock and 
+microscopic damage mode and cracks number under 20 mm cutting depth are utilized for revealing the rock fragmentation mecha­
+nism, as indicated in Fig. 11. 
+The Acoustic Emission (AE) technology can be used for monitoring the internal damage status and cracks propagation and is widely 
+applied in the rock cutting field [30,31,46]. The internal fracture of rock under the action of external load will cause AE events, so does 
+the breaking of bond keys in simulations will also cause AE events. Therefore, the rock fragmentation process induced by the disc tool 
+can be better analyzed by recording the broken number of microscopic bond keys. As can be seen in Fig. 11a, the sudden change in AE 
+counts signifies the obvious peak of the cutting force signal, and AE counts lag somewhat behind compared with the cutting force 
+signal. The number of microscopic tensile cracks shows approximate step growth, as shown by the blue marks. 
+Fig. 11b is the enlarged view of Area A in Fig. 11a, and Fig. 11c reveals the rock damage status when cutting depth is 0.6 mm. In the 
+Fig. 9. Linear cutting machine of disc tool.  
+X. Zhang et al.                                                                                                                                                                                                          
+
+Engineering Fracture Mechanics 282 (2023) 109159
+9
+initial penetration phase, the number of cracks increases slightly and the porosity of particles in contact zone of rock and disc tool 
+increases to form the dense nucleus under the continuous compression of disc tool. In this stage, the bond keys are mainly broken by 
+the shear force, so the number of shear cracks is greater than that of tensile cracks and the shear damage plays a dominant role during 
+this process. 
+With the continuous penetration of the disc tool, the particles around the dense nucleus are stretched, the bond keys are broken by 
+the tensile force, with the microscopic tensile cracks initiating and propagating to the free face, as shown in Fig. 11d. When the cutting 
+depth reaches 2.0 mm, the macroscopic cracks propagate with a fan shape to the free face along the cutting direction and forming the 
+fragments, as indicated in Fig. 11e. At this moment, the corresponding cutting force decreases sharply and the AE counts increase 
+obviously, in which the tensile damage is dominant. 
+To further reveal the mechanism of rock failure in dense nucleus zone and macroscopic crack zone, two monitoring points are 
+created to obtain the stress of particles changing with displacement of the disc tool, as demonstrated in Fig. 12a. The radius of the 
+created monitoring point is three times that of particle, and the average stress of particles in the monitoring zone is taken as the final 
+stress for ensuring the accuracy and reliability of the results. 
+The stress of particles in the dense nucleus zone is shown in Fig. 12b. Based on the analyses above, the particles in this zone are 
+compressed by the disc tool and the shear damage is dominant, so the principal stress σxx of particles along X-direction (cutting di­
+rection) is more than 120 MPa which exceeds the compressive strength of rock, resulting in the rock failure. In addition, the principal 
+stress along Y- and Z-direction are also obvious, reaching 40 MPa and 60 MPa, respectively. As the Y- and Z-direction is perpendicular 
+to the cutting direction, the particles are subjected to tensile stress along the Y- and Z-direction, which further lead to partial tensile 
+cracks in the dense nucleus zone. Meanwhile, the displacement of the disc tool corresponding to the peak stress of particles in the dense 
+Fig. 10. Comparison of numerical and experimental cutting forces.  
+Fig. 11. The rock fragmentation process and the corresponding cutting force signal under 20 mm cutting depth. (a) Cutting force and acoustic 
+emission (AE) counts. (b) Enlarged view of Area A in subplot (a). (c) Damage status of rock when cutting depth is 0.6 mm. (d) Damage status of rock 
+when cutting depth is 1.6 mm. (e) Damage status of rock when cutting depth is 2.0 mm. 
+X. Zhang et al.                                                                                                                                                                                                          
+
+Engineering Fracture Mechanics 282 (2023) 109159
+10
+nucleus zone is consistent with that corresponding to the peak cutting force in Fig. 11a, which proves that the energy is mainly used for 
+forming the dense nucleus during the rock fragmentation process. 
+Fig. 12c shows the particle stress in the macroscopic crack zone. As indicated, the greatest principal stress σyy is around 5 MPa. 
+Secondly, the shear stress σyz and principal stress σzz in Z-direction are also significant. It can be also seen from Fig. 12a that the bond 
+key is subjected to tensile stress in Y- and Z-directions, thus forming microscopic tensile cracks. In addition, comparing the peak 
+stresses of particles in the two zones, it can be found that the brittle rock has obvious compressive strength but without tensile strength. 
+3.2. Effect of cutting parameters on rock cutting performance 
+Cutting depth exerts an obvious impact on rock cutting performance of the disc tool [33]. It is of great significance to investigate the 
+effect of cutting depth on the rock cutting performance and its mechanism for the optimization of cutting parameters selected and the 
+improvement of rock fragmentation efficiency. 
+Fig. 12. Rock stress in the dense nucleus zone and macroscopic crack zone. (a) Schematic diagram of particle stress. (b) Particle stress varying with 
+displacement in the dense nucleus zone. (c) Particle stress varying with displacement in the macroscopic crack zone. 
+X. Zhang et al.                                                                                                                                                                                                          
+
+
+---PAGE 21---
+Engineering Fracture Mechanics 282 (2023) 109159
+22
+References 
+[1] Labra C, Rojek J, O˜nate E. Discrete/finite element modelling of rock cutting with a TBM disc cutter. Rock Mech Rock Engng 2017;50:621–38. https://doi.org/ 
+10.1007/s00603-016-1133-7. 
+[2] Zheng Y long, He L. TBM tunneling in extremely hard and abrasive rocks: problems, solutions and assisting methods. J Cent South Univ 2021;28:454–80. doi: 
+10.1007/s11771-021-4615-z. 
+[3] Deshmukh S, Raina AK, Murthy VMSR, Trivedi R, Vajre R. Roadheader – A comprehensive review. Tunn Undergr Space Technol 2020;95:103148. https://doi. 
+org/10.1016/j.tust.2019.103148. 
+[4] Yang D, Li J, Wang L, Gao K, Tang Y, Wang Y. Experimental and theoretical design for decreasing wear in conical picks in rotation-drilling cutting process. Int J 
+Adv Manuf Technol 2015;77:1571–9. https://doi.org/10.1007/s00170-014-6472-5. 
+[5] Liu S, Ji H, Liu X. Effect of pick working angle on the cutting performance of a cutting head. J Braz Soc Mech Sci Engng 2017;39:4147–59. https://doi.org/ 
+10.1007/s40430-017-0806-9. 
+[6] Huang D, Wang X, Su O, Zheng Z jie, Gao M. Study on the cuttability characteristics of granites under conical picks by indentation tests. Bull Engng Geol Environ 
+2022;81. doi: 10.1007/s10064-022-02703-1. 
+[7] Ramezanzadeh A, Hood M. A state-of-the-art review of mechanical rock excavation technologies. Int J Min Environ Issues 2010;1:29–39. 
+[8] Gospodarczyk P, Kotwica K, Stopka G. A new generation mining head with disc tool of complex trajectory. Arch Min Sci 2013;58:985–1006. https://doi.org/ 
+10.2478/amsc-2013-0069. 
+[9] Dehkhoda S, Detournay E. Mechanics of actuated disc cutting. Rock Mech Rock Engng 2017;50:465–83. https://doi.org/10.1007/s00603-016-1121-y. 
+[10] Dehkhoda S, Detournay E. Rock cutting experiments with an actuated disc. Rock Mech Rock Engng 2019;52:3443–58. https://doi.org/10.1007/s00603-019- 
+01767-y. 
+[11] Dehkhoda S, Hill B. Clearance angle and evolution of depth of cut in actuated disc cutting. J Rock Mech Geotech Engng 2019;11:644–58. https://doi.org/ 
+10.1016/j.jrmge.2018.12.010. 
+[12] Stopka G. Laboratory research on the influence of selected technological parameters on cutting forces during hard rock mining with asymmetric disc tools. Acta 
+Montanistica Slovaca 2020;25. 
+[13] Kotwica K, Stopka G, Prosta´nski D. Study and application of asymmetrical disk tools for hard rock mining. Energies 2021;14:1–21. https://doi.org/10.3390/ 
+en14071826. 
+[14] Xu R, Dehkhoda S, Hagan PC, Oh J. Evaluation of cutting fragments in relation to force dynamics in actuated disc cutting. Int J Rock Mech Min Sci 2021;146: 
+104850. https://doi.org/10.1016/j.ijrmms.2021.104850. 
+[15] Jeong H, Wicaksana Y, Kim S, Jeon S. Evaluation of rock cutting efficiency of the actuated undercutting mechanism. Geomech Engng 2022;29:359–68. doi: 
+10.12989/gae.2022.29.3.359. 
+[16] Xue Y, Zhou J, Liu C, Shadabfar M, Zhang J. Rock fragmentation induced by a TBM disc-cutter considering the effects of joints: a numerical simulation by DEM. 
+Comput Geotech 2021;136:104230. 
+[17] Xue Y, Wang J, Zhou M, Liu J, Guo Y, Wang J. Prediction of optimum TBM penetration strategy with minimum energy consumption in hard rocks. Comput 
+Geotech 2022;148:104844. https://doi.org/10.1016/j.compgeo.2022.104844. 
+[18] Geng Q, Wei Z, Ren J. New rock material definition strategy for FEM simulation of the rock cutting process by TBM disc cutters. Tunn Undergr Space Technol 
+2017;65:179–86. https://doi.org/10.1016/j.tust.2017.03.001. 
+[19] Xia YM, Guo B, Cong GQ, Zhang XH, Zeng GY. Numerical simulation of rock fragmentation induced by a single TBM disc cutter close to a side free surface. Int J 
+Rock Mech Min Sci 2017;91:40–8. https://doi.org/10.1016/j.ijrmms.2016.11.004. 
+[20] Xiao N, Zhou XP, Gong QM. The modelling of rock breakage process by TBM rolling cutters using 3D FEM-SPH coupled method. Tunn Undergr Space Technol 
+2017;61:90–103. https://doi.org/10.1016/j.tust.2016.10.004. 
+[21] Wen S, Zhang C. Experimental and simulation study on rock-breaking efficiency of disc cutters on composite rocks. Int J Rock Mech Min Sci 2022;153:105089. 
+https://doi.org/10.1016/j.ijrmms.2022.105089. 
+[22] Zhang Z, Zhang K, Dong W, Zhang B. Study of rock-cutting process by disc cutters in mixed ground based on three-dimensional particle flow model. Rock Mech 
+Rock Engng 2020;53:3485–506. https://doi.org/10.1007/s00603-020-02118-y. 
+[23] Han MD, Cai ZX, Qu CY, Jin LS. Dynamic numerical simulation of cutterhead loads in TBM tunnelling. Tunn Undergr Space Technol 2017;70:286–98. https:// 
+doi.org/10.1016/j.tust.2017.08.028. 
+[24] Cheng JL, Yang SQ, Han WF, Zhang ZR, Jiang ZH, Lu JF. Experimental and numerical study on the indentation behavior of TBM disc cutter on hard-rock 
+precutting kerfs by high-pressure abrasive water jet. Arch Civ Mech Engng 2022;22. doi: 10.1007/s43452-021-00360-x. 
+[25] Geng Q, He F, Lu Z, Liu X, Wang X, Ye M. Geometry evolution of mesoscopic mechanical structures during the rock fragmentation process induced by tunnel 
+boring machine (TBM) cutters. R Soc Open Sci 2022;9. https://doi.org/10.1098/rsos.211630. 
+[26] Li B, Hu M, Zhang B, Li N, Shao W, Nie L, et al. Numerical simulation and experimental studies of rock-breaking methods for pre-grooving-assisted disc cutter. 
+Bull Engng Geol Environ 2022;81. doi: 10.1007/s10064-022-02594-2. 
+[27] Xu H, Geng Q, Sun Z, Qi Z. Full-scale granite cutting experiments using tunnel boring machine disc cutters at different free-face conditions. Tunn Undergr Space 
+Technol 2021;108:103719. https://doi.org/10.1016/j.tust.2020.103719. 
+[28] Zhang XP, Ji PQ, Liu Q sheng, Liu Q, Zhang Q, Peng ZH. Physical and numerical studies of rock fragmentation subject to wedge cutter indentation in the mixed 
+ground. Tunn Undergr Space Technol 2018;71:354–65. doi: 10.1016/j.tust.2017.09.003. 
+[29] Cheng JL, Jiang ZH, Han WF, Li ML, Wang YX. Breakage mechanism of hard-rock penetration by TBM disc cutter after high pressure water jet precutting. Engng 
+Fract Mech 2020;240:107320. https://doi.org/10.1016/j.engfracmech.2020.107320. 
+[30] Cheng JL, Wang YX, Wang LG, Li YH, Hu B, Jiang ZH. Penetration behaviour of TBM disc cutter assisted by vertical precutting free surfaces at various depths 
+and confining pressures. Arch Civ Mech Engng 2021;21:1–18. https://doi.org/10.1007/s43452-020-00172-5. 
+[31] Wu Z, Zhang P, Fan L, Liu Q. Numerical study of the effect of confining pressure on the rock breakage efficiency and fragment size distribution of a TBM cutter 
+using a coupled FEM-DEM method. Tunn Undergr Space Technol 2019;88:260–75. https://doi.org/10.1016/j.tust.2019.03.012. 
+[32] Gao W, Liu X, Hu J, Feng YT. A novel bilinear constitutive law for cohesive elements to model the fracture of pressure-dependent rocks. Rock Mech Rock Engng 
+2022;55:521–40. https://doi.org/10.1007/s00603-021-02671-0. 
+[33] Jiang H, Zhang X, Liu S, Cai Z. Research on the mechanism and performance of free-surface rock breakage by a disc cutter. Engng Fract Mech 2022;264:108336. 
+https://doi.org/10.1016/j.engfracmech.2022.108336. 
+[34] Stopka G. Modelling of rock cutting with asymmetrical disc tool using discrete-element method (DEM). Rock Mech Rock Engng 2021;54:6265–79. https://doi. 
+org/10.1007/s00603-021-02611-y. 
+[35] Liu S, Zhou F, Li H, Chen Y, Wang F, Guo C. Experimental investigation of hard rock breaking using a conical pick assisted by abrasive water jet. Rock Mech 
+Rock Engng 2020;53:4221–30. https://doi.org/10.1007/s00603-020-02168-2. 
+[36] Liu Z, Liu K, Ma Z, Ni F, Gu L. Mechanical responses and fracture mechanism of rock with different free surfaces under the chisel pick cutting. Engng Fract Mech 
+2021;247:107635. https://doi.org/10.1016/j.engfracmech.2021.107635. 
+[37] Li B, Zhang B, Hu M, Liu B, Cao W, Xu B. Full-scale linear cutting tests to study the influence of pre-groove depth on rock-cutting performance by TBM disc 
+cutter. Tunn Undergr Space Technol 2022;122:104366. https://doi.org/10.1016/j.tust.2022.104366. 
+[38] Rui F, Zhao G. Experimental and numerical investigation of laser-induced rock damage and the implications for laser-assisted rock cutter. Int J Rock Mech Min 
+Sci 2021;139:104653. 
+[39] Zhang K, Liu W, Yao X, Peng C, Liu J, Zheng X. Investigation on two-step simulation modeling method for rock breaking by TBM disc cutters assisted with laser. 
+KSCE J Civ Engng 2022. https://doi.org/10.1007/s12205-022-2081-2. 
+X. Zhang et al.                                                                                                                                                                                                          
+
+
+---PAGE 22---
+Engineering Fracture Mechanics 282 (2023) 109159
+23
+[40] Zheng YL, Zhang QB, Zhao J. Effect of microwave treatment on thermal and ultrasonic properties of gabbro. Appl Therm Engng 2017;127:359–69. https://doi. 
+org/10.1016/j.applthermaleng.2017.08.060. 
+[41] Lu GM, Feng XT, Li YH, Zhang X. The microwave-induced fracturing of hard rock. Rock Mech Rock Engng 2019;52:3017–32. https://doi.org/10.1007/s00603- 
+019-01790-z. 
+[42] Cho SH, Cheong SS, Yokota M, Kaneko K. The dynamic fracture process in rocks under high-voltage pulse fragmentation. Rock Mech Rock Engng 2016;49: 
+3841–53. https://doi.org/10.1007/s00603-016-1031-z. 
+[43] Potyondy DO. The bonded-particle model as a tool for rock mechanics research and application: current trends and future directions. Geosyst Engng 2015;18: 
+1–28. https://doi.org/10.1080/12269328.2014.998346. 
+[44] Potyondy DO, Cundall PA. A bonded-particle model for rock. Int J Rock Mech Min Sci 2004;41:1329–64. https://doi.org/10.1016/j.ijrmms.2004.09.011. 
+[45] Zhang H, Ni H, Huang B, Liu S, Wang Y, Liang H, et al. Research on discrete element modeling and numerical simulation of cutting rock behavior under impact 
+load. Energy Sci Engng 2022. https://doi.org/10.1002/ese3.1146. 
+[46] Geng Q, Wei Z, Meng H, Macias FJ, Bruland A. Free-face-assisted rock breaking method based on the multi-stage tunnel boring machine (TBM) cutterhead. Rock 
+Mech Rock Engng 2016;49:4459–72. https://doi.org/10.1007/s00603-016-1053-6. 
+[47] Wang X, Su O, Wang Q. Distribution characteristics of rock chips under relieved and unrelieved cutting conditions. Int J Rock Mech Min Sci 2022;151:105048. 
+doi: 10.1016/j.ijrmms.2022.105048. 
+[48] Stoxreiter T, Martin A, Teza D, Galler R. Hard rock cutting with high pressure jets in various ambient pressure regimes. Int J Rock Mech Min Sci 2018;108: 
+179–88. https://doi.org/10.1016/j.ijrmms.2018.06.007. 
+X. Zhang et al.                                                                                                                                                                                                          

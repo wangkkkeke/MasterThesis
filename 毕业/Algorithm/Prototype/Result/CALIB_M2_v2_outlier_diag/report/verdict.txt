@@ -1,0 +1,39 @@
+M2 v2 outlier diagnostic
+BUILD_STAMP=v2_outlier_diag_20260826
+GO_lock_kn_ks: NO
+GO_T2_Ft: HOLD
+
+==== CONCLUSION 1: OVclean repairability (arr22) ====
+role=COMPLETENESS_NOT_PHYSICAL_FAIL
+post_pack: ov_h=1.55e-6 n_ov=291 (similar order to other arrs)
+standard OVclean: FAIL
+extra OVclean (3x MD120k+geom60k): still FAIL
+  final ov_h=8.64e-11 (tol=1e-11), n_ov=271
+  geom stages stall after ~43 sweeps each (stall gate)
+
+CLASS:
+  ARRANGEMENT-TRIGGERED CONVERGENCE BOTTLENECK at strict OV_HARD_TOL.
+  Not a unique "bad composition" (N/{Ri} fixed; post_pack looks ordinary).
+  Extra effort lowers ov_h by ~4 orders but does NOT reach clean.
+  => OVclean is NOT fully repairable by more of the same unstack alone
+     under current tol/stall; fix would need exit-policy change
+     (tol / stall / alternate unstack), not treating arr22 as physics FAIL.
+
+==== CONCLUSION 2: arr23 fabric vs E/nu ====
+ref = mean(arr19,20,21)
+fabric:  0.0128 -> 0.0450  (arr23 high)
+EA_r:    1.129  -> 1.183
+E:       59.2 GPa -> 71.9 GPa   (+21%)
+nu:      0.220  -> 0.222        (+0.002, NOT outlier)
+Nb/Z:    nearly same as cohort
+
+JUDGEMENT:
+  FABRIC_EXPLAINS_E_YES_NU_NO
+  High fabric co-moves with EA anisotropy and elevated E;
+  it does NOT explain a nu problem (nu is cohort-normal).
+  Do NOT relax the fabric gate for a single arrangement outlier.
+
+==== NEXT IMPLICATION (not executed) ====
+Keep fabric gate; do not lock kn/ks.
+arr22 needs an OVclean exit-policy decision later;
+arr23 is a stiffness/anisotropy outlier, not a Poisson outlier.

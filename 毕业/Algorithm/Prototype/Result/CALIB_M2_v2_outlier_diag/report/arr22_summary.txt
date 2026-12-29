@@ -1,0 +1,8 @@
+arr22 OVclean diagnostic
+role=COMPLETENESS_NOT_PHYSICAL_FAIL
+N=317 s=0.976955 phi_all=0.811569 phi_int=0.839001
+post_pack ov_h=1.546393e-06 n_ov=291
+standard_ovclean_clean=0
+extra_ovclean_clean=0 final_ov=8.643147e-11 final_n_ov=271
+CLASS: ARRANGEMENT_OR_HARD_BOTTLENECK (extra effort still fails)
+NOTE: not counted as physical material FAIL.

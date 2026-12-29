@@ -1,0 +1,10 @@
+M2 formal r=ks/kn -> nu round-1
+kn_fixed=2.400000e+08 (NOT locked)
+phi_all=0.814027 phi_int=0.840200 N=299 n_bond=548
+map_points=5 mono_nu=YES(DECREASING) fit_ok=YES topo_ok=YES e_ok=YES
+closest_r_obs=0.15 nu=0.2584 E=2.8177e+10 (NOT locked)
+R_TO_NU_MAP: PASS (identifiable)
+r_working_point: NOT_LOCKED
+GO_joint_kn_r_tune: READY
+GO_lock_kn_ks: NO
+GO_T2_Ft: NO

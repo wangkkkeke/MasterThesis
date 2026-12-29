@@ -1,0 +1,12 @@
+er Rock fragmentation induced by a TBM disc-cutter considering the effects of joints: A numerical simulation by
+disc-cutter considering the effects of joints: A numerical simulation by DEM Yadong Xue a,*, Jie Zhou a, Chun Liu
+s of joints: A numerical simulation by DEM Yadong Xue a,*, Jie Zhou a, Chun Liu b, Mahdi Shadabfar c, Jie Zhang
+ds: TBM Rock fragmentation mechanism Joint inclination Joint orientation Joint spacing Discrete element metho
+mentation mechanism Joint inclination Joint orientation Joint spacing Discrete element method A B S T R A C T
+Joint inclination Joint orientation Joint spacing Discrete element method A B S T R A C T The study of roc
+tion Joint orientation Joint spacing Discrete element method A B S T R A C T The study of rock fragmentatio
+e rock fragmentation mechanism of their disc- cutters. Among them, rock structural parameters, such as joint incl
+em, rock structural parameters, such as joint inclination, orientation, spacing, etc., consider­ ably impact cuttin
+ng, etc., consider­ ably impact cutting force as well as rock-cutting process. However, detailed relationships betw
+In this paper, a three-dimensional (3D) discrete element model of rock-cutting using a disc- cutter was establish
+e element model of rock-cutting using a disc- cutter was established via the high-performance MatDEM software. To

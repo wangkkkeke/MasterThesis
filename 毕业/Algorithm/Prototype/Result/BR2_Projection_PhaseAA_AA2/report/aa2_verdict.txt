@@ -1,0 +1,11 @@
+verdict=BOND_NETWORK_MAPS_LOAD_TO_COMPRESSION
+detail=Interface net outward; hop1 net inward; compression bonds dominate fout. Not a C2 sign flip.
+F_interface=2.274083e+01  (outward if >0)
+F_c2=3.745305e+01  F_spring=-1.471222e+01
+F_bond_tension_on_hop1=8.198496e+01  (n=18)
+F_bond_compression_on_hop1=-2.964416e+02  (n=50)
+F_hop1_net=-2.144566e+02
+iface_outward=True hop1_inward=True bond_comp_dominates=True
+branch: (1) Interface wrong direction? NO
+branch: (2) Bond network maps load to compression? YES
+branch: (3) Both? partial: iface OK, network converts

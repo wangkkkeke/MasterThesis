@@ -1,0 +1,15 @@
+formula=Fn=kn*(L-L0)_along_current_unit; shear=-ks*u_s
+code=bond_force.c bond_compute_force; dispatch=pp_apply_interaction_law BOND_LED
+units=L_m,dL_m,kn_N_per_m,fn_N,ks_N_per_m,fs_N
+kn_expect=kn_scale*E*sp=2.4000000000000000e+08
+n_pf=8 n_L=4 n_R=4 n_pair=4
+max_abs_fn_L=3.0958659448521164e-01 max_abs_fn_R=4.7088431456981937e+01
+max_abs_dL_L=1.2899441436883818e-09 max_abs_dL_R=1.9620179773742474e-07
+ratio_max_abs_dL_R_over_L=1.5210100274297008e+02
+ratio_max_abs_fn_R_over_L=1.5210100274297005e+02
+kn_times_max_abs_dL_R=4.7088431456981937e+01
+max_abs_fn_minus_kn_dL=0.0000000000000000e+00
+max_abs_du_axial_minus_dL=5.2645388048944142e-14
+max_abs_L0_minus_ref_dist=0.0000000000000000e+00
+verdict=fn_eq_kn_dL_R_dL_from_relative_ux_first_source
+note=if fn==kn*dL then 47N is elastic stretch of R PF (dL~2e-7), not accumulate bug; next chase why |ux_f-ux_p|_R >> L

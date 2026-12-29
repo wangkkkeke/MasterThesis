@@ -1,0 +1,22 @@
+Phase-2 G5-3 â€?Host Search
+Duty: one DEM particle -> unique hostTet + N1..N4
+Inactive tets: 1 2
+No Bond / Mapping / Solver.
+
+Assignments:
+  Particle0 -> Tet1  N=(0.4000,0.2000,0.2000,0.2000)
+  Particle1 -> Tet1  N=(0.2000,0.4000,0.3000,0.1000)
+  Particle2 -> Tet2  N=(0.2500,0.2500,0.2500,0.2500)
+  Particle3 -> Tet2  N=(0.5500,0.1000,0.1500,0.2000)
+  Particle4 -> Tet-1  N=(0.0000,0.0000,0.0000,0.0000)
+  Particle5 -> Tet-1  N=(0.0000,0.0000,0.0000,0.0000)
+
+Checks:
+  DEM particles found Host       PASS
+  host_id legal                  PASS
+  one Particle one Host          PASS
+  Host is Inactive Tet           PASS
+  Outside/FEM -> HOST_INVALID    PASS
+  barycentric N stored (sum~1)   PASS
+RESULT: PASS
+Next: G5-4 DEM Region Automatic Filling

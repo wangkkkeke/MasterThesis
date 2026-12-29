@@ -1,0 +1,39 @@
+Phase-3 S4 â€?Automatic Force Return
+
+Generator
+    |
+Host/Ni
+    |
+Proxy Update
+    |
+Automatic InterfaceBond
+    |
+Bond Force
+    |
+Proxy Force Sum
+    |
+Force Mapping
+    |
+Tet Node Force
+
+n_proxy              = 10
+n_free               = 80
+n_iface              = 41
+bond_force_computed  = 41
+proxy_force_sum_err  = 0.000000e+00
+mapping_err          = 0.000000e+00
+global_sumF          = 2.842171e-14 (proxy+free)
+global_sumF_node     = 2.842171e-14 (node+free)
+one_to_many          = Proxy 82 degree 12
+solver_invoked       = 0
+fem_step             = 0
+
+Checks:
+  1 All InterfaceBond computed          PASS
+  2 Proxy force = Sum Bond              PASS
+  3 Sum Node Force = Proxy Force        PASS
+  4 Global Action-Reaction              PASS
+  5 One-to-many accumulation            PASS
+  6 FEM Step not invoked                PASS
+RESULT: PASS
+Next: S5 Full FEM-DEM Coupled Loop

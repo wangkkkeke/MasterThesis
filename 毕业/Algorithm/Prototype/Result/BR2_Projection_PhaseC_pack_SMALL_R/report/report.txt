@@ -1,0 +1,3 @@
+BR2_Projection_PhaseC pack=SMALL label=C3 M1=FAIL M2=FAIL
+iface=20 dem=31 r/Rd=0.7465 corridor=0.608
+peak=8.113914e+04 sigma_t_eq=1.377461e+08

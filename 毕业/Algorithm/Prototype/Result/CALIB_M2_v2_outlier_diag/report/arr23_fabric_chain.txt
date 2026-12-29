@@ -1,0 +1,21 @@
+arr23 fabric -> EA -> E/nu chain
+ref = mean(19,20,21)
+
+qty          ref_mean     arr23        delta
+fabric       0.012785     0.045035     +0.032250
+EA_ratio     1.1286       1.1832       +0.0546
+EA_x         6.7901e+10   7.2118e+10
+EA_y         6.0153e+10   6.0950e+10
+E            5.9228e+10   7.1921e+10   +1.2693e+10
+nu           0.2200       0.2220       +0.0020
+Nb           578.0         581           +3
+Z_int        3.9453       3.9435       -0.0018
+
+Among 19/20/21/23: fabric max is arr23.
+Among 19/20/21/23: E max is arr23 (7.192e+10 vs ref 5.923e+10).
+Among 19/20/21/23: nu of arr23 is near ref (delta=+0.0020); not a nu outlier.
+EA_ratio arr23 vs ref: +0.0546 (stiffness anisotropy).
+
+JUDGEMENT:
+FABRIC_EXPLAINS_E_YES_NU_NO: high fabric co-moves with elevated E and EA anisotropy; nu stays near cohort.
+Do NOT relax fabric gate based on this single outlier.

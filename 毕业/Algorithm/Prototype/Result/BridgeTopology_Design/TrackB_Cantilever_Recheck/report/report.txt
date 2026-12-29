@@ -1,0 +1,5 @@
+phase=recheck COMPLETE=YES
+verdict=OVERSTIFF_REDUCED
+ref kn=2 ks=0 tip=-6.023e-01 e=43.46 Ft=0 peak=80
+ref kn=2 ks=0.05 tip=-7.984e-03 e=0.4106 Ft=6.565e3 kappa=1.697
+new kn=1 ks=0.05 tip=-1.224460e-02 e=0.0961 peak=80 Fn=4.3383e+04 Ft=5.6270e+03 kappa=1.106

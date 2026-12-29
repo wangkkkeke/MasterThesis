@@ -1,0 +1,9 @@
+ADR015 Framework Migration (NOT BR2 Benchmark)
+
+Layer A (Framework): PASS
+Layer B (Physics, BR1.5-equivalent case): PASS
+
+Claim allowed:  ADR015 can carry existing Brazilian validation flow without Wall.
+Claim forbidden: BR2 Benchmark is complete.
+
+See: ADR015_Framework_Migration_Report.md

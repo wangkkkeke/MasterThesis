@@ -1,0 +1,97 @@
+phase=F1_T10_V2
+scope=FEM-zone sphere algorithm audit (read-only)
+sources=setup_topo.txt,spheres.csv,fem_proxy_chain.csv,fem_proxy_LR_pairs.csv,code:generate_section_T2,sphere_find_host_tet,sphere_proxy_layer,fem_t10_refresh_proxy_barycentric,proxy_update_t10
+kn_ks_bond=UNTOUCHED
+sphere_algorithm=UNTOUCHED
+
+------------------------------------------------------------
+1. generation / coverage
+------------------------------------------------------------
+pack=T2 regular section (sp=0.005, R=0.0025, 2x2 in yz)
+after_clip n_sphere=24
+proxy_on_L_face(x=0.4875)=4
+proxy_on_R_face(x=0.5125)=4
+free_x_stations=[0.4925,0.4975,0.5025,0.5075] each 4
+coverage_verdict=PASS_covers_both_LR_interface_faces
+
+------------------------------------------------------------
+2. hostTet validity
+------------------------------------------------------------
+n_proxy=8 host_ok=8 host_bad=0
+any_proxy_hostTet_lt0=0
+Nsum_all_proxy=1.0 (Nsum_ne1=0)
+L_hosts=[54,174,114,234] host_cx0~0.4753125
+R_hosts=[242,362,302,422] host_cx0~0.5246875
+host_centroid_mirror_about_0.5=PASS (|0.5-cxL|=|cxR-0.5|)
+note_code_path=sphere_find_host_tet uses T4 corner SOA (tet_node1..4);
+  then fem_t10_refresh_proxy_barycentric rebinds hostTet/L into T10 mesh.
+  runtime proxy_update_t10 / force_mapping use fem_t10_tet_nodes + N1..N10.
+host_verdict=PASS_valid_and_LR_geometrically_symmetric
+
+------------------------------------------------------------
+3. ProxyLayer / FREE classification symmetry
+------------------------------------------------------------
+n_proxy=8 (L4+R4) n_free=16
+n_orph(proxy_want_but_no_host)=8
+orph_解释=stations x=0.4925 and 0.5075 are DEM-near-shell (want_proxy)
+  but sit in geometric GAP (no tet) -> correctly demoted to FREE
+final_face_proxies=only exact gap faces x=0.4875/0.5125
+LR_count_symmetric=PASS (4 vs 4)
+free_layers_symmetric_about_0.5=PASS
+class_verdict=PASS_LR_symmetric_classification
+
+------------------------------------------------------------
+4. reconstruct error (sphere center vs T10 host field)
+------------------------------------------------------------
+metric=|ux_rec-ux_proxy|,|uz_rec-uz_proxy| from fem_proxy_chain.csv
+max_abs_err_ux=1.11e-16
+max_abs_err_uz=8.13e-19
+recon_verdict=PASS_machine_epsilon (N1-N10 path consistent)
+
+------------------------------------------------------------
+5. L/R mirrored pair audit (same y0,z0)
+------------------------------------------------------------
+n_pairs=4 all_matched=YES
+max_mirror_pos_err(x about 0.5, y,z)=6.1e-16
+reference=capture_sphere0 after refresh; rest positions mirror PASS
+
+barycentric L1..L4 (component-wise):
+  L face ~ (0, 0.5, 0, 0.5)  -> edge between corners 2-4
+  R face ~ (0.5, 0, 0.5, 0)  -> edge between corners 1-3
+  NOT identical components; complementary under tet local orientation
+
+T10 shape N1..N10 (from fem_proxy_chain):
+  L: dominant N8 ~= 1 (face mid-edge)
+  R: dominant N6 ~= 1 (face mid-edge)
+  local_index_not_mirrored=YES (mesh left/right tet node ordering)
+  physical_role_equivalent=YES (single mid-edge weight ~1)
+
+N_mirror_verdict=PASS_geometry_FAIL_component_index_identity
+  (acceptable: reconstruct err~0; index mismatch is orientation, not packing bug)
+
+------------------------------------------------------------
+6. algorithm vs T10 readiness
+------------------------------------------------------------
+already_T10_adapted=
+  - fem_t10_refresh_proxy_barycentric
+  - proxy_update_t10 (N1..N10)
+  - force_mapping_proxy_to_t10 (N1..N10)
+legacy_still_present=
+  - initial sphere_find_host_tet on T4 corner list (then overwritten by refresh)
+packing_T2=independent_of_T4_vs_T10 (geometry only)
+
+------------------------------------------------------------
+verdict
+------------------------------------------------------------
+verdict=算法可继续用
+reason=
+  1) L/R 界面球覆盖与 Proxy/Free 分类左右对称;
+  2) host 有效, Nsum=1, 重构误差机器精度;
+  3) T10 专用 refresh/update/mapping 已接线且与球心一致;
+  4) N 分量 L/R 不完全镜像是左右 tet 节点排序差异, 非球生成错误;
+  5) 当前 R/L 力不对称应继续从运动学/键力追, 不是球算法失效。
+must_adapt_T10=NO (already adapted for kinematics/force; packing unchanged)
+optional_hardening_not_in_scope=
+  - document that find_host T4 step is only a pre-pass;
+  - if ever skip refresh, proxies would be wrong on T10.
+note=do_not_change_sphere_algo_kn_ks_bond_in_this_audit

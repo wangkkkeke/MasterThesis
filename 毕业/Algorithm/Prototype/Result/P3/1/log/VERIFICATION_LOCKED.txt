@@ -1,0 +1,4 @@
+Prototype V2 P3.1 PASS
+Interface Static Continuity (displacement jump + traction
+momentum balance) verified under quasi-static axial tension.
+Next: P3.2 Interface Dynamic Continuity

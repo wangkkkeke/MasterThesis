@@ -1,0 +1,39 @@
+Case B2 force-path audit (from existing smoke VTK; no rerun)
+================================================================
+Frames used: Mesh/Particle first, mid, last under Result/Case_B2_Static/vtk/
+Expected static balance: tip Fz = -1  =>  root SigmaFz ~= +1 (or -Fz)
+                         and PROXY/interface should carry ~O(1) N
+
+MESH (FEM nodal force after mapping)
+------------------------------------
+first: root SigmaFz=0, iface SigmaFz=0
+mid:   root SigmaFz~-7e-7, iface~-1e-7
+last:  root SigmaFz~-4e-6, iface~+2e-7
+=> FEM root/interface reaction is ~0 (not O(1)). FEM barely loaded.
+
+PARTICLE (DEM sphere force dump at end of step)
+-----------------------------------------------
+last tip band (69):     SigmaFz ~ -0.15
+last FREE all:          SigmaFz ~ -1.000
+last PROXY (36):        SigmaFz ~ +3.4e-5   (~0)
+last iface x~0.75 band: SigmaFz ~ +0.001
+=> External tip load remains on FREE DEM; PROXY gets ~0 net force.
+=> No static force bridge FREE -> PROXY -> T10 -> fixed root.
+
+CLASS
+-----
+FORCE_PATH_BROKEN_AT_DEM_LOCAL (same family as Stage C tip-side self-balance).
+Dynamic Case W can still show waves via inertia; static Case B2 needs continuous
+shear/force path to the support and currently does not have it.
+
+NOT
+---
+- packing/bond count failure
+- EB formula error
+- mere insufficient T_end (tip stays ~1e-6 vs EB 6.7e-3)
+
+NEXT (if continue B2)
+--------------------
+1. Instrument live: tip applied, PROXY SigmaF, mapped FEM iface, root SigmaF each sample
+2. Check FREE-PROXY bond count / Fn across cut at x=0.75
+3. Consider B2 design change only after path fixed (do not retune B.1 scales to chase tip)

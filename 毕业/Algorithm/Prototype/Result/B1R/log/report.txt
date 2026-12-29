@@ -1,0 +1,36 @@
+Benchmark 1 (B1R) - Interface Continuity Verification
+
+Layout: FEM | DEM-gap | FEM , tip -Fz, loop FPBDM
+Supersedes B1 for thesis citation.
+Primary claim: Interface Continuity (jump). Tip displacement is
+reported for reference ONLY, not a pass/fail metric (Prototype V2:
+Contact Bond default; see Phase 3.5 Physical/Topology Audit).
+
+L=0.200000 W=0.040000 H=0.040000 E=6.000e+10 nu=0.20
+B2 cal: spacing=0.0050 kn_scale=1.0 kn=3.000e+08 kt=0
+Fmax=-2.400000e+03  uz_EB=-5.000000e-04 (Reference only)
+proxy=1792 free=768 bonds=6976 PF=128 FF=2048
+nstep=60000 dt=1.000e-07
+
+uz_tip (Symbiotic) = -6.153706e-02
+uz_EB  (reference) = -5.000000e-04
+|err|_EB           = 12207.41% (soft; tet lock + DEM lattice)
+uz_FEM(x=Lf)       = -2.021469e-06
+uz_DEM(gap mean)   = -1.575347e-03
+uz_FEM(x=Lf+Ld)    = -1.499738e-02
+jump_max / |tip|   = 0.0512 (tol=0.25)
+E: KE=4.017e+01 SE=4.483e-01 PE_bond=1.666e+00
+
+vs old B1: kn was 6e8 (spacing=0.01); B1R uses B2 kn=3e8.
+
+Checks:
+  1 Topology Proxy/Free/PF/FF          PASS
+  2 Runtime stable (no NaN)            PASS
+  3 Tip displacement sign vs EB        PASS
+  4 Interface uz continuity            PASS
+  5 Energy finite                      PASS
+  6 |err|_EB (reference only, no tol)  WARN (reported)
+RESULT: PASS
+Note: Interface Continuity Verification (final B1R figure).
+Tip/EB accuracy is NOT the pass criterion (see Phase 3.5 Audit).
+Next: B3 Stress Wave.

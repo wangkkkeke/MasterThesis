@@ -1,0 +1,14 @@
+Phase-2 G4-2 â€?RSA Reject Overlap
+PackingGenerator method=RSA
+Box [0,20] mm  N=125  R=0.001  seed=20260714
+overlap_pairs=0  min_dist=2.008733740692e-03  2R=2.000000000000e-03
+bond_num=0 solver_invoked=0
+Checks:
+  N==target              PASS
+  Centers inside box     PASS
+  No overlap             PASS
+  min_dist >= 2R         PASS
+  host_id==HOST_INVALID  PASS
+  bond_num==0            PASS
+  Solver not involved    PASS
+RESULT: PASS

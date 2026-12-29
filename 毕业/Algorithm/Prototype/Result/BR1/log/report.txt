@@ -1,0 +1,45 @@
+BR1 - Brazilian Disc Static Elastic (Gmsh specimen + Wall Contact)
+
+Source: gmsh/brazilian/disk_br1.msh (disk_br1.geo, 3-body specimen only)
+E=6.000e+10 nu=0.200 rho=2000.0 kn_bond=3.000e+08 kn_wall=3.000e+08
+
+Topology: nodes=1008 tets=2015 spheres=167 (proxy=72 free=95) bonds=306 (PF=38 FF=166)
+
+Load Path Verification (Check 0):
+  Wall[Top]    FEM=16 DEM=0 Total=16
+  Wall[Bottom] FEM=5 DEM=0 Total=5
+  -> each wall must touch BOTH FEM lobes and the DEM strip (contacts_fem>0
+     AND contacts_dem>0); contact half-angle theta_c=25.0 deg, x in [-0.0211,0.0211].
+
+Loading: Wall[Top]    disp_max=-1.000e-05 (ramp T=4.00e-03), profile=disc boundary arc
+         Wall[Bottom] disp_max=0.000e+00 (fixed, rigid floor)
+
+converged=1 (step<=600000) settle_streak=21168
+
+R_top (Wall[Top] reaction, sum|F| fem+dem) = 4.800000e+04
+R_bot (Wall[Bottom] reaction, sum|F| fem+dem) = 1.040834e-08
+|R_top-R_bot|/|R_bot| = 4611686018427.9990 (tol=0.10, momentum balance)
+
+Lobe<->Strip (lateral) interface (inherited from BR0/B1R/P3.1, unaffected
+by the Wall Contact redesign):
+  right:  ux_FEM=-1.4891e-02 ux_DEM=-7.4272e-03 jump=7.4639e-03
+  left:   ux_FEM=1.4306e-02 ux_DEM=8.5468e-03 jump=5.7591e-03
+
+jump_max/u_span = 746.3854 (tol=0.25)
+
+E: KE_fem=3.900e-03 SE_fem=8.321e+02 PE_bond=1.974e+02
+
+Checks:
+  0 Load Path Verification (contacts_fem>0 AND contacts_dem>0)  PASS
+  1 Topology (proxy/free/PF/FF)                                 PASS
+  2 Runtime stable (no NaN)                                     PASS
+  3 Converged to quasi-static                                   PASS
+  4 Reaction != 0 (bottom wall)                                  FAIL
+  5 Momentum balance (R_top ~= R_bot)                           FAIL
+  6 Displacement continuity (Lobe<->Strip)                      FAIL
+  7 Energy finite/non-negative                                  PASS
+RESULT: FAIL
+
+VTK: Result/BR1/vtk/br1_mesh.vtk (colored by physical_id: 1=RightFEM
+3=LeftFEM), br1_spheres.vtk (real sphere triangle mesh), br1_bonds.vtk.
+Next: BR2 Elastic Benchmark (sigma_t formula cross-check vs analytic).

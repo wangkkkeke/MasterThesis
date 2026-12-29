@@ -1,0 +1,18 @@
+BR1.2 Phase B -- Boundary Completion Audit
+
+spheres before completion : 167
+spheres after  completion : 185
+
+== Top wall ==
+  min gap before : 1.969601e-04 m
+  min gap after  : 0.000000e+00 m
+  spheres added  : 9
+
+== Bottom wall ==
+  min gap before : 1.969601e-04 m
+  min gap after  : 0.000000e+00 m
+  spheres added  : 9
+
+== Downstream pipeline sanity (no special-casing needed) ==
+  find_host_tet + classify + bond_search ran without modification
+  bond_num after re-search : 324

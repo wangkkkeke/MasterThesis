@@ -1,0 +1,15 @@
+n_proxy=8
+n_free=16
+n_orph=8
+host_ok=8
+host_bad=0
+Nsum_ne1=0
+n_bond=44
+n_PP=0
+n_PF=8
+n_FF=28
+n_faceL=25 corner=9 mid=16
+n_faceR=25 corner=9 mid=16
+gap=[4.8749999999999999e-01,5.1249999999999996e-01]
+x_proxy=[4.8750000000000032e-01,5.1250000000000029e-01]
+x_free=[4.9250000000000033e-01,5.0750000000000028e-01]

@@ -1,0 +1,51 @@
+=== step=400001 time=4.000010e-03 ===
+Wall                        5.4457e+04 N
+ |
+ +-- FEM                    5.4457e+04 N  (100.0 %)
+ |      Interface (PF)      1.3059e+04 N  ( 24.0 % of wall)
+ |      Proxy |F| (bond)     1.3059e+04 N
+ |      Free  |F| (bond)     2.8354e+04 N
+ |
+ +-- DEM                    0.0000e+00 N  (  0.0 %)
+
+L1 drift (wall)              0.0000 %
+L2 loss |wall-(fem+dem)|     0.0000 %
+L3 PF balance proxy/free    36.9331 %
+L3 map loss                  0.0000 %
+L4 residual (R balance)     95.6105 %
+First FAIL layer: L3
+
+=== step=420000 time=4.200000e-03 ===
+Wall                        4.8000e+04 N
+ |
+ +-- FEM                    4.8000e+04 N  (100.0 %)
+ |      Interface (PF)      1.0428e+04 N  ( 21.7 % of wall)
+ |      Proxy |F| (bond)     1.0428e+04 N
+ |      Free  |F| (bond)     3.0748e+04 N
+ |
+ +-- DEM                    0.0000e+00 N  (  0.0 %)
+
+L1 drift (wall)             11.8574 %
+L2 loss |wall-(fem+dem)|     0.0000 %
+L3 PF balance proxy/free    49.3499 %
+L3 map loss                  0.0000 %
+L4 residual (R balance)    100.0000 %
+First FAIL layer: L1
+
+=== step=440000 time=4.400000e-03 ===
+Wall                        4.8196e+04 N
+ |
+ +-- FEM                    4.8196e+04 N  (100.0 %)
+ |      Interface (PF)      2.1983e+04 N  ( 45.6 % of wall)
+ |      Proxy |F| (bond)     2.1983e+04 N
+ |      Free  |F| (bond)     4.3907e+04 N
+ |
+ +-- DEM                    0.0000e+00 N  (  0.0 %)
+
+L1 drift (wall)             11.4974 %
+L2 loss |wall-(fem+dem)|     0.0000 %
+L3 PF balance proxy/free    33.2729 %
+L3 map loss                  0.0000 %
+L4 residual (R balance)    100.0000 %
+First FAIL layer: L1
+

@@ -1,0 +1,10 @@
+BR2-B.1 Interface Continuity (OBSERVE ONLY)
+B1 measure: immediately after proxy_update (same time level)
+
+B1 Proxy kinematics PASS-1: PASS  max_du=1.209e-17 (tol 1.0e-10)
+B2 PF stress direction (diagnostic, not B.1 focus): FAIL/WARN  sign_ok=20/38 (52.6%)
+B3 Center tensile (diagnostic, not B.1 focus): FAIL/WARN  n_tensile_pf=0 fn_sum=0.000e+00
+B2 max stress jump_ratio=768.3467
+
+Solver unchanged: SYNC order, kn, kt, wall, packing, dt.
+VTK: Result/BR2_B/vtk/

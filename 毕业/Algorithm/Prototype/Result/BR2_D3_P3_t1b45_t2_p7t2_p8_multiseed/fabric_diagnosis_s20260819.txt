@@ -1,0 +1,49 @@
+BR2 fabric diagnosis seed=20260819
+Updated: after pack-stage audit fix (count all spheres pre-proxy)
+
+QUESTION
+========
+Why is disk-center FF fabric empty before load, causing stable off-center first-break?
+
+STAGE AUDIT (baseline band_half=12.5mm)
+========================================
+                    post_pack   post_geom   post_mask
+n_total               560         560         194
+center_r_bin (r<0.05Rd)  2           2           2
+axis_y0_bin (|x|<0.05Rd, |y|<0.05Rd)  2    2           2
+
+CONTROL band_half x1.5 (18.75mm)
+================================
+                    post_pack   post_geom   post_mask
+n_total               557         557         300
+center_r_bin             1           1           1
+axis_y0_bin              2           2           2
+
+CONCLUSIONS
+===========
+1. Strip mask clip is NOT deleting the geometric center.
+   Center count is unchanged from post_pack -> post_mask_clip.
+
+2. Center depopulation happens at PACK time in the full disk:
+   only 2 spheres in r/Rd<0.05 before any clip (of 560).
+
+3. Narrow DEM strip (|band|<12.5mm) keeps 194/560 spheres; widening to
+   18.75mm keeps 300 but center still has ~1 sphere — not a clip artifact.
+
+4. Radial fabric after mask is ring-heavy: 132/194 spheres in r/Rd 0.35-0.40
+   (particles along load axis y, not a continuous center cluster).
+
+5. Pre-first-break max_util=0 at r<0.05 (8/8 multiseed): no tensile FF bonds
+   in center bins -> first break must occur in the first populated ring (~0.15-0.30 Rd).
+
+MECHANISM BLOCKER (refined)
+===========================
+Not InterfaceBond. Not post-clip accident.
+=> **Center fabric void from disk_random_dense + strip geometry + particle size scale.**
+   Geometric center has almost no DEM nodes/bonds to carry center tension.
+
+NEXT (if continuing)
+====================
+- Full-run band15 control: does first_break r/Rd move inward? (separate OUT dir)
+- Pack-side fixes: center-biased insertion / smaller R near axis / SC mesh-guided
+  (do NOT relax P3 or InterfaceBond without explicit approval)

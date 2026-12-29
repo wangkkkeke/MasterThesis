@@ -1,0 +1,11 @@
+RN-011 Phase D3 -- FEM + DEM + Interface (no Wall)
+
+Order: FPBDM (B1R-style). Load: top FEM force F_max=1.000e+04 N
+nodes=1008 tets=2015 spheres=185 proxy=80 free=105 bonds=324
+bottom fixed=62
+First Energy Birth step: NONE in [0, 350000]
+Max |cum_imbalance|=-1.628120e-03 at step 350000
+
+Interpretation:
+  Birth YES -> Interface/mapping/coupling injects energy (no Wall).
+  Birth NO  -> BR1.3 birth needs Wall interaction with coupling.

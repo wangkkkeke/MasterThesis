@@ -1,0 +1,20 @@
+2x2 DEM lattice anisotropy diagnostic
+PARALLEL_MIN v0.1 UNCHANGED
+
+=== Consistent EB kinematic (no QS) ===
+2x2: EI_dem/EI=4.417833e-01  |My_Fs|/|My_Full|=9.770812e-07  mean|us|=6.298e-16
+4x4: EI_dem/EI=6.994929e-01  |My_Fs|/|My_Full|=1.044757e-07  mean|us|=2.568e-16
+Under consistent EB, Fs contribution to My should be ~0;
+both resolutions should be soft-ish (EA disk fill), not 24x stiff.
+
+=== 2x2 end-force QS ===
+tip_DEM=-2.816915e-04  |tip_EB/tip|=23.6666
+See fs_dir_summary_2x2.csv, section_Fs_Mb_M_2x2.csv,
+mirror_pairs_2x2.csv, qs_aniso_2x2.txt
+
+=== Verdict ===
+23.7x is NOT from Bond Law under pure EB (Fs~0 there).
+It appears under end-load QS on coarse 2x2 SC lattice
+(low coordination / anisotropic bond paths with Fs).
+4x4 EB probe also lacks spurious Fs — points to discrete
+lattice under cantilever loading, not pb_kn/pb_ks formula.

@@ -1,0 +1,20 @@
+n_proxy_L=4 n_proxy_R=4 n_pf=8
+mean_abs_ux_proxy_L=3.8170445965102218e-07
+mean_abs_ux_proxy_R=8.3173025167138093e-07
+mean_abs_uz_proxy_L=4.7345334989497365e-05
+mean_abs_uz_proxy_R=4.7397360163362154e-05
+ratio_abs_uz_proxy_R_over_L=1.0010988447726967e+00
+ratio_abs_ux_proxy_R_over_L=2.1789901339685689e+00
+sum_abs_dL_L=4.6262698871410435e-09
+sum_abs_dL_R=7.8271933089037876e-07
+ratio_abs_dL_R_over_L=1.6919015751026279e+02
+sum_abs_ux_proxy_on_PF_L=1.5268178386040887e-06
+sum_abs_ux_free_on_PF_L=1.5314441084712804e-06
+sum_abs_ux_proxy_on_PF_R=3.3269210066855237e-06
+sum_abs_ux_free_on_PF_R=2.5442016836629833e-06
+sum_abs_uz_proxy_on_PF_L=1.8938133995798946e-04
+sum_abs_uz_free_on_PF_L=1.8938641351259064e-04
+sum_abs_uz_proxy_on_PF_R=1.8958944065344862e-04
+sum_abs_uz_free_on_PF_R=1.8951122228373467e-04
+verdict=dL_asymmetry_from_relative_kinematics
+note=target is source of |dL|_R/|dL|_L~150; compare proxy vs free ends and L/R FEM host contrib

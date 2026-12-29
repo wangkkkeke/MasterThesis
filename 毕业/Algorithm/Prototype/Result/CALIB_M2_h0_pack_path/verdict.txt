@@ -1,0 +1,71 @@
+H0 packing-path analysis (frozen geom only)
+NOT algorithm change; harden closed; NO E-nu/T2/Ft; Lock unchanged
+
+=== GEOMETRY ===
+N=299  s=0.98574093  Rmean=2.002964e-03  unit_family=KEEP
+n_interior=234  n_boundary(band=2Rmean)=65
+phi_all=0.794082  phi_interior=0.821058
+target_band=[0.83,0.85]  gap_to_0.83=0.035918
+
+=== OVERLAP (hard) ===
+n_ov_pairs=351  ov_max=4.133414e-06  ov_soft_max=4.133418e-06
+region_II=269  BB=32  IB=50
+wall_penetrations=14  (center beyond wall-R)
+jam_soft_tol_at_s=1.577185e-06  ov_max_vs_tol=ABOVE
+NOTE: ov_max (4.133e-06) ~ 2.6x jam_tol (1.577e-06)
+=> jam exit already beyond soft accept rule; residual soft contacts not fully quenched.
+
+=== Z (NO SPACING rcut) ===
+alpha=1.05 (d<=alpha(Ri+Rj)):  Z_all=3.8528  Z_int=4.1752  Z_bnd=2.6923
+hard_contact (gap<=0):         Z_all=2.3478  Z_int=2.5128  Z_bnd=1.7538
+n_alpha_pairs=576
+rattlers Z_alpha<2: 3   Z_contact<2: 62
+
+=== VOIDS ===
+r_void_max=1.093359e-03  Rmin_cur=1.577185e-03
+n_sites_with_r_void>=Rmin_cur=0
+=> insertable cavities: FEW/NONE
+
+=== NN GAP ===
+nn_gap_min=-4.133414e-06  nn_gap_median~=-4.554218e-07
+nn_gap_p10=-2.490565e-06
+
+=== FOUR QUESTIONS ===
+Q1 origin of ~4e-6 micro-overlap:
+  - Not init RSA (placed with sep_eps; growth creates contacts).
+  - Primary: jam accept allows soft ov up to ~1.6e-6, but exit shows ~4e-6
+    => MD quench stop/tol incomplete OR post-accept void-fill/drift reintroduces
+       residual soft overlaps that stay below next-stage detection.
+  - Wall penetration count=14 (wall clamp may contribute IB overlaps).
+  - Region split: II=269 BB=32 IB=50
+    => interior-dominated residual.
+
+Q2 phi~0.794 algorithm vs parameter ceiling:
+  - Void census: almost no hole >= Rmin_cur => densify-by-insert is saturated.
+  - Remaining path is further affine growth of s (or rearrange), not fill.
+  - Current stop: ds->ds_tol with soft-ov accept; s already ~0.986.
+  - Theoretical: if all soft residual removed without shrinking s, phi stays ~0.794.
+  - To reach 0.83 need Delta_phi~+0.036 => scale factor ~(0.83/0.794)^0.5 ~ +2.2% on s
+    IF geometry allowed (it does not under current soft jam; growth already stalled).
+  - Verdict: CURRENT PARAMETER/STRATEGY CEILING of this jam loop, not continuum packing
+    physics limit (2D random dense can exceed ~0.82-0.84). Algorithm path is weak
+    (soft-ov jam + incomplete quench + saturated void-fill).
+
+Q3 why Z~3.85:
+  - Z_int (alpha)=4.175 vs Z_bnd=2.692
+  - If Z_int~4 and Z_bnd lower => wall band dilutes mean.
+  - hard-contact Z_int=2.513 (stricter than alpha).
+
+Q4 densification headroom from H0:
+  - Insertable voids: n_ge_Rmin=0, r_void_max=1.093e-03
+  - Overlap pairs to resolve: 351 (must push/heal, not grow).
+  - Headroom estimate: LOW for void-fill; growth blocked by soft contacts;
+    rearrange-then-grow is the remaining jam-strategy lever.
+
+=== ROADMAP JUDGEMENT ===
+Prefer: refine jam densification strategy (quench completeness, accept tol consistency,
+rearrange-before-grow) on SAME R family / seed / alpha topology.
+Do NOT: invent Z via rcut; do NOT change harden yet; do NOT swap whole generator
+unless jam-strategy levers fail to raise phi toward 0.83.
+
+GO_formal_E_nu=NO

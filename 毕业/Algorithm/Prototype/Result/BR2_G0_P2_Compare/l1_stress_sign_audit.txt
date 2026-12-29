@@ -1,0 +1,69 @@
+L1 code convention (from driver_br2_fracture.c, not re-derived math thesis)
+===========================================================================
+1) tet_stress_voigt:
+   - B from reference coords g_x0 (small-strain green strain linearized)
+   - ue = current - reference
+   - strain = B * ue  (Voigt engineering γ for shear rows 3,4,5)
+   - isotropic Hooke C with lam, mu
+   - stress[0]=σxx, [1]=σyy, [2]=σzz, [3]=σxy, [4]=σxz, [5]=σyz
+   - C[0][0]=λ+2μ > 0: extension exx>0 gives sxx>0  =>  TENSION POSITIVE
+
+2) VTK vtk_write_fem_stress:
+   - SCALARS sigma_xx / sigma_yy / sigma_xy  pass-through of stress[0/1/3]
+   - NO coordinate rotation, NO sign flip, NO principal remap
+
+3) Hondros compare / diameter formula (same driver):
+   - center limit: σxx = +P/(π R t),  σyy = -3 P/(π R t)
+   - same TENSION POSITIVE as FEM Voigt
+   - P = history "load" (reaction path magnitude used in driver)
+
+4) Geometry / loading:
+   - load axis = y (plates at y≈±R, top uy negative / dual-plate open)
+   - classic Brazilian: center horizontal tension (σxx>0), vertical compression (σyy<0)
+
+5) Known prior note: Result/docs BR2_F_Step2 already saw band σxx,σyy both compressive.
+   BR2_A1 pure-FEM claims opposite-sign center pattern — hybrid corridor is different object.
+
+
+L1 numerical checks (elastic-ish VTK frames used in diameter probe)
+========================================================================
+[a10] stress_step_054000.vtk P=1.65266600e+03
+  mid-band n=108  sxx=4.88615292e+03  syy=1.27523188e+03
+  poleT n=170 sxx=9.60630452e-06 syy=2.19788572e-04
+  poleB n=168 sxx=4.84704477e+04 syy=4.90513124e+03
+  Hondros center: sxx=5.26059926e+05 syy=-1.57817978e+06
+  mid_syy compression? NO | pole_syy compression? NO
+  mid sxx vs H: SAME | mid syy vs H: OPPOSITE
+  global_sign_flip_plausible? NO
+  first P>0 sample step=54000 sxx=3.61249008e+03 syy=1.24511364e+03 Hxx=2.10423970e+06 Hy=-6.31271911e+06
+
+[a20] stress_step_066000.vtk P=2.31654848e+04
+  mid-band n=108  sxx=-2.32146146e+06  syy=-2.19600655e+08
+  poleT n=166 sxx=4.34907043e+07 syy=-2.08325600e+08
+  poleB n=168 sxx=4.67522247e+07 syy=-1.65705680e+08
+  Hondros center: sxx=7.37380283e+06 syy=-2.21214085e+07
+  mid_syy compression? YES | pole_syy compression? YES
+  mid sxx vs H: OPPOSITE | mid syy vs H: SAME
+  global_sign_flip_plausible? NO
+  first P>0 sample step=54000 sxx=-6.87153425e+04 syy=-9.49961894e+06 Hxx=5.51846837e+06 Hy=-1.65554051e+07
+
+[a25] stress_step_066000.vtk P=2.31654848e+04
+  mid-band n=108  sxx=-2.32146146e+06  syy=-2.19600655e+08
+  poleT n=166 sxx=4.34907043e+07 syy=-2.08325600e+08
+  poleB n=168 sxx=4.67522247e+07 syy=-1.65705680e+08
+  Hondros center: sxx=7.37380283e+06 syy=-2.21214085e+07
+  mid_syy compression? YES | pole_syy compression? YES
+  mid sxx vs H: OPPOSITE | mid syy vs H: SAME
+  global_sign_flip_plausible? NO
+  first P>0 sample step=54000 sxx=-6.87153425e+04 syy=-9.49961894e+06 Hxx=5.51846837e+06 Hy=-1.65554051e+07
+
+L1 VERDICT
+========================================================================
+V1. Stress definition is continuum Voigt, TENSION POSITIVE; Hondros uses the same sign convention. No postprocess axis rotation.
+V2. REJECT pure global sign flip (a20/a25): diametral load frame has mid-band sigma_yy compressive (negative).
+V3. Mid-band sigma_yy sign MATCHES Hondros compression branch (loading-axis signature OK).
+V4. Mid-band sigma_xx still OPPOSITE Hondros tension. Not explained by L1 (definition/sign/postprocess).
+V5. Note a10 frame P~1e3: stress tiny / reaction-poor; do not use a10 to claim global flip.
+V6. L1 closes: do NOT flip sigma_xx output. Proceed L2: pure-elastic window + continuous-object vs DEM-corridor comparison.
+
+Table: D:\WK\毕业\Algorithm\Prototype\Result\BR2_G0_P2_Compare\l1_stress_sign_table.csv

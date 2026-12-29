@@ -1,0 +1,20 @@
+=== ADR010 Sphere Architecture Audit ===
+Generator = Strip
+Sphere_total = 185
+Proxy = 80
+Free = 105
+Host_hit = 80
+Host_miss = 105
+spacing = 5.000000e-03
+radius = 2.500000e-03
+bbox_x = [-2.000000e-02, 2.000000e-02]
+bbox_y = [-4.750000e-02, 4.750000e-02]
+bbox_z = [0.000000e+00, 0.000000e+00]
+largest_cc = 185
+n_components = 1
+dup_pairs_lt_0.1sp = 4
+nn_min = 1.969601e-04
+nn_mean = 4.395108e-03
+nn_max = 5.000000e-03
+nn_count = 185
+ADR010_only = Host/classify/Bond/Solver untouched

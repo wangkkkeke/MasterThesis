@@ -1,0 +1,30 @@
+# S0 multiseed (c=280 MPa, phi=30, ft=24 MPa)
+
+seeds=20260819,20260820,20260823
+sn_targets_MPa=[5.0, 10.0, 20.0]
+
+## sn=5 MPa
+- n_valid=3 tau_mean=62.86 tau_stdev=6.57 CV=10.4%
+  - seed 20260819: tau=55.69 sn_peak=4.95 post_peak
+  - seed 20260820: tau=68.58 sn_peak=4.77 post_peak
+  - seed 20260823: tau=64.30 sn_peak=5.04 post_peak
+
+## sn=10 MPa
+- n_valid=3 tau_mean=69.63 tau_stdev=3.85 CV=5.5%
+  - seed 20260819: tau=66.96 sn_peak=10.19 cascade
+  - seed 20260820: tau=74.04 sn_peak=10.18 post_peak
+  - seed 20260823: tau=67.88 sn_peak=10.17 post_peak
+
+## sn=20 MPa
+- n_valid=3 tau_mean=81.82 tau_stdev=1.60 CV=1.9%
+  - seed 20260819: tau=79.99 sn_peak=20.34 post_peak
+  - seed 20260820: tau=82.58 sn_peak=20.30 post_peak
+  - seed 20260823: tau=82.89 sn_peak=19.92 post_peak
+
+## Monotonicity per seed
+- seed 20260819: mono=yes tau=[55.69093, 66.95979, 79.98601]
+- seed 20260820: mono=yes tau=[68.58282, 74.04466, 82.58114]
+- seed 20260823: mono=yes tau=[64.30021, 67.87966, 82.89136]
+
+verdict=S0_multiseed_ok
+freeze: NO

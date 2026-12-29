@@ -1,0 +1,23 @@
+identity,exploratory, not MultiFracS calibrated
+stage,B6E_E0_disc_kinematics
+scheme,A_forced_pure_roll
+R_d,1.000000e-02
+R_roll,1.000000e-02
+R_roll_equals_R_d,1
+W_c,2.000000e-03
+p_pen,1.000000e-03
+V,2.000000e-01
+omega,2.000000e+01
+T_roll,5.000000e-02
+dt,5.000000e-04
+n_steps,100
+n_vtk,21
+x_end,1.000000e-02
+theta_end,1.000000e+00
+gate_slip,1
+gate_traj,1
+gate_omega,1
+gate_vtk,1
+bond,OFF
+rock_fracture,OFF
+verdict,exploratory_ok

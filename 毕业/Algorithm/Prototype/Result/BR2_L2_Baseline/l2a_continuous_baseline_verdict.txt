@@ -1,0 +1,56 @@
+L2-A Continuous Baseline Verification
+=====================================
+Definition: pure-FEM + rigid plate, no DEM, no fracture.
+Question: can FEM+load recover Hondros basic stress features?
+
+NOT: parameter scan on P2.
+NOT: prove Corridor already matches Hondros.
+
+Source run: Result/BR2_A1 (proto_br2_a1_pfem / pure fem hondros)
+  P (end-ish)     = 8.993078e+02 N
+  sxx_fem         = 1.098214e+06  (need >0 for Brazilian tension)
+  syy_fem         = -3.421664e+06  (need <0 for axial compression)
+  sxx_hondros     = 1.145034e+06
+  syy_hondros     = -3.435103e+06
+  ratio_fem       = -3.209592e-01  (Hondros center -1/3)
+  err_ratio       = 0.0371
+  err_t / err_c   = 0.0409 / 0.0039
+  n_tet center    = 30
+
+Diameter (probe_mid):
+  n_ok=41  sxx same-sign vs finite-arc H: 35/41
+  mid |y/R|<0.12: sxx>0? True  syy<0? True
+
+P-delta tail (history):
+  step=450000 load=8.99304703e+02 disp=2.20000000e-04 residual=1.65195327e-04
+  step=452000 load=8.99306400e+02 disp=2.20000000e-04 residual=1.64689622e-04
+  step=454000 load=8.99307761e+02 disp=2.20000000e-04 residual=1.64206270e-04
+
+FORK TREE
+---------
+          A1 Pure FEM
+               |
+    +----------+----------+
+    |                     |
+ sxx>0 & syy<0         sxx<=0 (or no classic pair)
+    |                     |
+ continuum OK          check load / BC / contact
+    |
+ if P2/G0 still no horizontal tension:
+    -> DEM Corridor / symbiotic field changes stress
+       (not solver / plate inability)
+
+L2-A VERDICT
+------------
+PASS: Continuous baseline recovers Hondros BASIC features: center sxx>0, syy<0, ratio near -1/3 (err_ratio=0.037).
+Absolute errs observational: err_t=0.041 err_c=0.004 (also <15%).
+Implication for P2 a20/a25: mid-band sxx compression is NOT explained by broken FEM/plate/stress sign. Path -> Corridor / validation-object (L2-B/C).
+
+PAPER wording freeze
+--------------------
+YES: Pure FEM under ADR015 plate recovers center tension+compression and ratio ~ -1/3 (see this baseline).
+NO (still): Corridor/P2 models have demonstrated matching of Hondros center transversal tension field.
+NO: Do not scan P2 alpha further until L2-B elastic window documented.
+
+Contour VTK: Result\BR2_A1\vtk\stress_step_455000.vtk
+Packaged under: D:\WK\毕业\Algorithm\Prototype\Result\BR2_L2_Baseline

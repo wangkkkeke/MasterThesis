@@ -1,0 +1,3 @@
+R1 strip n=112 bond=199 cpu=2.0120s mem=0.154MB
+R1 dem   n=282 bond=527 cpu=0.0780s mem=0.196MB
+ratio_n=0.397 ratio_bond=0.378 ratio_cpu=25.795 ratio_mem=0.786

@@ -1,0 +1,8 @@
+PRIMARY_SET=20260819,20260820,20260821,20260823
+COMPLETENESS_SEED=20260822
+NOTE: seed 22 is a ledger rerun, NOT a physical FAIL.
+primary_n=4  primary_elastic_ok=4
+seed22_geom_clean=0
+seed22_elastic_ok=0
+seed22_ov_h=3.959276e-07 n_ov=391 extra_rounds=3 sweeps=321563
+seed22_elastic=NOT_RUN_OR_FAIL (completeness only)

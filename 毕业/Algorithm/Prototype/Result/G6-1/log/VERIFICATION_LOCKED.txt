@@ -1,0 +1,4 @@
+Prototype Phase-2 G6-1 PASS
+Generator â†?Bond â†?DEM Solver connected.
+Particle source = Generator (not Manual).
+Next: G6-2 Dynamic Time Loop

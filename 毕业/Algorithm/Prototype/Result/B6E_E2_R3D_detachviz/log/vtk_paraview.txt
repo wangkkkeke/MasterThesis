@@ -1,0 +1,6 @@
+B6-E2-R3D detachviz (post-process; does NOT overwrite B6E_E2_R3D_sym_roll)
+Detached = FREE + not bonded-to-PROXY cluster + |u|>= 0.5*R
+is_detached = legacy FREE with zero active bonds
+Use Particle_detach_step_* or Particle_step_* here; Threshold Detached==1
+Displacement / u_mag are relative to step 000000
+Also copied Mesh/Disc/Crack/Bond/Interface for co-visualization

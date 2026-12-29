@@ -1,0 +1,23 @@
+PRIMARY-only Pearson (n=4 elastic). Completeness seed excluded.
+nu vs Z_int     r=+0.6974  MODERATE
+nu vs N_bond    r=+0.8647  STRONG
+nu vs fabric    r=-0.8012  STRONG
+nu vs ortho     r=-0.1157  WEAK
+nu vs phi_int   r=-0.5890  MODERATE
+nu vs EA_ratio  r=+0.5535  MODERATE
+nu vs phi_binCV r=+0.0883  WEAK
+nu vs latF      r=+0.6256  MODERATE
+E  vs Z_int     r=+0.4746  MODERATE
+E  vs N_bond    r=+0.5518  MODERATE
+E  vs fabric    r=+0.0930  WEAK
+E  vs ortho     r=+0.2353  WEAK
+E  vs phi_int   r=-0.6789  MODERATE
+E  vs EA_ratio  r=+0.9987  STRONG
+
+PAIR seed20 vs seed23 (nu extremes from prior run)
+d_nu_bbox=0.0714  d_nu_ols=0.0717  d_nu_late=0.0767
+d_Z_int=0.2500  d_Nb=56  d_aniso=-0.0168  d_ortho=-0.0067
+d_phi_int=-0.0118  d_EA_ratio=0.3177  d_E=4.1484e+09
+d_n_mid=-1  d_latF=3.1518e-03  d_nu_std=0.0046
+
+cause=PACKING_REPRODUCIBILITY_FIRST

@@ -1,0 +1,2 @@
+phase=fine COMPLETE=YES Bridge_ACCEPT=YES Bridge_VERIFIED=YES
+best_ks_scale=0.020 e=0.2410 tip=-1.028111e-02 pure=-1.354571e-02

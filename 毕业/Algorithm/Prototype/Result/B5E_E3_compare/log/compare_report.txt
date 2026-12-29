@@ -1,0 +1,37 @@
+identity,exploratory
+not_MultiFracS_calibrated,YES
+not_Formal_B5_Acceptance,YES
+formal_pass,FORBIDDEN
+unique_variable,architecture PureDEM_full vs SYM_strip+Proxy
+packing,same_rdense_seed_20260827_style
+gap_tol_locked,0.1*Rmean (same as E2)
+
+=== scalars ===
+F_peak_PureDEM,1.282763e+03
+F_peak_SYM,1.248161e+03
+F_peak_rel_diff,2.697456e-02
+E_Fdelta_RMS,8.810235e+01
+E_Fdelta_RMS_over_Fpeak_REF,6.868172e-02
+delta_first_PureDEM,4.086000e-04
+delta_first_SYM,4.200000e-04
+n_break_events_PureDEM,69
+n_break_events_SYM,42
+W_damage_PureDEM,6.392621e-02
+D_damage_PureDEM,7.366552e-02
+W_damage_SYM,3.941280e-02
+D_damage_SYM,2.407832e-02
+n_detached_PureDEM,2
+n_detached_SYM,NA_postprocess
+
+=== force_path_audit ===
+PureDEM_Fdem_peak,1.282763e+03
+PureDEM_Ffem_peak,0.000000e+00
+SYM_Fdem_peak,1.248161e+03
+SYM_Ffem_peak,0.000000e+00
+SYM_load_into_FEM,NO_or_tiny
+
+=== observation_notes ===
+note1,Do NOT treat E2 alone as better/worse than PureDEM
+note2,Compare mechanism: tip damage + broken evolution + FEM path
+note3,No <=20% Formal gate applied
+verdict,exploratory_compare_ok

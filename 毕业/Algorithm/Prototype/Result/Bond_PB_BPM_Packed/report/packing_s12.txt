@@ -1,0 +1,25 @@
+BPM_PACKED Step 1-2 packing report
+API: sphere_generate_box_random_dense
+
+N=13496
+converged=1
+stages_used=1  iters_used=13496
+R_actual=8.0000000000000004e-04  (=R_achieved)
+R_target=8.0000000000000004e-04
+R_achieved=8.0000000000000004e-04
+V_box=1.0000000000000000e-04
+V_solid=2.8944339253144124e-05  (from R_actual)
+phi_solid=2.8944339253144125e-01   REQUIRED (gate metric)
+porosity=7.1055660746855875e-01
+phi_nominal=2.9999512260890643e-01  (N*V(R_target)/V_box; NOT gate)
+phi_target=2.9999999999999999e-01  (N selection)
+overlap_pairs=0
+min_lambda=1.0000106812855230e+00
+min_dist=1.6000170900568368e-03
+min_gap_rel=1.0681285522951001e-05
+
+Gate (packing only; Z/orientation after bonds):
+  overlap_pairs==0 : PASS
+  phi_solid>0 (actual R): PASS  (phi=0.289443)
+  R_actual==R_target (for bond-ready): PASS
+  phi_nominal (ref only): 0.299995

@@ -1,0 +1,2 @@
+CAP-N' λ<=1.42 finds ALT ATTACH-hop1 (oblique); minimal subset drops all 36 radial and stays connected; but cross_0_1 net still inward (-2.145e+02). Wider candidate space alone does not cure R/U cancel.
+overall=TOPO_OK_FORCE_IN

@@ -8,8 +8,7 @@
 #include "bond_result_emit.h"
 
 /*
- * G-MIG-1 adapter — dual InteractionForceRecord emit per ADR022 / C3-B.
- * Force math mirrors bond_force.c; deposit via frozen interaction_assembly_apply.
+ * G-MIG-1 adapter — force math mirrors bond_force.c (incl. ks shear).
  */
 int bond_pack_force_result(InteractionResult *ir)
 {
@@ -19,6 +18,7 @@ int bond_pack_force_result(InteractionResult *ir)
     double nx, ny, nz;
     double fn;
     double fx, fy, fz;
+    double ux, uy, uz, un, usx, usy, usz, ks, fs_mag;
     EntityRef ea, eb;
     const double eps = 1.0e-30;
 
@@ -55,11 +55,28 @@ int bond_pack_force_result(InteractionResult *ir)
         stretch = L - bond_L0[b];
         fn = bond_kn[b] * stretch;
         bond_fn[b] = fn;
-        bond_fs[b] = 0.0;
 
         fx = -fn * nx;
         fy = -fn * ny;
         fz = -fn * nz;
+
+        ks = bond_ks[b];
+        if (ks > 0.0) {
+            ux = dx - bond_rx0[b];
+            uy = dy - bond_ry0[b];
+            uz = dz - bond_rz0[b];
+            un = ux * nx + uy * ny + uz * nz;
+            usx = ux - un * nx;
+            usy = uy - un * ny;
+            usz = uz - un * nz;
+            fx += -ks * usx;
+            fy += -ks * usy;
+            fz += -ks * usz;
+            fs_mag = sqrt(usx * usx + usy * usy + usz * usz) * ks;
+            bond_fs[b] = fs_mag;
+        } else {
+            bond_fs[b] = 0.0;
+        }
 
         ea.id = c;
         eb.id = a;

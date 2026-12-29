@@ -1,0 +1,50 @@
+=== Formal definitions (bond_force_parallel.c) ===
+  n  = (xA - xB) / L     [CURRENT positions]
+  rA = -0.5*L*n          [from A toward mid-point]
+  rB = +0.5*L*n          [from B toward mid-point]
+  contact = A+rA = B+rB = mid-point
+  Rate form: vs = tang( (vA+wA x rA) - (vB+wB x rB) )
+  us += vs*dt, then project us onto plane perp to n
+  Displacement analog used here:
+    us_both = tang( (uA+thA x rA)-(uB+thB x rB) )
+    us_trans = tang(uA-uB)
+    us_rot   = tang((thA x rA)-(thB x rB))
+
+=== Rigid body (theory) ===
+  Pure translation uA=uB=U, th=0 => us_both=0
+  Pure rotation about origin: u=th x X, thA=thB=th
+    => (uA+th x rA)-(uB+th x rB)=th x (A+rA-B-rB)=0
+    => us_both=0 (both required; trans alone nonzero)
+
+=== EB Kirchhoff consistency ===
+  Beam x, bend xz. Consistent field:
+    uz = -k*x^2/2,  thy = k*x,  ux = +k*x*z
+    (ux = -z * duz/dx, thy = -duz/dx with RH th x r)
+  Vertical bond A=(x,0,z), B=(x,0,z-L), n~(0,0,1):
+    us_trans ~ (+k*x*L, 0, 0)
+    us_rot   ~ (-k*x*L, 0, 0)
+    us_both  ~ 0   [trans/rot cancel; same motion once]
+  Legacy INCONSISTENT field (prior probes):
+    ux = -k*x*z with thy = +k*x  (wrong ux sign)
+    => us_trans ~ us_rot ~ (-k*x*L,0,0), us_both ~ 2x
+    => false double-count of the same section rotation
+  Axial bond (n~e_x): both ~0 under consistent EB (geom O(k^2))
+
+=== Numerical verdict ===
+  Rigid translate + finite rotate us_both~0: PASS
+  EB consistent us_both~0 (all 3 bonds): PASS
+  Legacy EB vertical: |us_both| ~ 2*|us_trans| (see csv)
+  Consistent EB vertical: |us_t|=|us_r|=k*x*L, |us_both|~0
+
+=== Conclusion ===
+  Verdict: current us_both IS physically correct.
+  - Rigid body: both=0 (finite rotation).
+  - Consistent EB: trans and rot are the SAME relative tangential
+    motion with opposite sign; both cancels to ~0.
+  - Do not treat trans+rot as independent additive stiffness.
+  Prior probes used ux=-k*x*z with thy=+k*x (inconsistent),
+  which makes trans and rot reinforce (~2x) on vertical bonds;
+  and/or used us_trans alone, leaving spurious Fs under EB.
+  Formal PARALLEL_MIN v0.1 not modified.
+
+CSV: report/us_physics.csv

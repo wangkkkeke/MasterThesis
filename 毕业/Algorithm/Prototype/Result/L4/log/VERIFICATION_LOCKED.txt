@@ -1,0 +1,6 @@
+Level 4 Verification
+Status: PASS
+One CONSTRAINED <-> Multiple FREE
+Multi-bond superposition + Mapping of total reaction
+No Random Packing / auto bond search.
+Next (later): auto bond / Random Packing / DEM fill

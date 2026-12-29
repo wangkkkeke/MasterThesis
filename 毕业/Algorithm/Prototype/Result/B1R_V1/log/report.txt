@@ -1,0 +1,33 @@
+Phase-4 B1R - Cantilever Re-run (B2 kn frozen)
+
+Layout: FEM | DEM-gap | FEM , tip -Fz, loop FPBDM
+Supersedes B1 for thesis citation.
+Primary claim: Continuity (not EB accuracy).
+
+L=0.200000 W=0.040000 H=0.040000 E=6.000e+10 nu=0.20
+B2 cal: spacing=0.0050 kn_scale=1.0 kn=3.000e+08 kt=0
+Fmax=-2.400000e+03  uz_EB=-5.000000e-04 (Reference only)
+proxy=1792 free=768 bonds=19632 PF=576 FF=5688
+nstep=60000 dt=1.000e-07
+
+uz_tip (Symbiotic) = -2.576351e-04
+uz_EB  (reference) = -5.000000e-04
+|err|_EB           = 48.47% (soft; tet lock + DEM lattice)
+uz_FEM(x=Lf)       = -4.755887e-05
+uz_DEM(gap mean)   = -8.951554e-05
+uz_FEM(x=Lf+Ld)    = -1.327291e-04
+jump_max / |tip|   = 0.0252 (tol=0.25)
+E: KE=7.789e-05 SE=1.868e-01 PE_bond=4.184e-02
+
+vs old B1: kn was 6e8 (spacing=0.01); B1R uses B2 kn=3e8.
+
+Checks:
+  1 Topology Proxy/Free/PF/FF          PASS
+  2 Runtime stable (no NaN)            PASS
+  3 Tip displacement sign vs EB        PASS
+  4 Interface uz continuity            PASS
+  5 Energy finite                      PASS
+  6 |err|_EB soft (<=60%)            PASS (reported)
+RESULT: PASS
+Note: Thesis Continuity Verification (final B1 figure).
+Next: B3 Stress Wave.

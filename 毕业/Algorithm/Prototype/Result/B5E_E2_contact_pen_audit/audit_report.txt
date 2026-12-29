@@ -1,0 +1,44 @@
+identity,exploratory E2 Contact Penetration Audit
+formal_pass,FORBIDDEN
+physics_changed,NO
+channels,Cutter->DEM ; FREE->FREE ; FREE->PROXY ; PROXY->FEM(FAR lane)
+PROXY->FEM_def,ball intrusion past |x|=band+iface into FAR continuum
+Cutter->DEM_def,convex pen = Rc-(d-R) on FREE in sector
+thresholds_Rmean_frac,0.05,0.20,0.50
+
+=== peak over timeline ===
+Cutter->DEM_peak_max,2.455266e-05
+Cutter->DEM_peak_max_over_R,1.234561e-02
+Cutter->DEM_peak_at_step,3300
+Cutter->DEM_peak_at_delta,1.980000e-03
+FREE->FREE_peak_max,9.824413e-06
+FREE->FREE_peak_max_over_R,4.939926e-03
+FREE->FREE_peak_at_step,3300
+FREE->FREE_peak_at_delta,1.980000e-03
+FREE->PROXY_peak_max,1.842625e-06
+FREE->PROXY_peak_max_over_R,9.265113e-04
+FREE->PROXY_peak_at_step,4100
+FREE->PROXY_peak_at_delta,2.460000e-03
+PROXY->FEM_FAR_peak_max,2.189581e-03
+PROXY->FEM_FAR_peak_max_over_R,1.100968e+00
+PROXY->FEM_FAR_peak_at_step,2600
+PROXY->FEM_FAR_peak_at_delta,1.560000e-03
+
+=== localization (FREE->FREE) ===
+at_last_step,5500
+free_free_N,56
+free_free_N_in_tip_box,18
+free_free_tip_box_frac,0.3214
+free_free_max_in_tip_box,6.790297e-08
+free_free_max_global,1.349578e-07
+
+=== localization (Cutter->DEM) ===
+cutter_dem_N,2
+cutter_dem_N_near_tip_|x|<Rc,2
+cutter_dem_max_near_tip,1.639186e-07
+
+=== interpretation hints ===
+if_only_tip_large,local high compression under cutter
+if_all_channels_large,globally soft contacts
+PROXY_FEM_FAR_should_stay_near_0,placement/mask health
+FREE_FREE_tip_dominated_at_end,0

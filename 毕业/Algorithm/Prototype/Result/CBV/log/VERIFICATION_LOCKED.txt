@@ -1,0 +1,9 @@
+Prototype V2 CBV PASS
+Initial Contact Bonding criterion (surface_gap <= gap_tol) verified:
+  - exact contact -> face bonds only, no diagonals
+  - sub-tolerance gap -> still bonded (fp-noise absorption)
+  - super-tolerance gap -> zero bonds (real separation)
+bond_search_neighbor.c NOT modified yet.
+Next: migrate criterion into bond_search_neighbor.c,
+      remove B1R/B1 1.42*spacing diagonal special-case,
+      re-verify B1R / B2 / B2+ / B3.

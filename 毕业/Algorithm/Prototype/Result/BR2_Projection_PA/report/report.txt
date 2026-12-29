@@ -1,0 +1,3 @@
+BR2_Projection_PA overall=PASS
+n_proxy=0 n_attach=36 first_reg=0 dem_br=34 iface_br=0
+peak=1.396915e+05 pc_rms=6.022240e+03 imb=3.853486e-01

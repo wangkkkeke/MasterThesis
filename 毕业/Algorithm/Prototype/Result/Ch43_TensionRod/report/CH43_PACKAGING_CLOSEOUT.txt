@@ -1,0 +1,62 @@
+Thesis §4.3 Uniaxial Tension Rod — Packaging Closeout
+====================================================
+Date: 2026-09-03
+Scope: Method Verification packaging for thesis Ch4.3
+       (NOT Acceptance B; B4 Brazilian remains separate)
+
+Policy (confirmed)
+------------------
+Reuse frozen B2 / B2+ / B3 evidence. Do not re-run open-topic
+geometry (50x50x100 mm, E=12.5 GPa) in this package.
+Document parameter difference in Table 4-2 notes.
+Primary continuum reference = 1D analytic FL/(EA) and wave
+arrival order — not a separate Pure-FEM re-solve (analytic
+serves the same continuous-response role for this packaging).
+
+Evidence map
+------------
+| Block | Path | Claim |
+|-------|------|-------|
+| B2 | Result/B2/ | kn calibration; tip ux err 0.81% vs FL/(EA) |
+| B2+ | Result/B2plus/ | u/eps/sig profiles vs 1D analytic PASS |
+| B3 | Result/B3/ | A->B->C wave across FEM-DEM-FEM; bonds ACTIVE |
+
+Key numbers
+-----------
+B2 tip ux      = 9.919e-5 m
+FL/(EA) ref    = 1.000e-4 m
+|err|          = 0.81%  (tol 10%)
+E_app          = 6.049e10 Pa  (target 6.0e10)
+B2+ u(x) max   = 4.15%
+B2+ eps/sig rms= 4.78%
+B3 arrival     = steps 63 / 198 / 308 (A/B/C)
+B3 windowed T  = 0.987 (AUX only; not classic T/R)
+
+Figures (this package)
+----------------------
+Result/Ch43_TensionRod/figure/
+  fig43_tip_ux.*
+  fig43_stress_strain.*
+  fig43_ux_profile.*
+  fig43_wave_probes.*
+  fig43_energy.*   (if energy.csv columns present)
+
+Table
+-----
+Result/Ch43_TensionRod/table4_2_tension_rod.txt
+
+Thesis wording tips
+-------------------
+- §4.3.1-2: model + Table 4-2 (cite frozen WBS / B2 kn)
+- §4.3.3: wave probes figure; claim continuous transmission
+- §4.3.4-5: optional Ghost residual if later extracted; energy fig
+- §4.3.6: compare symbiotic vs analytic continuum (in lieu of
+  re-running Pure FEM for this packaging pass)
+- State clearly: Acceptance B gate is Brazilian three-model <=20%
+
+Status
+------
+VERDICT: PACKAGING PASS for thesis draft §4.3 continuous-response
+         chapter using frozen Method Verification cases.
+Next optional: open-topic geometry re-run; Pure FEM twin driver;
+               Ghost-force dedicated postprocess.

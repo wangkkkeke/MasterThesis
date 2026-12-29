@@ -1,0 +1,6 @@
+Level 4 â€?One CONSTRAINED <-> Multiple FREE
+N_FREE=4 bonds=4 kn=1.000e+06
+Goals: independent bonds, Proxy sum, mapping of total, global AR
+No packing / radius search / auto generate.
+PASS if e_fn_max<=1.0e-10 and e_sup/e_map/e_AR<=1.0e-08
+RESULT: PASS

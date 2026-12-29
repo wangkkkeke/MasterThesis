@@ -1,0 +1,10 @@
+branch=C_MIXED_SPRING_AND_C2_ON_LOAD_ENDS
+primary=ATTACH_SPRING_AND_C2_JOINT
+ONE_LINER=ATTACH boundary net force is jointly set by spring and C2 (near-equal inward on load-end ATTACH 17/111); next fix must treat ATTACH spring+C2 as one BOUNDARY_STATE, not C2 alone.
+sum C2/spring/Bond/iface = 3.7453e+01 / -1.4712e+01 / 2.1446e+02 / 2.2741e+01
+inward-parts C2/spring = -1.9086e+02 / -1.8526e+02 (share spring=0.493)
+n_amplify_in=14 n_cancel=10 n_out_but_comp=10
+dominant ATTACH 17/111: C2=-1.8214e+02 spring=-1.8136e+02 Bond_on_att=1.9194e+02 fout_h1=-1.9194e+02
+fout_h1 from inward-ATTACH=-1.9599e+02 from outward-ATTACH=-1.8465e+01
+AC gates: closure=1 source=1 map=1 322/51=1 primary=1
+no packing/kn/topology/Proxy/M2; diagnosis only

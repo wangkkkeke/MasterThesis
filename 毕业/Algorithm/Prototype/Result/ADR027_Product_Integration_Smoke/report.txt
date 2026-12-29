@@ -1,0 +1,5 @@
+ADR027 Product Integration Smoke
+Chain: CAP-N'→Builder→Table→Law→State under coupling_step
+NOT BR2 default change; NOT Proxy replace; NOT param tune
+overall=PASS
+Evidence class: Product Integration Smoke (≠ BR2 Physics PASS)

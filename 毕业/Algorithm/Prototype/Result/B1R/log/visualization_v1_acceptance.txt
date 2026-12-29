@@ -1,0 +1,8 @@
+Visualization V1 Acceptance (B1R)
+step=060000
+mesh_tet: PASS
+mesh_sphere: PASS
+mesh_bond: PASS
+hybrid_has_cell_kind: PASS
+physical_has_region: PASS
+debug_has_hostTet: PASS

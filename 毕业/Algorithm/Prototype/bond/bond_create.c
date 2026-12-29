@@ -41,11 +41,38 @@ int bond_create(void)
         dz = sphere_z[a] - sphere_z[c];
         dist = sqrt(dx * dx + dy * dy + dz * dz);
         bond_L0[b] = dist;
+        bond_rx0[b] = dx;
+        bond_ry0[b] = dy;
+        bond_rz0[b] = dz;
         bond_fn[b] = 0.0;
         bond_fs[b] = 0.0;
         bond_ft[b] = 0.0; /* set by driver; 0 => no break */
         bond_break_step[b] = -1;
         bond_break_force[b] = 0.0;
+        if (bond_break_mode) bond_break_mode[b] = BOND_BREAK_MODE_NONE;
+        if (bond_c) bond_c[b] = 0.0;
+        if (bond_phi) bond_phi[b] = 0.0;
+        /* PARALLEL_MIN / MC section fields (safe zero for SPRING path) */
+        if (bond_Rb) {
+            bond_Rb[b] = 0.0;
+            bond_A[b] = 0.0;
+            bond_I[b] = 0.0;
+            bond_J[b] = 0.0;
+            bond_pb_kn[b] = 0.0;
+            bond_pb_ks[b] = 0.0;
+            bond_usx[b] = 0.0;
+            bond_usy[b] = 0.0;
+            bond_usz[b] = 0.0;
+            bond_thbx[b] = 0.0;
+            bond_thby[b] = 0.0;
+            bond_thbz[b] = 0.0;
+            bond_tht[b] = 0.0;
+            bond_mb[b] = 0.0;
+            bond_mt[b] = 0.0;
+            bond_sig_c[b] = 0.0;
+            bond_tau_c[b] = 0.0;
+            bond_beta[b] = 1.0;
+        }
     }
     printf("[Bond] create done: bonds=%d\n", bond_num);
     return 0;

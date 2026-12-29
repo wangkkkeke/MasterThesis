@@ -1,0 +1,24 @@
+Phase-2 G6-1 â€?Generator â†?Solver Integration
+Mission: G5 data enters frozen DEM Solver unmodified.
+Pure DEM: no CONSTRAINED / Mapping / FEM / Force Return.
+
+Particle source: Generator (PASS)
+NOT: Manual Case
+
+Generated Particles = 80
+Solver Particles    = 80
+Bond Number         = 16 (active=16)
+sumF                = (0.000e+00, 0.000e+00, 0.000e+00)
+KE / PE / Total     = 0.000000e+00 / 0.000000e+00 / 0.000000e+00
+no_FEM=1 no_Mapping=1 no_Constrained=1
+
+Checks:
+  Generator N == Solver N            PASS
+  Bond auto create (N>0, all ACTIVE) PASS
+  dem_step step0â†’step1               PASS
+  Force balance sum Fi ~ 0           PASS
+  NaN=0 Inf=0                        PASS
+  KE/PE/Total finite                 PASS
+  Particle source == Generator       PASS
+RESULT: PASS
+Next: G6-2 Dynamic Time Loop (animation)

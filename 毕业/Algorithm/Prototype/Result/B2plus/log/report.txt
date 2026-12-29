@@ -1,0 +1,28 @@
+Phase-4 B2+ - Uniaxial Tension Analytic Profiles
+
+Analytic (1D bar):
+  u(x) = F x / (E A)
+  eps  = F / (E A)
+  sig  = F / A
+
+Symbiotic: u=plane-interp; eps=du/dx (h=0.020); sig=E*eps
+kn frozen from B2: 3.000e+08
+
+L=0.200000 A=4.000000e-04 F=1.200000e+04 planes=16
+tip ux=9.918808e-05  ref=1.000000e-04  err=0.81%
+
+Profile errors (interior; u_max<=15%, eps/sig_rms<=25%):
+  u(x):   max=4.15%  rms=2.51%
+  eps(x): max=12.74%  rms=4.78%
+  sig(x): max=12.74%  rms=4.78%
+
+Checks:
+  1 Topology                               PASS
+  2 Runtime / no NaN                       PASS
+  3 Tip ux vs FL/EA                        PASS
+  4 u(x) vs analytic (max)                 PASS
+  5 eps(x) vs analytic (rms)               PASS
+  6 sig(x) vs analytic (rms)               PASS
+  7 Energy finite                          PASS
+RESULT: PASS
+Next: B3+ wave speed c=dx/dt vs sqrt(E/rho).

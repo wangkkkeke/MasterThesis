@@ -1,0 +1,21 @@
+Phase-0 F0 â€?Explicit Dynamic Kernel Verification
+
+Mesh          : Single Tet
+Solver        : fem_step()
+Mass          : Lumped
+Integrator    : Central Difference
+
+V=1.66666667e-07  M_expect=3.33333333e-04  M_sum=3.33333333e-04
+ux3(load)=2.50390292e-08  KE=1.20142658e-08  SE=1.30615205e-08
+
+Checks:
+  Lumped mass positive                 PASS
+  Static equilibrium preserved         PASS
+  Constant load response finite        PASS
+  No NaN / Inf                         PASS
+  Energy finite                        PASS
+  fem_step invoked exactly once        PASS
+
+RESULT: PASS
+Status: F0 FROZEN
+Next: F1 Single Tetrahedron Elastic Verification

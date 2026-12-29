@@ -1,0 +1,33 @@
+# S0 multiseed — expanded pool {20,23,29,37}
+
+ft=24 MPa c=280 MPa phi=30 deg
+seeds=20260820,20260823,20260829,20260837
+
+## sn=5 MPa
+- n=4 tau_mean=58.99 stdev=10.05 CV=17.0%
+  - seed 20260820: tau=68.58
+  - seed 20260823: tau=64.30
+  - seed 20260829: tau=57.52
+  - seed 20260837: tau=45.55
+
+## sn=10 MPa
+- n=4 tau_mean=67.37 stdev=7.05 CV=10.5%
+  - seed 20260820: tau=74.04
+  - seed 20260823: tau=67.88
+  - seed 20260829: tau=70.03
+  - seed 20260837: tau=57.51
+
+## sn=20 MPa
+- n=3 tau_mean=81.93 stdev=1.40 CV=1.7%
+  - seed 20260820: tau=82.58
+  - seed 20260823: tau=82.89
+  - seed 20260829: tau=80.33
+
+## Monotonicity per seed
+- seed 20260820: mono=yes [68.58282, 74.04466, 82.58114]
+- seed 20260823: mono=yes [64.30021, 67.87966, 82.89136]
+- seed 20260829: mono=yes [57.5236, 70.02645, 80.3319]
+- seed 20260837: mono=yes [45.55345, 57.51384]
+
+verdict=S0_expanded_pool_review
+freeze: NO

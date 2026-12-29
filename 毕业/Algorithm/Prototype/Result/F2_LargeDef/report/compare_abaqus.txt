@@ -1,0 +1,14 @@
+Acceptance A Large Deflection - T10 vs Abaqus
+============================================================
+Mesh: nx=20 ny=2 nz=2 T10/C3D10M, Fz=-80 N, alpha=120
+Prototype: D:\WK\±œ“µ\Algorithm\Prototype\Result\F2_LargeDef\curve\tip_history.csv
+Abaqus:    D:\WK\±œ“µ\Algorithm\Prototype\Result\F2_LargeDef\abaqus_ref\tip_history.csv
+
+Prototype peak tip_Uz = -4.331949e-01  (t=0.1054)
+Abaqus peak tip_Uz    = -4.269033e-01  (t=0.1500)
+Prototype final tip_Uz  = -4.331949e-01
+Abaqus final tip_Uz   = -4.269033e-01
+Peak relative error   = 1.47%
+Acceptance A target   = <= 10%
+Gate |u|>2H           = PASS (2H=0.020 m)
+Status Abaqus compare = PASS

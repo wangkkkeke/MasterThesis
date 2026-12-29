@@ -1,0 +1,5 @@
+ADR027 Phase 2.5 case=RSA
+Provenance: generator=RSA neighbor=candidate_search builder=legacy_default bond_create=default
+n_sphere=120 n_cand=95 n_bond=95 n_active=95
+overlap=0 min_lambda=1.005368 Z=1.5833
+illegal=0 dup=0 auto_ok=1

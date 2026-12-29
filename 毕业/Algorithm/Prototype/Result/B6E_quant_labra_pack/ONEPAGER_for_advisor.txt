@@ -1,0 +1,18 @@
+B6 滚刀定量说明（探索级，Labra 路线）
+
+文献怎么验：LCM/试验力 + Rostami/CSM +（Xue/Zhang）UCS标定后的力/SE/破碎量；
+不是全场解析解。
+
+几何：R_d=0.01m, p=0.003m, φ=45.6°
+CSM结构检验（与强度无关）：理论 Fr/Fn=tan(φ/2)=0.420
+  R3D 实测 Fr/Fn(roll)≈0.50，相对误差约 20%（见 REPORT）
+  E3 matched PureDEM vs SYM: dF_RMS/Fpeak_sym≈9%，观察对照 ok（非 Formal）
+  滑移率≈0（方案A）
+
+绝对力 vs UCS→CSM：演示刀径比 LCM 小一个量级，不能直接拿岩石 UCS 绝对值对 Fn；
+下一步应 UCS/巴西标定微参，或放大到 LCM 尺度。
+
+破碎：Detached 体积 + SE 已统计（se_fragmentation.csv）
+
+目录：d:\WK\毕业\Algorithm\Prototype\Result\B6E_quant_labra_pack
+  REPORT.txt / ONEPAGER_for_advisor.txt / *.csv

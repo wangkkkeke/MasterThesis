@@ -1,0 +1,6 @@
+Generator = Strip
+Host_hit = 80
+Host_miss = 105
+Host_hit_plus_miss = 185
+Sphere_total = 185
+NOTE: Host/classify unchanged from pre-ADR010 pipeline.

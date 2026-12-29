@@ -1,0 +1,39 @@
+B5-E E2 ParaView note (glyph particles)
+identity: exploratory, not MultiFracS calibrated
+scope: 3D-sphere representation of 2D indentation (NOT 3D roller)
+
+files: Mesh Particle Bond Crack Cutter Interface
+Particle: center points + radius — Glyph > Sphere
+  Scale By: radius, Scale Factor: 1, Theta/Phi Res: 32+
+  Threshold RegionType/is_free=1 to hide Proxy
+Interface: PROXY only (weak/toggle)
+Mesh: FEM far field (Opacity ~0.2)
+Cutter: follows delta(t)
+ViewB: Cutter+Particle(FREE)+Crack
+vtk_every: 100 (~56 frames / 5500 steps)
+
+=== E2 ParaView gate (LOCKED 2026-08-27, PASSED) ===
+process checklist:
+  1 cutter full indentation
+  2 tip engages DEM
+  3 first_break nearby first broken bonds
+  4 Crack / BondBroken zone keeps growing
+  5 local crush zone under tip
+  6 visible particle displacement / rearrange
+  7 max penetration reached
+
+MUST:
+  - no obvious FREE-FREE interpenetration
+  - cutter always clearly visible
+  - crack/break grows continuously
+  - particle motion visible
+  - VTK dense enough (not ~11-frame jumps)
+
+NOT required:
+  - debris flying out
+  - large chip ejection
+  - impact cinema
+  - temperature
+  - true rolling cutter motion
+
+next stage (out of E2): 3D Cutter/Roller = penetration + rotation

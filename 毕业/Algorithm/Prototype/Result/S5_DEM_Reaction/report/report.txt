@@ -1,0 +1,4 @@
+S5 metric=P_dem product=PASS evidence=PASS
+peak_dem strip=5.622479e+04 pure=5.622684e+04 rel=3.655683e-05
+peak_total strip=1.113652e+05 pure=5.622684e+04 rel_tot_info=0.4951
+first_break strip=31967 pure=34813 events 36/36

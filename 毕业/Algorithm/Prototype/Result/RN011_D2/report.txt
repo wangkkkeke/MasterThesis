@@ -1,0 +1,5 @@
+RN-011 Phase D2 -- DEM + Wall only (no FEM)
+
+spheres=185 bonds=324 (all MOTION_FREE)
+First Energy Birth step: 249449 (t=2.4945e-03 s)
+Max |cum_imbalance|=2.894139e+00 at step 249784

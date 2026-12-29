@@ -1,0 +1,12 @@
+﻿identity,exploratory
+stage,E3_FIX_DEM_only_cutter_gate
+change,wall.apply_fem OFF only
+F_fem_cutter_peak,0
+F_dem_SYM_peak,1.248e3
+F_peak_PureDEM,1.283e3
+F_peak_rel_diff,0.027
+E_Fdelta_RMS_over_Fpeak_REF,0.069
+prior_spurious_F_fem,3.26e5
+verdict,exploratory_fix_verified
+not_Formal_B5_Acceptance,YES
+VTK,Result/B5E_E2_sym_indent/vtk (re-run after gate)

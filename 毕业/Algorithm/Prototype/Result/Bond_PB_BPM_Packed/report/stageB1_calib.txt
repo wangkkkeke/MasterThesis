@@ -1,0 +1,27 @@
+BPM_PACKED Stage B.1 — micro-stiffness scale calibration
+Frozen: Stage A packing+CONTACT+PARALLEL_MIN v0.1 formula
+Scales only: s_n*pb_kn, s_s*pb_ks, s_b=proto_pb_bending_scale
+No cantilever QS; no T10/V2/BR2
+
+Target band: [0.80, 1.20], aniso <= 3.00
+
+=== Baseline (s_n=s_s=s_b=1) ===
+  EA_r x/y/z = 0.3773 / 0.4160 / 0.4224  aniso=1.119
+  GA_r xy/xz/yz = 0.5462 / 0.5827 / 0.6608  aniso=1.210
+  EI_r y/z = 0.3262 / 0.3607  aniso=1.106
+  cost=0.6738
+
+=== Best scales ===
+  s_n=2.840000  s_s=1.210000  s_b=0.500000
+  EA_r x/y/z = 0.9726 / 1.0461 / 1.0628  aniso=1.093 sym_yz=0.984
+  GA_r xy/xz/yz = 0.8952 / 1.0413 / 1.1590  aniso=1.295 sym_xyxz=0.860
+  EI_r y/z = 0.8418 / 0.9218  aniso=1.095 sym_yz=0.913
+  cost=0.1590
+
+Stage B.1 gates:
+  kinematics: PASS
+  force finite nonzero: PASS
+  ratios in [0.80,1.20]: PASS
+  anisotropy <= 3.00: PASS
+
+Stage B.1 overall: PASS

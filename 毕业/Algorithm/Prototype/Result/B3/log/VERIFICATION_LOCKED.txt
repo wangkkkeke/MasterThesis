@@ -1,0 +1,6 @@
+Phase-4 B3 PASS (FROZEN claim)
+Primary: A->B->C arrival; FEM-DEM-FEM continuous transmission;
+         InterfaceBond stable; energy finite; no NaN.
+Auxiliary: T_win=0.9871 R_win=0.9832 = windowed |ux| ratios only
+           (NOT classic wave reflection coefficients).
+Next: B4 Brazilian

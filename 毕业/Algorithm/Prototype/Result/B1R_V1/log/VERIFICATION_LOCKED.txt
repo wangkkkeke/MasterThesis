@@ -1,0 +1,4 @@
+Phase-4 B1R PASS
+Cantilever re-run with B2 frozen kn=E*spacing.
+Thesis Continuity Verification (supersedes B1).
+Next: B3 Stress Wave

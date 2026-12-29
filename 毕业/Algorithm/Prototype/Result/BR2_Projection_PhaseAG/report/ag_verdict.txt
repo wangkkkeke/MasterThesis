@@ -1,0 +1,12 @@
+verdict=REAL_BR_VERTICAL_SELECTIVITY
+detail=down-oblique systematically shortens and up-oblique elongates; DEM uy matches FEM midplane-ward field — direction selectivity from Brazilian vertical kinematics on oblique geometry.
+down_comp n=24 mean_dL=-4.8898e-08 mean_du_axial=-4.8899e-08
+up_ten   n=8 mean_dL=4.4071e-08 mean_du_axial=4.4070e-08
+up_comp  n=26 mean_dL=-9.2381e-09
+down_ten n=10 mean_dL=4.0666e-09
+down_comp uy_att/h1=-8.2112e-08/-5.1750e-09
+down_comp br_uy DEM/FEM att=-8.2146e-08/-3.7455e-07
+down_comp dL source: attach=0.42 hop1=0.17 both=0.00
+DEM–FEM uy mismatch rate: down_comp=0.00 up_ten=0.00
+down_comp both-ends midplane-ward: DEM=10/24 FEM=20/24
+no code/param/topology/packing change; M2 not judged

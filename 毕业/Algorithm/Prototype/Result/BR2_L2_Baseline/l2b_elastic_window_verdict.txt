@@ -1,0 +1,43 @@
+L2-B Pure Elastic Window — Continuous stress under Corridor, no break
+====================================================================
+Goal: isolate whether crack pollution explains mid-band sxx vs Hondros.
+OUT: D:\WK\毕业\Algorithm\Prototype\Result\BR2_G0_P2_a20_elastic
+alpha=20, bonds IMMORTAL, broken_end=0
+
+Load P=8.455903e+04 N  (comparable order to fracture-end reaction)
+
+1) Center Probe (driver sample_near_center_fem = mid strip, |y|<Y_CUT)
+   sxx_fem=4.149290e+06  syy_fem=-7.962996e+08
+   sxx_H  =1.076639e+08  syy_H  =-3.229917e+08
+   classic pair sxx>0 & syy<0 ? True
+   sxx mag ratio fem/H = 0.0385
+   syy mag ratio fem/H = 2.4654
+
+2) Diameter Profile mid (|y/R|<0.12)
+   bandL: n,sxx,syy = (5, 5379506.4986000005, -750136574.8)
+   bandR: n,sxx,syy = (5, 1252196.174, -755803097.6)
+   classic L? True  classic R? True
+
+3) Contour VTK mid-band means
+   file: stress_step_155000.vtk
+   narrow |y|<0.05R: n=40 sxx=4143025.6491750004 syy=-796295179.825
+   wide   |y|<0.15R: n=108 sxx=-870642.970462963 syy=-793098178.0925926
+
+Compare fracture a20 CenterStress end:
+   P=8.52198147e+04 sxx=-4.20832641e+06 syy=-7.91582738e+08
+   fracture classic? False
+
+L2-B VERDICT
+------------
+BASIC classic pair PRESENT without fracture (CenterStress and/or diameter mid: sxx>0, syy<0).
+Therefore prior fracture-window claims of mid-band sxx compression are NOT the pure elastic state of this Corridor model at load.
+Crack pollution MATTERS for late-time sampling after first break.
+However absolute / ratio vs Hondros still NOT continuum quality (sxx fem/H ~ 0.039; syy often more compressive). Do NOT write 'Hondros recovered for Corridor'.
+Path: L2-C still needed (DEM_VOID center not Hondros point); elastic field = Corridor object, not pure FEM disk.
+
+Paper freeze (L2-B)
+-------------------
+YES: Can run no-break P2 elastic; broken stays 0.
+YES: Report Center / Diameter / Contour triad under OUT elastic.
+Do not conflate post-fracture mid-band sxx with pure elastic signature.
+Still do not claim Corridor matches Hondros continuum magnitude.

@@ -57,6 +57,14 @@ void fem_fix_node(int nid)
     fem_fixed[nid] = 1;
 }
 
+int fem_node_is_fixed(int nid)
+{
+    if (!fem_fixed || nid < 0 || nid >= node_num) {
+        return 0;
+    }
+    return fem_fixed[nid] ? 1 : 0;
+}
+
 void fem_set_ref_position(int nid, double x, double y, double z)
 {
     if (!fem_x0 || nid < 0 || nid >= node_num || fem_nalloc != node_num) {
@@ -103,16 +111,20 @@ int fem_setup_from_current_mesh(void)
     }
     for (i = 0; i < tet_num; ++i) {
         int n1 = tet_node1[i], n2 = tet_node2[i], n3 = tet_node3[i], n4 = tet_node4[i];
-        double x1 = fem_x0[n1], y1 = fem_y0[n1], z1 = fem_z0[n1];
-        double x2 = fem_x0[n2], y2 = fem_y0[n2], z2 = fem_z0[n2];
-        double x3 = fem_x0[n3], y3 = fem_y0[n3], z3 = fem_z0[n3];
-        double x4 = fem_x0[n4], y4 = fem_y0[n4], z4 = fem_z0[n4];
-        double V6 =
+        double x1, y1, z1, x2, y2, z2, x3, y3, z3, x4, y4, z4;
+        double V6, V, m;
+        if (tet_region && tet_region[i] != REGION_FEM)
+            continue;
+        x1 = fem_x0[n1]; y1 = fem_y0[n1]; z1 = fem_z0[n1];
+        x2 = fem_x0[n2]; y2 = fem_y0[n2]; z2 = fem_z0[n2];
+        x3 = fem_x0[n3]; y3 = fem_y0[n3]; z3 = fem_z0[n3];
+        x4 = fem_x0[n4]; y4 = fem_y0[n4]; z4 = fem_z0[n4];
+        V6 =
             (x2 - x1) * ((y3 - y1) * (z4 - z1) - (z3 - z1) * (y4 - y1))
           - (y2 - y1) * ((x3 - x1) * (z4 - z1) - (z3 - z1) * (x4 - x1))
           + (z2 - z1) * ((x3 - x1) * (y4 - y1) - (y3 - y1) * (x4 - x1));
-        double V = fabs(V6) / 6.0;
-        double m = fem_rho * V / 4.0;
+        V = fabs(V6) / 6.0;
+        m = fem_rho * V / 4.0;
         node_mass[n1] += m;
         node_mass[n2] += m;
         node_mass[n3] += m;
@@ -235,6 +247,9 @@ static void assemble_internal_forces(void)
         nid[2] = tet_node3[e];
         nid[3] = tet_node4[e];
 
+        if (tet_region && tet_region[e] != REGION_FEM)
+            continue;
+
         if (build_B(
                 fem_x0[nid[0]], fem_y0[nid[0]], fem_z0[nid[0]],
                 fem_x0[nid[1]], fem_y0[nid[1]], fem_z0[nid[1]],
@@ -355,6 +370,8 @@ double fem_compute_internal_work(double dt)
         nid[1] = tet_node2[e];
         nid[2] = tet_node3[e];
         nid[3] = tet_node4[e];
+        if (tet_region && tet_region[e] != REGION_FEM)
+            continue;
         if (build_B(
                 fem_x0[nid[0]], fem_y0[nid[0]], fem_z0[nid[0]],
                 fem_x0[nid[1]], fem_y0[nid[1]], fem_z0[nid[1]],
@@ -431,6 +448,8 @@ void fem_compute_energies(double *kinetic, double *strain)
         nid[1] = tet_node2[e];
         nid[2] = tet_node3[e];
         nid[3] = tet_node4[e];
+        if (tet_region && tet_region[e] != REGION_FEM)
+            continue;
         if (build_B(
                 fem_x0[nid[0]], fem_y0[nid[0]], fem_z0[nid[0]],
                 fem_x0[nid[1]], fem_y0[nid[1]], fem_z0[nid[1]],
@@ -467,4 +486,42 @@ void fem_compute_energies(double *kinetic, double *strain)
     if (strain) {
         *strain = se;
     }
+}
+
+int fem_tet_stress(int t, double s[6])
+{
+    double C[6][6], B[6][12], ue[12], strain[6], Vol;
+    int nid[4], i, j;
+    if (!s || !fem_x0 || t < 0 || t >= tet_num)
+        return -1;
+    if (tet_region && tet_region[t] != REGION_FEM)
+        return -1;
+    nid[0] = tet_node1[t];
+    nid[1] = tet_node2[t];
+    nid[2] = tet_node3[t];
+    nid[3] = tet_node4[t];
+    if (build_B(
+            fem_x0[nid[0]], fem_y0[nid[0]], fem_z0[nid[0]],
+            fem_x0[nid[1]], fem_y0[nid[1]], fem_z0[nid[1]],
+            fem_x0[nid[2]], fem_y0[nid[2]], fem_z0[nid[2]],
+            fem_x0[nid[3]], fem_y0[nid[3]], fem_z0[nid[3]],
+            B, &Vol) != 0)
+        return -1;
+    isotropic_C(C);
+    for (i = 0; i < 4; ++i) {
+        ue[3 * i + 0] = node_x[nid[i]] - fem_x0[nid[i]];
+        ue[3 * i + 1] = node_y[nid[i]] - fem_y0[nid[i]];
+        ue[3 * i + 2] = node_z[nid[i]] - fem_z0[nid[i]];
+    }
+    for (i = 0; i < 6; ++i) {
+        strain[i] = 0.0;
+        for (j = 0; j < 12; ++j)
+            strain[i] += B[i][j] * ue[j];
+    }
+    for (i = 0; i < 6; ++i) {
+        s[i] = 0.0;
+        for (j = 0; j < 6; ++j)
+            s[i] += C[i][j] * strain[j];
+    }
+    return 0;
 }

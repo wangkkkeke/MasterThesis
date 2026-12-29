@@ -1,0 +1,41 @@
+﻿Baseline V2 Pre-partition Acceptance — 2026-08-05
+================================================
+
+A. Geometry / Pre-partition (architecture)
+  tet_in_gap = 0           PASS
+  sph_in_gap = 16 (>0)     PASS
+  prepartition_V2          PASS
+  gap_width = 0.025        (= 2 * BAND_HALF freeze)
+  mesh nodes≈198 tets=480  LEFT|GAP|RIGHT
+
+B. C0 package levels
+  c0_L0 (pipeline + VTK + geom)   PASS
+  c0_L1 (elastic tip vs pure)     FAIL
+  C0_VERIFIED                     NO
+  tip_pure (solid)  = -1.355e-02
+  tip_sym  (gap+DEM)= -6.028e-01   (rel vs pure ~ 43.5)
+  L1_energy_QS                    FAIL (KE large / soft bridge)
+  react_err_sym_INFO ~ 1.0        force path weak through DEM
+
+C. C1
+  c1_package                      PASS (diagnostic runs)
+  tip_rel ~ 43.5                  GLOBAL_STIFFNESS hypothesis
+  (same soft gap physics as C0)
+
+D. C2A Failure Mode
+  c2a_package                     PASS
+  first_break type FF             PASS
+  pf_broken = 0                   PASS
+  broken_end = 5 (was 4 overlay)
+
+E. Verdict
+  Geometry pre-partition:  ACCEPT
+  Pipeline L0:             ACCEPT
+  Elastic L1 / C0_VERIFIED: REJECT (needs V2 kn/band/layer recalibration)
+  C2A failure mode:        ACCEPT (mode OK; not stiffness claim)
+
+  Overall: Architecture V2 geometry PROVEN; physical elastic baseline OPEN.
+  Next: Calib on gap mesh (raise DEM bridge stiffness), then re-run C0 L1.
+  Overlay e_tip numbers must NOT be reused.
+
+Artifacts: Result/Baseline_V2_accept/

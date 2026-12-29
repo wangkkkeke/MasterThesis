@@ -1,0 +1,24 @@
+BR1.5 Phase 3 / Scan — Plate Contact
+case=H-1 dt_scale=1.000 dt=1.000e-08 spacing=4.000000e-03 max_steps=600000
+Mesh: gmsh/brazilian/disk_br15.msh | Generator=Global | time_mode=LAG
+Topology: spheres=461 proxy=286 free=175 bonds=852 PP=500 PF=46 FF=306
+Geometry probe warn=0
+
+=== Gates ===
+  converged=1  steps_end=455000
+  R_top=2.158588e+08  R_bot=2.158440e+08  residual=0.000068 (min=0.000068)
+  gap_u max=2.561840e-09 mean=1.443340e-09  gap/u_span=0.000023
+  PF=1.385993e+00 FF=4.433049e+03  max_ke_tot=1.275e-06
+  FEM map |Fx|=1.386e+00 |Fy|=4.276e-07 |Fz|=3.002e-07 |F|=1.386e+00
+
+Checks:
+  Converged     PASS
+  Residual<2%   PASS  (0.000068)
+  gap/u<0.25    PASS  (0.000023)
+  PF>tol        PASS  (1.385993e+00)
+  FF>0          PASS  (4.433049e+03)
+  Energy        PASS
+  No NaN        PASS
+  No birth      PASS
+  Balance<10%   PASS
+VERDICT: PASS

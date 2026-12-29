@@ -1,0 +1,35 @@
+Phase-2 G6-4 â€?Wave Propagation (FROZEN)
+Mission: pulse -> layer-by-layer delay (no bond break).
+BC: left FIXED | right pulse+hold PRESCRIBED_DISPLACEMENT
+Wave direction: RIGHT (L4) -> LEFT (L0)
+
+N=125 bonds=300 steps=800 pulse=40 dt=1.000e-06 mass=1.000e-02
+spacing=4.500000e-03 m
+Estimated Wave Speed (theory)  c_theory = 4.500000e+01 m/s
+Measured Wave Speed (mean)     c_meas   = 1.646697e+02 m/s  (n=3)
+Measured Wave Speed (std)      c_std    = 1.114090e+02 m/s
+Relative error (mean)          (c_m-c_t)/c_t = 2.6593
+ux_amp=5.000e-05 vmax=3.857316e-01 dmax=5.806785e-05 ET=3.101957e-02
+
+Arrival (RIGHT -> LEFT):
+  L4 : 1   (SOURCE pulse)
+  L3 : 15
+  L2 : 60
+  L1 : 122
+  L0 : Fixed (N/A)
+
+active bonds 300 -> 300 (must stay ACTIVE; Wave != Break)
+
+Thesis keyframes: step001 / step040 / step080 / step120.vtk
+CSV: wave_speed.csv (Measured vs Estimated)
+
+Checks:
+  1 Pulse applied / held on right       PASS
+  2 Arrival delay (right->left)         PASS
+  3 No bond break (all ACTIVE)          PASS
+  4 No oscillation explosion            PASS
+  5 Energy finite / NaN=0               PASS
+  6 Internal force balance (AR)         PASS
+  Continuous run                        PASS
+RESULT: PASS
+Status: G6-4 FROZEN. Next: G6-5 Bond Break

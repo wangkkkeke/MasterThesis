@@ -1,0 +1,35 @@
+M2 Packing Reproducibility v2
+BUILD_STAMP=pack_repro_v2_20260826
+composition_seed=20260819 N_master=317
+
+COMPOSITION (hard)
+  N_identical: YES (317 all packs that returned)
+  Ri_multiset_identical: YES (Ri_match=1 on ok rows)
+  void-fill composition change: OFF
+
+ARRANGEMENT RESULTS (POST_OVCLEAN CONTACT; seed22 geom FAIL)
+  arr=19 Nb=586 Z=4.000 F=0.0073 E=5.991e10 nu=0.2325
+  arr=20 Nb=570 Z=3.904 F=0.0136 E=5.726e10 nu=0.2033
+  arr=21 Nb=578 Z=3.932 F=0.0175 E=6.052e10 nu=0.2244
+  arr=22 geom_clean=0 (completeness/ovclean; composition still N=317)
+  arr=23 Nb=581 Z=3.944 F=0.0450 E=7.192e10 nu=0.2220
+
+SPANS among elastic-ok (19/20/21/23)
+  Nb_span=16 (v1 was ~56)  gate<=20
+  Z_span=0.096             gate<=0.15
+  fabric_span=0.0378       gate<=0.015  <-- fail (arr23 outlier)
+  phi_int_span~0.010
+
+GEOM_REPRO_V2: FAIL
+  reasons:
+    1) arr=22 OVclean not clean (not a composition issue)
+    2) fabric_span above draft gate (mostly arr23)
+
+PRIMARY SUCCESS vs v1
+  Fixed N+{Ri} works; seed no longer changes material composition.
+  Nb seed-gap collapsed ~56 -> 16.
+  Observed nu span also much narrower (~0.203-0.233) than v1 (~0.220-0.291).
+
+NOTE: E/nu are OBSERVATION only; kn/ks NOT locked; NOT formal seed recheck yet.
+GO_lock_kn_ks: NO
+GO_T2_Ft: HOLD

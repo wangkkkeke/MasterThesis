@@ -1,0 +1,37 @@
+Phase-0 F2.5 - FEM Capability Audit (diagnostic, not a Benchmark)
+
+Fixed: W=H=0.0100 E=6.000e+10 nu=0.20 rho=2000.0 uz_target=-1.0e-3
+dt is per-cell: dt = 0.25 * min(dx,dy,dz)/c_wave, c_wave=sqrt(E/rho)=5477.2 m/s
+Matrix: L/H in {10,20,50,100} x nx in {12,24,48,96} (ny=nz=2)
+
+L/H	nx	rel_err%	converged	steps	reaction_err%
+10	12	49.86	yes	5625	1.03
+10	24	28.35	yes	5758	3.69
+10	48	9.48	yes	11016	7.67
+10	96	1.04	yes	21532	13.24
+
+20	12	77.08	yes	6427	0.32
+20	24	51.09	yes	6561	5.60
+20	48	29.17	yes	8791	4.43
+20	96	16.63	yes	17561	0.34
+
+50	12	95.12	yes	17525	0.21
+50	24	84.13	yes	26033	5.09
+50	48	62.01	yes	38752	9.27
+50	96	45.44	yes	39365	32.96
+
+100	12	98.74	yes	34231	1.07
+100	24	95.37	yes	68873	11.11
+100	48	85.19	yes	108235	21.89
+100	96	70.55	yes	116045	58.56
+
+
+Diagnosis (heuristic, read manually against the table above):
+  - err(nx) flat across mesh refinement at fixed L/H  => locking-dominated (element property)
+  - err(nx) drops clearly with mesh refinement        => discretization-dominated (mesh too coarse)
+  - err grows / non-monotonic / not converged / NaN   => flag for FEM implementation review
+
+This driver does not assign PASS/FAIL; see Result/F2.5/curve/sweep.csv for the
+full Relative-Error-vs-Slenderness x Mesh-Density table used for the diagnosis.
+Any hard failures (mesh/alloc/NaN): none
+Next: F3 Pure FEM Stress Wave (after this audit's diagnosis is reviewed).

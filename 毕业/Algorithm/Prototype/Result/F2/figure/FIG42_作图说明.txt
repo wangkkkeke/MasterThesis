@@ -1,0 +1,136 @@
+================================================================================
+§4.2 悬臂梁算例 — 论文作图工作稿（非定稿，随数据迭代）
+更新：2026-08-31
+状态：DRAFT — 图4-2 Abaqus 侧、字体终检、曲线美学尚未最终满意
+================================================================================
+
+一、每张图要说明什么（先定结论，再选图型）
+--------------------------------------------------------------------------------
+  图4-2  模型与网格        → 117 节点 / 240 C3D4，Prototype 与 Abaqus 同拓扑
+  图4-3  荷载-位移         → Acceptance A：峰值 uz 与 Abaqus 一致（~1.3% 内）
+  图4-4  位移时程          → 动态 settling 过程；与 Abaqus 同 0.5 s 窗口可叠图
+  图4-4b 相对误差          → 标量验收 +（可选）t≥25 ms 时程误差带
+
+  重要物理背景（须在图注或正文一句点明）：
+  - C3D4 细长梁剪切锁死 → 数值 uz ~ -7 mm，EB 理论 ~ -533 mm（不是算错）
+  - EB 虚线仅作“梁理论参考”，不是验收基准；验收基准是 Abaqus Explicit
+
+二、数据流水线（改图前先跑通这条链）
+--------------------------------------------------------------------------------
+  [1] Prototype 0.5 s 重算（与 Abaqus T_PERIOD=0.5 s 对齐）
+      cd Prototype
+      gcc ... -o proto_wbs41_export.exe   # 或 make wbs41_export
+      proto_wbs41_export.exe
+
+      输出：
+        output/cantilever_wbs41.csv          ← 作图主 CSV（50 µs 采样）
+        output/cantilever_wbs41_final.vtk    ← 图4-2 变形
+        output/cantilever_wbs41_00000.vtk    ← 图4-2 初始
+        Result/F2/curve/tip_history_full.csv ← 备份，列格式同 F2
+
+      驱动：driver/driver_cantilever_wbs41_export.c
+      说明：不改 frozen 的 driver_f2_pure_fem_cantilever.c
+
+  [2] Abaqus 参考（已有则跳过）
+      abaqus cae noGUI=abaqus/build_cantilever_wbs41.py
+      复制 tip_history → Result/F2/abaqus_ref/tip_history.csv
+      注意：Abaqus 仅 22 帧（约 25 ms 起），稀疏；时程图须用标记点，勿误当稠密曲线
+
+  [3] 导出作图用中间 CSV
+      python tools/export_fig42_cantilever.py
+      → Result/F2/figure/fig4_3_load_disp.csv
+      → fig4_4_uz_time_aligned.csv
+      → fig4_3_settled_point.csv（峰值 uz）
+
+  [4] 批量出 PNG + PDF
+      python tools/plot_fig42_cantilever.py
+      → Result/F2/figure/fig4_*.png / .pdf
+
+三、各图实现要点与已知坑
+--------------------------------------------------------------------------------
+  图4-2 网格
+    工具：matplotlib XZ 侧视线框（tools/plot_fig42_cantilever.py）
+    要点：
+      - 不用 matplotlib 3D 真实比例（L:W=100:1 会导致轴标签重叠）
+      - (b) 变形用 DEFORM_SCALE=150 仅作示意，图题必须写“位移放大，仅示意”
+      - 终稿建议：ParaView 读 VTK + Abaqus Viewer 读 ODB，Inkscape 拼 (a)(b)
+    待办：
+      - 右栏 Abaqus 变形截图（E:\cantilever_wbs41.odb）
+      - 变形时刻改为 t=0.125 s 峰值帧（与验收时刻一致）
+
+  图4-3 荷载-位移
+    工具：matplotlib + inset_axes 放大 -7~0 mm
+    曲线：
+      - 蓝线：Prototype 全时段 F–Uz 采样（非单调，含瞬态）
+      - 红星：Prototype 峰值点（t≥0.1 s 后最小 uz）
+      - 红线：Abaqus 22 帧
+      - 灰虚线：EB 理论（放在全图，说明锁死）
+    坑：
+      - 不要把 0–20 ms 短 CSV 末值当稳态；必须用 0.5 s 跑完的峰值
+      - inset 放在右上角，避免挡左下角图例
+
+  图4-4 时程
+    条件：export 后 max(time)≥400 ms 时脚本自动切换“全时段叠图”模式
+    全图：Prototype 实线 + Abaqus 圆点虚线（22 帧）+ EB 点线
+    局部：80–170 ms 峰值段双曲线对比（两软件均有数据）
+    坑：
+      - 早期曾把 Abaqus 线性插值到 Prototype 稠密时间轴 → 0–20 ms 呈假直线
+      - 禁止对稀疏 Abaqus 在无采样区间画插值线；应用 markers 或分段说明
+
+  图4-4b 误差
+    (a) 稳态柱图：vs Abaqus 峰值 / 终值，阈值 10%
+    (b) 时程误差：t≥25 ms 后 (Up-Ua)/|Ua|，需 0.5 s Prototype CSV
+
+四、版式规范（仿 CMAME / IJNME 验证算例）
+--------------------------------------------------------------------------------
+  字体：中文 SimSun 或 Microsoft YaHei；与 Word 正文一致；PDF 用 fonttype 42
+  线宽：主曲线 1.6 pt；参考线 1.0–1.2 pt
+  颜色：Prototype #1f4e79；Abaqus #c0392b；EB #7f8c8d（色盲友好）
+  分辨率：savefig.dpi=300；终稿优先 PDF 矢量插入 LaTeX
+  子图：(a)(b) 标在子图 title；总图题放图下（Word 图题样式）
+  单位：轴标签 “物理量 / 单位”，如 梁端竖向位移 u_z / mm
+
+  优秀论文常见做法：
+    - 一图一结论；验证图配 inset 或误差子图，不单靠肉眼“看重合”
+    - 稀疏参考数据用符号点；稠密自研数据用线
+    - 量级差两个数量级时（-7 mm vs -533 mm）用 inset，勿压缩主曲线
+
+五、软件分工建议
+--------------------------------------------------------------------------------
+  仿真 CSV/VTK     → Prototype proto_wbs41_export / Abaqus Explicit
+  曲线、误差、inset → Python matplotlib（本仓库 scripts，可重复）
+  网格渲染         → ParaView 5.x（VTK）；Abaqus Viewer（ODB）
+  拼版、标注、微调  → Inkscape（免费）或 Illustrator
+  论文插入         → \includegraphics{fig4_3_load_disp.pdf}
+
+六、文件索引
+--------------------------------------------------------------------------------
+  驱动      driver/driver_cantilever_wbs41_export.c
+  导出      tools/export_fig42_cantilever.py
+  绘图      tools/plot_fig42_cantilever.py
+  数据目录  Result/F2/figure/
+  验收报告  Result/F2/report/compare_abaqus.txt
+  Abaqus脚本 abaqus/build_cantilever_wbs41.py
+  参数表    docs/Table4-1_Cantilever_Parameters.md
+
+七、当前未满意项（下次迭代清单）
+--------------------------------------------------------------------------------
+  [x] Prototype 0.5 s 重算完成（2026-08-31，约 4.2 min）
+      峰值 uz = -6.824 mm @ t≈36 ms；Abaqus 峰值 -6.833 mm @ 125 ms
+      相对误差仍 ~1.3%（Acceptance A PASS）
+  [ ] 图4-2(b) 改用 t=0.125 s VTK 帧
+  [ ] 图4-3 荷载-位移是否改为“单调包络线”或只画准静态段
+  [ ] Abaqus 细输出（每 1 ms 一帧）以便 0–20 ms 早期对比
+  [ ] 全文字体与 Word 模板终检
+  [ ] 与导师确认：图4-4 是否必须全时段，还是稳态柱图即可
+
+八、一键重跑（0.5 s 数据就绪后）
+--------------------------------------------------------------------------------
+  cd Prototype
+  proto_wbs41_export.exe
+  python tools/export_fig42_cantilever.py
+  python tools/plot_fig42_cantilever.py
+
+================================================================================
+END DRAFT
+================================================================================

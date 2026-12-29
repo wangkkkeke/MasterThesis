@@ -1,0 +1,3 @@
+Bridge_VERIFIED=NO design_met=NO e=43.4643 sp=0.005 kn=2.0
+tip pure=-1.354571e-02 best_sym=-6.023000e-01
+load_path PF/FF share=0.388/0.612

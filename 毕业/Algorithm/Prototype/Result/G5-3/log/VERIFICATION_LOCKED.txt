@@ -1,0 +1,4 @@
+Prototype Phase-2 G5-3 PASS
+Host Search: host_id + barycentric N1..N4.
+One Tet hosts multiple DEM particles.
+Next: G5-4 DEM Region Automatic Filling

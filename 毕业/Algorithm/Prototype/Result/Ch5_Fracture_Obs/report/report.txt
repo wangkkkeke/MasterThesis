@@ -1,0 +1,4 @@
+Ch5 package=PASS strip=PASS dem=PASS
+strip first@31967 events=36 broken_ratio=0.1809 crack_vtk=5
+dem first@34813 events=36 crack_vtk=7
+contact_freeze=PRE_PARTITION_SYMBIOTIC

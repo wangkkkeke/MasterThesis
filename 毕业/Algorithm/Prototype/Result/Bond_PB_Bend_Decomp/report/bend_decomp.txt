@@ -1,0 +1,21 @@
+PARALLEL_MIN bending channel decomposition
+sp=0.005 2x2; same kinematic bend probe
+EI_c=5.0000000000000007e+01
+
+Full       EI_dem/EI=9.866564e+01  frac_of_Full=1.0000
+Fn_only    EI_dem/EI=5.890505e-01  frac_of_Full=0.0060
+Fs_only    EI_dem/EI=9.792933e+01  frac_of_Full=0.9925
+MbMt_only  EI_dem/EI=1.472622e-01  frac_of_Full=0.0015
+FnFs       EI_dem/EI=9.851838e+01  frac_of_Full=0.9985
+
+Fn_only / Full = 0.0060
+Fs_only / Full = 0.9925
+MbMt_only / Full = 0.0015
+FnFs / Full = 0.9985
+sum Fn+Fs+MbMt over Full = 1.0000 (linearity check)
+
+Verdict:
+  dominant channel = Fs
+  ~100x mainly from Fn+Fs combination (moments negligible)
+
+Formal v0.1 restored (all channels on).

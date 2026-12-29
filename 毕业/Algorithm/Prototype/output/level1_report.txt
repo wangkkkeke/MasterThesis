@@ -1,0 +1,8 @@
+Level1 One-Tet One-Particle CONSTRAINED mapping
+tol=1.000e-12  no Bond
+N=(2.50000000e-01,2.50000000e-01,2.50000000e-01,2.50000000e-01)
+rest  epos=0.000000e+00 evel=0.000000e+00 inside=1
+prescribe node1 ux=1.00000000e-03 vx=2.5 expect_up_x=2.50000000e-04
+disp_node1  epos=0.000000e+00 evel=0.000000e+00 inside=1
+general_deform  epos=0.000000e+00 evel=0.000000e+00 inside=1
+RESULT: PASS

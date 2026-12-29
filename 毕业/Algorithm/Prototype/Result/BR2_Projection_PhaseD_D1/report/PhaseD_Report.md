@@ -1,0 +1,12 @@
+# BR2 Projection Product Trial
+
+**Status:** Product Trial = PASS  
+**Scope:** CAP-N�?chain on Projection path + DEM-interior first break only.  
+**Not claimed:** M2 center crack · M3 Hondros · RSA packing solved · BR2 default switched.
+
+| Gate | Result |
+|------|--------|
+| Product chain tables | n_cand=335 n_bond=335 n_contact=335 |
+| first_break DEM | YES region=0 |
+| iface_breaks | 0 |
+| M2/M3 | NOT_JUDGED |

@@ -1,0 +1,4 @@
+Prototype Phase-3 S4 PASS
+Automatic Force Return (L4 mapping recycled).
+One-to-many InterfaceBond accumulation OK.
+Next: S5 FEM-DEM Coupled Loop

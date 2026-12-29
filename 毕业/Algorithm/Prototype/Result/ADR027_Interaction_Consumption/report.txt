@@ -1,0 +1,5 @@
+ADR027 Interaction Consumption Capability
+Evidence: ContactTable/BondTable consumed by Law
+proto_pp_contact_consume_table default=0 (product safe)
+overall=PASS
+NOT: coupling hook, BR2, packing, State break-fill

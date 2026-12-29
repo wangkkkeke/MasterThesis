@@ -1,0 +1,36 @@
+identity,exploratory, not MultiFracS calibrated
+stage,B6E_E2_R3D_sym_roll
+morphology,true_3D_pocket_FAR_void (Gmsh BooleanDifference)
+dem_only_cutter_gate,1
+packing,box_random_dense_mono
+mesh_file,gmsh/cutter/block_b6_r3d.msh
+R_d,1.000000e-02
+R_p,1.250000e-03
+Rd_over_Rp,8.000000e+00
+W_pocket,2.400000e-02
+W_fem,2.800000e-02
+phi_solid,4.999995e-01
+n_spheres,2865
+n_free,2113
+n_proxy,752
+n_orphan,0
+mesh_nodes,450
+mesh_tets,1304
+bond_num,7722
+broken0,0
+broken_end,1465
+F_peak,2.264897e+03
+first_break_step,10
+n_roll_contact_steps,19901
+gate_mesh,1
+gate_cavity,1
+gate_pack,1
+gate_mask,1
+gate_proxy,1
+gate_bond,1
+gate_engage,1
+gate_break,1
+gate_roll_cut,1
+gate_slip,1
+gate_nan,1
+verdict,exploratory_ok

@@ -1,0 +1,24 @@
+Phase-0 F1 - Single Tetrahedron Elastic Verification
+
+Mesh          : Single Tet (3 nodes fixed, tip Fx)
+Analytic      : Condensed K_ff u = F  (linear elastic)
+Numeric       : damped fem_step() to quasi-static
+
+Fx=1.000000e+02  Vol=1.66666667e-07
+u_exact = (2.40000000e-06, 0.00000000e+00, 0.00000000e+00)
+u_num   = (2.40074691e-06, 0.00000000e+00, 0.00000000e+00)
+err_u=0.0311%  err_eps=0.0311%  err_sig=0.0311%
+Kff residual=1.421e-16  det(Kff)=1.929012e+23
+eps_ex0=0.000000e+00 eps_num0=0.000000e+00  sig_ex0=0.000000e+00 sig_num0=0.000000e+00
+
+Checks:
+  Element stiffness assembled          PASS
+  Tip displacement analytic            PASS
+  Element strain analytic              PASS
+  Element stress analytic              PASS
+  No NaN / Inf                         PASS
+  Energy finite                        PASS
+
+RESULT: PASS
+Status: F1 FROZEN
+Next: F2 Pure FEM Cantilever (Structure)

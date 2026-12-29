@@ -1,0 +1,56 @@
+Acceptance A — Explicit FEM Closeout
+====================================
+Date: 2026-09-02
+Scope: Pure FEM only (no DEM / symbiotic). Closes annex 2.5.1 hard gates.
+
+------------------------------------------------
+Gate 1 — Small deflection vs Abaqus (C3D4 lock-aware)
+------------------------------------------------
+Case:     Result/F2/  (WBS-4.1, nx=12 ny=2 nz=2 C3D4)
+Report:   Result/F2/report/compare_abaqus.txt
+Figures:  Result/F2/figure/ (fig4-2 / 4-3 / 4-4)
+
+Prototype tip_Uz = -6.746 mm
+Abaqus peak      = -6.833 mm
+Peak rel error   = 1.29%  (<= 10%)
+Status: PASS
+
+Note: C3D4 shear locking; EB linear tip (-533 mm) is informational only.
+This case locks the Explicit FEM vs Abaqus procedure under small tip motion.
+
+------------------------------------------------
+Gate 2 — Large deflection |u| > 2H + Abaqus (T10)
+------------------------------------------------
+Case:     Result/F2_LargeDef/
+Mesh:     nx=20 ny=2 nz=2 T10 / Abaqus C3D10M
+Load:     Fz=-80 N, alpha=120
+Compare:  Result/F2_LargeDef/report/compare_abaqus.txt
+Scan:     Result/F2_LargeDef/scan/ (2H mesh gate)
+Figures:  Result/F2_LargeDef/figure/
+
+Prototype peak tip_Uz = -433.2 mm  (t~0.105 s)
+Abaqus peak tip_Uz    = -426.9 mm  (t~0.150 s)
+|u|/2H                ~ 21.7x  (2H=20 mm)
+Peak rel error        = 1.47%  (<= 10%)
+Status: PASS (2H gate + Abaqus gate)
+
+Drivers:
+  make f2_largedef_t10          mesh scan
+  make f2_largedef_t10_export   tip CSV export
+  abaqus/build_cantilever_largedef_t10.py
+  python tools/compare_f2_largedef_abaqus.py
+  python tools/plot_f2_largedef.py
+
+------------------------------------------------
+Acceptance A verdict
+------------------------------------------------
+VERDICT: PASS / CLOSEABLE for thesis §4 Explicit FEM chapter.
+
+Remaining paper work (optional polish, not solver gates):
+  - finalize Fig 4-2 Abaqus/ParaView plate if needed
+  - assign final figure numbers for large-def set in thesis
+
+NOT in this closeout (Acceptance B):
+  - B4 Brazilian three-model <=20%
+  - B5 rock cutter Formal
+  - MxSim cloud/animation for symbiotic cases

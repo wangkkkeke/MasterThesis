@@ -1,0 +1,40 @@
+RN-011 Phase F -- Contact Spring Energy Audit
+
+U_contact = sum 0.5*kn*pen^2 over active Wall-DEM contacts
+residual  = dKE + dPE_bond + dU_contact - W_Fdotv
+  (dem_damp also dissipates; expect small negative bias if closed)
+
+Results
+-------
+Cumulative W_Fdotv     = 2.765e+00 J
+Cumulative residual    = -0.276 J  (mostly dem_damp + sampling)
+Max |per-step residual|= 1.34e-02 at step 249462
+
+At print milestones:
+  step 180000: ke~5e-8, U~1.2e-4, contacts 9/9
+  step 200000: ke~1.4e-3, U~1.9e-4, contacts 8/8
+  step 220000: ke~2.3e-2, U~8.7e-5, contacts 2/3
+  step 240000: ke~2.34,   U~0,      contacts 0/0
+
+Verdict
+-------
+1. Per-step residual is tiny (~1e-8) while contacts are healthy:
+   W_Fdotv ≈ dKE + dU + dPE  (bookkeeping closes).
+
+2. Contact spring energy U NEVER approaches system KE.
+   Peak U during the healthy phase is O(1e-4) J;
+   KE grows to O(1) J. Therefore the energy gain is NOT
+   "stored spring energy being released".
+
+3. Non-conservatism metric W_Fdotv + dU:
+   |dU| << W_Fdotv during the blow-up. Force does far more
+   work than the change in 1/2 k pen^2. This is numerical
+   (explicit penalty F(x_n)·v_n inconsistent with a
+   conservative spring), NOT a legitimate quasi-static
+   wall push storing then releasing U.
+
+4. Conclusion: algorithm creates energy through Wall-DEM
+   penalty work, not physical spring release.
+
+Next: RN011-G (single sphere + one wall) to confirm the
+bug lives inside Wall Contact + DEM integration alone.

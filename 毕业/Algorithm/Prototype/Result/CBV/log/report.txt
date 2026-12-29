@@ -1,0 +1,16 @@
+Prototype V2 - CBV: Initial Contact Bonding Minimal Verification
+Criterion: surface_gap = dist(i,j) - (Ri+Rj) <= gap_tol
+Field: SC 5x5x5 (N=125), R=0.001, GAP_TOL=1.000e-06 (placeholder, not frozen)
+
+theory_face_bond_count = 300
+
+[CaseA_exact_contact] spacing=0.002 gap_tol=1.000e-06 bond_num=300 (expect 300) diag=0 (expect 0)
+[CaseA_exact_contact] RESULT: PASS
+
+[CaseB_subtolerance_gap] spacing=0.0020001 gap_tol=1.000e-06 bond_num=300 (expect 300) diag=0 (expect 0)
+[CaseB_subtolerance_gap] RESULT: PASS
+
+[CaseC_supertolerance_gap] spacing=0.00201 gap_tol=1.000e-06 bond_num=0 (expect 0) diag=0 (expect >=0, not checked)
+[CaseC_supertolerance_gap] RESULT: PASS
+
+OVERALL RESULT: PASS

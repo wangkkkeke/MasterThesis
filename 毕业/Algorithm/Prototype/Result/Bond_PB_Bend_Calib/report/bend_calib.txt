@@ -1,0 +1,39 @@
+tag=bend_calib_diag
+PARALLEL_MIN v0.1 UNCHANGED; end-force QS; no T10/V2/BR2
+sp=0.005 2x2 P=-1N L=1 W=H=0.01 E=6e10 nu=0.2
+
+=== Macro EI from tip (physical equivalent) ===
+tip_DEM=-2.8169152712608707e-04
+tip_EB =-6.6666666666666654e-03
+|tip_EB/tip_DEM|=23.666550
+EI_EB =5.0000000000000007e+01
+EI_dem=|P|L^3/(3|tip|)=1.1833275098264885e+03
+EI_dem/EI_EB=23.666550  (same as tip ratio if tip~PL^3/3EI)
+resid=7.414e-03 steps=3354101
+
+=== Frozen-QS channel FORCE diagnostic ===
+WARNING: fractions are on FIXED displacement/us/thb from Full QS.
+Do NOT interpret channel tip_Fz as EI_i, and do NOT sum them as EI.
+Linear force channels: tip_Fz_i may sum toward tip_Fz_Full.
+  Full     tip_Fz=9.699537e-01  frac_of_Full=1.0000  Rz=8.592652e-02
+  Fn_only  tip_Fz=1.173458e-06  frac_of_Full=0.0000  Rz=1.170453e-09
+  Fs_only  tip_Fz=9.699525e-01  frac_of_Full=1.0000  Rz=8.592652e-02
+  Mb_only  tip_Fz=0.000000e+00  frac_of_Full=0.0000  Rz=0.000000e+00
+  Mt_only  tip_Fz=0.000000e+00  frac_of_Full=0.0000  Rz=0.000000e+00
+
+=== Frozen-QS ENERGY partition (linear; may sum to U_tot) ===
+Also NOT physical EI pieces.
+  U_Fn=3.584670e-05 (80.03%)
+  U_Fs=4.833727e-08 (0.11%)
+  U_Mb=8.894681e-06 (19.86%)
+  U_Mt=0.000000e+00 (0.00%)
+  U_tot=4.478972e-05
+
+=== Source of ~24.6 stiff factor (interpretation) ===
+Measured EI_dem/EI_EB ~= |tip_EB/tip| ~= 23.67
+Scale: EA_est/EA = (ny*nz)*pi*R^2/(W*H) = pi/4 ~= 0.785 (axial soft),
+so axial calib is NOT the 24x bending stiffening source.
+On this QS field, see which frozen channel dominates tip_Fz/energy:
+that channel carries most of the restoring work under the DEM mode shape.
+Mb uses I=pi Rb^4/4 per bond; lattice+Fs(contact) together set macro EI.
+See scale_audit.txt and channel_frozen.csv.

@@ -1,0 +1,26 @@
+mesh=solid_T10_20x2x2
+virtual_gap=[4.8749999999999999e-01,5.1249999999999996e-01]
+plane_xL=4.7499999999999998e-01 plane_xR=5.2500000000000002e-01
+mirror_err=0.0000000000000000e+00
+n_face_L=25 n_face_R=25 n_pair=25 n_grad_rows=25
+sum_abs_ux_L=5.1795733151621670e-04 sum_abs_ux_R=5.5421139953037990e-04
+sum_abs_uz_L=4.5071604563501552e-02 sum_abs_uz_R=5.4013564998075012e-02
+sum_abs_duxdx_L=7.6377686396789232e-04 sum_abs_duxdx_R=6.8638225259931541e-04
+sum_abs_exx_L=7.6377686396789232e-04 sum_abs_exx_R=6.8638225259931541e-04
+sum_abs_exz_L=1.5838710806584172e-03 sum_abs_exz_R=1.4372865159744969e-03
+sum_abs_ux_eb_L=5.4328125000000004e-04 sum_abs_ux_eb_R=5.8078125000000013e-04
+sum_abs_exx_eb_L=7.8750000000000022e-04 sum_abs_exx_eb_R=7.1250000000000003e-04
+ratio_ux_R_over_L=1.0699943138328338e+00
+ratio_uz_R_over_L=1.1983945439966552e+00
+ratio_duxdx_R_over_L=8.9866855750709096e-01
+ratio_exx_R_over_L=8.9866855750709096e-01
+ratio_ux_eb_R_over_L=1.0690250215703194e+00
+frac_ux_over_eb_L=9.5338709281098266e-01
+frac_ux_over_eb_R=9.5425153537649465e-01
+frac_exx_over_eb_L=9.6987538281637098e-01
+frac_exx_over_eb_R=9.6334351242009175e-01
+n_tet_near_L=24 n_tet_near_R=24
+n_neg_vol_L=0 n_neg_vol_R=0
+global_nflip=0 global_nneg_detJ=0
+verdict=Pure_FEM_LR_symmetric_asymmetry_from_V2
+note=if Pure FEM L/R comparable then V2 ~107x dux/dx asymmetry is coupling-path; if Pure FEM already L-suppressed then root is solid T10 field itself

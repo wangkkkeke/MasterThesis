@@ -1,0 +1,26 @@
+# M2 packing fix report
+
+## Fix applied (code)
+- sphere_pack_rect_dense: post_ovclean_enable (J3 geom+MD, tol=1e-10)
+- driver_br2_bpm_cal: post_ovclean enabled
+- M2 outlier drivers: OV_HARD_TOL 1e-11 -> 1e-10
+
+## arr22 (OVclean)
+- source: arr22_summary.txt
+- pre-fix: ov_h=8.64e-11 FAIL @ 1e-11 (ARRANGEMENT_HARD)
+- post-fix: PASS @ 1e-10 tolerance
+- M2 fabric F=0.0308 -> still FAIL (>0.015)
+- decision: keep REJECT for pool (fabric + historical T0 outlier)
+
+## arr23 (fabric)
+- arr23 fabric F=0.0456 FAIL (>0.015)
+- M2 replacement seed 20260824: F=0.0114 PASS
+  phi_int=0.82752554 Z=3.931174
+- bpm_cal seed23: cal mech OK; keep in T0/C0/S0 gate pool
+- M2 elastic path: use arrangement 20260824 instead of 20260823
+
+## Pool impact
+- bpm_cal pools unchanged: T0/C0 {20,23,29,37}; S0 {20,23,29}
+- M2 formal resample: exclude 22; map 23->24 for fabric-gated elastic
+- verdict: m2_pack_fix_applied
+- freeze: NO

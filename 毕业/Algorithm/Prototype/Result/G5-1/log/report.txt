@@ -1,0 +1,27 @@
+Phase-2 G5-1 â€?RegionTet::inside()
+Tet: (0,0,0)(1,0,0)(0,1,0)(0,0,1)
+Tolerance: same as point_in_tet (closed set)
+No Solver / Host / Packing / Particles.
+
+Checks:
+  centroid           (0.2500,0.2500,0.2500) expect=IN got=IN  PASS
+  near_vertex1       (0.0500,0.0500,0.0500) expect=IN got=IN  PASS
+  outside_x          (2.0000,0.0000,0.0000) expect=OUT got=OUT  PASS
+  outside_neg        (-0.1000,0.1000,0.1000) expect=OUT got=OUT  PASS
+  outside_sum        (0.5000,0.5000,0.5000) expect=OUT got=OUT  PASS
+  vertex_1           (0.0000,0.0000,0.0000) expect=IN got=IN  PASS
+  vertex_2           (1.0000,0.0000,0.0000) expect=IN got=IN  PASS
+  vertex_3           (0.0000,1.0000,0.0000) expect=IN got=IN  PASS
+  vertex_4           (0.0000,0.0000,1.0000) expect=IN got=IN  PASS
+  edge_12            (0.5000,0.0000,0.0000) expect=IN got=IN  PASS
+  edge_13            (0.0000,0.5000,0.0000) expect=IN got=IN  PASS
+  edge_14            (0.0000,0.0000,0.5000) expect=IN got=IN  PASS
+  edge_23            (0.5000,0.5000,0.0000) expect=IN got=IN  PASS
+  face_123           (0.3333,0.3333,0.0000) expect=IN got=IN  PASS
+  face_124           (0.3333,0.0000,0.3333) expect=IN got=IN  PASS
+  face_134           (0.0000,0.3333,0.3333) expect=IN got=IN  PASS
+  face_234           (0.3333,0.3333,0.3333) expect=IN got=IN  PASS
+
+SUMMARY: pass=17 fail=0 -> PASS
+API: region_tet_inside fits PackingRegionFn.
+Next: G5-2 Inactive Tet Region

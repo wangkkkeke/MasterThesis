@@ -1,0 +1,66 @@
+Engineering Benchmark B4 - Brazilian Disc (Symbiotic)
+
+Scope: E1/E2/E3 + runtime stability for the nominal parameter
+set. E4 (Engineering Robustness sweep) is DEFERRED to a
+follow-up sweep driver (see Next).
+
+Geometry: disc Rd=0.0500 D=0.1000 t=0.0050; FEM lobes x in
+  [-0.0400,-0.0100] U [0.0100,0.0400], y in [-0.0250,0.0250]; DEM elsewhere
+  (central band + curved rim, incl. top/bottom loading caps).
+  spacing=0.0050 R=0.0025 kn=3.000e+08 Ft=6.000e+03 (uniform, no weak band)
+
+spheres=293 proxy=154 free=139 bonds=548 PF(interface)=60 FF(contact)=216
+loading caps: bottom(FIXED)=18 top(PRESCRIBED)=18
+
+--- C0 Initial Topology ---
+orphan_free (FREE sphere, zero ACTIVE bonds of any kind) = 0/139 (expect 0)
+free_with_bond = 139/139
+Note: PROXY-PROXY bonds are permanently BOND_INACTIVE by design
+(bond_create.c) -- two Proxy spheres in the same FEM lobe get their
+mutual stiffness from the FEM continuum, not a redundant contact
+bond, so Proxy connectivity is NOT bond-based and is not checked here.
+FREE-FF sub-network (reference only; small islands attached solely via
+a PF/interface bond to a FEM lobe are mechanically valid, NOT a defect):
+  cluster_count=3 largest=125/139
+RESULT: PASS
+
+--- E1 Crack Initiation ---
+first_break_id=-1 position=(0.0000e+00,0.0000e+00) |x|=-1.0000e+00 (tol band_half=7.5000e-03)
+RESULT: FAIL
+
+--- E2 Crack Propagation / Topology Evolution ---
+final_broken(FF)=0 sum(new_breaks)=0 (must match)
+initial: largest=125 cluster_count=3 (FREE-FF sub-network)
+final  : largest=89 cluster_count=3
+RESULT: PASS
+
+--- E2 Crack Geometry (VTK) ---
+Result/B4/vtk/b4_STEP_bonds.vtk (BondState ACTIVE/BROKEN colored)
+
+--- E3 Structural Response ---
+Peak Load (bottom cap reaction |Fy|) = 8.968013e+03 N at uy_top=-4.4840e-05
+Derived tensile strength sigma_t = 2P/(pi*D*t) = 1.141843e+07 Pa
+(Reference only: no B0/B1-Ref three-model comparison run yet,
+see Next.)
+
+--- Never Heal (network-wide, P4.2 C5 convention) ---
+heal_events=0 (expect 0)
+RESULT: PASS
+
+Runtime: NaN/Inf=none
+
+Checks:
+  C0 Initial Topology        PASS
+  E1 Crack Initiation         FAIL
+  E2 Monotonic/Topology       PASS
+  E2 Crack Geometry (VTK)     n/a (standard output, see above)
+  E3 Structural Response      n/a (reference only, see above)
+  Never Heal                  PASS
+  Runtime stability           PASS
+RESULT: FAIL
+
+Data: Result/B4/curve/{force_displacement,crack_history}.csv
+Next: (1) B0 Pure DEM Reference + B1-Ref Pure FEM Reference runs
+for the E3 three-model comparison (Acceptance B, <=20%). (2) E4
+Engineering Robustness sweep (mesh/particle/gap_tol/dt/loading
+rate), reusing the F2.5 sweep methodology.

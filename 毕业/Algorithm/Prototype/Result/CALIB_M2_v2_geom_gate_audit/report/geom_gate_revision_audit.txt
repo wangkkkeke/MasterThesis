@@ -1,0 +1,158 @@
+M2 v2 Geometry Gate Revision Audit (READ-ONLY)
+BUILD_STAMP=v2_geom_gate_audit_20260826
+NO code change / NO E-nu rescan / NO kn/ks/Ft touch
+fabric gate: KEEP STRICT (arr23 no exception)
+
+========================================================================
+0. SCOPE
+========================================================================
+Discuss HOW gates are defined. Inputs: particle scale, double ULP,
+existing contact/bond tolerances, residual traces (arr22).
+Do NOT back-solve epsilon so that arr22 passes.
+
+========================================================================
+1. GATE SPLIT (recommended architecture)
+========================================================================
+A. MATERIAL COMPOSITION (hard, already PASS on v2)
+   - N fixed
+   - {Ri} multiset fixed (composition_seed)
+
+B. GEOMETRY STATISTICS (hard, seed-cohort)
+   - phi_int (span / band)
+   - Z_int
+   - Nb
+   - fabric   *** KEEP STRICT; arr23 fails fabric_span; do not waive ***
+
+C. GEOMETRIC NUMERICAL CLEANLINESS (OVclean exit contract)
+   - physical-agnostic residual bound after unstack
+   - separate from B; not a "material" verdict
+
+Current v2 conflates B+C into one GEOM_REPRO_V2 with OV_HARD_TOL=1e-11
+absolute max-overlap and implicit n_ov via the same cut.
+
+========================================================================
+2. SCALE TABLE (design constants, not arr22-fitted)
+========================================================================
+R_MIN=1.6e-3 m   R_MAX=2.4e-3 m   R_mean~2.0e-3 m
+GAP_TOL (bond abs floor)     = 1.0e-9 m
+GAP_REL (bond)               = 0.01
+  => bond gap abs for min pair ~ max(1e-9, 0.01*2*R_MIN) = 3.2e-5 m
+EPS_AX (EA probe strain)     = 1.0e-6
+EPS_A_MAX (elastic window)   = 5.0e-4
+OV_HARD_TOL (current exit)   = 1.0e-11 m
+  OV_HARD / R_MIN            = 6.25e-9
+  OV_HARD / GAP_TOL          = 0.01   (100x tighter than contact abs floor)
+
+double ULP @ box~0.1 m       ~ 2e-17 m
+double ULP @ R_MIN           ~ 4e-19 m
+  => 1e-11 is NOT IEEE machine-eps; it is an algorithmic exit cut.
+  geom_unstack stall=40 further defines an *effective* floor near ~1e-10
+  for some arrangements (see arr22 trace: MD lowers, geom stalls ~43 sweeps).
+
+========================================================================
+3. arr22 SCALE CHECK (consistency only; not used to set epsilon)
+========================================================================
+post_pack:  ov_h=1.546e-6   ov_h/R_MIN ~ 9.7e-4   (pack residual)
+extra end:  ov_h=8.643e-11  ov_h/R_MIN ~ 5.4e-8
+            ov_h / GAP_TOL  ~ 0.086
+n_ov~271 when counted with cut=1e-11: many pairs sit *just above*
+an ultra-strict cut; n_ov alone does not prove macroscopic penetration.
+
+Interpretation:
+  residual ~ O(1e-8) of R_MIN and < GAP_TOL => numerical cleanliness
+  regime, not unresolved hard geometry at particle scale.
+
+========================================================================
+4. OVclean EXIT CONTRACT (draft, auditable)
+========================================================================
+Definitions:
+  ov_h     = max hard overlap length among pairs (existing metric)
+  R_ref    = R_MIN (conservative; or frozen min radius in composition)
+  n_ov(eps)= count of pairs with overlap > eps
+
+PASS numerical cleanliness (C) iff ALL:
+  (C1) ov_h      <= eps_abs
+  (C2) ov_h/R_ref <= eps_rel
+  (C3) MACRO hard fail NOT triggered (below)
+
+FAIL macroscopic penetration (hard, overrides C1/C2) if ANY:
+  (M1) ov_h / R_ref > eps_macro_rel
+  OR
+  (M2) ov_h > eps_macro_abs
+  (optional log) n_ov(eps_macro) > 0
+
+n_ov policy:
+  - n_ov MUST NOT be a sole FAIL criterion at the numerical cut.
+  - Report n_ov(eps_abs) for audit.
+  - Only with (M1)/(M2) may n_ov at the *macro* cut contribute to FAIL.
+
+========================================================================
+5. EPSILON CANDIDATES (from hierarchy, not from arr22)
+========================================================================
+Hierarchy used:
+  ULP << eps_num_clean << GAP_TOL << bond_rel_gap << R
+  and eps_num_clean << strain*length scales of elastic probes.
+
+Contact-anchored primary (recommended):
+  eps_abs = 1.0e-10 m     (= 0.1 * GAP_TOL)
+  eps_rel = 6.25e-8       (= eps_abs / R_MIN)
+
+Rationale:
+  - still 10x tighter than the absolute bond gap floor (GAP_TOL)
+  - ~1e6x tighter than relative bond gap (~0.01 of diameter scale)
+  - ~1e4x below post-pack residuals (~1e-6 m) => requires real unstack work
+  - far above double ULP; aligned with observed unstack plateau order (~1e-10)
+    without being *chosen* as arr22's measured value
+
+Stricter research option (optional second cut for logging):
+  eps_abs = 5.0e-11 m
+  eps_rel = 3.125e-8
+  (still << GAP_TOL; may keep some arrangements in stall band)
+
+Rejected as primary exit:
+  eps_abs = 1.0e-11  (current): 100x below GAP_TOL; couples exit to
+  geom_unstack stall micro-behavior; over-classifies numerical residue
+  as geom FAIL.
+
+Macroscopic hard gate (recommended):
+  eps_macro_rel = 1.0e-4     (0.01% of R_MIN => ~1.6e-7 m)
+  eps_macro_abs = 1.0e-6 m   (order of post-pack soft residue; clear fail
+                              if still present AFTER ovclean protocol)
+
+========================================================================
+6. THREE QUESTIONS — VERDICT
+========================================================================
+Q1. Is current 1e-11 clearly too strict?
+  YES. Relative to GAP_TOL (100x tighter), particle scale (6e-9 of R_MIN),
+  and the role of OVclean (numerical cleanliness before contact/elastic),
+  1e-11 is an exit-spec choice that over-punishes residual pairs near the
+  unstack stall floor. It is not required by contact physics or double
+  precision.
+
+Q2. Recommended eps_abs / eps_rel candidates?
+  PRIMARY:  eps_abs = 1e-10 m ,  eps_rel = 6.25e-8 (= eps_abs/R_MIN)
+  STRICT+:  eps_abs = 5e-11 m ,  eps_rel = 3.125e-8  (optional log/compare)
+  MACRO:    eps_macro_rel = 1e-4 , eps_macro_abs = 1e-6 m
+
+Q3. Should Geometry Gate be updated?
+  YES — definitionally:
+  - Split A (composition) / B (topo+fabric) / C (OVclean exit contract).
+  - Adopt the OVclean contract above for C; stop using bare 1e-11 as the
+    only cleanliness FAIL.
+  - Keep B fabric gate STRICT; arr23 remains a fabric FAIL (do not waive).
+  - Do NOT change packing/OVclean algorithms in this audit; do NOT rescan
+    E-nu or lock kn/ks until A+B+C are defined and then re-run.
+
+NOTE on arr22 under PRIMARY (informational, not the design driver):
+  ov_h=8.64e-11 <= 1e-10 and ov_h/R_MIN=5.4e-8 <= 6.25e-8 => would PASS C
+  while still failing any macro gate. That is a consistency check that the
+  contact-anchored cut sits above the measured numerical residue, not a
+  reason the cut was chosen.
+
+========================================================================
+7. HOLD
+========================================================================
+GO_lock_kn_ks: NO
+GO_T2_Ft: HOLD
+fabric waiver for arr23: NO
+code change this round: NO

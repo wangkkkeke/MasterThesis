@@ -1,0 +1,3 @@
+C0-L0=PASS C0-L1=FAIL C0_VERIFIED=NO
+tip pure=-1.354571e-02 sym=-6.028192e-01 EB=-5.333333e-01 rel_pure=43.5026
+resid pure=0.0174 sym=0.0027 react_INFO p/s=0.5093/0.9998

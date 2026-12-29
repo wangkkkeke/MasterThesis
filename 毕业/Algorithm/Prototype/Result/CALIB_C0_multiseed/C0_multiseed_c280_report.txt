@@ -1,0 +1,16 @@
+# C0 MC UCS breaking multiseed (ft=24 MPa, c=240 MPa, phi=30)
+
+UCS_TARGET=220 MPa
+ft=24.0 MPa c=280 MPa phi=30 deg
+n_seeds=5 n_ok_valid=5
+
+UCS_mean_MPa=230.05
+UCS_stdev_MPa=34.92
+rel_err_vs_target=4.569%
+verdict=C0_probe_ok
+
+- seed 20260819: UCS=257.8 MPa valid=1 cascade
+- seed 20260820: UCS=228.4 MPa valid=1 cascade
+- seed 20260821: UCS=173.3 MPa valid=1 cascade
+- seed 20260822: UCS=259.6 MPa valid=1 cascade
+- seed 20260823: UCS=231.1 MPa valid=1 post_peak

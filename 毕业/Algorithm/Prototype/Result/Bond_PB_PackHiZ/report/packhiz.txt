@@ -1,0 +1,27 @@
+High-coordination packing vs SC (end-force QS)
+PARALLEL_MIN v0.1; R=0.0025 rcut=0.00505 P=-1
+Prior sparse RSA (N=389 Z~0.52) VOID — no topology conclusion.
+Fair if N~800 and Z>=3.50. SC QS frozen from identical 2x2 run.
+
+=== SC ===
+  method=structured_sc
+  N=800  n_bond=1596  Z_mean=3.9900  Z_min=3  Z_max=4
+  R_mean=2.500000e-03  phi=0.523599  fixed=4 tip=4
+  EI_eff/EI=23.6666  |tip_EB/tip|=23.6666  Fs/Mb=43.4425  (QS frozen)
+  bond direction:
+    axial_x        796  49.87%
+    lateral_y      400  25.06%
+    vertical_z     400  25.06%
+
+=== RAND ===
+  method=sc_jitter  jitter_amp=5.0000e-04  mean|du|=0.0000e+00
+  N=800  n_bond=1596  Z_mean=3.9900  Z_min=3  Z_max=4  fair=1
+  R_mean=2.500000e-03  phi=0.523599  fixed=4 tip=4
+  EI_eff/EI=23.6666  |tip_EB/tip|=23.6666  Fs/Mb=43.4425
+  bond direction:
+    axial_x        796  49.87%
+    lateral_y      400  25.06%
+    vertical_z     400  25.06%
+
+Verdict:
+  Comparable N/Z: stiff factor similar => regular SC lattice is NOT the unique cause of ~24x (or jitter too small to change graph).

@@ -1,0 +1,4 @@
+Phase-4 B1 PASS
+Cantilever symbiotic continuity benchmark.
+Interface jump controlled; tip sign correct.
+Next: B2 Uniaxial Tension

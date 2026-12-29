@@ -1,0 +1,3 @@
+STATUS=PENDING_USER_PARAVIEW_CONFIRM
+vtk=Result/BR2_D3_PACK_GSETTLE_R15/vtk/Particle_step_000000.vtk
+Do NOT install bonds until user confirms geometry.

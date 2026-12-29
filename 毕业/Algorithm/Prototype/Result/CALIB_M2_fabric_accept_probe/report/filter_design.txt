@@ -1,0 +1,71 @@
+M2 Fabric Acceptance Filter — DESIGN (probe round)
+BUILD_STAMP=fabric_accept_design_20260826
+STATUS: design + small probe only; gate NOT frozen; no E-nu / kn lock
+
+------------------------------------------------------------------------
+1. PURPOSE
+------------------------------------------------------------------------
+Generate many random microstructures under fixed composition; accept only
+those whose post_pack CONTACT fabric lies in a (later-frozen) band.
+This is sampling with rejection — NOT editing particle positions.
+
+------------------------------------------------------------------------
+2. INVARIANTS (unchanged)
+------------------------------------------------------------------------
+  - N and {Ri} from composition_seed (lock_composition=1)
+  - packing / jam / OVclean algorithms unchanged
+  - kn/r, Bond law, Ft unchanged
+  - fabric definition unchanged (CONTACT eigenvalue anisotropy)
+
+------------------------------------------------------------------------
+3. FILTER CONTRACT
+------------------------------------------------------------------------
+  fixed N, {Ri}, composition_seed
+       |
+       v
+  draw arrangement_seed  (only free variable)
+       |
+       v
+  run existing packing to jam exit (harden skip as in v2 calib packs)
+       |
+       v
+  measure post_pack: fabric, Nb, Z_int, phi_int
+       |
+       +--> if fabric <= F_gate (provisional): PASS → keep packing
+       |
+       +--> else: FAIL → DISCARD packing entirely; draw new seed; resample++
+
+FORBIDDEN:
+  - moving particles to reduce fabric
+  - reweighting / cherry-picking seeds after seeing elastic E/nu
+  - dropping FAIL rows from the attempt log
+
+------------------------------------------------------------------------
+4. AUDIT LOG (mandatory fields)
+------------------------------------------------------------------------
+  attempt_idx
+  arrangement_seed          (this try)
+  fabric, Nb, Z_int, phi_int
+  draft_pass_F015           (1 if fabric<=0.015; provisional only)
+  chain_id                  (resampling chain index)
+  resample_count_in_chain   (0 = first draw of chain)
+  accepted_seed             (filled when chain accepts; else empty/-1)
+  status                    (PASS|FAIL|PACK_FAIL)
+
+Every attempted seed is retained in attempts.csv — distribution uses ALL.
+
+------------------------------------------------------------------------
+5. PROBE SCOPE (this round)
+------------------------------------------------------------------------
+  - N_TRY consecutive arrangement seeds (no elastic, no Ft)
+  - Provisional draft cut 0.015 used ONLY as a column / rate estimate
+  - Report fabric histogram + acceptance rates at candidate cuts
+  - Do NOT freeze F_gate from this probe alone if N_TRY is small
+
+------------------------------------------------------------------------
+6. HOLD
+------------------------------------------------------------------------
+  GO_lock_kn_ks: NO
+  Formal E-nu: HOLD
+  T2/Ft: HOLD
+  Fabric gate freeze: NO (await distribution)

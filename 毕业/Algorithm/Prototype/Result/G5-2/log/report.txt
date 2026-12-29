@@ -1,0 +1,14 @@
+Phase-2 G5-2 â€?Inactive Tet Region (filter only)
+Mesh: 4 tets; DEM on ids {1,2}; FEM on {0,3}
+No Host / Packing / Solver / Particles.
+
+Collected n_inactive=2 (expect 2)
+Ids: 1 2
+
+Checks:
+  Count == 2                         PASS
+  Ids == {1,2}                        PASS
+  No FEM in list                      PASS
+  Composite inside (DEM IN / FEM OUT) PASS
+RESULT: PASS
+Next: G5-3 Host Search

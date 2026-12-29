@@ -1,0 +1,28 @@
+BPM_PACKED Stage C — pure DEM end-force cantilever QS
+Mode: short  ramp=sin²(0→P)  QS gates: KE/SE≤1.000e-02 resid≤5.000e-02
+Frozen: Stage A packing+CONTACT+PARALLEL_MIN v0.1
+Frozen B.1 scales: s_n=2.84 s_s=1.21 s_b=0.50
+L=1 W=H=0.01 E=6.000e+10 nu=0.20 P=-1
+No err_EB hard gate; no retune; no T10/V2/BR2
+QS_MASS_FAC=1.000e+04 (inertial scale only)
+
+N=23314 n_bond=42507 R=0.0008 fixed=63 tip=66
+
+=== Results (report only; judge after) ===
+  QS: FAIL
+  static_resid=1.0000e+00  ke/se=4.0686e-03
+  Rz=1.521170e-12  react_err=|Rz+P|/|P|=1.0000e+00
+  Fcut_tip=8.086378e-01  Fcut_root=-1.520516e-12
+  tip=-4.443046e-07
+  tip_EB=-6.666667e-03
+  err_EB=0.999933
+  |tip_EB/tip|=15004.720239
+  EI_eff/EI=15004.720239
+  sum|Fs|/sum|Mb|=2483.716165
+  sum|Fs|=7.262088e+01  sum|Mb|=2.923880e-02
+  trace: Result/Bond_PB_BPM_Packed/curve/stageC_qs_trace.csv
+  Fcut:  Result/Bond_PB_BPM_Packed/curve/stageC_fcut_short.csv
+  x-w:   Result/Bond_PB_BPM_Packed/curve/xw_stageC.csv
+
+Hard gate this round: QS (KE/SE + static_resid).
+Stage C overall (QS): FAIL

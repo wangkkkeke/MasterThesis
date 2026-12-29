@@ -1,0 +1,33 @@
+identity,exploratory, not MultiFracS calibrated
+stage,B6E_E2_sym_roll
+morphology,strip_2p5D_on_3D_mesh (not full 3D pocket)
+dem_only_cutter_gate,1
+packing,box_random_dense_mono
+R_d,1.000000e-02
+R_p,1.250000e-03
+Rd_over_Rp,8.000000e+00
+phi_solid,4.999134e-01
+n_spheres,1314
+n_free,1206
+n_proxy,108
+n_orphan,0
+mesh_nodes,297
+mesh_tets,800
+mesh_NZ,2
+bond_num,3535
+broken0,0
+broken_end,861
+F_peak,3.079402e+03
+first_break_step,8
+n_roll_contact_steps,19923
+gate_mesh,1
+gate_pack,1
+gate_mask,1
+gate_proxy,1
+gate_bond,1
+gate_engage,1
+gate_break,1
+gate_roll_cut,1
+gate_slip,1
+gate_nan,1
+verdict,exploratory_ok

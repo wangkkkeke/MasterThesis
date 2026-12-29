@@ -1,0 +1,24 @@
+BR2-A.1 Interface Force Audit (OBSERVE ONLY)
+
+Config: BR1.3 SYNC, no solver changes
+N_PF_MIN=4  ETA_SMALL=0.05  PF_BAL_PASS=1.0e-08
+
+Q1 PF network exists?     YES  (N_PF=38 at platform)
+Q2 PF mechanics balance? PASS  (error=0.000000e+00)
+Q3 PF macro transfer?    eta=0.074943  (|F_free_PF|/|F_wall|)
+Q4 Failure class:        Case D
+
+Platform-end snapshot:
+  N_PF=38 N_FF=176 N_PP=0
+  F_proxy=3.723617e+03 F_free=3.723617e+03 F_map=3.203019e+04 wall=4.968575e+04
+  gap min/mean/max = -6.8041e-06 / 1.2818e-06 / 8.3384e-06
+  gap_lt_tol=11 gap_lt_11R=38
+  platform steps logged: 200000
+
+Case guide:
+  A = N_PF too small (topology)
+  B = topology OK, balance OK, eta small (layout/stiffness)
+  C = PF balance FAIL (bond force path)
+  D = topology+transfer OK -> eligible for BR2-B
+
+Spatial: Result/BR2_A1/geometry/pf_spatial_step*.csv

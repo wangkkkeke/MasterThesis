@@ -1,0 +1,47 @@
+Level 2 Verification Report (locked)
+====================================
+Date: 2026-07-14
+Status: PASS — CONSTRAINED field consistency closed.
+Next: Level 3 Particle force mapping (not Bond / not fracture).
+
+Purpose
+-------
+Prove multi Tet <-> multi Particle dual representation:
+every CONSTRAINED particle tracks the FEM displacement field.
+Particles present do NOT require Bond and do NOT inject forces into FEM.
+
+Model
+-----
+- Beam mesh: 4x2x2 hex -> 80 tets, 80 particles (1:1)
+- All MOTION_PROXY (CONSTRAINED)
+- bond_num = 0
+- No force_mapping_proxy_to_tet in the time loop
+- Loop: clear -> tip load -> fem_step -> proxy_update -> error check
+
+Physics criteria
+----------------
+1. Geometric: particle stays with / inside host tet
+2. Field: u_p == FEM interpolation at material point (fixed N_i)
+3. Dual rep does not break pure FEM evolution (observer particles)
+
+Numerical metric
+----------------
+e_i = |x_p - x_interp|
+PASS if emax <= 1e-12 and n_outside == 0 over the run
+
+Measured
+--------
+emax_run = 0
+RESULT: PASS
+
+Artifacts
+---------
+Result/L2/curve/field_error.csv
+Result/L2/vtk/step_*_{mesh,spheres}.vtk
+Result/L2/log/report.txt
+
+Viz check
+---------
+ParaView: mesh wireframe + spheres Glyph(radius).
+Spheres should sit on tet centroids and move with the mesh; no drift/lag.
+sphere force_x channel stores mapping error (expect ~0).

@@ -38,6 +38,14 @@ void plate_motion_init_sin(PlateMotionLaw *law, double u_max, double t_ramp)
     law->v = 0.0;
 }
 
+void plate_motion_init_parab_vel(PlateMotionLaw *law, double v_max, double t_ramp)
+{
+    law->mode = PLATE_MOTION_PARAB_VEL;
+    law->u_max = 0.0;
+    law->t_ramp = t_ramp;
+    law->v = v_max;
+}
+
 double plate_motion_u(const PlateMotionLaw *law, double t)
 {
     double xi, T;
@@ -47,6 +55,12 @@ double plate_motion_u(const PlateMotionLaw *law, double t)
     switch (law->mode) {
     case PLATE_MOTION_VELOCITY:
         return law->v * t;
+
+    case PLATE_MOTION_PARAB_VEL:
+        T = law->t_ramp;
+        if (T <= 0.0) return law->v * t;
+        if (t < T) return 0.5 * law->v * t * t / T;
+        return law->v * (t - 0.5 * T);
 
     case PLATE_MOTION_SMOOTH:
         T = law->t_ramp;

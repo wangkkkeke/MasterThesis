@@ -1,0 +1,8 @@
+PARALLEL_MIN v0.1
+PARALLEL_MIN v0.1 project calibration (not unique Potyondy/PFC): pb_kn=E/L0, pb_ks=pb_kn/(2(1+nu)), Rb=min(Ri,Rj), beta=1; pb_* are stress/displacement, forces use pb_kn*A etc.
+law: Fn=pb_kn*A*un; Fs=-pb_ks*A*us(us incl omega x r)
+     Mb=-pb_kn*I*thb; Mt=-pb_ks*J*tht
+fail: sigma=Fn/A+beta*|Mb|*Rb/I; tau=|Fs|/A+beta*|Mt|*Rb/J
+      Fn>0 && sigma>sig_c -> tensile; tau>tau_c -> shear
+beta=1 default
+verify_fail_count=0

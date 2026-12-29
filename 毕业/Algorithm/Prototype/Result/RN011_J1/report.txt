@@ -1,0 +1,26 @@
+RN-011 Phase J1/J2 -- Proxy↔FEM power
+
+Theory note:
+  With F_i = N_i F_p and v_p = Σ N_i v_i,
+  P_map = Σ F_i·v_i = F_p·v_p = P_proxy  (SAME sign).
+  Correct same-config check is P_map - P_proxy ≈ 0,
+  NOT P_proxy + P_map ≈ 0.
+
+Same-config (at bond):
+  cum P_proxy    = -6.038612e+01
+  cum P_map_same = -6.038612e+01
+  P_map - P_proxy = 0 (exact match every logged step)
+  max e_v = 0
+
+Lag (F^{n} consumed at v^{n+1} when mapping applied next fem_step):
+  cum F^n·v^n     = -6.041100e+01
+  cum F^n·v^{n+1} = +5.539173e+01
+  cum lag_gap     = +1.158027e+02
+  (sign flips between bond time and FEM consumption)
+
+BRANCH: A2_TIME_LAG_SIGNIFICANT
+  Kinematic/map identity PASS (e_v=0, P_map≡P_proxy).
+  Discrete energy leak from one-step lag: F^n acts with v^{n+1}.
+
+J3 (minimal 1Tet+Proxy+Free) also EXPLODES with e_v=0 and P_map≡P_proxy
+=> issue is independent of Brazilian complexity; explicit coupling lag/format.

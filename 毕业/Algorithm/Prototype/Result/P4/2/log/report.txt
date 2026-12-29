@@ -1,0 +1,49 @@
+Prototype V2 - P4.2 Bond Failure Evolution
+
+Scope: Bond Failure Engine on a 9x5x1 lattice (45 spheres, 76 bonds).
+NOT a rock-fracture Benchmark (Brazilian/Mode I/Rock Cutter are later,
+Engineering-level verification that reuses this Engine).
+
+Weak band: 5 bonds Ft=50.0; strong: 71 bonds Ft=1.000e+12; kn=1.000e+06
+BC: left FIXED, right PRESCRIBED_DISPLACEMENT ramp to 6.000e-04 m over 3000 steps
+
+--- C0 Initial Topology ---
+bonds=76 weak=5(expect 5) strong=71 cluster_count=1(expect 1) largest=45(expect 45)
+RESULT: PASS
+
+--- C1 First Break inside weak band ---
+first_break_id=28 is_weak=yes
+RESULT: PASS
+
+--- C2 Monotonic Failure (no duplicate/decreasing break count) ---
+final_broken=5 sum(new_breaks)=5 (must match)
+RESULT: PASS
+
+--- C3 Topology Evolution (largest_cluster non-increasing) ---
+initial: largest=45 cluster_count=1
+final  : largest=25 cluster_count=2 active=71
+RESULT: PASS
+
+--- C4 Crack Geometry (VTK, standard output for P4.2) ---
+Result/P4/2/vtk/crack_STEP_bonds.vtk (BondState: ACTIVE/BROKEN colored)
+
+--- C5 Never Heal (network-wide) ---
+heal_events(BROKEN->ACTIVE transitions)=0 (expect 0)
+RESULT: PASS
+
+released_energy_total=6.275061e-03 J
+Runtime: NaN/Inf=none
+
+Checks:
+  C0 Initial Topology       PASS
+  C1 First Break (weak band) PASS
+  C2 Monotonic Failure       PASS
+  C3 Topology Evolution      PASS
+  C4 Crack Geometry (VTK)    n/a (standard output, see above)
+  C5 Never Heal (network)    PASS
+  Runtime stability          PASS
+RESULT: PASS
+
+Data: Result/P4/2/curve/crack_history.csv
+Next: P4.2 completes Prototype V2's own verification chain;
+subsequent work moves to Engineering Benchmarks (Brazilian/Mode I/Rock Cutter).

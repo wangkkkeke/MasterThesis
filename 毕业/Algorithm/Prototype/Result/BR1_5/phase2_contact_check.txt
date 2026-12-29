@@ -1,0 +1,23 @@
+BR1.5 Phase 2 — Transmission Chain (ADR014 freeze)
+Mesh: gmsh/brazilian/disk_br15.msh
+
+=== Geometry Probe (auxiliary, not coupling proof) ===
+  TopPlate    Contact->FEM=258 Contact->DEM=15 ratio=0.0549
+  BottomPlate Contact->FEM=258 Contact->DEM=15 ratio=0.0549
+  Dynamic peak T FEM/DEM=178/1  B FEM/DEM=178/1
+  geom_warn=0
+
+=== Transmission Chain (formal) ===
+  Item                  Quantity           Requirement
+  Plate reaction        Fp=5.406971e+08      stable/nonzero
+  Contact force         Fc=5.406971e+08      Fc~Fp
+  PF force              Fpf=1.268128e+01     >1.0e-03 (peak=1.268128e+01)
+  DEM internal (FF)     Fdem=1.090523e+04    non-zero if DEM loaded (peak=1.105086e+04)
+  FEM map (|proxy fy|)  Ffem=1.664246e-05
+  residual balance      R=0.0001           <5% (min=0.0001, ok=29999/29999)
+  DEM u span / vmax     3.626289e-05 / 9.596623e-02
+
+Formal flags: fail_pf=0 fail_balance=0 fail_drift=0 fail_dem_int=0 fail_nan=0
+VTK frames=41  CSV: curve/phase2_force_chain.csv
+VERDICT: PASS
+Next: Phase 3 BR1 convergence under Contact loading.

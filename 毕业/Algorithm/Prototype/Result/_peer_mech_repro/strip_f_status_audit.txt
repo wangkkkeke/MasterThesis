@@ -1,0 +1,16 @@
+### Audit: is Strip_F eliminated?
+Verdict: NOT explicitly eliminated in ADR/stage records.
+Evidence:
+  - ADR025: D3 default = far FEM + local DEM + Proxy + Mapping + IB;
+    Brazilian default mask = strip; target br2_strip = D3 mainline;
+    Result root BR2_Strip* (family includes fracture observation).
+  - ProgressTracker M13: br2_strip = D3 mainline; Stage5–6 strip loading.
+  - VERIF_S5 / ADR027 Compare: still list br2_strip_f / BR2_Strip_F
+    as Proxy reproducible path (product default Proxy).
+  - state_audit: Strip_F PF-first = observation consensus, not 'retired'.
+However (admissibility for CURRENT D3 / Peer scoring):
+  - Calibration_Baseline_Lock_20260826/08: all pre-lock Result/ = archived.
+  - Strip_F uses Ft=50 + SPACING=0.005 → archived diagnostic, not Ft*/0.004.
+  - Strip_F Stage7 = fracture observation COMPLETE, NOT center-nucleation PASS.
+Rule for Peer v2: Strip_F may be cited as (archived) history only;
+  MUST NOT evaluate current frozen D3 or Peer OVERALL.

@@ -1,0 +1,29 @@
+ADR011 Identity Review (architecture, not implementation)
+Question: Does Legacy classify RESULT equal ADR011 criterion?
+Criterion: Continuous Domain Available -> Proxy; else Free.
+Backend (v0.1): Host Tet Search (implementation strategy only).
+Generator baseline: Global (ADR010 PASS). classify: UNCHANGED.
+
+Architecture map:
+  Continuous Domain Available
+           |
+           v
+  Legacy Host Search  (Geometry Query Backend)
+           |
+           v
+  motion_mode (Proxy / Free)
+
+Check1 Proxy continuum support: 226/226  PASS
+  (host in [0,tet_num) AND tet_region==REGION_FEM)
+Check2 Free no continuum:       105/105  PASS
+  (host miss => Input void / no continuum tet; Physical-2 skipped)
+  free_host_miss=105 free_host_hit_dem=0
+Check3 CaseA host>=0 && Free:   0  PASS
+Check4 CaseB host<0 && Proxy:   0  PASS
+
+Counts: Proxy=226 Free=105 Host_hit=226 Host_miss=105
+proxy_host_fem=226
+
+VERDICT: PASS (Implementation conforms to Architecture)
+Modify classify?: No
+Deferred: L-001, ADR012, BR*

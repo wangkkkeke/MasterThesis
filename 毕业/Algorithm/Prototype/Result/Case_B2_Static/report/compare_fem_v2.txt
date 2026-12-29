@@ -1,0 +1,25 @@
+Case B2 vs F1_T10_V2 / gapped pure FEM (existing results)
+Reference: Result/F1_T10_V2/report/report.txt + compare.csv
+
+=== Tip (x=1) ===
+tip_B2      = -9.638302e-04
+tip_FEM_gap = -6.367767e-03  (same layout, pure FEM, no DEM)
+tip_V2      = -9.750511e-04  (V2 symbiotic)
+tip_EB      = -6.666667e-03
+
+|tip_B2|/|tip_FEM| = 0.1514  (~15%% of gapped pure FEM)
+|tip_B2|/|tip_V2|  = 0.9885  (B2 ~ V2)
+|tip_FEM|/|tip_EB| = 0.9552  (FEM credible vs EB)
+
+err |B2-FEM|/|FEM| = 0.8486
+err |B2-V2|/|V2|   = 0.0115
+err |B2-EB|/|EB|   = 0.8554
+
+=== w(x) stations (see curve/compare_fem_v2.csv) ===
+Pattern: B2 uz ~0 on left/mid FEM; only x>=0.95 moves.
+V2/FEM: smooth cantilever curve along full span.
+
+=== Readout ===
+1. Pure FEM (gapped) is the credible elastic reference (~4.5%% off EB).
+2. B2 and V2 both ~85% stiffer vs FEM/EB at tip (same order).
+3. B2 w(x) not beam-like: force path open at tip, weak left-span bending.

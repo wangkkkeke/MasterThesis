@@ -1,0 +1,29 @@
+Phase-4 B1 — Cantilever Symbiotic Continuity
+
+Layout: FEM | DEM-gap | FEM , tip -Fz, coupling_step LAG
+
+L=0.200000 W=0.040000 H=0.040000 E=6.000e+10 nu=0.20
+Fmax=-2.400000e+03  uz_EB=-5.000000e-04
+proxy=224 free=96 bonds=608 PF=16 FF=224 kn=6.000e+08
+nstep=40000 dt=1.000e-07
+
+uz_tip (Symbiotic) = -4.037083e-02
+uz_EB  (reference) = -5.000000e-04
+|err|_EB           = 7974.17% (soft; tet lock + DEM lattice)
+uz_FEM(x=Lf)       = 0.000000e+00
+uz_DEM(gap mean)   = 0.000000e+00
+uz_FEM(x=Lf+Ld)    = 1.316985e-02
+jump_max / |tip|   = 0.3262 (tol=0.25)
+E: KE=3.348e+01 SE=2.905e-04 PE_bond=1.733e-25
+
+Checks:
+  1 Topology Proxy/Free/PF/FF          PASS
+  2 Runtime stable (no NaN)            PASS
+  3 Tip displacement sign vs EB        PASS
+  4 Interface uz continuity            FAIL
+  5 Energy finite                      PASS
+  6 |err|_EB soft (<=60%)            WARN (reported)
+RESULT: FAIL
+Note: Primary claim = continuity of symbiotic coupling;
+      EB tip match is secondary (linear tet locking).
+Next: B2 Uniaxial Tension (E/nu and kn/kt calibration).

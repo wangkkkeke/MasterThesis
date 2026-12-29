@@ -1,0 +1,41 @@
+=== polar phi & fabric: A=s22 vs B=s19 ===
+phi = angle from vertical (deg); fab = |Fyy-Fxx| local fabric aniso
+hot = polar tensile util>=0.5
+
+## L1 A internal: hot vs ten_nonhot
+  phi: hot n=5 mean=63.68 med=62.42 [45.15,88.98]
+         cold n=4 mean=74.81 med=73.92 [65.29,86.14]  delta(hot-cold)=-11.14
+  fabric_aniso: hot n=6 mean=0.16 med=0.184 [0.006368,0.2407]
+         cold n=4 mean=0.04651 med=0.05201 [0.02653,0.05551]  delta(hot-cold)=0.1135
+  signature: more_vertical=True more_aniso=True
+
+## L2 A polar_ten vs B polar_ten
+  phi: A n=9 mean=68.63 med=68.17 [45.15,88.98]
+         B n=10 mean=57.46 med=48.86 [33.5,87.9]  delta(A-B)=11.17
+  fabric_aniso: A n=10 mean=0.1146 med=0.08268 [0.006368,0.2407]
+         B n=10 mean=0.1712 med=0.1146 [0.02229,0.6536]  delta(A-B)=-0.05658
+  util: A n=10 mean=0.5146 med=0.5567 [0.03696,1]
+         B n=10 mean=0.1515 med=0.1121 [0.02732,0.4926]  delta(A-B)=0.3631
+  A-ten vs B-ten aligns with hot signature (vert+aniso)? False
+  phi_sep=False fab_sep=False
+
+## L3 A polar_all vs B polar_all (background field)
+  phi: A n=82 mean=49.17 med=47.26 [3.422,89.91]
+         B n=94 mean=48.81 med=47.53 [0.519,88.86]  delta(A-B)=0.3674
+  fabric_aniso: A n=83 mean=0.1442 med=0.129 [0.002057,0.5582]
+         B n=94 mean=0.1413 med=0.1153 [0.00076,0.6767]  delta(A-B)=0.002867
+  background field differs? phi=False fab=False
+
+## counts
+  A: N_polar=83 ten=10 hot=6 nonhot=4 comp=73
+  B: N_polar=94 ten=10 hot=0 nonhot=10 comp=84
+
+## verdict
+方向性差异不足以解释 hotspot：A/B 差与 hot 签名未稳定对齐，或差异主要在力状态而非方向场。
+→ 保持现模型，不扩展实验树。
+  - A 内部: vert=True aniso=True
+  - 反证: A 受拉 phi 反而更大(更水平)于 B
+  - 反证: A 受拉 fabric 反而弱于 B
+
+## counterfactual (conditional)
+不适用（不提议反事实）。

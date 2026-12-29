@@ -61,7 +61,11 @@ Coding
         ↓
 ⑥ Mode I
         ↓
-⑦ Rock Cutter
+⑦ Rock Cutter Verification Design  已冻结（`B5_CUTTER_VERIFICATION_DESIGN.md`；双轨）
+        ↓
+⑦b B5-E Exploratory（E0→E3）     **ALLOWED**（`Result/B5E_*`；非正式 PASS）
+        ↓
+⑧ Rock Cutter Formal Driver        **B4 `kn/ks/Ft` 锁定后**（`Result/B5_*`）
 ```
 
 ---
@@ -146,7 +150,7 @@ Design）把它们具体化：
 |------|---------|---------|--------------|-----------|
 | **Brazilian** | 加载直径中心线附近起裂 | 沿加载直径方向劈裂 | 峰值荷载（间接拉伸强度） | mesh/particle/gap_tol/dt 扫描 |
 | **Mode I** | 预制缺口尖端起裂 | 沿预制缺口方向扩展；重点关注 Interface 是否影响扩展路径 | 力-位移/SIF（后置，非本轮重点） | 复用 Brazilian 已验证的扫描方法论 |
-| **Rock Cutter** | 刀具接触区起裂 | 剥落/破碎路径 | 切削力、比能等工程指标 | 复用 Brazilian 已验证的扫描方法论 |
+| **Rock Cutter** | 刀尖下方 DEM mask 内 `first_break` | 破坏区向自由面扩展；同类剥落机制 | `F_peak`、`E_{F-δ}`（刀总反力） | 不进首轮 PASS；后置复用 Brazilian 扫描 |
 
 三个算例分别回答的核心问题不同（与 Prototype V2 "每一层对应一个唯一
 问题"的原则一致）：
@@ -155,16 +159,15 @@ Design）把它们具体化：
 - **Mode I**：共生算法（Interface）是否会影响裂纹传播路径——这是
   Engineering 阶段第一次真正检验"共生"本身对破坏行为的影响，而不只是
   检验 Failure Engine 的正确性。
-- **Rock Cutter**：能否用于真实工程场景（滚刀破岩）——最终工程
-  Demonstration。
+- **Rock Cutter**：ADR025 能否把刀下局部破碎区嵌入 FEM 远场（二维压入最小模型；滚动 / 温度后置）。
 
 ---
 
 ## 4. 下一步
 
-按第 1 节冻结的开发顺序，下一步是 **③ Brazilian Verification Design**：
-把 E1–E4 具体化为 Brazilian 的 Geometry / Material / Boundary / Outputs
-/ Acceptance，先冻结这一页，再进入 ④ Brazilian Driver 编码。
+B5 设计已冻结（双轨）：**Formal Verification = BLOCKED**；**B5-E = ALLOWED**。  
+主线仍是 **B4 材料标定**。正式 `Result/B5_*` 在 B4 `kn/ks/Ft` 锁定前禁止 PASS。  
+探索探针走 `Result/B5E_*`，不得宣称正式验收。
 
 ---
 

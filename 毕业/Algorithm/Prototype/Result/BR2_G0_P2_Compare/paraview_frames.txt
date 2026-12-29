@@ -1,0 +1,21 @@
+P2 stress/P-u closure — ParaView frames
+Color stress_step_*.vtk by sigma_xx (or sigma_yy).
+Glyph particles: Scale Array=radius, Scale Factor=1.
+
+Windows:
+  prebreak = last CenterStress sample with step < first_break
+  elastic  = mid-band row with 0.05*Ppeak <= P <= 0.5*Ppeak
+  (Hondros compare meaningful mainly in elastic window)
+
+alpha=10  BR2_G0_P2_a10/
+  prebreak: BR2_G0_P2_a10/vtk/stress_step_054000.vtk step=54000 P=1.65266600e+03 note=
+  elastic:  BR2_G0_P2_a10/vtk/stress_step_054000.vtk step=54000 P=1.65266600e+03 sxx_fem=3.61249008e+03 sxx_h=2.10423970e+06
+
+alpha=20  BR2_G0_P2_a20/
+  prebreak: BR2_G0_P2_a20/vtk/stress_step_052000.vtk step=52000 P=0.00000000e+00 note=first_break_before_significant_plate_reaction
+  elastic:  BR2_G0_P2_a20/vtk/stress_step_066000.vtk step=66000 P=2.31654848e+04 sxx_fem=-1.64218623e+06 sxx_h=2.94952113e+07
+
+alpha=25  BR2_G0_P2_a25/
+  prebreak: BR2_G0_P2_a25/vtk/stress_step_052000.vtk step=52000 P=0.00000000e+00 note=first_break_before_significant_plate_reaction
+  elastic:  BR2_G0_P2_a25/vtk/stress_step_066000.vtk step=66000 P=2.31654848e+04 sxx_fem=-1.64218623e+06 sxx_h=2.94952113e+07
+

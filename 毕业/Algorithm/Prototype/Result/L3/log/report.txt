@@ -1,0 +1,6 @@
+Level 3 â€?Single CONSTRAINED <-> Single FREE
+Loop: node prescribe -> proxy_update -> bond -> mapping
+FREE held fixed (no dem_step). No packing / one-to-many.
+kn=1.000000e+06 L0=3.50000000e-01 tol_rel=1.0e-10 tol_abs=1.0e-09
+Checks: e_fn_rel<=1.0e-10; |F_p+F_f|<=1.0e-09; |sum F_node - F_p|<=1.0e-09
+RESULT: PASS

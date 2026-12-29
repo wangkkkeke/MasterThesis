@@ -1,0 +1,3 @@
+ADR025-S0 GeometryMask=PASS
+kind=DISK_STRIP band_half=1.250000e-02 iface_half=2.500000e-03 Rd=5.000000e-02
+far_field_no_sphere_enforced=0 (Stage2.5 next)

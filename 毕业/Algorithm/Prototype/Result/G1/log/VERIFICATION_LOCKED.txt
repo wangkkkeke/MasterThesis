@@ -1,0 +1,5 @@
+Prototype Phase-2 G1 PASS
+Structured SC generation verified.
+host_id=HOST_INVALID reserved for Point-in-Tet.
+Solver Core not invoked.
+Next: G2 Automatic Bond Generation

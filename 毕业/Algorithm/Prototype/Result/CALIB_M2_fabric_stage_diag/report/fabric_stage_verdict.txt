@@ -1,0 +1,58 @@
+M2 v2 fabric stage diagnostic
+BUILD_STAMP=fabric_stage_diag_20260826
+lock_composition=1; arr22 skipped; packing algorithm unchanged
+
+NOTE on stages under v2:
+  PLACE = overlap-allowed random positions (NOT classical RSA)
+  START_QUENCH = first MD quench at s_start
+  JAM = growth accepts (alpha orient_aniso logged)
+  RECOVERY = reject -> drift/shake/requench
+  OVCLEAN = positions-only cleanup
+
+=== Q1: where does arr23 fabric outlier form? ===
+ref mean(19/20/21):
+  first_accept orient_aniso = 1.1340
+  last_accept  orient_aniso = 1.0996
+  CONTACT fabric post_ov    = 0.0128
+arr23:
+  first_accept orient_aniso = 1.1385  (d=+0.0045)
+  last_accept  orient_aniso = 1.3189  (d=+0.2193)
+  max_accept   orient_aniso = 1.3764
+  CONTACT fabric post_pack  = 0.0456
+  CONTACT fabric post_ov    = 0.0450  (d vs ref=+0.0323)
+  dF(ov-pack)               = -0.0005
+  dir_y post_ov             = 143 (ref: 116 98 83)
+  n_reject / n_ds_halve     = 224 / 8
+
+STAGE CALL:
+  OVclean does NOT create the fabric outlier (|dF_ov|<0.01).
+  PRIMARY: JAM / RECOVERY amplification
+  first accept near cohort; anisotropy grows during growth/recovery.
+  fabric gap vs ref at exit: +0.0323
+
+=== Q2: why Z/Nb converge but fabric can outlier ===
+Cohort post_ov Nb/Z/F:
+  arr=20260819 Nb=586 Z=4.000 F=0.0073 frac_ortho=0.358 dir_y=116
+  arr=20260820 Nb=570 Z=3.904 F=0.0136 frac_ortho=0.339 dir_y=98
+  arr=20260821 Nb=578 Z=3.932 F=0.0175 frac_ortho=0.330 dir_y=83
+  arr=20260823 Nb=581 Z=3.944 F=0.0450 frac_ortho=0.404 dir_y=143
+MECHANISM:
+  Fixed N+{Ri} + jam to similar phi constrains coordination (Z) and contact count (Nb) into a narrow band.
+  Fabric is a SECOND-MOMENT / orientation statistic: same number of contacts can align differently (e.g. more near-vertical).
+  Arrangement RNG only shuffles positions; overlap-allowed PLACE plus quench/jam can freeze a preferred contact direction without changing degree much.
+
+=== Q3: worth changing arrangement strategy? which layer? ===
+WORTH_MODIFY: YES (arrangement CONTROL), NOT jam core physics, NOT kn/r.
+Given Q1 = early jam amplification (accept#1 already >1.25):
+PRIORITY order:
+  1) Arrangement acceptance filter (post_pack fabric band; resample seed)
+     — preferred first; jam algorithm unchanged; enforces fabric gate.
+  2) PLACE / initial layout under lock_composition
+     — reduce configs that spike aniso on first growth steps.
+  3) Jam recovery/drift/shake ONLY if 1–2 insufficient
+     (arr21 shows long recovery can LOWER aniso; do not open jam first).
+  4) Do NOT: OVclean, void-fill, kn/r, fabric waiver, arr22.
+
+See also: report/fabric_rca_conclusions.txt
+
+HOLD: fabric gate STRICT; kn/ks NO-GO; T2/Ft HOLD; no E-nu.

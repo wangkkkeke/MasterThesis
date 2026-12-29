@@ -1,0 +1,82 @@
+# BR1-Global vs BR1-Strip — 对照结论（一页）
+
+**日期：** 2026-07-23  
+**架构：** Freeze v0.2 + Gate G0 PASS  
+**规则：** 单变量 = Generator only（Strip → Global）  
+**进程：** 已 `taskkill proto_br1.exe`（原进程在满步后收尾卡住）
+
+---
+
+## 结论（先看这句）
+
+**BR1-Global：RESULT FAIL** — 与 **BR1-Strip 基线同一失败模式**。  
+**未发现 Global Generator 引入新的崩溃/能量出生。**  
+力学失败应归因于 **既有 BR1 准静态/墙接触问题**，不是 ADR010 几何迁移。
+
+---
+
+## Geometry Equivalence（记录，非硬失败）
+
+| 项 | Strip | Global |
+|----|-------|--------|
+| spheres | 185 | **311** |
+| proxy / free | 80 / 105 | **206 / 105** |
+| bonds (PP/PF/FF) | 324 (≈110/38/176) | 566 (**352**/38/176) |
+| Free 不变 | 105 | 105 |
+| PF/FF 不变 | 38 / 176 | 38 / 176 |
+
+解读：Global 只增加连续体区 Proxy 与 **Inactive PP**；DEM 空洞 Free 与 PF/FF 拓扑与 Strip 一致。
+
+---
+
+## 力学门禁对照
+
+| Check | Strip | Global |
+|-------|-------|--------|
+| 0 Load path | PASS* | PASS* |
+| 1 Topology | PASS | PASS |
+| 2 No NaN | PASS | PASS |
+| 3 Converged | **FAIL** | **FAIL** |
+| 4 R_bot≠0 | PASS | PASS |
+| 5 Momentum balance | **FAIL** | **FAIL** |
+| 6 Interface jump | **FAIL** | **FAIL** |
+| 7 Energy OK | PASS | PASS |
+| 8 No energy birth | PASS | PASS |
+| **RESULT** | **FAIL** | **FAIL** |
+
+\* 末期报告里 `contacts_dem=0`（与步初 DEM&gt;0 不一致）——属既有记账/末期接触问题，两侧相同。
+
+关键量（两侧报告一致量级）：
+
+- `R_top ≈ 5.0e4`，`R_bot ≈ 1.6e3`，比值 ≫ 0.1  
+- `jump_max/u_span ≈ 2.87` ≫ 0.25  
+- `converged=0`，跑满 `MAX_STEPS=600000`（`react_streak` 因 `R_bot` 慢漂无法满 10）
+
+---
+
+## “卡在 540k” 说明
+
+非死锁：KE 早已很小，但 **reaction 稳定门**不过 → 空跑到 600k；stdout 缓冲造成“停在 540k”错觉。CSV 已写到 600000。
+
+---
+
+## 归因（Freeze v0.2）
+
+| 可能原因 | 判定 |
+|----------|------|
+| Global 破坏球云几何 | **否**（Gate G0 PASS；Free/PF/FF 不变） |
+| Identity/Bond/SYNC 漂移 | **否**（冻结） |
+| BR1 既有准静态/墙平衡问题 | **是**（Strip 基线同 FAIL） |
+
+---
+
+## 下一步建议（不改架构）
+
+1. **不要**进 BR2-Global，直到 BR1 的 Strip/Global 共同失败点有单独诊断计划。  
+2. 诊断方向（仍单变量思维）：墙接触末期 DEM 丢失、`R_top≪R_bot` 不平衡、界面 jump——属 **BR1 力学/接触**，不是 Generator。  
+3. L-001 继续 Deferred。
+
+产物：
+- `Result/BR1_3/log/report.txt`（Strip）
+- `Result/BR1_3_global/log/report.txt`（Global）
+- 本文件：`Result/BR1_3_global/log/COMPARE_Strip_vs_Global.txt`

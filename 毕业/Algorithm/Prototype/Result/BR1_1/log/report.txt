@@ -1,0 +1,8 @@
+BR1.1 - Numerical Stability Audit (diagnostic only)
+
+See Result/BR1_1/curve/audit.csv for the full per-100-step trace.
+Key columns to plot: ke_tot vs w_ext (if ke_tot grows far beyond w_ext,
+energy is being created somewhere other than the prescribed loading --
+points to contact chatter or a mesh/dt issue, not 'just needs damping').
+Also check max_pen_* for chatter (oscillating on/off every ~1 step) and
+max_v for exactly when the blow-up in velocity starts.

@@ -1,0 +1,23 @@
+BR3-B.1 Pure FEM Contact Control
+================================
+
+Causal question: Is P_pure << P_cpl mainly due to penalty wall contact loss?
+
+Reference: P_cpl_ref = 5.280000e+04  (source: BR3-B report / load_mismatch.txt)
+
+Loads:
+  Case A penalty:   P_t0=8.400000e+03  P_plateau=1.411198e+03
+  Case B Dirichlet: P_t0=0.000000e+00  P_plateau=2.092214e+03
+  P_penalty/P_dirichlet = 0.6745
+  P_dirichlet/P_cpl_ref = 0.0396
+
+Classification: Situation B
+  Situation B: P_dirichlet still low vs P_cpl_ref
+  => Not explained by top wall penalty alone; need load-path audit.
+
+Center stress (|x|,|y|<0.1 Rd):
+  penalty:   n=26 mean_sxx=4.649e+05 max_sxx=4.736e+07 mean_s1=1.004e+07 max_s1=4.748e+07
+  dirichlet: n=26 mean_sxx=4.795e+06 max_sxx=1.871e+07 mean_s1=1.175e+07 max_s1=2.650e+07
+
+Outputs: Result/BR3_B1/
+Frozen: kn, packing, SYNC, dt, mesh, wall angle (unchanged).

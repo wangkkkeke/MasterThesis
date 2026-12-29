@@ -1,0 +1,55 @@
+Prototype v1 Physical Acceptance Test
+BR2_F Legacy vs Emit VTK comparison
+Generated: Thu Jul 30 19:32:43 2026
+
+PURPOSE
+  Numerical gate: M4a-M4f PASS (already closed)
+  This test: physical / visual acceptance via VTK
+
+FROZEN BASELINE (do not modify)
+  Result/BR2_F/
+
+Legacy
+  emit = 0
+  out  = Result/BR2_F_Legacy/
+  sim_rc = 0
+  first_break_step = 135015
+  broken_end = 142
+  event_count = 142
+  steps_end = 455000
+
+Emit
+  emit = 1
+  out  = Result/BR2_F_Emit/
+  sim_rc = 0
+  first_break_step = 135015
+  broken_end = 142
+  event_count = 142
+  steps_end = 455000
+
+SHARED (identical both runs)
+  Mesh              = gmsh/brazilian/disk_br15.msh
+  BoundaryCompletion = ON (ENABLE_BOUNDARY_COMPLETION=1)
+  dt                = 1.0e-8
+  MAX_STEPS         = 600000
+  U_MAX             = 5.0e-4
+  FT_BREAK          = 5.0e1 (FF/PF)
+  VTK_EVERY         = 50000
+  SAMPLE_EVERY      = 2000
+  Bond schema       = legacy BondState
+  Result schema     = unchanged (ADR020 v1)
+  Assembly          = unchanged (entity_b deposit)
+  break criterion   = bond_check_break (unchanged)
+
+SOLE VARIABLE
+  Force Emit Path = Legacy bond_compute_force
+                  vs Emit bond_result_emit + assembly
+
+VTK CHECK ORDER (ParaView)
+  1. Crack_step_*.vtk     — path / initiation / bias
+  2. Crack (BrokenBond)   — count + spatial match
+  3. Bond_step_*.vtk      — field coloring
+  4. stress_step_*.vtk    — sigma_xx / sigma_yy hotspots
+  5. Solid / Particle     — displacement continuity
+
+Evidence doc: docs/BR2_F_VTK_Physical_Comparison.md

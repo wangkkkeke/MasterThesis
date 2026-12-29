@@ -1,0 +1,35 @@
+BR2 center-seed A experiment (seed=20260819, BR2_CENTER_SEED=3)
+
+METHOD
+======
+After DEM strip clip: clear load-axis corridor, insert 3-sphere vertical
+chain at (0, +-sep) with sep=2*R_mean (exactly touching).
+
+RESULT vs BASELINE
+==================
+                    baseline          center_seed A
+n_spheres           194               188 (cleared 9, added 3)
+center r<0.05Rd     2                 1 (at geometric center)
+P3                  PASS              PASS
+first step          68                68
+first bond          2                 2
+r/Rd                0.298             0.298  (unchanged)
+x/Rd               -0.163            -0.163  (unchanged)
+on_load_axis        FAIL              FAIL
+pre-break center max_util (r<0.05)  0     0   (still no tensile FF)
+
+INTERPRETATION
+==============
+Forced center particles alone do NOT create a tensile-loaded center FF chain
+under the current T1b45+T2+P7t2+P8 stack. First-break location is identical
+to baseline within numeric noise.
+
+Possible reasons (next to check, not yet done):
+1. Center-chain FF bonds exist but stay unloaded / compressed until ring breaks
+2. Bond orientation / P7 Ft assignment keeps center bonds from being critical
+3. Need longer chain or mesh-guided fill, not just 3 particles
+
+STATUS
+======
+Plan A soft-seed: IMPLEMENTED, VERIFIED INSERT, MECHANISM NOT FIXED.
+Still: P3 CORE-PASS / BRAZILIAN-STRICT-FAIL, centrifugal first-break remains.

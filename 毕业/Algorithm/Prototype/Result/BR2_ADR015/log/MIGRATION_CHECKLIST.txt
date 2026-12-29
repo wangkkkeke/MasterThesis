@@ -1,0 +1,13 @@
+BR2 ADR015 Migration Checklist
+Goal: verify ADR015 can directly support BR2
+
+| Check | Required | Result |
+|-------|----------|--------|
+| Uses ADR015 default entry (plate_contact) | Yes | Yes |
+| Uses Rigid Plate Contact | Yes | Yes |
+| Wall not in default path | Yes | Yes |
+| Generator unmodified | Yes | Yes |
+| Solver unmodified | Yes | Yes |
+| ContactManager/contact_plate unmodified | Yes | Yes |
+
+All Yes => BR2 is validating ADR015 (not rebuilding loading).

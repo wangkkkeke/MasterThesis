@@ -1,0 +1,42 @@
+Packing/topology vs end-force cantilever QS
+PARALLEL_MIN v0.1 unchanged; R=0.0025 rcut=0.00505 P=-1
+Same bond policy DISTANCE, root pin, tip split, QS tolerances
+
+=== SC ===
+  N_sphere=800  n_bond=1596  Z_mean=3.9900  Z_min=3  Z_max=4
+  R_min=2.500000e-03  R_max=2.500000e-03  R_mean=2.500000e-03  R_std=5.437044e-10
+  phi_solid=0.523599  fixed_n=4  tip_n=4
+  tip=-2.816915e-04  |tip_EB/tip|=23.6666  EI_eff/EI=23.6666
+  sum|Fs|/sum|Mb|=43.4425
+  bond direction (count / frac):
+    axial_x        796  49.87%
+    lateral_y      400  25.06%
+    vertical_z     400  25.06%
+
+=== RSA ===
+  N_sphere=389  n_bond=102  Z_mean=0.5244  Z_min=0  Z_max=4
+  R_min=2.500000e-03  R_max=2.500000e-03  R_mean=2.500000e-03  R_std=3.738455e-10
+  phi_solid=0.254600  fixed_n=3  tip_n=3
+  RSA target=800 seed=20260714 (actual N=389)
+  tip=-7.354244e-03  |tip_EB/tip|=0.9065  EI_eff/EI=0.9065
+  sum|Fs|/sum|Mb|=277.4548
+  bond direction (count / frac):
+    axial_x          5  4.90%
+    lateral_y       10  9.80%
+    vertical_z       4  3.92%
+    diag_x          21  20.59%
+    diag_y          30  29.41%
+    diag_z          32  31.37%
+
+2x2 SC baseline reference: |tip_EB/tip|=23.6666
+
+Comparison SC vs RSA:
+  N: 800 vs 389
+  n_bond: 1596 vs 102
+  Z_mean: 3.990 vs 0.524
+  |tip_EB/tip|: 23.67 vs 0.91
+  EI_eff/EI: 23.67 vs 0.91
+  Fs/Mb: 43.4 vs 277.5
+
+Verdict (SC lattice topology vs RSA):
+  RSA much softer => SC regular lattice likely contributes to ~24x stiffening.

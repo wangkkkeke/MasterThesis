@@ -1,0 +1,14 @@
+RN-011 Phase J3 -- Minimal Proxy-FEM coupling
+
+1 Tet, 1 Proxy, 1 Free, 1 Bond, no Wall
+Free initial vx=-5 m/s, kn=3.000e+08, dt=1.000e-08
+
+e0=3.125e-03  max_e=5.460e+07  (explodes)
+max e_v=0
+P_proxy ≡ P_map_same every step (kinematic/map identity OK)
+
+VERDICT: EXPLODE_WITH_IDENTITY_OK
+  Mapping format / same-config power is consistent.
+  Explosion persists in minimal model => explicit Proxy–FEM
+  time lag / coupling discrete scheme (same as J1 branch A2),
+  not multi-Proxy Brazilian packing.

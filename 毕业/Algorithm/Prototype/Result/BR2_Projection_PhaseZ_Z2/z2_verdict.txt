@@ -1,0 +1,12 @@
+Z0 n=36 c01_net=-9.7514e+01 comp/ten=17/17 in/out=17/17
+Z1 n=70 c01_net=-2.1446e+02 comp/ten=50/18 in/out=50/18
+delta_net(Z1-Z0)=-1.1694e+02
+Z1 sum_fout_comp=-2.9644e+02 sum_fout_ten=8.1985e+01
+Z1 by_cls={'oblique': 70} by_cls_mode={'oblique|zero': 2, 'oblique|compression': 50, 'oblique|tension': 18}
+Z1 top-5 inward contributors:
+  bond=322 oblique/compression fout=-9.5998e+01 frad=-1.1203e+02 ftan=7.6665e+01 eng=-6.4676e-05 ang=45.0
+  bond=51 oblique/compression fout=-9.5945e+01 frad=-1.1197e+02 ftan=-7.6623e+01 eng=-6.4640e-05 ang=45.0
+  bond=319 oblique/compression fout=-2.3120e+01 frad=-2.7450e+01 ftan=1.7762e+01 eng=-1.5565e-05 ang=45.0
+  bond=49 oblique/compression fout=-2.3053e+01 frad=-2.7370e+01 ftan=-1.7711e+01 eng=-1.5519e-05 ang=45.0
+  bond=276 oblique/compression fout=-1.8998e+01 frad=-2.2556e+01 ftan=-1.4596e+01 eng=-1.2841e-05 ang=45.0
+MECH: compression bonds dominate inward fout on hop1 (oblique geometry maps compressive axial force to inward).

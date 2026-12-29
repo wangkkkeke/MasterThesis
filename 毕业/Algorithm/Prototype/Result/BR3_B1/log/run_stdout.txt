@@ -1,0 +1,51 @@
+[BR3-B1] Pure FEM Contact Control
+[BR3-B1] Case A: Penalty baseline (top+bottom walls)
+[Driver] prototype_initialize
+[Driver] proto_alloc_arrays: node=16384 tet=32768 sphere=0 bond=0
+[Driver] prototype_initialize ok
+[MeshImport] 'gmsh/brazilian/disk_br1.msh': nodes=1008 tets(FEM kept)=2952 tets(non-FEM skipped)=0 elements(non-tet skipped)=0
+[BR3-B1][A] wall seat FEM: top=6.939e-18 bottom=-6.939e-18
+[BR3-B1][A] contacts after seat: top=28 bot=28 max_pen=1.000e-06
+[FEM] setup: nodes=1008 tets=2952 E=6.000e+10 nu=0.200 rho=2000.000
+[BR3-B1][A] step=0 t=0.000e+00 P=8.400e+03 contacts=28
+[BR3-B1][A] step=50000 t=5.000e-04 P=0.000e+00 contacts=0
+[BR3-B1][A] step=100000 t=1.000e-03 P=1.813e+02 contacts=6
+[BR3-B1][A] step=150000 t=1.500e-03 P=2.090e+03 contacts=21
+[BR3-B1][A] step=200000 t=2.000e-03 P=3.591e+03 contacts=24
+[BR3-B1][A] step=250000 t=2.500e-03 P=3.717e+03 contacts=24
+[BR3-B1][A] step=300000 t=3.000e-03 P=1.618e+03 contacts=12
+[BR3-B1][A] step=350000 t=3.500e-03 P=8.571e+02 contacts=6
+[BR3-B1][A] step=400000 t=4.000e-03 P=2.069e+03 contacts=10
+[BR3-B1][A] step=450000 t=4.500e-03 P=6.008e+02 contacts=4
+[BR3-B1][A] step=500000 t=5.000e-03 P=1.483e+03 contacts=6
+[BR3-B1][A] step=550000 t=5.500e-03 P=1.318e+03 contacts=4
+[BR3-B1][A] step=600000 t=6.000e-03 P=1.411e+03 contacts=7
+[BR3-B1] Case A done: P_t0=8.400000e+03 P_plat=1.411198e+03 n_center=26
+[Driver] prototype_finalize
+[Driver] prototype_finalize ok
+[BR3-B1] Case B: Dirichlet top + bottom penalty wall
+[Driver] prototype_initialize
+[Driver] proto_alloc_arrays: node=16384 tet=32768 sphere=0 bond=0
+[Driver] prototype_initialize ok
+[MeshImport] 'gmsh/brazilian/disk_br1.msh': nodes=1008 tets(FEM kept)=2952 tets(non-FEM skipped)=0 elements(non-tet skipped)=0
+[BR3-B1][B] top patch nodes=56
+[BR3-B1][B] wall seat FEM: bottom=-6.939e-18 (top=Dirichlet)
+[BR3-B1][B] contacts after seat: bot=28 max_pen=1.000e-06
+[FEM] setup: nodes=1008 tets=2952 E=6.000e+10 nu=0.200 rho=2000.000
+[BR3-B1][B] step=0 t=0.000e+00 uy=-0.000e+00 P=0.000e+00
+[BR3-B1][B] step=50000 t=5.000e-04 uy=-1.250e-06 P=4.518e+02
+[BR3-B1][B] step=100000 t=1.000e-03 uy=-2.500e-06 P=4.469e+02
+[BR3-B1][B] step=150000 t=1.500e-03 uy=-3.750e-06 P=2.564e+02
+[BR3-B1][B] step=200000 t=2.000e-03 uy=-5.000e-06 P=3.501e+02
+[BR3-B1][B] step=250000 t=2.500e-03 uy=-6.250e-06 P=4.759e+02
+[BR3-B1][B] step=300000 t=3.000e-03 uy=-7.500e-06 P=4.163e+02
+[BR3-B1][B] step=350000 t=3.500e-03 uy=-8.750e-06 P=1.187e+03
+[BR3-B1][B] step=400000 t=4.000e-03 uy=-1.000e-05 P=1.425e+03
+[BR3-B1][B] step=450000 t=4.500e-03 uy=-1.000e-05 P=2.126e+03
+[BR3-B1][B] step=500000 t=5.000e-03 uy=-1.000e-05 P=1.717e+03
+[BR3-B1][B] step=550000 t=5.500e-03 uy=-1.000e-05 P=2.628e+03
+[BR3-B1][B] step=600000 t=6.000e-03 uy=-1.000e-05 P=2.092e+03
+[BR3-B1] Case B done: P_t0=0.000000e+00 P_plat=2.092214e+03 n_center=26
+[Driver] prototype_finalize
+[Driver] prototype_finalize ok
+[BR3-B1] done. P_pen=1.411e+03 P_dir=2.092e+03 P_cpl_ref=5.280e+04 -> Result/BR3_B1/

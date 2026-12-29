@@ -1,0 +1,18 @@
+RN-011 Phase G -- 1 sphere + 1 wall
+kn=3.000000e+08 mass=2.500000e-04 R=2.500000e-03 dt=1.000e-08
+
+== Case G1_drop_floor ==
+  peak_KE=5.000101e-04  peak_U=5.000057e-04  peak_KE/peak_U=1.000e+00
+  cum_W_Fdotv=-8.593709e-06  cum_residual=8.603821e-06
+  contact_steps=287 / 500001
+  VERDICT: energy scale consistent with spring U (no gross creation)
+
+== Case G2_descend_ceiling ==
+  peak_KE=1.125002e-03  peak_U=2.751227e-04  peak_KE/peak_U=4.089e+00
+  cum_W_Fdotv=1.120162e-03  cum_residual=-1.110500e-03
+  contact_steps=287 / 500001
+  VERDICT: energy scale consistent with spring U (no gross creation)
+
+Interpretation:
+  If G1/G2 show peak_KE >> peak_U: Wall Contact + dem_step alone create energy.
+  If both consistent: BR1/D2 creation needs multi-sphere/bond coupling.

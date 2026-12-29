@@ -1,0 +1,5 @@
+Prototype Phase-2 G4-3 PASS
+Generic Region API verified via PackingRegionFn.
+First Region impl: RegionCylinder (not the API itself).
+Next Region (no Packing change): RegionTet / Point-in-Tet.
+Next step: G4-4 Packing Statistics

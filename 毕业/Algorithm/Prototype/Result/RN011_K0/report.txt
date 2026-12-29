@@ -1,0 +1,14 @@
+RN-011 Phase K0 -- J3 minimal time-sync experiment
+
+Mode: K0 LAG:  fem_step(F^{n-1})->...->bond->map for n+1
+Same model/params as J3. Formal solver API unchanged.
+
+E0=3.125000e-03  max_E=5.459709e+07
+cum W_proxy (F·v·dt)=-6.138222e+07
+cum W_map_same      =-6.138222e+07
+cum W_consume (at FEM)=-6.384435e+06
+cum W_damp          =-4.596947e+05
+final creation E-E0-cumWd=5.505679e+07
+max |R_E|=1.239894e+02
+
+VERDICT: ENERGY_EXPLODE

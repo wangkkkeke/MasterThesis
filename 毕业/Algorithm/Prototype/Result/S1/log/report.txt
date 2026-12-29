@@ -1,0 +1,17 @@
+Phase-3 S1 â€?Generator -> Symbiotic Data Pipeline
+Mission: Generator SoA consumed by Symbiotic Runtime.
+No Solver / Bond / Mapping.
+
+Particles with Host = 80
+HOST_INVALID          = 0
+Ni sum tol            = 1.0e-12
+Sample particle       = 17 (see sample_particle.txt)
+solver_invoked=0 bond_invoked=0 mapping_invoked=0
+
+Checks:
+  Particles with Host / N count     PASS
+  HOST_INVALID = 0                  PASS
+  Ni Sum = 1 +/- 1e-12              PASS
+  Solver/Bond/Mapping not invoked   PASS
+RESULT: PASS
+Next: S2 Batch Proxy Update

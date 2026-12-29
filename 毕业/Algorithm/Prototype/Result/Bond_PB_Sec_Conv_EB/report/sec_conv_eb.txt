@@ -1,0 +1,38 @@
+DEM section convergence — consistent EB probe (no long QS)
+PARALLEL_MIN v0.1 UNCHANGED; L=1 W=H=0.01 E=6e10 nu=0.2
+field: ux=+kappa*x*z, uz=-kappa*x^2/2, thy=kappa*x
+EI_eff=|My|/kappa; Fs/Mb rows are frozen-field diagnostics
+NOTE: this does NOT reproduce cantilever 23.7x (that needs end-load QS).
+Goal: under correct EB, does coarse 2x2 create spurious stiff Fs that
+vanishes at 4x4/6x6? Prior evidence: EB has Fs~0 and EI_eff/EI<1.
+
+EI_c=5.000000e+01
+
+--- 2x2 sp=0.005 nx=200 ---
+  n_sph=800 n_bond=1596 mean_coord=3.990
+  dir frac: axial=0.499 lat=0.251 vert=0.251
+  EI_eff/EI=4.417833e-01  (Fs_diag/EI=4.317e-07 Mb_diag/EI=1.473e-01)
+  |My_Fs|/|My_Full|=9.771e-07  |My_Mb|/|My_Full|=3.333e-01
+  mean|us|=6.298e-16  tip_uz=-4.950125e-06  |uz|/|My|=2.240974e-02
+
+--- 4x4 sp=0.0025 nx=400 ---
+  n_sph=6400 n_bond=15984 mean_coord=4.995
+  dir frac: axial=0.399 lat=0.300 vert=0.300
+  EI_eff/EI=6.994929e-01  (Fs_diag/EI=7.308e-08 Mb_diag/EI=3.682e-02)
+  |My_Fs|/|My_Full|=1.045e-07  |My_Mb|/|My_Full|=5.263e-02
+  mean|us|=2.568e-16  tip_uz=-4.975031e-06  |uz|/|My|=1.422468e-02
+
+--- 6x6 sp=0.0016667 nx=600 ---
+  n_sph=21600 n_bond=57564 mean_coord=5.330
+  dir frac: axial=0.375 lat=0.313 vert=0.313
+  EI_eff/EI=7.472168e-01  (Fs_diag/EI=1.370e-08 Mb_diag/EI=1.636e-02)
+  |My_Fs|/|My_Full|=1.834e-08  |My_Mb|/|My_Full|=2.190e-02
+  mean|us|=1.638e-16  tip_uz=-4.983347e-06  |uz|/|My|=1.333842e-02
+
+Verdict:
+  Under consistent EB: NO 23.7x stiffening at any section;
+  Fs My share ~0; EI_eff/EI stays O(1) soft and rises toward 1
+  with refinement (2x2: 0.442 -> 4x4: 0.699 -> 6x6: 0.747).
+  Therefore cantilever 23.7x is NOT an EB-formula Bond Law
+  artifact that vanishes with section alone under pure bend;
+  it is an end-load / lattice-path QS phenomenon on coarse SC.

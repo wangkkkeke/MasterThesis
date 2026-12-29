@@ -1,0 +1,22 @@
+Phase-2 G6-5 â€?Elastic -> Fracture Transition
+Criterion: Fn = kn*(L-L0); if Fn > Ft (tension) => BROKEN
+No shear / Mohr / contact rebuild.
+
+N=125 bonds=300 steps=300 dt=1.000e-06 kn=1.000e+06 Ft=5.000e+01
+First broken bond : id=197
+Step              : 101
+Fn                : 5.041424e+01 N
+Ft                : 5.000000e+01 N
+n_broken=25 n_active=275 n_x_aligned_broken=25
+ET=8.274341e-05 vmax=2.571083e-03
+
+Checks:
+  1 First bond reaches Ft               PASS
+  2 Bond state ACTIVE->BROKEN           PASS
+  3 Broken bond Fn == 0 afterwards      PASS
+  4 Other bonds remain ACTIVE           PASS
+  5 Total energy finite                 PASS
+  6 Crack path follows loading          PASS
+  Continuous run                        PASS
+RESULT: PASS
+Next: G6-6 Fragment Motion

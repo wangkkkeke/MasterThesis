@@ -1,0 +1,15 @@
+Phase-3 S2 â€?Batch Proxy Update
+Formula: x = Sum Ni*xi (also v,a). Geometry only.
+No Bond / Force / Mapping / DEM / FEM Step.
+
+n_proxy=80 UX_rigid=1.000e-03 err_max=6.939e-18
+
+Checks:
+  1 Single PROXY analytic               PASS
+  2 Batch update (N=80)                 PASS
+  3 hostTet unchanged                   PASS
+  4 Solver/Bond/Mapping = 0             PASS
+  5 Rigid translate all PROXY           PASS
+  6 Ni frozen (unchanged)               PASS
+RESULT: PASS
+Next: S3 Automatic Interface Bond

@@ -1,7 +1,7 @@
 # Prototype ADR Index
 
 **路径：** `Prototype/docs/ADR_INDEX.md`  
-**更新日期：** 2026-07-28
+**更新日期：** 2026-08-06
 
 ---
 
@@ -236,6 +236,10 @@ Legacy Issue = L-001 (Deferred)
 | ADR005 | Coupling Time Synchronization / Solver Workflow | Accepted | `ADR005_CouplingTimeSynchronization.md` |
 | ADR009 | Global Sphere Embedding | **Superseded** | `ADR009_GlobalSphereEmbedding.md` |
 | ADR010 | Continuous Domain | **Accepted — PASS w/ L-001** | `ADR010_ContinuousDomain.md` |
+| ADR024 | Initial Geometry Construction（Particle Origin） | **Accepted — Frozen design** | `ADR024_Initial_Geometry_Construction.md` |
+| ADR025 | Symbiotic Modeling Strategy（D3） | **Accepted — Frozen roadmap** | `ADR025_Symbiotic_Modeling_Strategy.md` |
+| ADR026 | Geometry & Mesh Source Principle（Formal VERIF） | **Accepted — Frozen** | `ADR026_Geometry_Mesh_Source_Principle.md` |
+| ADR027 | Capability Framework（可组合能力架构） | **Accepted — Frozen route** | `ADR027_Capability_Framework.md` |
 | ADR011 | Sphere Identity Initialization | **Accepted — conformance PASS** | `ADR011_SphereIdentityInitialization.md` |
 | ADR012 | Interaction Policy | **Accepted — conformance PASS** | `ADR012_InteractionPolicy.md` |
 | ADR013 | Identity Evolution（Proxy→Free） | **Reserved** | （暂无正文） |
@@ -256,7 +260,14 @@ Legacy Issue = L-001 (Deferred)
 ADR010 Continuous Domain
         │
         ▼
-ADR011 Identity Initialization
+ADR024 Initial Geometry Construction（Accepted — Frozen design）
+        │  Geometry Extractor → Generator → Clip/Freeze
+        │  [chronological id after ADR023; parent is ADR010, not ADR023]
+        │
+        ├──────────────────────────────┐
+        ▼                              ▼
+ADR011 Identity                    **ADR026 Geometry & Mesh Source**
+                                   （Formal VERIF = Gmsh only）
         │
         ▼
 ADR012 Interaction Policy
@@ -291,6 +302,8 @@ ADR017 Interaction Architecture（Proposed, Review PASS）
 
 **Evidence chain (parallel track, frozen 2026-07-30):** Phase 2A → C1 → C2 → C3 → **ADR022** → **ADR023** — see § Prototype v1 Interaction Architecture below.
 
+**ADR024:** Number is chronological; **logical** edge is ADR010 → ADR024 → ADR011 (particle origin between domain and identity).
+
 历史：
 
 ```
@@ -317,8 +330,12 @@ ADR009 Global Sphere Embedding  ──Superseded by──►  ADR010 + ADR011 + 
 | Assembly 映射设计 | **ADR021**（Proposed） |
 | Interaction 证据边界 / Force vs State 分层 | **ADR022**（Accepted — Evidence Baseline） |
 | Bond 力交换迁移门控 G-MIG-1 | **ADR023**（Accepted — G-MIG-1 Validated; M4a–M4f PASS） |
+| **改初始几何 / 颗粒起源 / 默认 Model Builder** | **ADR024**（**Accepted**；逻辑 ADR010→ADR011；**Baseline-G0 已 promote**：`make br2`→`br2_g0_f`；`BR2_F`=`br2_f` LEGACY） |
+| **改共生策略 / 预分区局部 DEM / D3 主路径** | **ADR025**（**Accepted — Frozen roadmap**；F/S/R/A WBS；`br2_strip` / `br2_dem`；不与 G0 混名） |
+| **正式验证算例网格入口 / build_mesh 定级** | **ADR026**（V1 Overlay 冻结；**V2 Pre-partition** 见 `VERIF_Baseline_V2_Equivalent_Bridge.md` · 身份 `Bridge_VERIFIED`） |
+| **改能力模块边界 / Neighbor·Builder·Law / 多 Interface 并行** | **ADR027**（**Accepted — Frozen route**；Capability Matrix；**禁止**实现互替当唯一演进） |
 | Target BR2 垂直切片 | **Target_BR2** + **VS-1.4**；**Architecture Freeze v1.1 Complete**；Next: **Coverage Study Round 2** |
-| 重复球去重（boundary_complete） | **L-001**（独立，勿并入 ADR010）；未来可另立 Generator ADR |
+| 重复球去重（boundary_complete） | **L-001**；默认路径退役由 **ADR024** 决策；模块保留诊断用 |
 
 基线约束：新增能力优先 **增补/修订单层 ADR**；禁止把 Region 再次写成 Mode，禁止把 Host 重新写成架构身份定律。
 

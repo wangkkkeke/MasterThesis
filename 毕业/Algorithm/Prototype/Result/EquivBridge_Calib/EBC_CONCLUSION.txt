@@ -1,0 +1,11 @@
+﻿# EBC first campaign freeze (2026-08-05)
+
+One-line: Bridge is Mechanism gap, not Parameter gap.
+
+- Bridge_VERIFIED=NO
+- kn 1..50: tip nearly fixed, e_tip~43.5
+- Load Path FF~61% PF~39%: force reaches DEM
+- Best spacing 0.005 kn_scale 2 (marginal)
+
+Do NOT continue pure kn magnification.
+Next: Phase V2-Design Bridge Topology Design (A cross-section layers / B ks / C host / D connectivity)

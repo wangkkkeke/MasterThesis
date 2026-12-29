@@ -1,0 +1,2 @@
+STATUS=USER_CONFIRMED
+note,user allowed bond stage

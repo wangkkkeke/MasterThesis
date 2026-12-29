@@ -1,0 +1,3 @@
+BR2_Strip_F Phase2=FAIL Layer3=INCOMPLETE vtk=FAIL
+broken=0→38 events=38 first=144@32170 peak=1.172406e+05
+peak_dem=5.597704e+04 peak_fem=6.132052e+04

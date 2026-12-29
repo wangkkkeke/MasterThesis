@@ -1,0 +1,5 @@
+Prototype Phase-2 G6-4 PASS / FROZEN
+Wave Propagation (RIGHT->LEFT).
+Arrival delay + wave_speed.csv (theory vs measured).
+Thesis frames: step001/040/080/120. No bond break.
+Next: G6-5 Bond Break

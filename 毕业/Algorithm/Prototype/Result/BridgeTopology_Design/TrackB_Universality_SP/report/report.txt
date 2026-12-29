@@ -1,0 +1,6 @@
+phase=univ_sp COMPLETE=NO
+Level1_position_universal=NO (2/3)
+Level2_effect_universal=NO (2/3)
+sp=0.004 e0=43.8598 e_best=0.1119 dE=43.7479 best_ks=0.010 L1=1 VERIFY=1
+sp=0.005 e0=43.4643 e_best=0.1490 dE=43.3153 best_ks=0.010 L1=1 VERIFY=1
+sp=0.006 e0=-1.0000 e_best=1000000000.0000 dE=-1.0000 best_ks=-1.000 L1=0 VERIFY=0

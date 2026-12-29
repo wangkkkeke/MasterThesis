@@ -1,0 +1,80 @@
+M2 Geometry Gate — OFFLINE REJUDGE (existing v2 + outlier data)
+BUILD_STAMP=geom_gate_offline_rejudge_20260826
+Sources:
+  Result/CALIB_M2_pack_repro_v2/report/seed_table.csv
+  Result/CALIB_M2_pack_repro_v2_outlier/ovclean/stage_log.csv
+  Result/CALIB_M2_v2_outlier_diag/report/arr22_ovclean_extra.csv
+NO re-pack / NO algorithm change / NO kn/ks / NO Ft / NO lock
+
+R_ref=1.6e-3
+eps_abs=1.0e-10  eps_rel=6.25e-8
+eps_macro_abs=1.0e-6  eps_macro_rel=1.0e-4
+
+========================================================================
+A. COMPOSITION
+========================================================================
+arr     N    ri_match
+19..23  317  1
+=> Composition Gate: PASS
+
+========================================================================
+C + M. OVclean / MACRO (per arrangement)
+========================================================================
+ov_h sources:
+  19/20/21/23: final ov after STANDARD OVclean (stage_log clean exit)
+  22-std:      final ov after STANDARD OVclean (geom2; same protocol)
+  22-extra:    final ov after EXTENDED OVclean (outlier_diag POST)
+
+arr   ov_h        ov/R_ref    M_fail  C1   C2   C_PASS  n_ov(diag)
+19    9.999e-12   6.25e-9     0       1    1    PASS    0 (at ~1e-11 cut)
+20    1.000e-11   6.25e-9     0       1    1    PASS    0
+21    1.000e-11   6.25e-9     0       1    1    PASS    0
+22std 9.795e-09   6.12e-6     0       0    0    FAIL    419 (diag only)
+22ext 8.643e-11   5.40e-8     0       1    1    PASS    271 (diag only)
+23    9.755e-12   6.10e-9     0       1    1    PASS    (md exit)
+
+NOTE:
+  New C cut does NOT auto-pass arr22 under the SAME standard OVclean
+  budget used by v2 (residual still ~9.8e-9 > 1e-10).
+  Extended effort reaches numerical-clean band (PASS C); n_ov remains
+  diagnostic and is ignored for FAIL.
+
+OVclean Gate summary (cohort, conservative = standard protocol):
+  PASS: 19,20,21,23
+  FAIL: 22 (standard protocol residual)
+  If extended residual is accepted as cleanliness evidence: 22 also PASS C
+  Macro gate: PASS all (no macroscopic penetration)
+
+========================================================================
+B. TOPOLOGY / FABRIC (post-clean metrics available)
+========================================================================
+Evaluated on arr 19/20/21/23 (have CONTACT metrics in seed_table).
+arr22: post-clean Nb/Z/fabric NOT available offline (v2 aborted elastic;
+       no invented metrics).
+
+qty        span      gate     result
+Nb         16        <=20     PASS
+Z_int      0.096     <=0.15   PASS
+fabric     0.0378    <=0.015  FAIL  (arr23 F=0.045 vs min F=0.007)
+phi_int    0.0104    (report) —
+
+=> Topology/Fabric Gate: FAIL (arr23 fabric; NOT waived)
+
+========================================================================
+BOARD (frozen definition + offline rejudge)
+========================================================================
+Composition   PASS
+Topology      FAIL (arr23 fabric)
+OVclean       peers PASS; arr22 FAIL@standard / PASS@extended
+Overall       NOT READY
+
+Primary remaining blocker for geometry readiness:
+  1) packing fabric reproducibility (B / arr23)  — required
+  2) arr22 standard-protocol residual vs C cut   — protocol/budget
+     (not material; macro already clear)
+
+Next (NOT this round): fabric-focused packing reproducibility;
+then multi-seed E-nu at kn=4e8, ks=1.16e8 only after A+B+C Overall PASS.
+
+GO_lock_kn_ks: NO
+GO_T2_Ft: HOLD

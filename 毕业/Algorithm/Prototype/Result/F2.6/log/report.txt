@@ -1,0 +1,51 @@
+Phase-0 F2.6 - Quasi-static Convergence Audit (diagnostic, not a Benchmark)
+Scope: does NOT re-derive shear locking (see F2.5, frozen). Answers only:
+why does reaction/residual error stay large at high L/H even though tip_uz looks converged?
+Fixed: W=H=0.0100 E=6.000e+10 nu=0.20 rho=2000.0 uz_target=-1.0e-3 t_ramp=1.0e-3
+
+--- L/H=10 nx=96 ---
+T1 (EB 1st mode)   = 1.1302e-03 s ;  tramp = 1.0000e-03 s ;  tramp/T1 = 0.8848
+dt = 4.7545e-08 ; max_steps(settle window) = 1261953 ; extend_steps(~2.5*T1) = 59428
+At settle   (step=26107): KE/SE=5.9137e-03  reaction_err=2.44%  residual_rel=0.13%
+After +2.5*T1 free decay: KE/SE=2.7854e-14  reaction_err=0.00%  residual_rel=0.00%
+Drift during extension: d(reaction_err)=-2.44 pct-pt ; d(residual_rel)=-0.13 pct-pt
+Time series: Result/F2.6/curve/case_LH10_nx96.csv
+
+--- L/H=50 nx=48 ---
+T1 (EB 1st mode)   = 2.8255e-02 s ;  tramp = 1.0000e-03 s ;  tramp/T1 = 0.0354
+dt = 2.2822e-07 ; max_steps(settle window) = 262907 ; extend_steps(~2.5*T1) = 309521
+At settle   (step=61319): KE/SE=5.7540e-06  reaction_err=0.03%  residual_rel=0.17%
+After +2.5*T1 free decay: KE/SE=6.1398e-14  reaction_err=0.00%  residual_rel=0.00%
+Drift during extension: d(reaction_err)=-0.03 pct-pt ; d(residual_rel)=-0.17 pct-pt
+Time series: Result/F2.6/curve/case_LH50_nx48.csv
+
+--- L/H=50 nx=96 ---
+T1 (EB 1st mode)   = 2.8255e-02 s ;  tramp = 1.0000e-03 s ;  tramp/T1 = 0.0354
+dt = 2.2822e-07 ; max_steps(settle window) = 262907 ; extend_steps(~2.5*T1) = 309521
+At settle   (step=84572): KE/SE=1.9617e-05  reaction_err=0.81%  residual_rel=0.16%
+After +2.5*T1 free decay: KE/SE=2.8681e-13  reaction_err=0.00%  residual_rel=0.00%
+Drift during extension: d(reaction_err)=-0.81 pct-pt ; d(residual_rel)=-0.15 pct-pt
+Time series: Result/F2.6/curve/case_LH50_nx96.csv
+
+--- L/H=100 nx=48 ---
+T1 (EB 1st mode)   = 1.1302e-01 s ;  tramp = 1.0000e-03 s ;  tramp/T1 = 0.0088
+dt = 2.2822e-07 ; max_steps(settle window) = 262907 ; extend_steps(~2.5*T1) = 1238083
+At settle   (step=195767): KE/SE=8.8271e-05  reaction_err=2.72%  residual_rel=0.19%
+After +2.5*T1 free decay: KE/SE=2.9978e-13  reaction_err=0.00%  residual_rel=0.06%
+Drift during extension: d(reaction_err)=-2.72 pct-pt ; d(residual_rel)=-0.13 pct-pt
+Time series: Result/F2.6/curve/case_LH100_nx48.csv
+
+--- L/H=100 nx=96 ---
+T1 (EB 1st mode)   = 1.1302e-01 s ;  tramp = 1.0000e-03 s ;  tramp/T1 = 0.0088
+dt = 2.2822e-07 ; max_steps(settle window) = 262907 ; extend_steps(~2.5*T1) = 1238083
+At settle   (step=249071): KE/SE=2.7061e-03  reaction_err=9.15%  residual_rel=0.19%
+After +2.5*T1 free decay: KE/SE=2.1157e-13  reaction_err=0.00%  residual_rel=0.05%
+Drift during extension: d(reaction_err)=-9.15 pct-pt ; d(residual_rel)=-0.14 pct-pt
+Time series: Result/F2.6/curve/case_LH100_nx96.csv
+
+=================================================================
+Read this report's per-case blocks manually and fill in the 4 answers:
+(1) Truly quasi-static? look at 'After +2.5*T1 free decay' KE/SE and residual_rel.
+(2) Ramp slow enough? look at tramp/T1 (>>1 is safely slow, ~O(1) or less is suspect).
+(3) Still drifting? look at 'Drift during extension' - near 0 means settle was real.
+(4) Attribution left to manual review using the above three.

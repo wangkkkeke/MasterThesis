@@ -1,0 +1,16 @@
+verdict=GEOM_DIRECTION_ASYMMETRY
+detail=One oblique direction (up/down) dominates compression magnitude.
+closure=36/36 max_err=3.000e-07
+sum C2/spring/Bond/iface/fout_h1 = 3.7453e+01/-1.4712e+01/2.1446e+02/2.2741e+01/-2.1446e+02
+ATTACH mixed ten+comp=10 comp_only=22 ten_only=4
+multi-hop1 ATTACH=32 of which mixed=10
+iface_out & hop1_in ATTACH=12
+oblique_up  comp n/fout=26/-5.0124e+01 ten n/fout=8/7.3577e+01
+oblique_down comp n/fout=24/-2.4632e+02 ten n/fout=10/8.4080e+00
+top5 inward bonds:
+  bond=322 att=111 oblique_down/compression fout_h1=-9.5998e+01 fn=-1.3575e+02
+  bond=51 att=17 oblique_down/compression fout_h1=-9.5945e+01 fn=-1.3568e+02
+  bond=319 att=110 oblique_down/compression fout_h1=-2.3120e+01 fn=-3.2695e+01
+  bond=49 att=16 oblique_down/compression fout_h1=-2.3053e+01 fn=-3.2601e+01
+  bond=276 att=94 oblique_up/compression fout_h1=-1.8998e+01 fn=-2.6867e+01
+no code/param/topology/packing/loading change; M2 not judged

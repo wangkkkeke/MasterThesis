@@ -1,0 +1,3 @@
+Prototype Phase-2 G4-2 PASS
+RSA reject-overlap verified (min_dist >= 2R).
+Next: G4-3 Boundary Clip

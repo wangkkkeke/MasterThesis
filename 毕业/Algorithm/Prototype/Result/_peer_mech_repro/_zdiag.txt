@@ -1,0 +1,2 @@
+﻿Result/BR2_Strip_F/vtk/Particle_step_000000.vtk nPOINTS 112 z [0.0025, 0.0025] nunique 1
+Result/BR2_D3_P2diag_s0/vtk/Particle_step_000000.vtk nPOINTS 9408 z [0.0005, 0.0045] nunique 7

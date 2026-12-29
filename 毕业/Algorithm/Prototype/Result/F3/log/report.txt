@@ -1,0 +1,30 @@
+Phase-0 F3 - Pure FEM Stress Wave (Foundation)
+
+Geometry: Free-Free bar, L=2.000 W=H=0.0100, mesh nx=200 ny=2 nz=2
+Material: E=6.000e+10 nu=0.20 rho=2000.0  c_analytic=sqrt(E/rho)=5477.2256 m/s
+Excitation: left-face prescribed velocity half-sine pulse, V0=0.0100 m/s, tp=5.000e-05 s (NOT a force pulse)
+dt=2.2822e-07  N_STEPS=1601  t_end=3.6515e-04 s  damping=0 (energy-conservation check)
+
+--- F3.1 Wave speed (first-threshold-crossing, |vx|>=0.0005) ---
+Probe1 x=0.4000 m : arrived=yes  t=7.394255e-05 s  peak|vx|=1.000688e-02 m/s
+Probe2 x=0.8000 m : arrived=yes  t=1.472004e-04 s  peak|vx|=1.011188e-02 m/s
+Probe3 x=1.2000 m : arrived=yes  t=2.204583e-04 s  peak|vx|=1.010861e-02 m/s
+Probe4 x=1.6000 m : arrived=yes  t=2.937162e-04 s  peak|vx|=9.968714e-03 m/s
+
+--- F3.2 Arrival order (t1<t2<t3<t4) ---
+RESULT: PASS
+
+--- F3.1 Segment wave speeds vs analytic c=5477.2256 m/s ---
+c12=5460.163 (err 0.31%)  c23=5460.163 (err 0.31%)  c34=5460.163 (err 0.31%)  c_overall(1-4)=5460.163 (err 0.31%)
+
+--- F3.3 Energy (no damping; baseline Etotal taken right after t=tp) ---
+Etotal(t=tp+)=2.709417e-06 J  min=2.709347e-06  max=2.709422e-06  drift(range)=0.0028% of baseline
+
+--- F3.4 Waveform consistency across probes (peak amplitude) ---
+Ideal: all peak|vx| close to V0=0.0100 m/s if no dissipation/dispersion.
+Probe1: peak|vx|=1.000688e-02  ratio_to_V0=1.0007
+Probe2: peak|vx|=1.011188e-02  ratio_to_V0=1.0112
+Probe3: peak|vx|=1.010861e-02  ratio_to_V0=1.0109
+Probe4: peak|vx|=9.968714e-03  ratio_to_V0=0.9969
+Full waveform shape comparison left to manual plot of Result/F3/curve/probe_history.csv
+(vx_p1..vx_p4 vs time; shift by arrival time to overlay).

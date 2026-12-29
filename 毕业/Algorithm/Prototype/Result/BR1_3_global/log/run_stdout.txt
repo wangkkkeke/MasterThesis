@@ -1,0 +1,275 @@
+[BR1.3] Brazilian Disc Static Elastic (Boundary Completion ON)
+[BR1.3] Freeze v0.2 | Generator=Global | Identity/Interaction/Solver FROZEN
+[BR1.3] coupling_step time_mode=SYNC
+[BR1.3] Single-variable: only Generator may differ from Strip baseline.
+[Driver] prototype_initialize
+[Driver] proto_alloc_arrays: node=16384 tet=32768 sphere=32768 bond=262144
+[Driver] prototype_initialize ok
+[MeshImport] 'gmsh/brazilian/disk_br1.msh': nodes=1008 tets(FEM kept)=2015 tets(non-FEM skipped)=937 elements(non-tet skipped)=0
+[BR1] gen_global_spheres: n=293 (spacing=5.0000e-03 Rd=5.0000e-02)
+[BR1.3] boundary_completion: added top=9 bottom=9 (total spheres=311)
+[Sphere] id=0 hostTet=1925 N=0.0788 0.2337 -0.0000 0.6875
+[Sphere] id=1 hostTet=1811 N=0.1131 0.0441 0.8428 0.0000
+[Sphere] id=2 hostTet=1727 N=0.1675 0.6623 0.1703 0.0000
+[Sphere] id=3 hostTet=1724 N=0.4983 0.2484 0.2533 0.0000
+[Sphere] id=4 hostTet=1781 N=0.6682 0.2086 0.1232 0.0000
+[Sphere] id=5 hostTet=1714 N=0.8303 0.0252 0.1445 0.0000
+[Sphere] id=6 hostTet=1893 N=0.6111 0.1225 0.2664 0.0000
+[Sphere] id=7 hostTet=1636 N=0.0000 0.2909 0.3002 0.4089
+[Sphere] id=8 hostTet=1289 N=0.3717 0.2856 0.3427 0.0000
+[Sphere] id=9 hostTet=1617 N=0.6994 0.1037 0.1969 0.0000
+[Sphere] id=10 hostTet=1450 N=0.2523 0.4970 0.2507 0.0000
+[Sphere] id=11 hostTet=1647 N=0.3461 0.2216 0.4322 -0.0000
+[Sphere] id=12 hostTet=1649 N=0.3923 0.2278 0.3799 -0.0000
+[Sphere] id=13 hostTet=1336 N=0.3467 0.2755 0.3778 -0.0000
+[Sphere] id=14 hostTet=1630 N=0.4109 0.2748 0.3143 0.0000
+[Sphere] id=15 hostTet=1707 N=0.3053 0.6523 0.0425 0.0000
+[Sphere] id=16 hostTet=1499 N=0.3164 0.2409 0.4427 0.0000
+[Sphere] id=17 hostTet=1464 N=0.3085 0.2549 0.4366 -0.0000
+[Sphere] id=18 hostTet=1838 N=0.1441 0.7754 0.0806 0.0000
+[Sphere] id=19 hostTet=1588 N=0.2016 0.5027 0.2957 0.0000
+[Sphere] id=20 hostTet=1196 N=0.0174 0.4154 0.5672 0.0000
+[Sphere] id=21 hostTet=1327 N=0.0655 0.4302 0.5044 0.0000
+[Sphere] id=22 hostTet=1064 N=0.4658 0.1297 0.4045 0.0000
+[Sphere] id=23 hostTet=1235 N=0.1784 0.4076 0.4139 0.0000
+[Sphere] id=24 hostTet=1215 N=0.3656 0.2268 0.4076 0.0000
+[Sphere] id=25 hostTet=1023 N=0.2740 0.4086 0.3174 0.0000
+[Sphere] id=26 hostTet=1513 N=0.2694 0.3230 0.4076 0.0000
+[Sphere] id=27 hostTet=1682 N=0.2700 0.3913 0.3387 0.0000
+[Sphere] id=28 hostTet=1639 N=0.1426 0.4268 0.4306 0.0000
+[Sphere] id=29 hostTet=1479 N=0.4995 0.0553 0.4452 -0.0000
+[Sphere] id=30 hostTet=1976 N=0.0000 0.6065 0.3484 0.0451
+[Sphere] id=31 hostTet=1980 N=0.0000 0.6143 0.1888 0.1969
+[Sphere] id=32 hostTet=1999 N=0.1180 0.4769 0.0000 0.4051
+[Sphere] id=33 hostTet=1408 N=0.5705 0.1970 0.2326 0.0000
+[Sphere] id=34 hostTet=1174 N=0.1873 0.1746 0.6382 0.0000
+[Sphere] id=35 hostTet=1047 N=0.1772 0.1253 0.6975 0.0000
+[Sphere] id=36 hostTet=1035 N=0.7445 0.1813 0.0742 0.0000
+[Sphere] id=37 hostTet=1036 N=0.1862 0.0232 0.7906 0.0000
+[Sphere] id=38 hostTet=1059 N=0.8120 0.0262 0.1618 -0.0000
+[Sphere] id=39 hostTet=1030 N=0.0764 0.1160 0.8075 0.0000
+[Sphere] id=40 hostTet=1443 N=0.8041 0.1265 0.0695 0.0000
+[Sphere] id=41 hostTet=1755 N=0.0223 0.8009 0.1768 0.0000
+[Sphere] id=42 hostTet=1212 N=0.2102 0.7610 0.0288 0.0000
+[Sphere] id=43 hostTet=1372 N=0.0809 0.2067 0.7124 0.0000
+[Sphere] id=44 hostTet=1860 N=0.1736 0.6370 0.1894 0.0000
+[Sphere] id=45 hostTet=1859 N=0.4794 0.2729 0.2477 0.0000
+[Sphere] id=46 hostTet=1726 N=0.1169 0.6241 0.2590 0.0000
+[Sphere] id=47 hostTet=1622 N=0.8220 0.0070 0.1710 0.0000
+[Sphere] id=48 hostTet=1480 N=0.0458 0.0876 0.8665 -0.0000
+[Sphere] id=49 hostTet=1492 N=0.7859 0.0398 0.1743 0.0000
+[Sphere] id=50 hostTet=1377 N=0.2319 0.7277 0.0404 0.0000
+[Sphere] id=51 hostTet=1359 N=0.6794 0.0358 0.2848 0.0000
+[Sphere] id=52 hostTet=1407 N=0.6401 0.0246 0.3353 0.0000
+[Sphere] id=53 hostTet=1985 N=-0.0000 0.5804 0.3990 0.0206
+[Sphere] id=54 hostTet=1316 N=0.4444 0.5367 0.0189 0.0000
+[Sphere] id=55 hostTet=1233 N=-0.0000 0.4968 0.4903 0.0129
+[Sphere] id=56 hostTet=1118 N=0.0111 0.5309 0.4580 0.0000
+[Sphere] id=57 hostTet=1086 N=0.0091 0.5744 0.4165 0.0000
+[Sphere] id=58 hostTet=1045 N=-0.0000 0.3732 0.6204 0.0065
+[Sphere] id=59 hostTet=1250 N=0.6640 0.3308 0.0052 0.0000
+[Sphere] id=60 hostTet=1473 N=0.3261 0.0309 0.6430 0.0000
+[Sphere] id=61 hostTet=1667 N=0.2728 0.2557 0.4715 0.0000
+[Sphere] id=62 hostTet=1790 N=0.6768 0.1493 0.1738 0.0000
+[Sphere] id=63 hostTet=1728 N=0.1661 0.0000 0.1964 0.6376
+[Sphere] id=64 hostTet=1787 N=0.3882 0.4720 0.1398 0.0000
+[Sphere] id=65 hostTet=1619 N=0.2646 0.5683 0.1671 0.0000
+[Sphere] id=66 hostTet=1557 N=0.1265 0.2332 0.6403 0.0000
+[Sphere] id=67 hostTet=1478 N=0.2221 0.7017 0.0762 0.0000
+[Sphere] id=68 hostTet=1366 N=0.7614 0.0191 0.2195 0.0000
+[Sphere] id=69 hostTet=1160 N=0.1860 0.0197 0.7943 0.0000
+[Sphere] id=70 hostTet=1127 N=0.1353 0.0726 0.7921 -0.0000
+[Sphere] id=71 hostTet=1114 N=0.1093 0.7904 0.1004 0.0000
+[Sphere] id=72 hostTet=1120 N=0.7930 0.0846 0.1224 0.0000
+[Sphere] id=73 hostTet=1058 N=0.7911 0.0528 0.1561 0.0000
+[Sphere] id=74 hostTet=1027 N=0.1939 0.7931 0.0130 0.0000
+[Sphere] id=75 hostTet=1116 N=0.2061 0.0225 0.7714 -0.0000
+[Sphere] id=76 hostTet=1627 N=0.2040 0.0545 0.7414 -0.0000
+[Sphere] id=77 hostTet=1437 N=0.7140 0.1951 0.0909 0.0000
+[Sphere] id=78 hostTet=1629 N=0.5330 0.0298 0.4372 0.0000
+[Sphere] id=79 hostTet=1804 N=0.2868 0.5822 0.1309 0.0000
+[Sphere] id=80 hostTet=1853 N=-0.0000 0.4455 0.4588 0.0957
+[Sphere] id=81 hostTet=1779 N=0.4495 0.0000 0.4628 0.0877
+[Sphere] id=82 hostTet=1764 N=0.5003 0.0536 0.4461 -0.0000
+[Sphere] id=83 hostTet=1561 N=0.0846 0.4906 0.4247 0.0000
+[Sphere] id=84 hostTet=1564 N=0.1323 0.4643 0.4034 0.0000
+[Sphere] id=85 hostTet=1538 N=0.4035 0.1586 0.4379 -0.0000
+[Sphere] id=86 hostTet=1410 N=0.1943 0.3996 0.4061 0.0000
+[Sphere] id=87 hostTet=1352 N=0.4021 0.2342 0.3636 -0.0000
+[Sphere] id=88 hostTet=1303 N=0.4020 0.2673 0.3307 -0.0000
+[Sphere] id=89 hostTet=1294 N=-0.0000 0.4035 0.2978 0.2987
+[Sphere] id=90 hostTet=1291 N=0.3299 0.2670 0.4031 0.0000
+[Sphere] id=91 hostTet=1274 N=0.4034 0.3622 0.2344 0.0000
+[Sphere] id=92 hostTet=1236 N=0.3951 0.2022 0.4027 0.0000
+[Sphere] id=93 hostTet=1285 N=0.4288 0.1688 0.4024 0.0000
+[Sphere] id=94 hostTet=1488 N=0.4529 0.1452 0.4019 0.0000
+[Sphere] id=95 hostTet=1736 N=0.4355 0.1645 0.4000 0.0000
+[Sphere] id=96 hostTet=1783 N=0.2018 0.5908 0.2073 0.0000
+[Sphere] id=97 hostTet=1844 N=0.5672 0.0440 0.3888 0.0000
+[Sphere] id=98 hostTet=1837 N=0.0870 0.4381 0.4750 0.0000
+[Sphere] id=194 hostTet=851 N=0.0000 0.4588 0.4455 0.0957
+[Sphere] id=195 hostTet=773 N=0.4495 0.0877 0.4628 0.0000
+[Sphere] id=196 hostTet=760 N=0.0536 0.5003 0.4461 0.0000
+[Sphere] id=197 hostTet=541 N=0.0846 0.0000 0.4247 0.4906
+[Sphere] id=198 hostTet=433 N=0.1323 0.0000 0.4034 0.4643
+[Sphere] id=199 hostTet=430 N=0.4035 0.0000 0.4379 0.1586
+[Sphere] id=200 hostTet=265 N=0.1943 0.0000 0.4061 0.3996
+[Sphere] id=201 hostTet=210 N=0.2342 0.0000 0.4021 0.3636
+[Sphere] id=202 hostTet=175 N=0.3307 0.4020 0.0000 0.2673
+[Sphere] id=203 hostTet=166 N=0.4035 0.2987 0.0000 0.2978
+[Sphere] id=204 hostTet=190 N=0.3299 0.0000 0.4031 0.2670
+[Sphere] id=205 hostTet=206 N=0.0000 0.4034 0.3622 0.2344
+[Sphere] id=206 hostTet=181 N=0.3951 0.0000 0.4027 0.2022
+[Sphere] id=207 hostTet=259 N=0.4288 0.0000 0.4024 0.1688
+[Sphere] id=208 hostTet=482 N=0.4529 0.0000 0.4019 0.1452
+[Sphere] id=209 hostTet=730 N=0.4355 0.0000 0.4000 0.1645
+[Sphere] id=210 hostTet=771 N=0.2073 0.2018 -0.0000 0.5908
+[Sphere] id=211 hostTet=844 N=0.5672 0.0000 0.3888 0.0440
+[Sphere] id=212 hostTet=835 N=0.0000 0.4381 0.4750 0.0870
+[Sphere] id=213 hostTet=722 N=-0.0000 0.1661 0.1964 0.6376
+[Sphere] id=214 hostTet=780 N=0.1398 0.3882 -0.0000 0.4720
+[Sphere] id=215 hostTet=612 N=0.0000 0.2646 0.5683 0.1671
+[Sphere] id=216 hostTet=551 N=0.2332 0.6403 0.0000 0.1265
+[Sphere] id=217 hostTet=472 N=0.7017 0.0762 0.0000 0.2221
+[Sphere] id=218 hostTet=360 N=0.0191 0.0000 0.7614 0.2195
+[Sphere] id=219 hostTet=153 N=0.1860 0.0197 -0.0000 0.7943
+[Sphere] id=220 hostTet=124 N=-0.0000 0.1353 0.0726 0.7921
+[Sphere] id=221 hostTet=110 N=0.1004 0.1093 -0.0000 0.7904
+[Sphere] id=222 hostTet=116 N=0.0846 0.1224 -0.0000 0.7930
+[Sphere] id=223 hostTet=52 N=0.1561 0.7911 0.0000 0.0528
+[Sphere] id=224 hostTet=19 N=-0.0000 0.1939 0.7931 0.0130
+[Sphere] id=225 hostTet=147 N=0.7714 0.0000 0.0225 0.2061
+[Sphere] id=226 hostTet=619 N=-0.0000 0.2040 0.0545 0.7414
+[Sphere] id=227 hostTet=436 N=0.1951 0.0909 0.0000 0.7140
+[Sphere] id=228 hostTet=621 N=0.0298 0.4372 0.0000 0.5330
+[Sphere] id=229 hostTet=693 N=0.5822 0.0000 0.2868 0.1309
+[Sphere] id=230 hostTet=720 N=0.1169 0.0000 0.2590 0.6241
+[Sphere] id=231 hostTet=614 N=0.0000 0.1710 0.8220 0.0070
+[Sphere] id=232 hostTet=473 N=0.0876 0.0000 0.0458 0.8665
+[Sphere] id=233 hostTet=486 N=0.0398 0.1743 0.0000 0.7859
+[Sphere] id=234 hostTet=372 N=0.7277 0.0000 0.2319 0.0404
+[Sphere] id=235 hostTet=354 N=-0.0000 0.2848 0.6794 0.0358
+[Sphere] id=236 hostTet=406 N=0.0246 0.3353 0.0000 0.6401
+[Sphere] id=237 hostTet=986 N=0.5804 0.0000 0.3990 0.0206
+[Sphere] id=238 hostTet=306 N=0.0189 0.4444 0.0000 0.5367
+[Sphere] id=239 hostTet=222 N=0.4968 0.0000 0.4903 0.0129
+[Sphere] id=240 hostTet=967 N=0.0000 0.5309 0.4580 0.0111
+[Sphere] id=241 hostTet=81 N=0.0000 0.0091 0.5744 0.4165
+[Sphere] id=242 hostTet=34 N=0.0065 0.6204 0.0000 0.3732
+[Sphere] id=243 hostTet=264 N=0.3308 0.0000 0.6640 0.0052
+[Sphere] id=244 hostTet=468 N=0.0000 0.6430 0.3261 0.0309
+[Sphere] id=245 hostTet=659 N=-0.0000 0.2728 0.2557 0.4715
+[Sphere] id=246 hostTet=784 N=0.6768 0.0000 0.1738 0.1493
+[Sphere] id=247 hostTet=982 N=0.6143 0.0000 0.1888 0.1969
+[Sphere] id=248 hostTet=804 N=0.4769 0.1180 0.0000 0.4051
+[Sphere] id=249 hostTet=407 N=0.1970 0.0000 0.5705 0.2326
+[Sphere] id=250 hostTet=165 N=0.1746 0.6382 0.0000 0.1873
+[Sphere] id=251 hostTet=41 N=0.0000 0.1772 0.1253 0.6975
+[Sphere] id=252 hostTet=30 N=0.1813 0.0000 0.7445 0.0742
+[Sphere] id=253 hostTet=31 N=0.0232 0.7906 -0.0000 0.1862
+[Sphere] id=254 hostTet=53 N=-0.0000 0.8120 0.0262 0.1618
+[Sphere] id=255 hostTet=22 N=0.1160 0.8075 -0.0000 0.0764
+[Sphere] id=256 hostTet=439 N=0.1265 0.0695 0.0000 0.8041
+[Sphere] id=257 hostTet=607 N=0.0223 0.0000 0.1768 0.8009
+[Sphere] id=258 hostTet=201 N=0.0288 0.2102 0.0000 0.7610
+[Sphere] id=259 hostTet=367 N=-0.0000 0.0809 0.2067 0.7124
+[Sphere] id=260 hostTet=858 N=0.6370 0.1894 0.0000 0.1736
+[Sphere] id=261 hostTet=857 N=0.4794 0.0000 0.2477 0.2729
+[Sphere] id=262 hostTet=836 N=0.1441 0.0000 0.0806 0.7754
+[Sphere] id=263 hostTet=583 N=0.2016 0.0000 0.2957 0.5027
+[Sphere] id=264 hostTet=183 N=-0.0000 0.0174 0.4154 0.5672
+[Sphere] id=265 hostTet=320 N=0.4302 0.0000 0.0655 0.5044
+[Sphere] id=266 hostTet=56 N=0.1297 0.4045 0.0000 0.4658
+[Sphere] id=267 hostTet=224 N=0.4076 0.0000 0.1784 0.4139
+[Sphere] id=268 hostTet=204 N=0.2268 0.4076 0.0000 0.3656
+[Sphere] id=269 hostTet=15 N=0.4086 0.3174 0.0000 0.2740
+[Sphere] id=270 hostTet=501 N=-0.0000 0.2694 0.3230 0.4076
+[Sphere] id=271 hostTet=676 N=-0.0000 0.2700 0.3913 0.3387
+[Sphere] id=272 hostTet=631 N=-0.0000 0.1426 0.4268 0.4306
+[Sphere] id=273 hostTet=261 N=-0.0000 0.4995 0.0553 0.4452
+[Sphere] id=274 hostTet=979 N=0.3484 0.6065 0.0000 0.0451
+[Sphere] id=275 hostTet=627 N=0.4089 0.3002 0.0000 0.2909
+[Sphere] id=276 hostTet=149 N=-0.0000 0.3427 0.3717 0.2856
+[Sphere] id=277 hostTet=611 N=0.1037 0.1969 0.0000 0.6994
+[Sphere] id=278 hostTet=448 N=0.2523 0.4970 0.0000 0.2507
+[Sphere] id=279 hostTet=640 N=0.2216 0.4322 0.0000 0.3461
+[Sphere] id=280 hostTet=642 N=-0.0000 0.3923 0.2278 0.3799
+[Sphere] id=281 hostTet=330 N=-0.0000 0.3467 0.2755 0.3778
+[Sphere] id=282 hostTet=584 N=0.0000 0.3143 0.4109 0.2748
+[Sphere] id=283 hostTet=701 N=0.6523 0.0425 0.0000 0.3053
+[Sphere] id=284 hostTet=604 N=0.0000 0.3164 0.2409 0.4427
+[Sphere] id=285 hostTet=460 N=0.2549 0.0000 0.3085 0.4366
+[Sphere] id=286 hostTet=924 N=0.0788 0.2337 0.6875 0.0000
+[Sphere] id=287 hostTet=807 N=0.8428 0.0000 0.0441 0.1131
+[Sphere] id=288 hostTet=721 N=-0.0000 0.1675 0.6623 0.1703
+[Sphere] id=289 hostTet=719 N=0.0000 0.4983 0.2484 0.2533
+[Sphere] id=290 hostTet=810 N=0.0000 0.1232 0.6682 0.2086
+[Sphere] id=291 hostTet=709 N=0.0252 0.0000 0.8303 0.1445
+[Sphere] id=292 hostTet=892 N=0.0000 0.1225 0.2664 0.6111
+[Sphere] id=293 hostTet=1816 N=0.5651 0.1318 0.3031 0.0000
+[Sphere] id=294 hostTet=1837 N=0.0520 0.4404 0.5075 0.0000
+[Sphere] id=300 hostTet=835 N=0.0000 0.4404 0.5075 0.0520
+[Sphere] id=301 hostTet=812 N=0.5651 0.0000 0.3031 0.1318
+[Sphere] id=302 hostTet=1834 N=0.3211 0.1794 0.4995 -0.0000
+[Sphere] id=303 hostTet=1853 N=-0.0000 0.4449 0.4978 0.0573
+[Sphere] id=309 hostTet=851 N=0.0000 0.4978 0.4449 0.0573
+[Sphere] id=310 hostTet=833 N=0.1794 0.3211 0.4995 0.0000
+[Sphere] find_host_tet: found=206 / 311
+[Sphere] classify (HostTet->Region->Mode): proxy=206 free=105
+[Bond] bond_search_neighbor[CONTACT/default]: O(N^2) n_bond=566 gap_tol=2.500e-09 rcut_search=0.0071
+[Bond] create done: bonds=566
+[BR1] nodes=1008 tets=2015 | spheres=311 proxy=206 free=105 | bonds=566 PP=352 PF=38 FF=176
+[BR1] Load Path: Wall[Top] FEM=70 DEM=15 Total=85
+[BR1] Load Path: Wall[Bottom] FEM=66 DEM=15 Total=81
+[FEM] setup: nodes=1008 tets=2015 E=6.000e+10 nu=0.200 rho=2000.000
+[BR1] step=0 t=0.000e+00 ke_tot=1.341e-29 relres=9.002e-04 streak=0 react_streak=0 R_top=6.2450e-09 R_bot=1.2490e-08
+[BR1] step=10000 t=1.000e-04 ke_tot=2.027e-07 relres=4.929e-02 streak=0 react_streak=0 R_top=1.2378e+03 R_bot=3.6317e+01
+[BR1] step=20000 t=2.000e-04 ke_tot=4.032e-08 relres=2.449e-03 streak=0 react_streak=0 R_top=2.4734e+03 R_bot=7.2821e+01
+[BR1] step=30000 t=3.000e-04 ke_tot=2.226e-07 relres=6.027e-03 streak=0 react_streak=0 R_top=3.7115e+03 R_bot=1.1213e+02
+[BR1] step=40000 t=4.000e-04 ke_tot=2.557e-08 relres=3.892e-04 streak=0 react_streak=0 R_top=4.9486e+03 R_bot=1.5241e+02
+[BR1] step=50000 t=5.000e-04 ke_tot=1.642e-07 relres=1.591e-03 streak=0 react_streak=0 R_top=6.1871e+03 R_bot=1.8927e+02
+[BR1] step=60000 t=6.000e-04 ke_tot=4.381e-08 relres=2.908e-04 streak=0 react_streak=0 R_top=7.4267e+03 R_bot=2.2396e+02
+[BR1] step=70000 t=7.000e-04 ke_tot=2.021e-07 relres=9.661e-04 streak=0 react_streak=0 R_top=8.6668e+03 R_bot=2.6648e+02
+[BR1] step=80000 t=8.000e-04 ke_tot=2.873e-07 relres=1.001e-03 streak=0 react_streak=0 R_top=9.9125e+03 R_bot=3.1099e+02
+[BR1] step=90000 t=9.000e-04 ke_tot=3.631e-06 relres=8.835e-03 streak=0 react_streak=0 R_top=1.1168e+04 R_bot=3.7046e+02
+[BR1] step=100000 t=1.000e-03 ke_tot=1.472e-04 relres=2.357e-01 streak=0 react_streak=0 R_top=1.2437e+04 R_bot=4.3644e+02
+[BR1] step=110000 t=1.100e-03 ke_tot=5.962e-04 relres=1.139e+00 streak=0 react_streak=0 R_top=1.3437e+04 R_bot=2.3579e+02
+[BR1] step=120000 t=1.200e-03 ke_tot=7.630e-04 relres=1.567e+00 streak=0 react_streak=0 R_top=1.4693e+04 R_bot=2.9279e+02
+[BR1] step=130000 t=1.300e-03 ke_tot=9.513e-04 relres=2.174e+00 streak=0 react_streak=0 R_top=1.5807e+04 R_bot=2.0759e+02
+[BR1] step=140000 t=1.400e-03 ke_tot=9.421e-04 relres=1.923e+00 streak=0 react_streak=0 R_top=1.6977e+04 R_bot=1.9809e+02
+[BR1] step=150000 t=1.500e-03 ke_tot=9.530e-04 relres=1.664e+00 streak=0 react_streak=0 R_top=1.8254e+04 R_bot=2.2941e+02
+[BR1] step=160000 t=1.600e-03 ke_tot=6.721e-04 relres=7.709e-01 streak=0 react_streak=0 R_top=1.9408e+04 R_bot=2.1757e+02
+[BR1] step=170000 t=1.700e-03 ke_tot=7.344e-04 relres=6.695e-01 streak=0 react_streak=0 R_top=2.0763e+04 R_bot=3.4545e+02
+[BR1] step=180000 t=1.800e-03 ke_tot=8.504e-04 relres=6.646e-01 streak=0 react_streak=0 R_top=2.2017e+04 R_bot=4.2577e+02
+[BR1] step=190000 t=1.900e-03 ke_tot=8.156e-04 relres=5.886e-01 streak=0 react_streak=0 R_top=2.3168e+04 R_bot=3.7010e+02
+[BR1] step=200000 t=2.000e-03 ke_tot=9.302e-04 relres=7.017e-01 streak=0 react_streak=0 R_top=2.4352e+04 R_bot=3.5523e+02
+[BR1] step=210000 t=2.100e-03 ke_tot=1.044e-03 relres=5.715e-01 streak=0 react_streak=0 R_top=2.5785e+04 R_bot=5.9854e+02
+[BR1] step=220000 t=2.200e-03 ke_tot=2.197e-03 relres=7.004e-01 streak=0 react_streak=0 R_top=2.7126e+04 R_bot=7.2275e+02
+[BR1] step=230000 t=2.300e-03 ke_tot=5.763e-03 relres=8.332e-01 streak=0 react_streak=0 R_top=2.7977e+04 R_bot=3.9294e+02
+[BR1] step=240000 t=2.400e-03 ke_tot=1.499e-02 relres=8.686e-01 streak=0 react_streak=0 R_top=2.8800e+04 R_bot=1.0408e-08
+[BR1] step=250000 t=2.500e-03 ke_tot=2.592e-02 relres=5.984e-01 streak=0 react_streak=0 R_top=3.0000e+04 R_bot=1.0408e-08
+[BR1] step=260000 t=2.600e-03 ke_tot=1.100e-02 relres=1.168e-01 streak=0 react_streak=0 R_top=3.1200e+04 R_bot=1.0408e-08
+[BR1] step=270000 t=2.700e-03 ke_tot=3.149e-02 relres=3.864e-01 streak=0 react_streak=0 R_top=3.2400e+04 R_bot=1.0408e-08
+[BR1] step=280000 t=2.800e-03 ke_tot=5.584e-02 relres=1.618e+00 streak=0 react_streak=0 R_top=3.3600e+04 R_bot=1.0408e-08
+[BR1] step=290000 t=2.900e-03 ke_tot=3.170e-02 relres=7.812e-01 streak=0 react_streak=0 R_top=3.6070e+04 R_bot=1.1594e+03
+[BR1] step=300000 t=3.000e-03 ke_tot=3.370e-02 relres=6.592e-01 streak=0 react_streak=0 R_top=3.7104e+04 R_bot=1.4004e+03
+[BR1] step=310000 t=3.100e-03 ke_tot=6.828e-02 relres=1.161e+00 streak=0 react_streak=0 R_top=3.8038e+04 R_bot=5.2304e+02
+[BR1] step=320000 t=3.200e-03 ke_tot=1.175e-01 relres=1.884e+00 streak=0 react_streak=0 R_top=3.8400e+04 R_bot=1.0408e-08
+[BR1] step=330000 t=3.300e-03 ke_tot=8.762e-02 relres=6.837e-01 streak=0 react_streak=0 R_top=3.9712e+04 R_bot=4.2269e+02
+[BR1] step=340000 t=3.400e-03 ke_tot=1.275e-01 relres=1.004e+00 streak=0 react_streak=0 R_top=4.2662e+04 R_bot=1.8157e+03
+[BR1] step=350000 t=3.500e-03 ke_tot=2.037e-01 relres=1.839e+00 streak=0 react_streak=0 R_top=4.3387e+04 R_bot=2.4811e+03
+[BR1] step=360000 t=3.600e-03 ke_tot=1.253e-01 relres=5.816e-01 streak=0 react_streak=0 R_top=4.4087e+04 R_bot=6.1759e+02
+[BR1] step=370000 t=3.700e-03 ke_tot=2.147e-01 relres=1.135e+00 streak=0 react_streak=0 R_top=4.4400e+04 R_bot=1.0408e-08
+[BR1] step=380000 t=3.800e-03 ke_tot=2.081e-01 relres=8.025e-01 streak=0 react_streak=0 R_top=4.6852e+04 R_bot=1.6043e+03
+[BR1] step=390000 t=3.900e-03 ke_tot=1.955e-01 relres=5.635e-01 streak=0 react_streak=0 R_top=4.9835e+04 R_bot=2.0469e+03
+[BR1] step=400000 t=4.000e-03 ke_tot=3.562e-01 relres=1.088e+00 streak=0 react_streak=0 R_top=5.2183e+04 R_bot=2.2683e+03
+[BR1] step=410000 t=4.100e-03 ke_tot=2.153e-06 relres=1.085e-05 streak=0 react_streak=0 R_top=5.1336e+04 R_bot=2.4560e+03
+[BR1] step=420000 t=4.200e-03 ke_tot=1.250e-06 relres=7.529e-06 streak=8492 react_streak=1 R_top=5.1173e+04 R_bot=2.4606e+03
+[BR1] step=430000 t=4.300e-03 ke_tot=9.080e-07 relres=6.292e-06 streak=18492 react_streak=3 R_top=5.1054e+04 R_bot=2.4181e+03
+[BR1] step=440000 t=4.400e-03 ke_tot=7.112e-07 relres=5.564e-06 streak=28492 react_streak=0 R_top=5.0949e+04 R_bot=2.3645e+03
+[BR1] step=450000 t=4.500e-03 ke_tot=5.784e-07 relres=5.047e-06 streak=38492 react_streak=0 R_top=5.0854e+04 R_bot=2.3073e+03
+[BR1] step=460000 t=4.600e-03 ke_tot=4.817e-07 relres=4.645e-06 streak=48492 react_streak=0 R_top=5.0765e+04 R_bot=2.2486e+03
+[BR1] step=470000 t=4.700e-03 ke_tot=4.078e-07 relres=4.316e-06 streak=58492 react_streak=0 R_top=5.0681e+04 R_bot=2.1894e+03
+[BR1] step=480000 t=4.800e-03 ke_tot=3.496e-07 relres=4.036e-06 streak=68492 react_streak=0 R_top=5.0603e+04 R_bot=2.1307e+03
+[BR1] step=490000 t=4.900e-03 ke_tot=3.026e-07 relres=3.791e-06 streak=78492 react_streak=0 R_top=5.0529e+04 R_bot=2.0731e+03
+[BR1] step=500000 t=5.000e-03 ke_tot=2.641e-07 relres=3.573e-06 streak=88492 react_streak=0 R_top=5.0459e+04 R_bot=2.0170e+03

@@ -1,0 +1,21 @@
+gap=[4.8749999999999999e-01,5.1249999999999996e-01] width=2.4999999999999967e-02
+n_face_L=25 n_face_R=25
+mean_ux_face_L=5.8449463047338664e-11 mean_ux_face_R=5.8229406185716922e-10
+mean_uz_face_L=-4.7345333375281138e-05 mean_uz_face_R=-4.7397317258098251e-05
+mean_dux_dx_L=2.0557003393181947e-12 mean_dux_dx_R=1.1625156905498601e-09
+mean_theta_est_L=-1.5064204475862152e-04 mean_theta_est_R=-5.6300165434546370e-04
+eb_theta_Lface=-7.3734374999999989e-03
+eb_theta_Rface=-7.6234374999999991e-03
+proxy_x0_L=[4.8750000000000032e-01,4.8750000000000032e-01] mean_x_cur=4.8750000005761612e-01
+proxy_x0_R=[5.1250000000000029e-01,5.1250000000000029e-01] mean_x_cur=5.1250000005379071e-01
+free_x0_near_L=4.9250000000000033e-01 free_x0_near_R=5.0750000000000028e-01
+mean_abs_dL_meas_L=1.1565674717852609e-09 mean_abs_dL_meas_R=1.9567983272259469e-07
+mean_abs_dL_eb_L=1.2750000000000002e-07 mean_abs_dL_eb_R=1.2250000000000004e-07
+mean_abs_dux_meas_L=1.1565674667979309e-09 mean_abs_dux_meas_R=1.9567983075563511e-07
+mean_abs_dux_eb_L=1.2749999999999740e-07 mean_abs_dux_eb_R=1.2249999999999891e-07
+ratio_dL_meas_R_over_L=1.6919015751026279e+02
+ratio_dL_eb_R_over_L=9.6078431372549034e-01
+ratio_meas_over_eb_L=9.0711174257667501e-03
+ratio_meas_over_eb_R=1.5973863895722009e+00
+verdict=R_dL_real_bending_L_dL_suppressed
+note=EB predicts similar |dL| on L/R PF; if R~EB and L<<EB then R Delta_ux is real bending and L is suppressed co-motion

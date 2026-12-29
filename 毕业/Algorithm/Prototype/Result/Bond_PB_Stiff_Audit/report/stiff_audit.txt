@@ -1,0 +1,38 @@
+PARALLEL_MIN v0.1 macroscopic stiffness audit
+Method: kinematic probe + driver-set us/thb + one force eval (dt=0)
+No Bond Law code change. No 6x6. No T10/V2/BR2.
+Continuum: EA=EWH, GA=EWH/(2(1+nu)), EI=EWH^3/12
+Project calib: pb_kn=E/L0, pb_ks=pb_kn/(2(1+nu)), Rb=min(Ri,Rj)
+
+==== sec2x2 sp=0.005 section=2x2 n_sph=800 ====
+  Rb=2.500000e-03  A=1.963495e-05  I=3.067962e-11  J=6.135923e-11
+  pb_kn=1.200000e+13  pb_ks=5.000000e+12  kn_eff=pb_kn*A=2.356194e+08
+  scale check: pb_kn ~ E/sp = 1.200000e+13 (expect)
+  scale check: A ~ pi*(sp/2)^2 = 1.963495e-05
+  scale check: kn_eff ~ E*sp*pi/4 = 2.356194e+08
+  EA_c=6.000000e+06  EA_dem=4.712389e+06  ratio=7.853982e-01
+  GA_c=2.500000e+06  GA_dem=1.963495e+06  ratio=7.853982e-01
+  EI_c=5.000000e+01  EI_dem=4.933282e+03  ratio=9.866564e+01
+
+==== sec4x4 sp=0.0025 section=4x4 n_sph=6400 ====
+  Rb=1.250000e-03  A=4.908739e-06  I=1.917476e-12  J=3.834952e-12
+  pb_kn=2.400000e+13  pb_ks=1.000000e+13  kn_eff=pb_kn*A=1.178097e+08
+  scale check: pb_kn ~ E/sp = 2.400000e+13 (expect)
+  scale check: A ~ pi*(sp/2)^2 = 4.908739e-06
+  scale check: kn_eff ~ E*sp*pi/4 = 1.178097e+08
+  EA_c=6.000000e+06  EA_dem=4.712389e+06  ratio=7.853982e-01
+  GA_c=2.500000e+06  GA_dem=1.963495e+06  ratio=7.853982e-01
+  EI_c=5.000000e+01  EI_dem=4.938191e+03  ratio=9.876382e+01
+
+EI_dem/EI vs sp:
+  sp=0.005  EI_dem/EI=9.866564e+01
+  sp=0.0025  EI_dem/EI=9.876382e+01
+  ratio_(4x4/2x2)=1.000995e+00
+
+Scale objectivity notes:
+  pb_kn=E/L0 ~ 1/sp; A~sp^2; kn_eff=pb_kn*A ~ E*sp (like spring kn).
+  I~Rb^4~sp^4; Mb stiffness pb_kn*I ~ (E/sp)*sp^4 = E*sp^3.
+  Continuum EI fixed; if DEM bending dominated by pb_kn*I path,
+  EI_dem may shrink as sp decreases (non-objective vs continuum).
+  Chord axial path (kn_eff on outer rows) scales ~E*sp; number of
+  chords rises with section refinement — competition of mechanisms.

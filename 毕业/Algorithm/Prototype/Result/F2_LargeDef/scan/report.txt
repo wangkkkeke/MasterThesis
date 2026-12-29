@@ -1,0 +1,8 @@
+Acceptance A Large Deflection — T10 mesh scan
+Fz=-80.0 N  L=1.000  W=H=0.010  2H=0.0200 m
+EB tip (linear)=-5.333333e-01 m (informational)
+C3D4 F2 tip ~ -6.75e-3 m (locked, fails 2H)
+Gate: |tip_Uz| > 2H
+any_mesh_pass_2H=YES
+CSV=Result/F2_LargeDef/scan/sweep.csv
+Next: if YES -> lock mesh + Abaqus Explicit T10/C3D10 compare

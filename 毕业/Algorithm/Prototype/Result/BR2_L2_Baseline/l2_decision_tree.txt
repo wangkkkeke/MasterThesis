@@ -1,0 +1,29 @@
+L2 Decision Tree (Continuous Baseline first)
+============================================
+
+                 A1 Pure FEM (full disc, no DEM, no break)
+                              |
+           +------------------+------------------+
+           |                                     |
+    center sxx>0 AND syy<0                 otherwise
+    ratio ~ -1/3 OK                        |
+           |                               check:
+           |                                 - plate / contact
+           |                                 - BC / U ramp
+           |                                 - stress definition (done L1: OK)
+           v
+    P2 / G0 elastic (no break) still no mid/horizontal tension?
+           |
+      +----+----+
+      |         |
+     YES       NO (if eventually yes: separate study)
+      |
+      DEM Corridor / symbiotic continuity alters field;
+      also L2-C: Hondros CENTER point not on mesh (DEM_VOID)
+
+Standard triad for every future Brazilian run
+---------------------------------------------
+1. Center Probe     -> monitor/CenterStress.csv  (+ geo status DEM_VOID|FEM)
+2. Diameter Profile -> monitor/probe_* diameter
+3. Contour          -> vtk/stress_step_*.vtk  color sigma_xx
+4. P-delta          -> curve/history.csv or force_displacement.csv

@@ -1,0 +1,22 @@
+Phase-2 G5-4 â€?DEM Region Automatic Filling
+Mission: fill Inactive DEM + host association.
+Solver Invoked = 0 (must be 0)
+
+Mesh: FEM|DEM|FEM cubes L=20 mm
+Inactive Tet      = 5
+Generated Particle = 80  (target 80)
+RSA generated=86 rejected=6
+Tets with multi-particle host = 5
+Seed = 20260714  R = 1 mm
+
+Checks:
+  Automatic fill (N==target)         PASS
+  Fill + Inactive present            PASS
+  Every particle has Host            PASS
+  Host all Inactive (REGION_DEM)     PASS
+  Barycentric sum N ~ 1              PASS
+  Solver Invoked = 0 (no dynamics)   PASS
+RESULT: PASS
+
+*** Generator route FROZEN (G1â€“G5) ***
+Next: G6 Dynamic DEM Evolution

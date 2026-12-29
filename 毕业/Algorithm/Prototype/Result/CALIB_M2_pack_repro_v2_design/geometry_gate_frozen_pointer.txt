@@ -1,0 +1,19 @@
+v2 contract — Geometry Gate section UPDATED (definition freeze)
+BUILD_STAMP=geom_gate_frozen_v2_20260826
+Supersedes: qualitative PASS INTENT only for geom cleanliness cut.
+Full freeze text:
+  Result/CALIB_M2_v2_geom_gate_audit/report/geometry_gate_frozen.txt
+
+Three-layer Geometry Gate:
+  A Composition   — N + {Ri} fixed
+  B Topology      — phi_int, Z_int, Nb, fabric (fabric STRICT)
+  C OVclean       — ov_h<=1e-10 AND ov_h/R_min<=6.25e-8; n_ov diagnostic
+  M Macro         — ov_h>1e-6 OR ov_h/R_min>1e-4 => hard FAIL
+
+Overall Geometry PASS requires A+B+C (and not M).
+Offline rejudge: Overall NOT READY (B fails arr23; arr22 C depends on
+standard vs extended OVclean residual).
+
+FIXED / VARIED / DISABLED packing rules: unchanged from v2_contract_draft.
+GO_lock_kn_ks: NO
+GO_T2_Ft: HOLD

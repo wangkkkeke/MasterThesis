@@ -1,0 +1,11 @@
+M2 formal r=ks/kn -> nu round-1
+geometry=J3+ovclean seed=20260819 N=299 s=0.9980441050
+phi_all=0.8140274031 phi_int=0.8401999656
+bond_policy=CONTACT_poly gap<=max(1.0e-09,0.01*sumR)
+n_cand=548 n_bond=548 (topology FROZEN)
+kn=2.400000e+08 FIXED this round (NOT locked material final)
+Ft=immortal
+protocol=M1-like grip compression eps_a_max=5.0e-04
+scan_r=0.15 0.20 0.25 0.30 0.35
+nu_target_obs=0.26 (map only; do not lock r)
+E_anchors_obs: 60 GPa case; 68-69 GPa LDB

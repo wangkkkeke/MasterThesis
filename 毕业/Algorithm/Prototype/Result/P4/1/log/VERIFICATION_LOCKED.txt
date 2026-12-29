@@ -1,0 +1,7 @@
+Prototype V2 - P4.1 Bond Break Correctness
+RESULT: PASS
+Status: P4.1 FROZEN. Never-Heal explicitly verified
+(gap not covered by Phase-2 G6-5's monotonic ramp).
+VTK export is an optional debug hook only, not required
+acceptance evidence; promote to standard output in P4.2.
+Next: P4.2 Crack Evolution

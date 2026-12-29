@@ -1,0 +1,36 @@
+BR1.2C -- Boundary Completion Verification
+
+== Check3A: Load Path Connectivity ==
+  PASS
+
+Criterion:
+  At least one boundary completion sphere participates in
+  Wall -> Boundary Sphere -> Bond -> Existing DEM Network
+
+Result:
+  18 added spheres
+  10 connected (>=1 bond)
+  10 with load path to existing DEM
+  8 isolated (0 bonds)
+  Check3A PASS
+
+== Check3B: Isolated Boundary Sphere Statistics ==
+  WARNING
+
+Added spheres : 18
+Connected     : 10
+Isolated      : 8
+
+This metric is diagnostic only and
+does not affect Boundary Completion acceptance.
+
+== Check1: DEM contacts must engage and stay engaged (after step 2000) ==
+  top    seen_positive=1 ever_dropped_to_zero_after_settle=0 -> PASS
+  bottom seen_positive=1 ever_dropped_to_zero_after_settle=0 -> PASS
+
+== Check2: Wall Load Distribution ==
+  Sigma|F_wall->DEM| accumulated = 1.878357e+07
+  Sigma|F_wall->FEM| accumulated = 6.207509e+08
+  DEM share = 2.94 %
+  FEM share = 97.06 %
+  Check2 PASS (DEM share > 0)

@@ -1,0 +1,16 @@
+Phase-2 G1 â€?Structured Particle Generation
+DEM box: [0,20] mm cube (SI meters in code)
+Grid: 5x5x5  expect_N=125  got_N=125  R=0.001 m
+bond_num=0  node_num=0  tet_num=0  solver_invoked=0
+Checks:
+  N==125                 PASS
+  Radius                 PASS
+  All Inside Region      PASS
+  No Duplicate ID        PASS
+  No Duplicate Position  PASS
+  Match Theory Lattice   PASS
+  host_id==HOST_INVALID  PASS
+  region==DEM            PASS
+  bond_num==0            PASS
+  Solver not involved    PASS
+RESULT: PASS

@@ -1,0 +1,17 @@
+Phase-3 S3 â€?Automatic Interface Bond
+Topology only: Proxy-Free (1-to-many allowed).
+No Force / Mapping / DEM / FEM.
+
+n_proxy=10 n_free=80 n_iface=41 rcut=0.0120
+proxies with degree>1 (1-to-many)=5
+err_L0_max=0.000e+00
+
+Checks:
+  1 InterfaceBond > 0                   PASS
+  2 Ends = Proxy-Free only              PASS
+  3 No duplicate pairs                  PASS
+  4 L == L0                             PASS
+  5 All ACTIVE                          PASS
+  6 Force/Mapping/DEM/FEM = 0           PASS
+RESULT: PASS
+Next: S4 Automatic Force Return

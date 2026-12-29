@@ -1,0 +1,7 @@
+Nparticle=300
+Nbond=563
+Z_mean=3.753333
+Z_min=2
+Z_max=4
+expect_audit_N=300 expect_audit_Nbond_rcut1p05=563
+policy=DISTANCE rcut=4.200000e-03

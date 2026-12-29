@@ -1,0 +1,14 @@
+verdict=MIXED_BOUNDARY_AND_NETWORK
+primary=BOUNDARY_LOAD_STATE
+why=end ATTACH (inward C2+spring) dominate |fout|; outward-iface ATTACH still compress (geometry)
+F_interface=2.274083e+01 (outward if >0)
+F_hop1_net=-2.144566e+02
+share_comp_boundary=0.711 share_comp_network=0.289
+comp on iface_out: n=24 fout=-8.5578e+01
+comp on iface_in:  n=26 fout=-2.1086e+02
+top2 bonds=322,51 fout=-1.9194e+02
+c01_net without top2=-2.2513e+01
+comp ny0>0: n=26 fout=-5.0124e+01
+comp ny0<0: n=24 fout=-2.4632e+02
+AA1: fn=kn*(L-L0); tension => hop1 toward ATTACH (fout_h1>0); O_BR_VERT compresses 45deg with no C2
+no product change, no packing/kn/topology/Proxy, M2 not judged

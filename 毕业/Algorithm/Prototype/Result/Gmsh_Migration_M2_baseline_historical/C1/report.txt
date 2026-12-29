@@ -1,0 +1,3 @@
+C1 package=PASS tip_rel=0.0593 hypothesis=MIXED_or_MILD (inspect PF + dem_zones)
+max_rel=0.0593 @x=1.0000 rms_far=0.0411 rms_strip=0.0378
+tip pure=-1.287212e-02 sym=-1.363482e-02

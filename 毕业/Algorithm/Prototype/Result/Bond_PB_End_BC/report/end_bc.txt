@@ -1,0 +1,41 @@
+End BC / load transfer diagnostic
+PARALLEL_MIN v0.1 unchanged; sp=0.005 2x2 P=-1
+
+=== BC policy (code) ===
+fixed: MOTION_UNSET + pin x=x0 each step; v=w=0; thy forced 0
+       => ALL translation AND rotation locked at root (4 spheres)
+tip:   MOTION_FREE; Fz = P/n_tip each step (equal share)
+n_fixed=4 n_tip=4  P/n_tip=-2.500000e-01
+
+=== Tip load distribution ===
+equal share by construction: each tip sphere gets same Fz
+incident sum|Fs| range on tip spheres: min=4.674261e-01 max=4.674263e-01 ratio=1.0000
+sum fz_bond on tip (no load)=9.699537e-01  (expect ~ -P = 1.000000e+00)
+=> load NOT concentrated on 1 sphere; equal 4-way split.
+
+=== Fixed-end lock check (QS end) ===
+  id=0 y=-0.0025 z=-0.0025 |u|=0.000e+00 thy=0.000e+00 mode=-1
+  id=1 y=-0.0025 z=+0.0025 |u|=0.000e+00 thy=0.000e+00 mode=-1
+  id=2 y=0.0025 z=-0.0025 |u|=0.000e+00 thy=0.000e+00 mode=-1
+  id=3 y=0.0025 z=+0.0025 |u|=0.000e+00 thy=0.000e+00 mode=-1
+first free station x=xmin+sp: n=4 max|ux|=7.909456e-09 max|thy|=3.206039e-06
+EB at x=sp: thy=P*sp*(2L-sp)/(2EI)=-9.975000e-05
+Root locks full section (u=0,thy=0) — correct for clamp, but
+4-point discrete clamp can add short-wavelength shear constraint
+over first spacing vs continuum.
+
+=== Global reaction (bonds+tip load) ===
+R=(6.981285e-04,0.000000e+00,8.592652e-02)  target R=(0,0,1.000000e+00)
+My_root_from_fixed_f=1.369603e-02  target M=P*L=-1.000000e+00
+tip_DEM=-2.816915e-04 tip_EB=-6.666667e-03 |tip_EB/tip|=23.6666
+
+=== Verdict on 23.7x source ===
+tip equal-split: YES (Fs skew=1.00, n_tip=4, P/n=-2.500e-01)
+tip sum fz_bond vs -P: err=3.005e-02 OK
+fixed Rz from sphere_f=8.593e-02 (pin reaction NOT in sphere_f; QS Rerr often large — not used as primary load-path test)
+CONCLUSION: 23.7x NOT from single-sphere load injection
+or missing tip balls. Load is equal 4-way; tip bond Fz~-P.
+Fixed end locks all 4 spheres u+thy (full discrete clamp).
+That clamp can add short-range constraint over first sp,
+but primary stiffening remains lattice/Fs path — not unequal
+end-force allocation. Bond Law unchanged.

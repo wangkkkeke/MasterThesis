@@ -1,0 +1,12 @@
+BR2-B.2 Interface Traction Continuity (OBSERVE ONLY)
+B1 measure: after proxy_update. B2: t_n=Fn/A vs FEM n.sigma.n
+Note: bond_fs=Ft=0 (no tangential spring in current bond model).
+
+B1 Proxy kinematics: PASS  max_du=1.209e-17 (tol 1.0e-10)
+B2 Traction (diagnostic, no hard threshold):
+  n_pf=38  jump_tn mean=22.8686 max=768.3467
+  sign_ok among |sigma_fem|>1e6: 20/37 (54.1%)
+B3 Center tensile (diagnostic): n_tensile_pf=0 fn_sum=0.000e+00
+
+Solver unchanged: SYNC order, kn, kt, wall, packing, dt.
+CSV: Result/BR2_B2/curve/interface_traction.csv

@@ -1,0 +1,24 @@
+path=sphere_clear->proxy_update_t10->pp_apply_interaction_law->clear_f->force_mapping_proxy_to_t10; then assemble_internal variants
+pure_ref=Result/F1_T10_V2_Diag/report/pure_fem_LR_nodes.csv (match face+y+z)
+n_face_L=25 n_face_R=25 n_pure_hit=50 n_fixed_face=0
+n_proxy_L=4 n_proxy_R=4
+Fmap_sum_Fx_L=-5.2715826146074174e-04 Fmap_sum_Fx_R=8.4592062959387704e-04
+Fmap_sum_abs_Fx_L=1.1103047724400703e+00 Fmap_sum_abs_Fx_R=1.8785263922316324e+02
+Fmap_sum_Fz_L=-6.0882659068241557e-02 Fmap_sum_Fz_R=9.3863785944673306e-01
+Fmap_sum_abs_Fz_L=6.0882659068241557e-02 Fmap_sum_abs_Fz_R=9.3863785944674583e-01
+ratio_Fmap_abs_Fx_L_over_R=5.9105093068246009e-03
+ratio_Fmap_abs_Fz_L_over_R=6.4862777966496213e-02
+ratio_Fmap_signed_absFx_L_over_R=6.2317697786118331e-01
+cancel_ratio_signed_over_abs_Fx_L=4.7478699051453063e-04
+cancel_ratio_signed_over_abs_Fx_R=4.5031075053938904e-06
+Proxy_sum_fx_L=-5.2715826146068623e-04 Proxy_sum_fx_R=8.4592062959387704e-04
+Proxy_sum_abs_fx_L=1.1103047724400510e+00 Proxy_sum_abs_fx_R=1.8785263922316454e+02
+Proxy_sum_fz_L=-6.0882659068240502e-02 Proxy_sum_fz_R=9.3863785944675215e-01
+Proxy_sum_abs_fz_L=6.0882659068240502e-02 Proxy_sum_abs_fz_R=9.3863785944675215e-01
+ratio_Proxy_abs_fx_L_over_R=5.9105093068244569e-03
+sum_abs_ux_pure_L=5.1795733151621670e-04 sum_abs_ux_pure_R=5.5421139953037990e-04
+sum_abs_ux_v2_L=1.1447419246413126e-05 sum_abs_ux_v2_R=2.5853223770688771e-05
+sum_abs_dux_L=5.0650991226980357e-04 sum_abs_dux_R=5.2841261921454663e-04
+ratio_abs_ux_v2_L_over_R=4.4278498294637042e-01
+verdict=R_map_abs_Fx_dominates_L_not_Fx_suppressor
+note=Σ|F| catches opposing loads; L Σ|Fx|<<R so L axial strain loss is NOT from abnormally large L-side map/proxy Fx; R has large canceling mid-node Fx pairs; face nodes not fixed

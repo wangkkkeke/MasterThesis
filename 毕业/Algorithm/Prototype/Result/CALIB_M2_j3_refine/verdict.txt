@@ -1,0 +1,20 @@
+J3 refinement probe
+NOT formal packing; harden SKIP; Lock unchanged
+params: quench_mult=4 requench_rounds=4 ds_tol=1e-4
+
+EXIT A:
+  phi_all=0.810763 phi_int=0.833151 s=0.996041
+  ov_hard=1.407272e-06 n_ov=227
+  Z_all=4.1137 Z_int=4.4483 orient_aniso=1.0503
+  phi_cand_captured=0 phi_cand=0.000000 s_cand=0.000000
+  seed_repro=PASS
+
+ACCEPT PATH:
+accept_rows=15 best_phi=0.810763 best_idx=14
+first_phi083=NONE
+best_accept: idx=14 s=0.996041 phi=0.810763 phi_int=0.833151 ov=1.410e-06 n_ov=480 Z_int=4.431 aniso=1.046 Rfam=1
+
+Q1_natural_phi_band_0p83_0p85=NO
+Q2_stuck_mechanism=PHI_SHORT (exit_phi=0.8108 s=0.9960; growth near s~1 with residual soft contacts)
+NOTE: first phi>=0.83 is candidate only; see neighbors.
+GO_formal_E_nu=NO

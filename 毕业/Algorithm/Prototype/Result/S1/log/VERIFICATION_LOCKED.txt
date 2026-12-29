@@ -1,0 +1,4 @@
+Prototype Phase-3 S1 PASS
+Generator -> Symbiotic Runtime data pipeline OK.
+hostTet + Ni consumed; Solver/Bond/Mapping = 0.
+Next: S2 Batch Proxy Update

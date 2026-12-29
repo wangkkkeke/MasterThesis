@@ -1,0 +1,4 @@
+Prototype Phase-3 S5-2 PASS
+System Validation: 2000-step FPBDM coupled loop.
+No new modules. VTK+pvd ready.
+Phase-3 Symbiotic Coupling FROZEN.

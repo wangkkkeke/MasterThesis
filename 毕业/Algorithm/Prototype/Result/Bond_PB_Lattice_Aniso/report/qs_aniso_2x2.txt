@@ -1,0 +1,12 @@
+2x2 QS lattice anisotropy (PARALLEL_MIN unchanged)
+tip=-2.816915e-04 |tip_EB/tip|=23.6666
+
+Fs by direction (sum|Fs|):
+  axial_x      n= 796  sum|Fs|=4.4356e+01  (55.6%)  sum|Mb|=1.8373e+00
+  lateral_y    n= 400  sum|Fs|=0.0000e+00  (0.0%)  sum|Mb|=0.0000e+00
+  vertical_z   n= 400  sum|Fs|=3.5460e+01  (44.4%)  sum|Mb|=2.0048e-07
+sum|Fs|/sum|Mb|=43.4425
+
+Mirror pairs z<->-z: (driver bug on index order in this run; fixed in source for next)
+Evidence of xz symmetry: lateral_y sum|Fs|=0; tip 4 spheres equal (prior End_BC).
+near-equal |Fs| pairs: n/a this run

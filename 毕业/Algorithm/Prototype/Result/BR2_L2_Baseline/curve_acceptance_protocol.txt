@@ -1,0 +1,114 @@
+Brazilian Curve Acceptance Protocol (Frozen)
+============================================
+Confirmed by user 2026-08-06. Do not expand the curve set without new
+agreement. Implements L2 object rules (A1 vs Corridor DEM_VOID).
+
+---------------------------------------------------------------------------
+1. Curve inventory (authoritative)
+---------------------------------------------------------------------------
+Curve                        Reference              Role
+---------------------------  ---------------------  ----------------------
+sigma_xx vs P                Hondros                PRIMARY acceptance
+sigma_yy vs P                Hondros                PRIMARY acceptance
+sigma_xx/sigma_yy vs P       Hondros (-1/3 center)  PRIMARY acceptance
+P vs delta                   A1 Pure FEM            PRIMARY acceptance
+nominal sigma vs eps         literature / code      AUX (reading bridge)
+peak tensile strength        ASTM / ISRM            AUX fracture only
+crack length vs delta        none                   DISPLAY only
+
+Do NOT add more acceptance curves by default.
+
+---------------------------------------------------------------------------
+2. Definitions (shared by all PRIMARY curves)
+---------------------------------------------------------------------------
+P     = 0.5 * (|R_top| + |R_bot|)
+        Also check residual |R_top - R_bot| / max(|R_t|,|R_b|) is small.
+delta = |u_top - u_bot| preferred (relative diametral closing).
+        If history uses |u_top|+|u_bot|, label explicitly; do not mix unlabeled.
+Regime for stress PRIMARY:
+        elastic, bond breaks == 0 (or pre first_break_step exclusive).
+Approach segment:
+        initial geometric gap (mesh AABB vs plate face) must be annotated
+        or removed by seat; do not interpret as material compliance.
+
+BC labels (must not mix on one comparison plot without tags):
+        dual_plate | botfixed | (seat protocol noted)
+
+---------------------------------------------------------------------------
+3. Probe objects (L2-C)
+---------------------------------------------------------------------------
+A1 Pure FEM:
+  Geometric center window; continuum point exists.
+  ONLY case allowed to claim Hondros center closed-form match.
+
+Corridor (G0 / P2 / elastic botfixed):
+  Driver sample_near_center_fem (mid band):
+    |y| < Y_CUT, BAND_HALF < |x| < BAND_HALF + 2*SPACING
+  NEVER report DEM_VOID (0,0) as Hondros center.
+
+---------------------------------------------------------------------------
+4. Pass criteria (practical)
+---------------------------------------------------------------------------
+A1 (mandatory primary anchor):
+  - sigma_xx > 0, sigma_yy < 0 under load
+  - ratio near -1/3 (document err_ratio; ~ few percent class is good evidence)
+  - sigma(P) same sign branch as Hondros; absolute errs observational if needed
+  - P-delta: settled residual ok; used as reference shape/scale for others
+
+Corridor elastic PRIMARY (relative, not continuum center close):
+  - same sign pair at driver probe (L2-B)
+  - ratio trend as characteristic
+  - P-delta vs A1: explainable deviation only; NO claim "Hondros recovered"
+
+Corridor fracture:
+  - not used for Hondros PRIMARY
+  - peak strength AUX; crack length-delta DISPLAY
+
+FAIL first actions (order):
+  1) seat / gap / P-delta definition
+  2) elastic window / break pollution
+  3) probe object
+  Do NOT alpha-scan to force curve match.
+
+---------------------------------------------------------------------------
+5. Case x curve matrix
+---------------------------------------------------------------------------
+Case                 sx-P  sy-P  ratio  P-d     nom/peak/crack
+-------------------  ----  ----  -----  ------  ---------------
+A1 pure FEM          PRI   PRI   PRI    self    AUX optional
+P2 dual elastic*     PRI** PRI** PRI**  vs A1   n/a peak
+P2 botfixed elastic* PRI** PRI** PRI**  vs A1   n/a (seat required)
+P2 fracture          ---   ---   ---    show    peak AUX + crack DISPLAY
+
+*  immortal Ft or pre-break window
+** Corridor driver band; not geometric center Hondros close-form
+
+---------------------------------------------------------------------------
+6. Minimal on-disk products
+---------------------------------------------------------------------------
+monitor/CenterStress.csv       -> sigma_xx(P), sigma_yy(P), ratio
+curve/force_displacement.csv   -> P(delta)  [or history load/disp if fd empty]
+optional:
+  nom_stress_strain (derived)
+  strength_peak note
+  crack_vs_disp (display)
+
+Standard triad still applies: Center + Diameter + Contour VTK for field review
+(not extra acceptance curves).
+
+---------------------------------------------------------------------------
+7. Paper wording freeze
+---------------------------------------------------------------------------
+ALLOWED:
+  Main acceptance = elastic center-like stress triad vs Hondros (A1 closed-form;
+  Corridor characteristic under driver probe) + P-delta vs A1.
+FORBIDDEN:
+  Claiming Corridor geometric-center Hondros recovery
+  Using post-break mid-band sxx as elastic acceptance
+  Adding curve families without protocol change
+
+Related freezes:
+  Result/BR2_L2_Baseline/l2c_validation_methodology.txt
+  Result/BR2_L2_Baseline/brazilian_sampling_standard.txt
+  Result/BR2_L2_Baseline/l2a_continuous_baseline_verdict.txt
+  Result/BR2_L2_Baseline/l2b_elastic_window_verdict.txt

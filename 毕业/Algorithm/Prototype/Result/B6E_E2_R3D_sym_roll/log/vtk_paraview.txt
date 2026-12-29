@@ -1,0 +1,7 @@
+B6-E2-R3D ParaView checklist
+View A whole: Mesh(opacity) + Particle + Disc + Crack
+View B under cutter: Threshold Particle near tip; Crack DistToTip
+View C Detached==1 + ClusterID on Particle/Crack
+Particle fields: Detached, ClusterID, Damage, BondBrokenCount, Displacement, Velocity
+Crack fields: Broken, BreakStep, ClusterID, DistToTip
+morphology: true 3D DEM pocket; FEM FAR only (void cavity)

@@ -53,10 +53,10 @@ All later Benchmarks must use this set unless Acceptance case documents a delibe
 | **B0** | Pure DEM Reference | 对照底座 | with B4/B5 |
 | **B1-Ref** | Pure FEM Reference | 对照底座 | with B4/B5 |
 | **B4** | Brazilian | 岩石压溃；三模型对照；Acceptance B | **next / highest** |
-| **B5** | Rock Cutter | 滚刀破岩简易；三模型对照；Acceptance B | high |
+| **B5** | Rock Cutter | 二维压入；设计：`B5_CUTTER_VERIFICATION_DESIGN.md` | **Formal BLOCKED / Exploratory ALLOWED**（`B5E_*`≠正式 PASS） |
 | **B5-ModeI** | Mode I (deferred) | Prefcrack / SIF / path | post-acceptance |
 
-**Active order:** F2 (Foundation) → **B4** → **B5** → F3 / MxSim 同步 → Large deflection（A）。
+**Active order:** F2 → **B4**（正式材料）∥ **B5-E**（探针，`B5E_*`）→ **B5 Formal**（`B5_*`）→ MxSim / Large deflection（A）。
 
 ---
 
@@ -69,7 +69,7 @@ All later Benchmarks must use this set unless Acceptance case documents a delibe
 | B1R | Interface continuity (jump) | EB tip accuracy |
 | B3 | A→B→C arrival; continuous FEM–DEM–FEM transmission; bond stable | Classic wave T/R or rod cp accuracy |
 | B4 | Brazilian：强度/裂纹 + 三模型对照（vs DEM ≤20%） | 仅展示共生云图 |
-| B5 | Rock Cutter：破岩效果 + 三模型对照 | Mode-I（已改编号 B5-ModeI，后置） |
+| B5 | Rock Cutter Formal：`F_peak`/`F–δ`/破坏区 vs Pure DEM ≤20%（B4 后；`B5_*`） | Mode-I 后置；滚动/温度；**B5-E（`B5E_*`）不得当正式 PASS** |
 | B3+ | Measured `c` from probe arrival | Window ratios as reflection coeff. |
 
 B2+ evidence (`Result/B2plus/`):

@@ -1,0 +1,2 @@
+removing inward spokes disconnects ATTACH from hop1 (FAIL_NO_PATH); no remaining equal-r/circumferential ATTACH path to carry load
+V0=FAIL V1=FAIL_NO_PATH

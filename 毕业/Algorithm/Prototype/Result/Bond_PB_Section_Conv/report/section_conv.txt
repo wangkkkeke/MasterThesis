@@ -1,0 +1,45 @@
+PARALLEL_MIN section convergence (pure DEM) — PARTIAL REPORT
+================================================================
+Stopped 6x6 by user request (2026-08-21). Bond Law v0.1 unchanged.
+No T10/FEM/V2/BR2.
+
+Fixed: L=1, W=H=0.01, E=6e10, nu=0.2, P=-1 N
+tip_EB = -6.6666666666666654e-03
+
+Status
+------
+sec2x2  COMPLETE  (sp=0.005,   grid 200x2x2,  n_sph=800,   n_bond=1596)
+sec4x4  COMPLETE  (sp=0.0025,  grid 400x4x4,  n_sph=6400,  n_bond=15984)
+sec6x6  ABORTED   (sp=1/600,   grid 600x6x6,  n_sph=21600, n_bond=57564)
+                  last log: step=3600000 t=7.155e-02 tip=-3.8803e-05
+                  (not quasistatic; Rerr~1; do not use as converged tip)
+
+Completed results (from run_log end lines)
+-----------------------------------------
+tag     sp        n_sec   tip           err_EB   max|Mb|     qs
+sec2x2  0.005     4       -2.209443e-04 0.9669   4.544e-03   YES
+sec4x4  0.0025    16      -7.742743e-05 0.9884   1.949e-04   YES
+
+x-w curves
+----------
+Result/Bond_PB_Section_Conv/curve/xw_sec2x2.csv
+Result/Bond_PB_Section_Conv/curve/xw_sec4x4.csv
+(no xw_sec6x6.csv — aborted before end dump)
+
+Judgement (measured only; 2x2 vs 4x4)
+------------------------------------
+1. tip |2x2| > |4x4|  (-2.21e-4 -> -7.74e-5): finer section became stiffer / smaller tip.
+2. err_EB increased 0.9669 -> 0.9884: NOT moving toward EB.
+3. max|Mb| dropped 4.54e-3 -> 1.95e-4: Mb present but smaller on finer mesh in this run.
+4. Both tips still ~1–2 orders below |tip_EB|=6.67e-3.
+5. Therefore: with current PARALLEL_MIN v0.1 + SC topology + project calib,
+   refining 2x2->4x4 does NOT show continuum bending convergence to EB.
+
+Caveats
+-------
+- Rerr stayed ~1 during evolution (fixed-end reaction not balancing tip load well).
+- 4x4 may have hit STEPS_CAP before full T_END physical time.
+- 6x6 mid-run tip ~ -3.9e-5 is consistent with the same "finer -> smaller tip" trend,
+  but is NOT a valid end-state for convergence claim.
+
+toward_EB (2x2->4x4) = NO_err_not_decreased

@@ -1,0 +1,4 @@
+Prototype Phase-2 V1 PASS
+Mechanical suite: tension / compression / shear / perturb.
+Next feature: G4 Random Packing Generator
+(Cell Linked List deferred.)

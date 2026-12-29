@@ -1,0 +1,3 @@
+BR2_F Phase2=PASS Phase3_Layer3=COMPLETE
+broken=0→3 events=3 delta=3 cluster=2
+first_break id=283 step=1411 t=1.411000e-05

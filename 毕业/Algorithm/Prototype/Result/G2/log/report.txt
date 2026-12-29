@@ -1,0 +1,14 @@
+Phase-2 G2 — Brute-force Neighbor + Automatic Bond Generation
+Particles N=125  spacing=0.0045 m  rcut=0.004545 m
+expect_face=300  expect_bruteforce=300  bond_num=300
+node_num=0 tet_num=0 solver_invoked=0
+Checks:
+  Particle N==125          PASS
+  Bond count correct       PASS
+  No duplicate Bond        PASS
+  No self Bond             PASS
+  Initial L==L0 (fn=0)     PASS
+  Endpoints valid          PASS
+  All ACTIVE               PASS
+  Solver not involved      PASS
+RESULT: PASS

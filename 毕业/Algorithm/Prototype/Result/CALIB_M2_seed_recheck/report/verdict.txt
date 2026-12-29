@@ -1,0 +1,5 @@
+M2 seed recheck
+n_ok=4 / 5
+SEED_RECHECK: FAIL (incomplete)
+GO_lock_kn_ks: NO
+GO_T2_Ft: NO

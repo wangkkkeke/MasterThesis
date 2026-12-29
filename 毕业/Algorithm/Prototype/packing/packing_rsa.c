@@ -32,22 +32,30 @@ static double lerp(double a, double b, double t)
     return a + (b - a) * t;
 }
 
-static int overlaps_existing(int n_acc, double x, double y, double z, double R)
+static int violates_min_separation(int n_acc, double x, double y, double z,
+                                   double R, double min_center_lambda)
 {
     int i;
     double dx, dy, dz, d;
-    double lim = 2.0 * R;
+    double lim = min_center_lambda * 2.0 * R;
+
+    if (min_center_lambda <= 0.0)
+        min_center_lambda = 1.0 + 1.0e-9;
 
     for (i = 0; i < n_acc; ++i) {
         dx = sphere_x[i] - x;
         dy = sphere_y[i] - y;
         dz = sphere_z[i] - z;
         d = sqrt(dx * dx + dy * dy + dz * dz);
-        if (d <= lim + 1.0e-15) {
+        if (d < lim - 1.0e-12)
             return 1;
-        }
     }
     return 0;
+}
+
+static int overlaps_existing(int n_acc, double x, double y, double z, double R)
+{
+    return violates_min_separation(n_acc, x, y, z, R, 1.0 + 1.0e-9);
 }
 
 static void write_particle(int i, double x, double y, double z,
@@ -142,10 +150,11 @@ int packing_generate_rsa(double xmin, double ymin, double zmin,
  *
  * Packing code never knows Cylinder / Tet / L — only the callback.
  */
-int packing_generate_rsa_region(double xmin, double ymin, double zmin,
+int packing_generate_rsa_region_minlambda(double xmin, double ymin, double zmin,
                                 double xmax, double ymax, double zmax,
                                 int n_target, double radius, double mass,
                                 unsigned seed, long max_trials,
+                                double min_center_lambda,
                                 PackingRegionFn inside, void *ctx,
                                 long *n_generated, long *n_rejected)
 {
@@ -162,6 +171,8 @@ int packing_generate_rsa_region(double xmin, double ymin, double zmin,
         fprintf(stderr, "[Packing] rsa_region: invalid args\n");
         return -1;
     }
+    if (min_center_lambda < 1.0)
+        min_center_lambda = 1.0;
     if (!(xmax > xmin && ymax > ymin && zmax > zmin)) {
         fprintf(stderr, "[Packing] rsa_region: empty bbox\n");
         return -1;
@@ -173,9 +184,8 @@ int packing_generate_rsa_region(double xmin, double ymin, double zmin,
     }
     if (max_trials <= 0) {
         max_trials = (long)n_target * 200000L;
-        if (max_trials < 200000L) {
+        if (max_trials < 200000L)
             max_trials = 200000L;
-        }
     }
 
     rng_seed(seed);
@@ -191,7 +201,7 @@ int packing_generate_rsa_region(double xmin, double ymin, double zmin,
             rejected++;
             continue;
         }
-        if (overlaps_existing(n_acc, x, y, z, radius)) {
+        if (violates_min_separation(n_acc, x, y, z, radius, min_center_lambda)) {
             rejected++;
             continue;
         }
@@ -200,23 +210,34 @@ int packing_generate_rsa_region(double xmin, double ymin, double zmin,
     }
 
     sphere_num = n_acc;
-    if (n_generated) {
+    if (n_generated)
         *n_generated = trials;
-    }
-    if (n_rejected) {
+    if (n_rejected)
         *n_rejected = rejected;
-    }
 
     if (n_acc < n_target) {
         fprintf(stderr,
-                "[Packing] rsa_region: incomplete n=%d/%d gen=%ld rej=%ld\n",
-                n_acc, n_target, trials, rejected);
+                "[Packing] rsa_region: incomplete n=%d/%d gen=%ld rej=%ld min_lam=%.4f\n",
+                n_acc, n_target, trials, rejected, min_center_lambda);
         return -1;
     }
 
-    printf("[Packing] rsa_region: n=%d gen=%ld rej=%ld accept=%.1f%%\n",
-           sphere_num, trials, rejected,
+    printf("[Packing] rsa_region: n=%d gen=%ld rej=%ld min_lam=%.4f accept=%.1f%%\n",
+           sphere_num, trials, rejected, min_center_lambda,
            100.0 * (double)n_acc / (double)trials);
     return 0;
+}
+
+int packing_generate_rsa_region(double xmin, double ymin, double zmin,
+                                double xmax, double ymax, double zmax,
+                                int n_target, double radius, double mass,
+                                unsigned seed, long max_trials,
+                                PackingRegionFn inside, void *ctx,
+                                long *n_generated, long *n_rejected)
+{
+    return packing_generate_rsa_region_minlambda(
+        xmin, ymin, zmin, xmax, ymax, zmax,
+        n_target, radius, mass, seed, max_trials,
+        1.0 + 1.0e-9, inside, ctx, n_generated, n_rejected);
 }
 

@@ -1,0 +1,3 @@
+C1 package=PASS tip_rel=43.5026 hypothesis=GLOBAL_STIFFNESS (gap distributed along beam)
+max_rel=43.5026 @x=1.0000 rms_far=24.0867 rms_strip=1.9641
+tip pure=-1.354571e-02 sym=-6.028192e-01

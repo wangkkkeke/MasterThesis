@@ -1,0 +1,4 @@
+Prototype Phase-2 G3 PASS
+Integrated DEM Solver: Generator output drives frozen Solver.
+Rest / rigid / stretch+AR / dem_step verified.
+Next: G4 Cell Linked List Optimization

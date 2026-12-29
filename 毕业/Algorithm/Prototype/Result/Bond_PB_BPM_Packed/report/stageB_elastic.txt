@@ -1,0 +1,34 @@
+BPM_PACKED Stage B — kinematic macro elastic probes
+Frozen: Stage A packing+CONTACT+PARALLEL_MIN v0.1
+No cantilever QS; no Bond Law / packing change
+
+Continuum: E=6.000e+10 nu=0.20 G=2.500e+10
+
+=== EA / EA_c ===
+  x: EA=2.264065e+06  EA_c=6.000000e+06  ratio=0.377344  kin=1 force=1
+  y: EA=2.495916e+08  EA_c=6.000000e+08  ratio=0.415986  kin=1 force=1
+  z: EA=2.534181e+08  EA_c=6.000000e+08  ratio=0.422364  kin=1 force=1
+  aniso_EA = |max|/|min| = 1.119306
+  sym_EA_yz (min/max |r|) = 0.984900
+
+=== GA / GA_c ===
+  xy: GA=1.365566e+06  ratio=0.546226  kin=1 force=1
+  xz: GA=1.456820e+06  ratio=0.582728  kin=1 force=1
+  yz: GA=1.652101e+08  ratio=0.660840  kin=1 force=1
+  aniso_GA = |max|/|min| = 1.209829
+  sym_GA_xyxz (min/max |r|) = 0.937361
+
+=== EI / EI_c ===
+  about y: EI=1.630997e+01  EI_c=5.000000e+01  ratio=0.326199  kin=1 force=1
+  about z: EI=1.803734e+01  EI_c=5.000000e+01  ratio=0.360747  kin=1 force=1
+  aniso_EI = |max|/|min| = 1.105909
+  sym_EI_yz (min/max |r|) = 0.904233
+
+Stage B gates:
+  kinematics (field applied exactly): PASS
+  force finite nonzero: PASS
+  ratios in [0.05,20.00]: PASS
+  anisotropy max/min <= 3.00: PASS
+
+Stage B overall: PASS
+If FAIL: discuss packing / micro-calib separately; do not change PARALLEL_MIN formula.

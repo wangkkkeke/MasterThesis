@@ -1,0 +1,18 @@
+§4.3 单轴拉伸杆 — 作图说明（成章包装）
+====================================
+数据来源：Result/B2、B2plus、B3（已冻 Method Verification）
+出图：python tools/plot_ch43_tension_rod.py
+输出：Result/Ch43_TensionRod/figure/
+
+图清单
+------
+fig43_tip_ux         端部位移时程 vs FL/(EA)；终值误差 0.81%
+fig43_stress_strain  表观应力–应变 vs E=60 GPa 线
+fig43_ux_profile     轴向位移剖面 vs 一维解析；灰带为 DEM 区
+fig43_wave_probes    B3 探针 A/B/C；竖线为到达时刻；A→B→C
+fig43_energy         B3 动能/应变能/势能
+
+正文引用建议
+------------
+连续响应对照采用一维解析，不另跑 Pure FEM（本包装约定）。
+开题几何差异见 table4_2_tension_rod.txt 脚注。

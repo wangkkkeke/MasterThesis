@@ -1,0 +1,197 @@
+======================================================================
+1-s2.0-S0013794423001170-main.txt
+
+[HEAD]
+Engineering Fracture Mechanics 282 (2023) 109159
+Available online 4 March 2023
+0013-7944/© 2023 Published by Elsevier Ltd.
+Rock fragmentation using the disc tool assisted by the
+prefabricated kerf: Numerical modelling based on discrete element
+method (DEM)
+Xiaodi Zhang a, Hongxiang Jiang a,b,*, Hongsheng Li a,b,**, Congcong Gu a,
+Liang Zhao c
+a School of Mechatronic Engineering, China University of Mining and Technology, Xuzhou 221116, China
+b Jiangsu Province and Education Ministry Co-sponsored Collaborative Innovation Center of Intelligent Mining Equipment, Xuzhou 221008, China
+c Azure Mining Technology Pty Ltd, Chatswood, NSW 2067, Australia
+A R T I C L E  I N F O
+Keywords:
+Rock fragmentation mechanism
+Cracks propagation
+Disc tool
+
+[HITS]
+- ical modelling based on discrete element method (DEM) Xiaodi Zhang a, Hongxiang Jiang a,b,*, Hongsheng Li a,b,**, Congcong Gu a, Liang Zhao
+- ntation mechanism Cracks propagation Disc tool DEM Prefabricated kerf A B S T R A C T To improve the hard rock cuttability of disc tool
+- nteraction based on the Discrete Element Method (DEM) is established to reveal the mechanism of rock fragmentation mechanism by disc tool and
+- pression strength (UCS) test of the rock, and the cutting force signals in tests and simulations are compared, thus providing the effectiveness of the p
+- gation microscopically and the variations in the cutting force macroscopically, and the cutting depth of disc tool under the optimal rock fragmentation
+- ull-face tunnelling [1,2], which pene­ trates the disc cutter into the tunnel face through a huge thrust, and drives the disc cutter to roll on the roc
+- tunnel face through a huge thrust, and drives the disc cutter to roll on the rock face through the rotation of the cutterhead. The partial-face tunnel
+- disc cutter to roll on the rock face through the rotation of the cutterhead. The partial-face tunnel excavation mainly relies on the roadheader
+- nneling equipment, TBM requires a huge thrust to penetrate the disc cutter into the tunnel face, as well as a large turning radius. Compared with t
+- ent, TBM requires a huge thrust to penetrate the disc cutter into the tunnel face, as well as a large turning radius. Compared with the TBM, the roadh
+
+======================================================================
+1-s2.0-S0959652623003189-main.txt
+
+[HEAD]
+Journal of Cleaner Production 391 (2023) 136160
+Available online 28 January 2023
+0959-6526/© 2023 Elsevier Ltd. All rights reserved.
+Optimization of rock cutting process parameters with disc cutter for wear
+and cutting energy reduction based on the discrete element method
+Yu Sun a,b, Chenguang Guo a,b,*, Qiang Li a, Haitao Yue a, Jianzhuo Zhang a, Chaoyue Wang a,
+Zhicheng Hu a, Tao Bo a
+a School of Mechanical Engineering, Liaoning Technical University, Fuxin, 123000, China
+b Key Laboratory of Large-scale Industrial and Mining Equipment of Liaoning Province, Fuxin, 123000, China
+A R T I C L E  I N F O
+Handling Editor: Panos Seferlis
+Keywords:
+Discrete element method
+Disc cutter
+Cutting process parameters
+Cutting wear
+
+[HITS]
+- imization of rock cutting process parameters with disc cutter for wear and cutting energy reduction based on the discrete element method Yu Sun a,b,
+- os Seferlis Keywords: Discrete element method Disc cutter Cutting process parameters Cutting wear Cutting energy consumption Cutting performanc
+- ng specific energy and broken rock volume of the disc cutter was analyzed. The prediction models of cutting wear and cutting specific energy were esta
+- The experiment verifies the reli­ ability of the disc cutter wear and energy consumption optimization models. The conclusion is as follows: The cutti
+- depth has the greatest effect on the wear of the disc cutter, followed by the spindle speed, while the swing arm speed has the least effect on the we
+- arm speed has the least effect on the wear of the disc cutter. With the increase of the swing arm speed and cutting depth, the wear of the disc cutter
+- ing arm speed and cutting depth, the wear of the disc cutter increases. The maximum cutting wear can reach 4.75 mm and 5.03 mm. The average cutting w
+- e decrease of the spindle speed, the wear of the disc cutter increases, and the maximum wear and average wear can reach 4.71 mm and 2.30 mm. The incre
+- spindle speed, the rock cutting efficiency of the disc cutter becomes larger, and the energy consumption first decreases and then increases. Too small
+- ng arm speed v = 5 mm/s, the spindle speed n = 99 r/min and the cutting depth h = 14 mm, the wear and energy consumption of the disc cutter are
+
+======================================================================
+1-s2.0-S1365160925002254-main.txt
+
+[HEAD]
+Experimental and numerical study on rock breaking characteristics of TBM
+disc cutter under coupled static-dynamic loading
+Zenghui Liu a,b, Shouwu Su a,b, Shiguang Zhao a,b, Yanlong Zheng c,*
+a Engineering Research Center of Dredging Technology, Hohai University, Changzhou, 213022, Jiangsu, China
+b College of Mechanical and Electrical Engineering, Hohai University, Changzhou, 213022, Jiangsu, China
+c School of Civil Engineering, Southeast University, Nanjing, 211189, China
+A R T I C L E  I N F O
+Keywords:
+TBM disc cutter
+Linear cutting tests
+Coupled static-dynamic loading
+Finite-discrete element method
+Rock-breaking efficiency
+A B S T R A C T
+Coupled static-dynamic loading is a promising technique for enhancing the rock-breaking efficiency of tunnel
+boring machines (TBMs) under hard rock conditions. This study investigates the effects of coupled static-dynamic
+
+[HITS]
+- al study on rock breaking characteristics of TBM disc cutter under coupled static-dynamic loading Zenghui Liu a,b, Shouwu Su a,b, Shiguang Zhao a,b, Y
+- 11189, China A R T I C L E I N F O Keywords: TBM disc cutter Linear cutting tests Coupled static-dynamic loading Finite-discrete element method Rock-b
+- ading on the rock-breaking characteristics of TBM disc cutters using scaled linear cutting tests and finite­ –discrete element method (FDEM) simulation
+- ting tests and finite­ –discrete element method (FDEM) simulations. Scaled test results indicate that, compared to static loading, coupled sta
+- and specific energy by up to 46 %. A validated FDEM model is developed to explore the influence of cutting penetration, speed, spacing, and i
+- is developed to explore the influence of cutting penetration, speed, spacing, and impact force and frequency on cutting forces and rock fragmentat
+- peed, spacing, and impact force and frequency on cutting forces and rock fragmentation when using full-scale disc cutters. Numerical simulations reveal
+- rces and rock fragmentation when using full-scale disc cutters. Numerical simulations reveal that specific energy decreases with increasing penetratio
+- al that specific energy decreases with increasing penetration, speed, and impact force up to an optimal threshold, beyond which efficiency declines
+- 1. Introduction Tunnel boring machines (TBMs) use disc cutters to fracture rocks by applying thrust and torque on the cutterhead, which generates loca
+
+======================================================================
+applsci-15-00038-v2.txt
+
+[HEAD]
+Academic Editor: Tiago Miranda
+Received: 4 November 2024
+Revised: 23 December 2024
+Accepted: 23 December 2024
+Published: 24 December 2024
+Citation: Liang, F.; Pei, C.; Luo, W.;
+You, M.; Tan, F. Numerical Simulation
+Analysis of Different Excavation
+Parameters for TBM 3D Disc Cutters
+Based on the Discrete Element Method.
+Appl. Sci. 2025, 15, 38. https://
+doi.org/10.3390/app15010038
+Copyright: © 2024 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+
+[HITS]
+- FILE: applsci-15-00038-v2.pdf PAGES: 16 Academic Editor: Tiago Miranda Received: 4 November 2024 Revised: 23 December 2024 Accepted: 23
+- sis of Different Excavation Parameters for TBM 3D Disc Cutters Based on the Discrete Element Method. Appl. Sci. 2025, 15, 38. https:// doi.org/10.3390/
+- sis of Different Excavation Parameters for TBM 3D Disc Cutters Based on the Discrete Element Method Feng Liang 1, Chenyuan Pei 2, Weibang Luo 1, Minglo
+- veloped a 3D simulation model of rock breaking by disc cutters using the discrete element method. This study systematically examined the effects of exc
+- cluding disc-cutter diameter, cutter spacing, and penetration, on rock-breaking performance. The findings reveal, that as the disc-cutter diameter i
+- , that as the disc-cutter diameter increases, the rolling force also increases, while the rock-breaking specific energy initially rises and then de
+- gy initially rises and then declines. The 19-inch disc cutter demonstrated a superior rock-breaking efficiency in conventional excavation operations. A
+- rises and then declines. The 19-inch disc cutter demonstrated a superior rock-breaking efficiency in conventional excavation operations. At a
+- resenting optimal efficiency. Furthermore, as the penetration increased, both the rolling force and rock fragmentation volume grew, whereas the spec
+- rthermore, as the penetration increased, both the rolling force and rock fragmentation volume grew, whereas the specific energy decreased, further
+
+======================================================================
+s00603-016-1133-7.txt
+
+[HEAD]
+ORIGINAL PAPER
+Discrete/Finite Element Modelling of Rock Cutting with a TBM
+Disc Cutter
+Carlos Labra1 • Jerzy Rojek2 • Eugenio On˜ate3
+Received: 24 May 2016 / Accepted: 13 November 2016 / Published online: 22 November 2016
+ The Author(s) 2016. This article is published with open access at Springerlink.com
+Abstract This paper presents advanced computer simula-
+tion of rock cutting process typical for excavation works in
+civil engineering. Theoretical formulation of the hybrid
+discrete/ﬁnite element model has been presented. The
+discrete and ﬁnite element methods have been used in
+different subdomains of a rock sample according to
+expected material behaviour, the part which is fractured
+and damaged during cutting is discretized with the discrete
+elements while the other part is treated as a continuous
+body and it is modelled using the ﬁnite element method. In
+
+[HITS]
+- nite Element Modelling of Rock Cutting with a TBM Disc Cutter Carlos Labra1 • Jerzy Rojek2 • Eugenio On˜ate3 Received: 24 May 2016 / Accepted: 13 Novem
+- cutting with a single TBM (tunnel boring machine) disc cutter. The micromechanical parameters have been determined using the dimensionless relationship
+- s including disc geometry, cutting velocity, disc penetration and spacing has shown that the presented numerical model is a suitable tool for the de
+- of rock cutting process. Keywords Rock cutting  Disc cutters  TBM  Numerical model  Discrete/ﬁnite element method  Simulation 1 Introduction Vari
+- by means of cutter discs (Fig. 1b) installed on a rotating cutter head, which is pressed against the tunnel face. TBMs are widely used in various
+- perties, operational parameters (ma- chine trust, penetration and rate of advance) and design of the cutter head design, including design of the dis
+- f the cutter head design, including design of the disc cutters (Roby et al. 2008) and design of their layout (Huo et al. 2010). & Jerzy Rojek jrojek@ip
+- of Fundamental Technological Research, Polish Academy of Sciences, Warsaw, Poland 3 Centre Internacional de Me`todes Nume`rics en Enginyeria (
+- f the principal parameters involved (Nilsen and Ozdemir 1993; Rostami and Ozdemir 1996). These models are useful in certain cases; nevertheless
+- involved (Nilsen and Ozdemir 1993; Rostami and Ozdemir 1996). These models are useful in certain cases; nevertheless, their use is restricted
+
+======================================================================
+s41598-023-37576-1.txt
+
+[HEAD]
+1
+Vol.:(0123456789)
+Scientific Reports |        (2023) 13:10474
+| https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports
+The mechanism and performance
+of rock breakage by undercutting
+disc cutter with advanced slotting
+Hongxiang Jiang 1,2*, Xiaodi Zhang 1, Huihe Zhao 1, Zenghui Liu 3 & Yongxin Wang 1
+To study the mechanism and performance of rock breakage by an undercutting disc cutter with
+advanced slotting, a three-dimensional numerical model of rock cutting by a disc cutter with
+advanced slotting assistance was established based on the discrete element method. The parallel
+bond constitutive model was selected to describe the micromechanical properties of rock. The
+correctness of the established numerical model is verified through rock breakage experiments, and
+the rock cutting process by the disc cutter was analyzed by a combination of the force chain and
+crack distribution. The influencing factors, such as advanced slotting depth, cutting thickness, rock
+
+[HITS]
+- nd performance of rock breakage by undercutting disc cutter with advanced slotting Hongxiang Jiang 1,2*, Xiaodi Zhang 1, Huihe Zhao 1, Zenghui Liu 3
+- d performance of rock breakage by an undercutting disc cutter with advanced slotting, a three-dimensional numerical model of rock cutting by a disc cu
+- -dimensional numerical model of rock cutting by a disc cutter with advanced slotting assistance was established based on the discrete element method.
+- sed on the discrete element method. The parallel bond constitutive model was selected to describe the micromechanical properties of rock. The
+- experiments, and the rock cutting process by the disc cutter was analyzed by a combination of the force chain and crack distribution. The influencing
+- th, cutting thickness, rock strength, and cutter rotation speed, on rock cutting performance were investigated. The results show that a compact
+- act zone is gradually formed between the rock and disc cutter at the beginning, then a large number of microscopic tensile and shear cracks in the com
+- ecific energy consumption of rock cutting by the disc cutter are reduced by 61.6% and 16.5%, respectively. The propulsive force and specific energy c
+- ferent factors to some extent of the undercutting disc cutter in a pre-cut condition, which further improve the rock breaking performance of mechanize
+- rock roadways is mainly based on point pick and disc cutter: point pick is difficult to cut the hard rock efficiently, and the pick wear and failure

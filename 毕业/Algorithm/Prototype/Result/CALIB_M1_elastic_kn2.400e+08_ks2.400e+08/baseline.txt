@@ -1,0 +1,10 @@
+Calibration Baseline Lock M1
+Calibration specimen != BR2 specimen
+M1 != random-dense equivalent
+SPACING=4.000000e-03 R=2.000000e-03
+W=4.800000e-02 H=1.000000e-01 thickness=5.000000e-03
+NX=12 NY=25 NZ=1
+bond_policy=DISTANCE rcut_fac=1.050 rcut=4.200000e-03
+kn=2.400000e+08 ks=2.400000e+08 (CALIBRATABLE working points)
+mech=SPRING_CENTER pp_law=BOND_LED
+mode=ELASTIC Ft=immortal

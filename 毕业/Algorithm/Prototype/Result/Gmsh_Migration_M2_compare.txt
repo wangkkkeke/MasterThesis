@@ -1,0 +1,44 @@
+﻿Gmsh Migration M2 Verification — C0/C1/C2 2026-08-04
+Historical = pre-migration Result (build_mesh package)
+Gmsh       = after ADR026 path cantilever.msh
+
+Topology / BC
+  nodes:        hist 189 / gmsh 189  PASS
+  tets:         hist 480 / gmsh 480  PASS
+  fixed nodes:  hist ~9 / gmsh 9     PASS (import log fixed=9 tip=9)
+  tip nodes:    hist ~9 / gmsh 9     PASS
+
+C0 gates
+  C0_VERIFIED:  hist YES / gmsh YES  PASS
+  tip_sym:      hist -1.36348e-2 / gmsh -1.38693e-2
+    rel|gmsh-hist|/|hist| = 1.72%  (criteria ≤1% -> MISS tight 1%)
+  tip_pure:     hist -1.28721e-2 / gmsh -1.35457e-2
+    (ruler moved ~5.2% — mesh connectivity differs vs build_mesh at same n)
+  e_tip (rel vs pure): hist 5.925% / gmsh 2.389%
+    abs delta 3.54 pp  (criteria ≤1 pp for "same number" -> MISS)
+  note: both within L1 soft gate tol_tip_fem=0.35; C0_VERIFIED soft gates PASS
+
+C1 gates
+  c1_package:   PASS / PASS
+  tip_rel:      hist 0.0593 / gmsh 0.0239  (tracks C0 e_tip)
+  rms_far:      hist 0.0411 / gmsh 0.0418  ~align
+  rms_strip:    hist 0.0378 / gmsh 0.0275
+  hypothesis:   MIXED_or_MILD both
+
+C2A gates
+  c2a_package:  PASS / PASS
+  broken_end:   4 / 4  PASS
+  ff_broken:    4 / 4  PASS
+  pf_broken:    0 / 0  PASS
+  first_step:   11011 / 11055  close
+  first_id:     20 / 23  close (not forced equal)
+  first_type:   0(FF) both  PASS mode
+
+Verdict
+  Gate ladder (C0_VERIFIED + C1 package + C2A package): ALL PASS
+  Strict numeric twin to historical e_tip≈5.9%: NOT claimed (pure FEM ruler shifted under Gmsh connectivity)
+  Recommended status:
+    M1 Implementation Complete: YES
+    M2 Verification Complete (gates): YES
+    ADR026 Fully Verified (engineering practice via Gmsh path): YES with note on tip number evolution
+  calib_c0: skipped (optional)

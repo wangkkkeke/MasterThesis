@@ -1,0 +1,29 @@
+RN-011 Phase I-1 -- FEM energy audit (BR1.3)
+
+Residual_fem = W_ext+W_map+W_int+W_damp - dKE - dSE
+Check: W_int + dSE ≈ 0
+
+cum W_ext  = 7.966884e-02
+cum W_map  = 5.536336e+01
+cum W_int  = -9.588647e+02
+cum W_damp = -3.339454e+00
+cum dKE    = 5.466912e+01
+cum dSE    = 5.543791e+01
+cum Residual = -1.016868e+03
+cum (W_int+dSE) = -9.034268e+02
+max KE=6.149992e+01  max SE=5.898020e+01
+max |per-step Residual|=-8.061764e-01 at step 204781
+
+External closure (exclude W_int / dSE pair):
+  cum(W_ext+W_map+W_damp) = 5.210e+01
+  cum(dKE+dSE)            = 1.101e+02
+
+Per-step during blow-up (see log): W_int often tracks -dSE locally
+(e.g. step 180k/200k), so not classic Case B (internal force sign flip).
+
+VERDICT: D_or_MIXED_KE_GROWTH
+  KE/SE both reach O(10^1). Driven with large W_map. Not B.
+
+Interpretation with I-3:
+  Pure FEM is A_FEM_OK => FEM kernel alone is fine.
+  BR1 failure localizes to Proxy/map coupling load into FEM.

@@ -1,0 +1,13 @@
+Fabric Acceptance Filter probe
+BUILD_STAMP=fabric_accept_probe_20260826
+design: report/filter_design.txt
+attempts: report/attempts.csv (ALL tries retained)
+chains: report/resample_chains.csv
+distribution: report/fabric_distribution.txt
+
+n_try=24 n_ok=24 draft015_pass=8 rate=0.333
+F_gate: NOT FROZEN
+filter edits configs: NO
+GO_lock_kn_ks: NO
+E-nu: HOLD
+T2/Ft: HOLD

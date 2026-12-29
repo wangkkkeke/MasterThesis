@@ -1,0 +1,15 @@
+Total_spheres = 185
+Proxy_spheres = 80
+Free_spheres  = 105
+Other_mode    = 0
+HostTet_ok    = 80
+HostTet_miss  = 105
+Written_proxy.vtk = 80
+Written_free.vtk  = 105
+Written_all.vtk   = 185
+SPH_X_HALF = 2.250000e-02
+All_bbox  x=[-2.000000e-02, 2.000000e-02] y=[-4.750000e-02, 4.750000e-02]
+Proxy_bbox x=[-2.000000e-02, 2.000000e-02] y=[-4.519696e-02, 4.519696e-02]
+Free_bbox  x=[-1.000000e-02, 1.000000e-02] y=[-4.750000e-02, 4.750000e-02]
+NOTE: gen_strip only packs |x|<=SPH_X_HALF (strip), not whole disk.
+NOTE: BR3 DEM VTK writers filter MOTION_FREE only (Proxy omitted).

@@ -1,0 +1,36 @@
+Phase-0 F2 - Pure FEM Cantilever (Foundation)
+
+Geometry: L=1.000 W=0.010 H=0.010  mesh nx=12 ny=2 nz=2 (matches WBS-4.1)
+Material: E=6.000e+10 nu=0.20 rho=2000.0
+Load: Fz=-80.000 (ramp t_ramp=1.000e-03), dt=1.000e-07
+
+=========================
+F2.1 Dynamic Correctness
+=========================
+  Mass conservation (m0=2.000000e-01 m=2.000000e-01)   PASS
+  Reaction equilibrium (sum_fixed=-7.8814e+01 vs Fz=-8.0000e+01) PASS
+  Energy decayed to quasi-static (KE=1.395e-05 SE=2.667e-01) PASS
+  No NaN / Inf                          PASS
+  No element inversion                  PASS
+  RESULT F2.1: PASS
+
+=========================
+F2.2 Quasi-static vs EB (Baseline Verification)
+=========================
+  tip_Uz            = -6.745817e-03
+  uz_EB (reference) = -5.333333e-01
+  Relative error    = 98.74% (linear tet shear-locking expected; not a hard gate)
+  Sign matches EB                       PASS
+  RESULT F2.2: PASS
+
+=========================
+Acceptance Verification vs Abaqus Explicit (deferred, informational only)
+=========================
+  Status: PENDING (no Result/F2/abaqus_ref/tip_history.csv supplied)
+  This does NOT affect F2 PASS/FAIL. See docs/Abaqus_Cantilever_WBS41.md.
+
+RESULT: PASS
+Note: F2 = Foundation Baseline Verification (vs EB). Acceptance A (vs Abaqus,
+<=10%) is a separate later gate, not required for F2 to be FROZEN.
+CSV Output: Result/F2/curve/tip_history.csv
+Next: F3 Pure FEM Stress Wave.

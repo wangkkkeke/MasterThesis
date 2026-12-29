@@ -1,0 +1,7 @@
+Prototype Phase-2 G4 COMPLETE / FROZEN
+G4-1 Uniform Random
+G4-2 RSA Reject Overlap
+G4-3 Generic Region API
+G4-4 Packing Statistics
+Generator â†?Particle List verified.
+Next: G5 Tet Region Integration (Tet â†?DEM)

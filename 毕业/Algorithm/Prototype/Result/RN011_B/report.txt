@@ -1,0 +1,11 @@
+RN-011 Phase B -- Energy Budget Audit
+
+E_total = KE_fem + SE_fem + KE_dem + PE_bond
+imbalance (per step) = dE_total - dW_ext
+cum_imbalance = E_total - W_ext (cumulative)
+
+Birth criterion: |imbalance| > 1.0e-02 AND > 10 * |dW_ext|
+First Energy Birth step: 194334 (t=1.9433e-03 s)
+Max |cum_imbalance|=6.716863e+04 at step 350000 (t=3.5000e-03 s)
+
+See Result/RN011_B/energy_budget.csv

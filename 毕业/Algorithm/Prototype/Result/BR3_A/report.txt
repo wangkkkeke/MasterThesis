@@ -1,0 +1,17 @@
+BR3-A Stress Field Audit (OBSERVE ONLY)
+
+A4 Center (|x|,|y| < 0.1 Rd):
+  FEM: n=0 mean(s1)=0.000e+00 max=0.000e+00 tensile=0
+  DEM: n=5 mean(s1)=-5.882e+06 max=1.429e+08 tensile=2
+
+A3 Interface (diagnostic; not PASS/FAIL):
+  n_PF=38  jump mean=54.691 max=1849.609
+  note: compares FEM n.sigma.n vs DEM Love-Weber n.sigma.n
+        (scale mismatch expected; see BR2-B.2)
+
+Classification: Case 1
+  Center DEM tension present; interface not flagged as anomaly.
+  -> OK to enter BR3-B Brazilian analytic comparison.
+
+VTK: Result/BR3_A/vtk/
+Solver unchanged.

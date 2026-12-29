@@ -1,0 +1,4 @@
+exploratory_root_cause_confirmed
+Cutter→DEM = VERIFIED (via E3)
+Cutter→FEM top = UNRESOLVED root cause found: apply_fem enabled, no DEM-only gate
+B5 Formal = BLOCKED

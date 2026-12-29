@@ -1,0 +1,10 @@
+RN-011 Phase E -- Wall-DEM Work & Chatter Audit
+
+Setup: identical to D2 (DEM+Wall, no FEM).
+First non-zero DEM contact step: 1
+First Energy Birth step: 249449 (t=2.4945e-03)
+Max |cum_imbalance|=2.894139e+00 at step 249784
+Cumulative W_Fdotv (sphere)=2.764735e+00
+
+Compare columns: dw_kin vs W_Fdotv vs d_e vs imbalance.
+Chatter signal: opened/closed counts flipping every fine step.

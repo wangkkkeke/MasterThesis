@@ -1,0 +1,9 @@
+phase=mech COMPLETE=YES
+verdict=CAUSAL_SUPPORT_PARTIAL ks0_Ft0=YES first=YES
+link1_Ft=5/5 link2_kappa=5/5 link3_e=1/5
+ks=0.000 tip=-6.023000e-01 e=43.4643 Ft=0.0000e+00 uz=1.1160e-03 rot=-1.2965e-05
+ks=0.050 tip=-7.983525e-03 e=0.4106 Ft=6.5649e+03 uz=-8.4221e-04 rot=-6.2348e-08
+ks=0.100 tip=-6.699566e-03 e=0.5054 Ft=7.8918e+03 uz=-7.0486e-04 rot=-1.9038e-08
+ks=0.200 tip=-5.888825e-03 e=0.5653 Ft=8.9658e+03 uz=-6.1055e-04 rot=-2.9958e-10
+ks=0.500 tip=-5.101732e-03 e=0.6234 Ft=9.6102e+03 uz=-5.4845e-04 rot=1.2110e-08
+ks=1.000 tip=-4.642675e-03 e=0.6573 Ft=9.6880e+03 uz=-5.1831e-04 rot=2.0675e-08

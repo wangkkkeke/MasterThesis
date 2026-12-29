@@ -1,0 +1,7 @@
+Phase AB compare (same Z1 CAP-N' topology; C2 form only)
+AB0 T0: iface=2.274e+01 c01=-2.145e+02 comp/ten=50/18 center sep/app=8/10
+AB1: iface=1.042e+02 c01=-2.052e+02 comp/ten=50/18 center sep/app=8/10 gates=1000 pass=0
+AB2: iface=2.049e+01 c01=-2.291e+02 comp/ten=18/50 center sep/app=14/5 gates=1000 pass=0
+verdict=AB_PARTIAL_KINEMATIC_HINT
+detail=AB1/AB2 c01 still NET_IN. AB2 flips bond-count to tension-majority and raises center sep, but magnitude still compression-dominated. C2 form alone cannot clear +22.7 -> -214 breakpoint.
+no packing/kn/topology/Proxy/M2

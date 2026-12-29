@@ -1,0 +1,3 @@
+BR0 - Brazilian Disc Geometry Builder
+RESULT: PASS (topology only, no solver run)
+Manual VTK inspection in ParaView is still required before freezing BR0.

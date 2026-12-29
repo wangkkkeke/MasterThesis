@@ -1,0 +1,626 @@
+FILE: applsci-15-00038-v2.pdf
+PAGES: 16
+
+Academic Editor: Tiago Miranda
+Received: 4 November 2024
+Revised: 23 December 2024
+Accepted: 23 December 2024
+Published: 24 December 2024
+Citation: Liang, F.; Pei, C.; Luo, W.;
+You, M.; Tan, F. Numerical Simulation
+Analysis of Different Excavation
+Parameters for TBM 3D Disc Cutters
+Based on the Discrete Element Method.
+Appl. Sci. 2025, 15, 38. https://
+doi.org/10.3390/app15010038
+Copyright: © 2024 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+conditions of the Creative Commons
+Attribution (CC BY) license
+(https://creativecommons.org/
+licenses/by/4.0/).
+Article
+Numerical Simulation Analysis of Different Excavation
+Parameters for TBM 3D Disc Cutters Based on the Discrete
+Element Method
+Feng Liang 1, Chenyuan Pei 2, Weibang Luo 1, Minglong You 3,*
+and Fei Tan 3
+1
+Xinjiang Water Conservancy and Hydropower Survey Design Institute Co., Ltd., Urumqi 830000, China;
+l13999834355@126.com (F.L.)
+2
+Xinjiang Shuifa Construction Group Co., Ltd., Urumqi 830000, China
+3
+Faculty of Engineering, China University of Geosciences, Wuhan 430074, China
+*
+Correspondence: minglongyou@cug.edu.cn; Tel.: +86-15171453479
+Abstract: This study provides a theoretical foundation for optimizing tunnel boring ma-
+chine (TBM) excavation parameters under diverse geological conditions, offering significant
+engineering value by enhancing construction efficiency and reducing costs. As the devel-
+opment of underground spaces advances, TBMs play a pivotal role in tunnel excavation.
+TBMs enhance safety in excavation by mechanically breaking rock, reducing the reliance on
+explosives, and the associated risks of blasts. The shield support minimizes surrounding
+rock collapse, advanced geological forecasting mitigates risks posed by complex geologies,
+and intelligent monitoring systems improve operational safety. To enhance TBM efficiency
+and safety, this study developed a 3D simulation model of rock breaking by disc cutters
+using the discrete element method. This study systematically examined the effects of
+excavation parameters, including disc-cutter diameter, cutter spacing, and penetration, on
+rock-breaking performance. The findings reveal, that as the disc-cutter diameter increases,
+the rolling force also increases, while the rock-breaking specific energy initially rises and
+then declines. The 19-inch disc cutter demonstrated a superior rock-breaking efficiency
+in conventional excavation operations. At a cutter spacing of 60 mm, the rock-breaking
+specific energy reached its lowest value, representing optimal efficiency. Furthermore,
+as the penetration increased, both the rolling force and rock fragmentation volume grew,
+whereas the specific energy decreased, further improving the rock-breaking efficiency.
+Keywords: disc cutters; cutter diameter; cutter spacing; penetration; simulation analysis;
+discrete element simulation
+1. Introduction
+With the rapid unplanned growth of cities and increasing constraints on surface trans-
+portation, the construction of underground infrastructure has attracted increasing attention.
+Tunnel boring machines (TBMs) are essential for tunnel excavation and are widely used
+in highway, railway, and water diversion projects [1–3]. TBMs break rock through the
+interaction between the disc cutter and rock, and their rock-breaking efficiency directly
+affects the overall construction progress. However, complex geological conditions during
+excavation result in highly variable and intricate forces acting on the disc cutters [4]. For in-
+stance, TBMs operating in fault zones encounter significant challenges due to fault fracture
+zones, which cause an increased deformation of the surrounding rock and the development
+of plastic zones along the fault belt. Additionally, the convergence deformation of the
+Appl. Sci. 2025, 15, 38
+https://doi.org/10.3390/app15010038
+
+Appl. Sci. 2025, 15, 38
+2 of 16
+surrounding rock and plastic zone expansion at the arch bottom within the fault zone often
+increase, leading to potential cutter head sinking and “bottom bulging” of the surrounding
+rock. These conditions create complex force dynamics for TBM operations in fault zones.
+The improper selection of disc-cutter types or designs under such conditions can reduce
+rock-breaking efficiency, delay construction schedules, and even pose safety risks.
+To minimize unnecessary cutter wear and improve efficiency, researchers have ex-
+plored various optimization strategies for cutter layouts, rock-breaking mechanisms, and
+tunneling parameters. Xia et al. [5] and Yang et al. [6] developed calculation models for
+key parameters, such as cutter layout and design, based on geological conditions and struc-
+tural parameters, introducing a geological adaptive design method for TBM disc cutters.
+Liu et al. [7] investigated the crack initiation life of TBM disc cutters under different geo-
+logical conditions and developed a geological matching calculation model based on crack
+initiation. Lou et al. [8] analyzed the compound rock-breaking characteristics of impact
+disc cutters, derived cutting load equations, and established models for rock fragmentation
+volumes. Jiang et al. [9] investigated the wedge-induced rock-breaking performance of
+disc cutters on prefabricated fractured rocks, identifying three stages in the rock-breaking
+process: the compressive stage, the stress accumulation stage, and the fragmentation stage,
+based on cutter load fluctuations and acoustic emission characteristics. Zhang et al. [10]
+conducted experiments and simulations to compare the rock-breaking mechanisms of TBM
+disc cutters under traditional and free-face conditions, concluding that free-face conditions
+reduce rock-breaking force and improve efficiency.
+Theoretical analysis has limited applicability, and laboratory experiments are often
+time-consuming, costly, and inadequate for investigating crack development patterns. In
+contrast, numerical simulation techniques offer a cost-effective alternative for simulating
+the rock-breaking process, yielding promising results. Hu et al. [11] developed a finite
+element model for disc-cutter rock breaking using LS-DYNA, analyzing rolling processes
+and rock fracture patterns, and identified three fracture modes: forward slip, no slip, and
+backward slip. Yang et al. [12], using PFC 6.0 simulation software to explore rock-breaking
+patterns for various cutter configurations (single edge, double edge, and triple edge),
+discovering that increasing the number of cutters reduced the vertical force and torque
+per cutter. Li et al. [13] examined factors affecting TBM disc-cutter efficiency in deep rock
+excavations, including confining pressure, penetration, cutter spacing, and revolution
+speed. Their results showed that cutter spacing had the most significant impact on rock-
+breaking specific energy. Yu et al. [14] used Matrix Discrete Element Method (MatDEM 2.0)
+software to investigate the rock-breaking mechanism of disk cutters at soil–rock interfaces.
+Comparative analysis has demonstrated that a numerical simulation can have significant
+advantages in exploring disc-cutter rock breaking, leading to its growing use by researchers
+in related studies [15–17].
+Figure 1 illustrates a TBM cutting head, which features numerous disc cutters. The
+efficiency of TBM tunneling depends on factors such as disc-cutter size, spacing, and
+penetration, all of which affect the rock-breaking performance. Zhu [18] used ABAQUS
+to establish a finite element model of disc-cutter rock breaking, examined the effects of
+cutter diameter on rock-breaking forces, and generated comprehensive relationship curves.
+Xue et al. [19] employed MatDEM software to create a large-scale 3D model for disc-cutter
+rock breaking, analyzing the changes in cutting forces and specific energy under varying
+cutter spacings and penetrations. They identified an optimal cutter spacing-to-penetration
+ratio that minimized specific energy for rock breaking in uniform rock materials. Through
+experiments and finite element simulations, He [20] explored the effects of cutter spacing
+and penetration on rock-breaking performance and established a mechanical model for
+optimal cutter spacing during cooperative rock breaking.
+
+Appl. Sci. 2025, 15, 38
+3 of 16
+Figure 1. TBM cutting head model used in China.
+The study of TBM disc-cutter rock-breaking mechanisms, particularly through dis-
+crete element modeling, offers valuable insights for cutter design and tunnel parameter
+optimization, ultimately improving efficiency and safety. Discrete element techniques are
+particularly effective for analyzing rock–cutter interactions. These simulations help to
+understand the dynamic processes of rock breaking, including fracture modes and cutter
+wear mechanisms, and are essential for cutter design and parameter selection. Optimized
+cutter designs and tunneling parameters can reduce construction durations, lower costs,
+and decrease cutter replacement frequencies, thereby enhancing the economic and social
+benefits of large-scale infrastructure projects.
+Despite significant progress, the existing studies lack systematic investigations into
+the factors influencing disc-cutter rock-breaking performance. Using validated numerical
+models can provide more objective and reliable insights. In this study, we developed
+a 3D discrete element model for rock breaking using disc cutters and validated it by
+comparing the simulation results with the experimental and finite element data from the
+literature. The effects of disc-cutter diameter, cutter spacing, and penetration on rock-
+breaking performance were systematically analyzed.
+2. Establishment of a 3D Rock-Breaking Model for Disc Cutters
+2.1. Structure of Disc Cutters
+Disc cutters are a critical component of TBMs used for rock breaking. Their structure
+typically comprises four main parts: the cutter ring, cutter hub, cutter shaft, and disc-cutter
+seal. This modular design facilitates the easy disassembly and replacement of individual
+components. The cutter ring, an annular body with cutting edges, serves as the primary
+cutting element and is responsible for rock fragmentation, as shown in Figure 2. It is
+securely attached to the cutter body, which constitutes the hub section of the disc cutter.
+Based on the number of cutter rings on the cutter hub, disc cutters can be classified
+into single-disc, double-disc, and multi-disc cutters. Among these, single-disc cutters are
+the most commonly employed configuration in full-section TBMs. The primary distinction
+between single- and double-disc cutters lies in the number and arrangement of blades
+on the cutter ring, which significantly influence their rock-breaking mechanisms and
+application scenarios. Single-disc cutters produce larger rock fragments and more extensive
+rock fissures, whereas double-disc cutters apply higher extrusion pressure to the rock
+mass, resulting in finer gravel and rock debris. Single-disc cutters fracture rock through
+repeated compressive forces that generate tensile cracks, while double-disc cutters rely
+on synergistic interactions between the hobs for effective rock fragmentation. Each type
+has distinct advantages, and the choice between single- and double-disc cutters should be
+determined based on specific geological conditions and engineering requirements.
+
+Appl. Sci. 2025, 15, 38
+4 of 16
+Figure 2. Structure of disc cutter (1: cutter shaft; 2: disc-cutter seal; 3: cutter hub; 4: cutter ring).
+A TBM cutter head can accommodate dozens to hundreds of disc cutters. Ensuring
+optimal rock-breaking efficiency requires determining the ideal cutter spacing. If the
+spacing, S, is too large, the cracks generated by adjacent disc cutters may not intersect,
+leaving unbroken rock between them. Conversely, excessively small cutter spacing leads
+to the over-penetration of cracks, resulting in unnecessary energy loss. Optimal cutter
+spacing is achieved when the cracks generated by adjacent disc cutters fully penetrate the
+rock. This optimal spacing enhances the rock-breaking efficiency, minimizes cutter wear,
+accelerates the driving speed, improves the construction schedule, and reduces the risk of
+abnormal TBM failures.
+2.2. Discrete Element Method
+The discrete element method (DEM) models rock as an assembly of particles, each
+considered a separate body subject to forces and moments exerted by neighboring particles.
+DEM simulations solve the equations of motion for the entire system based on Newton’s
+second law and constitutive models. Explicit iterative calculations are performed, as
+illustrated in Figure 3, where Newton’s second law and force–displacement relationships
+are repeatedly applied.
+Figure 3. The calculation process of an explicit loop.
+
+Appl. Sci. 2025, 15, 38
+5 of 16
+DEM employs several assumptions for numerical calculations:
+(1)
+Each particle is treated as a rigid body.
+(2)
+Contact occurs over a small area: as a line segment in 2D and a disk in 3D.
+(3)
+Contact is flexible, allowing small overlaps at contact points.
+(4)
+Bond strength exists at the contact interface.
+Particles in the DEM can move in two ways: translational motion and rotational motion
+about their center. The translational motion is governed by the following vector equation:
+Fi = m(a −gi)
+(1)
+where Fi is the vector sum of the external forces acting on a particle; m is the particle mass;
+and g is the acceleration of gravity.
+Rotational motion is described by the following equation:
+Mi = Hi
+(2)
+where Mi is the sum of all external torques, and Hi represents the angular momentum.
+The following Euler equations of motion can be obtained from Equation (2):
+M1 = I1ω1 + (I3 −I2)ω3ω2
+M2 = I2ω2 + (I1 −I3)ω1ω3
+M3 = I3ω3 + (I2 −I1)ω2ω1
+(3)
+where ω1, ω2, and ω3 represent the angular accelerations of the spherical particles along
+three different directions; M1, M2, and M3 are the components of the resultant torque acting
+on the spherical particles along each coordinate axis. I1, I2, and I3 are the components of
+the moment of inertia of the particles along the spatial coordinate axes, and their values are
+identical for spherical particles.
+Cracks are generated when contact forces exceed the bond strength. Tension cracks
+occur when the normal force exceeds the tensile strength or becomes negative, while shear
+cracks form when the tangential force exceeds the shear strength.
+2.3. Three-Dimensional Rock-Breaking Model for Disc Cutters
+A 3D rock-breaking model was developed to simulate the interaction between disc
+cutters and rock, as shown in Figure 4. The model dimensions are 200 mm in length,
+100 mm in width, and 100 mm in height, containing 46,271 particles. A 17-inch disc
+cutter with a diameter of 43.2 cm and a blade width of approximately 8 mm was used. The
+mechanical behavior of rocks was modeled using the parallel bond model (PBM) developed
+by Potyondy and Cundall [21]. In the PBM, particle contacts are connected via parallel
+bonds, which act as springs with stiffness properties. These bonds transmit both forces and
+moments and possess tensile and shear strengths.
+Microscopic PBM parameters include contact modulus, a normal-to-shear stiffness
+ratio, bond strengths (normal and shear), and bond friction angle. The macroscopic mechan-
+ical parameters derived from these include cohesion, internal friction angle, and Poisson’s
+ratio. The parameters for granite in this study were calibrated using a trial-and-error
+method: (1) Initial adjustments of shear and normal bond strengths to align simulated
+shear strength values with experimental data; (2) Fine-tuning of the contact modulus,
+stiffness ratio, and bond friction angle to ensure the simulated results matched the shape of
+laboratory test results; and (3) Final adjustments to optimize calibration.
+
+Appl. Sci. 2025, 15, 38
+6 of 16
+Figure 4. Three-dimensional rock-breaking model for disc cutters.
+The microscopic parameters of the granite rock sample are listed in Table 1. The physi-
+cal and mechanical properties of granite, along with the calibration results, are provided in
+Table 2.
+Table 1. Microscopic parameters of the discrete element model.
+Rock Type
+Granite
+Friction coefficient
+0.577
+Contact modulus (GPa)
+8.7
+Normal-to-shear stiffness ratio
+2.5
+Minimum particle radius (m)
+0.004
+Maximum radius/minimum radius
+1.5
+Normal band strength (MPa)
+31.7
+Shear bond strength (MPa)
+31.7
+Bond friction angle (◦)
+60
+Table 2. Physical and mechanical parameters of granite.
+Density (kg/m3)
+Cohesion (MPa)
+Internal
+Friction Angle (◦)
+Elastic
+Modulus (GPa)
+Experiment [20]
+2548
+8.9
+66
+12.5
+Discrete element simulation
+2550
+9.0
+64
+12.4
+Calibration error
+0.8%
+2.2%
+3.0%
+0.8%
+3. Simulation Verification of the Rock-Breaking Process by Disc Cutters
+To validate the accuracy of the calibrated discrete element numerical model in simu-
+lating the rock-breaking process by disc cutters, a simulation (Figure 5) was conducted and
+compared against finite element simulations and the experimental data from the literature.
+In the model, the disc cutter’s rotational speed was set to 2 r/min, corresponding to an
+angular velocity of 3.7 rad/s. Penetration depths, defined as the cutting depth of the disc
+cutter, were set at 2, 2.5, 3, 3.5, and 4 mm. As the disc cutter rolled from the right to the left
+of the model, it fragmented the underlying rock, and the rolling force and rock-breaking
+specific energy were monitored throughout the process.
+
+Appl. Sci. 2025, 15, 38
+7 of 16
+ 
+Figure 5. Simulation of the rock-breaking process by disc cutters.
+To objectively evaluate the rock-breaking efficiency of the disc cutter, two indica-
+tors were used: the cutter rolling force and rock-breaking specific energy. During the
+rock-breaking process, the three-dimensional forces acting on the disc cutter contribute
+to rock fragmentation. However, the cutter primarily relies on the rolling force to over-
+come rock resistance, as illustrated in Figure 6. The lateral force is relatively small com-
+pared to the rolling force, while the normal force has been extensively studied by other
+researchers [22,23]. Therefore, this study focused on the variation in rolling force under
+different tunneling parameters.
+ 
+Figure 6. Force analysis of the rock-breaking process using disc cutters.
+While the rolling force is critical, it alone is insufficient to fully evaluate the efficiency
+and energy consumption of the rock-breaking process. To address this, a new indicator,
+rock-breaking specific energy (denoted as A), was introduced. This combines the rolling
+force and the rock fragmentation volume and is defined as:
+A = W
+V
+(4)
+where W is the work performed by the rolling force to break the rock, and V is the volume
+of the resulting rock fragments.
+
+Appl. Sci. 2025, 15, 38
+8 of 16
+Figures 7 and 8 compare the simulation results with the experimental data and finite
+element simulations for rolling force and rock-breaking specific energy, respectively. The ex-
+perimental and finite element data were sourced from reference [20], see Table 3. The rolling
+force increased as the penetration depth increased, while the specify energy decreased as
+the penetration depth increased. From the perspective of the rolling force, the experimental
+results are the smallest, with a minimum value of 27.3, a maximum value of 36.9, and an
+average value of 32.2. The finite element simulation results are the largest, with a minimum
+value of 30.1, a maximum value of 43.9, and an average value of 36.4. The discrete element
+simulation results fall in between, with a minimum value of 27.8, a maximum value of
+37.8, and an average value of 32.9. In terms of rock fragmentation energy, the experimental
+results are the smallest, with a minimum value of 124.8, a maximum value of 260.7, and
+an average value of 179.8. The discrete element simulation results are the largest, with a
+minimum value of 178, a maximum value of 250.8, and an average value of 213.8. The finite
+element simulation results are intermediate, with a minimum value of 154.2, a maximum
+value of 298.2, and an average value of 195.8.
+ 
+2.0
+2.5
+3.0
+3.5
+4.0
+24
+28
+32
+36
+40
+44
+48
+Rolling force (kN)
+Penetration (mm)
+ Discrete element simulation
+ Finite element simulation
+ Test
+Figure 7. Comparison of simulated and experimental results for rolling force.
+ 
+2.0
+2.5
+3.0
+3.5
+4.0
+80
+120
+160
+200
+240
+280
+320
+Specific energy of rock breaking (J/cm3)
+Penetration (mm)
+ Discrete element simulation
+ Finite element simulation
+ Test
+Figure 8. Comparison of simulated and experimental results for rock breaking specific energy.
+
+Appl. Sci. 2025, 15, 38
+9 of 16
+Table 3. Test and FEM data in reference [20].
+Penetration (mm)
+Rolling Force (kN)
+Specific Energy of Rock Breaking (J/cm3)
+Test
+FEM
+Test
+FEM
+2
+28.02
+30.13
+260.758
+298.19
+2.5
+27.35
+32.58
+200.572
+188.92
+3
+34.00
+36.03
+161.927
+180.64
+3.5
+34.67
+39.58
+151.039
+157.31
+4
+36.94
+43.98
+124.835
+154.23
+The rolling force values obtained from the DEM closely align with the experimental
+results, demonstrating high accuracy. However, the specific energy values derived from the
+DEM deviate slightly from the experimental results. This discrepancy may arise because, in
+the DEM simulations, rock fragmentation occurs when the tensile or shear stress on particles
+exceeds their respective strengths. This mechanism can produce fewer fragments during
+particle breakage, reducing the fracture area. Conversely, finite element method (FEM)
+simulations involve more complex stress states and crack propagation paths, resulting in
+more extensive fragmentation and larger fracture areas.
+Despite these differences, the DEM simulation results for rolling force and rock-
+breaking specific energy fall between the FEM and experimental results, closely aligning
+with the experimental data. This demonstrates that the calibrated DEM model effectively
+simulates the rock-breaking process by disc cutters. As such, the model provides a reliable
+tool for analyzing rock-breaking behavior under various tunneling parameters.
+4. Simulation Analysis of Different Tunneling Parameters
+4.1. Effect of Disc-Cutter Diameter on Rock Breaking
+The 17-inch disc cutter is the most commonly used in TBMs. However, in challenging
+geological conditions, such as fault fracture zones, deep burial, high geostress, water-
+rich areas, larger disc cutters—19-inch or 21-inch—are sometimes employed to improve
+rock-breaking efficiency and reduce cutter wear. Larger disc cutters can sustain higher
+loads, resulting in greater forces during rock breaking. Although larger diameters generate
+higher forces per rotation, they have fewer rotations to achieve the same amount of rock
+fragmentation, leading to reduced wear over time.
+Figure 9 shows the rolling forces for disc cutters of varying diameters under different
+penetration levels. The rolling force increased with the cutter diameter, although the in-
+crease was not substantial. Figure 10 illustrates the relationship between cutter diameter
+and rock-breaking specific energy, showing that specific energy initially decreased and then
+increased as diameter grew. The 19-inch disc cutter achieved lower specific energy com-
+pared to the 17-inch and 21-inch cutters. This is because, while the 19-inch cutter generated
+higher rolling force than the 17-inch cutter, it also produced a larger rock fragmentation
+volume, thereby reducing specific energy.
+Overall, the 19-inch disc cutter demonstrates a slightly higher rock-breaking efficiency,
+making it suitable for conventional tunneling operations. In hard rock formations (defined
+as rocks with a uniaxial compressive strength exceeding 70 MPa), the 21-inch disc cutter
+may be preferable due to its ability to reduce cutter replacement frequency, minimizing
+downtime caused by wear.
+The studies by Xia et al. [5] and Yang et al. [6] focused on geological adaptability
+development, while Liu et al. [7], Jiang et al. [9], and Zhang et al. [10] concentrated on
+the rock-breaking mechanisms. In contrast, our study provides more specific guidance
+for engineering applications by systematically analyzing the impact of varying disc-cutter
+diameters on rock-breaking efficiency, a topic less explored in previous research. Through
+
+Appl. Sci. 2025, 15, 38
+10 of 16
+experimental and simulation validations, our findings contribute valuable insights for the
+design optimization of TBM disc cutters and tunneling parameters.
+ 
+16
+17
+18
+19
+20
+21
+22
+24
+28
+32
+36
+40
+44
+Rolling force (kN)
+Cutter diameter (Inch)
+ Penetration 2 mm
+ Penetration 3 mm
+ Penetration 4 mm
+Figure 9. Effect of disc-cutter diameter on rolling force.
+16
+17
+18
+19
+20
+21
+22
+160
+180
+200
+220
+240
+260
+280
+Specific energy of rock breaking (J/cm3)
+Cutter diameter (Inch)
+ Penetration 2 mm
+ Penetration 3 mm
+ Penetration 4 mm
+Figure 10. Effect of disc-cutter diameter on rock breaking specific energy.
+4.2. Effect of Disc-Cutter Spacing on Rock Breaking
+To analyze the effect of cutter spacing, the 3D single-disc cutter rock-breaking model
+(Figure 4) was modified to incorporate a double-disc cutter configuration (Figure 11). Cutter
+spacings were varied at 30, 40, 50, 60, 70, and 80 mm. Figure 12 demonstrates how cutter
+spacing influences crack formation. When the spacing was 30–40 mm, cracks from the
+two cutters merged, producing a smaller rock fragmentation volume. At 50–60 mm spacing,
+cracks interconnected between cutters, creating larger fragmentation volumes. When the
+spacing was increased to 70–80 mm, each cutter acted independently, with cracks failing to
+connect. This led to ridges forming between cutting paths, reducing fragmentation volume
+and efficiency.
+
+
+---PAGE 14---
+Appl. Sci. 2025, 15, 38
+15 of 16
+5. Conclusions
+In this study, a 3D discrete element simulation model for rock breaking using disc
+cutters was developed and validated by comparing the simulation results with the ex-
+perimental and finite element data. The effects of key tunneling parameters—including
+disc-cutter diameter, disc-cutter spacing, and penetration—on rock-breaking performance
+were systematically analyzed. The main conclusions are as follows:
+(1)
+An increase in the disc-cutter diameter led to a higher rolling force, while the rock-
+breaking specific energy initially rose and then declined. The 19-inch disc cutter pro-
+duced a larger rock fragmentation volume, resulting in lower rock-breaking specific
+energy and slightly higher efficiency, making it particularly suitable for conventional
+tunneling operations.
+(2)
+As the disc-cutter spacing increased, the rolling force initially rose, peaking at 60 mm,
+and then decreased. Similarly, the rock-breaking specific energy decreased initially,
+reaching its minimum at 60 mm, before increasing. For tunneling in granite formations,
+a disc-cutter spacing of 60 mm provided the highest rock-breaking efficiency.
+(3)
+Increasing penetration depth allowed the disc cutter to penetrate deeper into the rock
+mass, resulting in a greater rolling force and a larger rock fragmentation volume. This,
+in turn, reduced the rock-breaking specific energy and improved efficiency. Thus,
+appropriately increasing penetration enhances the rock-breaking efficiency.
+This research provides valuable insights into optimizing tunneling parameters for
+disc cutters, offering practical guidance for improving tunneling efficiency in various
+geological conditions.
+Author Contributions: Writing—original draft preparation, F.L.; Methodology, Project administration,
+C.P.; Writing—reviewing and editing, W.L.; Writing—original draft preparation, M.Y.; Investigation,
+F.T. All authors have read and agreed to the published version of the manuscript.
+Funding: This research was funded by the National Natural Science Foundation of China, grant
+number 42277165.
+Institutional Review Board Statement: Not applicable.
+Informed Consent Statement: Not applicable.
+Data Availability Statement: The datasets generated during and/or analyzed during the current
+study are available from the corresponding authors on reasonable request.
+Conflicts of Interest: Authors Feng Liang and Weibang Luo were employed by the company Xinjiang
+Water Conservancy and Hydropower Survey Design Institute Co., Ltd. Author Chenyuan Pei was
+employed by the company Xinjiang Shuifa Construction Group Co., Ltd. The remaining authors
+declare that the research was conducted in the absence of any commercial or financial relationships
+that could be construed as a potential conflict of interest.
+References
+1.
+Koizumi, Y.; Inaba, T.; Yamamoto, T. Theoretical analysis and seismic investigation for TBM jamming in squeezing fissile slate.
+Tunn. Undergr. Sp. Tech. 2016, 57, 284–286. [CrossRef]
+2.
+Erharter, G.H.; Goliasch, R.; Marcher, T. On the effect of shield friction in hard rock TBM excavation. Rock Mech. Rock Eng. 2023,
+56, 3077–3092. [CrossRef]
+3.
+Frough, O.; Torabi, S.R. An application of rock engineering systems for estimating TBM downtimes. Eng. Geol. 2013, 157, 112–123.
+[CrossRef]
+4.
+Sissins, S.; Paraskevopoulou, C. Assessing TBM performance in heterogeneous rock masses. Bull. Eng. Geol. Environ. 2021, 80,
+6177–6203. [CrossRef]
+5.
+Xia, Y.M.; Lin, L.K.; Wu, D.; Jia, L.H.; Chen, Z.; Bian, Z.K. Geological adaptability matching design of disc cutter using multicriteria
+decision making approaches. J. Cent. South Univ. 2018, 25, 843–854. [CrossRef]
+
+
+---PAGE 15---
+Appl. Sci. 2025, 15, 38
+16 of 16
+6.
+Yang, M.; Xia, Y.M.; Lin, L.K.; Qiao, S.; Ji, Z.Y. Optimal design for buckets layout based on muck removal analysis of TBM
+cutterhead. J. Cent. South Univ. 2020, 27, 1729–1741. [CrossRef]
+7.
+Liu, J.Q.; Jia, X.B.; Guo, W.; Qiao, J.L. Research on TBM cutter-head geological matching and failure based on crack initiation.
+J. Tianjin Univ. 2017, 50, 1148–1153. [CrossRef]
+8.
+Lou, L.; Wang, X.; Wu, W.R.; Qin, W.Y. Research on rock breaking characteristics of impact hob of hard rock excavator. J. Vibroeng.
+2023, 25, 615–629. [CrossRef]
+9.
+Jiang, H.X.; Zhang, X.D.; Gao, K.D.; Wang, O.G.; Song, S.; Li, H.S. Rock breaking performance of disc cutter assisted by
+circumferential pre-slotting. J. China Coal Soc. 2024, 49, 1689–1703. [CrossRef]
+10.
+Zhang, X.H.; Hu, D.B.; Li, J.M.; Pan, J.L.; Xia, Y.M.; Tian, Y.C. Investigation of rock breaking mechanism with TBM hob under
+traditional and free-face condition. Eng. Fract. Mech. 2021, 242, 107432. [CrossRef]
+11.
+Hu, X.; Du, C.; Liu, S.; Tan, H.; Liu, Z. Three-dimensional numerical simulation of rock breaking by the tipped hob cutter based
+on explicit finite element. IEEE Access. 2019, 7, 86054–86063. [CrossRef]
+12.
+Yang, Z.; Cai, H.; Dai, M.; Wang, T.; Li, M. Mechanical behavior and rock breaking mechanism of shield hob based on particle
+flow code (PFC) method. Geotech. Geol. Eng. 2023, 41, 353–370. [CrossRef]
+13.
+Li, X.; Zhang, H.; Bai, Y.; Zhang, X. Factor analysis and numerical simulation of rock breaking efficiency of TBM deep rock mass
+based on orthogonal design. J. Cent. South Univ. 2022, 29, 1345–1362. [CrossRef]
+14.
+Yu, Q.; He, X.; Miao, H.; Lin, M.; Zhang, K.; Guo, R. Numerical simulation of rock breaking by TBM disc cutter in soil-rock
+composite formations. B. Eng. Geol. Envrion. 2022, 81, 514. [CrossRef]
+15.
+Lee, G.J.; Kwon, T.H. Discharge behavior of spherical and rock chip mucks by screw conveyors in TBM: Physical model
+experiments and DEM simulations. Tunn. Undergr. Sp. Tech. 2023, 142, 105407. [CrossRef]
+16.
+Adoko, A.C.; Gokceoglu, C.; Yagiz, S. Bayesian prediction of TBM penetration rate in rock mass. Eng. Geol. 2017, 226, 245–256.
+[CrossRef]
+17.
+Moon, T.; Oh, J. A study of optimal rock-cutting conditions for hard rock TBM using the discrete element method. Rock Mech.
+Rock Eng. 2012, 45, 837–849. [CrossRef]
+18.
+Zhu, Z.F. The Numerical Simulation of Rock Breaking Factors for Single blade Disc Cutter Based on ABAQUS. Master’s Thesis,
+Anhui University of Science and Technology, Anhui, China, 2014.
+19.
+Xue, Y.; Zhou, J.; Zhao, F.; Li, X. Rock breaking mechanism of TBM cutter based on MatDEM. Rock Soil Mech. 2020, 41, 337–346.
+[CrossRef]
+20.
+He, J.S. Experimental and Simulation Research on the Influence of TBM Tunneling Parameters on Rock Breaking by Disc Hob.
+Master’s Thesis, Henan Polytechnic University, Henan, China, 2023. [CrossRef]
+21.
+Potyondy, D.O.; Cundall, P.A. A bonded-particle model for rock. Int. J. Rock Mech. Min. 2004, 41, 1329–1364. [CrossRef]
+22.
+Gertsch, R.; Gertsch, L.; Rostami, J. Disc cutting tests in Colorado Red Granite: Implications for TBM performance prediction. Int.
+J. Rock Mech. Min. 2007, 44, 238–246. [CrossRef]
+23.
+Farrokh, E. Using field data and operational constraints to maximize hard rock TBM penetration and advance rates. Tunn.
+Undergr. Sp. Tech. 2022, 125, 104506. [CrossRef]
+Disclaimer/Publisher’s Note: The statements, opinions and data contained in all publications are solely those of the individual
+author(s) and contributor(s) and not of MDPI and/or the editor(s). MDPI and/or the editor(s) disclaim responsibility for any injury to
+people or property resulting from any ideas, methods, instructions or products referred to in the content.

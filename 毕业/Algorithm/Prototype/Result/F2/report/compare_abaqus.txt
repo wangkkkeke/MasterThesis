@@ -1,0 +1,16 @@
+Acceptance A — Prototype F2 vs Abaqus Explicit
+============================================================
+Mesh: nx=12 ny=2 nz=2, 117 nodes, 240 C3D4 (orphan, match Prototype)
+Material: E=6e10, nu=0.20, rho=2000, alpha_damp=60
+Load: Fz=-80 N, t_ramp=0.001 s, dt=1e-7, T=0.5 s
+Abaqus source: Result/F2/abaqus_ref/tip_history.csv
+Prototype source: Result/F2/log/report.txt (tip_Uz settled)
+
+Abaqus peak tip_Uz   = -6.833047e-03  (t=0.1250)
+Abaqus final tip_Uz  = -6.816046e-03  (t=0.5000, Vz=1.289e-05)
+Prototype tip_Uz     = -6.745817e-03
+Euler-Bernoulli uz   = -5.333333e-01  (informational; C3D4 locking)
+
+Peak relative error  = 1.29%
+Acceptance A target  = <= 10%
+Status: PASS (Acceptance A candidate)

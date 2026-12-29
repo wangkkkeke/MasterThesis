@@ -1,0 +1,52 @@
+Bifurcation audit: seed20 vs seed23
+BUILD_STAMP=pack_var_audit_20260826
+NOTE: 'start' = RSA + first quench + first void-fill (earliest logged; pure-RSA not instrumented).
+
+=== 1) Initial / start ===
+start_N:      20=290  23=305  d=+15
+start_phi:    20=0.58012  23=0.58556  d=+0.00545
+start_phi_int:20=0.58997  23=0.59742  d=+0.00745
+
+=== 2) Jam path / stop ===
+stages:       20=36  23=28  d=-8
+recov:        20=97  23=79  d=-18
+n_accept:     20=30  23=22  d=-8
+n_reject:     20=184  23=148  d=-36
+n_ds_halve:   20=8  23=8  d=+0
+n_ins:        20=1  23=0  d=-1
+exit_s:       20=1.001187  23=0.998222  d=-0.002965
+exit_N:       20=290  23=305  d=+15
+exit_phi:     20=0.80483  23=0.80758  d=+0.00275
+first_acc_Z:  20=1.7112  23=1.5082  d=-0.2030
+last_acc_Z:   20=4.2522  23=4.4170  d=+0.1648
+Z_alpha_exit: 20=4.2478  23=4.4213  d=+0.1735
+orient_alpha: 20=1.2515  23=1.3471  d=+0.0956
+
+=== 3) Recovery / drift ===
+n_drift(rep): 20=26  23=17  d=-9
+drift_events: 20=52  23=34  d=-18
+requench_acc: 20=2  23=2
+requench_rej: 20=87  23=69
+discard:      20=0  23=0
+
+=== 4) CONTACT topology POST_PACK (jam exit, SKIP harden) ===
+Nb:           20=499  23=550  d=+51
+Z_int:        20=3.6903  23=3.8936  d=+0.2034
+fabric:       20=0.0282  23=0.0162  d=-0.0120
+phi_int:      20=0.83246  23=0.82061  d=-0.01185
+
+=== 5) OVclean effect (POST_OVCLEAN - POST_PACK) ===
+geom_clean:   20=1  23=1
+dNb:          20=+1  23=+6
+dZ_int:       20=+0.0044  23=+0.0511
+d_fabric:     20=+0.0055  23=+0.0007
+POST_OV Nb:   20=500  23=556  d=+56
+
+=== Bifurcation call ===
+RSA/start: PRIMARY fork — N already 290 vs 305; N nearly frozen to jam_exit.
+Jam path/stop: SECONDARY — different stages/recov/drift on top of different N.
+Recovery/drift: DIFFERENT rearrange history (drift 26 vs 17).
+OVclean: NOT main cause — dNb +1/+6 only; Nb gap already 51 at POST_PACK.
+Topology gap at POST_PACK: dNb=51 dZ=0.203 dF=0.0120
+Reference seed19 POST_PACK Nb=547 Z=3.957 F=0.0134
+NOTE: exit_phi almost matches while Nb/Z/fabric do not -> phi-only gate insufficient.

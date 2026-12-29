@@ -1,0 +1,3 @@
+BR2_Projection_PhaseC_Density pack=DENSE_TOUCH GEOM_GATE=PASS M1=FAIL
+iface=0 dem=0 r/Rd=0.0000 corridor=0.000
+peak=6.418937e+04 sigma_t_eq=8.172845e+07

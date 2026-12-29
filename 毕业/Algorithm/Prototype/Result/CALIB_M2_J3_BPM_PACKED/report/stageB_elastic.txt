@@ -1,0 +1,11 @@
+J3 BPM_PACKED candidate — Stage B kinematic probes
+2D rect; CONTACT 1:1; kn=2.400e+08 ks=0.5kn; NO cantilever QS
+
+EA_x=4.345272e+10  ratio_to_kn=181.053008  kin=1 force=1
+EA_y=3.641654e+10  ratio_to_kn=151.735599  kin=1 force=1
+GA_xy=2.487836e+10 ratio_to_kn=103.659846  kin=1 force=1
+EA_x/EA_y aniso <= 3.0; response aniso <= 5.0: PASS
+nonzero EA/GA responses: PASS
+
+Stage B overall: PASS
+Note: EA/kn numbers are scale probes, not continuum calib.

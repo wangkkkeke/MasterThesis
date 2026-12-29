@@ -1,0 +1,3 @@
+Calib_C0 package=PASS base_repeat=PASS kn_dominant=NO fine=BAND
+tip_pure=-1.287212e-02 best_e=0.0593 kn=1.00 band=0.0125
+design_met=YES accept_met=YES

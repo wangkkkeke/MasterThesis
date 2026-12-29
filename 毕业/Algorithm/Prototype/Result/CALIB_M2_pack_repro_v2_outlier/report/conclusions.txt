@@ -1,0 +1,29 @@
+v2 outlier diagnostic conclusions
+BUILD_STAMP=pack_repro_v2_outlier_20260826
+kn/ks NOT locked; T2/Ft HOLD; fabric gate NOT relaxed.
+
+============================================================
+CONCLUSION 1 — arr22 OVclean
+============================================================
+label: OVCLEAN_DIAG (NOT a physical material FAIL)
+pack: N=317 s=0.976955 phi_int=0.83900 (composition OK)
+std path ov: g1=2.148e-08 md=5.816e-09 g2=9.795e-09 nh_g2=419
+std_clean=0
+extra_diag (2x MD + geom): tried=1 clean=0 ov=1.205e-09 nh=408
+final_clean=0
+VERDICT: OVclean ARRANGEMENT_HARD — residual persists after extra effort; special local geometry / wall jam likely, not mere RNG noise.
+
+============================================================
+CONCLUSION 2 — arr23 fabric -> EA -> E/nu
+============================================================
+refs(19/20/21 mean): fabric=0.0128 EA_ratio=1.129 E=5.9228e+10 nu=0.2200
+arr23:               fabric=0.0450 EA_ratio=1.183 E=7.1921e+10 nu=0.2220
+delta23-ref: dF=+0.0323 dEA_r=+0.055 dE=+1.269e+10 dnu=+0.0020
+arr23 Nb=581 Z=3.944 phi_int=0.8304 (refs Nb~570-586)
+Fxx=0.4794 Fyy=0.5206 Fxy=-0.0092
+flags: fabric_hi=1 ea_hi=0 E_hi(>10%)=1 nu_out(>0.02)=0
+VERDICT: E high with fabric high but EA_ratio not elevated — fabric alone is INCOMPLETE explanation; other stiffness channels matter.
+NOTE: fabric gate NOT relaxed this round.
+
+GO_lock_kn_ks: NO
+GO_T2_Ft: HOLD

@@ -1,0 +1,6 @@
+Generator = Global
+Host_hit = 226
+Host_miss = 105
+Host_hit_plus_miss = 331
+Sphere_total = 331
+NOTE: Host/classify unchanged from pre-ADR010 pipeline.

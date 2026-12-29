@@ -1,0 +1,80 @@
+BPM_PACKED Stage C — end-force chain audit
+No long QS; no retune; packing/CONTACT/PARALLEL_MIN frozen
+B.1 scales: s_n=2.84 s_s=1.21 s_b=0.50
+
+=== 1. Scale application (must be once) ===
+  scale_apply_count = 1
+  mean pb_kn before scale = 3.750000e+13
+  mean pb_ks before scale = 1.562500e+13
+  mean pb_kn after  scale = 1.065000e+14  (ratio=2.8400 expect 2.84)
+  mean pb_ks after  scale = 1.890625e+13  (ratio=1.2100 expect 1.21)
+  proto_pb_bending_scale  = 0.500000 (expect 0.50)
+  verdict: OK single apply
+
+=== 2. Micro params vs Stage B formula ===
+  mean L0=1.600000e-03  R=8.000000e-04
+  mean A =2.010619e-06  theory pi*R^2=2.010619e-06  ratio=1.0000
+  mean I =3.216991e-13  theory=3.216991e-13  ratio=1.0000
+  mean J =6.433982e-13  theory=6.433982e-13  ratio=1.0000
+  mean pb_kn=1.065000e+14  theory E/L0*s_n=1.065000e+14  ratio=1.0000
+  mean pb_ks=1.890625e+13  theory E/L0/(2(1+nu))*s_s=1.890625e+13  ratio=1.0000
+  Note: Stage B probe used same calibrate+same scales in B.1;
+  kinematic probe does not change A/I/J/pb_*.
+
+=== 3. Connectivity ===
+  n_cc=433  max_cc_id=0  max_cc_size=22858  cover=0.9804
+  tip_n=66  tip_in_max_CC=63  tip_out_max_CC=3  tip_deg0=3
+  fixed_n=63  band=2.400000e-03
+
+=== 4. Undeformed force snapshot (Stage C measure path) ===
+  Sigma F_ext (tip prescribed) = -1.000000e+00   expect -1.000000e+00
+  Sigma Fz on tip particles (bond+ext) = -1.000000e+00
+  Sigma Fz on fixed (Rz bond) = 0.000000e+00
+  Sigma Fz on free (non-tip) = 0.000000e+00
+  Sigma Fz all particles = -1.000000e+00
+  StageC react_err = |Rz-(-F)|/|F| = 1.000000e+00   (expect ~1 undeformed)
+  |Rz| (should be ~0 undeformed) = 0.000000e+00
+  balance |SumFz| = 1.000000e+00  (~|F_ext| if bonds~0)
+
+=== 5. Sample spheres (undeformed) ===
+  role id x0 z0 ux uz wx wy wz mode cc in_maxCC
+  tip  655 9.980810e-01 6.011981e-04 0.000e+00 0.000e+00 0.000e+00 0.000e+00 0.000e+00 FREE 0 1
+  tip  1100 9.972947e-01 1.576709e-03 0.000e+00 0.000e+00 0.000e+00 0.000e+00 0.000e+00 FREE 0 1
+  tip  1130 9.980499e-01 3.087665e-03 0.000e+00 0.000e+00 0.000e+00 0.000e+00 0.000e+00 FREE 0 1
+  tip  1150 9.992000e-01 4.200000e-03 0.000e+00 0.000e+00 0.000e+00 0.000e+00 0.000e+00 FREE 0 1
+  root 178 1.386476e-03 -1.303398e-03 0.000e+00 0.000e+00 0.000e+00 0.000e+00 0.000e+00 UNSET 0 1
+  root 283 3.103787e-03 -2.342789e-03 0.000e+00 0.000e+00 0.000e+00 0.000e+00 0.000e+00 UNSET 0 1
+  root 861 2.074036e-03 1.648525e-03 0.000e+00 0.000e+00 0.000e+00 0.000e+00 0.000e+00 UNSET 0 1
+  root 1006 8.000000e-04 -2.429036e-04 0.000e+00 0.000e+00 0.000e+00 0.000e+00 0.000e+00 UNSET 0 1
+
+=== 6. Bond force magnitudes (undeformed) ===
+  ALL:  n=42507  sum|Fn|=0.000e+00 sum|Fs|=0.000e+00 sum|Mb|=0.000e+00
+        max|Fn|=0.000e+00 max|Fs|=0.000e+00 max|Mb|=0.000e+00
+  ROOT layer x in [xmin,xmin+2*band]: n=193
+        sum|Fn|=0.000e+00 sum|Fs|=0.000e+00 sum|Mb|=0.000e+00
+        max|Fn|=0.000e+00 max|Fs|=0.000e+00 max|Mb|=0.000e+00
+
+=== 7. Diagnosis vs Stage C QS outcome ===
+  Observed Stage C: tip~-1.4e-6, tip_EB~-6.67e-3, err_EB~1,
+  react_err=1, EI_eff/EI~4766, Fs/Mb~2685, QS FAIL.
+
+  react_err=1 source:
+    Stage C defines Rz = sum sphere_fz on FIXED after
+    clear+pp_apply+tip_load. Undeformed (and near-undeformed)
+    bond forces ~0 => Rz~0 => |Rz-(-F)|/|F| = 1.
+    Audit undeformed reproduces react_err=1.0000.
+    So react_err=1 is consistent with tip never developing
+    beam-scale deformation (root reaction never builds).
+
+  tip~1.4e-6 source (hypothesis from this audit):
+    F_ext split is exact FZ by construction (tip_n=66).
+    Tip in max CC: 63/66 (out=3 deg0=3).
+    Scales applied once; pb_* match E/L0*s_* (see sec.1-2).
+    Undeformed bond Fn/Fs/Mb ~0 (no anomalous pre-stress).
+    Therefore tip~1.4e-6 is NOT from double-scaling or missing
+    tip load at t=0; it is the QS end-state: deflection stayed
+    ~0 while resid(excludes tip) looked small — load poorly
+    transmitted into bending kinematics / effective tip almost
+    locked, so EI_eff appears huge. Next debug (separate):
+    tip-layer bond graph, omega integration, and reaction
+    definition under finite tip motion — still no retune.

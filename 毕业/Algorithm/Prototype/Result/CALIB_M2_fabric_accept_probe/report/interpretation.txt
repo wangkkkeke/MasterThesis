@@ -1,0 +1,34 @@
+Fabric Acceptance Probe — interpretation (gate NOT frozen)
+BUILD_STAMP=fabric_accept_probe_interp_20260826
+N_TRY=24 all ok; post_pack CONTACT fabric; configs NOT edited
+
+DISTRIBUTION
+  min=0.0027  median=0.0204  mean=0.0228  max=0.0629
+  Shape: continuous right-skew; NOT a clean 2-cluster split at 0.015.
+  Low cluster-ish: F~0.003–0.014 (8 seeds)
+  Mid bulk:       F~0.016–0.035 (many seeds)
+  High tail:      F>=0.040 (33,23,42 → 0.042 / 0.046 / 0.063)
+
+DRAFT 0.015 AS A CUT
+  accept rate @0.015 = 8/24 = 33%
+  @0.020 = 50%
+  @0.025 = 54%
+  @0.030 = 75%
+  @0.040 = 88%
+
+JUDGEMENT (provisional, NOT a freeze):
+  0.015 is a STRICT isotropy selector, not a natural gap in the histogram.
+  It cuts through the mid bulk (rejects F~0.016–0.019 that sit near peers),
+  while the CLEAR tail starts nearer F~0.04+.
+  So: 0.015 can still be used as a conservative RVE filter if resampling
+  budget is acceptable (~3 tries per accept on average here),
+  but it is NOT yet justified as “the unique physical boundary”.
+  For a tail-only rejector, candidates ~0.030–0.040 look closer to the
+  visual break; need larger N before freezing.
+
+FILTER MECHANICS CHECK
+  attempts.csv retains ALL 24 seeds (no cherry-pick).
+  resample_chains.csv shows original→FAIL→…→accepted audit trail.
+  No particle edits; packing algorithm unchanged.
+
+HOLD: F_gate NOT frozen; kn/ks NO-GO; E-nu HOLD; T2/Ft HOLD

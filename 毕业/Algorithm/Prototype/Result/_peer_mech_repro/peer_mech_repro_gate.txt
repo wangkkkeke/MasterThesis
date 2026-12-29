@@ -1,0 +1,47 @@
+=== Peer-mechanism reproduction v2 (frozen D3 only) ===
+
+Target signature:
+  continuum center tension -> local DEM takeover -> center-near split
+Architecture under test (ADR025 freeze):
+  far FEM + local DEM subdomain + Proxy + Mapping + InterfaceBond
+  Brazilian mask = strip instance; NOT A0; NOT G0-as-delivery
+  NOT Projection-as-product-default
+
+Evidence rules:
+  - pre-lock Result/ (incl. BR2_Strip_F) = archived; not current D3 score
+  - PureDEM L2mech = out of Peer track
+  - peer D/dcrit/0.85ft conversion = not copied
+
+### Audit: is Strip_F eliminated?
+Verdict: NOT explicitly eliminated in ADR/stage records.
+Evidence:
+  - ADR025: D3 default = far FEM + local DEM + Proxy + Mapping + IB;
+    Brazilian default mask = strip; target br2_strip = D3 mainline;
+    Result root BR2_Strip* (family includes fracture observation).
+  - ProgressTracker M13: br2_strip = D3 mainline; Stage5–6 strip loading.
+  - VERIF_S5 / ADR027 Compare: still list br2_strip_f / BR2_Strip_F
+    as Proxy reproducible path (product default Proxy).
+  - state_audit: Strip_F PF-first = observation consensus, not 'retired'.
+However (admissibility for CURRENT D3 / Peer scoring):
+  - Calibration_Baseline_Lock_20260826/08: all pre-lock Result/ = archived.
+  - Strip_F uses Ft=50 + SPACING=0.005 → archived diagnostic, not Ft*/0.004.
+  - Strip_F Stage7 = fracture observation COMPLETE, NOT center-nucleation PASS.
+Rule for Peer v2: Strip_F may be cited as (archived) history only;
+  MUST NOT evaluate current frozen D3 or Peer OVERALL.
+
+## P1: PASS
+  - pure FEM A1 VERDICT=PASS sxx=1.0982e+06 err_ratio=0.0371 (continuum capability only; NOT D3 symbiotic run)
+
+## P2: NO_ADMISSIBLE_EVIDENCE
+  - Required: far FEM + local DEM strip + Proxy/Mapping/IB on Lock-admissible OUT (SPACING=0.004 baseline; Ft* not archived 50/500); continuum-phase center tension readable BEFORE DEM fracture onset; interface continuous (not PF polar cascade as success).
+  - (archived) BR2_Strip_F present — EXCLUDED from scoring current D3
+  - No Lock-era D3 symbiotic OUT registered for Peer P2.
+
+## P3: NO_ADMISSIBLE_EVIDENCE
+  - Required on same admissible D3 run as P2: first break / primary crack center-near inside DEM subdomain (FF preferred).
+  - (archived) Strip_F first break PF |y|/Rd~0.82 — EXCLUDED; must not score P3
+
+## OVERALL: INCOMPLETE_NO_CURRENT_D3_EVIDENCE
+Prior v1 claim 'S2 PASS via Strip_F' is WITHDRAWN for current D3 evaluation.
+Next (if authorized): produce Lock-admissible D3 symbiotic OUT and score P2/P3;
+do not revive Strip_F Ft=50 run as current proof.

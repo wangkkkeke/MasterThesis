@@ -1,0 +1,9 @@
+Acceptance A Large Deflection — T10 locked export
+mesh nx=20 ny=2 nz=2 nodes=1101 tets=400
+Fz=-80.0 dt=1.141e-07 t_end=1.054366e-01 steps=924000
+tip_Uz=-4.331949e-01 peak_Uz=-4.331949e-01
+2H=0.0200 pass_2H=YES
+err_vs_EB=18.78% (informational)
+Abaqus: abaqus cae noGUI=abaqus/build_cantilever_largedef_t10.py
+Then copy abaqus_largedef_t10_tip.csv -> abaqus_ref/tip_history.csv
+Compare: python tools/compare_f2_largedef_abaqus.py

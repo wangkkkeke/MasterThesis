@@ -1,0 +1,45 @@
+# BR1.5 Phase 1 — Geometry Check (ADR014)
+
+**日期：** 2026-07-23  
+**状态：** PASS（几何阶段）  
+**范围：** 仅 Gmsh 五体建模；不求解、不调参、不布球
+
+## 产物
+
+| 文件 | 说明 |
+|------|------|
+| `gmsh/brazilian/disk_br15.geo` | 五体几何源 |
+| `gmsh/brazilian/disk_br15.msh` | msh2 网格（1360 nodes, 3791 tets） |
+
+## Physical Groups
+
+| ID | Name | Tet count | 角色 |
+|----|------|-----------|------|
+| 1 | RightFEM | 1007 | Specimen continuum |
+| 2 | DEMVoid | 932 | Specimen void（导入时跳过 tet，同 BR1） |
+| 3 | LeftFEM | 1008 | Specimen continuum |
+| 4 | LowerRigidPlate | 423 | BODY_RIGID（有 Tet） |
+| 5 | UpperRigidPlate | 421 | BODY_RIGID（有 Tet） |
+
+## 几何参数
+
+- Rd=0.050 m，band=0.0125 m，t=0.005 m，lc=0.005 m  
+- gap=1e-4 m（板–试样间隙）  
+- plate_h=0.010 m，plate half-width = Rd  
+- 上下板关于 y=0 对称；间隙 > 0 ⇒ 体积不相交（无需 BooleanFragments）
+
+## Phase 1 验收
+
+| 检查 | 结果 |
+|------|------|
+| 试样+上下板几何 | PASS |
+| Physical 1–5 齐全 | PASS |
+| 全部划 Tet（含板） | PASS |
+| 上下板对称 / 间隙 | PASS（参数对称） |
+| 求解 / 罚参 / 布球 | **未做**（按 ADR014） |
+
+## 下一步
+
+- **Phase 1.5：** 导入 msh → BodyType（SPECIMEN / RIGID）；确认板无 Sphere、无 Bond（仍不求解）  
+- Phase 2：Plate–Specimen Contact  
+- 禁止：刚板布球；Solver 散落 `physical==4/5`

@@ -1,0 +1,17 @@
+BR0-2 - Gmsh Mesh Import Validation
+RESULT: PASS (topology-only checks 1-4, all PASS)
+Manual ParaView inspection: PASS (2026-07-20). Confirmed via
+Glyph->Sphere (Glyph Mode=All Points, Scale Array=radius) on
+br0_2_import_spheres.vtk under an orthogonal +Z view: DEM strip is a
+single, gap-free, densely packed lattice; no missing spheres. Ground
+truth cross-checked against Result/BR0_2/log/spheres_dump.csv (see
+RegressionNotes.md RN-009 for the ParaView Glyph Mode pitfall that
+initially made the packing look incomplete).
+
+BR0 (Gmsh Mesh Import pipeline: disk.geo/.msh -> mesh_import_gmsh ->
+Sphere Generator -> host search -> classify -> bond topology) is now
+FROZEN. Superseded driver_br0_brazilian_geometry.c (programmatic
+geometry) remains only as historical reference (Result/BR0/); the
+frozen path going forward is driver_br0_2_mesh_import.c + gmsh/brazilian/disk.geo.
+
+Next: BR1 Static Elastic.

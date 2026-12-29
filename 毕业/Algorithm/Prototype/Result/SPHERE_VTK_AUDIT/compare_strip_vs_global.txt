@@ -1,0 +1,34 @@
+=== ADR010 Phase 0 vs Phase 1 Compare ===
+Date: 2026-07-23
+Scope: sphere_vtk_audit only (Host/classify/Bond/Solver/BR untouched)
+
+| check              | Strip (Phase0) | Global (Phase1) |
+|--------------------|----------------|-----------------|
+| Generator          | Strip          | Global          |
+| Total              | 185            | 331             |
+| Proxy              | 80             | 226             |
+| Free               | 105            | 105             |
+| Host hit           | 80             | 226             |
+| Host miss          | 105            | 105             |
+| bbox_x             | [-0.020, 0.020]| [-0.045, 0.045] |
+| bbox_y             | [-0.0475,0.0475]| [-0.0475,0.0475]|
+| largest_cc         | 185            | 331             |
+| n_components       | 1              | 1               |
+| dup_pairs(<0.1sp)  | 4              | 4               |
+| nn_mean            | 4.395e-03      | 4.379e-03       |
+| spacing            | 5.000e-03      | 5.000e-03       |
+
+ADR010 coverage notes:
+- Global all.vtk bbox_x wider than Strip (strip was |x|<=0.02; global ~|x|<=0.045, Rd=0.05).
+- Proxy count 80 -> 226: continuous-domain lobes filled (not strip-edge only).
+- Free count unchanged at 105: still Host-miss over DEM-strip void (v0.1 Input), expected for ADR011 review later.
+- Packing: single CC both; nn_mean ~ spacing; 4 near-duplicate pairs exist in BOTH (likely boundary_complete), not Global-only.
+
+PASS checklist (human / ParaView):
+[ ] all.vtk covers full disk visually
+[ ] proxy.vtk covers FEM continuum lobes
+[ ] free.vtk only in continuum-void strip
+[ ] no Global-only spacing holes / mass duplicates
+[ ] Host stats expected (hit=Proxy, miss=Free)
+
+Do NOT enter Phase 2 / BR until checklist signed off.

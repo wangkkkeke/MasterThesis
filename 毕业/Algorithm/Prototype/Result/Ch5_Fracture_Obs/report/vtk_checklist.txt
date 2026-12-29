@@ -1,0 +1,13 @@
+Ch5 human VTK checklist
+=======================
+Strip Fracture (BR2_Strip_F):
+  [ ] Particle_step_* series
+  [ ] Bond_step_* series
+  [ ] Crack_step_* series (break growth)
+  [ ] optional FEM mesh overlay
+Pure DEM (BR2_DEM):
+  [ ] Particle_step_* series
+  [ ] Crack_step_* series
+Notes:
+  - Contact is penalty platens; polar DEM voids OK under freeze.
+  - Call case pre-partition symbiotic Brazilian, not standard lab 1:1.

@@ -1,0 +1,4 @@
+Prototype Phase-2 G6-3 PASS
+Boundary-Controlled Dynamic DEM Verification.
+FIXED + PRESCRIBED_DISPLACEMENT infra ready.
+Next: wave / bond failure on this BC framework.

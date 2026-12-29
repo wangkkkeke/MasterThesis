@@ -34,11 +34,12 @@ int packing_generate_rsa(double xmin, double ymin, double zmin,
                          int n_target, double radius, double mass,
                          unsigned seed, long max_trials);
 
-/* G4-3: RSA + Generic Region API (inside callback). BBox = sampling envelope. */
-int packing_generate_rsa_region(double xmin, double ymin, double zmin,
+/* G4-3 variant: min_center_lambda = min allowed d/(2R) between centers (>=1, 1=touching ok). */
+int packing_generate_rsa_region_minlambda(double xmin, double ymin, double zmin,
                                 double xmax, double ymax, double zmax,
                                 int n_target, double radius, double mass,
                                 unsigned seed, long max_trials,
+                                double min_center_lambda,
                                 PackingRegionFn inside, void *ctx,
                                 long *n_generated, long *n_rejected);
 

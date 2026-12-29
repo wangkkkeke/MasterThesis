@@ -1,0 +1,4 @@
+Prototype Phase-2 G5-1 PASS
+RegionTet::inside verified (IN/OUT/face/edge/vertex).
+Packing Generator unchanged.
+Next: G5-2 Inactive Tet Region

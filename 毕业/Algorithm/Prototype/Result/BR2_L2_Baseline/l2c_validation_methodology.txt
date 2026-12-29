@@ -1,0 +1,143 @@
+L2-C Validation Methodology (Brazilian FEM-DEM Corridor)
+=========================================================
+Role: endpiece of continuous baseline L2; NOT a new scan experiment.
+Goal: how to compare continuum Hondros vs symbiotic disc with DEM corridor.
+
+---------------------------------------------------------------------------
+Frozen chain after L2-A / L2-B (do not reverse without new evidence)
+---------------------------------------------------------------------------
+L2-A Pure FEM:
+  PASS. center sxx>0, syy<0, ratio ~ -1/3.
+  => solver / plate / stress definition OK.
+
+L2-B Corridor pure elastic (P2 a20, immortal bonds):
+  broken=0; mid-band / driver CenterStress / diameter mid: sxx>0, syy<0.
+  => WITHDRAWN claim: "Corridor elastic field already lost Hondros character."
+  Elastic corridor KEEPS tension-compression pair (basic signs).
+
+Fracture late-time (same geometry, bond break ON):
+  CenterStress can flip to sxx<0 at comparable P.
+  => redistribution after cracking + window choice matter.
+  Prior "opposite sxx" on post-break or wide windows is NOT pure elastic diagnosis.
+
+One-line thesis freeze:
+  "P2 vs Hondros discrepancies cannot currently be attributed to Corridor elastic
+   response alone; fracture evolution and sampling definition significantly
+   affect late stress statistics."
+
+Paper causal sketch (revised):
+  OLD (withdrawn as primary): Corridor -> wrong elastic field -> crack anomaly
+  NEW (data-supported):
+    Corridor elastic OK (signs) -> crack initiation -> stress redistribution
+    -> late sample may show sxx<0 (esp. loose windows)
+
+---------------------------------------------------------------------------
+Question 1 — Can Hondros CENTER point be compared 1:1?
+---------------------------------------------------------------------------
+Theory object: continuum geometric center (x,y)=(0,0), full disk continuous.
+Numeric object under ADR024 G0 packing: DEM strip void at midplane;
+  geometric center has NO FEM tet (status DEM_VOID in diameter probe).
+
+Answer: NO direct point-to-point correspondence.
+  - Continuum Hondros center is a material continuum sample of Sigma.
+  - Numeric center is empty of FEM stress; only dem particles / void.
+  Writing "our center sigma equals Hondros center sigma" is DEFINITIONALLY
+  invalid for Corridor meshes when FEM IDs exclude the strip.
+
+What IS allowed:
+  - Qualitative / characteristic compare: sign pattern on loading diameter
+    in FEM that exists (horizontal tension branch, vertical compression).
+  - Ratio-style or order-of-magnitude only, with explicit object disclosure.
+  - Pure FEM (A1) remains the only geometry with a TRUE Hondros center point.
+
+---------------------------------------------------------------------------
+Question 2 — Reasonable Corridor probe objects (ranked)
+---------------------------------------------------------------------------
+Recommended order for paper and drivers:
+
+1) PRIMARY — Driver mid-band CenterStress
+   sample_near_center_fem: |y| < Y_CUT, BAND_HALF < |x| < BAND_HALF+2*SPACING
+   Same code path every Brazilian run (A/G0/P2/elastic).
+   Rationale: documented, reproducible, small y-window, FEM only.
+
+2) SUPPORT — Diameter Profile (bandL / bandR / LRproxy)
+   y in [-0.95R, 0.95R]; report mid |y/R|<0.12 and full curve.
+   Rationale: spatial structure vs Hondros diameter formula; shows poles vs mid.
+
+3) OPTIONAL — Nearest-tet-to-center
+   distance to (0,0) among FEM centroids; label as OFF_CENTER_FEM, never as "center".
+   Diagnostic only (L1 nearest was ~0.014 m = order of band half-width).
+
+4) DISCOURAGED as sole evidence
+   Wide mid box |y|<0.15 R without statement: can reverse sxx sign by averaging
+   (L2-B: narrow OK tension; wide mean can go compressive).
+   Post-break samples mixed with pre-break elastic claims.
+   Raw geometric (0,0) FEM average when n_tet=0 or proxy into DEM_VOID.
+
+Interface average alone is secondary (local PF traction), not Hondros substitute.
+
+---------------------------------------------------------------------------
+Question 3 — Single statistical口径 for all Brazilian cases?
+---------------------------------------------------------------------------
+YES: adopt a frozen "Brazilian Stress Triad" as only default report:
+
+  A) Center Probe   -> monitor/CenterStress.csv   [Driver definition above]
+  B) Diameter Profile -> probe_diameter_bandL/R + mid summary
+  C) Contour        -> vtk/stress_step_*.vtk  color sigma_xx (and sigma_yy)
+
+Plus always report:
+  - regime: pure_fem | corridor_elastic | corridor_fracture
+  - break state at sample step (broken count / first_break_step)
+  - window: Y_CUT, BAND x-range (copy numbers, no ad-hoc GUI box)
+  - if comparing Hondros absolute: state "not continuum center" for Corridor
+
+Optional fourth: P-delta (history / force_displacement) — mechanics, not stress object.
+
+Do NOT promote ParaView free-box averages as paper primary evidence unless
+exported with the same Y_CUT and x-band as the driver.
+
+---------------------------------------------------------------------------
+Sampling Definition section (must appear in thesis/paper)
+---------------------------------------------------------------------------
+Title suggestion: "Sampling definition for FEM-DEM Brazilian discs"
+
+Must state:
+1) Continuum Hondros center exists only when mesh is continuum at (0,0).
+2) Corridor: primary statistic is mid-band FEM strip, not geometric center.
+3) Elastic window preferred for Hondros *sign/character* checks; post-break
+   is evolution evidence, not continuum verification.
+4) Narrow vs wide window can change sxx sign (L2-B quantitative example).
+5) A1 remains absolute Hondros anchor; Corridor approaches characteristics only.
+
+---------------------------------------------------------------------------
+What L2-C deliberately does NOT do
+---------------------------------------------------------------------------
+- No alpha/parameter scan
+- No algorithm patch to "make sxx match"
+- No claim Corridor recovers Hondros closed form
+- No elevate first_break_before_reaction as primary stress root cause
+  (can stay secondary narrative after methodology)
+
+---------------------------------------------------------------------------
+Paper wording freeze
+---------------------------------------------------------------------------
+ALLOWED:
+  - Pure FEM recovers Hondros basic field (L2-A).
+  - Corridor elastic keeps sxx>0 and syy<0 under driver probe (L2-B).
+  - After fracture, mid-band sxx can reverse; sampling window matters.
+  - Contact arc (P2) improves crack stats / P-delta (prior work) WITHOUT
+    claiming continuum Hondros recovery.
+
+FORBIDDEN without new pure-elastic+magnitude evidence:
+  - "Corridor elastic field already wrong vs Hondros"
+  - "We validated Hondros at the geometric center of the DEM void model"
+  - "Sign mismatch proved FEM stress sign bug" (ruled out by L1)
+
+---------------------------------------------------------------------------
+Triad paths (current artifacts)
+---------------------------------------------------------------------------
+A1:    Result/BR2_A1  + Result/BR2_L2_Baseline/l2a_continuous_baseline_verdict.txt
+L2-B:  Result/BR2_G0_P2_a20_elastic + l2b_elastic_window_verdict.txt
+L2-C:  this file
+
+End of L2 continuous baseline verification stack.

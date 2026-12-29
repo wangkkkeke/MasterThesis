@@ -1,0 +1,753 @@
+FILE: s41598-023-37576-1.pdf
+PAGES: 18
+
+1
+Vol.:(0123456789)
+Scientific Reports |        (2023) 13:10474  
+| https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports
+The mechanism and performance 
+of rock breakage by undercutting 
+disc cutter with advanced slotting
+Hongxiang Jiang 1,2*, Xiaodi Zhang 1, Huihe Zhao 1, Zenghui Liu 3 & Yongxin Wang 1
+To study the mechanism and performance of rock breakage by an undercutting disc cutter with 
+advanced slotting, a three-dimensional numerical model of rock cutting by a disc cutter with 
+advanced slotting assistance was established based on the discrete element method. The parallel 
+bond constitutive model was selected to describe the micromechanical properties of rock. The 
+correctness of the established numerical model is verified through rock breakage experiments, and 
+the rock cutting process by the disc cutter was analyzed by a combination of the force chain and 
+crack distribution. The influencing factors, such as advanced slotting depth, cutting thickness, rock 
+strength, and cutter rotation speed, on rock cutting performance were investigated. The results show 
+that a compact zone is gradually formed between the rock and disc cutter at the beginning, then a 
+large number of microscopic tensile and shear cracks in the compact zone due to micro failure of rock 
+are formed; the subsequent main rock fragment is mainly caused by tensile failure; advanced slotting 
+can reduce the rock bearing capacity and bending resistance, the rock above the advanced slotting 
+fractured easily due to its lower bending resistance, and the volume compact zone is relatively small. 
+When the advanced slotting depth is equal to 12.5 mm, the propulsive force and specific energy 
+consumption of rock cutting by the disc cutter are reduced by 61.6% and 16.5%, respectively. The 
+propulsive force and specific energy consumption increase as the rock strength increases, but they 
+tend to close when the rock strength is greater than 80 MPa, which indicates that advanced slotting 
+assistance is more suitable for hard rock. The results obtained in this paper can provide the operating 
+parameters determination under different factors to some extent of the undercutting disc cutter in a 
+pre-cut condition, which further improve the rock breaking performance of mechanized cutter.
+Restricted by factors such as geological conditions, underground working space and rock excavating technol-
+ogy, the average excavation speed of underground rock roadways is less than 80 m/month, which means that 
+the roadway excavation speed cannot satisfy the needs of underground coal ­mining1. Thus, there is an urgent 
+need to develop a mechanized continuous cutting method for underground hard rock (uniaxial compressive 
+strength ≥ 100 MPa). At present, the mechanized excavation of rock roadways is mainly based on point pick and 
+disc cutter: point pick is difficult to cut the hard rock efficiently, and the pick wear and failure is continually; TBM 
+(Tunnelling boring machine) disc cutter using extrusion and shearing manner can cut hard rock due to its huge 
+pulling force, but the TBM is very difficult to be used in underground medium-short distance rock roadways due 
+to its large volume and turning radius; the undercutting disc cutter is a great potential manner for underground 
+hard rock excavation due to its high rock breakage ability and low cutting force, but it also exist cutter wear and 
+broken ­problem2. Many scholars have investigated hard rock breakage by disc cutter to improve the hard rock 
+breakage capacity and efficiency.
+Tan et al.3 employed the DEM to study the rock breakage process and concluded that the propulsive force 
+is related to internal crack propagation. Considering that the fracture characteristic and crack propagation of 
+the rock is affected by many factors, scholars conducted the research of effect of various factors, including the 
+structure and mounting parameters of disc ­cutter4, confining pressure and cutting ­sequence5, structure and 
+working parameters of cutter ­head6,7, on the rock breaking performance, and abundant results are provided. 
+Furthermore, the results reported in ­literature8–10 indicated that the disc cutter cutting in a free face condition 
+OPEN
+1School of Mechatronic Engineering, China University of Mining and Technology, Jiangsu Province, Xuzhou 221116, 
+People’s Republic of China. 2Jiangsu Province and Education Ministry Co-Sponsored Collaborative Innovation 
+Center of Intelligent Mining Equipment, Xuzhou 221008, People’s Republic of China. 3College of Mechanical and 
+Electrical Engineering, Hohai University, Nanjing 210024, People’s Republic of China. *email: jianghongxiang@
+cumt.edu.cn
+
+2
+Vol:.(1234567890)
+Scientific Reports |        (2023) 13:10474  | 
+https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports/
+exerts a lower cutting load and its cutting ability improves correspondingly, which further proved that the free 
+face is conducive to rock fragmentation. The undercutting disc cutter, proposed by Ramezanzadeh and ­Hood11 
+by improving the structure and working mode of the TBM disc cutter, precisely makes full use of the free face 
+of the rock to break it.
+After that, scholars and engineers investigate the cutting mechanism of the undercutting disc cutter. 
+­Moxham12 compared the rock cutting performance of disc cutter working in the undercutting mode with the 
+conventional rock cutting mode, and proved that the crack is more likely to propagate induced by the free face 
+and forming the larger fragments. Jiang et al13 believed that the rock failure mode can change from compression 
+or shear failure to tension failure dominance, which is conducive for crack propagation, causing lower specific 
+energy. Moreover, the research on the effect of the structure and cutting parameters of the undercutting disc 
+cutter on the rock breaking performance has also been carried out by the scholars. ­Kotwica14 developed a novel 
+cutting head mounted by the asymmetrical mini disk tools based on the undercutting disc cutter, and studied 
+the effect of the geometry structure and motion trace of the novel cutting head on rock cutting performance and 
+cutter wear characteristics. ­Stopka15 obtained the cutting force of the undercutting disc cutter with two cutting 
+depths of sandstone and concrete, respectively, based on the DEM.
+Nevertheless, the disc cutter operating in undercutting mode still has problems of fast wear and high fail-
+ure rate in the case of cutting high strength rock, especially the uniaxial compression strength of rock exceeds 
+100 MPa. Therefore, many assistant approaches have been proposed, among them, the high waterjet is a more 
+concerned, more mature means of assisting mechanical cutter to break rock. With the help of water jet, advanced 
+slotting on the intact rock mass is beneficial to the release of rock cohesion and induces crack development and 
+propagation, and it has been applied to assist the TBM disc cutter to break rock. Meanwhile, many scholars 
+studied the effect of various factors, including kerf depth, kerf spacing, and pre-cutting mode, on the rock break-
+ing performance and crack propagation when the disc cutter works in a pre-cut ­condition16–21. However, in the 
+existing cases of disc cutter breaking rock assisted by the waterjet, the nozzle and the disc cutter are separated, 
+which leads to a greater target distance between nozzle and rock surface and the pre-slotting effect is limited.
+In addition, the research of advanced slotting method is mainly concentrated on the TBM disc cutter. There-
+fore, on the basis of the undercutting method with disc cutter, the author proposed the integration of advanced 
+slotting technology into the disc cutter cutting rock as shown in Fig. 113,22. By slotting the rocks on the cutting 
+path of the under cutting disc cutter in advance, the difficulty of the disc cutter wedging into hard rock is reduced 
+so that the disc cutter can make full use of the non-tensile property of the rock to wedge the hard rock and reduce 
+the difficulty and load of the disc cutter cutting hard rock.
+This paper uses a combination of numerical simulations and experiments to study the rock breakage mecha-
+nism of under cutting disc cutter with advanced slotting and analyzes the influence of factors such as advanced 
+slotting depth, cutting thickness, rock strength on the cutting load and the specific energy consumption of rock 
+breakage, which will provide the basis for continuous mechanized cutting of underground hard rock excavation.
+Methods
+Rock constitutive model. 
+The particle flow numerical simulation method constructs the geotechnical 
+material to be composed of discrete particles and simulates the geotechnical microstructure through the bond-
+ing between particles. However, the particle flow model cannot directly assign macroscopic mechanical param-
+eters to actual geotechnical materials and indirectly matches the macroscopic mechanical parameters through 
+mesoscopic parameter calibration. In fact, the mesoscopic parameters to be calibrated are related to the selection 
+of the rock constitutive model, so it is necessary to select an appropriate rock constitutive model before param-
+eter calibration.
+The particle flow numerical simulation software PFC provides various constitutive models, such as the linear 
+contact model, contact bond model, and parallel bond model. The particle contact of the parallel bond model 
+occurs in the linear elastic bonding interface with a certain size, which can transmit forces and moments. When 
+the stress on the interface exceeds the tensile and shear strengths given by the model, the bonding bond fails and 
+fractures, which can better simulate the failure of internally cemented geotechnical materials. This paper uses 
+the parallel bond model to establish a three-dimensional numerical model of the rock, and the parallel bond 
+constitutive model is shown in Fig. 2.
+The parallel bonding bond can be thought of as a set of springs with constant stiffness that act in parallel 
+with the component springs of the linear model. When the parallel bonding bond is formed, there is no force F 
+Figure 1.   Principle of rock breaking of undercutting disc cutter with advanced slotting.
+
+3
+Vol.:(0123456789)
+Scientific Reports |        (2023) 13:10474  | 
+https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports/
+or torque M on the bond. When the bonded particles move relative to each other, the force F and moment M 
+increase, which can be decomposed into the normal force Fn , shear force Fs , bending moment Ms , and torque 
+Mn , as shown in Fig. 2. The incremental updating formula of each component force and component moment 
+is as follows:
+where Fn , Fs , Mn and Ms are the increments of normal force Fn , shear force Fs , torque Mn , and bending 
+moment Ms , respectively; δn is the relative normal displacement increment; δs is the relative tangential dis-
+placement increment; θn is the relative torsional increment; and θs is the relative bending rotation increment.
+For the three-dimensional model, the parallel bond normal stiffness kn , the parallel bond tangential stiff-
+ness ks , the cross-sectional area A , the moment of inertia of the parallel bond cross-section I , and the polar 
+moment of inertia of the parallel bond cross-section J in Eq. (1) can be obtained from the following formulas:
+where E∗ is the parallel bond elastic modulus, k
+∗ is the parallel bond stiffness ratio,  is the radius multiplier, and 
+R(1) and R(2) are the radii of the bonded particles.
+Based on elastic beam theory, the maximum tensile stress and shear stress of the parallel bond between 
+particles are obtained:
+The Fig. 3 shows the failure envelope of the parallel bond model, where σ c is the parallel bond tensile strength 
+and τ c is the shear strength given by the model. From the tangential behavior of the parallel bonding model in 
+Fig. 2, τ c is related to the cohesion c and the friction angle ϕ , τ c = c −σ tan ϕ , where σ = Fn/A . When the 
+tensile stress or shear stress of the parallel bonding bond exceeds the given strength limit, the parallel bonding 
+bond fails and fractures. At this time, the bond, force, moment and stiffness are deleted from the numerical 
+model, and the parallel bond model degenerates into a linear model, as shown in Fig. 3.
+Parameter calibration. 
+At present, there is no efficient and fast method to calibrate the mesoscopic param-
+eters of rock, and a time-consuming "trial-and-error method" is still used; that is, by constantly adjusting the 
+mesoscopic parameters, the results of uniaxial compression numerical tests are matched with the macroscopic 
+(1)
+Fn ←Fn + Fn =Fn + knAδn
+Fs ←Fs + Fs =Fs + ksAδs
+Mn ←Mn + Mn =Mn + ksJθn
+Ms ←Ms + Ms =Ms + knIθs
+(2)
+kn = E∗/L, ks = kn/k
+∗
+(3)
+A = πR2, I = 1
+4πR4, J = 1
+2πR4
+(4)
+R =  min
+
+R(1), R(2)
+(5)
+L = R(1) + R(2)
+(6)
+σ =Fn
+A +
+Ms
+R
+I
+τ =
+Fs
+
+A
++
+Mn
+R
+J
+bonded
+unbonded(linear model)
+Figure 2.   The parallel bond constitutive model.
+
+4
+Vol:.(1234567890)
+Scientific Reports |        (2023) 13:10474  | 
+https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports/
+mechanical parameters of rock‒soil. However, the "trial and error method" itself has high uncertainty, and the 
+large number of meso-parameters to be calibrated increases the difficulty of parameter calibration, so it is neces-
+sary to simplify the meso-parameters. According to the research results of ­POTYONDY23, taking Rm/Rn = 1.66, 
+the rock particle stiffness ratio k∗= k
+∗ , and the rock particle elastic modulus E∗= E∗ . The "trial and error 
+method" was used to calibrate the mesoscopic parameters of the medium-strength sandstone, and the macro-
+scopic mechanical parameters of the sandstone uniaxial compressive test are shown in Table 1.
+Based on the parallel bond model, a standard rock sample with a size of ϕ50 × 100 mm was established, the 
+minimum particle radius Rn was 0.9 mm, the particle density was selected as the sandstone density of 2580 kg/
+m3, and a set of initial mesoscopic parameters was set. According to the research of ­Zhou24, when the number 
+of particles on the minimum scale of the model is RES ≥ 10, the particle size and number have little effect on the 
+macroscopic parameters of the model. The calculation formula of RES is:
+where La is the minimum scale of the model.
+In the numerical model of the sandstone uniaxial compression simulation, RES is approximately equal to 
+20.9, which satisfies the condition. The uniaxial compression numerical simulation was carried out by assign-
+ing the loading speed to the upper and lower walls, as shown in Fig. 4. Based on the research results of Deng 
+et al.25–27, parameter calibrations are carried out in the order of the parallel bond stiffness ratio k
+∗ , parallel bond 
+effective modulus E∗ , parallel bond tensile strength σ c and parallel bond cohesion c . The calibration is consid-
+ered complete when the error of the macroscopic mechanical parameters of the numerical simulation and test 
+is within ± 5%. The calibrated sandstone microscopic parameters are shown in Table 2.
+Based on the calibrated meso-parameters, a rock numerical model with a size of 120 × 40 × 35 mm was estab-
+lished. The model consists of 24,555 particles whose mechanical properties are shown in Table 3, the top and 
+right walls are deleted and defined as free surfaces, the remaining four walls are retained to limit the rock model, 
+and the particles in contact with the four walls are grouped and completely fixed. According to the actual size of 
+the disc cutter, the cutter model is established in the SolidWorks software, and the model is imported through 
+the wall import command to generate an infinite-stiffness wall to simulate the disc cutter. The wall attribute 
+command is used to apply displacement to the cutter wall to move it to a specified position. Advanced slotting 
+is realized by deleting the rock particles on the cutting path of the disc cutter in real time. The three-dimensional 
+model of rock breaking with a disc cutter assisted by advanced slotting is shown in Fig. 5.
+Numerical model verification. 
+To verify whether the established numerical model can correctly simulate 
+the rock-breaking process of the cutter, a rock-breaking experiment and numerical simulation of cutter extru-
+sion were carried out. Figure 6 shows the test device of rock breaking by disc cutter extruding, which is mainly 
+composed of a hydraulic pump station, propulsion cylinder, sliding table, cutter holder, disc cutter, rock and test 
+system. The sliding table and the cutter holder are moved vertically downward by pushing the cylinder so that 
+the disc cutter extrudes the rock, and the extrusion load of the disc cutter is calculated from the measured oil 
+cylinder pressure.
+(7)
+RES = (La/Rn)[1 + Rm/Rn]
+Figure 3.   Failure envelope of the parallel bond model.
+Table 1.   Macroscopic mechanical parameters of sandstone.
+Parameters
+Easticity modulus Er/GPa
+Poisson’s ratio vr
+Compressive strength σ r/MPa
+Test
+22.97
+0.22
+52.52
+Simulation
+22.57
+0.21
+51.35
+Error
+1.74%
+3.18%
+2.23%
+
+5
+Vol.:(0123456789)
+Scientific Reports |        (2023) 13:10474  | 
+https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports/
+Under the condition of a rock cutting thickness of 20 mm, the cutter propulsive force curve of the test and 
+numerical simulation is shown in Fig. 7. The load of the disc cutter fluctuates greatly in the numerical simula-
+tion, and the contact load stiffness between the disc cutter and the rock is relatively low at the initial stage of the 
+test load. The fluctuation of the propulsive force of the disc cutter in the numerical simulation is due to the large 
+size of the rock particles and the short-term weak contact caused by the failure of the bonding bonds of the rock 
+particles under the action of disc cutter extrusion. At the initial stage, the propulsive force of the test rises slowly 
+with the increasing extrusion distance of the disc cutter, which is mainly affected by the installation clearance of 
+the disc cutter, the material of the disc cutter, and the compression characteristics of the hydraulic oil, resulting 
+in low contact stiffness between the disc cutter and rock at the initial loading stage. In addition, the disc cutter in 
+the numerical model is an ideal rigid body, and its stiffness is much greater than that of the experimental cutter, 
+which is also the reason for the difference between the propulsive force of the experiment and the numerical 
+simulation. Figure 7 shows that the peak load of the experiment is 18,321.9 N, the peak load of the numerical 
+simulation is 17,012.3 N, and the error is 7.1%, which verifies the effectiveness of the proposed modeling method.
+The rock fragmentation of the experiment and the numerical simulation is shown in Fig. 8. It can be seen that 
+the shapes of the rock compression fractures are similar. The length of the rock fragment of the experiment and 
+(a) Rock sample       
+(b) Stress‒strain curve
+0
+5
+10
+15
+20
+25
+0
+10
+20
+30
+40
+50
+Axial stress (MPa)
+Axial strain (1e-4)
+Figure 4.   Uniaxial compression simulation test of sandstone.
+Table 2.   Microscopic parameters of simulated sandstone.
+E∗/GPa
+k
+∗
+˜σc/MPa
+c/MPa
+
+16.0
+1.6
+18.0
+30.0
+1.0
+Table 3.   The mechanical properties of particles in DEM.
+Minimum radius/mm
+Rmax/Rmin
+Porosity
+Mean coordination number
+Friction coefficient
+1.25
+1.66
+0.36
+3.5
+0.45
+Working face
+The cutting 
+thickness 10mm
+Free 
+surface 
+Advanced 
+slotting
+The cutter diameter 150mm
+The blade 
+width 2mm
+The blade angle 47°
+Figure 5.   The three-dimensional model of rock breaking with a disc cutter assisted by advanced slotting.
+
+6
+Vol:.(1234567890)
+Scientific Reports |        (2023) 13:10474  | 
+https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports/
+the numerical simulation is 117 mm and 107 mm, and the height is 51 mm and 46 mm, respectively. The errors 
+in the length and height of the rock fragments are 8.5% and 9.8%, respectively.
+On this basis, the experiments and numerical simulation of disc cutter extruding rock were carried out 
+with cutting thicknesses of 10 mm, 15 mm and 25 mm. The peak changes of the propulsive force of the test and 
+numerical simulation under different cutting thicknesses are shown in Fig. 9. The peak propulsive force of the disc 
+cutter extruding the rock increases with increasing cutting thickness. Due to the influence of the experimental 
+device, operation error, and particle size, there is an error between the peak propulsive force of the numerical 
+simulation and the experiment, but the error is less than 10%. Therefore, the numerical model method proposed 
+in this paper can better reproduce the rock breaking process and load characteristics of cutter extrusion.
+Analysis of the rock breaking mechanism of disc cutter cutting
+Analysis of the rock breaking mechanism of disc cutter cutting. 
+To study the rock breaking mech-
+anism and performance of disc cutter cutting, a discrete element model of hard rock mass (simulated bluestone) 
+with a uniaxial compressive strength of 122 MPa was established. The rotation speed of the disc cutter is 50 rad/s, 
+the feed rate is 0.1 m/s, and the cutting thickness is 10 mm. Figure 10 shows the cutting load and the number of 
+microscopic cracks of the disc cutter cutting rock without advanced slotting. The disc cutter is always subjected 
+to the positive pressure exerted by the rock in the cutting direction, and the lateral force of the cutter shows posi-
+tive and negative fluctuations. The average propulsive force of 1921.4 N is much larger than the average lateral 
+force of 151.9 N. Combined with the number in Fig. 10b, it can be seen that the propulsive force of the disc cutter 
+gradually increases to the peak value when microscopic cracks are not initiated, and the propulsive force of the 
+disc cutter decreases rapidly from the peak value with the generation and expansion of rock cracks.
+The hydraulic 
+pump station
+The sliding table
+The cutter 
+holder
+Disc cutter
+Rock
+The propulsion 
+cylinder
+The test 
+system
+Figure 6.   Test device for rock breaking by disc cutter extruding.
+0.1
+0.2
+0.3
+0.4
+0.5
+0
+0
+2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+ Numerical simulation
+ Squeezing test 
+Propulsive force (kN)
+Cutting depth (mm)
+Figure 7.   The cutter propulsive force curve of the experiment and numerical simulation.
+
+7
+Vol.:(0123456789)
+Scientific Reports |        (2023) 13:10474  | 
+https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports/
+In addition, it can be seen from Fig. 10b that the number of total cracks and tensile cracks increases in an 
+approximately stepwise manner dramatically. The main reason for this phenomenon is due to the rock being 
+a quasi-brittle material, and the tensile fracture plays an important role under the action of the cutter which is 
+indicated in Fig. 10b that the number of tensile cracks is obviously greater than that of shear cracks. It is well 
+known that the micro tensile cracks propagate rapidly forming the macro cracks, which corresponds to the 
+number of tensile cracks increasing rapidly, and this process is almost instantaneous. In comparison, the save 
+data interval is greater than that of the increasing rate of the tensile cracks, resulting in the increasing manner 
+of the tensile cracks number is stepwise.
+To deeply study the rock-breaking process of the disc cutter, the stroke segment of 0 ~ 0.32 mm was taken for 
+analysis. The internal force chain and crack distribution of the rock under different cutting strokes are shown in 
+Fig. 11, in which the black force chain represents the compressive force chain, the red force chain represents the 
+tensile force chain, the blue cracks represent the tensile cracks, and the green cracks represent the shear cracks. 
+When the cutting stroke of the disc cutter is 0.12 mm, almost no microscopic cracks are initiated, and the rock 
+is in the stage of elastic deformation and has not broken. At this time, the contact area between the rock and the 
+disc cutter (yellow ellipse) produces a staggered compressive force chain and tensile force chain. The force chain 
+spreads around in a dendritic shape and gradually decreases, and the rock at the contact position with the disc 
+cutter bears a larger load. As the disc cutter continues to intrude into the rock, a dense core is gradually formed in 
+the rock area under the action of the cutter, and tensile and shear cracks are initiated and increased, as shown in 
+Fig. 11d,e. Tensile cracks are more significant than shear cracks in the dense core, and the average proportion of 
+tensile cracks is approximately 70%. When the cutting stroke of the disc cutter reaches 0.32 mm, the microscopic 
+117mm
+51mm
+107mm
+46mm
+Figure 8.   Comparison of rock fragmentation.
+10
+15
+20
+25
+6
+8
+10
+12
+14
+16
+18
+20
+22
+24
+Test
+Simulation
+Propulsive force (kN)
+Cutting thickness㸦mm㸧
+-8
+-6
+-4
+-2
+0
+2
+4
+6
+8
+Error
+Error㸦%㸧
+Figure 9.   The propulsive force of the disc cutter extruding rock under different cutting thicknesses.
+
+8
+Vol:.(1234567890)
+Scientific Reports |        (2023) 13:10474  | 
+https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports/
+cracks in the rock expand to the free surface, the compressive force chain is significantly reduced and weakened, 
+and the cracks from the dense core to the free surface are mainly tensile cracks, as shown in Fig. 11f. This shows 
+that the block fracture of rock under the action of the disc cutter is mainly dominated by tensile failure. In gen-
+eral, during the period from disc cutter cutting rock to the formation of a dense core, the rock breaking of the 
+disc cutter cutting results in tensile and shear failures. As the disc cutter continues to intrude into the rock, the 
+block fracture of the rock is mainly dominated by tensile failure.
+Analysis of the rock breaking mechanism of disc cutter cutting assisted by advanced slot-
+ting. 
+Keeping the numerical model of the hard rock mass, the rotation speed of the disc cutter and the cut-
+ting thickness unchanged, the numerical simulation of rock breaking by disc cutter cutting under an advanced 
+slotting depth of 5 mm was carried out. The load of the disc cutter and the number of microscopic cracks in the 
+rock are shown in Fig. 12. Similarly, the propulsion direction of the disc cutter is always subject to the positive 
+pressure of the rock, the lateral force fluctuates positively and negatively in the x direction, and the average value 
+of the cutter propulsive force is much larger than the average value of the lateral force. The propulsive force of 
+the disc cutter gradually increases to the peak value when the crack is not initiated, and it decreases rapidly when 
+the crack occurs and expands. Compared with the disc cutter cutting rock without advanced slotting, the cutting 
+load and the number of microscopic cracks of the disc cutter cutting rock with advanced slotting are significantly 
+reduced, and the average propulsive force is reduced from 1921.4 to 1013.5 N.
+To study the rock-breaking mechanism of disc cutter cutting assisted by advanced slotting, the rock state is 
+analyzed when the disc cutter advancing displacement is 0 ~ 0.4 mm. The internal force chain and crack distribu-
+tion of the rock when the disc cutter was at different positions are shown in Fig. 13. The meanings of the colors in 
+the figure are the same as those in Fig. 11. When the cutting stroke of the disc cutter is 0.12 mm, an obvious force 
+chain is generated in the rock contact area above the slotting, and the force chain spreads to the free surface in a 
+dendritic shape and gradually decreases, as shown in Fig. 13a. At this time, no microscopic cracks are generated.
+In contrast to the rock breaking of disc cutter cutting without advanced slotting, as the disc cutter continues 
+to intrude and cut the rock above and below the slotting, the force chain formed by the contact between the 
+(a) Propulsive force and lateral force of the disc cutter
+(b) The number of microscopic cracks
+0
+1
+2
+3
+4
+5
+6
+7
+-2
+0
+2
+4
+6
+8
+10
+12
+N
+ Propulsive force
+ Average propulsive force
+ Lateral force
+ Average lateral force
+The cutting load (kN)
+Cutting stroke (mm)
+N
+0
+1
+2
+3
+4
+5
+6
+7
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+4.0
+4.5
+5.0
+0
+ Total number of cracks
+ Number of tensile cracks
+ Number of shear cracks
+Number of cracks(10^3)
+Cutting stroke (mm)
+Figure 10.   The cutting load and the number of microscopic cracks of the disc cutter cutting rock without 
+advanced slotting.
+
+9
+Vol.:(0123456789)
+Scientific Reports |        (2023) 13:10474  | 
+https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports/
+cutter and the rock is V-shaped, as shown in Fig. 13b,c,d,e,f,g. A small dense core, namely, the concentrated zone 
+of compressive force chain, is formed in the contact areas above and below the slotting, and shear and tensile 
+microscopic cracks exist in the area of the dense core. Compared with the unslotted condition, the average pro-
+portion of tensile cracks in rock under the condition of advanced slotting increases from 70 to 77%.
+There are significant differences in the contact between the disc cutter and the rock: under the condition of 
+no advanced slotting, the contact between the cutter and the rock is similar to the Hertzian contact, and the 
+contact load is mainly concentrated on the cutter edge. Under the condition of advanced slotting, the contact 
+load between the cutter and the rock is mainly concentrated on the wedgy cutter face, the inclined cutter face 
+cuts the rock on the upper side of the slotting, and the pressing force is directed toward the free face of the rock. 
+In addition, according to Figs. 11 and 13, it can be observed that the volume of the dense core of the rock without 
+advanced slotting is significantly larger than that of the rock with advanced slotting, and the reduction of the 
+dense core volume is of great significance to reduce dust production.
+Analysis of influence factors
+Advanced slotting depth. 
+On the basis of the numerical simulations of no advanced slotting and 5 mm of 
+advanced slotting, the numerical simulation of disc cutter cutting rock was carried out under the conditions of 
+2.5 mm, 7.5 mm, 10 mm and 12.5 mm of advanced slotting. The influence of different advanced slotting depths 
+on the rock breaking performance of the disc cutter was analyzed.
+The Fig. 14 shows the rock fragmentation at different advanced slotting depths. With the increase in the 
+advanced slotting depth, the width of the rock fragmentation area decreases (the black line in the figure), the 
+acreage of the rock fragmentation area decreases, the fragmentation of the rock fragments decreases, and the 
+volume of broken rock fragments tends to be small and uniform. The main reason for this phenomenon is that 
+when other conditions remain unchanged, the greater the advanced slotting depth is, the greater the stress 
+intensity factor at the tip of the fracture surface under the same load, and the rock is more likely to expand and 
+fracture. The larger the advanced slotting depth is, the lower the bearing capacity and bending resistance of the 
+rock above the fracture surface, which makes the upper rock easy to bend and fracture, which is also the reason 
+for the reduction in rock lumpiness under a large slotting depth.
+To intuitively analyze the influence of the advanced slotting depth on the rock breaking performance of the 
+disc cutter, considering that the lateral force of the disc cutter is much smaller than the propulsive force, taking 
+the average propulsive force of the cutter as the load evaluation index, the variation in the average propulsive 
+force of the cutter with the advanced slotting depth is shown in Fig. 15. The average propulsive force of the disc 
+cutter decreases exponentially with increasing advanced slotting depth, the correlation coefficient is greater 
+than 0.98, and the exponential fitting error is small. When the advanced slotting depth is greater than 5 mm, 
+the average propulsive force of the disc cutter tends to remain unchanged, indicating that there is a critical value 
+of the advanced slotting depth. When the slotting depth exceeds this value, continuing to increase the slotting 
+depth has no significant effect on reducing the average propulsive force of the cutter. The average propulsive 
+force of the disc cutter without advanced slotting is approximately 1921.4 N, and the average propulsive force 
+of the disc cutter with slotting depths of 2.5 mm and 12.5 mm is 1110.9 N and 737.3 N, respectively, it can be 
+(a) 0.12 mm                      
+(b) 0.16 mm                      
+(c) 0.2 mm
+(d) 0.24 mm                      
+(e) 0.28 mm                      
+(f) 0.32 mm
+Figure 11.   Force chains and microscopic cracks in rock without advanced slotting.
+
+10
+Vol:.(1234567890)
+Scientific Reports |        (2023) 13:10474  | 
+https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports/
+(a) Propulsive force and lateral force of the disc cutter
+(b) The number of microscopic cracks
+0
+1
+2
+3
+4
+5
+6
+7
+-1
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+N
+ Propulsive force
+ Average propulsive force
+ Lateral force
+ Average lateral force
+The cutting load (kN)
+Cutting stroke (mm)
+1
+0
+1
+2
+3
+4
+5
+6
+7
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+0
+ Total number of cracks
+ Number of tensile cracks
+ Number of shear cracks
+Number of cracks (10^3)
+Cutting stroke (mm)
+Figure 12.   The cutting load and the number of microscopic cracks of the disc cutter cutting rock with advanced 
+slotting.
+(a) 0.12 mm               
+(b) 0.16 mm             
+(c) 0.20 mm               
+(d) 0.24 mm
+(e) 0.28 mm              
+(f) 0.32 mm              
+(g) 0.36 mm              
+(h) 0.40 mm
+Figure 13.   Force chains and microscopic cracks in rock with advanced slotting.
+
+
+---PAGE 16---
+17
+Vol.:(0123456789)
+Scientific Reports |        (2023) 13:10474  | 
+https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports/
+slotting is more suitable for cutting rock with high strength. As the rotation speed of the disc cutter increases, 
+the average propulsive force and the specific energy consumption of the disc cutter decrease and increase 
+exponentially, respectively. The average propulsive force and the specific energy consumption of the disc 
+cutter increase and decrease linearly with the cutting thickness, respectively.
+Data availability
+The datasets used and/or analysed during the current study available from the corresponding author on reason-
+able request.
+Received: 29 January 2023; Accepted: 23 June 2023
+References
+	 1.	 Yang, R., Yan, Z. & Li, Q. Key technologies and equipment for high-efficiency tunneling in all sections of coal mine rock tunnels. 
+Chin. Sci Technol. Achiev. 1, 61–62 (2014).
+	 2.	 Sifferlinger, N., Hartlieb, P. & Moser, P. The importance of research on alternative and hybrid rock extraction methods. BHM 
+Bergund Hüttenmänn. Monatshefte 162(2), 58–66 (2017).
+	 3.	 Tan, Q. et al. Numerical research on rock fragmentation process by disc cutter. Rock Soil Mech. 34(9), 2707–2714 (2013).
+	 4.	 Sun, J., Chen, M., Chen, B., Lu, W. & Zhou, C. Numerical simulation of influence factors for rock fragmentation by TBM cutters. 
+Rock Soil Mech. 32(6), 296–302 (2011).
+	 5.	 Zhang, K., Xia, Y. & Xu, Z. Effects of confining pressures and cutting sequence on the rock-breaking mechanism by TBM cutter. 
+Chin. Civ. Eng. J. 44(9), 100–106 (2011).
+	 6.	 Lin, L., Xia, Y. & Jia, L. Rock-breaking characteristics of TBM gage disc cutters and sensitivity analysis of their influencing factors. 
+J. Mech. Eng. 54(1), 18–26 (2018).
+	 7.	 Xia, Y., Ouyang, T., Chen, L., Luo, D. & Zhang, X. Study on the influencing factors of the disc cutter performance. J. Basic Sci. Eng. 
+20(3), 500–507 (2012).
+	 8.	 Geng, Q., Wei, Z., Meng, H., Macias, F. & Bruland, A. Free-face-assisted rock breaking method based on the multi-stage tunnel 
+boring machine (TBM) cutterhead. Rock Mech. Rock Eng. 49, 4459–4472 (2016).
+	 9.	 Hu, H., Geng, Q. & Sun, Z. Full-scale granite cutting experiments using tunnel boring machine disc cutters at different free-face 
+conditions. Tunnell. Undergr. Space Technol. 108, 103719 (2021).
+	10.	 Xia, Y., Guo, B., Cong, G., Zhang, X. & Zeng, G. Numerical simulation of rock fragmentation induced by a single TBM disc cutter 
+close to a side free surface. Int. J. Rock Mech. Min. Sci. 91, 40–48 (2017).
+	11.	 Ramezanzadeh, A. & Hood, M. A state-of-the-art review of mechanical rock excavation technologies. Int. J. Min. Environ. Issues 
+1, 29–390 (2010).
+	12.	 Moxham, K. A hard rock narrow reef mining machine—ARM 1100. International Platinum Conference ‘Platinum Adding Value, 
+The South African Institute of Mining and Metallurgy (2004).
+	13.	 Jiang, H., Zhang, X., Liu, S. & Cai, Z. Research on the mechanism and performance of free-surface rock breakage by a disc cutter. 
+Eng. Fract. Mech. 264, 108336 (2022).
+	14.	 Kotwica, K. Asymmetrical mini disk tools—Possibilities of use and directions for further development. New Trends Prod. Eng. 
+2(1), 223–232 (2019).
+	15.	 Stopka, G. Modelling of rock cutting with asymmetrical disc tool using discrete-element method (DEM). Rock Mech. Rock Eng. 
+54(12), 6265–6279 (2021).
+	16.	 Cheng, J. et al. Experimental and numerical study on the indentation behavior of TBM disc cutter on hard-rock precutting kerfs 
+by high-pressure abrasive water jet. Arch. Civ. Mech. Eng. 22(37), 1–23 (2022).
+	17.	 Cheng, J. et al. Penetration behavior of TBM disc cutter assisted by vertical precutting free surfaces at various depths and confining 
+pressures. Arch. Civ. Mech. Eng. 21(22), 1–18 (2021).
+	18.	 Cheng, J., Jiang, Z., Han, W., Li, L. & Wang, Y. Breakage mechanism of hard-rock penetration by TBM disc cutter after high pres-
+sure water jet precutting. Eng. Fract. Mech. 240, 107320 (2020).
+	19.	 Li, B. et al. Full-scale linear cutting tests to study the influence of pre-groove depth on rock-cutting performance by TBM disc 
+cutter. Tunnell. Undergr. Space Technol. 122, 104336 (2022).
+	20.	 Ciccu, R. & Grosso, B. Improvement of disc cutter performance by water jet assistance. Rock Mech. Rock Eng. 47, 733–744 (2014).
+	21.	 Liu, J., Chen, W., Liu, T. & Peng, D. Stress evolution of rock breakages by a disc cutter assisted by pre-cuts. Arch. Civ. Mech. Eng. 
+23(115), 1–19 (2023).
+	22.	 Jiang, H., Hu, Z., & Liu, S. Vibrating type hard rock cutting mechanism with function of directional high-speed abrasive jet 
+advanced slitting: America. PCT/CN2018/105722 (2018).
+	23.	 Potyondy, D. & Cundall, P. A bonded particle model for rock. Int. J. Rock Mech. Min. Sci. 41(8), 1329–1364 (2004).
+	24.	 Zhou, Y., Wu, S., Jiao, J. & Zhang, X. Research on mesomechanical parameters of rock and soil mass based on BP neural network. 
+Rock Soil Mech. 32(12), 3821–3826 (2011).
+	25.	 Deng, S., Zheng, Y., Feng, L., Zhu, P. & Ni, Y. Application of design of experiments in microscopic parameter calibration for hard 
+rocks of ­PFC3D model. Chin. J. Geotech. Eng. 41(4), 655–664 (2019).
+	26.	 Zhao, G., Dai, B. & Ma, C. Study of effects of microparameters on macroparameters for parallel bonded model. Chin. J. Rock Mech. 
+Eng. 31(7), 1491–1498 (2012).
+	27.	 Chen, P., Kong, Y. & Yu, H. Research on the calibration method of microparameters of a uniaxial compression PFC2D model for 
+rock. Chin. J. Undergr. Space Eng. 5, 1240–1249 (2018).
+	28.	 Liu, X. & Yu, T. Experiment study on abrasive slurry jet technology and its cutting performance. J. Mech. Eng. 42(04), 157–160 
+(2006).
+	29.	 Shang, G., Liu, S. & Jia, J. Experiment on underwater rock breaking by abrasive slurry jet and pick. J. Central South Univ. Sci. 
+Technol. 52(9), 3064–3075 (2021).
+	30.	 Guo, J., Qi, X. & Wang, D. Influencing factors and depth prediction model of pre-mixed abrasive water jet cutting, China. Saf. Sci. 
+J. 30(01), 101–106 (2020).
+	31.	 Wang, X., Lu, Y., Kang, Y., Xia, B. & Zhang, S. Experimental study of abrasive waterjet cutting coal-rock mass. J. China Univ. Min. 
+Technol. 40(02), 246–251 (2011).
+	32.	 Teale, R. The concept of specific energy in rock drilling. Int. J. Rock Mech. Min. Sci. Geomech. Abstr. 2(1), 57–73 (1965).
+	33.	 Liu, J., Liu, M. & Guo, W. Research on the simulation of cutting rock rotary by hard rock tunnel boring machine disc cutters. J. 
+Mech. Eng. 51(9), 199–205 (2015).
+
+
+---PAGE 17---
+18
+Vol:.(1234567890)
+Scientific Reports |        (2023) 13:10474  | 
+https://doi.org/10.1038/s41598-023-37576-1
+www.nature.com/scientificreports/
+Author contributions
+Conceptualization and methodology, H.J. and X.Z.; validation and formal analysis, H.Z. and Z.L.; software, Y.W.; 
+investigation, H.J.; data curation, X.Z.; writing-original draft preparation, H.J.; writing-review and editing, X.Z. 
+and Z.L. All authors reviewed the manuscript.
+Funding
+This work was supported by the National Natural Science Foundation of China (51975573) and the Priority 
+Academic Program Development of Jiangsu Higher Education Institute of China.
+Competing interests 
+The authors declare no competing interests.
+Additional information
+Correspondence and requests for materials should be addressed to H.J.
+Reprints and permissions information is available at www.nature.com/reprints.
+Publisher’s note  Springer Nature remains neutral with regard to jurisdictional claims in published maps and 
+institutional affiliations.
+Open Access   This article is licensed under a Creative Commons Attribution 4.0 International 
+License, which permits use, sharing, adaptation, distribution and reproduction in any medium or 
+format, as long as you give appropriate credit to the original author(s) and the source, provide a link to the 
+Creative Commons licence, and indicate if changes were made. The images or other third party material in this 
+article are included in the article’s Creative Commons licence, unless indicated otherwise in a credit line to the 
+material. If material is not included in the article’s Creative Commons licence and your intended use is not 
+permitted by statutory regulation or exceeds the permitted use, you will need to obtain permission directly from 
+the copyright holder. To view a copy of this licence, visit http://​creat​iveco​mmons.​org/​licen​ses/​by/4.​0/.
+© The Author(s) 2023

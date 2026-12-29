@@ -1,0 +1,17 @@
+DRAFT only — NOT frozen this round.
+
+Proposed GEOMETRY GENERATION GATES (hard candidates):
+  1. phi_int          (density floor/ceiling)
+  2. Z_int            (CONTACT after pack or after OVclean)
+  3. Nb               (CONTACT bond count; strong nu corr)
+  4. fabric_aniso     (CONTACT fabric; strong nu corr)
+
+Observation-only (not gates this draft):
+  - E, nu, R2
+  - EA_x/EA_y (downstream stiffness)
+  - frac_ortho (weaker nu corr than fabric/Nb)
+  - phi_bin_CV
+
+Suggested use: multi-seed pack is FAIL unless gates pass with narrow CV;
+do NOT lock kn/ks until geometry gates hold.
+Numeric thresholds: DEFER (need more packs after fix).

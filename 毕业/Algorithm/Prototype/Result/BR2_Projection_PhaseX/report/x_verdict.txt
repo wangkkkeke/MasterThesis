@@ -1,0 +1,2 @@
+199 candidates contain 0 vert/oblique ATTACH-nonATTACH edges; all ATTACH-hop1 bonds are horiz radial. Cannot rearrange without new pairs. FAIL_NO_ALT.
+X0=CENSUS X1=FAIL_NO_ALT

@@ -1,0 +1,16 @@
+Acceptance A 大变形悬臂 — 作图说明（DRAFT）
+==================================================
+网格: nx=20 ny=2 nz=2 T10 / C3D10M
+载荷: Fz=-80 N, alpha=120
+Prototype tip peak = -433.195 mm
+Abaqus tip peak    = -426.903 mm
+Peak rel err       = 1.47% (limit 10%)
+2H gate            = 20 mm; both PASS
+
+Figures:
+  fig_ld_uz_time   tip history overlay
+  fig_ld_peak_bar  peak vs 2H
+  fig_ld_rel_err   Acceptance A error bar
+Data:
+  Result/F2_LargeDef/curve/tip_history.csv
+  Result/F2_LargeDef/abaqus_ref/tip_history.csv

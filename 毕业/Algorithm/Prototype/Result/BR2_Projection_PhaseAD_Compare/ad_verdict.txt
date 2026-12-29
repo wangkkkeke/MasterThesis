@@ -1,0 +1,7 @@
+Phase AD compare (joint C2+spring BOUNDARY_STATE; topology frozen)
+AD0: iface=2.274e+01 c01=-2.145e+02 comp/ten=50/18 sep/app=8/10
+AD1: iface=3.361e+02 c01=-1.869e+02 comp/ten=52/16 sep/app=5/11 pass=0
+AD2: iface=6.888e+02 c01=-1.496e+02 comp/ten=10/58 sep/app=14/5 uxc=8.998e-10 pass=0
+verdict=AD_PARTIAL_IMPROVE_STILL_NET_IN
+detail=joint clamp/redistribute raises iface and improves c01 (-214.5->-149.6) and center sep, but c01_net still < 0. BOUNDARY_STATE alone does not clear the breakpoint.
+no packing/kn/topology/Proxy/M2

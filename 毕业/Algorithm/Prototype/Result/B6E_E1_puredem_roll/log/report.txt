@@ -1,0 +1,31 @@
+identity,exploratory, not MultiFracS calibrated
+stage,B6E_E1_puredem_roll
+e1_fix,packing_SC_to_box_random_dense + R_smaller
+packing,box_random_dense_mono
+packing_note,3D poly API not in tree; mono random removes SC lattice
+scheme,A_forced_pure_roll
+R_d,1.000000e-02
+R_p,1.250000e-03
+Rd_over_Rp,8.000000e+00
+R_roll,1.000000e-02
+phi_solid,4.999134e-01
+phi_target,5.000000e-01
+pack_seed,20260827
+overlap_pairs,0
+n_spheres,1314
+bond_num,3535
+broken_end,2686
+F_peak,8.716561e+02
+first_break_step,8
+first_break_id,1190
+x_end,6.000000e-03
+theta_end,2.000000e+00
+n_roll_contact_steps,278
+gate_roll_cut,1
+gate_pack,1
+gate_bond,1
+gate_engage,1
+gate_break,1
+gate_slip,1
+gate_nan,1
+verdict,exploratory_ok

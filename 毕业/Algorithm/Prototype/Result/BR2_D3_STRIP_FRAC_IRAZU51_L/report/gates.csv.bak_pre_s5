@@ -1,0 +1,10 @@
+gate,result,note
+pack_overlap,PASS,
+first_break,PASS,id=29076 n_broken=5214
+near_center_y,PASS,|y|/Rd=0.188 tol=0.40
+near_axis_x,FAIL,|x|/Rd=0.223 tol=0.15
+crack_expand,PASS,y_ext/Rd=0.969 n_broken=5214
+post_peak,PASS,ratio=0.109 thr=0.80 soft_step=22162
+crack_through,PASS,yspan/D=0.969 yext/Rd=0.969 ycover=1.000 tol=0.85 cover_tol=0.85 through_step=55172
+P_delta_obs,INFO,P_peak=1.718e+03 P_end=7.871e+02 sigma_t=8.249e+05 d=0.969 E_eff=7.157e+08
+OVERALL,PASS,strip_frac_L_A8dmg

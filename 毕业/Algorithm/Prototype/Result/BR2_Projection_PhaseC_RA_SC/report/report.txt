@@ -1,0 +1,3 @@
+BR2_Projection_PhaseC_RA pack=SC GEOM_GATE=PASS M1=PASS
+iface=0 dem=34 r/Rd=0.7104 corridor=1.000
+peak=1.396915e+05 sigma_t_eq=1.778608e+08

@@ -1,0 +1,14 @@
+BR2_D3_P2diag — Lock-era D3 P2 continuous-window gate
+identity: mechanism diagnostic only; Ft_delay NOT material Ft*
+morphology: far FEM + DEM strip + Proxy + Mapping + IB
+SPACING=0.004 BAND_HALF=0.0125 Ft_delay=1.000e+06
+spheres=205 proxy=29 free=176 bonds=382 overlap=0
+peak_load=1.237212e+05 peak_dem=4.878911e+04 peak_fem=1.164228e+05
+first_break=-1@-1 yf=0.0000 type=-1
+broken=0->0 events=0
+P2_metric: FF tensile sigma_t=sum(fn+)/sum(A); core |y|/Rd<0.30 vs polar |y|/Rd>=0.80
+P2_rule: continuous window >=5 samples with sig_core>sig_polar AND load_dem>0 AND load_fem>0 BEFORE first break; single peak != PASS
+n_prebreak_samples=161 max_streak=121 best_window=[20000,80000]
+P2_VERDICT=PASS
+next: authorize P3 (center-near first break) only
+geom_ok=YES nan_ok=YES vtk_ok=YES consist_ok=YES

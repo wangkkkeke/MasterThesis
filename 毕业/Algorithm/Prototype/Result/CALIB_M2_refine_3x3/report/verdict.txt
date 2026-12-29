@@ -1,0 +1,15 @@
+M2 local refine 3x3
+fit_ok=YES stab_ok=NO
+REFINE_CANDIDATE_UNSTABLE_NB
+candidate_kn=4.000000e+08
+candidate_r=0.290000
+candidate_ks=1.160000e+08
+candidate_E=6.148613e+10
+candidate_nu=0.260774
+candidate_R2=0.996678
+candidate_dE=1.486127e+09
+candidate_dnu=7.740913e-04
+candidate_J=6.223569e-04
+GO_lock_kn_ks: NO
+GO_seed_recheck: NO
+GO_T2_Ft: NO

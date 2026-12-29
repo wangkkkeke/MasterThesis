@@ -1,0 +1,3 @@
+BR2_BPM_L3FT alpha=20 Ft=5e3 Phase2=PASS L3_all=FAIL
+broken=0→232 events=232 delta=232 cluster=81
+first_break id=265 step=18804 t=1.880400e-04

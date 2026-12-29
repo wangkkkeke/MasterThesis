@@ -1,0 +1,25 @@
+BR1.5 Phase 1.5 — BodyType Check (ADR014)
+Mesh: gmsh/brazilian/disk_br15.msh
+No Contact / No solve / No plate spheres
+
+Physical tet counts in .msh:
+  1 RightFEM=1007
+  2 DEMStrip/Void=932
+  3 LeftFEM=1008
+  4 BottomPlate=423
+  5 TopPlate=421
+
+Bodies (Physical -> BodyType, no if(physical==4) in solver):
+  Body0 Specimen BODY_SPECIMEN phys=[1,2,3] msh_tets=2947 allow_sphere=1 allow_bond=1
+  Body1 TopPlate BODY_RIGID phys=[5] msh_tets=421 allow_sphere=0 allow_bond=0
+  Body2 BottomPlate BODY_RIGID phys=[4] msh_tets=423 allow_sphere=0 allow_bond=0
+
+Specimen packing (Global, disc only):
+  spheres=311 proxy=206 free=105
+  bonds=566 PP=352 PF=38 FF=176
+  Rigid spheres=0
+  FEM tets imported (phys 1,3 only)=2015
+
+Principle: Rigid Body participates in contact only, not in symbiotic coupling.
+VERDICT: PASS
+Next: Phase 2 Contact (only after PASS).

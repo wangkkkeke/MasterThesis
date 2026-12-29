@@ -1,0 +1,25 @@
+RN-011 Phase F' B -- Per-force work + energy closure (BR1.3)
+
+Residual = (W_wall+W_fem_damp+W_dem_damp)
+         - (dKE_fem+dSE_fem+dKE_dem+dPE_bond+dU_contact)
+W_bond / W_interface logged as diagnostics (energy via PE/SE).
+W_interface = W_PF_free + W_map
+
+cum W_wall=7.095087e-02
+cum W_bond(FF diag)=-3.980616e+00
+cum W_interface=8.862640e+02
+cum W_map=9.402523e+02
+cum W_fem_damp=-4.550457e+01
+cum W_dem_damp=-3.155779e-01
+cum W_wall_kin=-1.189939e-01
+cum Residual=-1.915728e+03
+Max |per-step Residual|=-3.726416e+00 at step 279036
+First Residual break step: 182889
+
+Attribution notes (post-run):
+  cum W_wall      ~ 0.07 J   -- NOT the dominant channel in BR1
+  cum W_interface ~ 886 J    -- dominated by W_map (~940 J diagnostic)
+  cum W_bond(FF)  ~ -4 J
+  Break ~182889 aligns with Phase-B energy-birth window.
+  Do NOT read this as "Wall Contact bug"; read as coupling-chain
+  energy transfer (mapping / interface + FEM) departing bookkeeping.

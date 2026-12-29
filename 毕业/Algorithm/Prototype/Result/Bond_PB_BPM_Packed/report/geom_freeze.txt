@@ -1,0 +1,7 @@
+BPM_PACKED Phase-1 geometry freeze (Step 1)
+L=1  W=0.01  H=0.01
+R=0.0008  (W/(2R)=6.25 diameters across width)
+phi_target=0.3000  seed=20260825  rho=2000
+Later Neighbor (not run): CONTACT gap_tol=1.000e-09  rcut_search=0.00176
+Bond Law: PARALLEL_MIN v0.1 frozen (not invoked this step)
+DISTANCE / SC / T10 / V2 / BR2: not used

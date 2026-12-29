@@ -1,0 +1,11 @@
+RN-011 Phase D1 -- FEM + Wall only (no DEM/coupling)
+
+nodes=1008 tets=2015 spheres=0 bonds=0
+Wall contacts (probe): top=28 bottom=17
+Birth criterion: |imbalance| > 1.0e-02 AND > 10 * |dW_ext|
+First Energy Birth step: NONE in [0, 350000]
+Max |cum_imbalance|=1.876645e-01 at step 349974
+
+Interpretation:
+  Birth YES -> FEM kernel or Wall-on-FEM integration suspect.
+  Birth NO  -> proceed to D2 (DEM+Wall) or D3 (FEM+DEM+Interface).

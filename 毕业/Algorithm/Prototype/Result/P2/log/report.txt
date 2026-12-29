@@ -1,0 +1,22 @@
+Prototype V2 - P2 Interface Coupling
+
+Scope: One Tet + One Proxy + One Free Particle + One InterfaceBond.
+FEM/Proxy held FIXED throughout (no fem_step); isolates InterfaceBond +
+force-mapping layer only. Not B1R (P3).
+
+InterfaceBond: L0=0.050000 kn=1000.000 ks=0 (normal spring only)
+
+--- P2-3 Ghost Force (P2-A / P2-B minimal cases) ---
+P2-A Zero displacement   : PASS
+P2-B Rigid translation   : PASS
+
+--- P2-1 Action-Reaction (real stretch=0.02) ---
+F_FEM(mapped) + F_DEM residual < tol : PASS
+
+--- P2-2 Energy Consistency (leapfrog release, 5 periods) ---
+Etotal baseline=2.000020e-01 J  min=2.000015e-01  max=2.000020e-01  drift(range)=0.0002% of baseline
+RESULT: PASS
+
+OVERALL: PASS
+
+Data: Result/P2/curve/static_cases.csv (P2-A/B/1), Result/P2/curve/energy_release.csv (P2-2)

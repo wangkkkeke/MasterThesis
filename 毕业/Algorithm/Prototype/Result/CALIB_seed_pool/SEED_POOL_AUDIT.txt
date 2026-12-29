@@ -1,0 +1,76 @@
+# Calibration seed pool audit (Path A step 1)
+
+Hard gates: phi>=0.785, Z_mean>=3.85, valid=1, end_effect=0
+Interim pool (manual): ['20260819', '20260820', '20260823']
+Targets: sigma_t=6.9 MPa, UCS=220 MPa
+
+## Per-seed
+- seed 20260819: pack=PASS T0=PASS C0=PASS => ACCEPT
+    mech: sigma_t=6.446 UCS=257.8 phi=0.7945 Z=3.928
+    M2: M2: PASS composition/OVclean/fabric
+- seed 20260820: pack=PASS T0=PASS C0=PASS => ACCEPT
+    mech: sigma_t=6.652 UCS=228.4 phi=0.7903 Z=3.881
+    M2: M2: PASS composition/OVclean/fabric
+- seed 20260821: pack=FAIL T0=PASS C0=PASS => REJECT
+    pack: phi=0.7778<0.785;Z_mean=3.698<3.85
+    mech: sigma_t=6.382 UCS=173.3 phi=0.7778 Z=3.698
+    M2: M2: PASS; cal packing phi/Z low vs peers
+- seed 20260822: pack=PASS T0=PASS C0=PASS => REJECT
+    mech: sigma_t=8.495 UCS=259.6 phi=0.7918 Z=3.942
+    M2: M2: OVclean FAIL@standard; T0 high outlier
+- seed 20260823: pack=PASS T0=PASS C0=PASS => ACCEPT
+    mech: sigma_t=6.139 UCS=231.1 phi=0.7943 Z=3.947
+    M2: M2: fabric FAIL (0.045); cal mech OK
+
+## T0 all valid seeds (n=5)
+- mean=6.823 MPa; stdev=0.953; CV=14.0%; rel_err=1.12%
+  - seed 20260819: 6.446
+  - seed 20260820: 6.652
+  - seed 20260821: 6.382
+  - seed 20260822: 8.495
+  - seed 20260823: 6.139
+
+## T0 interim pool (n=3)
+- mean=6.412 MPa; stdev=0.258; CV=4.0%; rel_err=7.07%
+  - seed 20260819: 6.446
+  - seed 20260820: 6.652
+  - seed 20260823: 6.139
+
+## C0 all valid seeds (n=5)
+- mean=230.052 MPa; stdev=34.916; CV=15.2%; rel_err=4.57%
+  - seed 20260819: 257.849
+  - seed 20260820: 228.422
+  - seed 20260821: 173.262
+  - seed 20260822: 259.631
+  - seed 20260823: 231.096
+
+## C0 interim pool (n=3)
+- mean=239.123 MPa; stdev=16.273; CV=6.8%; rel_err=8.69%
+  - seed 20260819: 257.849
+  - seed 20260820: 228.422
+  - seed 20260823: 231.096
+
+## T0 accepted (auto gate) (n=3)
+- mean=6.412 MPa; stdev=0.258; CV=4.0%; rel_err=7.07%
+  - seed 20260819: 6.446
+  - seed 20260820: 6.652
+  - seed 20260823: 6.139
+
+## C0 accepted (auto gate) (n=3)
+- mean=239.123 MPa; stdev=16.273; CV=6.8%; rel_err=8.69%
+  - seed 20260819: 257.849
+  - seed 20260820: 228.422
+  - seed 20260823: 231.096
+
+## Decision
+- auto ACCEPT seeds: ['20260819', '20260820', '20260823']
+- REJECT: ['20260821', '20260822']
+- interim pool {19,20,23}: use for reporting until packing fix
+- seed21: REJECT (low phi/Z); seed22: REJECT (T0 outlier + M2 OVclean)
+- verdict: seed_pool_interim_ok_for_reporting
+- freeze: NO
+
+## Next (Path A step 2)
+1. Packing reproducibility: fix M2 arr22 OVclean + arr23 fabric
+2. Re-pack failing seeds or resample until gates pass
+3. Re-run T0+C0 multiseed on expanded clean pool

@@ -1,0 +1,11 @@
+Geometric center (0,0) of BR2 disc lies in DEM void (Physical 2).
+Therefore a pure FEM 'center Hondros point' does not exist in-mesh.
+Center probes:
+  geo_center_status = DEM_VOID | HAS_FEM
+  bandL/R_y0: FEM box average at x=±(BAND_HALF+SPACING), y=0
+  midplane_LR_avg: 0.5*(L+R) at y=0  (midplane proxy for center)
+  nearest_tet_*: closest FEM tet centroid to (0,0)
+Diameter profile:
+  y in [-0.95R, 0.95R], stations=41
+  sides: centerline(x=0), bandL, bandR, LRproxy=avg(L,R)
+Hondros: finite-arc formula on loading diameter (same as driver).

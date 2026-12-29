@@ -1,0 +1,20 @@
+case,B5E_E0_convex_contact
+identity,exploratory, not MultiFracS calibrated
+formal_pass,FORBIDDEN
+geom,PLATE_GEOM_CONVEX
+pen_def,Rc - d
+Rc,1.00000000e-02
+delta_max,2.00000000e-03
+kn_penalty,1.00000000e+08
+note,kn_penalty is numeric contact only; not kn/ks/Ft
+n_surface_nodes,41
+sphere_num,0
+bond_num,0
+gate_tangent,OK
+gate_pen_monotonic,OK
+gate_force_into_rock,OK
+gate_engage_when_penetrating,OK
+gate_stop_at_delta_max,OK
+gate_no_cutter_rock_bond,OK
+verdict,exploratory_ok
+NOT_FORMAL_PASS,1

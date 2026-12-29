@@ -1,0 +1,23 @@
+ADR012 Interaction Policy Review (architecture conformance)
+Baseline: Global Generator + Legacy Identity (ADR010/011 PASS).
+Scope: stats only. Bond/Solver/SYNC code UNCHANGED.
+
+Bond type distribution:
+  PP total=372  active=0  inactive=372
+  PF total=38  active=38  inactive=0
+  FF total=176  active=176  inactive=0
+  other=0  bond_num=586
+
+Checks:
+  PP Active == 0 (default Inactive):     0 active  PASS
+  PF all Active:                         38/38      PASS
+  FF all Active:                         176/176      PASS
+  Wall->Proxy DEM contacts:              0  PASS
+  Wall->Free eligible spheres:           105  PASS
+
+Note: bond_create already sets PP=BOND_INACTIVE, PF/FF=BOND_ACTIVE.
+Note: wall_contact_apply_to_dem continues only on MOTION_FREE.
+
+VERDICT: PASS (Implementation conforms to Architecture)
+Modify Bond/Solver/SYNC?: No
+Deferred: L-001, BR*

@@ -1,0 +1,31 @@
+Phase-3 S5-1 â€?One Coupled Step
+
+FEM Step
+    |
+Proxy Update
+    |
+Bond Force
+    |
+DEM Step
+    |
+Force Return
+
+order_recorded     = FPBDM (expect FPBDM)
+n_proxy / n_free   = 10 / 80
+n_iface            = 41
+calls F/P/B/D/M    = 1/1/1/1/1
+e_AR (proxy+free)  = 2.842171e-14
+e_map (node-proxy) = 4.547474e-13
+KE_fem / SE_fem    = 3.892802e-38 / 1.200000e-03
+KE_dem / PE_bond   = 1.183354e-09 / 1.035155e-01
+max_free_step_disp = 1.656906e-12
+
+Checks:
+  1 Call order F->P->B->D->M            PASS
+  2 Each module exactly once            PASS
+  3 No NaN/Inf                          PASS
+  4 Global Action-Reaction              PASS
+  5 Mapping Sum Node = Sum Proxy        PASS
+  6 Energy finite                       PASS
+RESULT: PASS
+Next: S5-2 multi-step coupled loop

@@ -1,0 +1,3 @@
+exploratory_pack_ok
+NOT_FORMAL_PASS
+geometry_only

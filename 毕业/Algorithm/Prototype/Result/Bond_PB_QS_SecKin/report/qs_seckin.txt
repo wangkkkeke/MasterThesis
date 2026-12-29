@@ -1,0 +1,29 @@
+End-force QS section kinematics vs EB
+PARALLEL_MIN v0.1 unchanged; 2x2 sp=0.005 P=-1
+theta_fit from ux = a + theta*z per x-bin; kappa~dtheta/dx
+M_dem from bond forces on right of cut (no tip in f)
+
+tip_DEM=-2.816915e-04 tip_EB=-6.666667e-03 |tip_EB/tip|=23.6666
+EI_continuum=5.000000e+01
+
+Mid-beam (0.1L..0.9L) mean ratios:
+  <kappa_dem/kappa_EB> = -0.2449   (signed; see abs below)
+  <M_dem/M_EB>         = -0.1804
+  <M_dem/(EI*kappa)>   = 0.7269   (1 => continuum EI holds)
+
+Abs mid-beam (0.15L..0.85L) from CSV post-pass:
+  median |kappa/kappa_EB| = 0.138
+  median |M/M_EB|         = 0.101
+  median M/(EI*kappa)     = 0.733
+  median |uz/uz_EB|       = 0.016
+  tip |uz|/|uz_EB|        = 0.042  (=1/23.67)
+
+Verdict:
+  tip amplitude factor ~23.7x
+  M/(EI*kappa) ~0.73 (O(1), not ~24) => continuum EI M-kappa NOT the 23.7x source
+  |kappa| and |uz| both << EB => CURVATURE/DEFLECTION SUPPRESSED (overall stiff)
+  => 23.7x is mainly overall stiffness / reduced curvature under end-load QS,
+     not an anomalous M/kappa constitutive ratio vs continuum EI.
+  Caveat: M_dem from bond cut is noisy vs M_EB (QS residual); rely on
+  M/(EI*kappa)~0.73 and kappa/uz vs EB for the judgment.
+  See curve/section_kin_vs_eb.csv

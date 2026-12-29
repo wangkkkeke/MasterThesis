@@ -1,0 +1,54 @@
+# MC Brazilian Gate — 2026-09-01
+
+Identity: authorization after strength LOCK + M2 geometry LOCK.
+This opens the protocol gate; it does NOT auto-run a Brazilian case.
+
+## Gate checklist (protocol §6)
+[x] kn*, ks* locked
+[x] E, nu regression CS ≡ MC (elastic prior)
+[x] ft* locked (STRENGTH_LOCK)
+[x] UCS path + c*, phi* locked (STRENGTH_LOCK)
+[x] CV Tier B pass
+[x] M2 geometry formal path signed (M2_GEOMETRY_LOCK)
+[x] Packing/loading contract declared below
+
+## Brazilian case contract (LOCKED for first formal MC run)
+- Geometry: Full-disk Brazilian (existing BR2 PureDEM fulldisk path)
+- PSD / R: Rbase
+- Topology: M1-family PureDEM fulldisk (Makefile fulldisk_* targets)
+- Material: STRENGTH_LOCK injection
+  kn*=4.3e8  ks*=1.29e8 (rk=0.30)
+  ft*=2.4e7 Pa  c*=2.8e8 Pa  phi*=30 deg
+- Seed for first formal check: 20260820 (in T0/C0 and S0 pools)
+- BTS 8.8–9.3 MPa: independent reference ONLY — do not retune ft*
+- Diff vs CS: fracture law only (MC vs Fn>Ft)
+
+## Authorization
+brazilian_gate: OPEN
+brazilian_run_status: DONE_SEED20
+first_run_policy: single-seed smoke (20260820) then multiseed if valid
+smoke_report: Result/CALIB_LOCK/BRAZILIAN_SMOKE_s20.txt
+smoke_BTS_MPa: 8.48
+smoke_verdict: brazilian_smoke_process_ok_physics_fail
+center_initiation: FAIL
+ldb_brazilian_validation: FAIL
+
+## Explicit bans still in force
+- Do not assign c_ref=30 / phi_ref=59 to Bond
+- Do not use Brazilian to back-calibrate ft*/c*/phi*
+- Do not mix bpm_cal rect seeds with M2 arrangement seeds blindly
+
+## Closeout
+material_calib_track: CLOSED
+see: Result/CALIB_LOCK/CALIB_TRACK_CLOSEOUT.txt
+brazilian_disk_center: OTHER_CHAT
+verdict: calib_track_closed
+freeze: YES_STRENGTH + YES_M2_GEOMETRY
+brazilian: GATE_OPEN_PROCESS_ONLY
+ldb_pass: NO
+
+Sources:
+- Result/CALIB_LOCK/STRENGTH_LOCK.txt
+- Result/CALIB_LOCK/M2_GEOMETRY_LOCK.txt
+- Result/CALIB_seed_pool/CV_POLICY.txt
+- docs/.../15_MC_Bond_strength_calibration_protocol.md

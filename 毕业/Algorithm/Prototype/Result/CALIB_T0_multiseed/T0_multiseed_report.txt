@@ -1,0 +1,16 @@
+# T0 MC direct tension multiseed (ft=24 MPa candidate)
+
+SIGMA_T_TARGET=6.9 MPa
+Ft_micro=2.400e+07 Pa (24.0 MPa)
+n_seeds=5 n_ok_valid=5
+
+sigma_t_mean_MPa=6.8227
+sigma_t_stdev_MPa=0.9527
+rel_err_vs_target=1.120%
+verdict=T0_probe_ok
+
+- seed 20260819: sigma_t=6.446 MPa valid=1 post_peak
+- seed 20260820: sigma_t=6.652 MPa valid=1 post_peak
+- seed 20260821: sigma_t=6.382 MPa valid=1 post_peak
+- seed 20260822: sigma_t=8.495 MPa valid=1 post_peak
+- seed 20260823: sigma_t=6.139 MPa valid=1 post_peak

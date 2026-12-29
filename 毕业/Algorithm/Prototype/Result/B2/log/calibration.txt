@@ -1,0 +1,11 @@
+# B2 calibration constants for B1R / later cases
+E=6.000000e+10
+nu=2.000000e-01
+rho=2.000000e+03
+spacing=5.000000e-03
+kn_scale=1.000000e+00
+kn=3.000000e+08
+kt=0.0
+E_app=6.049114e+10
+ux_err_rel=8.119190e-03
+status=PASS

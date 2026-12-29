@@ -1,0 +1,5 @@
+ADR027 Phase 5.2 — Projection-only (no Proxy shell)
+n_proxy=0 n_attach=4 bond_num=0
+enable0 rms=0.000e+00 | enable1 rms=2.500e+02
+Overall: PASS
+NOT BR2. Product default enable left 0 at exit.

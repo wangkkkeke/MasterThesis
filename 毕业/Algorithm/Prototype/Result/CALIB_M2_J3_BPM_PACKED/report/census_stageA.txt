@@ -1,0 +1,19 @@
+J3 BPM_PACKED candidate — Stage A CONTACT->1:1 census
+CONTACT: gap<=max(1.0e-09, 0.01*(Ri+Rj)); no SPACING rcut
+N=299 s=0.998044 phi_all=0.814027 phi_int=0.840200
+ov_max=1.583525e-06 n_ov=201 min_gap=-1.583525e-06
+n_cand=547 n_bond=547
+Z_mean=3.6589 Z_int=3.9571 Z_min=0 Z_max=6
+floater_int=0.0172 cc_cover=0.9933
+orient: ortho=0.3528 diag=0.6472 (x=94 y=99 diag=354)
+
+Gates:
+  overlap_strict==0 : FAIL
+  overlap_soft<=2e-6: PASS
+  bond>0            : PASS
+  cand~bond         : PASS
+  floater_int       : PASS
+  cc_cover          : PASS
+  orient            : PASS
+
+Stage A overall (soft-ov): PASS

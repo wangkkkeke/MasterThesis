@@ -1,0 +1,6 @@
+ADR027 Phase 3 PP Law evidence
+BOND_LED fx0=5.000000e+01 rms=5.000000e+01
+CONTACT_ONLY fx0=-1.000000e+03 rms=1.000000e+03
+CONTACT_PLUS_BOND fx0=-1.300000e+03 rms=1.300000e+03
+n_bond=1 overall=PASS
+Default product law remains PP_LAW_BOND_LED (no Soft Contact by default).

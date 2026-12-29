@@ -1,0 +1,5 @@
+Prototype Phase-2 G2 PASS
+Brute-force Neighbor + Bond Generation verified.
+No Cell Linked List (deferred to G4).
+Solver Core not invoked.
+Next: G3 Structured DEM Test (Bond + Solver)

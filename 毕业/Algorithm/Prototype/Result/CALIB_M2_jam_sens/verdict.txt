@@ -1,0 +1,19 @@
+Jam densification sensitivity (harden SKIP)
+NOT formal; Lock unchanged; NO E-nu/T2/Ft
+
+B0: quench_mult=1  -> phi=0.794  s=0.986  ov_hard=4.13e-6  Z_int=4.18
+J1: quench_mult=4  -> phi=0.808  s=0.995  ov_hard=2.21e-6  Z_int=4.51
+J3: mult=2 + requench=2 + retry -> phi=0.814  s=0.998  ov_hard=1.58e-6  Z_int=4.42
+
+Trend vs B0:
+  ov_max: DOWN
+  s_final: UP
+  phi: UP (0.794 -> 0.808 -> 0.814)
+  Z_int: stays ~4.2-4.5
+Conclusion: phi~0.794 is NOT a hard algorithm ceiling; quench/requench levers move density.
+
+Still short of band [0.83,0.85] (best H0-like phi=0.814).
+J2 note: accept uses soft ov from quench return; exit hard ov often still > jam_tol
+(soft/hard nearly equal here) => residual soft contacts after accept path.
+
+GO_formal_E_nu=NO

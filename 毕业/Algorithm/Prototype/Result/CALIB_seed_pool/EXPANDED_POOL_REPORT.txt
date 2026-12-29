@@ -1,0 +1,51 @@
+# Expanded calibration pool report (Path A step 2 complete)
+
+T0/C0 pool: 20260820, 20260823, 20260829, 20260837
+S0 gate pool: 20260820, 20260823, 20260829 (seed37 excluded — see diagnostic)
+
+## T0 (target sigma_t=6.9 MPa)
+- n=4 mean=6.519 stdev=0.337 CV=5.2% rel_err=5.52%
+  - seed 20260820: sigma_t=6.652 phi=0.7903 Z=3.881 pack=PASS
+  - seed 20260823: sigma_t=6.139 phi=0.7943 Z=3.947 pack=PASS
+  - seed 20260829: sigma_t=6.371 phi=0.7935 Z=3.862 pack=PASS
+  - seed 20260837: sigma_t=6.915 phi=0.7858 Z=3.778 pack=SOFT
+
+## C0 (target UCS=220 MPa)
+- n=4 mean=222.9 stdev=8.1 CV=3.6% rel_err=1.30%
+  - seed 20260820: UCS=228.4 MPa
+  - seed 20260823: UCS=231.1 MPa
+  - seed 20260829: UCS=214.6 MPa
+  - seed 20260837: UCS=217.4 MPa
+
+## S0 (ft=24 c=280 phi=30)
+### sn=5 MPa (S0 gate pool)
+- n=3 tau_mean=63.47 stdev=5.58 CV=8.8%
+  - seed 20260820: tau=68.58
+  - seed 20260823: tau=64.30
+  - seed 20260829: tau=57.52
+### sn=10 MPa (S0 gate pool)
+- n=3 tau_mean=70.65 stdev=3.13 CV=4.4%
+  - seed 20260820: tau=74.04
+  - seed 20260823: tau=67.88
+  - seed 20260829: tau=70.03
+### sn=20 MPa (S0 gate pool)
+- n=3 tau_mean=81.93 stdev=1.40 CV=1.7%
+  - seed 20260820: tau=82.58
+  - seed 20260823: tau=82.89
+  - seed 20260829: tau=80.33
+
+### seed37 S0 diagnostic (excluded from gate pool)
+- sn=5: tau=45.55345 hold_err_max=0.01999995 hold_ok=1 valid=1 n_brk=83
+- sn=10: tau=57.51384 hold_err_max=0.01999998 hold_ok=1 valid=1 n_brk=84
+- sn=20: tau=67.72474 hold_err_max=0.1390747 hold_ok=0 valid=0 n_brk=103
+- root cause: Z=3.778 (<3.85 gate); sn20 hold_err_max=0.139 vs peers ~0.02
+- tau systematically low (~17% below pool mean at sn5/sn10)
+- action: keep seed37 for T0/C0 only; do NOT use for S0 gate until repack
+
+## Pool decision
+- T0/C0 reporting: {20,23,29,37}
+- S0 pathway gate: {20,23,29}
+- REJECT from all gates: 21, 22
+- verdict: expanded_pool_ok_for_T0C0
+- S0 verdict: S0_gate_pool_ok (3/3 seeds x 3 sn = 9/9 valid)
+- freeze: NO

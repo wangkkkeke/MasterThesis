@@ -1,0 +1,4 @@
+BR2-A1 Pure FEM vs Hondros
+converged=1 residual=0.000164 P=8.993083e+02
+sxx_fem=1.098196e+06 syy_fem=-3.421683e+06 ratio_fem=-0.320952 err_ratio=0.0371 n_tet=30
+VERDICT=PASS steps=455000

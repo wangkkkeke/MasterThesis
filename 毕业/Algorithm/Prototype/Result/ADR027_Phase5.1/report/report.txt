@@ -1,0 +1,5 @@
+ADR027 Phase 5.1 — coupling SYNC + PC gated smoke
+Insert: mapping after proxy_update; apply after proxy→node map.
+default_enable=PASS gated=PASS force=PASS never=PASS
+Overall: PASS
+NOT BR2. Product default remains enable=0.

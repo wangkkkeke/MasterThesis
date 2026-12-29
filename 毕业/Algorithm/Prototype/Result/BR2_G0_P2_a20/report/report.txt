@@ -1,0 +1,3 @@
+BR2_G0_P2_a20 Phase2=PASS Phase3_Layer3=COMPLETE
+broken=0→90 events=90 delta=90 cluster=36
+first_break id=344 step=53227 t=5.322700e-04

@@ -1,0 +1,5 @@
+Baseline V2 accept start 20260805_105907
+C0 exit=
+C1 exit=0
+C2 exit=0
+C1=0 C2=0 done=2026-08-05T11:11:38.9948565+08:00

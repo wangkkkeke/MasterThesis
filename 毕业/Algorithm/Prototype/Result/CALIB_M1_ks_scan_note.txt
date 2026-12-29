@@ -1,0 +1,37 @@
+M1 T1-b ks scan complete (kn frozen)
+
+Frozen:
+  kn = 2.4e8
+  Ft = immortal
+  M1 topology = SC + DISTANCE + rcut=1.05 (orthogonal NN only)
+  specimen = 0.048 x 0.100 (NOT BR2)
+
+E-target discipline:
+  60 GPa = case assumption / kn recipe anchor (do not retune kn here)
+  68-69 GPa = LDB literature contrast only
+
+Scan:
+  ks/kn in {0, 0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.75, 1.00}
+  table: Result/CALIB_M1_ks_scan.csv
+
+Result (all points):
+  E_model = 6.027942e10 Pa (unchanged vs ks)
+  nu_model = 0.000000 (unchanged vs ks)
+
+Interpretation (mechanism, not a failed run):
+  Under affine uniaxial compression of an orthogonal SC lattice:
+    - vertical bonds carry stretch (kn -> E)
+    - horizontal bonds see zero length change
+    - shear spring (ks) sees zero tangential slip
+  Therefore nu is structurally ~0 for this M1 topology + this elastic test,
+  independent of ks. bond_force.c does use ks when us!=0; kinematics never
+  produce us / lateral strain here.
+
+Conclusion:
+  ks* for nu~0.26 CANNOT be identified on M1 rcut=1.05 orthogonal SC
+  with the current uniaxial elastic protocol.
+  Do NOT freeze a fake ks*. Do NOT open T2 yet until a design decision
+  on how nu is to be produced (e.g. M2 random packing, controlled diagonals,
+  or beam/PARALLEL_MIN law) is made explicitly.
+
+NOT T2. NOT Ft retune. NOT final BR2 material parameters.

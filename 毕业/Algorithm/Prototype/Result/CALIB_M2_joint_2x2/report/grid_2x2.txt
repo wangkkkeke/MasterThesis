@@ -1,0 +1,22 @@
+﻿M2 local 2x2 (kn,r) -> (E,nu)
+
+          kn      r        E_model         nu       R2
+   4.800e+08   0.05   4.012646e+10     0.5080   0.9995
+   4.800e+08   0.10   5.156744e+10     0.4389   0.9980
+   5.200e+08   0.05   4.351460e+10     0.5290   0.9990
+   5.200e+08   0.10   5.621831e+10     0.4539   0.9980
+
+1) E/nu/R2 listed above.
+2) kn sensitivity (d/dkn, per unit kn):
+   at r=0.05: dE=8.470e+01  dnu=5.248e-10
+   at r=0.10: dE=1.163e+02  dnu=3.773e-10
+3) r sensitivity (d/dr):
+   at kn=4.8e8: dE=2.288e+11  dnu=-1.384e+00
+   at kn=5.2e8: dE=2.541e+11  dnu=-1.502e+00
+4) enclose (60GPa,0.26): E=NO nu=NO BOTH=NO
+   E in [4.013e+10, 5.622e+10]
+   nu in [0.4389, 0.5290]
+   MOVE: raise r toward ~0.20-0.30 (nu high; r-up lowers nu) AND raise kn (E still <60 in this low-r window)
+   NOTE: prior r=0.15@kn=5e8 had E~62 GPa, nu~0.39 — low-r window moved nu worse.
+
+Closest score (OBS, NOT locked): kn=5.200e+08 r=0.10 E=5.6218e+10 nu=0.4539

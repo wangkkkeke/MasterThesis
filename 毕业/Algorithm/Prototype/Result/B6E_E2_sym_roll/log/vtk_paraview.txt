@@ -1,0 +1,4 @@
+B6-E2 ParaView
+primary: Disc + Particle(FREE) + Crack
+Mesh: FEM weak opacity; Interface=PROXY toggle
+morphology: xy strip pocket on NZ>=2 mesh

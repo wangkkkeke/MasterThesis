@@ -1,0 +1,9 @@
+M2 joint fine-tune round-1 (r=0.15 fixed)
+r_status=NU_CANDIDATE_NOT_LOCKED
+phi_all=0.814027 phi_int=0.840200 N=299 n_bond=548
+mono_E=YES fit_ok=YES topo_ok=YES crossed_60=YES
+closest_E60_obs kn=5.000e+08 E=6.2314e+10 nu=0.3928 (NOT locked)
+JOINT_KN_SCAN: PASS
+GO_local_2x2: READY
+GO_lock_kn_ks: NO
+GO_T2_Ft: NO

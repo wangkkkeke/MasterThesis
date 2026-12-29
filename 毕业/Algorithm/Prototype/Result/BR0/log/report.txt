@@ -1,0 +1,22 @@
+BR0 - Brazilian Disc Geometry Builder (no solver)
+
+Rd=0.0500 spacing=0.0050 band_half=0.0125 fem_hole_half=0.0125 sph_x_half=0.0225
+
+FEM: nodes=436 tets=840 (voxelized disc minus central strip)
+DEM: spheres=167 proxy=72 free=95
+Bonds: total=306 PF(interface)=38 FF(contact)=166
+
+Check1 DEM strip spans full height: y=[-0.0450,0.0450] span=0.0900 vs D=0.1000 -> PASS
+Check2 Interface spans full height: y=[-0.0450,0.0450] span=0.0900 -> PASS
+Check3 no orphan FREE spheres -> PASS
+
+RESULT: PASS
+
+Manual inspection: open Result/BR0/vtk/br0_geometry_{mesh,spheres,bonds}.vtk
+in ParaView. Verify visually: (1) FEM forms left+right pieces of the disc,
+(2) DEM strip cuts all the way through from top to bottom, (3) top/bottom of
+the disc are FEM (future load regions, BR1), (4) BondState colors show PF
+bonds along both strip/FEM boundaries over the FULL height, not clustered.
+
+Next: BR1 Static Elastic (Ft=inf, kinematic BC on top/bottom FEM nodes,
+verify Reaction != 0 and displacement/traction continuity).

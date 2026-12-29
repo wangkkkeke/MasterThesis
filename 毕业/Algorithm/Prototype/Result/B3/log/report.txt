@@ -1,0 +1,34 @@
+Phase-4 B3 - Stress Wave Across Symbiotic Interface
+
+PRIMARY CLAIM (thesis):
+  1 A->B->C arrival order (wave crosses FEM-DEM-FEM)
+  2 Continuous interface transmission (no numerical cut)
+  3 InterfaceBond remain ACTIVE
+  4 Energy finite; no NaN/Inf
+
+AUXILIARY (not classic wave T/R coefficients):
+  Windowed |ux| ratios T=At/Ai, R=Ar/Ai contain quasi-static
+  drift; do NOT interpret as impedance reflection coeffs.
+  Travel times / speeds are order-of-magnitude only.
+
+Layout FEM|DEM|FEM = 0.060|0.080|0.060   kn=3.000e+08 (B2 frozen)
+Pulse: half-sine T=2.000e-05 Famp=4.800e+04
+Probes: A=0.0200 B=0.1000 C=0.1600
+
+arrival steps A/B/C = 63 / 198 / 308  (PRIMARY)
+Ai=1.425387e-04 At=1.407061e-04 Ar=1.401480e-04
+T_win=At/Ai=0.9871   R_win=Ar/Ai=0.9832  (AUX windowed |ux|)
+v_AB=5925.9  v_AC=5714.3  v_BC=5454.5   cp_th=5477.2  (AUX)
+n_bond_active locked=656
+
+Checks:
+  1 Runtime stable                         PASS
+  2 Wave reaches DEM                       PASS
+  3 Wave reaches right FEM                 PASS
+  4 Signal transmitted to DEM (At>0)       PASS
+  5 Windowed ratio R_win computed (AUX)    PASS
+  6 Energy finite                          PASS
+  7 Interface bonds remain ACTIVE          PASS
+  8 No NaN / Inf                           PASS
+RESULT: PASS
+Next: B4 Brazilian.

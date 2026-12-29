@@ -1,0 +1,1158 @@
+/*
+ * ADR027 — BR2 Projection Phase P: C2 force-channel physical closure diagnosis
+ *
+ * Fixed O1 config (y-center ON, force channel ON). Read-only chain probe:
+ *   C2 F → DEM a → particle u → center horiz bond du_axial / eng / fn
+ * Locates breakpoint: tension-like fn without kinematic separation.
+ *
+ * FREEZE: k_ch/kn/ks, packing, strip, ramp, gap_tol, Ft, Proxy, defaults.
+ * No immortal. No peak fit. No M2 claim. No retune.
+ *
+ * Usage: proto_br2_proj_phase_p
+ */
+
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#ifndef isfinite
+#ifdef _MSC_VER
+#define isfinite(x) _finite(x)
+#endif
+#endif
+
+#include "proto_api.h"
+#include "mesh_import.h"
+#include "geometry_extractor.h"
+#include "geometry_mask.h"
+#include "sphere_pack_clip.h"
+#include "body_types.h"
+#include "contact_plate.h"
+#include "coupling_step.h"
+#include "fem_setup.h"
+#include "vtk_detail.h"
+#include "pc_projection_attach.h"
+#include "pc_force_channel.h"
+#include "candidate_pair.h"
+#include "interaction_build.h"
+#include "pp_neighbor_geom.h"
+#include "pp_contact_table.h"
+#include "pp_state_policy.h"
+
+static char g_out_dir[512] = "Result/BR2_Projection_PhaseP";
+static char g_path_buf[640];
+static char g_case_label[16] = "P0";
+static int g_y_center = 1;           /* frozen G1 / O1 */
+static int g_force_channel = 1;      /* fixed O1 ON */
+static double g_y_shift = 0.0;
+static char *g_is_attach = NULL;
+static double *g_sx0 = NULL, *g_sy0 = NULL, *g_sz0 = NULL;
+#define CENTER_R_FRAC 0.20
+#define HORIZ_ANG_DEG 30.0
+#define CHAIN_SAMPLE_EVERY 1000
+
+#define OUT_DIR g_out_dir
+
+static const char *out_subpath(const char *rel)
+{
+    snprintf(g_path_buf, sizeof(g_path_buf), "%s%s", g_out_dir, rel);
+    return g_path_buf;
+}
+
+#define MSH_PATH   "gmsh/brazilian/disk_br15.msh"
+#define RD_META    0.050
+#define SPACING    0.005
+#define R_SPHERE   (0.5 * SPACING)
+#define BAND_HALF  0.0125
+#define IFACE_HALF (0.5 * SPACING)
+#define CRACK_X_CORRIDOR BAND_HALF
+#define M2_R_OVER_RD_MAX 0.40
+
+#define U_MAX      2.5e-3
+#define T_RAMP     5.0e-4
+#define DT_LOAD    1.0e-8
+#define STEPS      100000
+#define EARLY_AFTER_FIRST_BREAK 25000
+#define SAMPLE_EVERY 2000
+#define VTK_EVERY  10000
+#define PRINT_EVERY 5000
+#define VTK_STEPS_CAP 48
+
+#define FT_BREAK   5.0e1
+#define FT_STRONG  1.0e12
+#define PI_CONST   3.14159265358979323846
+
+static const int FEM_SPECIMEN_IDS[2] = {1, 3};
+static PlateContact *g_top, *g_bot;
+static GeometryMask *g_mask;
+
+static int *g_face_n0, *g_face_n1, *g_face_n2;
+static int g_nface;
+static double *g_x0, *g_y0, *g_z0;
+
+typedef struct {
+    int a, b, c;
+} FaceKey;
+
+static int parse_phase_p_args(int argc, char **argv)
+{
+    (void)argc;
+    (void)argv;
+    strncpy(g_case_label, "P0", sizeof(g_case_label) - 1);
+    g_force_channel = 1;
+    g_y_center = 1;
+    snprintf(g_out_dir, sizeof(g_out_dir), "Result/BR2_Projection_PhaseP");
+    return 0;
+}
+
+static void capture_sphere_x0_and_attach(void)
+{
+    int i, a;
+    free(g_is_attach); free(g_sx0); free(g_sy0); free(g_sz0);
+    g_is_attach = (char *)calloc((size_t)sphere_num, 1);
+    g_sx0 = (double *)malloc(sizeof(double) * (size_t)sphere_num);
+    g_sy0 = (double *)malloc(sizeof(double) * (size_t)sphere_num);
+    g_sz0 = (double *)malloc(sizeof(double) * (size_t)sphere_num);
+    if (!g_is_attach || !g_sx0 || !g_sy0 || !g_sz0)
+        return;
+    for (i = 0; i < sphere_num; ++i) {
+        g_sx0[i] = sphere_x[i];
+        g_sy0[i] = sphere_y[i];
+        g_sz0[i] = sphere_z[i];
+    }
+    for (a = 0; a < pc_attach_num; ++a) {
+        int s = pc_attach_sphere_id[a];
+        if (s >= 0 && s < sphere_num && pc_attach_valid[a])
+            g_is_attach[s] = 1;
+    }
+}
+
+/* Read-only chain sample after coupling_step (forces still on sphere_f*). */
+static void sample_c2_chain(FILE *fp, int step, double load)
+{
+    int i, b;
+    int n_att = 0, n_deep = 0, n_cen = 0;
+    double att_fx = 0, att_ax = 0, att_vx = 0, att_ux_out = 0;
+    double deep_fx = 0, deep_ax = 0, deep_vx = 0, deep_ux_out = 0;
+    double cen_fx = 0, cen_ax = 0, cen_vx = 0, cen_ux_out = 0;
+    int n_bond = 0, n_sep = 0, n_app = 0, n_zero = 0;
+    double du_sum = 0, eng_sum = 0, fn_sum = 0, dL_sum = 0;
+    double cos_lim = cos(HORIZ_ANG_DEG * PI_CONST / 180.0);
+
+    if (!fp || !g_sx0 || !g_is_attach)
+        return;
+
+    for (i = 0; i < sphere_num; ++i) {
+        double r0, sx, ux, u_out;
+        if (sphere_motion_mode[i] != MOTION_FREE)
+            continue;
+        r0 = sqrt(g_sx0[i] * g_sx0[i] + g_sy0[i] * g_sy0[i]);
+        ux = sphere_x[i] - g_sx0[i];
+        sx = (g_sx0[i] >= 0.0) ? 1.0 : -1.0;
+        if (fabs(g_sx0[i]) < 1.0e-15)
+            sx = (sphere_x[i] >= 0.0) ? 1.0 : -1.0;
+        u_out = ux * sx; /* outward horizontal */
+
+        if (g_is_attach[i]) {
+            n_att++;
+            att_fx += sphere_fx[i];
+            att_ax += sphere_ax[i];
+            att_vx += sphere_vx[i] * sx;
+            att_ux_out += u_out;
+        } else {
+            n_deep++;
+            deep_fx += sphere_fx[i];
+            deep_ax += sphere_ax[i];
+            deep_vx += sphere_vx[i] * sx;
+            deep_ux_out += u_out;
+        }
+        if (r0 < CENTER_R_FRAC * RD_META) {
+            n_cen++;
+            cen_fx += sphere_fx[i];
+            cen_ax += sphere_ax[i];
+            cen_vx += sphere_vx[i] * sx;
+            cen_ux_out += u_out;
+        }
+    }
+
+    for (b = 0; b < bond_num; ++b) {
+        int ia, ib;
+        double x0a, y0a, x0b, y0b, mx, my, r0;
+        double dx0, dy0, L0g, nx, ny, absn;
+        double xa, ya, xb, yb, dux, duy, du, L, eng;
+        if (bond_active[b] != BOND_ACTIVE)
+            continue;
+        ia = bond_sphereA[b];
+        ib = bond_sphereB[b];
+        if (ia < 0 || ib < 0 || ia >= sphere_num || ib >= sphere_num)
+            continue;
+        x0a = g_sx0[ia]; y0a = g_sy0[ia];
+        x0b = g_sx0[ib]; y0b = g_sy0[ib];
+        mx = 0.5 * (x0a + x0b);
+        my = 0.5 * (y0a + y0b);
+        r0 = sqrt(mx * mx + my * my);
+        if (r0 >= CENTER_R_FRAC * RD_META)
+            continue;
+        dx0 = x0b - x0a;
+        dy0 = y0b - y0a;
+        L0g = sqrt(dx0 * dx0 + dy0 * dy0);
+        if (L0g < 1.0e-30)
+            continue;
+        nx = dx0 / L0g;
+        ny = dy0 / L0g;
+        absn = (nx >= 0.0) ? nx : -nx;
+        if (absn < cos_lim)
+            continue; /* not horizontal enough */
+
+        xa = sphere_x[ia]; ya = sphere_y[ia];
+        xb = sphere_x[ib]; yb = sphere_y[ib];
+        dux = (xb - x0b) - (xa - x0a);
+        duy = (yb - y0b) - (ya - y0a);
+        du = dux * nx + duy * ny;
+        L = sqrt((xb - xa) * (xb - xa) + (yb - ya) * (yb - ya));
+        eng = (bond_L0[b] > 1.0e-30) ? ((L - bond_L0[b]) / bond_L0[b]) : 0.0;
+
+        n_bond++;
+        du_sum += du;
+        eng_sum += eng;
+        fn_sum += bond_fn[b];
+        dL_sum += (L - bond_L0[b]);
+        if (du > 1.0e-16) n_sep++;
+        else if (du < -1.0e-16) n_app++;
+        else n_zero++;
+    }
+
+    fprintf(fp,
+            "%d,%.8e,%.8e,"
+            "%d,%.8e,%.8e,%.8e,%.8e,%.8e,"
+            "%d,%.8e,%.8e,%.8e,%.8e,"
+            "%d,%.8e,%.8e,%.8e,%.8e,"
+            "%d,%.8e,%.8e,%.8e,%.8e,"
+            "%d,%.8e,%.8e,%.8e,%.8e,%d,%d,%d\n",
+            step, proto_time, load,
+            pc_force_channel_n_applied(),
+            pc_force_channel_diag_sum_fx(),
+            pc_force_channel_diag_sum_abs_fx(),
+            pc_force_channel_diag_max_abs_fx(),
+            pc_force_channel_rms(),
+            pc_force_channel_diag_mean_ax_c2(),
+            n_att,
+            (n_att > 0) ? att_fx / n_att : 0.0,
+            (n_att > 0) ? att_ax / n_att : 0.0,
+            (n_att > 0) ? att_vx / n_att : 0.0,
+            (n_att > 0) ? att_ux_out / n_att : 0.0,
+            n_deep,
+            (n_deep > 0) ? deep_fx / n_deep : 0.0,
+            (n_deep > 0) ? deep_ax / n_deep : 0.0,
+            (n_deep > 0) ? deep_vx / n_deep : 0.0,
+            (n_deep > 0) ? deep_ux_out / n_deep : 0.0,
+            n_cen,
+            (n_cen > 0) ? cen_fx / n_cen : 0.0,
+            (n_cen > 0) ? cen_ax / n_cen : 0.0,
+            (n_cen > 0) ? cen_vx / n_cen : 0.0,
+            (n_cen > 0) ? cen_ux_out / n_cen : 0.0,
+            n_bond,
+            (n_bond > 0) ? du_sum / n_bond : 0.0,
+            (n_bond > 0) ? eng_sum / n_bond : 0.0,
+            (n_bond > 0) ? fn_sum / n_bond : 0.0,
+            (n_bond > 0) ? dL_sum / n_bond : 0.0,
+            n_sep, n_app, n_zero);
+}
+
+static void ensure_dirs(void)
+{
+    char cmd[768];
+#ifdef _WIN32
+    system("if not exist Result mkdir Result");
+    snprintf(cmd, sizeof(cmd), "if not exist \"%s\" mkdir \"%s\"", g_out_dir, g_out_dir);
+    system(cmd);
+    snprintf(cmd, sizeof(cmd), "if not exist \"%s\\report\" mkdir \"%s\\report\"", g_out_dir, g_out_dir);
+    system(cmd);
+    snprintf(cmd, sizeof(cmd), "if not exist \"%s\\curve\" mkdir \"%s\\curve\"", g_out_dir, g_out_dir);
+    system(cmd);
+    snprintf(cmd, sizeof(cmd), "if not exist \"%s\\vtk\" mkdir \"%s\\vtk\"", g_out_dir, g_out_dir);
+    system(cmd);
+    snprintf(cmd, sizeof(cmd), "if not exist \"%s\\events\" mkdir \"%s\\events\"", g_out_dir, g_out_dir);
+    system(cmd);
+#else
+    snprintf(cmd, sizeof(cmd),
+             "mkdir -p \"%s/report\" \"%s/curve\" \"%s/vtk\" \"%s/events\"",
+             g_out_dir, g_out_dir, g_out_dir, g_out_dir);
+    system(cmd);
+#endif
+}
+
+/* Shift spheres so ymax = -ymin → equal plate gaps at rest. */
+static double apply_sphere_y_center(void)
+{
+    int i;
+    double ymin = 1.0e300, ymax = -1.0e300, dy;
+    if (sphere_num < 1) return 0.0;
+    for (i = 0; i < sphere_num; ++i) {
+        if (sphere_y[i] < ymin) ymin = sphere_y[i];
+        if (sphere_y[i] > ymax) ymax = sphere_y[i];
+    }
+    dy = -0.5 * (ymin + ymax);
+    for (i = 0; i < sphere_num; ++i)
+        sphere_y[i] += dy;
+    return dy;
+}
+
+static void write_plate_gap_report(const char *path)
+{
+    int i;
+    double ymin = 1.0e300, ymax = -1.0e300;
+    double gap_top, gap_bot;
+    FILE *fp;
+    if (sphere_num < 1 || !path) return;
+    for (i = 0; i < sphere_num; ++i) {
+        if (sphere_y[i] < ymin) ymin = sphere_y[i];
+        if (sphere_y[i] > ymax) ymax = sphere_y[i];
+    }
+    gap_top = RD_META - (ymax + R_SPHERE);
+    gap_bot = (ymin - R_SPHERE) - (-RD_META);
+    fp = fopen(path, "w");
+    if (!fp) return;
+    fprintf(fp, "metric,value\n");
+    fprintf(fp, "y_min,%.16e\n", ymin);
+    fprintf(fp, "y_max,%.16e\n", ymax);
+    fprintf(fp, "y_sum,%.16e\n", ymin + ymax);
+    fprintf(fp, "gap_top0,%.16e\n", gap_top);
+    fprintf(fp, "gap_bot0,%.16e\n", gap_bot);
+    fprintf(fp, "gap_delta,%.16e\n", gap_top - gap_bot);
+    fprintf(fp, "U_MAX,%.16e\n", U_MAX);
+    fprintf(fp, "top_reachable,%d\n", (gap_top <= U_MAX + 1.0e-15) ? 1 : 0);
+    fprintf(fp, "bot_reachable,%d\n", (gap_bot <= U_MAX + 1.0e-15) ? 1 : 0);
+    fclose(fp);
+}
+
+static void bond_midpoint(int b, double *mx, double *my, double *mz, double *r)
+{
+    int a = bond_sphereA[b], c = bond_sphereB[b];
+    *mx = 0.5 * (sphere_x[a] + sphere_x[c]);
+    *my = 0.5 * (sphere_y[a] + sphere_y[c]);
+    *mz = 0.5 * (sphere_z[a] + sphere_z[c]);
+    *r = sqrt((*mx) * (*mx) + (*my) * (*my));
+}
+
+/* Classic Brazilian equivalent tensile stress from plate load P. */
+static double sigma_t_eq(double P)
+{
+    double D = 2.0 * RD_META;
+    double t = SPACING;
+    return 2.0 * P / (PI_CONST * D * t);
+}
+
+static void plates_advance(void)
+{
+    plate_contact_advance(g_top, proto_time);
+    plate_contact_advance(g_bot, proto_time);
+}
+static void plates_apply_fem(void)
+{
+    plate_contact_apply_to_fem(g_top, NULL);
+    plate_contact_apply_to_fem(g_bot, NULL);
+}
+static void plates_apply_dem(void)
+{
+    plate_contact_apply_to_dem(g_top, NULL);
+    plate_contact_apply_to_dem(g_bot, NULL);
+}
+static void dem_damp(double a)
+{
+    int i;
+    for (i = 0; i < sphere_num; ++i) {
+        if (sphere_motion_mode[i] != MOTION_FREE) continue;
+        sphere_vx[i] *= a;
+        sphere_vy[i] *= a;
+        sphere_vz[i] *= a;
+    }
+}
+
+static void set_bond_kn(double kn)
+{
+    int b;
+    for (b = 0; b < bond_num; ++b) {
+        bond_kn[b] = kn;
+        bond_ks[b] = 0.0;
+    }
+}
+
+/* All FREE–FREE breakable (no Proxy �?no PF). */
+static void set_bond_ft_domain(void)
+{
+    int b;
+    for (b = 0; b < bond_num; ++b)
+        bond_ft[b] = FT_BREAK;
+}
+
+/*
+ * Product Trial topology (CAP-N�?�?C/B Builder �?tables).
+ * Touch eps matches legacy gap_tol numerically on SC; does NOT change gap_tol.
+ */
+static int g_n_cand_geom = 0;
+static int g_n_contact_built = 0;
+
+static int build_product_pp_chain(void)
+{
+    NeighborGeomConfig cfg;
+    CandidateList cands;
+
+    if (pp_contact_table_init(proto_cap_bond > 0 ? proto_cap_bond : 262144) != 0)
+        return -1;
+    if (candidate_list_init(&cands, proto_cap_bond > 0 ? proto_cap_bond : 262144) != 0)
+        return -1;
+
+    memset(&cfg, 0, sizeof(cfg));
+    cfg.kind = NEIGHBOR_GEOM_TOUCH;
+    cfg.geom_touch_eps = 1.0e-6 * R_SPHERE;
+    cfg.geom_rcut = SPACING * 1.42;
+    cfg.R_ref = R_SPHERE;
+    cfg.free_free_only = 1;
+
+    if (neighbor_search_geom_pairs(&cands, &cfg) != 0) {
+        candidate_list_free(&cands);
+        return -1;
+    }
+    g_n_cand_geom = cands.n;
+
+    if (interaction_build_bonds_with_policy(
+            &cands, BUILD_BOND_FROM_CANDIDATE_ALL, 0.0, 0.0) != 0) {
+        candidate_list_free(&cands);
+        return -1;
+    }
+    if (interaction_build_contacts_from_candidates(
+            &cands, BUILD_CONTACT_FROM_CANDIDATE_ALL, 0.0) != 0) {
+        candidate_list_free(&cands);
+        return -1;
+    }
+    pp_contact_finalize(1.0e3);
+    g_n_contact_built = pp_contact_num;
+
+    /* Bond-led trial: Contact rows present but Law ignores until C+B / State */
+    candidate_list_free(&cands);
+    return 0;
+}
+
+static int bond_type_of(int b)
+{
+    int a = bond_sphereA[b], c = bond_sphereB[b];
+    int ma = sphere_motion_mode[a], mc = sphere_motion_mode[c];
+    if (ma == MOTION_FREE && mc == MOTION_FREE) return 0; /* FF domain */
+    if ((ma == MOTION_PROXY && mc == MOTION_FREE) ||
+        (ma == MOTION_FREE && mc == MOTION_PROXY)) return 1; /* PF */
+    return 2; /* PP proxy-proxy */
+}
+
+static int count_broken(void)
+{
+    int b, n = 0;
+    for (b = 0; b < bond_num; ++b)
+        if (bond_active[b] == BOND_BROKEN) n++;
+    return n;
+}
+
+static int count_proxy(void)
+{
+    int i, n = 0;
+    for (i = 0; i < sphere_num; ++i)
+        if (sphere_motion_mode[i] == MOTION_PROXY) n++;
+    return n;
+}
+
+static int log_new_breaks(FILE *ev, int step, double t)
+{
+    (void)ev; (void)step; (void)t;
+    return 0; /* logging inlined in main with region tags */
+}
+
+static int any_sphere_nan(void)
+{
+    int i;
+    for (i = 0; i < sphere_num; ++i) {
+        if (!isfinite(sphere_x[i]) || !isfinite(sphere_y[i]) || !isfinite(sphere_z[i]))
+            return 1;
+    }
+    return 0;
+}
+
+static int cmp_face(const void *p, const void *q)
+{
+    const FaceKey *A = (const FaceKey *)p, *B = (const FaceKey *)q;
+    if (A->a != B->a) return (A->a < B->a) ? -1 : 1;
+    if (A->b != B->b) return (A->b < B->b) ? -1 : 1;
+    if (A->c != B->c) return (A->c < B->c) ? -1 : 1;
+    return 0;
+}
+
+static void sort3(int *a, int *b, int *c)
+{
+    int t;
+    if (*a > *b) { t = *a; *a = *b; *b = t; }
+    if (*b > *c) { t = *b; *b = *c; *c = t; }
+    if (*a > *b) { t = *a; *a = *b; *b = t; }
+}
+
+/* Boundary tet faces (appear once). */
+static int build_boundary_faces(void)
+{
+    FaceKey *all;
+    int i, nall, k, uniq;
+    static const int loc[4][3] = {
+        {0, 1, 2}, {0, 1, 3}, {0, 2, 3}, {1, 2, 3}
+    };
+
+    nall = tet_num * 4;
+    all = (FaceKey *)malloc(sizeof(FaceKey) * (size_t)nall);
+    if (!all) return -1;
+    for (i = 0; i < tet_num; ++i) {
+        int nd[4] = { tet_node1[i], tet_node2[i], tet_node3[i], tet_node4[i] };
+        int f;
+        for (f = 0; f < 4; ++f) {
+            int a = nd[loc[f][0]], b = nd[loc[f][1]], c = nd[loc[f][2]];
+            sort3(&a, &b, &c);
+            all[i * 4 + f].a = a;
+            all[i * 4 + f].b = b;
+            all[i * 4 + f].c = c;
+        }
+    }
+    qsort(all, (size_t)nall, sizeof(FaceKey), cmp_face);
+
+    uniq = 0;
+    i = 0;
+    while (i < nall) {
+        k = i + 1;
+        while (k < nall && all[k].a == all[i].a && all[k].b == all[i].b &&
+               all[k].c == all[i].c)
+            k++;
+        if (k == i + 1) uniq++;
+        i = k;
+    }
+
+    g_face_n0 = (int *)malloc(sizeof(int) * (size_t)uniq);
+    g_face_n1 = (int *)malloc(sizeof(int) * (size_t)uniq);
+    g_face_n2 = (int *)malloc(sizeof(int) * (size_t)uniq);
+    if (!g_face_n0 || !g_face_n1 || !g_face_n2) {
+        free(all);
+        return -1;
+    }
+    g_nface = 0;
+    i = 0;
+    while (i < nall) {
+        k = i + 1;
+        while (k < nall && all[k].a == all[i].a && all[k].b == all[i].b &&
+               all[k].c == all[i].c)
+            k++;
+        if (k == i + 1) {
+            g_face_n0[g_nface] = all[i].a;
+            g_face_n1[g_nface] = all[i].b;
+            g_face_n2[g_nface] = all[i].c;
+            g_nface++;
+        }
+        i = k;
+    }
+    free(all);
+    return (g_nface > 0) ? 0 : -1;
+}
+
+static int build_pc_attachments(double k_attach)
+{
+    int s, n_ok = 0, z;
+    if (pc_attach_init(sphere_num + 8) != 0)
+        return -1;
+    if (build_boundary_faces() != 0)
+        return -1;
+
+    for (s = 0; s < sphere_num; ++s) {
+        z = geometry_mask_classify(g_mask, sphere_x[s], sphere_y[s], sphere_z[s]);
+        /* Interface corridor + DEM spheres near FEM face (band edge) */
+        if (z != GEOM_ZONE_INTERFACE && z != GEOM_ZONE_DEM)
+            continue;
+        if (z == GEOM_ZONE_DEM) {
+            double sx = sphere_x[s] - g_mask->cx;
+            double sy = sphere_y[s] - g_mask->cy;
+            double along = fabs(g_mask->axis_nx * sx + g_mask->axis_ny * sy);
+            if (along < g_mask->half_width - R_SPHERE)
+                continue; /* deep DEM interior: no attach */
+        }
+        if (pc_attach_project_nearest(s, g_face_n0, g_face_n1, g_face_n2, g_nface,
+                                      k_attach, 0.0) >= 0)
+            n_ok++;
+    }
+    return n_ok;
+}
+
+static double pc_force_rms(void)
+{
+    int i;
+    double s = 0.0;
+    for (i = 0; i < pc_attach_num; ++i)
+        s += pc_attach_fax[i] * pc_attach_fax[i]
+           + pc_attach_fay[i] * pc_attach_fay[i]
+           + pc_attach_faz[i] * pc_attach_faz[i];
+    return sqrt(s / (double)(pc_attach_num > 0 ? pc_attach_num : 1));
+}
+
+/* 0=DEM_INTERIOR, 1=INTERFACE_CORRIDOR, 2=OTHER */
+static int classify_break_region(int b)
+{
+    int a = bond_sphereA[b], c = bond_sphereB[b];
+    double mx = 0.5 * (sphere_x[a] + sphere_x[c]);
+    double my = 0.5 * (sphere_y[a] + sphere_y[c]);
+    double mz = 0.5 * (sphere_z[a] + sphere_z[c]);
+    int z = geometry_mask_classify(g_mask, mx, my, mz);
+    if (z == GEOM_ZONE_DEM) return 0;
+    if (z == GEOM_ZONE_INTERFACE) return 1;
+    return 2;
+}
+
+int main(int argc, char **argv)
+{
+    GeometryExtractConfig gcfg;
+    ProtoGeometryContext gctx;
+    GeometryMask mask;
+    PackingBox box;
+    PlateFacePair plates;
+    ParticlePackReport prep;
+    ProtoBody bodies[PROTO_MAX_BODY];
+    int n_body = 0;
+    PlateContact top, bottom;
+    CouplingWallOps wall;
+    int *tet_phys = NULL;
+    int n_proxy = 0, n_free = 0, n_attach = 0;
+    int counts[4];
+    int step, broken0, broken_end, event_count = 0, n_new;
+    int fail_nan = 0;
+    int first_id = -1, first_step = -1, first_region = -1, first_type = -1;
+    int have_vtk = 0, have_ev = 0;
+    int vtk_steps[VTK_STEPS_CAP], n_vtk = 0;
+    int dem_breaks = 0, iface_breaks = 0, other_breaks = 0;
+    int cd_max = 0, first_contact_step = -1;
+    double peak_load = 0.0, peak_dem = 0.0, peak_fem = 0.0;
+    double peak_pc_rms = 0.0, load = 0.0, load_dem = 0.0, load_fem = 0.0;
+    double R_top = 0.0, R_bot = 0.0, imb_at_peak = 1.0;
+    double R_top_at_peak = 0.0, R_bot_at_peak = 0.0;
+    double fb_mx = 0.0, fb_my = 0.0, fb_mz = 0.0, fb_r = 0.0;
+    double sum_abs_x = 0.0, max_abs_x = 0.0;
+    int n_break_geo = 0, n_in_corridor = 0;
+    double frac_corridor = 0.0;
+    const double rho = 2000.0;
+    const double mass = rho * SPACING * SPACING * SPACING;
+    const double E = 60.0e9, nu = 0.20;
+    const double k_pc = E * SPACING;
+    const double kn_bond = E * SPACING;
+    FILE *hist, *ev, *rep, *gates, *metrics, *fb, *chain;
+    int pass_geom = 0, pass_contact = 0, pass_pc = 0, pass_never = 0;
+    int pass_pp = 0, pass_first = 0, pass_crack = 0, pass_react = 0;
+    int m1 = 0, m2 = 0, m3 = 0; /* 1=PASS 0=FAIL; m3 may stay 0=INCOMPLETE */
+    int m3_status = 0; /* 0=INCOMPLETE 1=PASS 2=FAIL */
+    int stop_step = STEPS;
+    int sampled_fb = 0;
+
+    if (parse_phase_p_args(argc, argv) != 0)
+        return 2;
+
+    printf("[PhaseP] case=%s fixed_O1 y_center=%d force_channel=%d\n",
+           g_case_label, g_y_center, g_force_channel);
+    printf("[PhaseP] OUT=%s | kn=%.3e Ft=%.1e | C2 closure diag (no retune)\n",
+           OUT_DIR, kn_bond, FT_BREAK);
+    ensure_dirs();
+
+    if (prototype_initialize(16384, 32768, 32768, 262144) != 0) return 1;
+    tet_phys = (int *)malloc(sizeof(int) * 32768);
+    if (!tet_phys) { prototype_finalize(); return 1; }
+
+    if (mesh_import_gmsh(MSH_PATH, FEM_SPECIMEN_IDS, 2, tet_phys) != 0) {
+        free(tet_phys); prototype_finalize(); return 1;
+    }
+    {
+        int i;
+        g_x0 = (double *)malloc(sizeof(double) * (size_t)node_num);
+        g_y0 = (double *)malloc(sizeof(double) * (size_t)node_num);
+        g_z0 = (double *)malloc(sizeof(double) * (size_t)node_num);
+        if (!g_x0 || !g_y0 || !g_z0) {
+            free(g_x0); free(g_y0); free(g_z0);
+            free(tet_phys); prototype_finalize(); return 1;
+        }
+        for (i = 0; i < node_num; ++i) {
+            g_x0[i] = node_x[i];
+            g_y0[i] = node_y[i];
+            g_z0[i] = node_z[i];
+        }
+    }
+
+    memset(&gcfg, 0, sizeof(gcfg));
+    gcfg.specimen_phys_ids = FEM_SPECIMEN_IDS;
+    gcfg.n_specimen_phys = 2;
+    gcfg.tet_physical_id = tet_phys;
+    gcfg.shape = GEOM_SHAPE_DISK_2D;
+    gcfg.use_meta_Rd = 1;
+    gcfg.meta_Rd = RD_META;
+    gcfg.meta_thickness = SPACING;
+    gcfg.plate_source = GEOM_PLATE_FROM_METADATA;
+
+    if (geometry_extract_from_mesh(&gcfg, &gctx) != 0 ||
+        geometry_packing_box(&gctx, &box) != 0 ||
+        geometry_mask_brazilian_strip(&gctx, BAND_HALF, IFACE_HALF, &mask) != 0 ||
+        sphere_generate_in_box(&box, R_SPHERE, mass, SPACING, PACK_SCHEME_SC) != 0 ||
+        sphere_clip_to_geometry(&gctx) != 0) {
+        free(g_x0); free(g_y0); free(g_z0);
+        free(tet_phys); prototype_finalize(); return 1;
+    }
+    if (sphere_clip_to_mask(&mask, (1 << GEOM_ZONE_DEM) | (1 << GEOM_ZONE_INTERFACE)) != 0) {
+        free(g_x0); free(g_y0); free(g_z0);
+        free(tet_phys); prototype_finalize(); return 2;
+    }
+    g_mask = &mask;
+    /* Phase O ONLY: optional y-centering to equalize plate gaps (before host/PC). */
+    {
+        FILE *gapf;
+        write_plate_gap_report(out_subpath("/report/plate_gap_before.csv"));
+        if (g_y_center) {
+            g_y_shift = apply_sphere_y_center();
+            printf("[PhaseP] applied y_shift=%.6e (equalize top/bot plate gaps)\n",
+                   g_y_shift);
+        } else {
+            g_y_shift = 0.0;
+            printf("[PhaseP] y_center OFF (G0 baseline)\n");
+        }
+        write_plate_gap_report(out_subpath("/report/plate_gap_after.csv"));
+        gapf = fopen(out_subpath("/report/y_center.csv"), "w");
+        if (gapf) {
+            fprintf(gapf, "metric,value\n");
+            fprintf(gapf, "label,%s\n", g_case_label);
+            fprintf(gapf, "y_center_enable,%d\n", g_y_center);
+            fprintf(gapf, "y_shift,%.16e\n", g_y_shift);
+            fprintf(gapf, "band_half,%.8e\n", BAND_HALF);
+            fclose(gapf);
+        }
+    }
+    particle_pack_verify(&prep, 1.0e-12);
+    particle_pack_write_report(&prep, out_subpath("/report/particle_pack.csv"));
+    sphere_mask_zone_census(&mask, counts);
+
+    /* NO Proxy shell �?all FREE */
+    {
+        int i;
+        for (i = 0; i < sphere_num; ++i) {
+            sphere_motion_mode[i] = MOTION_FREE;
+            sphere_region[i] = REGION_DEM;
+        }
+    }
+    n_proxy = count_proxy();
+    n_free = sphere_num;
+
+    if (geometry_plate_faces(&gctx, &plates) != 0 ||
+        sphere_find_host_tet() != 0) {
+        free(g_x0); free(g_y0); free(g_z0);
+        free(tet_phys); prototype_finalize(); return 1;
+    }
+
+    n_attach = build_pc_attachments(k_pc);
+    printf("[PhaseP] n_sphere=%d n_proxy=%d n_face=%d n_attach=%d far=%d\n",
+           sphere_num, n_proxy, g_nface, n_attach, counts[GEOM_ZONE_FAR_FEM]);
+
+    proto_sphere_radius = R_SPHERE;
+    proto_bond_policy = BOND_POLICY_CONTACT;
+    proto_bond_gap_tol = 1.0e-6 * R_SPHERE; /* frozen; CAP-N�?does not change it */
+    proto_bond_rcut = SPACING * 1.42;
+    proto_pp_interaction_law = PP_LAW_BOND_LED;
+    proto_pp_state_contact_policy = PP_STATE_CONTACT_NEVER;
+    proto_pp_contact_consume_table = 1; /* local opt-in for product chain */
+    bond_num = 0;
+    if (build_product_pp_chain() != 0 || bond_create() != 0) {
+        free(g_x0); free(g_y0); free(g_z0);
+        free(tet_phys); prototype_finalize(); return 1;
+    }
+    printf("[PhaseP] chain n_cand=%d n_bond=%d n_contact=%d "
+           "consume_table=%d state=%d\n",
+           g_n_cand_geom, bond_num, g_n_contact_built,
+           proto_pp_contact_consume_table, proto_pp_state_contact_policy);
+    set_bond_kn(E * SPACING);
+    set_bond_ft_domain();
+    broken0 = count_broken();
+
+    body_registry_br15(bodies, &n_body);
+    memset(&top, 0, sizeof(top));
+    top.name = bodies[1].name; top.body_id = bodies[1].id;
+    top.normal_sign = -1;
+    top.face_y0 = plates.top_face_y0;
+    top.kn = E * SPACING;
+    top.x_lo = plates.x_lo; top.x_hi = plates.x_hi;
+    top.gap_tol = 0.0;
+    plate_contact_set_ramp(&top, -U_MAX, T_RAMP);
+
+    memset(&bottom, 0, sizeof(bottom));
+    bottom.name = bodies[2].name; bottom.body_id = bodies[2].id;
+    bottom.normal_sign = 1;
+    bottom.face_y0 = plates.bot_face_y0;
+    bottom.kn = E * SPACING;
+    bottom.x_lo = plates.x_lo; bottom.x_hi = plates.x_hi;
+    bottom.gap_tol = 0.0;
+    plate_contact_set_ramp(&bottom, +U_MAX, T_RAMP);
+
+    g_top = &top; g_bot = &bottom;
+    memset(&wall, 0, sizeof(wall));
+    wall.advance = plates_advance;
+    wall.apply_fem = plates_apply_fem;
+    wall.apply_dem = plates_apply_dem;
+
+    fem_set_material(E, nu, rho);
+    fem_set_damping(200.0);
+    if (fem_setup_from_current_mesh() != 0) {
+        free(g_x0); free(g_y0); free(g_z0);
+        free(tet_phys); prototype_finalize(); return 1;
+    }
+
+    proto_dt = DT_LOAD;
+    proto_time = 0.0;
+    coupling_set_time_mode(COUPLING_TIME_SYNC);
+    proto_pc_projection_enable = 1;
+    /* Phase P: fixed O1 force channel. k_ch frozen = attach spring scale. */
+    proto_pc_force_channel_enable = 1;
+    proto_pc_force_channel_k = k_pc;
+    if (pc_force_channel_capture_B0() != 0) {
+        fprintf(stderr, "[PhaseP] capture_B0 failed\n");
+        free(g_x0); free(g_y0); free(g_z0);
+        free(tet_phys); prototype_finalize(); return 1;
+    }
+    capture_sphere_x0_and_attach();
+    printf("[PhaseP] C2 ON (fixed O1) k_ch=%.3e n_attach=%d proxy_gate=%d\n",
+           proto_pc_force_channel_k, n_attach, pc_force_channel_proxy_gate());
+
+    pass_geom = (n_proxy == 0 && counts[GEOM_ZONE_FAR_FEM] == 0 &&
+                 counts[GEOM_ZONE_DEM] > 0 && n_attach > 0 &&
+                 prep.overlap_pairs == 0);
+
+    hist = fopen(out_subpath("/curve/force_displacement.csv"), "w");
+    if (hist)
+        fprintf(hist, "step,time,disp,load,load_dem,load_fem,R_top,R_bot,"
+                      "broken,events,pc_rms,cd_top,cd_bot,pc_valid,"
+                      "sigma_t_eq\n");
+    chain = fopen(out_subpath("/report/c2_force_chain.csv"), "w");
+    if (chain)
+        fprintf(chain,
+                "step,time,load,"
+                "c2_n,c2_sum_fx,c2_sum_abs_fx,c2_max_abs_fx,c2_rms,c2_mean_ax,"
+                "n_attach,attach_fx_mean,attach_ax_mean,attach_vx_out_mean,attach_ux_out_mean,"
+                "n_deep,deep_fx_mean,deep_ax_mean,deep_vx_out_mean,deep_ux_out_mean,"
+                "n_center,center_fx_mean,center_ax_mean,center_vx_out_mean,center_ux_out_mean,"
+                "n_c_bond,du_axial_mean,eng_mean,fn_mean,dL_mean,n_sep,n_app,n_zero\n");
+    ev = fopen(out_subpath("/events/bond_break.csv"), "w");
+    if (ev) {
+        have_ev = 1;
+        fprintf(ev, "step,time,bond_id,bond_type,region,mx,my,mz,r,abs_x\n");
+    }
+
+    vtk_timeline_write_beam(OUT_DIR, 0, 1, g_x0, g_y0, g_z0);
+    have_vtk = 1;
+    vtk_steps[n_vtk++] = 0;
+
+    for (step = 0; step <= STEPS; ++step) {
+        double pc_rms;
+        int pc_ok;
+        coupling_step(&wall, dem_damp, 0.98);
+        n_new = bond_check_break(step);
+        if (n_new < 0) n_new = 0;
+
+        /* log breaks with region */
+        if (ev) {
+            int b;
+            for (b = 0; b < bond_num; ++b) {
+                int reg;
+                double mx, my, mz, r, ax;
+                if (bond_break_step[b] != step) continue;
+                reg = classify_break_region(b);
+                bond_midpoint(b, &mx, &my, &mz, &r);
+                ax = fabs(mx);
+                fprintf(ev, "%d,%.8e,%d,%d,%d,%.8e,%.8e,%.8e,%.8e,%.8e\n",
+                        step, proto_time, b, bond_type_of(b), reg,
+                        mx, my, mz, r, ax);
+                event_count++;
+                if (reg == 0) dem_breaks++;
+                else if (reg == 1) iface_breaks++;
+                else other_breaks++;
+                sum_abs_x += ax;
+                if (ax > max_abs_x) max_abs_x = ax;
+                n_break_geo++;
+                if (ax <= CRACK_X_CORRIDOR) n_in_corridor++;
+            }
+        } else {
+            event_count += n_new;
+        }
+
+        if (first_id < 0) {
+            int b;
+            for (b = 0; b < bond_num; ++b) {
+                if (bond_break_step[b] == step) {
+                    first_id = b;
+                    first_step = step;
+                    first_type = bond_type_of(b);
+                    first_region = classify_break_region(b);
+                    bond_midpoint(b, &fb_mx, &fb_my, &fb_mz, &fb_r);
+                    stop_step = step + EARLY_AFTER_FIRST_BREAK;
+                    if (stop_step > STEPS) stop_step = STEPS;
+                    printf("[PhaseP] first_break bond=%d step=%d type=%d "
+                           "region=%d r=%.4e r/Rd=%.3f (x,y)=(%.4e,%.4e)\n",
+                           first_id, first_step, first_type, first_region,
+                           fb_r, fb_r / RD_META, fb_mx, fb_my);
+                    sampled_fb = 0; /* sample after load computed below */
+                    vtk_timeline_write_beam(OUT_DIR, step, 1, g_x0, g_y0, g_z0);
+                    if (n_vtk < VTK_STEPS_CAP &&
+                        (n_vtk == 0 || vtk_steps[n_vtk - 1] != step))
+                        vtk_steps[n_vtk++] = step;
+                    break;
+                }
+            }
+        }
+
+        if (any_sphere_nan()) {
+            fail_nan = 1;
+            fprintf(stderr, "[PhaseP] NaN at step %d\n", step);
+            break;
+        }
+
+        R_top = plate_contact_reaction_total(&top);
+        R_bot = plate_contact_reaction_total(&bottom);
+        load = plate_contact_load_avg(&top, &bottom);
+        load_dem = 0.5 * (fabs(top.reaction_dem) + fabs(bottom.reaction_dem));
+        load_fem = 0.5 * (fabs(top.reaction_fem) + fabs(bottom.reaction_fem));
+        pc_rms = pc_force_rms();
+        if (pc_rms > peak_pc_rms) peak_pc_rms = pc_rms;
+        if (top.contacts_dem + bottom.contacts_dem > cd_max)
+            cd_max = top.contacts_dem + bottom.contacts_dem;
+        if (first_contact_step < 0 &&
+            (top.contacts_dem + bottom.contacts_dem) > 0)
+            first_contact_step = step;
+
+        if (load > peak_load) {
+            peak_load = load;
+            R_top_at_peak = R_top;
+            R_bot_at_peak = R_bot;
+        }
+        if (load_dem > peak_dem) peak_dem = load_dem;
+        if (load_fem > peak_fem) peak_fem = load_fem;
+
+        pc_ok = (pc_attach_verify_never_broken() == 0);
+
+        proto_time += proto_dt;
+
+        if (step > 0 && vtk_timeline_want(step, STEPS, VTK_EVERY)) {
+            vtk_timeline_write_beam(OUT_DIR, step, 1, g_x0, g_y0, g_z0);
+            have_vtk = 1;
+            if (n_vtk < VTK_STEPS_CAP &&
+                (n_vtk == 0 || vtk_steps[n_vtk - 1] != step))
+                vtk_steps[n_vtk++] = step;
+        }
+
+        if (step % SAMPLE_EVERY == 0 || step == STEPS || step == stop_step) {
+            if (hist)
+                fprintf(hist, "%d,%.8e,%.8e,%.8e,%.8e,%.8e,%.8e,%.8e,"
+                              "%d,%d,%.8e,%d,%d,%d,%.8e\n",
+                        step, proto_time, fabs(top.cur_offset), load, load_dem,
+                        load_fem, R_top, R_bot, count_broken(), event_count,
+                        pc_rms, top.contacts_dem, bottom.contacts_dem, pc_ok,
+                        sigma_t_eq(load));
+        }
+
+        if (chain &&
+            (step % CHAIN_SAMPLE_EVERY == 0 || step == STEPS ||
+             step == stop_step ||
+             (first_id >= 0 && first_step == step && !sampled_fb))) {
+            sample_c2_chain(chain, step, load);
+            if (first_id >= 0 && first_step == step)
+                sampled_fb = 1;
+        }
+
+        if (step % PRINT_EVERY == 0)
+            printf("[PhaseP] step=%d load=%.3e broken=%d pc_rms=%.3e cd=%d\n",
+                   step, load, count_broken(), pc_rms, cd_max);
+
+        if (step >= stop_step && first_id >= 0)
+            break;
+    }
+
+    if (hist) fclose(hist);
+    if (chain) fclose(chain);
+    if (ev) fclose(ev);
+
+    broken_end = count_broken();
+    {
+        double denom = fabs(R_top_at_peak) + fabs(R_bot_at_peak);
+        if (denom > 1.0e-12)
+            imb_at_peak = fabs(fabs(R_top_at_peak) - fabs(R_bot_at_peak)) / denom;
+        else
+            imb_at_peak = 1.0;
+    }
+    if (n_break_geo > 0)
+        frac_corridor = (double)n_in_corridor / (double)n_break_geo;
+
+    pass_contact = (first_contact_step >= 0 && cd_max > 0);
+    pass_pc = (n_attach > 0 && peak_pc_rms > 1.0e-6);
+    pass_never = (pc_attach_verify_never_broken() == 0);
+    pass_pp = (bond_num > 0 && proto_pp_interaction_law == PP_LAW_BOND_LED);
+    pass_first = (first_id >= 0 && first_type == 0 && first_region == 0);
+    pass_crack = (dem_breaks > 0 && iface_breaks == 0);
+    pass_react = (peak_load > 1.0 && imb_at_peak < 0.45 &&
+                  fabs(R_top_at_peak) > 1.0 && fabs(R_bot_at_peak) > 1.0 &&
+                  !fail_nan);
+
+    m1 = (pass_first && pass_crack && pass_never && iface_breaks == 0) ? 1 : 0;
+    m2 = (m1 &&
+          (fb_r / RD_META) <= M2_R_OVER_RD_MAX &&
+          fabs(fb_mx) <= CRACK_X_CORRIDOR &&
+          frac_corridor >= 0.70) ? 1 : 0;
+    m3_status = 0;
+    (void)m2;
+    (void)m3;
+    (void)m3_status;
+    (void)have_vtk;
+    (void)pass_pp;
+    (void)pass_pc;
+    (void)pass_react;
+    (void)n_free;
+
+    vtk_timeline_write_beam(OUT_DIR, step, 1, g_x0, g_y0, g_z0);
+
+    fb = fopen(out_subpath("/report/first_break.csv"), "w");
+    if (fb) {
+        fprintf(fb, "metric,value\n");
+        fprintf(fb, "bond_id,%d\n", first_id);
+        fprintf(fb, "step,%d\n", first_step);
+        fprintf(fb, "bond_type,%d\n", first_type);
+        fprintf(fb, "region,%d\n", first_region);
+        fprintf(fb, "mx,%.8e\n", fb_mx);
+        fprintf(fb, "my,%.8e\n", fb_my);
+        fprintf(fb, "mz,%.8e\n", fb_mz);
+        fprintf(fb, "r,%.8e\n", fb_r);
+        fprintf(fb, "r_over_Rd,%.8e\n", fb_r / RD_META);
+        fprintf(fb, "abs_x,%.8e\n", fabs(fb_mx));
+        fprintf(fb, "sigma_t_eq_at_peak,%.8e\n", sigma_t_eq(peak_load));
+        fclose(fb);
+    }
+
+    gates = fopen(out_subpath("/report/gates.csv"), "w");
+    if (gates) {
+        int pass_chain = (g_n_cand_geom > 0 && bond_num > 0 &&
+                          g_n_contact_built > 0 &&
+                          g_n_cand_geom == bond_num &&
+                          proto_pp_contact_consume_table == 1 &&
+                          proto_pp_state_contact_policy == PP_STATE_CONTACT_NEVER &&
+                          proto_pp_interaction_law == PP_LAW_BOND_LED);
+        int pass_trial = (pass_chain && pass_geom && pass_first &&
+                          pass_crack && pass_never && pass_contact &&
+                          !fail_nan) ? 1 : 0;
+        fprintf(gates, "gate,result\n");
+        fprintf(gates, "T0_product_chain_CAPN_Builder_tables,%s\n",
+                pass_chain ? "PASS" : "FAIL");
+        fprintf(gates, "T1_Projection_no_Proxy,%s\n",
+                pass_geom ? "PASS" : "FAIL");
+        fprintf(gates, "T2_plate_DEM_contact,%s\n",
+                pass_contact ? "PASS" : "FAIL");
+        fprintf(gates, "T3_PC_NEVER,%s\n", pass_never ? "PASS" : "FAIL");
+        fprintf(gates, "T4_iface_breaks_eq_0,%s\n",
+                (iface_breaks == 0) ? "PASS" : "FAIL");
+        fprintf(gates, "T5_first_break_DEM,%s\n",
+                pass_first ? "PASS" : "FAIL");
+        fprintf(gates, "T6_DEM_interior_breaks,%s\n",
+                pass_crack ? "PASS" : "FAIL");
+        fprintf(gates, "M2_NOT_JUDGED,%s\n", "NOT_JUDGED");
+        fprintf(gates, "M3_NOT_JUDGED,%s\n", "NOT_JUDGED");
+        fprintf(gates, "PhaseP_case_overall,%s\n",
+                pass_trial ? "PASS" : "FAIL");
+        fclose(gates);
+        m1 = pass_trial;
+    }
+
+    metrics = fopen(out_subpath("/report/metrics.csv"), "w");
+    if (metrics) {
+        fprintf(metrics, "metric,value\n");
+        fprintf(metrics, "case,BR2_Projection_PhaseP_%s\n", g_case_label);
+        fprintf(metrics, "phase_p_label,%s\n", g_case_label);
+        fprintf(metrics, "y_center_enable,%d\n", g_y_center);
+        fprintf(metrics, "y_shift_applied,%.8e\n", g_y_shift);
+        fprintf(metrics, "n_cand_geom,%d\n", g_n_cand_geom);
+        fprintf(metrics, "n_contact,%d\n", g_n_contact_built);
+        fprintf(metrics, "consume_table,%d\n", 1);
+        fprintf(metrics, "state_policy,%d\n", PP_STATE_CONTACT_NEVER);
+        fprintf(metrics, "kn_bond,%.8e\n", kn_bond);
+        fprintf(metrics, "ks_bond,0\n");
+        fprintf(metrics, "Ft,%.8e\n", FT_BREAK);
+        fprintf(metrics, "n_sphere,%d\n", sphere_num);
+        fprintf(metrics, "n_proxy,%d\n", n_proxy);
+        fprintf(metrics, "n_attach,%d\n", n_attach);
+        fprintf(metrics, "force_channel_enable,%d\n", g_force_channel);
+        fprintf(metrics, "force_channel_k,%.8e\n", proto_pc_force_channel_k);
+        fprintf(metrics, "force_channel_proxy_gate,%d\n", pc_force_channel_proxy_gate());
+        fprintf(metrics, "bond_num,%d\n", bond_num);
+        fprintf(metrics, "broken_end,%d\n", broken_end);
+        fprintf(metrics, "dem_breaks,%d\n", dem_breaks);
+        fprintf(metrics, "iface_corridor_breaks,%d\n", iface_breaks);
+        fprintf(metrics, "first_break_id,%d\n", first_id);
+        fprintf(metrics, "first_break_step,%d\n", first_step);
+        fprintf(metrics, "first_break_region,%d\n", first_region);
+        fprintf(metrics, "first_break_r_over_Rd,%.8e\n", fb_r / RD_META);
+        fprintf(metrics, "peak_load,%.8e\n", peak_load);
+        fprintf(metrics, "PhaseP_overall,%s\n", m1 ? "PASS" : "FAIL");
+        fprintf(metrics, "M2,NOT_JUDGED\n");
+        fprintf(metrics, "M3,NOT_JUDGED\n");
+        fprintf(metrics, "stop_step,%d\n", step);
+        fclose(metrics);
+    }
+
+    rep = fopen(out_subpath("/report/PhaseP_Report.md"), "w");
+    if (rep) {
+        fprintf(rep, "# BR2 Projection Product Trial\n\n");
+        fprintf(rep, "**Status:** Product Trial = %s  \n",
+                m1 ? "PASS" : "FAIL");
+        fprintf(rep, "**Scope:** CAP-N�?chain on Projection path + DEM-interior "
+                "first break only.  \n");
+        fprintf(rep, "**Not claimed:** M2 center crack · M3 Hondros · RSA packing "
+                "solved · BR2 default switched.\n\n");
+        fprintf(rep, "| Gate | Result |\n|------|--------|\n");
+        fprintf(rep, "| Product chain tables | n_cand=%d n_bond=%d n_contact=%d |\n",
+                g_n_cand_geom, bond_num, g_n_contact_built);
+        fprintf(rep, "| first_break DEM | %s region=%d |\n",
+                pass_first ? "YES" : "NO", first_region);
+        fprintf(rep, "| iface_breaks | %d |\n", iface_breaks);
+        fprintf(rep, "| M2/M3 | NOT_JUDGED |\n");
+        fclose(rep);
+    }
+
+    {
+        FILE *t = fopen(out_subpath("/report/report.txt"), "w");
+        if (t) {
+            fprintf(t, "BR2_Projection_PhaseP_%s overall=%s y_center=%d\n",
+                    g_case_label, m1 ? "PASS" : "FAIL", g_y_center);
+            fprintf(t, "n_cand=%d n_bond=%d n_contact=%d\n",
+                    g_n_cand_geom, bond_num, g_n_contact_built);
+            fprintf(t, "iface=%d dem=%d first_region=%d r/Rd=%.4f\n",
+                    iface_breaks, dem_breaks, first_region, fb_r / RD_META);
+            fclose(t);
+        }
+    }
+
+    printf("[PhaseP] overall=%s | chain cand/bond/contact=%d/%d/%d | "
+           "iface=%d dem=%d r/Rd=%.3f (M2/M3 NOT_JUDGED)\n",
+           m1 ? "PASS" : "FAIL", g_n_cand_geom, bond_num, g_n_contact_built,
+           iface_breaks, dem_breaks, fb_r / RD_META);
+
+    proto_pp_contact_consume_table = 0;
+    proto_pp_state_contact_policy = PP_STATE_CONTACT_NEVER;
+    proto_pc_projection_enable = 0;
+    proto_pc_force_channel_enable = 0;
+    proto_pc_force_channel_k = 0.0;
+    free(g_is_attach); g_is_attach = NULL;
+    free(g_sx0); free(g_sy0); free(g_sz0);
+    g_sx0 = g_sy0 = g_sz0 = NULL;
+    free(g_face_n0); free(g_face_n1); free(g_face_n2);
+    free(g_x0); free(g_y0); free(g_z0);
+    g_x0 = g_y0 = g_z0 = NULL;
+    pc_attach_shutdown();
+    pp_contact_table_free();
+    free(tet_phys);
+    prototype_finalize();
+    return m1 ? 0 : 2;
+}
+

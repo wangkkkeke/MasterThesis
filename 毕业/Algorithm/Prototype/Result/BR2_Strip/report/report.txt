@@ -1,0 +1,2 @@
+BR2_Strip Stage56=PASS geom=PASS load=PASS
+n=112 proxy=36 free=76 PF=36 peak=1.229140e+05 cf=8

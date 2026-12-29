@@ -1,0 +1,4 @@
+Prototype Phase-2 G6-5 PASS
+Elastic -> Fracture: Fn=kn*(L-L0)>Ft => BROKEN.
+Event logged (break_step/break_force). BondState in VTK.
+Next: G6-6 Fragment Motion

@@ -1,0 +1,24 @@
+# Standard Brazilian stress triad (all future Brazilian drivers)
+
+## Cases
+| case | continuum center? | primary Center Probe | notes |
+|------|-------------------|----------------------|-------|
+| BR2_A1 pure FEM | YES | |x|,|y|<0.1 Rd mean tets | L2-A Hondros anchor |
+| G0 / P1 / P2 corridor | NO (DEM_VOID) | sample_near_center_fem mid band | never label as geometric center |
+| P2_L2B elastic | NO | same + break==0 gate | elastic character only |
+
+## Required outputs every run
+1. monitor/CenterStress.csv
+2. diameter probes or probe_mid (x=0 void ok; band flanks required for Corridor)
+3. vtk/stress_step_*.vtk (sigma_xx, sigma_yy)
+4. history / P-delta
+5. regime tag + broken count at sample step
+
+## Window (Corridor, freeze numbers)
+- Y_CUT = 0.5 * SPACING  (driver)
+- x: BAND_HALF < |x| < BAND_HALF + 2*SPACING
+- Do not use free |y|<0.15 R as sole paper number without declaration
+
+## Hondros compare policy
+- Point match: only A1
+- Corridor: characteristic signs + optional diameter shape; disclose object mismatch

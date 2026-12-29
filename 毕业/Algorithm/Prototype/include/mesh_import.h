@@ -27,4 +27,19 @@
 int mesh_import_gmsh(const char *path, const int *fem_physical_ids, int n_fem_ids,
                      int *out_tet_physical_id);
 
+/*
+ * Same as mesh_import_gmsh, plus collect unique nodes on Physical Surfaces /
+ * Curves (Gmsh elem types 1/2/3) for boundary application (ADR026).
+ * fixed_surf_id / tip_surf_id <= 0 → skip that set.
+ * Out arrays: node indices valid after import (post-compact).
+ * n_* written; pass max capacity in *n_* on entry OR use max_* args.
+ */
+int mesh_import_gmsh_with_bc(const char *path,
+                             const int *fem_volume_ids, int n_vol_ids,
+                             int *out_tet_physical_id,
+                             int fixed_surf_id,
+                             int *out_fixed, int max_fixed, int *n_fixed,
+                             int tip_surf_id,
+                             int *out_tip, int max_tip, int *n_tip);
+
 #endif /* MESH_IMPORT_H */

@@ -1,0 +1,4 @@
+Phase-4 B2+ PASS
+Uniaxial bar analytic profiles u/eps/sig.
+u max_err=4.15% eps rms=4.78% sig rms=4.78%
+Next: B3+

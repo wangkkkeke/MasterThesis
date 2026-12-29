@@ -1,0 +1,103 @@
+# B6 Labra-style quantitative pack (exploratory)
+
+Identity: exploratory, not MultiFracS / UCS calibrated.
+Method mirror: Labra 2017 — report Fn/Fr, compare to Rostami/CSM trend/structure;
+Xue/Zhang — SE + fragmentation volume; UCS calibration is NEXT (not done here).
+
+## 1. Contact geometry (strength-independent)
+- R_d: 0.01
+- T_tip_Wc: 0.004
+- p_pen: 0.003
+- phi_contact_rad: 0.7953988301841436
+- phi_contact_deg: 45.5729959991943
+- CSM_Fr_over_Fn_theory: 0.420084025208403
+- S_spacing_assumed: 0.015
+- C_CSM: 2.12
+- psi: 0.2
+- note: Fr/Fn~tan(phi/2) is strength-independent under CCS pressure model
+
+## 2. Case E1_PureDEM
+- source: d:\WK\毕业\Algorithm\Prototype\Result\B6E_E1_puredem_roll\curve\force_path.csv
+- F_peak (all): 7.8821e+02 N
+- Fn_peak / Fn_mean (all): 7.8815e+02 / 4.9148e+00 N
+- Fr_peak / Fr_mean (roll): 3.8878e+01 / 1.8945e-01 N
+- Fr/Fn mean (roll): 1.2184 ; CCS theory tan(φ/2)=0.4201 ; rel_err=190.037%
+- slip_max: 0.000e+00 (scheme A gate)
+- broken: 212 → 2686
+- L_roll: 2.0000e-02 m ; work≈Σ|Fr||dx|: 3.7890e-03 J
+
+## 2. Case E2_2p5D
+- source: d:\WK\毕业\Algorithm\Prototype\Result\B6E_E2_sym_roll\curve\force_path.csv
+- F_peak (all): 2.5359e+03 N
+- Fn_peak / Fn_mean (all): 2.3209e+03 / 2.1359e+02 N
+- Fr_peak / Fr_mean (roll): 2.5527e+02 / 6.6647e+01 N
+- Fr/Fn mean (roll): 0.5640 ; CCS theory tan(φ/2)=0.4201 ; rel_err=34.258%
+- slip_max: 0.000e+00 (scheme A gate)
+- broken: 0 → 861
+- L_roll: 1.0001e-02 m ; work≈Σ|Fr||dx|: 6.6325e-01 J
+
+## 2. Case E2_R3D
+- source: d:\WK\毕业\Algorithm\Prototype\Result\B6E_E2_R3D_sym_roll\curve\force_path.csv
+- F_peak (all): 1.7697e+03 N
+- Fn_peak / Fn_mean (all): 1.6317e+03 / 1.9269e+02 N
+- Fr_peak / Fr_mean (roll): 3.0379e+02 / 4.9673e+01 N
+- Fr/Fn mean (roll): 0.5042 ; CCS theory tan(φ/2)=0.4201 ; rel_err=20.012%
+- slip_max: 0.000e+00 (scheme A gate)
+- broken: 0 → 1465
+- L_roll: 1.0001e-02 m ; work≈Σ|Fr||dx|: 4.8418e-01 J
+
+## 2. Case E3_PureDEM_matched
+- source: d:\WK\毕业\Algorithm\Prototype\Result\B6E_E3_puredem_roll\curve\force_path.csv
+- F_peak (all): 2.0261e+03 N
+- Fn_peak / Fn_mean (all): 1.9366e+03 / 1.9856e+02 N
+- Fr_peak / Fr_mean (roll): 1.9359e+02 / 7.5597e+01 N
+- Fr/Fn mean (roll): 0.6388 ; CCS theory tan(φ/2)=0.4201 ; rel_err=52.056%
+- slip_max: 0.000e+00 (scheme A gate)
+- broken: 0 → 1258
+- L_roll: 1.0000e-02 m ; work≈Σ|Fr||dx|: 7.5597e-01 J
+
+## 3. CSM absolute force (assumed UCS scan)
+- R3D Fn_mean(all)=1.9269e+02 N, Fn_peak=1.6317e+03 N
+- Table: csm_rostami_table.csv (declared S=5p, ψ=0.2, C=2.12, σt=UCS/10)
+IMPORTANT: Labra/CSM absolute forces are for LCM/TBM-scale discs (R~0.2m). Our demo R_d=0.01m is ~20× smaller → raw UCS→Fn via CCS is NOT a fair absolute match. Use §1 Fr/Fn geometric check as the strength-independent CSM structural test; absolute Fn requires either LCM-scale geometry or UCS-calibrated micro-model + same scale.
+- Equivalent P0 from R3D Fn_mean (invert CCS): 7.8828e+06 Pa (7.88 MPa)
+CAVEAT: demo kn/Ft uncalibrated. Next: UCS/Brazilian calibrate micro-params, then revisit absolute forces.
+
+## 4. Fragmentation / SE (R3D + detachviz)
+- n_Detached(end)=79 (|u|>=0.5R & unanchored)
+- V_chip ≈ 6.4632e-07 m^3
+- SE ≈ work/V_chip = 7.4913e+05 J/m^3 (0.7491 MJ/m^3)
+- Xue quotes SE ~ O(10^2) MJ/m^3 for UCS~127MPa lab rocks; our demo scale/material differ — compare ORDER after UCS lock.
+
+## 5. PureDEM (E1) vs SYM-R3D (exploratory cross-check; mismatched)
+NOTE: domains differ (full PureDEM block vs pocket SYM); NOT formal ≤20% acceptance pair.
+- common steps: 220
+- dF_RMS / Fpeak_E1 = 51.406%
+- Fpeak R3D=1.7697e+03 ; E1=7.8821e+02 ; ratio=2.245
+
+## 6. E3 matched PureDEM vs SYM-R3D (exploratory_compare_ok)
+NOTE: matched geometry/material/timing; observational only — NOT Formal ≤20%.
+- source: d:\WK\毕业\Algorithm\Prototype\Result\B6E_E3_compare\log\compare_report.txt
+- n_common_steps: 221
+- F_peak_pure: 2.026114e+03 N
+- F_peak_sym: 1.769697e+03 N
+- F_peak_ratio_pure_over_sym: 1.144893e+00
+- Fr/Fn roll pure: 6.387648e-01
+- Fr/Fn roll sym: 5.041515e-01
+- broken_end pure/sym: 1258 / 1465
+- dF_RMS/Fpeak_sym: 9.058050e-02
+- verdict: exploratory_compare_ok
+
+## 7. What is already 'reasonable' vs what is next
+Already quantitative:
+- scheme A: slip≈0; V=ω·R_d
+- Fn, Fr, F time series exported
+- Fr/Fn vs CCS geometric tan(φ/2) check
+- broken evolution; Detached count; SE estimate
+- CSM Fn vs assumed UCS scan (indicative)
+- E3 matched PureDEM vs SYM-R3D observational compare (see §6)
+Next (Labra/Xue/Zhang complete path):
+1) MC material lock: ft* (T0 multiseed) + cBond*/phiBond* (UCS/shear)
+2) B4 Brazilian Formal (Symbiotic vs PureDEM ≤20%)
+3) Optional: scale toward LCM geometry for absolute force vs Rostami
+

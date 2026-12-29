@@ -1,0 +1,44 @@
+# MC Brazilian smoke — seed 20260820 (STRENGTH_LOCK)
+
+Date: 2026-09-01
+Contract: Result/CALIB_LOCK/BRAZILIAN_GATE.txt
+OUT: Result/BR2_BPM_L3XBC_PUREDEM_Rbase_fulldisk_m1_mcLocked_ft24c280p30_brk_s20260820u
+
+## Clarification (important)
+L3 gates PASS ≠ Brazilian physics PASS.
+This run is a **locked-material smoke** (process/injection check only).
+It does **NOT** validate disk-center tensile initiation.
+
+## Material injected (LOCKED) — OK
+- kn*=4.3e8  ks*=1.29e8  rk=0.30
+- ft*=2.4e7 Pa  c*=2.8e8 Pa  phi*=30 deg
+- Log confirms: CAL_MATERIAL c=2.800e+08 Pa phi=30.0
+
+## L3 process gates (what actually PASSed)
+- L3-C / L3-R / L3_all: PASS
+- Meaning: DEM contact both sides; overload not pure-polar-only; pipeline complete
+- These gates do NOT require |y|/Rd ≈ 0 at first break
+
+## Physics check (FAIL relative to classical Brazilian)
+- first_break: bond=1022 step=1689 type=2 (MC)
+- location: y/Rd = -0.652  (|y|/Rd≈0.65) — polar/mid, NOT center
+- classical Brazilian expect: near-center tensile first break
+- historical project consensus (state_audit): PureDEM fulldisk core first_break ≈ 0
+- => center_initiation: FAIL
+
+## BTS estimate (informational only — do NOT retune)
+- P_at_first_break ≈ 6.6608e3 N
+- BTS ≈ 2P/(pi*D*t) ≈ 8.48 MPa  (ref 8.8–9.3)
+- Note: BTS number is meaningless as LDB validation while crack locus is wrong
+
+## Corrected verdict
+verdict: brazilian_smoke_process_ok_physics_fail
+center_initiation: FAIL
+ldb_brazilian_validation: FAIL
+retune_from_BTS: NO (forbidden while locus wrong)
+blocker: first_break not near disk center (known PureDEM/fulldisk issue)
+
+## Next (ordered)
+1. Do NOT claim Formal Brazilian PASS
+2. Investigate crack-locus root cause (packing / contact / plate / bond topology)
+3. Only after |y|/Rd first_break within core gate: reopen LDB BTS comparison

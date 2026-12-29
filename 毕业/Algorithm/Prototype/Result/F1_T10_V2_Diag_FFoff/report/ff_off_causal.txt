@@ -1,0 +1,22 @@
+experiment=FF_off_keep_PF_Proxy_FEM
+params=sp=5.0000000000000001e-03 kn_scale=8.0000000000000004e-01 ks_kn=5.0000000000000003e-02 P=-1.0000000000000000e+00
+n_ff_deactivated=28
+n_pf_L=4 n_pf_R=4
+tip_ff_off=-4.9977949263488350e-02 tip_base_V2=-9.6150351948979997e-04
+resid=2.6113473844308038e-02 kese=6.9554076709347257e+01 qs=0
+max_abs_dL_L=2.8865798640254070e-15 max_abs_dL_R=3.5571864724637248e-10
+max_abs_dL_L_base=1.2899441436880001e-09 max_abs_dL_R_base=1.9620179773739999e-07
+max_abs_fn_L=6.9277916736609768e-07 max_abs_fn_R=8.5372475339129394e-02
+max_abs_fn_L_base=3.0958659448519998e-01 max_abs_fn_R_base=4.7088431456979997e+01
+max_abs_fs_L=1.0892516432120141e-08 max_abs_fs_R=1.2500450421663228e-01
+mean_abs_ux_proxy_L=1.1934897514720433e-15 mean_abs_ux_proxy_R=2.5691070567154806e-04
+mean_abs_ux_proxy_L_base=3.8170445965099999e-07 mean_abs_ux_proxy_R_base=8.3173025167139999e-07
+mean_abs_ux_free_nearL=1.1102230246251565e-16 mean_abs_ux_free_nearR=2.5691035025443565e-04
+sum_abs_du_x_L=4.9960036108132044e-15 sum_abs_du_x_R=1.4216684496304310e-09
+ratio_max_abs_dL_R_over_L=1.2323187439903841e+05
+ratio_max_abs_fn_R_over_L=1.2323187439903847e+05
+ratio_fn_R_over_base=1.8130244031833108e-03
+ratio_dL_R_over_base=1.8130244031834646e-03
+verdict=FF_necessary_for_R_47N_PF_and_stuck_free
+note=if R |fn| and |dL| collapse vs base when FF off, FF was necessary to pin FREE against FEM-driven PROXY
+vtk_formal_diag=UNTOUCHED (backup series_113_backup)

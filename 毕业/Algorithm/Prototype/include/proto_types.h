@@ -50,4 +50,28 @@
 #define BOND_POLICY_CONTACT  1
 #define BOND_POLICY_DISTANCE 0
 
+/*
+ * ADR027 Phase 3 — Particle–Particle Interaction Law (runtime, not topology).
+ * Default BOND_LED preserves pre-Phase-3 Bond-led DEM (no soft PP contact).
+ */
+#define PP_LAW_BOND_LED           0  /* default: bond springs only */
+#define PP_LAW_CONTACT_ONLY       1  /* soft overlap repulsion; no bond force */
+#define PP_LAW_CONTACT_PLUS_BOND  2  /* soft contact + bond springs */
+
+/*
+ * Bond mechanical law (runtime). Default SPRING_CENTER keeps legacy T4/V2/BR2.
+ * PARALLEL_MIN: minimal BPM-like (PARALLEL_MIN v0.1) — opt-in only.
+ * SPRING_MC: CS elastic force + Mohr–Coulomb bond fracture (opt-in only).
+ *   MC uses bond_ft as tensile STRESS ft [Pa], NOT CS force threshold [N].
+ */
+#define BOND_MECH_SPRING_CENTER  0
+#define BOND_MECH_PARALLEL_MIN   1
+#define BOND_MECH_SPRING_MC      2
+
+/* bond_break_mode (MC / diagnostics); CS path leaves 0 */
+#define BOND_BREAK_MODE_NONE 0
+#define BOND_BREAK_MODE_T    1
+#define BOND_BREAK_MODE_S    2
+#define BOND_BREAK_MODE_TS   3
+
 #endif /* PROTO_TYPES_H */

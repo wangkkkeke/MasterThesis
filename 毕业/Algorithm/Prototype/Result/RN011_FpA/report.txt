@@ -1,0 +1,19 @@
+RN-011 Phase F' A -- Per-force work + energy closure (D2)
+
+Residual = (W_wall+W_damp) - (dKE+dPE_bond+dU_contact)
+  (W_bond logged only; bond energy lives in dPE_bond)
+W_* = Sigma F_component · v · dt  (pre-integrate v)
+W_wall_kin = R_top * d(offset)  (logged, not in Residual)
+
+spheres=185 bonds=324
+Max |per-step Residual|=-1.339202e-02 at step 249462
+Max |cum Residual|=-1.252445e+00 at step 249538
+cum W_wall=2.764735e+00  cum W_bond(diag)=-2.394511e+00  cum W_damp=-2.984399e-01
+cum W_wall_kin=-2.359092e-03
+cum Residual=-2.276285e-02
+First Residual break step: NONE in [0, 280000]
+
+Gate for F' B:
+  CLOSED if |cum Residual| << |cum W_wall| (bookkeeping).
+  Note: CLOSED does not mean W_wall ~= W_wall_kin;
+  F·v vs motor work is a separate physical question.

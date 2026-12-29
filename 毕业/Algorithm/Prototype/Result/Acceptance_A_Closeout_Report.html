@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>显式有限元验收汇报</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: #f4f4f1;
+    color: #222;
+    line-height: 1.7;
+  }
+  .page { max-width: 860px; margin: 0 auto; padding: 24px 18px 48px; }
+  .card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+  }
+  h1 { margin: 0 0 8px; font-size: 1.6rem; color: #1f4e79; }
+  h2 {
+    margin: 0 0 12px;
+    font-size: 1.25rem;
+    color: #1f4e79;
+    border-bottom: 2px solid #dbe6f0;
+    padding-bottom: 6px;
+  }
+  h3 { margin: 18px 0 8px; font-size: 1.05rem; }
+  .big {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .big .box {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 14px;
+    background: #f8fafc;
+    text-align: center;
+  }
+  .big .box .n { font-size: 1.7rem; font-weight: 700; color: #1f4e79; }
+  .big .box .t { font-size: 0.9rem; color: #666; }
+  .ok { color: #1e7a46; font-weight: 700; }
+  .plain {
+    background: #f7f9fb;
+    border: 1px solid #e0e6ed;
+    padding: 12px 14px;
+    margin: 12px 0;
+    border-radius: 6px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 0.95rem;
+  }
+  th, td { border: 1px solid #ddd; padding: 8px 10px; text-align: left; }
+  th { background: #f0f4f8; }
+  figure { margin: 14px 0; text-align: center; }
+  figure img {
+    max-width: 100%;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+  }
+  figcaption {
+    text-align: left;
+    margin-top: 8px;
+    font-size: 0.92rem;
+    color: #555;
+  }
+  .muted { color: #666; font-size: 0.9rem; }
+  .summary {
+    background: #eef6ff;
+    border: 1px solid #c5d9ef;
+    padding: 14px 16px;
+    border-radius: 6px;
+    margin-top: 8px;
+  }
+  @media (max-width: 640px) { .big { grid-template-columns: 1fr; } }
+
+  /* ---- 汇报备注（默认隐藏） ---- */
+  .notes-toggle {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 100;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    border: 1px solid #d4a017;
+    background: #fff8e8;
+    color: #8a5a00;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .notes-toggle:hover { background: #fff0cc; }
+  body.show-notes .notes-toggle { background: #8a5a00; color: #fff; border-color: #8a5a00; }
+
+  .student-only { display: none; }
+  body.show-notes .student-only { display: block; }
+
+  .note-block {
+    background: #fff8e8;
+    border: 1px dashed #d4a017;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .note-block h4 {
+    margin: 0 0 8px;
+    color: #8a5a00;
+    font-size: 0.95rem;
+  }
+  .note-block ul, .note-block ol { margin: 6px 0; padding-left: 1.3rem; }
+  .note-block li { margin: 4px 0; font-size: 0.92rem; }
+  .note-label {
+    display: inline-block;
+    font-size: 0.75rem;
+    background: #d4a017;
+    color: #fff;
+    padding: 1px 6px;
+    border-radius: 3px;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<button type="button" class="notes-toggle" id="toggleNotes" title="仅汇报者使用">
+  显示我的汇报备注
+</button>
+
+<div class="page">
+
+  <!-- ==================== 给老师看 ==================== -->
+
+  <div class="card">
+    <h1>显式有限元验收汇报</h1>
+    <p>验证本程序<strong>纯有限元模块</strong>与 <strong>Abaqus Explicit</strong> 在悬臂梁算例上的一致性。</p>
+    <p class="muted">算例类型：纯 FEM（不含 DEM / 共生耦合）· 2026-09</p>
+
+    <div class="big">
+      <div class="box">
+        <div class="t">算例一 · 小挠度对标</div>
+        <div class="n ok">误差 1.29%</div>
+        <div class="t">验收阈值 ≤ 10%</div>
+      </div>
+      <div class="box">
+        <div class="t">算例二 · 大挠度对标</div>
+        <div class="n ok">误差 1.47%</div>
+        <div class="t">验收阈值 ≤ 10%，且挠度 &gt; 20 mm</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>验收标准</h2>
+    <div class="plain">
+      <p><strong>标准 1</strong>：与 Abaqus 相比，梁端峰值位移相对误差 ≤ 10%。</p>
+      <p><strong>标准 2</strong>：大挠度算例中，梁端位移应大于梁厚的 2 倍（本梁厚 10 mm，即 &gt; 20 mm）。</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>算例一：小挠度悬臂梁</h2>
+    <p>网格：一阶四面体 C3D4，12×2×2，与 Abaqus 同拓扑。端部荷载 F<sub>z</sub> = −80 N。</p>
+
+    <table>
+      <tr><th>对比项</th><th>本程序</th><th>Abaqus</th></tr>
+      <tr><td>梁端竖向位移</td><td>6.75 mm</td><td>6.83 mm</td></tr>
+      <tr><td>相对误差</td><td colspan="2" class="ok">1.29%（通过）</td></tr>
+    </table>
+
+    <figure>
+      <img src="F2/figure/fig4_2_mesh.png" alt="网格与变形" />
+      <figcaption>图 1  悬臂梁网格与变形示意（变形为显示放大）。</figcaption>
+    </figure>
+    <figure>
+      <img src="F2/figure/fig4_3_load_disp.png" alt="荷载位移" />
+      <figcaption>图 2  荷载–位移对比。放大区显示本程序与 Abaqus 峰值一致。</figcaption>
+    </figure>
+    <figure>
+      <img src="F2/figure/fig4_4_uz_time.png" alt="时程" />
+      <figcaption>图 3  梁端位移时程。加载后两者均收敛至同一量级。</figcaption>
+    </figure>
+    <figure>
+      <img src="F2/figure/fig4_4_rel_err.png" alt="误差" />
+      <figcaption>图 4  相对 Abaqus 的误差，低于 ±10% 验收线。</figcaption>
+    </figure>
+
+    <div class="summary">
+      <strong>结论：</strong>小挠度条件下，本程序与 Abaqus Explicit 吻合良好。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>算例二：大挠度悬臂梁</h2>
+    <p>网格：二次四面体 T10 / C3D10M，20×2×2。同一荷载 F<sub>z</sub> = −80 N。</p>
+
+    <table>
+      <tr><th>对比项</th><th>本程序</th><th>Abaqus</th></tr>
+      <tr><td>梁端竖向位移</td><td>433 mm</td><td>427 mm</td></tr>
+      <tr><td>相对误差</td><td colspan="2" class="ok">1.47%（通过）</td></tr>
+      <tr><td>大挠度要求（&gt; 20 mm）</td><td colspan="2" class="ok">满足（约 430 mm）</td></tr>
+    </table>
+
+    <figure>
+      <img src="F2_LargeDef/figure/fig_ld_uz_time.png" alt="大挠度时程" />
+      <figcaption>图 5  大挠度位移时程。虚线为 20 mm 门槛，两者均远超该值且趋势一致。</figcaption>
+    </figure>
+    <figure>
+      <img src="F2_LargeDef/figure/fig_ld_peak_bar.png" alt="峰值" />
+      <figcaption>图 6  峰值位移对比。</figcaption>
+    </figure>
+    <figure>
+      <img src="F2_LargeDef/figure/fig_ld_rel_err.png" alt="误差" />
+      <figcaption>图 7  相对误差 1.47%，低于验收阈值。</figcaption>
+    </figure>
+
+    <div class="summary">
+      <strong>结论：</strong>大挠度条件下，本程序既满足位移门槛，又与 Abaqus 高度一致。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>总体结论</h2>
+    <p>两项显式有限元验收均已通过：与 Abaqus 峰值误差约 <strong>1%</strong>（阈值 10%）；大挠度算例位移约 <strong>430 mm</strong>，满足大于 20 mm 的要求。</p>
+    <p class="muted">详细数据见 Result/F2/ 与 Result/F2_LargeDef/。</p>
+  </div>
+
+  <!-- ==================== 仅汇报者可见 ==================== -->
+
+  <div class="student-only">
+    <div class="card" style="border-color:#d4a017;">
+      <span class="note-label">汇报备注 · 勿给老师直接看</span>
+      <h2 style="border-color:#e8c96a;">口头汇报提纲</h2>
+
+      <div class="note-block">
+        <h4>开场（约 30 秒）</h4>
+        <p>老师，显式有限元这块我做了两个悬臂梁算例，都是纯 FEM，和 Abaqus Explicit 对标。验收要求两点：一是误差不超过 10%，二是大挠度时位移要超过梁厚两倍（20 mm）。两项都过了，误差大约只有 1%。</p>
+      </div>
+
+      <div class="note-block">
+        <h4>算例一 · 讲图顺序</h4>
+        <ol>
+          <li><strong>图 1</strong>：我们和 Abaqus 同一套网格；右图变形是放大示意。</li>
+          <li><strong>图 2</strong>：指着右上角小窗——蓝（我们）和红（Abaqus）几乎叠在一起，约 −7 mm。</li>
+          <li><strong>图 3</strong>：时程后期两条线都稳定在 −7 mm 附近。</li>
+          <li><strong>图 4</strong>：误差柱远低于 ±10% 红线。</li>
+        </ol>
+        <p><strong>若问为何不用细网格：</strong>这是 WBS 规定的对照网格，要和 Abaqus 同拓扑；偏硬是 C3D4 单元特性，大挠度另开 T10 算例解决。</p>
+      </div>
+
+      <div class="note-block">
+        <h4>算例二 · 讲图顺序</h4>
+        <ol>
+          <li><strong>图 5</strong>：绿虚线是 20 mm 门槛；蓝线和红点都到 −430 mm 左右。</li>
+          <li><strong>图 6</strong>：前两柱几乎同高，第三柱（门槛）矮很多。</li>
+          <li><strong>图 7</strong>：误差 1.47%，过线。</li>
+        </ol>
+        <p><strong>若问曲线长度不一致：</strong>我们约 0.1 s 静力收敛后自动停；Abaqus 跑满 0.5 s 且只有 21 帧。比的是峰值，0.15 s 后都已平，不影响验收。</p>
+      </div>
+
+      <div class="note-block">
+        <h4>收尾（约 20 秒）</h4>
+        <p>显式有限元核可以收口写进论文第 4 章。后面主要缺口是共生耦合的巴西劈裂三模型，不是 FEM 本身。</p>
+      </div>
+
+      <div class="note-block">
+        <h4>工作量清单（老师若问做了什么）</h4>
+        <ul>
+          <li>小变形：对齐网格与 Abaqus，重跑到 0.5 s，修正作图（假插值等问题），写对比报告</li>
+          <li>大变形：T10 网格扫描 → 锁定 20×2×2 → Abaqus C3D10M 对标 → 出图与 roadmap 更新</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('toggleNotes');
+  var key = 'acceptance_a_show_notes';
+  function apply(on) {
+    document.body.classList.toggle('show-notes', on);
+    btn.textContent = on ? '隐藏我的汇报备注' : '显示我的汇报备注';
+  }
+  apply(localStorage.getItem(key) === '1');
+  btn.addEventListener('click', function () {
+    var on = !document.body.classList.contains('show-notes');
+    apply(on);
+    localStorage.setItem(key, on ? '1' : '0');
+  });
+})();
+</script>
+</body>
+</html>

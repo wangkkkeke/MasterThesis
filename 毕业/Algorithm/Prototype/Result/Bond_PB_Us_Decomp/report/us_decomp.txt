@@ -1,0 +1,19 @@
+PARALLEL_MIN us kinematics decomposition
+sp=0.005 2x2; pure-bend probe; dt=0 driver-set us
+us_trans = tang(uA-uB); us_rot = tang(thetaA x rA - thetaB x rB)
+both = us_trans + us_rot
+EI_c=5.0000000000000007e+01
+
+Full (Fn+Fs+Mb+Mt):
+  both       EI_dem/EI=3.914719e+02
+  trans-only EI_dem/EI=9.866564e+01
+  rot-only   EI_dem/EI=2.935426e+02
+Fs-only:
+  both       EI_dem/EI=3.907356e+02
+  trans-only EI_dem/EI=9.792933e+01
+  rot-only   EI_dem/EI=2.928063e+02
+
+Verdict:
+  ~100x from combination of trans and rot us
+Per-bond dump: report/bond_us_parts.csv
+Formal PARALLEL_MIN v0.1 not changed.

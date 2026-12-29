@@ -1,0 +1,1425 @@
+FILE: s00603-016-1133-7.pdf
+PAGES: 18
+
+ORIGINAL PAPER
+Discrete/Finite Element Modelling of Rock Cutting with a TBM
+Disc Cutter
+Carlos Labra1 • Jerzy Rojek2 • Eugenio On˜ate3
+Received: 24 May 2016 / Accepted: 13 November 2016 / Published online: 22 November 2016
+ The Author(s) 2016. This article is published with open access at Springerlink.com
+Abstract This paper presents advanced computer simula-
+tion of rock cutting process typical for excavation works in
+civil engineering. Theoretical formulation of the hybrid
+discrete/ﬁnite element model has been presented. The
+discrete and ﬁnite element methods have been used in
+different subdomains of a rock sample according to
+expected material behaviour, the part which is fractured
+and damaged during cutting is discretized with the discrete
+elements while the other part is treated as a continuous
+body and it is modelled using the ﬁnite element method. In
+this way, an optimum model is created, enabling a proper
+representation of the physical phenomena during cutting
+and efﬁcient numerical computation. The model has been
+applied to simulation of the laboratory test of rock cutting
+with a single TBM (tunnel boring machine) disc cutter. The
+micromechanical parameters have been determined using
+the
+dimensionless
+relationships
+between
+micro-
+and
+macroscopic parameters. A number of numerical simula-
+tions of the LCM test in the unrelieved and relieved cutting
+modes have been performed. Numerical results have been
+compared with available data from in-situ measurements in
+a real TBM as well as with the theoretical predictions
+showing quite a good agreement. The numerical model has
+provided a new insight into the cutting mechanism
+enabling us to investigate the stress and pressure distribu-
+tion at the tool–rock interaction. Sensitivity analysis of
+rock cutting performed for different parameters including
+disc geometry, cutting velocity, disc penetration and
+spacing has shown that the presented numerical model is a
+suitable tool for the design and optimization of rock cutting
+process.
+Keywords Rock cutting  Disc cutters  TBM  Numerical
+model  Discrete/ﬁnite element method  Simulation
+1 Introduction
+Variety of rock cutting technologies is used in civil or
+mining engineering. Rock cutting consists in fracturing and
+disintegration of a rock using different methods and dif-
+ferent machines. Tunnel boring machines (TBMs), shown
+in Fig. 1a, are used to perform rock cutting in excavation of
+tunnels. In excavation with a TBM, a rock is cut by means
+of cutter discs (Fig. 1b) installed on a rotating cutter head,
+which is pressed against the tunnel face.
+TBMs are widely used in various tunnelling projects in
+civil engineering (road and railway tunnels), mining
+industry (tunnels for access to underground excavations,
+conveyance of ore and waste, drainage, exploration, water
+supply and diversion) and other geotechnical engineering
+applications. The use of TBMs is continuously growing
+mainly due to their efﬁciency. Nevertheless, there is still a
+need of improvement of TBM performance depending
+mainly on rock properties, operational parameters (ma-
+chine trust, penetration and rate of advance) and design of
+the cutter head design, including design of the disc cutters
+(Roby et al. 2008) and design of their layout (Huo et al.
+2010).
+& Jerzy Rojek
+jrojek@ippt.pan.pl
+Carlos Labra
+carlos.labra@particle-analytics.com
+1
+Particle Analytics Ltd, Edinburgh, UK
+2
+Institute of Fundamental Technological Research, Polish
+Academy of Sciences, Warsaw, Poland
+3
+Centre Internacional de Me`todes Nume`rics en Enginyeria
+(CIMNE), Barcelona, Spain
+123
+Rock Mech Rock Eng (2017) 50:621–638
+DOI 10.1007/s00603-016-1133-7
+
+Historically, design of rock cutting tools for the exca-
+vation machinery has been based on a combination of the
+experience of engineers and real size laboratory tests,
+resulting many times in an inefﬁcient process, and
+involving high costs for the excavation companies. Dif-
+ferent empirical models have been developed for the esti-
+mation of the principal parameters involved (Nilsen and
+Ozdemir 1993; Rostami and Ozdemir 1996). These models
+are useful in certain cases; nevertheless, their use is
+restricted by the availability of historical data and range of
+rock material properties (Ramezanzadeh et al. 2004).
+Application of numerical analysis improves the design
+methodology and allows to obtain more efﬁciently optimized
+designs of rock cutting tools and machines. Numerical
+methods can be used to optimize the TBM cutter layout (Sun
+et al. 2015) or simulate interaction between TBM compo-
+nents and rock mass (Zhao et al. 2014). The present work is
+focused on simulation of rock cutting with a single TBM disc
+cutter. Such an analysis can help the designer to understand
+better rock cutting mechanisms, to detect the reasons of the
+cutting tool wear and failure, and ﬁnally to improve the cutter
+design and determine optimum operational parameters. The
+aim of the analysis is to substitute or at least reduce number
+of laboratory tests used in the design process of rock cutting
+tools (Nilsen and Ozdemir 1993; Rostami and Ozdemir
+1993), and ﬁnally speed-up the design process and reduce its
+costs.
+Simulation of excavation processes, in general, and of
+rock cutting process, in particular, is not an easy task.
+Continuum-based simulation techniques, such as the ﬁnite
+element method (FEM), encounter serious difﬁculties in
+modelling of fracture and fragmentation of a rock material
+occurring in an excavation process (Jonak and Podgo´rski
+2001; Yu and Khair 2007; Shenghua 2004; Loui and
+Karanam 2012). The discrete element method (DEM)
+employing a discrete material model offers a more realistic
+way to simulate discontinuous phenomena. The DEM has
+been successfully applied to simulation of different rock
+cutting processes by Stavropoulou (2006), Rojek et al.
+(2011), Su and Akcin (2011), Huang et al. (2013), Labra
+et al. (2008), Wyk et al. (2014).
+The known disadvantage of the DEM is that it usually
+requires the use of a large number of elements, which leads
+to long computation times. This paper put forwards the
+idea allowing to reduce the computation cost of the DEM
+simulation of rock cutting by coupling the DEM with the
+FEM and using them in different subdomains of the cut
+material according to expected material behaviour. In rock
+cutting problems, a sufﬁciently large specimen must be
+taken in order to avoid artiﬁcial boundary effects. In such
+specimens, a large part of the rock material is not damaged
+and can be treated as a continuous material. A continuous
+material deformation is usually modelled efﬁciently using
+the FEM. Therefore, an optimum model of rock cutting can
+be obtained combining the DEM with the FEM in such a
+way that discrete elements are used only in a portion of the
+analysed domain where material fracture occurs, while
+outside the DEM subdomain ﬁnite elements are used
+(On˜ate and Rojek 2004; Labra et al. 2008). The numerical
+method proposed in this paper is based on the formulation
+presented by Rojek and On˜ate (2007). Preliminary results
+for a 2D rock cutting problems obtained with the DEM/
+FEM coupled method have been presented by Labra et al.
+(2008). In the present paper, this algorithm is applied to 3D
+simulation of the rock cutting problem. This work is
+original with respect to other research. As far as we know,
+DEM/FEM coupling has not been used for rock cutting
+simulations by other authors. Other studies of rock cutting,
+cf. Stavropoulou (2006), Rojek et al. (2011), Su and Akcin
+(2011), Huang et al. (2013), Wyk et al. (2014), have
+employed pure DEM models.
+Numerical simulations presented here have been per-
+formed for the linear cutting machine (LCM) test. The
+LCM test is one of the most representative testing
+Fig. 1 Tunnel boring machine: a general view of a TBM cutterhead,
+b TBM disc cutters
+622
+C. Labra et al.
+123
+
+procedures for prediction of TBM disc cutters (Nilsen and
+Ozdemir 1993; Rostami and Ozdemir 1993), and it is used
+extensively in the design of rock cutting tools. Both
+unrelieved and relieved cutting modes have been studied.
+The simulation results have been compared with available
+experimental data and the predictions of the empirical
+model developed by Rostami (1997). The use of numerical
+models and simulation has allowed us to study some
+aspects of rock cutting such as the stress ﬁeld in rock and
+disc or pressure in the contact zone which are difﬁcult to
+study using experimental techniques. Direct measurements
+of the load distribution in the contact between disc cutter
+and rock performed by Rostami (2013) have proved that
+the problem of the load and stress concentration in the
+contact zone is far from being fully understood and
+requires further studies. The numerical model presented in
+this work can be a useful tool to verify theoretical models
+for rock cutting with disc cutters. Rock fragmentation
+induced by TBM disc cutters has also been studied by other
+authors using DEM models (Gong et al. 2006; Moon et al.
+2006), but in those works the authors employed 2D models
+so the simulations consisted in analysis of indentation
+under plane stress conditions. The present work is the ﬁrst
+one employing a full 3D model reproducing real cutting
+conditions for a TBM disc cutter.
+2 Linear Cutting Test
+Performance of a TBM depends on the rock breakage
+mechanism induced by disc cutters (Yagiz et al. 2010).
+Rock failure mechanism during cutting with a disc cutter is
+illustrated in Fig. 2. A crushed zone develops beneath the
+cutter as it is forced into the rock. As stresses continue to
+build up in the crushed zone, radial cracks begin to form
+and propagate into the rock. When one or more of these
+cracks meet those developed from adjacent cut, chips are
+released (Balci and Bilgin 2007). The most important
+factors inﬂuencing cutting efﬁciency are the disc geometry
+(diameter and tip width), spacing between disc cutters, and
+penetration.
+Tool–rock interaction is characterized by the reaction
+(cutting) forces. The resultant cutting forces over a single
+disc cutter are decomposed into three components: the
+normal force, rolling force and side force, as depicted in
+Fig. 3. Cutting forces have great inﬂuence on the efﬁciency
+of the cutting process. They are used to estimate global
+forces (thrust force and torque) over the TBM (Ramezan-
+zadeh et al. 2004; Farrokh et al. 2012). Cutting forces can
+be estimated experimentally or theoretically.
+The linear cutting machine (LCM) test (Fig. 4) is one
+of the most common experimental procedures to predict
+performance of a single cutting tool (EMI 2016; Nilsen
+and Ozdemir 1993; Rostami and Ozdemir 1993). It is a
+full-scale test which was originally developed by the
+Colorado School of Mines (CSM). The LCM test pro-
+vides a direct measure of cutting forces and rock cutta-
+bility under pre-deﬁned process parameters such as the
+cutter spacing, cutter penetration, cutter thrust and cut-
+ting speed.
+The LCM test is a suitable test to validate a numerical
+model of rock cutting. With the simulations of the LCM
+test for a single disc cutter, it is possible to perform an
+analysis of the effect of different parameters such as
+velocity, penetration rate or tool geometry, on the resultant
+forces, as well as their inﬂuence on the rock fracture.
+Fig. 2 Rock failure mechanism during cutting with a disc cutter (Cho
+et al. 2010)
+Fig. 3 Forces acting on a disc cutter
+Discrete/Finite Element Modelling of Rock Cutting with a TBM Disc Cutter
+623
+123
+
+3 Theoretical Predictions of Rock Cutting
+Performance
+3.1 Cutting Forces Prediction Models
+Cutting forces estimation is based on the correlation of
+different parameters, such as the disc cutter geometry,
+spacing, penetration rate, disc rolling velocity and rock
+material properties. Early prediction models for single
+V-shape disc cutters were proposed by Roxborough and
+Phillips (1975), Sanio (1985) and Sato and Itakura (1991).
+Colorado School of Mines developed a model for the CCS-
+shape cutters (Rostami and Ozdemir 1993; Rostami 1997).
+This model will be used here for the comparison with the
+simulation results for the LCM test.
+The ﬁrst version of the Colorado School of Mines model
+was developed by Ozdemir (1977), and later was updated
+by
+Rostami and Ozdemir (1993), Rostami (1997). The
+CSM model estimates the cutting forces considering a
+given penetration, rock mass properties, cutter geometry
+and cutting conditions. The model is based on a large
+database of full-scale LCM tests and does not consider rock
+mass conditions such as fractures or joints.
+The model proposes a pressure distribution P in the
+crushed zone as
+PðhÞ ¼ Po
+h
+/
+ w
+ð1Þ
+where w is a constant for the pressure distribution function
+(typically varying between 0.2 for V-shape and very sharp
+cutters and -0.2 for wider tip cutters), /—the angle of
+contact between the rock and the cutter, deﬁned as
+/ ¼ cos1 R  p
+R
+
+
+ð2Þ
+and Po is the base pressure in the crushed zone, established
+from regression analysis of several tests, and estimated
+from rock strength and cutting geometry:
+Po ¼ C
+ﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃﬃ
+r2
+c rt s
+/
+ﬃﬃﬃﬃﬃﬃﬃ
+R T
+p
+3
+s
+ð3Þ
+where C is a dimensionless constant (usually C ¼ 2:12),
+and s the spacing between cutters.
+The total resulting cutting force FT can be obtained by
+integrating the pressure over the contact area (Fig. 5), as
+FT ¼
+Z /
+0
+T R PðhÞ dh ¼ T R Po /
+1 þ w
+ð4Þ
+where T is the cutter tip width and R the cutter radius.
+To recover the normal and rolling forces, the cutting
+coefﬁcient CC (also called rolling coefﬁcient) is used,
+which is the ratio of both forces deﬁned by the angle b as
+CC ¼ Fr
+Fn
+¼ tan b
+ð5Þ
+Assuming a uniform distribution of the pressure in the
+contact area, the model proposes a geometrical deﬁnition
+of b as the middle point of the contact area, i.e.
+b ¼ /
+2
+ð6Þ
+Fig. 4 Linear cutting machine (Colorado School of Mines)
+P(θ)
+FT
+β
+θ
+φ
+p
+R
+Fig. 5 Scheme of forces acting on a disc cutter and incidence angles
+624
+C. Labra et al.
+123
+
+so ﬁnally, the normal and rolling forces are estimated
+projecting the total force in each direction as
+Fn ¼ FT cos b ¼ T R / Po
+1 þ w
+cos /
+2
+ð7Þ
+Fr ¼ FT sin b ¼ T R / Po
+1 þ w
+sin /
+2
+ð8Þ
+This model has been used for the estimation of the TBM
+cutterhead performance in many tunnelling projects with a
+high degree of success (Rostami and Ozdemir 1996; Ros-
+tami 2008; Exadaktylos et al. 2008).
+3.2 Speciﬁc Energy
+Rock cutting efﬁciency is commonly assessed using the
+speciﬁc energy as its criterion. The speciﬁc energy SE is
+deﬁned as the amount of energy required to excavate a
+unit volume of rock. SE for a single disc cutter is deﬁned
+as
+SE ¼ Fr L
+V
+ð9Þ
+where Fr is the rolling force, L the cutting distance, and V
+the cutting volume. Assuming optimum cutting perfor-
+mance, the cutting volume V can be expressed in terms of
+the penetration depth p and spacing between disc cutters s
+as V ¼ p L s, which allows us to rewrite Eq. (9) as follows
+SE ¼ Fr L
+p L s ¼ Fr
+p s
+ð10Þ
+The ratio of the spacing and penetration (s / p) is a suit-
+able variable to investigate cutting efﬁciency with TBMs
+(Sato and Itakura 1991; Rostami 1997, 2008).
+The speciﬁc energy can be used to predict TBM
+performance. The procedure is described by (Bilgin
+et al. 1999, 2014). Given the speciﬁc energy SE (in
+kWh/m3), the net production rate NPR (in m3/h) of the
+excavating machine can be calculated from the follow-
+ing equation:
+NPR ¼ kP
+SE
+ð11Þ
+where k is the energy transfer ratio from the cutting head to
+the tunnel face, it is usually taken as equal to 0.8 for TBM,
+cf. Bilgin et al. (2014), and P (in kW) is the power used to
+excavate rock expressed in terms of the TBM torque T (in
+kNm) and the rotational velocity of the cutterhead N (in
+revolutions/sec) as follows:
+P ¼ 2pNT
+ð12Þ
+4 Formulation of the Model
+4.1 Basic Assumptions
+A numerical model allowing us to simulate the LCM test
+has been developed. A system consisting of a tool and rock
+sample is considered in the model. The tool is considered
+as a rigid body. The rock is modelled using a hybrid dis-
+crete-ﬁnite element method approach in which a part of the
+rock near the tool is modelled using the discrete element
+method (DEM) and the other part is considered using the
+ﬁnite element method (FEM). The DEM and FEM sub-
+domains are coupled using special kinematic constraints.
+The tool–rock interaction is modelled assuming the Cou-
+lomb friction model. Rock fracture during cutting is
+assumed to be localized in the DEM subdomain, and the
+FEM subdomain is assumed to be continuous and linearly
+elastic.
+4.2 Discrete Element Method Formulation
+The discrete element model assumes that material can be
+represented by an assembly of distinct particles or bodies
+interacting among themselves. Generally, discrete elements
+can have arbitrary shape. In this work, the formulation
+employing spherical rigid particles is used. Basic formu-
+lation of the particle-based discrete element method was
+ﬁrst proposed by Cundall and Strack (1979). A similar
+formulation of the DEM has been implemented in the
+explicit dynamic ﬁnite element method programme by
+Rojek and On˜ate (2004), On˜ate and Rojek (2004), starting
+the
+development
+of
+the
+DEM/FEM
+code
+DEMpack
+(CIMNE 2010).
+The translational and rotational motion of the rigid
+spherical elements (particles) is governed by the standard
+equations of rigid body dynamics. For the i-th element, we
+have
+mi €ui ¼ Fi
+ð13Þ
+Ji _xi ¼ Ti
+ð14Þ
+where €ui is the position vector of the element centroid in a
+ﬁxed (inertial) coordinate frame, xi is the angular velocity,
+mi is the element mass, Ji is the element moment of inertia,
+Fi is the vector of resultant forces, and Ti is the vector of
+resultant moments about the element central axes. Equa-
+tions of motion (13)–(14) are integrated in time using the
+central difference scheme.
+Vectors Fi and Ti are sums of all forces and moments
+applied to the i-th element due to external load, Fext and
+Text, contact interactions with neighbouring spheres and
+other obstacles Fcont and Tcont, as well as forces and
+Discrete/Finite Element Modelling of Rock Cutting with a TBM Disc Cutter
+625
+123
+
+moments resulting from external damping in the system,
+Fdamp and Tdamp, respectively, which can be written as
+Fi ¼ Fext
+i
+þ
+X
+nc
+i
+j¼1
+Fcont
+ij
+þ Fdamp
+i
+ð15Þ
+Ti ¼ Text
+i
+þ
+X
+nc
+i
+j¼1
+rc
+ij  Fcont
+ij
+þ Tdamp
+i
+ð16Þ
+where rc
+ij is the vector connecting the centre of mass of the
+i-th element with the contact point with the j-th element.
+Similarly as in Inc ICG (2006), the damping terms Fdamp
+i
+and Tdamp
+i
+in Eqs. (15) and (16) in the present work are of
+non-viscous type and are given by:
+Fdamp
+i
+¼ atkFext
+i
+þ
+X
+nc
+i
+j¼1
+Fcont
+ij
+k
+_ui
+k _uik
+ð17Þ
+Tdamp
+i
+¼ arkText
+i
+þ
+X
+nc
+i
+j¼1
+rc
+ij  Fcont
+ij
+k xi
+kxik
+ð18Þ
+where at and ar, are respective damping factors for trans-
+lational and rotational motion. The damping provides a
+mechanism to dissipate contact oscillations and represent
+properly dissipation of the real material. Effect of damping
+has been investigated by Rojek et al. (2013).
+4.3 Constitutive Contact Models
+The overall behaviour of the system is determined by the
+contact laws assumed for the particle interaction. Models of
+contact in the discrete element method can include force
+and moment interaction between particles. In the present
+work, however, contact moments are not considered.
+Formulation of the constitutive model employs the
+decomposition of the contact force between two elements
+Fcont (In the next part of this section, indices denoting the
+elements will be omitted) into normal and tangential
+components, Fn and Ft, respectively:
+Fcont ¼ Fn þ Ft ¼ Fnn þ Ft
+ð19Þ
+where n is the unit vector along the line connecting the
+centroids of two contacting particles. Modelling of rock or
+other cohesive materials requires contact models with
+cohesion allowing tensile interaction force between parti-
+cles (Potyondy and Cundall 2004; Choi 1992). In the pre-
+sent formulation, rock materials are modelled using the
+elastic-perfectly brittle model of contact interaction, in
+which initial bonding between neighbouring particles is
+assumed. These bonds can be broken under excessive load
+which allows us to simulate initiation and propagation of
+material fracture.
+Contact laws for the normal and
+tangential direction in the elastic-perfectly brittle model
+have been investigated by Labra (2012).
+When two particles are bonded, the contact forces in
+both normal and tangential directions are calculated from
+the linear constitutive relationships:
+Fn ¼ Kn un
+ð20Þ
+kFtk ¼ Kt kutk
+ð21Þ
+where Kn is the interface stiffness in the normal direction,
+ks is the interface stiffness in the tangential direction, un is
+the overlap (un  0) or gap (un [ 0) at the contact point, ut
+is the relative displacement at the contact point in tan-
+gential direction. Consistently with the sign convention for
+un and Eq. (20), the normal force Fn is negative in com-
+pression and positive in tension. The particle gap/penetra-
+tion un is given in terms of the distance between the
+particle centroids l (also called branch length) and their
+radii ri and rj
+un ¼ l  ðri þ rjÞ
+ð22Þ
+and the relative tangential displacement ut is updated
+incrementally
+ut ¼ uold
+t
+þ Dut
+ð23Þ
+where uold
+t
+is the vector of the relative tangential dis-
+placement from the previous time step rotated to the pre-
+sent contact plane and Dut is the incremental relative
+tangential displacement
+Dut ¼ vtDt
+ð24Þ
+with vt being the relative tangential velocity at the contact
+point.
+Cohesive bonds are broken instantaneously when the
+interface strength is exceeded in the normal or tangential
+direction
+Fn  Rn
+ð25Þ
+kFtk  Rt
+ð26Þ
+where Rn in the interface strength in the normal direction,
+and Rt the interface strength in the tangential direction.
+After decohesion, the contact is treated assuming a stan-
+dard contact model with Coulomb friction. The normal
+contact force can be compressive only (Fn  0), and the
+tangential contact force is limited by ljFnj
+kFtk  ljFnj
+ð27Þ
+where l is the Coulomb friction coefﬁcient.
+Two
+approaches
+to
+evaluation
+of
+contact
+model
+parameters, Kt, Kn, Rt and Rn, can be distinguished. In the
+ﬁrst approach, the stiffness and strength parameters of the
+contact model are assumed to depend on the size of
+626
+C. Labra et al.
+123
+
+contacting particles and are evaluated locally as certain
+functions of contacting pair radii (Potyondy and Cundall
+2004). In the second approach, uniform microscopic
+properties are assumed in the whole discrete element
+assembly
+(Kruyt
+and
+Rothenburg
+2004).
+The
+latter
+approach is adopted in the present work. Numerical studies
+performed by Rojek et al. (2012) have shown that uniform
+global parameters lead to a more brittle behaviour of dis-
+crete element models than local size-dependent parameters.
+4.4 Discrete/Finite Element Method Coupling
+It is assumed that the DEM and FEM can be applied in
+different subdomains of the same body. The DEM and
+FEM subdomains can overlap each other. The common
+part of the subdomains is the part where both discretization
+types are used with gradually varying contribution of each
+modelling method. This allows us to avoid or minimize
+unrealistic wave reﬂections at the interface between the
+DEM and FEM subdomains. The idea of such coupling
+follows that used by Xiao and Belytschko (2004) for
+bridging molecular dynamics with a continuous model.
+The FEM subdomain is modelled using the so-called
+explicit dynamic formulation of the FEM. The explicit
+FEM is based on the solution of discretized equations of
+motion written in the current conﬁguration in the following
+form:
+MF €uF ¼ Fext
+F  Fint
+F
+ð28Þ
+where MF is the mass matrix, €uF is the vector of nodal
+displacements, Fext
+F
+and Fint
+F
+are the vectors of external
+loads and internal forces, respectively. The form of the
+FEM equations (28) is similar to the DEM equations (13),
+which allows us to use the same solution scheme based on
+the central difference time integration scheme.
+The coupling of DEM and FEM subdomains is provided
+by additional kinematic constraints. The discrete elements
+in the transitory zone are constrained by the displacement
+ﬁeld of overlapping interface ﬁnite elements. Making use
+of the split of the global vector of displacements of discrete
+elements, uD, into the unconstrained part, uDU, and the
+constrained one, uDC, uD ¼ frDU; rDCgT, additional kine-
+matic relationships can be written jointly in the matrix
+notation as follows:
+v ¼ uDC  NuF ¼ 0
+ð29Þ
+where N is the matrix containing adequate shape functions.
+Additional kinematic constraints (29) can be imposed by
+the Lagrange multiplier or penalty method. The set of
+equations of motion for the coupled DEM/FEM system
+with the penalty coupling is as follows
+
+MF
+0
+0
+0
+0
+
+MDU
+0
+0
+0
+0
+
+MDC
+0
+0
+0
+0
+JD
+2
+6664
+3
+7775
+€uF
+€uDU
+€uDC
+_xD
+8
+>
+>
+>
+<
+>
+>
+>
+:
+9
+>
+>
+>
+=
+>
+>
+>
+;
+¼
+Fext
+F  Fint
+F þ NTkv
+FDU
+FDC  kv
+TD
+8
+>
+>
+>
+<
+>
+>
+>
+:
+9
+>
+>
+>
+=
+>
+>
+>
+;
+ð30Þ
+where k is the diagonal matrix containing on its diagonal
+the values of the discrete penalty function, and global
+matrices 
+MF, 
+MDU, 
+MDC and JD, and global vectors Fext
+F ,
+Fint
+F , FDU, FDC and TD are obtained by aggregation of
+adequate elemental matrices and vectors taking into
+account appropriate contributions from the discrete and
+ﬁnite element parts. Equation (30) is integrated in time
+using the standard central difference scheme. A detailed
+description of the coupled DEM/FEM formulation is given
+by Rojek and On˜ate (2007).
+4.5 Determination of DEM Parameters
+The discrete element model can be
+regarded
+as a
+micromechanical material model, with the contact model
+parameters being micromechanical parameters. Assuming
+adequate micromechanical parameters, we obtain required
+macroscopic rock properties. The most important macro-
+scopic rock properties include the Young’s modulus E,
+Poisson’s coefﬁcient m, compressive strength rc and tensile
+strength rt, which will be used for the model calibration in
+this work. The contact stiffness moduli, Kn and Kt, and
+bond strengths, Rn and Rt, as well as the Coulomb friction
+coefﬁcient l will be taken as the most signiﬁcant
+micromechanical parameters inﬂuencing the macroscopic
+elastic and strength properties.
+The parameter identiﬁcation in the DEM is a typical
+inverse problem, and it is often solved by a trial-and-error
+method
+(Wang
+and
+Tonon
+2010).
+Simulations
+with
+assumed model parameters are repeated until speciﬁc
+macroscopic properties are reproduced with sufﬁcient
+accuracy. In the present work, the micromechanical
+parameters have been determined using the methodology
+based on the dimensional analysis proposed by Huang
+(1999) and used later in other works, cf. (Fakhimi and
+Villegas 2007; Yang et al. 2006; Rojek et al. 2011; Labra
+2012). Results of numerical simulations of the standard
+laboratory tests for rocks, the unconﬁned compressive
+strength (UCS) test and the Brazilian tensile strength
+(BTS), will allow us to establish dimensionless relation-
+ships between the contact parameters and the mechanical
+material properties.
+E L
+Kn
+¼ WE
+Kt
+Kn
+; U
+
+
+ð31Þ
+Discrete/Finite Element Modelling of Rock Cutting with a TBM Disc Cutter
+627
+123
+
+m ¼ Wm
+Kt
+Kn
+; U
+
+
+ð32Þ
+rc A
+Rt
+¼ Wc
+Rt
+Rn
+; Kt
+Kn
+; l; U
+
+
+ð33Þ
+rt A
+Rn
+¼ Wt
+Rt
+Rn
+; Kt
+Kn
+; l; U
+
+
+ð34Þ
+where W represents the dimensionless scale functions, L
+and A are characteristic lengths and areas of the particle
+system, and U is a function representing the assembly
+characterization parameters inﬂuence, as the porosity of the
+particle assembly e, or the average particle radius r.
+Employing a micromechanical analysis, cf. Kruyt and
+Rothenburg (2002, 2004), Eqs. (31)–(34), can be redeﬁned
+as follows (Labra 2012):
+E ~r
+Kn nc ð1  eÞ ¼ ^WE
+Kt
+Kn
+
+
+ð35Þ
+m ¼ ^Wm
+Kt
+Kn
+
+
+ð36Þ
+rc er2
+Rn nc ð1  eÞ ¼ ^Wc
+Rt
+Rn
+; Kt
+Kn
+; l
+
+
+ð37Þ
+rt er2
+Rn nc ð1  eÞ ¼ ^Wt
+Rt
+Rn
+; Kt
+Kn
+; l
+
+
+ð38Þ
+where the inﬂuence of the assembly is considered in the
+dimensionless numbers by nc as average number of con-
+tacts per particle (coordination number) and the solid
+fraction ð1  eÞ. The characteristic length er and area er2 are
+deﬁned based on the size distribution of the particle
+assembly and the average branch length l over all the
+bonded contacts of the assembly, as
+er ¼ 4 r3
+l2
+ð39Þ
+er2 ¼ 2 r3
+l
+ð40Þ
+In order to determine the dimensionless scaling functions, a
+large number of numerical simulations of the UCS and
+BTS tests have been performed for different specimens.
+The dimensionless scaling functions obtained from these
+simulations which will be later used for the estimation of
+the DEM parameters are presented in Figs. 6 and 7. The
+inﬂuence of the Coulomb friction coefﬁcient in the rela-
+tionships (37) and (38) has been neglected assuming it
+affects mainly a post-critical behaviour (Huang and
+Detournay 2008; Potyondy and Cundall 2004). The rela-
+tionships plotted in Fig. 7 have been obtained taking
+l ¼ 0:5.
+5 Simulation of Unrelieved Rock Cutting
+5.1 Numerical Model
+Simulation of the LCM unrelieved test has been performed
+using the model shown in Fig. 8. The disc cutter of
+diameter 1900 has been considered. The geometry of the
+cutting tool has been taken according to the standard
+constant cross section (CCS) disc proﬁles used in Her-
+renknecht AG TBMs.
+The cutter disc has been discretized with 8880 triangular
+elements, considering a reﬁnement in the cutter tip in order
+to reproduce its curvature. It has been treated as a rigid
+body with all the discretizing nodes slaved to its centre.
+The disc has a prescribed translational motion and can
+rotate about its axis of symmetry under the action of the
+rolling force. A real value of the disc moment of inertia has
+been used. In this way, a real kinematics and dynamics of
+the disc cutters during cutting have been reproduced.
+The full-scale LCM tests are performed using 1.0 m 
+0.7 m  0.7 m block rock samples. In order to obtain
+results at a reasonable computational cost, a smaller sample
+with dimensions 0.4 m  0.15 m  0.4 m has been taken in
+the numerical model. Numerical tests have shown that it is
+sufﬁciently large to avoid boundary effects. The unrelieved
+rock sample with the adopted boundary conditions is
+shown in Fig. 8. The displacement of the bottom surface of
+the sample has been completely restricted, while lateral
+surfaces
+have
+had
+the
+out-of-surface
+displacements
+restricted.
+The DEM discretization has been employed in the zone
+of interaction with the disc cutter in the subdomain of size
+0.15 m  0.05 m  0.4 m, as shown in Fig. 8. The rest of
+the sample has been discretized with ﬁnite elements taking
+the 0.01-m-thick overlap zone. 4752 tetrahedral elements
+have been used in the FE discretization, and the DEM
+subdomain have been discretized with 35604 spherical
+particles, with the radius range 1.4–3.9 mm. The charac-
+teristic parameters of the particle assembly are shown in
+Table 1.
+Mechanical properties corresponding to granitic gneiss
+taken from laboratory tests (Labra et al. 2008b) are given
+in Table 2.
+The elastic constants are used in the FEM subdomain.
+The DEM model parameters, given in Table 3, have been
+estimated
+employing
+the
+methodology
+presented
+in
+Sect. 4.5, using the properties from Table 2 and consider-
+ing the particles assembly characterization.
+The density of the particles is calculated considering the
+solid fraction of the assembly, in order to preserve the
+equivalent mass.
+628
+C. Labra et al.
+123
+
+The main cutting process parameters, the velocity and
+penetration rates, taken from a real TBM drive (Labra et al.
+2008b), are given in Table 4. The TBM advance per
+0.00
+0.04
+0.08
+0.12
+0.16
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+E ˜r
+Kn nc (1 −e)
+Ks/ Kn
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+ν
+Ks/ Kn
+Fig. 6 Dimensionless scale
+functions for elastic constants
+0
+2
+4
+6
+8
+10
+Rt/Rn
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Kt/Kn
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+ˆΨc
+0
+2
+4
+6
+8
+10
+Rt/Rn
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+Kt/Kn
+0.01
+0.02
+0.03
+0.04
+0.05
+0.06
+ˆΨt
+Fig. 7 Dimensionless scale
+functions of compressive ( ^Wc)
+and tensile strength ( ^Wt) for
+different values of Kt=Kn and
+Rt=Rn
+0.40
+0.13
+0.15
+0.05
+0.04
+0.15
+Fig. 8 Unrelieved rock specimen discretized with the coupled DEM/
+FEM scheme
+Table 1 Characterization of the particle assembly for the LCM test
+Parameter
+Value
+Number of particles, Np
+35,604
+Characteristic radius, er (mm)
+2.7971
+Coordination number, nc
+11.449
+Porosity, e (%)
+24.912
+Table 2 Mechanical rock properties
+Parameter
+Value
+Uniaxial compressive strength, rc (MPa)
+147.3
+Brazilian tensile strength, rt (MPa)
+10.2
+Young modulus, E (GPa)
+40.0
+Poisson’s ratio, m
+0.23
+Density, q (kg/m3)
+2650
+Table 3 DEM model parameters for the LCM test
+Parameter
+Value
+Normal stiffness, kn (MN/m)
+160.79
+Tangential stiffness, kt (MN/m)
+16.325
+Normal bond strength, Rn (kN)
+0.8482
+Tangential bond strength, Rt (kN)
+4.1759
+Density, q (kg/m3)
+3085
+Discrete/Finite Element Modelling of Rock Cutting with a TBM Disc Cutter
+629
+123
+
+cutterhead revolution has been taken as the penetration
+rate, and the linear velocity of one of the outer disc cutters
+at considered working conditions has been taken as the
+cutting velocity for our simulations of the LCM test.
+The amount of penetration per revolution has been taken
+as the penetration depth in the LCM model. The penetra-
+tion depth in all the simulations has been deﬁned as the
+indentation depth of the cutter tip below the free undam-
+aged surface of the rock sample. It was kept constant under
+the prescribed cutting tool trajectory. In the LCM test, one
+of the most important parameters is the spacing between
+the
+disc
+cutters (Rostami
+and
+Ozdemir
+1993).
+This
+parameter cannot be taken into account in the unrelieved
+cutting. It will be included in simulation of the relieved
+cutting later on.
+5.2 Numerical Results
+Simulation of the unrelieved cutting is shown in Fig. 9.
+Material failure induced by the moving disc cutter is
+illustrated with the damage parameter deﬁned as the ratio
+of the number of broken bonds to the initial number of
+cohesive bonds for each particle. The value of the damage
+parameter ranges from 0 to 1, it is equal to 0 for the
+undamaged material and 1 for the completely damaged
+one.
+Force-displacement curves and corresponding average
+forces are plotted in Fig. 10.
+The forces have been taken in the range from 0.1 to 0.25
+m discarding the results affected by the boundary of the
+specimen. The average forces obtained in the simulation
+are given in Table 5 along with available experimental data
+for comparison.
+The experimental normal force has been estimated from
+in-situ measurements of a real TBM thrust (Labra et al.
+2008b). The in situ value of the normal force for one disc
+has been calculated by dividing the total thrust force by the
+total number of disc cutters. In principle, the thrust force
+obtained from a TBM represents the relieved cutting mode
+Fig. 9 Simulation of the unrelieved LCM test—material damage
+Table 4 Cutting process parameters
+Parameter
+Value
+Penetration rate, p (mm/rev)
+3.9
+Cutting velocity, v (m/s)
+2.37
+ 0
+ 200
+ 400
+ 600
+ 800
+ 1000
+ 1200
+0.10
+0.12
+0.14
+0.16
+0.18
+0.20
+0.22
+0.24
+Normal Force Fn [kN]
+Displacement [m]
+Average
+-50
+ 0
+ 50
+ 100
+ 150
+ 200
+ 250
+0.10
+0.12
+0.14
+0.16
+0.18
+0.20
+0.22
+0.24
+Rolling Force Fr [kN]
+Displacement [m]
+Average
+-150
+-100
+-50
+ 0
+ 50
+ 100
+ 150
+0.10
+0.12
+0.14
+0.16
+0.18
+0.20
+0.22
+0.24
+Side Force Fs [kN]
+Displacement [m]
+Average
+Fig. 10 Cutting forces in LCM test in the unrelieved mode
+630
+C. Labra et al.
+123
+
+
+---PAGE 16---
+Open Access This article is distributed under the terms of the
+Creative Commons Attribution 4.0 International License (http://crea
+tivecommons.org/licenses/by/4.0/), which permits unrestricted use,
+distribution, and reproduction in any medium, provided you give
+appropriate credit to the original author(s) and the source, provide a
+link to the Creative Commons license, and indicate if changes were
+made.
+References
+Balci C, Bilgin N (2007) Correlative study of linear small and full-
+scale rock cutting tests to select mechanized excavation
+machines. Int J Rock Mech Min Sci 44:468–476
+Bilgin N, Balci C, Acaroglu O, Tuncdemir H, Eskikaya S, Akgul M,
+Algan M (1999) The performance prediction of a TBM in Tuzla-
+Dragos Sewerage Tunnel. In: Proceedings of the 1999 World
+Tunnel Congress, pp 817–822
+Bilgin N, Copur H, Balci C (2014) Mechanicsal excavation in mining
+and civil industries. CRC Press, Taylor & Francis Group
+Cho JW, Jeon S, Yu SH, Chang SH (2010) Optimum spacing of TBM
+disc cutters: a numerical simulation using the three-dimensional
+dynamic fracturing method. Tunn Undergr Space Technol
+25(3):230–244
+Choi S (1992) Application of the distinct element method for rock
+mechanics problems. Eng Comput 9:225–233
+CIMNE (2010) DEMpack, explicit nonlinear dynamic analysis by the
+ﬁnite and discrete element method. Web: www.cimne.upc.edu/
+dempack
+Cundall P, Strack O (1979) A discrete numerical method for granular
+assemblies. Geotechnique 29:47–65
+EMI (2016) Excavation Engineering and Earth Mechanics Institute.
+Colorado School of Mines. http://insideminesedu/EMI-home
+Exadaktylos G, Stavropoulou M, Xiroudakis G, de Broissia M,
+Schwarz H (2008) A spatial estimation model for continuous
+rock mass characterization from the speciﬁc energy of a TBM.
+Rock Mech Rock Eng 41:797–834
+Fakhimi A, Villegas T (2007) Application of dimensional analysis in
+calibration of a discrete element model for rock deformation and
+fracture. Rock Mech Rock Eng 40(2):193–211
+Farrokh E, Rostami J, Laughton C (2012) Study of various models for
+estimation of penetration rate of hard rock TBMs. Tunn Undergr
+Space Technol 30:110–123
+Gertsch R, Gertsch L, Rostami J (2007) Disc cutting tests in Colorado
+Red Granite: implications for TBM performance prediction. Int J
+Rock Mech Min Sci 44(2):238–246
+Gong QM, Zhao J, Hefny A (2006) Numerical simulation of rock
+fragmentation process induced by two TBM cutters and cutter
+spacing optimization. Tunn Undergr Space Technol 21(3–4):1–8
+Huang H (1999) Discrete element modeling of tool–rock interaction.
+Ph.D. thesis, University of Minnesota
+Huang H, Detournay E (2008) Intrinsic length scales in tool–rock
+interaction. Int J Geomech 8(1):39–44
+Huang H, Lecampion B, Detournay E (2013) Discrete element
+modeling of tool–rock interaction I: rock cutting. Int J Numer
+Anal Methods Geomech 37(13):1913–1929
+Huo J, Sun W, Su P, Deng L (2010) Optimal disc cutters plane layout
+design of the full-face rock tunnel boring machine (TBM) based
+on a multi-objective genetic algorithm. J Mech Sci Technol
+24(2):521–528
+Inc ICG (2006) PFC3D Particle Flow Code in 3D, Theory and
+Background Manual. Minneapolis, MN, USA
+Jonak J, Podgo´rski J (2001) Mathematical model and results of rock
+cutting modelling. J Min Sci 37:615–618
+Kruyt NP, Rothenburg L (2002) Micromechanical bounds for the
+effective elastic moduli of granular materials. Int J Solids Struct
+39(2):311–324
+Kruyt N, Rothenburg L (2004) Kinematic and static assumptions for
+homogenization in micromechanics of granular materials. Mech
+Mater 36(12):1157–1173
+Labra C (2012) Advances in the development of the discrete element
+method for excavation processes. Ph.D. thesis, Technical
+University of Catalonya
+Labra C, Rojek J, On˜ate E, Zarate F (2008a) Advances in discrete
+element modelling of underground excavations. Acta Geotech
+3(4):317–322
+Labra C, Rojek J, On˜ate E, Ko¨ppl F (2008b) Tunconstruct D2.1.3.3:
+report of numerical modeling of disc cutter wear. Tech. rep.,
+CIMNE
+Loui J, Karanam UR (2012) Numerical studies on chip formation in
+drag-pick cutting of rocks. Geotech Geol Eng 30:145–161
+Moon T, Nakagawa M, Berger J (2006) DEM analysis for optimizing
+TBM performance. In: ARMA Conference Paper 06–1125 (1–5)
+Nilsen B, Ozdemir L (1993) Hard rock tunnel boring prediction and
+ﬁeld performance. In: Rapid excavation and tunneling confer-
+ence RETC
+On˜ate E, Rojek J (2004) Combination of discrete element and ﬁnite
+element methods for dynamic analysis of geomechanics prob-
+lems. Comput Methods Appl Mech Eng 193:3087–3128
+On˜ate E, Rojek J (2004) Combination of discrete element and ﬁnite
+element methods for dynamic analysis of geomechanics prob-
+lems. Comput Methods Appl Mech Eng 193(27–29):3087–3128
+Ozdemir L (1977) Development of theoretical equations for predict-
+ing tunnel borability. Ph.D. thesis, Colorado School of Mines,
+Golden, Colorado, USA
+Potyondy D, Cundall P (2004) A bonded-particle model for rock. Int J
+Rock Mech Min Sci 41(8):1329–1364 rock Mechanics Results
+from the Underground Research Laboratory, Canada
+Ramezanzadeh A, Rostami J, Kastner R (2004) Performance predic-
+tion models for hard rock tunnel boring machines. In: Proceed-
+ings of sixth Iranian tunneling conference, Tehran, Iran
+Roby J, Sandell T, Kocab J, Lindbergh L (2008) The current state of
+disc cutter design and development directions. In: Roach M,
+Kritzer M, Oﬁara D, Townsed B (eds) North American
+Tunneling 2008 proceedings, Society for Mining, Metallurgy
+and Exploration, Inc. (SME), pp 36–45
+Rojek J, On˜ate E, Labra C, Kargl H (2011) Discrete element
+simulation
+of
+rock
+cutting.
+Int
+J
+Rock
+Mech
+Min
+Sci
+48(6):996–1010
+0
+10
+20
+30
+40
+50
+60
+70
+0
+5
+10
+15
+20
+25
+Speciﬁc energy [kWh/m3]
+Spacing / Penetration
+Sim - p=4mm
+CSM - p=4mm
+Sim - p=8mm
+CSM - p=8mm
+Fig. 23 Speciﬁc energy versus spacing/penetration ratio in the
+relieved LCM test
+Discrete/Finite Element Modelling of Rock Cutting with a TBM Disc Cutter
+637
+123
+
+
+---PAGE 17---
+Rojek J, Labra C, Su O, On˜ate E (2012) Comparative study of
+different discrete element models and evaluation of equivalent
+micromechanical parameters. Int J Solids Struct 49:1497–1517
+Rojek J, Karlis G, Malinowski L, Beer G (2013) Setting up virgin
+stress conditions in discrete element models. Comput Geotech
+48:228–248
+Rojek J, On˜ate E (2004) Uniﬁed DEM/FEM approach to geome-
+chanics problems. In: Proceedings of computational mechanics
+WCCM VI in conjunction with APCOM04. Beijing, China,
+pp 5–10
+Rojek J, On˜ate E (2007) Multiscale analysis using a coupled discrete/
+ﬁnite element model. Interact Multiscale Mech 1:1–31
+Rostami J (1997) Development of a force estimation model for rock
+fragmentation with disc cutters through theoretical modelling
+and physical measurement of crushed zone pressure. Ph.D.
+thesis, Colorado School of Mines
+Rostami J (2008) Hard rock TBM cutterhead modeling for design and
+performance prediction. Geomech und Tunnelbau 1:18–28
+Rostami J (2013) Study of pressure distribution within the crushed
+zone in the contact area between rock and disc cutters. Int J Rock
+Mech Min Sci 57:172–186
+Rostami J, Ozdemir L (1993) A new model for performance
+prediction of hard rock TBMs. In: Rapid excavation and
+tunneling conference RETC, Boston, USA
+Rostami J, Ozdemir L, Nilsen B (1996) Comparison between CMS
+and NTH hard rock TBM performance prediction models. In:
+Annual Technical Meeting of the Institute of Shaft Drilling and
+Technology (ISDT), pp 1–11
+Roxborough F, Phillips H (1975) Rock excavation by disc cutter. Int J
+Rock Mech Min Sci Geomech Abstr 12:361–366
+Sanio H (1985) Prediction of the performance of disc cutters in
+anisotropic
+rock.
+Int
+J
+Rock
+Mech
+Min
+Sci
+Geomech
+22(3):153–161
+Sato K, F G, Itakura K (1991) Prediction of disc cutter performance
+using a circular rock cutting ring. In: Proceedings 1st interna-
+tional mine mechanization and automation symposium, Golden
+Colorado, USA
+Shenghua Y (2004) Simulation of rock cutting by the ﬁnite element
+method. In: International ANSYS conference proceedings,
+pp 61–71
+Stavropoulou M (2006) Modeling of small-diameter rotary drilling
+tests on marbles. Int J Rock Mech Mining Sci 43:1034–1051
+Su O, Akcin NA (2011) Numerical simulation of rock cutting using
+the discrete element method. Int J Rock Mech Mining Sci
+48:434–442
+Sun B, Guo W, Zhu D, Song L (2015) Multi-objective optimization
+design of tunnel boring machines edge cutter layout based on
+well-balanced wear. In: The 14th IFToMM World Congress,
+Taipei, Taiwan, Oct 25–30. doi:10.6567/IFToMM.14TH.WC.
+FA.024
+Tarkoy P (1983) Selecting used tunnel boring machines: the pros and
+cons. Tunn Tunn pp 20–25
+van Wyk G, Els D, Akdogan G, Bradshaw SM, Sacks N (2014)
+Discrete element simulation of tribological interactions in rock
+cutting. Int J Rock Mech Min Sci 65:8–19
+Wang Y, Tonon F (2010) Calibration of a discrete element model for
+intact rock up to its peak strength. Int J Numer Anal Methods
+Geomech 34:447–469
+Xiao S, Belytschko T (2004) A bridging domain method for coupling
+continua with molecular dynamics. Comput Methods Appl Mech
+Eng 193:1645–1669
+Yagiz S, Rostami J, Kim T, Ozdemir L, Merguerian C (2010) Factors
+inﬂuencing performance of hard rock tunnel boring machines.
+In: Rock Engineering in difﬁcult ground conditions-soft rocks
+and Karst. Taylor & Francis Group
+Yang B, Jiao Y, Lei S (2006) A study on the effects of microparam-
+eters on macroproperties for specimens created by bonded
+particles. Eng Comput 23(6):607–631
+Yu B, Khair A (2007) Numerical modeling of rock ridge breakage in
+rotary cutting. In: ARMA General Meeting, Vancouver, British
+Columbia, Canada
+Zhao K, Janutolo M, Barla G, Chen G (2014) 3D simulation of TBM
+excavation in brittle rock associated with fault zones: The
+Brenner Exploratory Tunnel case. Eng Geol 181:93–111
+638
+C. Labra et al.
+123

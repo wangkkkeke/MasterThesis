@@ -1,0 +1,74 @@
+M2 Packing Fabric Reproducibility — ROOT CAUSE (READ-ONLY)
+BUILD_STAMP=fabric_rca_20260826
+Data: Result/CALIB_M2_fabric_stage_diag/ (lock_composition=1; arr22 skipped)
+Constraints honored: no arr22 work; fabric gate NOT relaxed; no kn/r/Ft;
+no packing-algorithm edit; no E-nu rescan.
+
+------------------------------------------------------------------------
+Q1. Where does arr23 fabric outlier form?
+------------------------------------------------------------------------
+ANSWER: **EARLY JAM GROWTH (not PLACE first-accept, not OVclean).**
+
+Evidence (alpha orient_aniso on jam accepts; CONTACT fabric at exit):
+
+                first_acc   mid_acc    last_acc   max      post_pack_F  post_ov_F
+  ref(19/20/21) ~1.13       ~1.11-1.15 ~1.07-1.12 <1.23    ~0.013       ~0.013
+  arr23         1.139       1.226      1.319      1.376    0.0456       0.0450
+
+  - first accept: arr23 ≈ cohort (d=+0.004) → PLACE/START_QUENCH not yet outlier
+  - accept#1 (stage1): arr23 already 1.285 (>1.25); peers never exceed ~1.22
+  - exit CONTACT fabric already high at POST_PACK; dF(ov−pack)=−0.0005
+  - dir_y contacts: arr23=143 vs peers 83–116; frac_ortho 0.40 vs ~0.33–0.36
+
+STAGE RANKING:
+  1) PRIMARY — early jam growth locks excess near-vertical contacts
+  2) SECONDARY — continued jam/recovery keeps / slightly raises aniso
+  3) NOT CAUSE — OVclean (positions-only; fabric unchanged)
+  4) NOT classical RSA — v2 PLACE is overlap-allowed fixed-N drop
+
+------------------------------------------------------------------------
+Q2. Why Z/Nb converge while fabric can still single-point outlier?
+------------------------------------------------------------------------
+ANSWER: **Z/Nb are degree / count scalars; fabric is an orientation second moment.**
+
+  Cohort post_ov: Nb∈[570,586], Z∈[3.90,4.00] (narrow) while F∈[0.007,0.045].
+  Fixed N+{Ri} + jam to similar φ strongly constrains how many contacts exist.
+  The same Nb can be arranged with different angular histograms:
+    more near-vertical bonds → higher fabric / EA_y-vs-EA_x imbalance → E↑
+  Arrangement seed only changes positions; early growth can freeze a preferred
+  contact direction without needing a different coordination number.
+
+------------------------------------------------------------------------
+Q3. Worth changing arrangement strategy? Which layer first?
+------------------------------------------------------------------------
+ANSWER: **YES — change arrangement *control*, not material or jam core physics.**
+
+PRIORITY (given Q1 = early jam amplification):
+  1) **Arrangement acceptance filter (preferred first)**
+     After pack (post_pack CONTACT fabric), reject/resample arrangement_seed
+     if fabric outside cohort band. Keeps jam algorithm unchanged; directly
+     enforces Topology/Fabric Gate without touching kn/r.
+  2) **PLACE / initial layout under lock_composition (second)**
+     Current: independent uniform positions, overlaps OK.
+     Better spatial seeding may reduce propensity for the early-jam aniso spike
+     (even though first-accept aniso looks OK, the config is fragile by accept#1).
+  3) **Jam recovery / drift / shake (only if 1–2 insufficient)**
+     arr23 has long reject/drift history, but peers with long paths (arr21)
+     can *reduce* aniso — so do not open jam physics first.
+  4) **Do NOT**: OVclean, void-fill (off), kn/r, fabric gate waiver, arr22.
+
+Goal remains: fabric in a stable band across arrangements, without sacrificing
+φ_int≈0.84 / Z_int≈4 / Nb band.
+
+------------------------------------------------------------------------
+BOARD
+------------------------------------------------------------------------
+Composition reproducibility   PASS
+Z / Nb reproducibility        IMPROVED (still)
+OVclean contract              FROZEN
+Fabric reproducibility        FAIL (arr23; forms in early jam)
+Overall M2 geometry           NOT READY
+kn/ks lock                    NO-GO
+Formal E–ν                    HOLD
+T2 / Ft                       HOLD
+Brazilian                     HOLD

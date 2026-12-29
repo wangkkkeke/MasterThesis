@@ -1,0 +1,13 @@
+BR2_D3_P3 — center-near first break gate
+Ft_FF=500 N (CS candidate); PF/IB=immortal; PP=immortal
+Ft note: NOT MC Pa; NOT locked material Ft*
+SPACING=0.004 BAND_HALF=0.0125 ARC_alpha=20
+T_RAMP=2.500e-03 STEPS=300000 U_MAX=2.500e-03
+spheres=205 proxy=29 free=176 bonds=382
+peak_load=8.219922e+04 peak_dem=8.269246e+03 peak_fem=7.843441e+04
+first_break=166@60 yf=0.6342 type=0 (0=FF)
+broken=0->101 events=101
+P3_rule: first BROKEN is FF with |y|/Rd<0.30 AND broken_end>broken0 AND loads>0
+P2_info max_streak=0 (informational only)
+P3_VERDICT=FAIL
+geom_ok=YES nan_ok=YES vtk_ok=YES consist_ok=YES

@@ -1,0 +1,22 @@
+verdict_local_elastic_FEM (Abaqus on other PC pending)
+date: 2026-09-03
+geometry: Rd=0.05 t=0.005 ARC=20deg E=60GPa nu=0.2
+
+peaks:
+- CaseA_arc exclude-contact: r_peak/Rd = 0.00 (center), sxx>0
+- CaseB_narrow exclude-contact: r_peak/Rd ≈ 0.01 (near center)
+- DEM first_break (seed 20260819): r_peak/Rd ≈ 0.298
+
+judgment (plan sec.6):
+FEM peak ~0, DEM ~0.25-0.30
+=> continuum loading geometry (incl. ARC 20deg) is normal;
+=> centrifugal DEM first-break is NOT caused by continuum field peak shifting to the ring;
+=> prefer discrete force-path / fabric / break-rule gap (hypotheses A-discrete and B), not arc-boundary artifact.
+
+CaseC flat platen: SKIP (CaseA not abnormal)
+friction sensitivity: SKIP
+
+Abaqus on other PC:
+copy caseA_arc/brazilian_caseA_arc.inp
+copy caseB_narrow/brazilian_caseB_narrow.inp
+see run_on_other_pc.txt; then append official Abaqus peak rows to compare_vs_dem.csv

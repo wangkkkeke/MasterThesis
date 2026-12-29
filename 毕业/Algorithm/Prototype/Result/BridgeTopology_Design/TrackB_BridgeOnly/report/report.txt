@@ -1,0 +1,14 @@
+verdict=CAUSAL_SUPPORT_BRIDGE nrun=12 n_ok=12
+S_kin=6/6 R_kin=6/6
+S ks=0.000 kin=1 du=1.0000e-04 dth=0.0000e+00 Ft=0.0000e+00 Kt=5.8837e+02 Kb=nan Kt/c=0.000 Kb/c=nan
+S ks=0.050 kin=1 du=1.0000e-04 dth=0.0000e+00 Ft=1.2000e+04 Kt=2.4003e+07 Kb=nan Kt/c=0.240 Kb/c=nan
+S ks=0.100 kin=1 du=1.0000e-04 dth=0.0000e+00 Ft=2.4000e+04 Kt=4.8003e+07 Kb=nan Kt/c=0.480 Kb/c=nan
+S ks=0.200 kin=1 du=1.0000e-04 dth=0.0000e+00 Ft=4.8000e+04 Kt=9.6002e+07 Kb=nan Kt/c=0.960 Kb/c=nan
+S ks=0.500 kin=1 du=1.0000e-04 dth=0.0000e+00 Ft=1.2000e+05 Kt=2.4000e+08 Kb=nan Kt/c=2.400 Kb/c=nan
+S ks=1.000 kin=1 du=1.0000e-04 dth=0.0000e+00 Ft=2.4000e+05 Kt=4.8000e+08 Kb=nan Kt/c=4.800 Kb/c=nan
+R ks=0.000 kin=1 du=2.4672e-19 dth=2.0000e-02 Ft=0.0000e+00 Kt=nan Kb=-2.9993e+03 Kt/c=nan Kb/c=-1.500
+R ks=0.050 kin=1 du=2.4672e-19 dth=2.0000e-02 Ft=9.6693e+03 Kt=nan Kb=-2.0782e+03 Kt/c=nan Kb/c=-1.039
+R ks=0.100 kin=1 du=2.4672e-19 dth=2.0000e-02 Ft=1.6168e+04 Kt=nan Kb=-1.5144e+03 Kt/c=nan Kb/c=-0.757
+R ks=0.200 kin=1 du=2.4672e-19 dth=2.0000e-02 Ft=2.4477e+04 Kt=nan Kb=-8.8778e+02 Kt/c=nan Kb/c=-0.444
+R ks=0.500 kin=1 du=2.4672e-19 dth=2.0000e-02 Ft=3.5999e+04 Kt=nan Kb=-2.7273e+02 Kt/c=nan Kb/c=-0.136
+R ks=1.000 kin=1 du=2.4672e-19 dth=2.0000e-02 Ft=4.3730e+04 Kt=nan Kb=-7.1771e+01 Kt/c=nan Kb/c=-0.036

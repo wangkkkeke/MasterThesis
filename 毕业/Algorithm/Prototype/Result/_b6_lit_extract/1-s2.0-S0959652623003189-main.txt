@@ -1,0 +1,1067 @@
+FILE: 1-s2.0-S0959652623003189-main.pdf
+PAGES: 13
+
+Journal of Cleaner Production 391 (2023) 136160
+Available online 28 January 2023
+0959-6526/© 2023 Elsevier Ltd. All rights reserved.
+Optimization of rock cutting process parameters with disc cutter for wear 
+and cutting energy reduction based on the discrete element method 
+Yu Sun a,b, Chenguang Guo a,b,*, Qiang Li a, Haitao Yue a, Jianzhuo Zhang a, Chaoyue Wang a, 
+Zhicheng Hu a, Tao Bo a 
+a School of Mechanical Engineering, Liaoning Technical University, Fuxin, 123000, China 
+b Key Laboratory of Large-scale Industrial and Mining Equipment of Liaoning Province, Fuxin, 123000, China   
+A R T I C L E  I N F O   
+Handling Editor: Panos Seferlis  
+Keywords: 
+Discrete element method 
+Disc cutter 
+Cutting process parameters 
+Cutting wear 
+Cutting energy consumption 
+Cutting performance 
+Response surface method 
+Parameter optimization 
+A B S T R A C T   
+The significance of the study is that the analysis of cutting performance and parameter optimization of the disc 
+cutter can effectively improve the service life of the tool and reduce the cutting energy consumption. The method 
+of the study is as follows: The numerical model based on the discrete element method was developed for rock 
+cutting. The validation experiment was carried out to prove the reliability of the numerical model. The effect of 
+swing arm speed, spindle speed and cutting depth on the wear, cutting specific energy and broken rock volume of 
+the disc cutter was analyzed. The prediction models of cutting wear and cutting specific energy were established 
+based on the response surface method, and the parameters were optimized. The validation experiment was 
+carried out with the obtained optimal parameters as experimental conditions. The experiment verifies the reli­
+ability of the disc cutter wear and energy consumption optimization models. The conclusion is as follows: The 
+cutting depth has the greatest effect on the wear of the disc cutter, followed by the spindle speed, while the swing 
+arm speed has the least effect on the wear of the disc cutter. With the increase of the swing arm speed and cutting 
+depth, the wear of the disc cutter increases. The maximum cutting wear can reach 4.75 mm and 5.03 mm. The 
+average cutting wear can reach 2.57 mm and 2.29 mm. With the decrease of the spindle speed, the wear of the 
+disc cutter increases, and the maximum wear and average wear can reach 4.71 mm and 2.30 mm. The increase of 
+swing arm speed and cutting depth can improve cutting efficiency, but excessive swing arm speed and cutting 
+depth will increase the wear and reduce the tool life. The swing arm speed has the greatest influence on the 
+cutting specific energy, followed by the spindle speed, while the cutting depth has the least influence on the 
+cutting specific energy. As the swing arm speed increases, the energy consumption of cutting becomes larger. The 
+increase of the swing arm speed can improve the cutting efficiency, but the excessive swing arm speed will 
+increase the energy consumption. With the increase of spindle speed, the rock cutting efficiency of the disc cutter 
+becomes larger, and the energy consumption first decreases and then increases. Too small spindle speed will 
+aggravate the energy consumption. The maximum cutting specific energy can reach 29.85 MJ/m3. When the 
+swing arm speed v = 5 mm/s, the spindle speed n = 99 r/min and the cutting depth h = 14 mm, the wear and 
+energy consumption of the disc cutter are minimal at the same time, which shows that the cutting performance of 
+the disc cutter is better. The average wear and cutting specific energy of the disc cutter after parameter opti­
+mization are 1.64 mm and 17.59 MJ/m3, respectively. The conclusion of the study is that the experiments have 
+verified the reliability of the discrete element disc cutter rock cutting analysis model, which can simulate the disc 
+cutter cutting process more accurately. The optimization model is reliable, and the wear and energy consumption 
+of the disc cutter are minimal at the same time after the optimization analysis, which provides a theoretical 
+reference for improving the service life of the disc cutter and reducing the cutting energy consumption.   
+1. Introduction 
+Efficient tunneling has an important impact on improving 
+underground space utilization and energy development efficiency. The 
+commonly used methods for roadway excavation are mainly drill and 
+blast method (Mottahedi et al., 2017) and mechanical rock cutting 
+* Corresponding author. School of Mechanical Engineering, Liaoning Technical University, Fuxin, 123000, China. 
+E-mail address: gchg_neu@163.com (C. Guo).  
+Contents lists available at ScienceDirect 
+Journal of Cleaner Production 
+journal homepage: www.elsevier.com/locate/jclepro 
+https://doi.org/10.1016/j.jclepro.2023.136160 
+Received 8 October 2022; Received in revised form 23 December 2022; Accepted 22 January 2023   
+
+Journal of Cleaner Production 391 (2023) 136160
+2
+method (Zhang et al., 2018). Among them, the drill and blast method 
+(Huang et al., 2015) has a high utilization rate. However, the drill and 
+blast method has the disadvantages of poor opespecific energynal safety, 
+low dust control and low continuity of opespecific energyn, so the me­
+chanical rock-cutting method (Zhu et al., 2019), which uses road­
+heading machines to work, has more prospects for development (Xuhui 
+et al., 2016). The traditional roadheader mainly uses the pick and the 
+hob to cut the rock (Liu and Ling, 2016). As the burial depth of the 
+roadway becomes larger and the distance becomes longer, the hardness 
+of the rock increases, resulting in greater impact on the cutting tools 
+(Liang et al., 2014), which aggravates the tool wear (Comakli, 2019), 
+resulting in the reduction of cutting efficiency (Su et al., 2020) and tool 
+life (Liu et al., 2017), and larger cutting energy consumption and 
+additional cost (Tanimoto et al., 2006). Therefore, the research on rock 
+cutting performance of cutters is essential to improve tool life and 
+reduce energy consumption. 
+There are many factors affecting the cutting performance of cutters, 
+which mainly include cutting mechanism, cutting process parameters 
+and environment (Kim et al., 2017). Compared with the environment, 
+the cutting mechanism and cutting process parameters are more 
+controllable, so many scholars have conducted extensive research on 
+them. It is known that the tensile and shear strength of rocks are much 
+lower than the compressive strength. The impact load on cutters based 
+on the tensile and shear breaking mechanism of the disc cutter becomes 
+smaller, which effectively reduces the cutter wear and energy con­
+sumption and improves the tool life. Mamet et al. (2015) proposed a 
+double 
+conical 
+disc 
+cutters 
+cutting 
+mechanism 
+for 
+cutting 
+non-homogeneous rock and found that the double conical disc cutters 
+cutting mechanism effectively improved the cutting efficiency and 
+reduced the cutting energy consumption. Mendyka (2017) analyzed the 
+tool wear pattern under different cutter diameters and wedge angles 
+based on experiments, and showed that the use of the disc cutter helps to 
+slow down the tool wear. The reduction of the diameter and the increase 
+of the wedge angle of the disc cutter help to reduce the disc cutter wear 
+rate. Krauze et al. (Krauze and Bołoz, 2018) verified the feasibility of 
+rock cutting by disc cutter based on experiments and proposed that the 
+disc cutter effectively reduces the energy consumption of rock cutting 
+and improves the cutting efficiency. Kotwica (2018) proposed a small 
+disc cutter cutting system and found that the vibspecific energyn 
+amplitude and wear of the small disc cutter cutting system are reduced 
+compared with the conventional cutting system based on the experi­
+mental analysis. Stopka (2020) established an experimental system and 
+a simulation analysis model for disc cutters with complex motion tra­
+jectories, and proposed that conducting rock cutting simulation analysis 
+effectively reduces the economic cost of experiments and improves the 
+service life of the experimental equipment. In terms of cutting process 
+parameters, Zhang (2011) used CSM model to calculate the force of the 
+cutter and constructed the relationship equation between the cutting 
+depth and the wear of the cutter. Zhang et al. (Zhang and Ji, 2009) 
+optimized the distribution of the cutter in roadheader based on the arc 
+length theory, reducing the wear of cutters. Ma (2017) analyzed the 
+effect of different cutting thicknesses and disc cutter shapes on tool wear 
+based on the discrete element method and studied the difference of tool 
+wear in different parts. Jerzy et al. (2008) carried out the numerical 
+simulation of cutting process with a roadheader pick, and presented a 
+wear prediction of roadheader picks. Wyk et al. (2014) established an 
+analytical model of cutter cutting granite and sandstone based on the 
+discrete element method, and studied the influence of cutting thickness 
+on wear and cutting load. Liang (Liang et al., 2019) built a hob and a 
+soft-strong inter-bedded rock model based on further development of 
+discrete element software. It is shown that the discrete element method 
+can better simulate the process of rock cutting by hob. When cutting 
+rocks, a larger portion of energy is stored inside the rock or generated as 
+cutting heat, which consumes more energy. 
+In summary, the use of the disc cutter and the adjustment of cutting 
+process parameters can effectively reduce the cutting wear and energy 
+consumption. At present, the existing research mainly adopts the 
+experimental analysis of the cutting performance law of the disc cutter, 
+which is expensive and the cumulative error of the average wear mea­
+surement of the disc cutter is large. The wear and cutting energy con­
+sumption of conventional cutters based on the discrete element method 
+are more researched, while the analysis of cutting wear and energy 
+consumption of disc cutters and parameter optimization based on the 
+discrete element method are fewer. In order to effectively reduce the 
+cutting energy consumption and improve the research efficiency. The 
+combination of simulation analysis based on the discrete element 
+method (Faramarzi et al., 2020) and experiments was adopted to 
+analyze the influence of cutting process parameters such as swing arm 
+speed, spindle speed and cutting depth on the cutting wear and cutting 
+energy of the disc cutter. The regression models of the wear and cutting 
+energy of the disc cutter based on the response surface method were 
+established. The cutting process parameters were optimized. The vali­
+dation experiment was carried out with the obtained optimal parameters 
+as experimental conditions. 
+2. Theoretical analysis 
+2.1. Bonding model 
+The Hertz-Mindlin with bonding model is used to simulate problems 
+such as breakage, fracture, etc. Small particles are used to bond into bulk 
+materials. Under the action of external force, the cohesive force between 
+particles will be destroyed, resulting in fragmentation and fracture ef­
+fects. This model is suitable for the analysis of concrete and rock 
+structure models. 
+The particles are set to generate a cohesive force within the bonding 
+radius at a certain moment, and the model of the interaction between 
+particles before this default is the Hertz-Mindlin model. After the 
+bonding force is generated between particles, the normal bonding force 
+Fn and tangential bonding force Ft, and the normal moment Tn and 
+tangential moment Tt change with time t are calculated as follows: 
+dFn = −vnSnAdt
+dFt = −vtStAdt
+dTn = −ωnStJdt
+dTt = −ωtSn
+J
+2 dt
+⎫
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎬
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎪
+⎭
+(1)  
+where A is the contact area between particles. A = πRB2, m2; J = πRB4. 
+RB is the bonding radius, m; Sn and St are the normal stiffness and 
+tangential stiffness, respectively; nn and nt are the normal and tangential 
+velocities of the particles, respectively, m/s; wn and wt are the normal 
+angular velocities of the particles and tangential angular velocity, rad/s. 
+When the applied force on the bonded particles is greater than the 
+normal stress or tangential stress, the bonding bonds between particles 
+are broken. Therefore, the maximum value of the normal and tangential 
+stress of the particle is calculated as 
+σmax < −Fn
+A + 2Tt
+J RB
+τmax < −Ft
+A + 2Tn
+J RB
+⎫
+⎪
+⎪
+⎬
+⎪
+⎪
+⎭
+(2) 
+This model is only suitable for the analysis between two particles, 
+and the set value of the contact radius is larger than the actual contact 
+radius of spherical particles. 
+2.2. Wear model 
+The wear model contained in the EDEM simulation analysis software 
+is the Hertz-Mindlin with Archard Wear model. This model is an 
+analytical model derived from the basic Hertz-Mindlin model to analyze 
+Y. Sun et al.                                                                                                                                                                                                                                      
+
+Journal of Cleaner Production 391 (2023) 136160
+3
+abrasive wear. The principle is to combine the Archard wear model with 
+discrete element analysis. In the Archard wear model, the wear volume 
+of the material is calculated as 
+V = K NL
+H
+(3)  
+where n is the volume of wear, m3; N is the normal load acting on the 
+model, N; K is the coefficient of wear; L is the length of wear, m; H is the 
+hardness of the material to be worn. 
+The wear-related constant in the Hertz-Mindlin with Archard Wear 
+model is the wear constant, and the formula for calculating the wear 
+constant W is: 
+W = K
+H
+(4) 
+Therefore, the calculation formula of the wear volume in the EDEM 
+wear model is: 
+V = WNL
+(5) 
+In the post-processing module of the EDEM simulation analysis 
+software, the wear characteristic of the material is h, and the calculation 
+formula of the wear characteristic h is: 
+h = V
+A
+′
+(6) 
+Fig. 1. Experimental process.  
+Y. Sun et al.                                                                                                                                                                                                                                      
+
+Journal of Cleaner Production 391 (2023) 136160
+4
+In the formula, A′ is the worn area of the model, m2, which is 
+calculated iteratively from the contact friction area between the disc 
+cutter and the particles in the process of cutting hard rock by the disc 
+cutter. 
+3. Simulation models and methods 
+In this paper, the EDEM software was used to establish the discrete 
+element simulation model of rock cutting by the disc cutter, and the 
+experimental process is shown in Fig. 1. The physical parameters of the 
+rock in the simulation model were determined based on experimental 
+measurements. Combined with the actual working conditions, the 
+simulation and analysis of environmental parameters and cutting pro­
+cess parameters were obtained. After the simulation model was con­
+structed, the experimental scheme of cutting process parameters such as 
+the swing arm speed v, spindle speed n and cutting depth h was estab­
+lished based on the single-factor experimental method, and the influence 
+law of different cutting process parameters on the cutting wear and 
+cutting energy consumption of the disc cutter was analyzed. Validation 
+experiments were conducted to analyze the feasibility of the established 
+simulation model. Based on the single-factor experimental analysis, the 
+optimal cutting process interval of the disc cutter was obtained, which 
+provides the parameter range for the subsequent cutting process 
+parameter optimization. 
+3.1. Model parameters and environment settings 
+The rocks used for the study are configured from sand, cement, 
+gypsum, lime and water as raw materials. In order to clarify the physical 
+parameters of the rock, standard mechanical specimens with the spec­
+imen structure size of Φ50mm × 100 mm were used for experimental 
+analysis. The calibspecific energyn test system of rock sample parame­
+ters is shown in Fig. 2, which mainly includes TAW-2000 electro-hy­
+draulic servo rock compression tester, electrothermal thermostatic 
+drying oven and electronic balance of ingheng analysis. The maximum 
+pressure of the electro-hydraulic servo rock compression tester is 2000 
+kN, the operating temperature range of the thermostatic drying chamber 
+is 10–300 ◦C, and the measurement accuracy of the electronic balance is 
+0.01 g. The prepared rock specimens are placed in the thermostatic 
+drying chamber and set at 25 ◦C for 48 h. Subsequently, density and 
+mechanical experiments were conducted on the specimens with excess 
+water removed, and the physical parameters of the rock samples were 
+experimentally determined as shown in Table 1. The material of the disc 
+cutter is H13 steel, and its physical parameters are shown in Table 1. 
+The structure model of the disc cutter is shown in Fig. 3. Where D is 
+the diameter of the lower face of the disc cutter, mm; d is the diameter of 
+the upper face of the disc cutter, mm; h is the axial height of the disc 
+cutter, mm; α is the outer wedge angle of the disc cutter, ◦; β is the inner 
+wedge angle of the disc cutter, ◦; r is the radius of the bottom blade of the 
+disc cutter, mm. The specific parameters of the disc cutter are shown in 
+Table 2. 
+EDEM discrete element software was used to carry out the analysis. 
+The model of the disc cutter cutting rock is shown in Fig. 4. The rock was 
+built based on the bonding model stacking in the software. The particle 
+diameter is set to 5 mm, the bonding radius factor is 1, and the size of the 
+rock is 600 mm × 600 mm × 200 mm. The gravitational accelespecific 
+energyn of the particle is set to g = −9.8 m/s2 in the Globals module. The 
+wear constant of the disc cutter is 8.2 × 10−15. Based on the short cutting 
+path of the disc cutter, the analysis is approximated as a straight line. 
+When the disc cutter cuts the rock, the disc cutter moves at a uniform 
+speed in the X-negative direction, and at the same time makes a uniform 
+rotary motion counterclockwise around the disc cutter axis. The rock is 
+in a stationary state. In order to ensure the accuracy of the simulation 
+analysis, the Rayleigh time step is set to 20% and the data saving interval 
+is set to 0.001 s. 
+Fig. 2. The test system for rock specimen.  
+Table 1 
+Thermo-physical parameters.  
+Parameter 
+Density/ 
+(g/cm3) 
+Elastic 
+modulus/ 
+Gpa 
+Poisson’s 
+specific 
+energy 
+Uniaxial 
+compressive 
+strength/(MPa) 
+Rock 
+2.58 
+28.00 
+0.18 
+86.37 
+H13 steel 
+7.80 
+210.00 
+0.30 
+1.08e3  
+Y. Sun et al.                                                                                                                                                                                                                                      
+
+Journal of Cleaner Production 391 (2023) 136160
+5
+3.2. Experimental scheme 
+The experimental scheme is shown in Table 3. The single-factor 
+controlled variable method is used to analyze the influence of the 
+swing arm speed v, spindle speed n and cutting depth h on the cutting 
+performance of rock cutting. Based on the results of the single-factor 
+analysis, the subsequent optimal process interval is determined and 
+then the parameters are optimized. 
+3.3. Experimental verification 
+The simulation process of rock cutting by disc cutter is shown in 
+Fig. 5. The particle size distribution of the crushed rock in the process of 
+rock cutting is not uniform. The number of powder particles is relatively 
+high. The number of large-sized blocks is relatively small. With the ro­
+tary feeding of the disc cutter, the cuttings are sheared and squeezed by 
+the blade of the disc cutter and thrown to the back side of the disc cutter 
+along the direction of the disc cutter rotation. 
+The new disc cutter was used for comparative experimental analysis. 
+The swing arm speed v = 10 mm/s, the spindle speed n = 90 r/min and 
+the cutting depth h = 18 mm were set. As shown in Fig. 6, the experi­
+mental system is mainly composed of the cutting system, the rock sup­
+port platform, control platform and the test equipment. The power of the 
+cantilevered disc cutter is 37 kW, the spindle speed range is 10–150 r/ 
+min, the swing arm speed range is 3–24 mm/s, and the diameter of the 
+cutter is 200 mm. The rock support platform consists of the rock, three- 
+way force test bench and gantry support bench. The rock size is 600 mm 
+× 600 mm × 200 mm, and the gantry support table is fixed to the ground 
+by welding brackets. The test equipment mainly consists of the Keenes 
+VHX-5000 super depth-of-field 3D microscope, the Dexerial electronic 
+digital caliper and LQ-T1 electronic counting bench scale. The maximum 
+observable size of the 2D image scanned by the super depth-of-field 
+microscope is 20,000 pixels × 20,000 pixels. The maximum range of 
+digital calipers is 300 mm, and the index value is 0.01 mm. The elec­
+tronic counting bench scale has a maximum capacity of 150 kg and an 
+accuracy of 0.001 kg. 
+Based on the anisotropy of rocks and the characteristics of leap­
+frogging rock cutting, the wear of disc cutter shows a non-uniform 
+circumferential distribution when cutting the rock, so the maximum 
+wear and the average wear of the disc cutter are used for comparison 
+analysis. Fig. 7 shows the comparison of the maximum wear of the disc 
+cutter. The main wear area of the disc cutter is at the cutter edge. The 
+maximum wear of the simulated and experimental disc cutters are 4.58 
+mm and 4.52 mm, respectively, and the error between the simulated and 
+actual is 1.35%, which is less than 10%. As shown in Fig. 8(a), the disc 
+cutter axis was taken as the reference and marked with 8 equal points. 
+The electronic digital display caliper was used to measure the distance 
+between the relative two points, and the measurements were repeated 
+after the disc cutter cuts the rock. The average wear of the four groups 
+was taken as the average wear amount of the disc cutter. As shown in 
+Fig. 8(b), the simulated and experimental average wear of the disc cutter 
+were 2.13 mm and 2.09 mm, respectively, and the error between the 
+simulated and actual values is 1.91%, which is less than 10%. The 
+experimental values of the disc cutter wear are slightly smaller than the 
+simulated values. This is due to the fact that some of the splash particles 
+collided with the lateral circumferential surface of the disc cutter during 
+the simulation, which intensified the wear. The established simulation 
+model is reliable and can better simulate the process of cutting rock with 
+the disc cutter. Therefore, in order to reduce the experimental cost, the 
+established model of cutting rock with the disc cutter is used to carry out 
+the cutting performance law analysis. 
+4. Analysis of results 
+The cutting specific energy E is the energy required to cut a unit 
+volume of rock, and its calculation formula is shown below. 
+E = FxL
+V
+(7)  
+where E is the cutting specific energy, MJ/m3; Fx is the disc cutter 
+tangential force, kN; L is the cutting length, mm; V is the broken rock 
+volume, cm3. The change in mass before and after the cut rock is 
+Fig. 3. Structure parameter diagram of simplified disc cutter. (a) 3D model, (b) 2D model.  
+Table 2 
+The structure parameters of the cutter head.  
+Parameter 
+D/mm 
+d/mm 
+h/mm 
+r/mm 
+α/(◦) 
+β/(◦) 
+Value 
+200 
+90 
+17.32 
+3 
+30 
+10  
+Fig. 4. Simulation model.  
+Table 3 
+Single factor experiment scheme.  
+Experiment number 
+v/(mm/s) 
+n/(r/min) 
+h/mm 
+1–4 
+5, 10, 15, 20 
+90 
+18 
+5–8 
+10 
+60, 90, 120, 150 
+18 
+9–12 
+10 
+90 
+10, 14, 18, 22  
+Y. Sun et al.                                                                                                                                                                                                                                      
+
+Journal of Cleaner Production 391 (2023) 136160
+6
+weighed by the electronic scale. In order to improve the measurement 
+accuracy, the average of three measurements is used as the final result. 
+The ratio of the mass of the rock reduced by cutting to the density is the 
+volume of the broken rock. 
+4.1. The influence of cutting process parameters on disc cutter wear 
+Fig. 9(a) shows the analysis of the maximum wear of the disc cutter 
+at different swing arm speeds. Based on the anisotropy of the rock and 
+the mechanism of leapfrog cutting, the cutting wear of the disc cutter is 
+non-uniformly distributed. With the increase of the swing arm speed, the 
+maximum wear of the disc cutter becomes larger, and when the swing 
+arm speed v = 20 mm/s, the maximum wear of the disc cutter reaches a 
+maximum of 4.75 mm. Fig. 9(b) shows the analysis of the average wear 
+of the disc cutter at different swing arm speeds. With the increase of the 
+swing arm speed, the average wear of the disc cutter becomes larger. 
+When the swing arm speed v = 20 mm/s, the average wear of the disc 
+cutter reaches a maximum of 2.57 mm. From the above analysis, it can 
+be seen that the excessive swing arm speed will aggravate the wear of 
+the disc cutter. 
+Fig. 10(a) shows the analysis of the maximum wear of the disc cutter 
+at different spindle speeds. As the spindle speed increases, the maximum 
+Fig. 5. The process of cutting. (a) t = 0.1 s, (b) t = 0.5 s, (c) t = 0.9 s.  
+Fig. 6. The experimental system of disc cutter cutting.  
+Fig. 7. Comparison of the maximum wear amount of the disc cutters. (a) Simulation model wear distribution, (b) Wear distribution of experimental disc cutter.  
+Y. Sun et al.                                                                                                                                                                                                                                      
+
+Journal of Cleaner Production 391 (2023) 136160
+7
+wear of the disc cutter becomes smaller, and the maximum wear of the 
+disc cutter reaches a maximum of 4.71 mm when the spindle speed n =
+60 r/min. Fig. 10(b) shows the analysis of the average wear of the disc 
+cutter at different spindle speeds. As the spindle speed increases, the 
+average wear of the disc cutter becomes smaller, and the average wear of 
+the disc cutter reaches a maximum of 2.30 mm when the spindle speed n 
+= 60 r/min. From the above analysis, it can be seen that too small 
+spindle speed will aggravate the wear of the disc cutter. 
+Fig. 8. Comparison of the average wear of the disc cutters. (a) Disc cutter measurement, (b) Wear value comparison.  
+Fig. 9. The wear analysis of disc cutter under different swing arm speeds. (a) Maximum wear, (b) Average wear.  
+Fig. 10. The wear analysis of disc cutter under different spindle speeds. (a) Maximum wear, (b) Average wear.  
+Fig. 11. The wear analysis of disc cutter at different cutting depths. (a) Maximum wear, (b) Average wear.  
+Y. Sun et al.                                                                                                                                                                                                                                      
+
+Journal of Cleaner Production 391 (2023) 136160
+8
+Fig. 11(a) shows the analysis of the maximum wear of the disc cutter 
+at different cutting depths. As the cutting depth increases, the maximum 
+wear of the disc cutter becomes larger, and when the cutting depth h =
+22 mm, the maximum wear of the disc cutter reaches a maximum of 
+5.03 mm. Fig. 11(b) shows the analysis of the average wear of the disc 
+cutter at different cutting depths. As the cutting depth increases, the 
+average wear of the disc cutter becomes larger, and when the cutting 
+depth h = 22 mm, the average wear of the disc cutter reaches a 
+maximum of 2.29 mm. From the above analysis, it can be seen that the 
+excessive cutting depth will aggravate the wear of the disc cutter. 
+Fig. 12 shows the weight of the effect of cutting process parameters 
+on the average disc cutter wear. As shown in the figure, the cutting depth 
+has the greatest influence on the average wear of the disc cutter, fol­
+lowed by the spindle speed, while the swing arm speed has the least 
+influence on the average wear of the disc cutter. As the swing arm speed 
+and cutting depth increase, the average wear of the disc cutter becomes 
+larger. As the spindle speed decreases, the average wear of the disc 
+cutter becomes smaller. 
+4.2. The influence of cutting process parameters on cutting specific energy 
+Fig. 13 shows the trend of cutting specific energy and broken rock 
+volume under different process parameters. As shown in Fig. 13(a), with 
+the increase of the swing arm speed, the broken rock volume increases 
+first and then decreases, and the cutting specific energy becomes larger. 
+The maximum cutting specific energy can reach 29.85 MJ/m3. As shown 
+in Fig. 13(b), with the increase of the spindle speed, the broken rock 
+volume shows a trend of first increasing and then decreasing, and the 
+cutting specific energy shows a trend of first decreasing and then 
+increasing. Too small spindle speed leads to the decrease of rock cutting 
+efficiency and large cutting energy consumptio. The maximum cutting 
+specific energy can reach 26.90 MJ/m3. As shown in Fig. 13(c), with the 
+increase of the cutting depth, the broken rock volume becomes larger, 
+and the cutting specific energy shows a trend of decreasing, then 
+increasing and finally decreasing. Too small cutting depth leads to lower 
+rock cutting efficiency and larger cutting energy consumption. The 
+maximum cutting specific energy can reach 24.58 MJ/m3. Fig. 14 shows 
+the influence weight analysis of cutting process parameters on cutting 
+specific energy. The swing arm speed has the greatest influence on the 
+cutting specific energy, followed by the spindle speed, while the cutting 
+depth has the least influence on the cutting specific energy. 
+Combined with section 4.1, it can be seen that when the swing arm 
+speed v = 5–10 mm/s, spindle speed n = 90–120 r/min and cutting 
+depth h = 14–18 mm, the cutting wear and cutting specific energy of the 
+disc cutter is small, and the broken rock volume is larger. 
+5. Parameter optimization 
+From the above analysis results, it can be seen that the best cutting 
+performance of the disc cutter was obtained when the swing arm speed v 
+= 5–10 mm/s, the spindle speed n = 90–120 r/min and the cutting depth 
+h = 14–18 mm. Based on the single-factor simulation analysis, the op­
+timum process parameters of the cutting performance of the disc cutter 
+were obtained, and the response surface method was used to design the 
+central composite experimental scheme. The regression models of cut­
+ting wear and cutting specific energy of the disc cutter were established 
+to obtain the optimal parameters in the given range. The specific 
+orthogonal experimental scheme and the results are shown in Table 4. 
+Based on the experimental parameters and results shown in Table 4, 
+the actual prediction models of cutting wear and cutting specific energy 
+of the disc cutter were established. The prediction models were 
+analyzed. As shown in Fig. 15(a) and Fig. 15(b), the predicted model 
+residual values are all normally distributed on a straight line, and the 
+residual values are uniformly distributed, so the regression model is 
+adaptive. As shown in Fig. 15(c) and (d), the residuals lie close to the 
+diagonal line representing an ideal normal distribution, so the regression 
+model has high prediction accuracy. The points of the residual plots are 
+not skewed, and they are randomly distributed. Therefore, it seems that 
+the data were normally distributed (Sidhu et al., 2021). 
+5.1. Establishment and analysis of regression model for disc cutter wear Q 
+The actual prediction model of cutting wear is shown in Equation (8). 
+Table 5 shows the analysis of variance (ANOVA) table of the cutting 
+wear model. The P of the actual prediction model of the cutting wear is 
+less than 0.05, which indicates that the regression model is significant 
+and credible. The R2 is 0.9480, which is close to 1, indicating that the 
+significance of the regression model is high. The significance of each 
+variable in the regression equation was analyzed The P of the swing arm 
+speed v, the spindle speed n and the cutting depth h are less than 0.05, 
+which are all significant factors and have a greater influence on the 
+cutting wear Q. 
+F = 1.1175 + 0.0103v −0.01755n + 0.1535h + 0.000067vn
+−0.002vh + 0.0005nh + 0.00268v2 + 0.00003n2 −0.003937h2
+(8) 
+Fig. 16(a) shows the regression diagram of the factors influencing the 
+disc cutter wear Q. The weight of each factor on the disc cutter wear is 
+ranked from largest to smallest: cutting depth h, spindle speed n, and 
+swing arm speed v. Among them, as v and h increase, Q increases. As n 
+increases, Q becomes smaller. This is the same as the results of the 
+previous analysis. Since the significance of v and h are known to be high, 
+the surface plot of the interaction effect of cutting wear is established 
+with v and h as the influencing factors. As shown in Fig. 16(b), the 
+minimum disc cutter wear is 1.76 mm when v = 5 mm/s and h = 14 mm. 
+5.2. Establishment and analysis of regression model for cutting specific 
+energy E 
+The actual prediction model of cutting specific energy is shown in 
+Equation (9). Table 6 shows the analysis of variance (ANOVA) table of 
+the cutting specific energy model. The P of the actual prediction model 
+of the cutting specific energy is less than 0.05, which indicates that the 
+regression model is significant and credible. The R2 is 0.9480, which is 
+close to 1, indicating that the significance of the regression model is 
+high. The significance of each variable in the regression equation was 
+analyzed, and the P of the swing arm speed v and the cutting depth h are 
+less than 0.05, which are all significant factors and have a greater in­
+fluence on the cutting specific energy E. The P of the spindle speed n is 
+more than 0.05, which is a non-significant factor and has a small effect 
+on the cutting specific energy E. 
+Fig. 12. The influence weight analysis of the influence of cutting process pa­
+rameters on disc cutter wear. 
+Y. Sun et al.                                                                                                                                                                                                                                      
+
+Journal of Cleaner Production 391 (2023) 136160
+9
+F = −118.4675 + 2.1935v + 0.857583n + 9.545h −0.041933vn
++0.01vh −0.0395nh + 0.193v2 + 0.000606n2 −0.144062h2
+(9) 
+Fig. 17(a) shows the regression diagram of the factors influencing the 
+cutting specific energy. The weight of each factor on the cutting specific 
+energy is ranked from largest to smallest: swing arm speed v, cutting 
+depth h, and spindle speed n. As v, n and h increase, E increases Since v 
+and h are all significant factors, the surface plot of the interaction effect 
+of cutting specific energy is established with v and h as the influencing 
+factors. As shown in Fig. 17(b), the minimum cutting specific energy is 
+20.82 MJ/m3 when v = 5 mm/s and h = 14 mm. 
+5.3. Parameter optimization 
+In order to improve the rock cutting performance of the disc cutter, 
+the minimum disc cutter wear Q and cutting specific energy E are taken 
+as the optimization goals. According to Equation (10), the process pa­
+rameters are optimized and analyzed. 
+Desirability =
+[ ∏
+N
+i=1
+dri
+i
+]1/∑
+ri
+(10)  
+where N is the number of responses, N = 2; ri is the importance of the 
+response, ri = 3, 4, 5; di is the local expectation function for the response. 
+The weights of each parameter are shown in Table 7. 
+The optimization results are shown in Table 8. The optimal process 
+parameters are selected for the group with the highest expectations: 
+swing arm speed v = 5 mm/s, rotation speed n = 99 r/min and cutting 
+depth h = 14 mm. In this set of data, the disc cutter has the lowest wear 
+and energy consumption. The validation experiment was carried out 
+with the obtained optimal parameters as experimental conditions. The 
+maximum wear after parameter optimization is shown in Fig. 18, and 
+the maximum wear is lower compared with the maximum wear of the 
+disc cutter in the single-factor experiments. As shown in Table 9, the 
+errors between the predicted and actual values of the average wear and 
+cutting specific energy are 7.32% and 6.48 respectively, which are less 
+than 10%, which illustrates the reliability of the predictive models. The 
+predicted value of disc cutter wear is slightly larger than the actual 
+value, which is because the disc cutter optimization model is based on 
+the simulation analysis data. As shown in Fig. 7, the simulation value is 
+slightly larger than the actual value, so the predicted value of disc cutter 
+wear is slightly greater than the actual value. The predicted value of the 
+cutting specific energy of the disc cutter is slightly greater than the 
+actual value, which is due to the fact that some rock fragments fall down 
+under the action of the impact vibspecific energyn of the disc cutter, and 
+the volume of the broken rock becomes larger. Combined with Equation 
+(7), it can be seen that the actual cutting specific energy becomes 
+smaller, so the predicted value of cutting specific energy is slightly larger 
+than the actual value. The average wear and cutting specific energy of 
+the disc cutter after parameter optimization are 1.64 mm and 17.59 MJ/ 
+m3, respectively. 
+Fig. 19 shows the comparison of the multi-objective optimization 
+results with the single-factor results, and the single-factor experimental 
+scheme is shown in Table 3. The cutting wear of the groups 8 and 9 is 
+smaller than the cutting wear after parameter optimization, but the 
+cutting specific energy of groups 8 and 9 is much larger than the cutting 
+specific energy after parameter optimization. The cutting wear and en­
+ergy consumption of the disc cutter after parameter optimization are 
+minimal at the same time, which shows that the cutting performance of 
+the disc cutter is better. 
+The experiment verifies the reliability of the cutting wear and energy 
+consumption optimization models and the cutting wear and cutting 
+energy consumption are minimal at the same time after the optimization 
+Fig. 13. The variation trend of cutting specific energy and broken rock volume under different cutting parameters. (a) Swing arm speed, (b) Spindle speed, (c) 
+Cutting depth. 
+Fig. 14. The influence weight analysis of cutting process parameters on cutting 
+specific energy. 
+Table 4 
+Experimental program and results.  
+Experiment 
+number 
+v/ 
+(mm/ 
+s) 
+n/(r/ 
+min) 
+h/ 
+mm 
+The cutting 
+wear Q/mm 
+The cutting 
+specific energy E/ 
+(MJ/m3) 
+4 
+10 
+120 
+16 
+2.01 
+25.87 
+11 
+7.5 
+90 
+18 
+2.1 
+24.33 
+15 
+7.5 
+105 
+16 
+1.93 
+23.40 
+17 
+7.5 
+105 
+16 
+1.87 
+24.35 
+2 
+10 
+90 
+16 
+2.07 
+29.22 
+14 
+7.5 
+105 
+16 
+1.95 
+24.04 
+8 
+10 
+105 
+18 
+2.09 
+26.98 
+12 
+7.5 
+120 
+18 
+2.03 
+24.46 
+10 
+7.5 
+120 
+14 
+1.72 
+23.60 
+9 
+7.5 
+90 
+14 
+1.85 
+18.73 
+1 
+5 
+90 
+16 
+1.91 
+20.11 
+5 
+5 
+105 
+14 
+1.76 
+20.82 
+13 
+7.5 
+105 
+16 
+1.95 
+23.27 
+3 
+5 
+120 
+16 
+1.84 
+23.05 
+6 
+10 
+105 
+14 
+1.87 
+23.21 
+16 
+7.5 
+105 
+16 
+1.97 
+21.04 
+17 
+5 
+105 
+18 
+2.02 
+24.39  
+Y. Sun et al.                                                                                                                                                                                                                                      
+
+Journal of Cleaner Production 391 (2023) 136160
+10
+analysis, which provides a theoretical basis for the energy saving of disc 
+cutter cutting. 
+6. Conclusion 
+In this paper, the discrete element simulation model of rock cutting 
+by the disc cutter was established with tensile shear damage as the rock 
+cutting mechanism. Validation experimental analysis was carried out to 
+prove the reliability of the model established. The variation rules of 
+cutting wear, broken rock volume and cutting specific energy under 
+different swing arm speeds, spindle speeds and cutting depths were 
+analyzed. The prediction models of the cutting wear and cutting energy 
+of the disc cutter were established based on the response surface 
+method, and the cutting parameters were optimized. The research re­
+sults could be drawn as follows. 
+(1) The comparison error between the simulation and the experi­
+mental cutting wear is less than 10%. The simulation model 
+established in this paper is relatively reliable, which can better 
+simulate the rock cutting process of the disc cutter and analyze 
+the rock-cutting performance laws of the disc cutter.  
+(2) The cutting depth has the greatest influence on the cutting wear, 
+followed by the spindle speed, and the swing arm speed has the 
+least influence on the cutting wear. The influence of the swing 
+arm speed and cutting depth on cutting wear is positive. With the 
+increase of swing arm speed and cutting depth, the average and 
+maximum cutting wear both increased. Excessive swing arm 
+speed and cutting depth will increase the cutting wear and reduce 
+the service life of the disc cutter. The spindle speed has a negative 
+effect on the cutting wear of the disc cutter. With the increase of 
+the spindle speed, the average cutting wear and the maximum 
+wear of the disc cutter decrease. Too small spindle speed will 
+increase the cutting wear and reduce the service life of the disc 
+cutter.  
+(3) The swing arm speed has the greatest influence on the cutting 
+specific energy, followed by the spindle speed, and the cutting 
+depth has the least influence on the cutting specific energy. With 
+the increase of the swing arm speed, the broken rock volume of 
+the disc cutter first increases and then decreases, and the cutting 
+specific energy becomes larger. Excessive swing arm speed re­
+duces rock cutting efficiency and increases cutting energy con­
+sumption. With the increase of the spindle speed, the broken rock 
+volume of the disc cutter first increased and then decreased, and 
+the cutting specific energy energy decreased first and then 
+increased. If the spindle speed is too small, the rock cutting effi­
+ciency will decrease, and the cutting energy consumption will 
+increase. With the increase of cutting depth, the broken rock 
+Fig. 15. The analysis of predictive models. (a) Distribution plot of residuals and normal probabilityof Q, (b) Distribution plot of residuals and normal probabilityof E, 
+(c) Comparison of actual and predicted values of Q, (d) Comparison of actual and predicted values of E. 
+Table 5 
+Analysis of variance of the wear of the disc cutter.  
+Source 
+Sum of 
+squares 
+df 
+Mean 
+square 
+F value 
+P value 
+prob > F  
+Model 
+0.1850 
+9 
+0.0206 
+14.18 
+0.0010 
+significant 
+v 
+0.0325 
+1 
+0.0325 
+22.43 
+0.0021  
+n 
+0.0136 
+1 
+0.0136 
+9.39 
+0.0182  
+h 
+0.1352 
+1 
+0.1352 
+93.29 
+<0.0001  
+vn 
+0.0000 
+1 
+0.0000 
+0.0172 
+0.8992  
+vh 
+0.0004 
+1 
+0.0004 
+0.2760 
+0.6156  
+nh 
+0.0009 
+1 
+0.0009 
+0.6210 
+0.4565  
+v2 
+0.0012 
+1 
+0.0012 
+0.8151 
+0.3966  
+n2 
+0.0002 
+1 
+0.0002 
+0.1324 
+0.7267  
+h2 
+0.0010 
+1 
+0.0010 
+0.7207 
+0.4240  
+S = 0.0381 
+R2 = 0.9480 
+Adjusted R2 = 0.8811 
+Residual 
+0.0101 
+7 
+0.0014    
+Lack of 
+Fit 
+0.0042 
+3 
+0.0014 
+0.9516 
+0.4960 
+not 
+significant 
+Pure 
+Error 
+0.0059 
+4 
+0.0015    
+Cor Total 
+0.1951 
+16      
+Y. Sun et al.                                                                                                                                                                                                                                      
+
+
+---PAGE 11---
+Journal of Cleaner Production 391 (2023) 136160
+12
+factors that characterize the service life and energy consumption of the 
+disc cutter. The more influencing factors and optimization targets 
+considered in the prediction model, the higher the accuracy of the 
+prediction model, which is important to improve the disc cutter service 
+life and reduce the energy consumption. Combined with the actual 
+working conditions, supplement and improve the influencing factors 
+and optimization targets of the prediction model of the service life and 
+energy consumption, and improve the accuracy of the prediction model, 
+which will be the focus of our follow-up work. 
+CRediT authorship contribution statement 
+Yu Sun: Formal analysis, Software, Investigation, Writing – original 
+draft. Chenguang Guo: Conceptualization, Methodology, Supervision, 
+Writing – review & editing. Qiang Li: Supervision, Data curation. Hai­
+tao Yue: Validation, Resources. Jianzhuo Zhang: Validation, Re­
+sources. Chaoyue Wang: Data curation. Zhicheng Hu: Data curation. 
+Tao Bo: Data curation. 
+Declaration of competing interest 
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+Fig. 18. Maximum wear of the disc cutter after parameter optimization.  
+Table 9 
+Comparison of numerical and experimental results.  
+Source 
+Q/mm 
+E/(MJ/m3) 
+Numerica results 
+1.76 
+18.73 
+Experimental results 
+1.64 
+17.59 
+Error% 
+7.32 
+6.48  
+Fig. 19. Comparison of multi-objective optimization results with single- 
+factor results. 
+Y. Sun et al.                                                                                                                                                                                                                                      
+
+
+---PAGE 12---
+Journal of Cleaner Production 391 (2023) 136160
+13
+the work reported in this paper. 
+Data availability 
+No data was used for the research described in the article. 
+Acknowledgments 
+This research is supported by the National Natural Science Founda­
+tion of China [grant number 51675226, 52174116]; Natural Science 
+Foundation of Liaoning Province [grant number 20180550167]; and 
+Key Projects of Education Department of Liaoning Province [grant 
+number LJ2017ZL001, LJ2019ZL005]. 
+References 
+Comakli, R., 2019. Effects of the physico-mechanical properties of low-strength 
+pyroclastic rock on cutter wear of roadheaders. Wear 428–429, 205–216. 
+Faramarzi, L., Kheradmandian, A., Azhari, A., 2020. Evaluation and optimization of the 
+effective parameters on the shield TBM performance: torque and thrust-using 
+discrete element method (DEM). Geotech. Geol. Eng. 38 (3), 2745–2759. 
+Huang, L., Bohne, R.A., Bruland, A., et al., 2015. Environmental impact of drill and blast 
+tunnelling: life cycle assessment. J. Clean. Prod. 86, 110–117. 
+Jerzy, R., Eugenio, O., Hubert, K., 2008. Prediction of wear of roadheader picks using 
+numerical simulations. Geomechanik and Tunnelbau 1 (1), 47–54. 
+Kim, E., Hirro, K., Oliveira, D., et al., 2017. Effects of the skew angle of conical bits on bit 
+temperature, bit wear, and rock cutting performance. Int. J. Rock Mech. Min. Sci. 
+100, 263–268. 
+Kotwica, K., 2018. Atypical and innovative cutter, holder and mining head designed for 
+roadheaders used to tunnel and gallery drilling in hard rock. Tunn. Undergr. Space 
+Technol. 82, 493–503. 
+Krauze, P.K., Bołoz, E.L., 2018. Disc unit dedicatend to mine abrasive rock and in 
+particular copper ores. In: Section Explospecific Energyn and Mining, 18th 
+International Multidisciplinary Scientific GeoConference. 
+Liang, Z., Wang, Y., Liao, Z., et al., 2014. Current situation and developing trends of 
+research on rock-breaking by cutters. Adv. Ence Technol. Water Res. 34 (2), 85–94. 
+Liang, L., Liu, C., Qin, Y., et al., 2019. Discrete element modeling and numerical 
+simulation of rock breaking by hob based on MatDEM. Hazard Control Tunn. 
+Undergr. Eng. 1 (3), 116–122. 
+Liu, C.S., Ling, D.G., 2016. Experimental research and theoretical model on lateral force 
+of conical pick under different cutting conditions. J. China Coal Soc. 
+Liu, S., Ji, H., Liu, X., et al., 2017. Experimental research on wear of conical pick 
+interacting with coal-rock. Eng. Fail. Anal. 74, 172–187. 
+Ma, T., 2017. Study on cutterhead wear characteristics in shield tunneling in sandy 
+pebble stratum based on discrete element numerical simulation. Railway Stand. Des. 
+61 (11), 85–90. 
+Mamet, L.E., Khoreshok, A.A., Tsekhin, A.M., Borisov, A.Y., 2015. Stress distribution in 
+attachments of disc cutters in heading drivage. J. Min. Sci. 51 (6), 1150–1156. 
+Mendyka, M.S.P., 2017. Laboratory stand tests of mining asymmetrical disc cutters. 
+Section Explospecific energyn and Mining. In: 17th International Multidisciplinary 
+Scientific GeoConference. 
+Mottahedi, A., Sereshki, F., Ataei, M., 2017. Development of overbreak prediction 
+models in drill and blast tunneling using soft computing methods. Eng. Comput. 
+Sidhu, A.S., Singh, S., Kumar, R., et al., 2021. Prioritizing energy-intensive machining 
+operations and gauging the influence of electric parameters: an industrial case study. 
+Energies 14, 4761-39.  
+Stopka, G., 2020. Laboratory research on the influence of selected technological 
+parameters on cutting forces during hard rock mining with asymmetric disc cutters. 
+Acta Montan. Slovaca 25 (1), 94–104. 
+Su, W., Li, X.G., Jin, D.L., et al., 2020. Analysis and prediction of tbm disc cutter wear 
+when tunneling in hard rock strata: a case study of a metro tunnel excavation in 
+shenzhen, China. Wear 446–447 (4), 203190. 
+Tanimoto, C., Yamanaka, S., Tsusaka, K., et al., 2006. A study on cutter wear and 
+mechanical properties of rock in tunneling with a tbm. J. Soc. Mater. Sci. Jadisc 55 
+(1), 29–36. 
+Wyk, G.V., Els, D.N.J., Akdogan, G., et al., 2014. Discrete element simulation of 
+tribological interactions in rock cutting. Int. J. Rock Mech. Min. Sci. 65 (1), 8–19. 
+Xuhui, Z., Li, C., Hongwei, M.A., et al., 2016. Virtual simulation and remote control 
+system for coal mine roadheader robot. Ind. Mine Autom. 42 (12), 78–83. 
+Zhang, H.M., 2011. Mechanical analysis of TBM disc cutter damage mechanism and its 
+application. Modern Tun Nelling Technoly 48 (1), 61–65. 
+Zhang, Z.H., Ji, C.M., 2009. Analytic solution and it’s usage of arc length of rock 
+breakage point of disc edgeon full face rock tunnel boring machine. J. Basic Sci. Eng. 
+17 (2), 265–273. 
+Zhang, X.H., Xia, Y.M., Zeng, G.Y., et al., 2018. Numerical and experimental 
+investigation of rock breaking method under free surface by TBM disc cutter. J. Cent. 
+S. Univ. 25 (9), 2107–2118. 
+Zhu, X.H., Luo, Y.X., Liu, W.J., 2019. The rock breaking and ROP increase mechanisms 
+for single-tooth torsional impact cutting using DEM. Petrol. Sci. 
+Y. Sun et al.                                                                                                                                                                                                                                      

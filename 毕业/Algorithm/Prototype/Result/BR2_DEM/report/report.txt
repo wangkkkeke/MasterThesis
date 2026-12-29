@@ -1,0 +1,3 @@
+BR2_DEM run=PASS S5=PASS metric=P_dem vtk=PASS
+n=282 broken=0→36 peak_dem=5.622684e+04 strip_P_dem=5.622479e+04 rel=3.655770e-05
+peak_total=5.622684e+04 strip_total=1.113652e+05 rel_tot_info=0.4951

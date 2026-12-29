@@ -1,0 +1,47 @@
+M2 fabric acceptance probe — distribution
+BUILD_STAMP=fabric_accept_probe_20260826
+N_TRY=24 ARR_SEED0=20260819 composition_seed=20260819
+draft_F_gate=0.015 (NOT frozen; column only)
+
+n_ok=24 / 24
+fabric min=0.002687 median=0.020365 mean=0.022754 max=0.062875
+
+Sorted fabric (ok only):
+  seed=20260828  F=0.002687  Nb=579  Z=3.968  phi=0.8357  draft015=PASS
+  seed=20260819  F=0.004576  Nb=586  Z=4.000  phi=0.8286  draft015=PASS
+  seed=20260837  F=0.005535  Nb=557  Z=3.799  phi=0.8310  draft015=PASS
+  seed=20260829  F=0.011309  Nb=565  Z=3.819  phi=0.8318  draft015=PASS
+  seed=20260824  F=0.011369  Nb=574  Z=3.931  phi=0.8275  draft015=PASS
+  seed=20260840  F=0.011412  Nb=562  Z=3.797  phi=0.8182  draft015=PASS
+  seed=20260834  F=0.011974  Nb=584  Z=3.988  phi=0.8331  draft015=PASS
+  seed=20260827  F=0.014313  Nb=580  Z=3.956  phi=0.8250  draft015=PASS
+  seed=20260820  F=0.016401  Nb=571  Z=3.908  phi=0.8294  draft015=FAIL
+  seed=20260821  F=0.016820  Nb=573  Z=3.904  phi=0.8390  draft015=FAIL
+  seed=20260832  F=0.018100  Nb=577  Z=3.917  phi=0.8444  draft015=FAIL
+  seed=20260831  F=0.019333  Nb=574  Z=3.878  phi=0.8250  draft015=FAIL
+  seed=20260826  F=0.021398  Nb=569  Z=3.892  phi=0.8317  draft015=FAIL
+  seed=20260836  F=0.025290  Nb=572  Z=3.883  phi=0.8302  draft015=FAIL
+  seed=20260835  F=0.025500  Nb=570  Z=3.868  phi=0.8413  draft015=FAIL
+  seed=20260830  F=0.026244  Nb=574  Z=3.896  phi=0.8370  draft015=FAIL
+  seed=20260838  F=0.026330  Nb=576  Z=3.899  phi=0.8314  draft015=FAIL
+  seed=20260841  F=0.029630  Nb=574  Z=3.908  phi=0.8320  draft015=FAIL
+  seed=20260822  F=0.030763  Nb=563  Z=3.865  phi=0.8390  draft015=FAIL
+  seed=20260825  F=0.032402  Nb=575  Z=3.948  phi=0.8271  draft015=FAIL
+  seed=20260839  F=0.034373  Nb=573  Z=3.892  phi=0.8251  draft015=FAIL
+  seed=20260833  F=0.041906  Nb=571  Z=3.855  phi=0.8241  draft015=FAIL
+  seed=20260823  F=0.045552  Nb=577  Z=3.935  phi=0.8304  draft015=FAIL
+  seed=20260842  F=0.062875  Nb=574  Z=3.888  phi=0.8353  draft015=FAIL
+
+Acceptance rate at candidate cuts (ALL ok attempts):
+  F<=0.010 : 3 / 24 = 0.125
+  F<=0.015 : 8 / 24 = 0.333
+  F<=0.020 : 12 / 24 = 0.500
+  F<=0.025 : 13 / 24 = 0.542
+  F<=0.030 : 18 / 24 = 0.750
+  F<=0.040 : 21 / 24 = 0.875
+
+NOTE: 0.015 not frozen; use distribution to judge if it
+separates a dense bulk from a high-F tail (e.g. ~0.045).
+GO_lock_kn_ks: NO
+E-nu: HOLD
+T2/Ft: HOLD

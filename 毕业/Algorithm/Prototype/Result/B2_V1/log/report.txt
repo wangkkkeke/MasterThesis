@@ -1,0 +1,27 @@
+Phase-4 B2 â€?Uniaxial Tension (Calibration)
+
+Layout: FEM | DEM-gap | FEM , tip +Fx, loop FPBDM
+Validation target: ux vs FL/(EA)  (primary)
+B1 was continuity-only; B2 calibrates kn for continuum E.
+
+L=0.200000 W=0.020000 H=0.020000 E=6.000e+10 nu=0.20
+Fmax=1.200000e+04 ux_ref=1.000000e-04
+spacing=0.0050 kn0=E*s=3.000e+08 kn_scale=1.000 kn=3.000e+08 kt=0
+proxy=512 free=128 bonds=1584 PF=32 FF=304
+
+ux          = 9.918808e-05
+ux_ref      = 1.000000e-04
+|err|_ux    = 0.81% (tol 10%)
+E_app       = 6.049114e+10  (target E=6.000e+10)  err=0.82%
+nu_app      = 0.0000  (target nu=0.20)  [soft]
+jump_max/ux = 0.0279 (tol=0.20)
+E: KE=3.890e-06 SE=4.593e-01 PE=1.343e-01
+
+Checks:
+  1 Topology                               PASS
+  2 Runtime stable                         PASS
+  3 ux vs FL/EA (tol 10%)                 PASS
+  4 Interface ux continuity                PASS
+  5 Energy finite                          PASS
+RESULT: PASS
+Next: B1R re-run cantilever with calibrated kn; then B3 Wave.

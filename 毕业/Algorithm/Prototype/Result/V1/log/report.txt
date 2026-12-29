@@ -1,0 +1,9 @@
+Phase-2 V1 (G3.5) â€?Mechanical Verification Suite
+No new physics features; Solver Core unchanged.
+
+[PASS] V1-1_tension â€?E=4.571e-02 (th 4.571e-02) Fmax=1.143e+02 (th 1.143e+02)
+[PASS] V1-2_compression â€?all 7 bonds compress; |R|=8.571e+01 sym
+[PASS] V1-3_shear â€?horiz0=20 vert_t=20 st=3.123e-06
+[PASS] V1-4_perturb â€?touch=6 active_bonds=6 farF=0
+
+SUMMARY: pass=4 fail=0 â†?PASS

@@ -1,0 +1,4 @@
+Benchmark 1 (B1R) PASS
+Interface Continuity Verification (Prototype V2, Contact Bond default).
+Tip/EB accuracy is reference only, not the pass criterion.
+Supersedes B1. Next: B3 Stress Wave

@@ -1,0 +1,72 @@
+BR3-B Load Mismatch Attribution (OBSERVE ONLY)
+==============================================
+Date: 2026-07-23
+Question: Why P_pure << P_cpl (1.41e3 vs 5.28e4, ratio ~0.027)?
+
+1. Same by construction
+-----------------------
+- kn_wall, disp_max=-10um, t_ramp, gap_tol=0 (after seat), x_lo/x_hi
+  all identical: x_half = Rd*sin(25deg) ~ 21.1 mm
+- P definition identical: reaction_fem + reaction_dem on Top wall
+- Therefore the mismatch is NOT "different formula for P"
+
+2. Contact window is NOT the main story
+---------------------------------------
+Both phases use the SAME lateral filter |x| < x_half.
+At seat (t=0):
+  Pure FEM:  top contacts_fem = 28
+  Coupling:  top_fem = 28, top_dem = 5
+So Pure FEM is NOT missing the contact arc relative to Coupling.
+"Contact coverage width" alone does not explain a 37x gap.
+
+3. What the time history actually shows
+---------------------------------------
+Pure FEM (Phase A):
+  step=0      P=8.4e3   contacts=28
+  step=5e4    P=0       contacts=0     <-- contact lost
+  step=1e5..  P recovers weakly
+  step=6e5    P=1.41e3  contacts=7     <-- plateau low
+
+Coupling (Phase B):
+  step=0      P=9.9e3   (fem=8.4e3, dem=1.5e3)
+  then P rises monotonically
+  step=6e5    P=5.28e4  (fem=5.28e4, dem=0)  <-- plateau high
+
+Key observations:
+  (a) At t=0, FEM reaction is the SAME order (8.4e3) in both phases.
+  (b) Pure FEM then LOSES wall contact (chatter / bounce), P collapses.
+  (c) Coupling KEEPS and GROWS FEM reaction; by plateau dem=0
+      (DEM spheres no longer in wall contact; FEM lobes carry load).
+
+4. Root-cause class (current best attribution)
+----------------------------------------------
+Primary: Pure FEM wall-contact DYNAMIC instability under the same
+         displacement ramp — reaction decays after early contact loss.
+Secondary: Coupling seating is onto DEM Free surface (y+/-R); even though
+         dem reaction later goes to 0, the early DEM+Proxy system changes
+         how the specimen settles against the wall, so FEM contact persists
+         and builds a much higher plateau reaction.
+
+This is a LOAD-PATH / CONTACT-STABILITY issue for Pure FEM baseline,
+NOT evidence that Coupling sigma_t vs analytic (own P) is invalid.
+
+5. What this means for Brazilian claims
+---------------------------------------
+ALLOWED now:
+  - Coupling center DEM max(sxx) ~ 6.6e7 vs sigma_t(P_cpl)=6.72e7
+    => center tensile direction + magnitude preliminary OK (own-P basis)
+
+NOT allowed:
+  - "Coupling closer to analytic than Pure FEM" (different load levels)
+  - "Brazilian benchmark correct" (global load equivalence unresolved)
+
+6. Recommended next diagnostic (not done here)
+----------------------------------------------
+- Log Top max_pen + contacts every PRINT_EVERY for Pure FEM
+- Optional: Pure FEM with Dirichlet top nodes (same uy) to remove
+  penalty-contact chatter from the baseline comparison
+- Do NOT retune kn/packing/SYNC for this attribution step
+
+Profile CSV:
+  Result/BR3_B/curve/sigma_xx_profile_y0.csv  now sorted by source, then x
+  (unsorted backup: sigma_xx_profile_y0_unsorted.csv)

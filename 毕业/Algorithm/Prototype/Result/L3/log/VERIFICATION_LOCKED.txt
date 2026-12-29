@@ -1,0 +1,6 @@
+Level 3 Verification
+Status: PASS
+Single CONSTRAINED <-> Single FREE
+Closed loop: Proxy update -> Bond -> Force Return
+No Random Packing / No one-to-many.
+Next: Level 4 One CONSTRAINED <-> Multiple FREE

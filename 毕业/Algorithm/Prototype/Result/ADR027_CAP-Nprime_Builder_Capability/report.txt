@@ -1,0 +1,4 @@
+ADR027 CAP-N' Builder Capability Verification
+Evidence class: Topology Builder Capability (NOT product; NOT force/coupling/BR2)
+overall=PASS
+Key: SMALL_GAP legacy=0 geom=1 without changing gap_tol

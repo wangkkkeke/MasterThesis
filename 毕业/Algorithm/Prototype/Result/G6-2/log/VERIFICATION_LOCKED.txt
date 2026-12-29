@@ -1,0 +1,4 @@
+Prototype Phase-2 G6-2 PASS
+Structured SC time loop 100 steps stable.
+VTK animation ready (simulation.pvd).
+Next: G6-3 Boundary Loading

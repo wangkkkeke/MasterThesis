@@ -1,0 +1,27 @@
+identity,exploratory, not MultiFracS calibrated
+stage,B6E_E3_puredem_roll
+matched_to,B6E_E2_R3D_sym_roll
+domain,full_block_PureDEM
+block_L,6.400000e-02
+block_H,3.600000e-02
+block_W,2.800000e-02
+packing,box_random_dense_mono
+pack_seed,20260827
+R_d,1.000000e-02
+R_p,1.250000e-03
+phi_solid,5.000402e-01
+n_spheres,3943
+bond_num,10710
+broken0,0
+broken_end,1258
+F_peak,2.193936e+03
+first_break_step,21
+n_roll_contact_steps,19833
+gate_pack,1
+gate_bond,1
+gate_engage,1
+gate_break,1
+gate_roll_cut,1
+gate_slip,1
+gate_nan,1
+verdict,exploratory_ok

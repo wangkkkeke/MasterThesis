@@ -1,0 +1,27 @@
+Root BC sensitivity (PARALLEL_MIN v0.1 unchanged)
+sp=0.005 2x2 P=-1
+A: u=0 + theta/omega locked
+B: u=0 per root sphere, theta free
+C: root centroid translation fixed, theta free
+
+A_u0_theta0:
+  tip=-2.816915e-04  |tip_EB/tip|=23.6666
+  theta_tip=1.082982e-03  |th/th_EB|=0.1083  root_thy=0.000000e+00
+  |kappa/kappa_EB|~0.1358  EI_eff/EI=23.6666
+  sum|Fs|/sum|Mb|=43.4425
+
+B_u0_thetaFree:
+  tip=-2.816910e-04  |tip_EB/tip|=23.6666
+  theta_tip=1.082975e-03  |th/th_EB|=0.1083  root_thy=-8.356074e-07
+  |kappa/kappa_EB|~0.1358  EI_eff/EI=23.6666
+  sum|Fs|/sum|Mb|=43.9984
+
+C_centroid_thetaFree:
+  tip=-2.815225e-04  |tip_EB/tip|=23.6808
+  theta_tip=1.080974e-03  |th/th_EB|=0.1081  root_thy=-1.301324e-05
+  |kappa/kappa_EB|~0.1310  EI_eff/EI=23.6808
+  sum|Fs|/sum|Mb|=54.9057
+
+Verdict on root-lock contribution to ~24x:
+  tip_EB/tip: A=23.67  B=23.67  C=23.68
+  A/B/C tip ratios similar => root theta-lock is NOT the main source of 24x (lattice path dominates).

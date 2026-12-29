@@ -1,0 +1,14 @@
+﻿python : Traceback (most recent call last):
+所在位置 C:\Users\multifracs\AppData\Local\Temp\ps-script-0a62724c-0bef-4885-b513-58947161ce70.ps1:79 字符: 1
++ python "D:\WK\毕业\Algorithm\Prototype\tools\p2_l1_stress_sign_audit.py ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\WK\毕业\Algorithm\Prototype\tools\p2_l1_stress_sign_audit.py", line 326, in <module>
+    main()
+    ~~~~^^
+  File "D:\WK\毕业\Algorithm\Prototype\tools\p2_l1_stress_sign_audit.py", line 322, in main
+    print(txt.read_text(encoding="utf-8"))
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeEncodeError: 'gbk' codec can't encode character '\u21d2' in position 471: illegal multibyte sequence

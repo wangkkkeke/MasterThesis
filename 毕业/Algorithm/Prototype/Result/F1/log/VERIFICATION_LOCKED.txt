@@ -1,0 +1,4 @@
+Phase-0 F1 PASS / FROZEN
+Single Tetrahedron Elastic Verification
+err_u=0.0311% err_eps=0.0311% err_sig=0.0311%
+Next: F2

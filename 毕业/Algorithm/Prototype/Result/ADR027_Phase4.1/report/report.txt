@@ -1,0 +1,9 @@
+ADR027 Phase 4.1 — Single Particle-Face Evidence
+Projection: w=(0.333333,0.333333,0.333333) PASS
+Mapping: B moved with face (frozen w) PASS
+Attachment: sphere_fz=-4.485225e+02 PASS
+NEVER: bond_num=0 valid=1 (no bond_check_break) PASS
+Force closure residual=5.684e-14 PASS
+VTK: Result/ADR027_Phase4.1/vtk/frame_*.vtk
+Overall: PASS
+Note: NOT product default; Bond-led/Proxy unchanged in coupling.

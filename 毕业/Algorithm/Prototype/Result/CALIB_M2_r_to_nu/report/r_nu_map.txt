@@ -1,0 +1,18 @@
+M2 r=ks/kn -> nu_model map (kn fixed, topology frozen)
+kn_fixed=2.400000e+08  Ft=immortal
+
+     r           ks        E_model         nu       R2   nfit
+  0.15    3.600e+07   2.817688e+10     0.2584   0.9990      7
+  0.20    4.800e+07   3.087760e+10     0.2374   0.9981      7
+  0.25    6.000e+07   3.330241e+10     0.2168   0.9975      7
+  0.30    7.200e+07   3.548702e+10     0.1971   0.9972      7
+  0.35    8.400e+07   3.745425e+10     0.1782   0.9970      7
+
+monotonic nu(r): YES (DECREASING)
+E range: 2.8177e+10 .. 3.7454e+10  e_band_ok=YES
+fit_ok: YES  topo_ok: YES
+NOTE: under fixed kn, higher r raises E mildly and lowers nu (DEM bond network).
+
+Closest to nu=0.26 (OBS only, NOT locked):
+  r=0.15 ks=3.600e+07 E=2.8177e+10 nu=0.2584 |dnu|=0.0016
+  vs60=0.470  vs68.5=0.411

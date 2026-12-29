@@ -1,0 +1,21 @@
+PARALLEL_MIN QS mode vs EB (law unchanged)
+sp=0.005 2x2 P=-1; thy integrated from wy*dt
+
+tip_DEM=-2.816915e-04 tip_EB=-6.666667e-03 |tip_EB/tip|=23.6666
+
+Field RMS error vs EB (free spheres):
+  RMS(uz-uz_EB)=3.156350e-03  / max|uz_EB|=0.4770
+  RMS(ux-ux_EB)=1.925393e-05  / max|ux_EB|=0.7702
+  RMS(thy-thy_EB)=7.699579e-03 / max|thy_EB|=0.7700
+  mean|uz| scale: DEM tip small => uz_EB not matched in amp
+
+Bond channel totals (sum | | over bonds):
+  sum|Fs|=7.981637e+01  sum|Mb|=1.837287e+00  sum|Fs|/sum|Mb|=43.4425
+  section uz scatter (warp proxy RMS)=2.306976e-06
+
+Verdict:
+  SHEAR/LATTICE-dominated: tip<<EB and Fs>>Mb.
+Note: compare uz shape after scaling tip to tip_EB if needed.
+Scaled uz shape: scale=tip_EB/tip_DEM=23.6666
+  RMS(scale*uz - uz_EB)=1.965268e-03 / max|uz_EB|=0.2970
+  Scaled uz shape near EB => mainly amplitude (stiffness) issue.

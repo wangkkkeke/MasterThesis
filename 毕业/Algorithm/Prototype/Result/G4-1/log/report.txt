@@ -1,0 +1,14 @@
+Phase-2 G4-1 â€?Uniform Random Sampling
+PackingGenerator method=UNIFORM_RANDOM
+Box [0,20] mm  N=125  R=0.001  seed=20260714
+overlap_pairs=21 (ALLOWED in G4-1; Reject is G4-2)
+bond_num=0 node_num=0 tet_num=0 solver_invoked=0
+Checks:
+  N==target              PASS
+  Centers inside box     PASS
+  Unique IDs             PASS
+  host_id==HOST_INVALID  PASS
+  region==DEM            PASS
+  bond_num==0            PASS
+  Solver not involved    PASS
+RESULT: PASS

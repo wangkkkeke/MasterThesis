@@ -1,0 +1,6 @@
+ADR027 Phase 4.2 — Strip far-FEM + multi-attach smoke
+Synthetic strip (NOT BR2 / NOT disk_br15).
+n_face=16 n_sphere=6 n_attach=6 unique_faces=6 bond_num=0
+far=PASS multi=PASS map=PASS force=PASS never=PASS close=PASS
+VTK: Result/ADR027_Phase4.2/vtk/
+Overall: PASS

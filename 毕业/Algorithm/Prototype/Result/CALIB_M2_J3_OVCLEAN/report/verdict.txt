@@ -1,0 +1,13 @@
+J3 geometry-exit cleanup (fixed-s hard unstack)
+Formal packing/harden/Lock: UNCHANGED
+E-nu / T2 / Ft / cantilever QS: NOT RUN
+Method: geom push-apart (+MD fallback); NO s shrink
+OV_HARD_TOL=1.0e-11 seed=20260819 N=299
+
+PRE : phi_all=0.814027 phi_int=0.840200 ov_h=1.584e-06 n_ov=201 Z_int=3.957
+POST: phi_all=0.814027 phi_int=0.840200 ov_h=0.000e+00 n_ov=0 Z_int=3.961
+sweeps=83282 cleared=1
+
+GEOM_EXIT: CLEAN
+ready_for_formal_E_nu=YES
+GO_formal_E_nu_this_run=NO

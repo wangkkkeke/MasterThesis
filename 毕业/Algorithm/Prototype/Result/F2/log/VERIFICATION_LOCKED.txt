@@ -1,0 +1,5 @@
+Phase-0 F2 PASS
+F2.1 Dynamic Correctness + F2.2 Quasi-static vs EB (Baseline Verification).
+Acceptance A (vs Abaqus Explicit, <=10%): PASS 1.29% — see Result/F2/report/compare_abaqus.txt
+Figure data: Result/F2/figure/fig4_2..fig4_4, table4_1_cantilever.csv
+Next: F3 Pure FEM Stress Wave

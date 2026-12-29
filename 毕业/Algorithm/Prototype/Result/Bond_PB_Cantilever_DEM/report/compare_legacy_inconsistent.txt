@@ -1,0 +1,22 @@
+PURE DEM cantilever — no FEM/T10/V2/BR2
+L=1 W=0.01 H=0.01 E=6.000e+10 nu=0.20 P=-1 sp=0.005
+SC grid NX=200 NY=2 NZ=2 (section ny*nz=4)
+SPRING kn=E*sp, ks=kn/(2(1+nu)); PARALLEL=v0.1 project calib
+criterion: measured compare only; no a-priori soft/hard claim
+
+--- section (from SPRING_CENTER pack) ---
+n_sph=800 n_sec=4 ny=2 nz=2 Weff=1.000000e-02 Heff=1.000000e-02
+I_continuum=8.333333e-10 I_sph_plane(mass*z^2)=3.272492e-09
+note: with W=H=0.01 and sp=0.005, SC max section is 2x2=4 spheres
+
+tip_EB=-6.6666666666666654e-03
+
+SPRING_CENTER  tip=-3.980000e-07 err_EB=0.9999 qs=1 resid=3.331e-08
+  R=(-1.3605e-09,0.0000e+00,-1.0000e+00)  max Fn/Fs/Mb/Mt=1.200e-07/2.500e-01/0.000e+00/0.000e+00
+  mean|Fn/Fs/Mb/Mt|=5.023e-08/1.247e-01/0.000e+00/0.000e+00  n_bond=1596
+PARALLEL_MIN   tip=-2.710815e-04 err_EB=0.9593 qs=1 resid=7.508e-03
+  R=(6.8264e-04,0.0000e+00,7.3544e-02)  max Fn/Fs/Mb/Mt=7.827e+00/3.657e-01/4.871e-03/0.000e+00
+  mean|Fn/Fs/Mb/Mt|=1.798e+00/4.896e-02/1.119e-03/0.000e+00  n_bond=1596
+
+Mb check: PARALLEL max|Mb|=4.871238e-03  SPRING max|Mb|=0.000000e+00
+closer_to_EB=PARALLEL_MIN

@@ -1,0 +1,5 @@
+B6-E1-FIX ParaView
+primary: Disc + Particle + Crack
+check: continuous contact, groove, debris detach
+packing: 3D box_random_dense (mono), R_d/R_p~8
+FEM: none (PureDEM)

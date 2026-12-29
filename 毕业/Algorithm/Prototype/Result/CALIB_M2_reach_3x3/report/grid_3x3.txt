@@ -1,0 +1,22 @@
+M2 reachability 3x3 (kn,r) -> (E,nu)
+Priority: nu~0.26 first, then E~60; no blind r raise
+
+          kn      r        E_model         nu       R2
+   3.500e+08   0.20   4.698148e+10     0.3001   0.9978
+   4.000e+08   0.20   5.419338e+10     0.3192   0.9970
+   4.500e+08   0.20   6.149223e+10     0.3349   0.9968
+   3.500e+08   0.25   5.063453e+10     0.2693   0.9970
+   4.000e+08   0.25   5.846350e+10     0.2854   0.9965
+   4.500e+08   0.25   6.645834e+10     0.2983   0.9975
+   3.500e+08   0.30   5.380177e+10     0.2415   0.9964
+   4.000e+08   0.30   6.219957e+10     0.2549   0.9968
+   4.500e+08   0.30   7.079816e+10     0.2653   0.9984
+
+nu_min by r-band: r0.20=0.3001  r0.25=0.2693  r0.30=0.2415
+E range: [4.698e+10, 7.080e+10]  cover60=YES
+nu range: [0.2415, 0.3349]  cover0.26=YES approach=YES
+best_nu_obs: kn=4.000e+08 r=0.30 nu=0.2549 E=6.2200e+10
+best_joint_score: kn=4.000e+08 r=0.30 E=6.2200e+10 nu=0.2549
+
+REACHABILITY_PASS_ENCLOSED
+target in window; GO local refine (still no lock)

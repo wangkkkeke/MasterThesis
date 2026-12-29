@@ -1,0 +1,46 @@
+Makefile:3246: warning: overriding recipe for target 'proto_br2_bpm_cal_ucsb_c0_c240e6_p30_s20260819'
+Makefile:3231: warning: ignoring old recipe for target 'proto_br2_bpm_cal_ucsb_c0_c240e6_p30_s20260819'
+geometry/point_in_tet.c:7:15: warning: 'tet_volume6' defined but not used [-Wunused-function]
+    7 | static double tet_volume6(
+      |               ^~~~~~~~~~~
+driver/driver_br2_d3_strip_fracture.c: In function 'ensure_dirs':
+driver/driver_br2_d3_strip_fracture.c:71:59: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 109 and 364 [-Wformat-truncation=]
+   71 |         snprintf(cmd, sizeof(cmd), "if not exist %s mkdir %s", g_out_dir,
+      |                                                           ^~
+   72 |                  g_out_dir);
+      |                  ~~~~~~~~~                                 
+driver/driver_br2_d3_strip_fracture.c:71:9: note: 'snprintf' output between 21 and 531 bytes into a destination of size 384
+   71 |         snprintf(cmd, sizeof(cmd), "if not exist %s mkdir %s", g_out_dir,
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   72 |                  g_out_dir);
+      |                  ~~~~~~~~~~
+driver/driver_br2_d3_strip_fracture.c:74:67: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 102 and 357 [-Wformat-truncation=]
+   74 |         snprintf(cmd, sizeof(cmd), "if not exist %s\\report mkdir %s\\report",
+      |                                                                   ^~
+   75 |                  g_out_dir, g_out_dir);
+      |                             ~~~~~~~~~                              
+driver/driver_br2_d3_strip_fracture.c:74:9: note: 'snprintf' output between 35 and 545 bytes into a destination of size 384
+   74 |         snprintf(cmd, sizeof(cmd), "if not exist %s\\report mkdir %s\\report",
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   75 |                  g_out_dir, g_out_dir);
+      |                  ~~~~~~~~~~~~~~~~~~~~~
+driver/driver_br2_d3_strip_fracture.c:77:66: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 103 and 358 [-Wformat-truncation=]
+   77 |         snprintf(cmd, sizeof(cmd), "if not exist %s\\curve mkdir %s\\curve",
+      |                                                                  ^~
+   78 |                  g_out_dir, g_out_dir);
+      |                             ~~~~~~~~~                             
+driver/driver_br2_d3_strip_fracture.c:77:9: note: 'snprintf' output between 33 and 543 bytes into a destination of size 384
+   77 |         snprintf(cmd, sizeof(cmd), "if not exist %s\\curve mkdir %s\\curve",
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   78 |                  g_out_dir, g_out_dir);
+      |                  ~~~~~~~~~~~~~~~~~~~~~
+driver/driver_br2_d3_strip_fracture.c:80:64: warning: '%s' directive output may be truncated writing up to 255 bytes into a region of size between 105 and 360 [-Wformat-truncation=]
+   80 |         snprintf(cmd, sizeof(cmd), "if not exist %s\\vtk mkdir %s\\vtk",
+      |                                                                ^~
+   81 |                  g_out_dir, g_out_dir);
+      |                             ~~~~~~~~~                           
+driver/driver_br2_d3_strip_fracture.c:80:9: note: 'snprintf' output between 29 and 539 bytes into a destination of size 384
+   80 |         snprintf(cmd, sizeof(cmd), "if not exist %s\\vtk mkdir %s\\vtk",
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   81 |                  g_out_dir, g_out_dir);
+      |                  ~~~~~~~~~~~~~~~~~~~~~

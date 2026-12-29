@@ -1,0 +1,37 @@
+case,B5E_E1_puredem_indent
+identity,exploratory, not MultiFracS calibrated
+formal_pass,FORBIDDEN
+geom,PLATE_GEOM_CONVEX + Pure DEM SC block
+Rc,1.00000000e-02
+W,8.00000000e-02
+H,8.00000000e-02
+spacing,3.80000000e-03
+nx_ny_nz,21,21,1
+sphere_num,441
+bond_num,840
+kn_demo,2.40000000e+08
+ks_demo,0.00000000e+00
+Ft_demo,5.00000000e+01
+note,demo material only; not kn/ks/Ft lock
+delta_max,3.00000000e-03
+F_peak,1.18681228e+04
+n_broken,185
+n_broken_near_tip,32
+first_break_step,329
+first_break_id,404
+first_break_xy,-1.89869709e-03,-1.34729799e-02
+delta_first,1.97400000e-04
+tip_first_break_step,329
+tip_first_break_id,404
+tip_first_break_xy,-1.89869709e-03,-1.34729799e-02
+delta_first_tip,1.97400000e-04
+gate_pack,OK
+gate_bond_topology,OK
+gate_cutter_engage,OK
+gate_bond_break,OK
+gate_break_near_tip,OK
+gate_stop_delta_max,OK
+gate_no_nan,OK
+gate_no_cutter_rock_bond,OK
+verdict,exploratory_ok
+NOT_FORMAL_PASS,1

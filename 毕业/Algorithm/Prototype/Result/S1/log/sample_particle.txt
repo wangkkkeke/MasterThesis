@@ -1,0 +1,8 @@
+Symbiotic Runtime read (sample)
+Particle 17
+hostTet = 6
+N=(0.145436 0.031858 0.000807 0.821899)
+sumN = 9.999999999999999e-01
+region = 1 (DEM=1 FEM=0)
+MotionMode / ProxyType = FREE
+x=(3.998386e-02, 1.709127e-02, 1.643798e-02)

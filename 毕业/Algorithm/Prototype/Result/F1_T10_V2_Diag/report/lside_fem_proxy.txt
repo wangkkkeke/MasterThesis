@@ -1,0 +1,23 @@
+code_path=sphere_find_host_tet(or refresh)->sphere_apply_proxy_layer_from_mask->fem_t10_refresh_proxy_barycentric->proxy_update_t10
+force_return=force_mapping_proxy_to_t10 (N1-N10); T4 force_mapping_proxy_to_tet NOT used in this driver
+ProxyLayer=want_proxy if INTERFACE or DEM near shell; requires host_ok else demoted FREE (proxy_no_host)
+reference=capture_sphere0 after refresh; g_sx0 is packing rest, not FEM-deformed
+BC=fem_t10_fix only x0<=0; gap faces not fixed
+n_proxy_pairs_approx=4
+sum_abs_ux_domNode_L=1.5268178386040887e-06
+sum_abs_ux_domNode_R=3.3269210066855237e-06
+sum_abs_ux_reconstruct_L=1.5268178386040891e-06
+sum_abs_ux_reconstruct_R=3.3269210066855563e-06
+sum_abs_ux_proxy_L=1.5268178386040887e-06
+sum_abs_ux_proxy_R=3.3269210066855237e-06
+sum_abs_duxdx_L=8.5275008479047962e-07
+sum_abs_duxdx_R=9.1243631747608823e-05
+sum_abs_ux_eb_L=7.3734375000000029e-05
+sum_abs_ux_eb_R=7.6234375000000022e-05
+ratio_ux_dom_R_over_L=2.1789901339685689e+00
+ratio_ux_proxy_R_over_L=2.1789901339685689e+00
+ratio_duxdx_R_over_L=1.0699926435073571e+02
+proxy_over_eb_L=2.0707001837393862e-02
+proxy_over_eb_R=4.3640693672447932e-02
+verdict=L_FEM_duxdx_suppressed_vs_R
+note=if reconstruct==proxy and L proxy/EB<<1 while R~O(1), L dL suppression is FEM host field (too little ux gradient), not ProxyLayer lock or bad N mapping

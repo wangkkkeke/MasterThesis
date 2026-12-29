@@ -1,0 +1,5 @@
+ADR027 PP State / Break→Contact Capability
+Neighbor/Builder NOT re-run on break
+default policy NEVER = product-safe no-op
+overall=PASS
+NOT: coupling, BR2, packing

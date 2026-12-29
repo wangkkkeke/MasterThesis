@@ -1,0 +1,5 @@
+msh=gmsh/brazilian/disk_irazu51_strip.msh
+nodes=2999 tets=12524
+fem_ids=1,3 (DEMVoid=2 skipped at import)
+band=0.25*Rd planar cuts at x=+-band
+vtk=Result/BR2_IRAZU_STRIP_MESH_PREVIEW/vtk/Mesh_strip_preview.vtk

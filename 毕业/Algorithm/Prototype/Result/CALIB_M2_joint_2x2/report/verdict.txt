@@ -1,0 +1,8 @@
+﻿M2 local 2x2 joint map
+fit_ok=YES enclose_E=NO enclose_nu=NO enclose_both=NO
+best_obs kn=5.200e+08 r=0.10 E=5.6218e+10 nu=0.4539
+hint=MOVE: raise r (~0.20-0.30) to lower nu; retune kn for E~60 (do NOT lower r further)
+GRID_2X2: PASS_MAPPED
+GO_local_refine: NO (shift window first)
+GO_lock_kn_ks: NO
+GO_T2_Ft: NO

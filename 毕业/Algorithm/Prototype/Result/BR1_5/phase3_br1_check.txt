@@ -1,0 +1,33 @@
+BR1.5 Phase 3 — BR1-class under Plate Contact (ADR014)
+Mesh: gmsh/brazilian/disk_br15.msh | Generator=Global | time_mode=LAG
+Single variable vs BR1-Wall: loading = Rigid Plate Contact
+
+Topology: spheres=311 proxy=206 free=105 bonds=566 PP=352 PF=38 FF=176
+Geometry probe warn=0
+
+=== BR1-class gates ===
+  converged=1  steps_end~ related to settle/react streaks
+  R_top=2.698235e+08  R_bot=2.698051e+08  residual=0.000068 (min_post_ramp=0.000068)
+  gap_u max=2.228280e-09 mean=1.236206e-09 (n_pf=38)  u_span=1.100000e-04  gap/u_span=0.0000
+  lobe jump_max=9.926807e-12 (ux FEM vs DEM band)
+  max_ke_tot=2.054e-06
+
+=== FEM map review (proxy forces after bond) ===
+  sum|fx|=1.007078e+00  sum|fy|=2.149342e-07  sum|fz|=1.436926e-07
+  sum|F|=1.007078e+00  peak|fy|=2.258130e-08
+  PF_force=1.007078e+00  FF_force=5.455592e+03
+
+Checks:
+  1 No NaN                         PASS
+  2 Converged                      PASS
+  3 Reaction nonzero               PASS
+  4 Balance <10% (legacy BR1)      PASS  (R=0.0001)
+  5 Balance <2%  (Phase3 formal)   PASS  (R=0.0001)
+  6 Interface gap_u / u_span       PASS  (0.0000 vs 0.25)
+  7 Energy OK                      PASS
+  8 No energy birth                PASS
+
+VTK frames=11  series: vtk/series_p3/
+CSV: curve/phase3_history.csv
+VERDICT: PASS
+Compare: BR1-Wall Global was FAIL (balance/jump/conv).

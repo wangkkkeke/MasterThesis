@@ -1,0 +1,48 @@
+BR0-2 - Gmsh Mesh Import Validation (no solver)
+
+Source: gmsh/brazilian/disk.msh (disk.geo, Physical Volume 1=RightFEM,
+2=DEMStrip, 3=LeftFEM). Only ids {1,3} kept as Tet4/REGION_FEM; id 2
+(DEMStrip) discarded -- filled by the Sphere Generator instead.
+
+Imported: nodes=1008 tets=2015
+Spheres: n=167 proxy=72 free=95
+Bonds: total=306 PF(interface)=38 FF(contact)=166
+
+=========================
+DEM Packing Summary
+=========================
+Packing type          : SC (Simple Cubic)
+Sphere radius         : 2.5000e-03 m
+Center spacing        : 5.0000e-03 m
+spacing/(2R)          : 1.0000
+gap_tol               : 2.5000e-09 m
+Nearest neighbors     : 6 (theoretical, SC)
+Estimated porosity    : 47.64% (SC theoretical)
+
+Note:
+- spacing/(2R)=1.0 indicates spheres are in point contact.
+- The exported spheres.vtk stores sphere centers (VTK_VERTEX) with a
+  radius field. ParaView should visualize them using
+  Glyph -> Sphere (Scale Array = radius, Scale Factor = 1).
+- Apparent gaps in the default VTK display are a visualization
+  artifact, not a geometric gap in the particle packing.
+- Proxy spheres near the FEM/DEM interface are geometrically embedded
+  INSIDE the FEM tets by design (that is what makes them Proxy); the
+  opaque FEM mesh surface will visually occlude part of those glyphs.
+  Hide/wireframe the mesh, or Threshold spheres by motion_mode==1
+  (FREE) vs 0 (PROXY), to inspect each population separately.
+
+Check1 DEM strip spans full height: span=0.0900 vs D=0.1000 -> PASS
+Check2 Interface spans full height: span=0.0900 -> PASS
+Check3 no orphan FREE spheres -> PASS
+Check4 no Left<->Right shortcut bonds (n=0) -> PASS
+
+RESULT: PASS
+
+Manual inspection: open Result/BR0_2/vtk/br0_2_import_{mesh,spheres,bonds}.vtk
+in ParaView -- same checklist as BR0-1, this time the FEM mesh comes from
+Gmsh instead of the driver's own voxel builder.
+
+Next: BR0-3/4 already covered by check1-4 above (Sphere classify + Bond
+topology). If this PASSes and looks correct in ParaView, BR0 (Gmsh Mesh
+Import pipeline) freezes. Next: BR1 Static Elastic.

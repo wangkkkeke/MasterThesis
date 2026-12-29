@@ -1,0 +1,12 @@
+n_pf_L=4
+n_pf_R=4
+n_pf_other=0
+sum_abs_fn_L=1.1103047729138504e+00
+sum_abs_fn_R=1.8785263941369089e+02
+sum_abs_fs_L=6.1077236177113386e-02
+sum_abs_fs_R=1.0745164054240053e+00
+sum_fn_signed_L=-5.2714270448728229e-04
+sum_fn_signed_R=-8.4110780839807830e-04
+ratio_abs_fn_R_over_L=1.6919015751026276e+02
+verdict=topology_symmetric_force_asymmetric
+note=1:15 mapL/mapR is force imbalance on equal PF count if topology_symmetric_force_asymmetric

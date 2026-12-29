@@ -1,0 +1,10 @@
+Round 2.2 M-C Geometry Visualization (pre-Builder)
+source_MB=D:\WK\毕业\Algorithm\Prototype\Result\BR2_Candidate_B_Mitigation_MB\boundary_representation.csv
+rep_count=36
+active_by_geometry=12
+max_penetration=8.12291828e-04
+plate_top_face_y=5.0100000000000006e-02
+plate_bot_face_y=-5.0100000000000006e-02
+delta_probe_illustration=4.00000000e-04 (NOT theory freeze)
+question: Are Rep centers outside the true contact surface relative to plates?
+see PNGs + diagnostics CSV; review before M-C1 Builder.

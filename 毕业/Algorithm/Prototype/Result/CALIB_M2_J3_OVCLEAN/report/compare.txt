@@ -1,0 +1,16 @@
+J3 fixed-s hard-contact unstack (no s shrink)
+OV_HARD_TOL=1.0e-11  sweeps=83282 cleared=1
+
+                PRE              POST
+phi_all         0.814027       0.814027
+phi_int         0.840200       0.840200  (drop=0.000000)
+ov_hard     1.583525e-06   0.000000e+00
+ov_soft     1.583529e-06   1.446352e-11
+n_ov                 201              0
+Z_int             3.9571         3.9614  (drop=-0.0043)
+EA_x        4.345272e+10   4.175327e+10  (rel=0.0391)
+EA_y        3.641654e+10   3.934670e+10  (rel=0.0805)
+GA          2.487836e+10   2.680603e+10  (rel=0.0775)
+s frozen        0.998044       0.998044  ok=1
+
+Gates: ov=1 phi_int=1 Z_int=1 EA/GA=1 iso=1

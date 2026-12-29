@@ -1,0 +1,6 @@
+M2 joint fine-tune round-1
+r=0.15 FIXED this round (nu candidate; NOT locked)
+scan_kn=4.0e8 4.5e8 5.0e8 5.5e8 6.0e8; ks=r*kn
+seed=20260819 N=299 n_bond=548
+E_target_primary=60 GPa; LDB=68-69 contrast; nu~0.26
+NO lock kn/ks; NO T2; NO 2x2 this round

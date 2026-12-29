@@ -1,0 +1,16 @@
+Phase-2 G4-3 â€?Generic Region API Verification
+Packing uses PackingRegionFn only; first impl=RegionCylinder
+Geom cyl: cx=cy=10mm Rc=8mm z=[2,18]mm
+N=80 R=0.001 seed=20260714
+RSA: generated=189 accepted=80 rejected=109 accept=42.33%
+overlap=0 min_dist=2.032440570690e-03 2R=2.000000000000e-03
+Checks:
+  N==target                 PASS
+  All centers in region     PASS
+  Sphere fit (geom)         PASS
+  No overlap                PASS
+  min_dist >= 2R            PASS
+  host_id==HOST_INVALID     PASS
+  bond_num==0               PASS
+  Solver not involved       PASS
+RESULT: PASS

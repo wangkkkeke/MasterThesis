@@ -1,0 +1,5 @@
+Prototype Phase-2 G5-4 PASS
+DEM auto-fill + Host association complete.
+Particle list Solver-ready (no dynamics).
+*** Generator route FROZEN ***
+Next: G6 Dynamic DEM Evolution

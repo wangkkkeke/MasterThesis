@@ -1,0 +1,45 @@
+phase=F1_T10_V2
+scope=FREE ux force source (offline from prior QS end + pending live dump)
+vtk_series=COMPLETE frames=113 (not interrupted)
+kn_ks_bond_algo=UNTOUCHED
+
+------------------------------------------------------------
+observed (from pf_dL_source + free_spheres_end)
+------------------------------------------------------------
+L PF: |du_x|=|ux_f-ux_p|~1.0e-9 .. 1.3e-9 ; |fn|~0.25..0.31 N
+R PF: |du_x|~1.95e-7 .. 1.96e-7 ; |fn|~46.8..47.1 N
+ratio_du_R_over_L~152
+ratio_fn_R_over_L~152
+
+|ux_free| layer0(L-near 0.4925) mean~3.83e-7
+|ux_free| layer3(R-near 0.5075) mean~6.36e-7
+ratio_ux_free_R_over_L~1.66   (NOT ~150)
+
+|ux_proxy| L mean~3.82e-7 ; R mean~8.32e-7 ; ratio~2.18
+
+R example: ux_p=-8.33e-7, ux_f=-6.37e-7 -> du=+1.96e-7
+  => relative opens mainly because PROXY moves farther than FREE
+
+------------------------------------------------------------
+force balance on FREE at QS end
+------------------------------------------------------------
+R PF |fn|~47 N but free_fx_total only ~4e-4 .. 5e-4 N
+=> FF (and other) nearly cancel PF on free (net Fx ~ QS residual)
+L: |fn|~0.3 N, free_fx_total ~1e-5 .. 8e-5 (also near cancel)
+
+dem_damp=velocity scale only (not a stored force)
+inertia m*ax ~0 at settled QS
+
+FEM acts on FREE only via PF (no direct FEM force on FREE)
+
+------------------------------------------------------------
+verdict (preliminary; live dump confirms split)
+------------------------------------------------------------
+verdict=R_du_from_proxy_FEM_minus_free_held_by_FF
+first_mechanical_source=
+  R-side dL~2e-7 is relative (ux_free - ux_proxy);
+  FREE |ux| is only O(1) vs L, held by FF network against large PF;
+  PROXY |ux| larger (FEM-driven) is the main opener of R relative du_x.
+not=FREE runaway alone; not missing FEM force on free; not damp as force term
+
+live_dump=free_ux_force_source.csv/.txt after next diag run

@@ -1,0 +1,35 @@
+Section rotation / BC kinematics (PARALLEL_MIN unchanged)
+2x2 end-force QS; tip=-2.816915e-04 |tip_EB/tip|=23.6666
+
+=== BC / omega evolution ===
+fixed: MOTION_UNSET + pin; thy forced 0 each step (rotation LOCKED)
+tip/mid: MOTION_FREE; thy += wy*dt during QS
+peak |wy| during QS = 4.643134e-02
+peak |thy| during QS = 1.082982e-03
+end-state tip mean |wy| ~ 0 if settled (check sphere csv)
+root mean thy = 0.000000e+00 (expect 0)
+tip  mean thy = 1.082982e-03  tip theta_fit = 1.085483e-03  EB tip theta = -1.000000e-02
+  |thy_tip/theta_EB| = 0.1083
+  |theta_fit_tip/theta_EB| = 0.1085
+
+=== Rigid section check (uz scatter) ===
+mean uz_std over bins = 2.307023e-06
+(small uz_std => nearly rigid translation of section)
+
+=== Mid-beam |theta_fit/theta_EB| mean = 0.0304 ===
+=== Mid-beam |kappa/kappa_EB| mean = 0.2235 ===
+
+=== us vs omega/thy participation ===
+mean |us| (integrated in QS) = 5.094003e-10
+mean |us_trans| from uA-uB   = 1.240940e-06
+mean |us_rot| from thy x r   = 1.234713e-06
+ratio |us_rot|/|us_trans|    = 0.9950
+(formal law integrates vs with w x r into us during QS)
+
+=== Why kappa/kappa_EB~0.14 while M/(EI*kappa)~O(1) ===
+Rotation theta (and thus kappa=dtheta/dx) is SUPPRESSED
+vs EB (~ same factor as tip), while M scales with kappa
+so M/(EI*kappa) stays O(1). Root locks thy=0 on 4 spheres;
+wy DOES evolve (peak=4.643e-02) and thy accumulates on free
+spheres, and us includes omega x r path — but the
+equilibrium rotation amplitude remains small (stiff lattice).

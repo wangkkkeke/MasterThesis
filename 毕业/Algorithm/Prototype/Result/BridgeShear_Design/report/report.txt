@@ -1,0 +1,2 @@
+Shear_Design_COMPLETE=YES Bridge_VERIFIED=NO
+best_ks_scale=0.25 e=0.5846 tip=-5.626938e-03 pure=-1.354571e-02

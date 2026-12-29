@@ -1,0 +1,13 @@
+M2 Geometry Gate status board (post freeze + offline rejudge)
+BUILD_STAMP=geom_gate_board_20260826
+
+Composition   PASS
+Topology      FAIL (arr23 fabric)
+OVclean       peers PASS; arr22 FAIL@standard / PASS@extended
+Overall       NOT READY
+
+Definition: Result/CALIB_M2_v2_geom_gate_audit/report/geometry_gate_frozen.txt
+Rejudge:     Result/CALIB_M2_v2_geom_gate_audit/report/offline_rejudge.txt
+
+GO_lock_kn_ks: NO
+GO_T2_Ft: HOLD

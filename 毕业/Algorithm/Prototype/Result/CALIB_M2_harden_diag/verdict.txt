@@ -1,0 +1,28 @@
+Harden diagnostic: PRE vs H0(skip) vs H1(jam_tol)
+NOT formal packing change; Lock unchanged; NO E-nu/T2/Ft
+frozen_geom=Result/CALIB_M2_harden_diag/H0_pre_harden_geom.csv
+
+PRE (jam exit, pre_harden):
+  phi_all=0.794082 phi_int=0.821058 s=0.985741 N=299
+  ov_hard=4.133414e-06 ov_soft=4.133418e-06 n_ov=351
+  Z=3.852843
+
+H0 skip harden (final=PRE expected):
+  phi_all=0.794082 phi_int=0.821058 s=0.985741 N=299 Z=3.852843
+  ov_hard=4.133414e-06 ov_soft=4.133418e-06
+  H0_equals_PRE=YES
+
+H1 jam-aligned harden:
+  phi_all=0.786161 phi_int=0.814781 s=0.980812 N=299 Z=3.779264
+  ov_hard=0.000000e+00 ov_soft=0.000000e+00
+  dphi_vs_PRE=-0.007921 ds=-0.004929
+
+Formal default harden (reference, prior run):
+  phi_post_default~0.786 s~0.981 (from pack_diag)
+  dphi_default_vs_PRE~-0.008
+
+seed_repro=PASS
+phi_gate_0p83_0p85=FAIL (H0~0.794 still short)
+harden_verdict=JAM_TOL_STILL_SHRINKS_S
+root_phi_gap=JAM_PACKING_NOT_HARDEN
+GO_formal_E_nu=NO

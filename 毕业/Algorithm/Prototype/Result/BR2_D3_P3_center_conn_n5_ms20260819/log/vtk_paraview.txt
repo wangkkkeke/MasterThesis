@@ -1,0 +1,8 @@
+BR2_D3_P2diag VTK (symbiotic glyph path)
+files: Mesh Particle Bond Crack Interface Plate
+Particle: center points + radius — Glyph > Sphere
+Interface: PROXY only (toggle)
+Mesh: FEM far field (Opacity ~0.2)
+Plate: thick CONCAVE ARC R=Rd alpha=20deg h_rad=0.004 z=META_THICK
+  contact face at r=R; body outward to R+h; which_plate 0/1
+NO Cutter; NO flat platen; NO beam UV-sphere mesh

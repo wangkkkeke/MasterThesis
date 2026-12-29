@@ -1,0 +1,19 @@
+M2 kn -> E_model map (geometry+topology frozen)
+ks_frozen=1.200000e+08  Ft=immortal
+
+          kn        E_model         nu       R2   nfit
+   1.200e+08   2.475635e+10     0.0000   0.9989      7
+   2.400e+08   4.229077e+10     0.1267   0.9965      7
+   4.800e+08   7.132809e+10     0.3047   0.9985      7
+
+monotonic E(kn): YES
+dE/dkn lo=1.461202e+02 hi=1.209888e+02
+fit_ok(R2>=0.9,nfit>=3,E>0): YES
+topo_frozen: YES
+
+Anchors (observation only, NOT kn retune):
+  case 60 GPa
+  LDB 68-69 GPa
+  kn=1.200e+08 E=2.4756e+10  vs60=0.413  vs68.5=0.361
+  kn=2.400e+08 E=4.2291e+10  vs60=0.705  vs68.5=0.617
+  kn=4.800e+08 E=7.1328e+10  vs60=1.189  vs68.5=1.041

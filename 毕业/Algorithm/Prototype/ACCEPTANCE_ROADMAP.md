@@ -86,7 +86,7 @@ FROZEN
 | **F2.6** | Convergence Audit（settle 判据 vs 全局平衡，收敛判据边界，诊断非 Benchmark） | **PASS / FROZEN** |
 | **F3** | Pure FEM Stress Wave（Free-Free 杆 + 速度脉冲；波速/顺序/能量/波形） | **PASS / FROZEN** |
 | **F4** | Mohr–Coulomb（接口可接则后置） | Planned |
-| **Large Deflection** | 位移 > 2H 验收悬臂 | **仅在 F2 可信之后** |
+| **Large Deflection** | 位移 > 2H 验收悬臂 + Abaqus ≤10% | **PASS**（T10 vs C3D10M，peak err 1.47%；见 `Result/F2_LargeDef/report/`） |
 
 详见：`PHASE0_EXPLICIT_FEM.md`
 
@@ -114,9 +114,9 @@ Claim：共生算法能跑。
 
 | Legacy ID | Alias | Mission | Status |
 |-----------|-------|---------|--------|
-| B2 / B2+ | MV-Tension | kn 标定 + 剖面 | PASS / FROZEN |
+| B2 / B2+ | MV-Tension | kn 标定 + 剖面 | PASS / FROZEN；§4.3 成章包装见 `Result/Ch43_TensionRod/` |
 | B1 / B1R | MV-Cantilever | 界面连续性（旧 B1 ≠ 下文 B1-Ref） | PASS / FROZEN |
-| B3 / B3+ | MV-Wave | 界面传波（+ 波速） | B3 PASS；B3+ 低优先 |
+| B3 / B3+ | MV-Wave | 界面传波（+ 波速） | B3 PASS；B3+ 低优先；§4.3 包装含 B3 波图 |
 
 论文/答辩表述：统称 **Method Verification**。
 
@@ -136,7 +136,7 @@ Symbiotic
 | **B0** | Pure DEM Reference | 对照底座（纯 DEM） | 随 B4/B5 建 |
 | **B1-Ref** | Pure FEM Reference | 对照底座（纯 FEM）；**勿与旧 B1 悬臂混淆** | 随 B4/B5 建 |
 | **B4** | Brazilian | 岩石压溃；三模型对照 | **最高（Acceptance B）** |
-| **B5** | Rock Cutter | 滚刀破岩简易；三模型对照 | **高（Acceptance B）** |
+| **B5** | Rock Cutter | 二维压入。设计：`B5_CUTTER_VERIFICATION_DESIGN.md`。Formal=BLOCKED（等 B4）；B5-E=ALLOWED（`B5E_*`，非正式 PASS） | **高（Acceptance B）· Design FROZEN · Formal BLOCKED · Exploratory ALLOWED** |
 
 > Naming lock: 文档与 Result 目录用 `B1-Ref` / `B0`；旧悬臂继续叫 `B1R`（Method Verification）。
 
@@ -150,20 +150,26 @@ Symbiotic
 
 | Priority | Work | Do now? |
 |----------|------|---------|
-| 5 | F2 Pure FEM Cantilever + Abaqus | **F2 DONE**；Abaqus 对标（Acceptance A）待补真实 Abaqus 数据 |
+| 5 | F2 Pure FEM Cantilever + Abaqus | **DONE / PASS**（小变形 C3D4，peak err 1.29%） |
+| 5 | Large deflection（>2H）+ Abaqus | **DONE / PASS**（T10，peak err 1.47%；`Result/F2_LargeDef/`） |
 | 5 | F2.5 / F2.6 / F3 | **全部 DONE**（Foundation COMPLETED / FROZEN） |
-| 5 | B4 Brazilian（B0 / B1-Ref / Symbiotic 三模型） | Yes |
-| 4 | B5 Rock Cutter | Yes |
+| 5 | B4 Brazilian（B0 / B1-Ref / Symbiotic 三模型） | Yes（Acceptance B 主缺口） |
+| 4 | B5 Formal（等 B4）；B5-E 探针另线（非正式） | Formal **BLOCKED**；Exploratory **ALLOWED** |
 | 2 | F4 Mohr–Coulomb | Later（有接口可接） |
 | 2 | MxSim 输出 | 与 B4/B5 **同步** |
 | 1 | 新 Prototype 功能 | **暂停** |
-| — | Large deflection（>2H） | 仅 F2 通过后 |
 
 ---
 
 ## 7. Milestone one-liner
 
-> Prototype 已证明共生想法可行；距离附件验收，主缺口是 **A：大变形悬臂对标（经 F1→F2）** 与 **B：巴西/滚刀 + 纯 DEM 对照 + MxSim 输出**。
+> Acceptance A（显式 FEM：小变形 + 大变形 >2H vs Abaqus）**已 PASS 可收口**。Prototype 已证明共生想法可行；距离附件验收，主缺口是 **B：巴西三模型 ≤20% + 滚刀 + MxSim 输出**。
+
+### Status note（2026-09-06）
+
+- 策略 A 巴西验收树 A1–A8：**PASS**（论文并列方法；非 D3 默认形态）。  
+- 策略 B / S5 ≤20%：正式同参对照 **另线收尾中**（勿用早期小模型 `BR2_DEM` S5 顶今用）。  
+- 论文侧缺口总表：`MasterThesis/00_Project/GapChecklist_2026-09-06.md`。
 
 ---
 

@@ -1,0 +1,36 @@
+BPM_PACKED Stage A census (CONTACT -> 1:1 -> PARALLEL_MIN)
+Gates: lit-aligned; no Z>=4/6 hard gate; no QS this round
+Bond Law PARALLEL_MIN v0.1 frozen; no SC/T10/V2/BR2
+
+N=23314
+phi_solid=5.0000616875218939e-01   (REPORT only)
+phi_nominal=5.0000616875207637e-01  (ref only)
+porosity=4.9999383124781061e-01
+overlap_pairs=0
+min_lambda=9.9999999999977751e-01   (REPORT only)
+n_candidate=42507
+n_bond=42507
+Z_mean=3.646479  Z_min=0  Z_max=9   (REPORT only)
+floater_Nf=3  n_floater=4909  frac_floater=0.210560  (all, report)
+interior_n=12202  n_floater_int=1436  frac_floater_int=0.117686  (gate)
+cc_largest=22858  cc_cover=0.980441
+frac_ortho=0.195262  frac_diag=0.804738
+
+Direction histogram:
+  axial_x        3528  0.0830
+  lateral_y      2401  0.0565
+  vertical_z     2371  0.0558
+  diag_x        11804  0.2777
+  diag_y        11223  0.2640
+  diag_z        11180  0.2630
+
+Stage A hard gates:
+  overlap==0              : PASS
+  CONTACT n_bond>0        : PASS  (bond=42507)
+  candidate≈bond          : PASS  (cand=42507 bond=42507)
+  floater_int<=0.15       : PASS  (int_frac=0.1177 all=0.2106)
+  cc_cover>=0.95          : PASS  (cover=0.9804)
+  orient anti-SC          : PASS  (ortho=0.195 diag=0.805)
+
+Stage A overall: PASS
+Stage B (macro elastic): NOT RUN this round

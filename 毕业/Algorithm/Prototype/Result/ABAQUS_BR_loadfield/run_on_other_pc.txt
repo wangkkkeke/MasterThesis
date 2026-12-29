@@ -1,0 +1,4 @@
+Copy caseA_arc/brazilian_caseA_arc.inp and caseB_narrow/brazilian_caseB_narrow.inp
+abaqus job=brazilian_caseA_arc interactive
+abaqus job=brazilian_caseB_narrow interactive
+Then export S/U field; fill Abaqus rows into compare_vs_dem.csv

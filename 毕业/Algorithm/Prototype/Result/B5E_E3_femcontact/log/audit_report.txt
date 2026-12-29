@@ -1,0 +1,39 @@
+identity,exploratory, not MultiFracS calibrated
+stage,E3_FEMCONTACT_audit
+formal_pass,FORBIDDEN
+
+=== finding ===
+root_cause,Cutter FEM path enabled on full mesh nodes
+not_root_cause,kn/Ft/packing/gap_tol/Bond/InterfaceBond
+
+=== code_evidence ===
+contact_plate_CONVEX_FEM,YES (plate_contact_apply_to_fem loops all node_num)
+contact_plate_CONVEX_DEM,YES (plate_contact_apply_to_dem loops FREE spheres)
+E2_wall_apply_fem,YES (driver_b5e_e2_sym_indent.c cutter_apply_fem)
+E2_wall_apply_dem,YES
+E2_DEM_only_cutter_gate,NO
+geometry_mask_filters_contact,NO (mask only clips spheres; FEM nodes unrestricted)
+design_constraint,B5_CUTTER_VERIFICATION_DESIGN.md cutter must only hit DEM pocket — NOT implemented in E2
+
+=== probe_numbers ===
+mesh_nodes,578
+mesh_top_y0_nodes,34
+cutter_x_span,[-0.0150,0.0150]
+F_fem_max_over_deltas,1.159070e+06
+gate_CONVEX_FEM_path,1
+gate_top_surface_hits,1
+gate_E2_wires_apply_fem,1
+gate_mask_not_contact_filter,1
+gate_DEM_only_gate_missing,1
+
+=== E3_context ===
+E3_Fdem_PureDEM,1.28e3
+E3_Fdem_SYM,1.31e3
+E3_Ffem_SYM,3.26e5
+interpretation,DEM path VERIFIED; FEM top contact is spurious parallel path
+
+=== recommended_next ===
+fix,add DEM-only cutter contact gate for SYM (disable apply_fem for cutter OR filter FEM candidates)
+do_not,retune kn/Ft/packing/gap_tol for this issue
+do_not,start Formal B5 until FEM top contact RESOLVED
+verdict,exploratory_root_cause_confirmed

@@ -1,0 +1,3 @@
+ADR025-F1 Stage1_Foundation=PASS ProjectAcceptA=OPEN
+tip_Uz=-6.745817e-03 peak|u|=6.747940e-03 need_2h=2.000000e-02
+F1.1=PASS F1.2=FAIL F1.3=PENDING

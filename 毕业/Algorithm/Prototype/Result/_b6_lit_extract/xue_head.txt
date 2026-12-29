@@ -1,0 +1,40 @@
+Computers and Geotechnics 136 (2021) 104230
+Available online 21 May 2021
+0266-352X/© 2021 Elsevier Ltd. All rights reserved.
+Research Paper
+Rock fragmentation induced by a TBM disc-cutter considering the effects of
+joints: A numerical simulation by DEM
+Yadong Xue a,*, Jie Zhou a, Chun Liu b, Mahdi Shadabfar c, Jie Zhang a
+a Key Laboratory of Geotechnical and Underground Engineering of Minister of Education and Department of Geotechnical Engineering, Tongji University, Shanghai, China
+b School of Earth Sciences and Engineering, Nanjing University, Nanjing 210023, China
+c Department of Civil Engineering, Sharif University of Technology, Azadi Avenue, 145888-9694 Tehran, Iran
+A R T I C L E  I N F O
+Keywords:
+TBM
+Rock fragmentation mechanism
+Joint inclination
+Joint orientation
+Joint spacing
+Discrete element method
+A B S T R A C T
+The study of rock fragmentation mechanism significantly contributes to the advancing speed of tunnel boring
+machines (TBMs). In this sense, numerous factors are shaping the rock fragmentation mechanism of their disc-
+cutters. Among them, rock structural parameters, such as joint inclination, orientation, spacing, etc., consider­
+ably impact cutting force as well as rock-cutting process. However, detailed relationships between rock-cutting
+parameters and rock mass ones have not been to date proven, and rock fragmentation mechanism still needs to be
+investigated in depth. In this paper, a three-dimensional (3D) discrete element model of rock-cutting using a disc-
+cutter was established via the high-performance MatDEM software. To simulate the fragmentation performance
+of the rock undergoing the impact load, an elastic–plastic contact model was firstly proposed based on the linear
+elastic contact model, verified by several mechanical experiments. Then, the influence of different joint pa­
+rameters (e.g., joint inclination, orientation, spacing, etc.) on cutting force and rock fragmentation volume was
+examined. At the same time, the effect of joint parameters on specific energy (SE) was calculated to explore the
+joint influence on rock-cutting efficiency. The simulation results show that the elastic–plastic contact model can
+better simulate the plastic deformation characteristics of the brittle rock, and the improved model can imitate the
+generation of the rock fragment structure. As well, the influence of the joint orientation and spacing on the mean
+value of the cutting force and the rock fragmentation volume is obvious, and the propagation mode of the in­
+ternal cracks in the rock varies with reference to the joint orientation. The existence of the joints also decreases
+the rock-cutting SE, and consequently the rock-cutting efficiency can reach the highest level when the joint
+spacing is equal to 50 mm and the joint orientation is about 30◦. The opposite inclination of the joint corre­
+spondingly leads to the opposite change in the rock-cutting parameters, which can be eliminated through
+rotating cutting in practice. This study explores the influence of joint parameters on rock-cutting ones and reveals
+crack distribution mechanism in jointed rock mass.

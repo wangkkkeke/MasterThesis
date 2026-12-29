@@ -1,0 +1,25 @@
+Prototype V2 - P4.1 Bond Break Correctness
+
+Scope: ONE bond, kinematically driven (no dem_step/integration).
+Criterion: Fn=kn*stretch; ACTIVE->BROKEN when Fn>Ft (tension only).
+
+kn=1.000e+06 Ft=50.000 L0=0.010000 stretch_break=Ft/kn=5.000000e-05
+
+n_active_steps(elastic, checked)=200
+n_broken_transitions=1 (expect 1)
+first_break_step=201 first_break_force=5.025000e+01 (Ft=50.000)
+
+Checks:
+  1 Elastic region Fn=kn*stretch (ACTIVE)   PASS
+  2 Exactly one ACTIVE->BROKEN transition   PASS
+  3 break_step/break_force recorded (>Ft)   PASS
+  4 Fn==0 immediately & persistently        PASS
+  5 Never Heal (retract through 0, negative) PASS
+  6 No NaN/Inf                               PASS
+  7 PE==0 after BROKEN (sanity)               PASS
+RESULT: PASS
+
+VTK export: debug hook only (g_debug_vtk=0), not part of
+official acceptance evidence for P4.1 (see Roadmap VTK policy).
+Data: Result/P4/1/curve/bond_history.csv
+Next: P4.2 Crack Evolution.

@@ -1,0 +1,50 @@
+# M2 Geometry LOCK — 2026-09-01
+
+Identity: formal fabric-gated arrangement set for M2 elastic geometry.
+Separate from bpm_cal strength pools (0.05x0.10 / 0.05x0.05).
+
+## Status
+m2_geometry_lock: YES
+fabric_gate: FROZEN
+F_max: 0.015
+OV_HARD_TOL: 1e-10
+post_ovclean: REQUIRED (J3 geom+MD in rect packer)
+composition_seed: 20260819
+
+## Arrangement map
+- REJECT: 20260821, 20260822, 20260823
+- REPLACE: 20260823->20260824
+- NOTE: bpm_cal seed23 remains in strength T0/C0/S0 pools (mech OK);
+  this map applies only to M2 fabric-gated elastic arrangements.
+
+## Formal accepted set (F<=0.015)
+- 20260828: F=0.0027 phi_int=0.8357 Z=3.968
+- 20260819: F=0.0046 phi_int=0.8286 Z=4.000
+- 20260837: F=0.0055 phi_int=0.8310 Z=3.799
+- 20260829: F=0.0113 phi_int=0.8318 Z=3.819
+- 20260824: F=0.0114 phi_int=0.8275 Z=3.931
+- 20260840: F=0.0114 phi_int=0.8182 Z=3.797
+- 20260834: F=0.0120 phi_int=0.8331 Z=3.988
+- 20260827: F=0.0143 phi_int=0.8250 Z=3.956
+
+accepted_seeds: [20260828, 20260819, 20260837, 20260829, 20260824, 20260840, 20260834, 20260827]
+
+## Rejected / failed (excerpt)
+- 20260820: F=0.0164 (F>gate)
+- 20260821: F=0.0168 (manual REJECT)
+- 20260822: F=0.0308 (manual REJECT)
+- 20260823: F=0.0456 (manual REJECT)
+
+## Packing policy (LOCKED)
+- lock_composition=1 with unit preset from composition_seed
+- harden_policy=RECT_HARDEN_SKIP
+- post_ovclean_enable=1, tol=1e-10
+- fabric measured on CONTACT 1:1 topology post-pack
+
+## Non-scope
+- Does NOT change bpm_cal strength LOCK pools
+- Does NOT unlock continuum c_ref/phi_ref as Bond values
+
+verdict: m2_geometry_locked
+freeze: YES_M2_GEOMETRY
+source: d:/WK/毕业/Algorithm/Prototype/Result/CALIB_M2_fabric_accept_probe/report/attempts.csv

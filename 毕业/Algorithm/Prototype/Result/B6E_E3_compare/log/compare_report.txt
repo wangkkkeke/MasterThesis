@@ -1,0 +1,18 @@
+identity,exploratory_compare, not Formal <=20%
+pure_root,Result/B6E_E3_puredem_roll
+sym_root,Result/B6E_E2_R3D_sym_roll
+n_common_steps,221
+F_peak_pure,2.026114e+03
+F_peak_sym,1.769697e+03
+F_peak_ratio_pure_over_sym,1.144893e+00
+Fr_over_Fn_mean_roll_pure,6.387648e-01
+Fr_over_Fn_mean_roll_sym,5.041515e-01
+broken_end_pure,1258
+broken_end_sym,1465
+dF_RMS,1.603001e+02
+dFn_RMS,1.402249e+02
+dFr_RMS,6.263143e+01
+dF_RMS_over_Fpeak_sym,9.058050e-02
+note,Matched geometry/material/timing; PureDEM=full block, SYM=pocket+FEM
+note2,No formal PASS; observational E3 only
+verdict,exploratory_compare_ok

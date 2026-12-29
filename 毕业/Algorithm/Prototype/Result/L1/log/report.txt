@@ -1,0 +1,9 @@
+Level 1 â€?One Tet + One Particle (CONSTRAINED)
+Physics: particle follows FEM by u_p = sum N_i u_i; no Bond
+Metric:  e = |x_p - x_interp| <= 1.000e-12
+Viz:     Result/L1/vtk (mesh+sphere); curve mapping_error.csv
+N=(2.50000000e-01,2.50000000e-01,2.50000000e-01,2.50000000e-01) sum=1.00000000e+00
+Prescribe: node1 ux = u_amp * sin(pi*t), u_amp=1.000000e-03, nstep=40
+emax=0.000000e+00  n_fail=0 / 41
+PASS rule: emax<=tol AND all samples inside tet AND no Bond
+RESULT: PASS

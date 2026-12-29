@@ -1,0 +1,26 @@
+PARALLEL_MIN v0.1 end-force cantilever QS — 4x4 section
+sp=0.0025 nx=400 ny=nz=4; L=1 W=H=0.01 E=6e+10 nu=0.2 P=-1
+Bond/BC/load: same as 2x2 (DISTANCE rcut=1.01*sp, root pin, tip split)
+
+4x4 results:
+  tip=-1.127171e-04
+  |tip_EB/tip|=59.1451
+  EI_eff/EI=59.1451
+  sum|Fs|/sum|Mb|=261.6863
+  |kappa/kappa_EB|~0.0279 (mid 0.4-0.6L ux(z) fit)
+
+2x2 baseline (frozen):
+  tip=-2.816915e-04
+  |tip_EB/tip|=23.6666
+  EI_eff/EI=23.6666
+  sum|Fs|/sum|Mb|=43.4425
+  |kappa/kappa_EB|~0.1358
+
+Ratios 4x4 / 2x2:
+  tip_ratio: 59.1451 / 23.6666 = 2.4991
+  EI_eff/EI: 59.1451 / 23.6666 = 2.4991
+  Fs/Mb: 261.6863 / 43.4425 = 6.0237
+  k/k_EB: 0.0279 / 0.1358 = 0.2058
+
+Verdict (23.7x vs 2x2 under-resolution):
+  Partial change: tip_ratio 4x4=59.15 vs 2x2=23.67; inspect Fs/Mb and k/k_EB.

@@ -1,0 +1,44 @@
+Level 1 Verification Report (locked)
+====================================
+Date: 2026-07-14
+Status: PASS — closed. Do not extend with force mapping / Bond / extra cases.
+
+Purpose
+-------
+Prove one Tet <-> one Particle CONSTRAINED mapping:
+  u_p = sum_i N_i * u_i
+Particle is a discrete representative of the FEM field, not a free DEM body.
+
+Model
+-----
+- 1 linear tet (corner unit tet)
+- 1 particle at centroid, hostTet=0, N=(0.25,0.25,0.25,0.25)
+- Bond_num = 0
+- Motion mode = CONSTRAINED (MOTION_PROXY)
+
+Physics criteria
+----------------
+1. Particle displacement equals FEM shape-function interpolation.
+2. Particle remains inside its host tet.
+3. No Bond used.
+
+Numerical metric
+----------------
+e = |x_p - x_interp|
+PASS if emax <= 1e-12 for all samples (sinusoidal node1 prescribe, 41 steps).
+
+Measured
+--------
+emax = 0
+n_fail = 0
+RESULT: PASS
+
+Artifacts
+---------
+Result/L1/curve/mapping_error.csv
+Result/L1/vtk/step_*_{mesh,spheres,...}.vtk
+Result/L1/log/report.txt
+
+Next level
+----------
+Level 2 — Multi Tet Multi Particle CONSTRAINED field (no Bond, no force mapping).

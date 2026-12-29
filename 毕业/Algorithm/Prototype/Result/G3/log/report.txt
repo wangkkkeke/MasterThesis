@@ -1,0 +1,12 @@
+Phase-2 G3 â€?Integrated DEM Solver (Generatorâ€“Solver Integration)
+N=125 bonds=300 kn=1.000e+06 ux=1.000e-04 spacing=0.0045
+iface_bonds got=25 expect=25  e_fn_max=0.000e+00
+sumF=(1.990e-13,0.000e+00,0.000e+00) dem_steps=1
+Checks:
+  Generator feed (N,bonds)     PASS
+  Rest zero stress             PASS
+  Rigid translation null       PASS
+  Stretch fn=kn*dL (iface)     PASS
+  Action-Reaction sumF=0       PASS
+  dem_step path (hold/move)    PASS
+RESULT: PASS

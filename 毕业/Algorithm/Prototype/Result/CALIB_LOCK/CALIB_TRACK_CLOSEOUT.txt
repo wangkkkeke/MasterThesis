@@ -1,0 +1,57 @@
+# MC Bond material-calibration track — CLOSEOUT
+
+Date: 2026-09-01
+Track: Path A strength calibration (T0/C0/S0 → LOCK)
+Status: CLOSED
+
+## What this closeout covers
+Material parameter lock for MC-Bond under bpm_cal + M2 fabric gate.
+Does NOT close Brazilian disk-center physics (other conversation).
+
+## Locked deliverables
+| Artifact | Path |
+|----------|------|
+| Strength LOCK | Result/CALIB_LOCK/STRENGTH_LOCK.txt |
+| Strength CSV | Result/CALIB_LOCK/STRENGTH_LOCK.csv |
+| M2 geometry LOCK | Result/CALIB_LOCK/M2_GEOMETRY_LOCK.txt |
+| CV policy | Result/CALIB_seed_pool/CV_POLICY.txt |
+| Expanded pool | Result/CALIB_seed_pool/EXPANDED_POOL_REPORT.txt |
+| Joint closure | Result/CALIB_T0_C0_S0_closure/JOINT_CLOSURE.txt |
+| Brazilian gate | Result/CALIB_LOCK/BRAZILIAN_GATE.txt |
+| Brazilian smoke note | Result/CALIB_LOCK/BRAZILIAN_SMOKE_s20.txt |
+| Protocol status | docs/.../15_MC_Bond_strength_calibration_protocol.md §6–7 |
+
+## Locked parameters (do not silent-edit)
+- kn*=4.3e8 N/m
+- ks*=1.29e8 N/m (rk=0.30)
+- ft*=2.4e7 Pa (24 MPa)
+- c*=2.8e8 Pa (280 MPa)
+- phi*=30 deg
+
+## Locked seed pools
+- T0/C0: {20260820, 20260823, 20260829, 20260837}
+- S0 gate: {20260820, 20260823, 20260829}
+- REJECT: {20260821, 20260822}
+- seed37: T0/C0 only (not S0)
+
+## Acceptance snapshot (locked pools)
+- T0: mean σt=6.519 MPa, CV=5.2%, rel_err=5.5% vs 6.9
+- C0: mean UCS=222.9 MPa, CV=3.6%, rel_err=1.3% vs 220
+- S0: 9/9 valid; CV sn5/10/20 = 8.8%/4.4%/1.7%
+- CV Tier A/B: PASS
+
+## Explicit out-of-scope after closeout
+- Brazilian center initiation / LDB crack-locus PASS
+- Retuning ft*/c*/phi* from BTS
+- Formal B6 demo parameter rewrite
+- Continuum c_ref=30 / phi_ref=59 as Bond values
+
+## Re-open rule
+Any change to locked symbols or pools requires:
+1. explicit unlock note
+2. new T0/C0/S0 (+CV) evidence
+3. rewrite STRENGTH_LOCK with new date
+
+verdict: calib_track_closed
+brazilian_physics: OTHER_CHAT
+freeze: YES_STRENGTH + YES_M2_GEOMETRY

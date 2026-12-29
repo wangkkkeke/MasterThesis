@@ -1,0 +1,23 @@
+# Pack resample plan (Path A step 2)
+
+Source: CALIB_M2 fabric_accept_probe (F<=0.015, M2 elastic geometry)
+Action: trial T0/C0 on bpm_cal geometry (0.05x0.10) with BPM_PACK_SEED=candidate
+
+Driver change: CAL_PHI_MIN 0.775 -> 0.785 (reject seed21-like packs)
+
+Existing accept pool: 19, 20, 23
+Manual reject: 21 (low phi/Z), 22 (OVclean/T0 outlier)
+
+Fabric PASS replacements (sorted by F):
+  - seed 20260828: F=0.0027 phi_int=0.8357 Z=3.968
+  - seed 20260837: F=0.0055 phi_int=0.8310 Z=3.799
+  - seed 20260829: F=0.0113 phi_int=0.8318 Z=3.819
+  - seed 20260824: F=0.0114 phi_int=0.8275 Z=3.931
+  - seed 20260840: F=0.0114 phi_int=0.8182 Z=3.797
+  - seed 20260834: F=0.0120 phi_int=0.8331 Z=3.988
+  - seed 20260827: F=0.0143 phi_int=0.8250 Z=3.956
+
+T0 trial batch (this run): ['20260828', '20260837', '20260829', '20260824', '20260840']
+Gate after T0: pack phi>=0.785, Z>=3.85, valid, end_effect=0
+Then C0 c280 for T0-pass seeds.
+

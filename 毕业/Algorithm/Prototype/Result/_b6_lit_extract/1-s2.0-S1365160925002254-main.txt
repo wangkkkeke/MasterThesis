@@ -1,0 +1,1079 @@
+FILE: 1-s2.0-S1365160925002254-main.pdf
+PAGES: 13
+
+Experimental and numerical study on rock breaking characteristics of TBM 
+disc cutter under coupled static-dynamic loading
+Zenghui Liu a,b, Shouwu Su a,b, Shiguang Zhao a,b, Yanlong Zheng c,*
+a Engineering Research Center of Dredging Technology, Hohai University, Changzhou, 213022, Jiangsu, China
+b College of Mechanical and Electrical Engineering, Hohai University, Changzhou, 213022, Jiangsu, China
+c School of Civil Engineering, Southeast University, Nanjing, 211189, China
+A R T I C L E  I N F O
+Keywords:
+TBM disc cutter
+Linear cutting tests
+Coupled static-dynamic loading
+Finite-discrete element method
+Rock-breaking efficiency
+A B S T R A C T
+Coupled static-dynamic loading is a promising technique for enhancing the rock-breaking efficiency of tunnel 
+boring machines (TBMs) under hard rock conditions. This study investigates the effects of coupled static-dynamic 
+loading on the rock-breaking characteristics of TBM disc cutters using scaled linear cutting tests and finite­
+–discrete element method (FDEM) simulations. Scaled test results indicate that, compared to static loading, 
+coupled static-dynamic loading reduces the cutting coefficient by up to 27 % and specific energy by up to 46 %. A 
+validated FDEM model is developed to explore the influence of cutting penetration, speed, spacing, and impact 
+force and frequency on cutting forces and rock fragmentation when using full-scale disc cutters. Numerical 
+simulations reveal that specific energy decreases with increasing penetration, speed, and impact force up to an 
+optimal threshold, beyond which efficiency declines. Too small a cutting spacing leads to excessive fragmen­
+tation, while overly large spacing results in incomplete breakage. High impact frequencies can induce repeated 
+rock failure and reduce efficiency. These findings confirm the potential of coupled static-dynamic loading to 
+substantially improve TBM rock breaking efficiency in hard rock environments and provides valuable guidance 
+for the design and optimization of TBM cutters and operational parameters.
+1. Introduction
+Tunnel boring machines (TBMs) use disc cutters to fracture rocks by 
+applying thrust and torque on the cutterhead, which generates localized 
+stresses and initiates rock chipping.1 However, in challenging geological 
+conditions, such as high rock strength, high confining pressure, and high 
+quartz content, disc cutters often experience accelerated wear and 
+frequent 
+abnormal 
+failure.2,3
+Engineering 
+reports 
+show 
+that 
+cutter-related costs account for approximately one-third of the total 
+excavation construction budget, and cutter maintenance can account for 
+one third of the construction time.4 Under extreme conditions, excessive 
+cutter wear and low advance rates even leads to termination of TBM 
+tunneling.5
+To enhance the rock-breaking performance of disc cutters in hard 
+rocks, researchers have focused on improving cutter capacity and 
+employing auxiliary techniques. These techniques can be broadly cate­
+gorized into two types: (1) creating free surfaces in or on the rock to 
+promote crack propagation and reduce rock mass integrity,6 and (2) 
+applying auxiliary loads to enhance rock cutting. For instance, predrilled 
+holes or slits7,8 can generate free surfaces within the rock, compromising 
+its integrity and facilitating rock breakage. High-pressure waterjets 
+create troughs of specific penetrations on the rock surface, forming free 
+surfaces that alleviate the stress experienced by the cutter during the 
+rock-breaking process, thereby improving efficiency.9,10 Microwave 
+irradiation can induce local damage and global damage which can 
+significantly improve the performance of TBMs,11 roadheaders12 and 
+impact hammers.13 Other techniques, such as laser14 have also been 
+explored.
+The concept of vibration-assisted rock cutting dates back to 1977, 
+when Burton et al. (1997)15 found that vibration cutting reduced forces 
+by up to 80 % in frozen soil, demonstrating the beneficial effects of vi­
+bration cutting. Hood and Alehossein (2000)1 applied vibration cutting 
+to rocks using disc milling cutters and reported lower tool wear and 
+reduced cutting forces. Zhao et al. (2005, 2011)16,17 observed that 
+coupled static and dynamic loading can increase the rock breaking ef­
+ficiency of polycrystalline diamond compact cutters and there exists an 
+optimal combination of the dynamic and static loads. Tan et al. (2018)18
+and Lin et al. (2023)19 conducted scaled TBM linear cutting tests under 
+* Corresponding author.
+E-mail address: yanlong.zheng@seu.edu.cn (Y. Zheng). 
+Contents lists available at ScienceDirect
+International Journal of Rock Mechanics and Mining Sciences
+journal homepage: www.elsevier.com/locate/ijrmms
+https://doi.org/10.1016/j.ijrmms.2025.106248
+Received 30 May 2025; Received in revised form 3 August 2025; Accepted 13 August 2025  
+International Journal of Rock Mechanics & Mining Sciences 194 (2025) 106248 
+Available online 18 August 2025 
+1365-1609/© 2025 Elsevier Ltd. All rights are reserved, including those for text and data mining, AI training, and similar technologies. 
+
+coupled static-dynamic loading and found that coupled loading in­
+creases the cutting volume and the average fragment size while reducing 
+the specific energy.
+Although the enhancement of dynamic loading in rock breakage 
+efficiency has been confirmed in the tests, the underlying mechanisms 
+remain to be explored. To further elucidate the mechanism, numerous 
+numerical simulations have been performed.16 Liu et al. (2015)20
+employed the Particle Flow Code (PFC) software to investigate the fac­
+tors influencing the rock-breaking efficiency of a single cutter. Their 
+findings indicated that coupled static-dynamic loads facilitates the for­
+mation of shear microcracks, which in turn enhances the rock com­
+pacting nucleus and increases the damage area, thereby improving 
+rock-breaking efficiency. Zhang et al. (2019)21 applied PFC to perform 
+two-dimensional modelling of rock breaking of TBM cutters under 
+coupled static-dynamic loading. Their research demonstrated that the 
+cutter’s penetration increased with both static and dynamic loads, while 
+lateral cracks within the rock propagated more rapidly than the inter­
+mediate cracks, resulting in a significant enhancement in rock-breaking 
+efficiency compared to single static or dynamic loads. The coupling of 
+finite and discrete element methods (FDEM) holds the advantages of 
+both approaches, allowing for effective simulation of fragmentation and 
+crack extension in rocks. This is achieved by incorporating the deletion 
+of failed zero-thickness cohesive units, which can be applied to the 
+mechanics of continuous media to calculate stress-strain relationships, 
+while also addressing contact problems in discontinuous media.22 Wang 
+(2023)23 utilized ABAQUS software to couple finite element and discrete 
+element methods, establishing a three-dimensional FDEM model to 
+study the cracking of rock by a butterfly cutter wedge, thereby revealing 
+the underlying mechanisms.
+While significant progress has been made in understanding coupled 
+dynamic and static loading, limited research has systematically exam­
+ined how individual parameters—such as frequency, impact force, 
+penetration, and cutter spacing—affect rock-breaking efficiency. 
+Furthermore, there is a notable lack of scaled tests and simulations that 
+can provide detailed insights into the rock-breaking mechanisms under 
+coupled loading conditions. To address this gap, this study presents a 
+combined experimental and numerical investigation based on a scaled 
+linear cutting test and a validated FDEM. The influence of key param­
+eters is thoroughly analyzed, providing new insights into impact- 
+assisted cutter design and offering guidance for enhancing the effi­
+ciency of TBM excavation in hard rock conditions.
+2. Scaled experiments
+2.1. Experimental equipment
+In this study, scaled experiments were conducted based on the 
+principle of similarity. The scaled disc cutter was designed using a 17- 
+inch constant cross-section disc cutter as the prototype. The key pa­
+rameters of the prototype cutter and the 1:4 scaled model used in the 
+experiments are presented in Table 1.
+The scaled linear cutting machine, illustrated in Fig. 1, comprises a 
+mechanical system, a dynamic loading system, a hydraulic system, and a 
+signal acquisition system. The mechanical system includes a rigid frame 
+and adjustable components for cutter positioning. The frame serves as 
+the primary structural support, while the adjustable components allow 
+for fine-tuning the cutter’s mounting position to precisely control the 
+cutting location. Cutting penetration is controlled by placing steel plates 
+of corresponding thickness beneath the rock to adjust its height. The 
+dynamic loading system is securely mounted to the frame, with impact 
+forces transmitted to the sensor and the cutter via a shaker and impact 
+sensor connector. The shaker’s output force is regulated by adjusting the 
+voltage or current supplied by a power amplifier, enabling it to deliver a 
+peak impact force of up to 1000 N.
+2.2. Rock materials
+The rock used in this experiment was sandstone, with each sample 
+measuring 340 mm in length, 260 mm in width, and 150 mm in height. 
+The mechanical properties of the sandstone are summarized in Table 2.
+2.3. Experimental design
+2.3.1. Static loading
+To ensure reliable and reproducible cutting force data, the experi­
+ments were designed to perform cutting at four distinct trajectories 
+using identical parameters. A cutting layer was considered complete 
+once all four trajectories have been cut. To mitigate boundary effects,24
+cuts were placed at least 60 mm away from the rock edge. Only the 
+second and third intermediate cutting trajectories were used in data 
+analysis to avoid boundary influence. After each cut, debris on the rock 
+surface was collected and weighed to get the volume. To avoid the 
+excessive impact at high cutting speeds, a constant speed of 20 mm/s 
+was maintained. The cutting spacing was 20 mm, and the cutting 
+penetration was 1.5 mm.
+2.3.2. Coupled static-dynamic loading
+This section attempts to investigate how varying impact forces and 
+frequencies influence the cutting forces and efficiency. Prior research 
+suggests that effective dynamic cutting typically occurs at frequencies 
+between 0 and 100 Hz.25–27 Based on the capabilities of the experi­
+mental equipment, four frequencies were selected: 10 Hz, 20 Hz, 30 Hz, 
+and 40 Hz. Due to inevitable dissipation in impact force transmission, 
+not all output from the shaker reaches the cutter. Calibration was per­
+formed using a mechanical sensor to correlate output voltage with 
+actual impact force. The tested forces were 200 N, 400 N, 600 N, and 
+800 N. Cutting speed, spacing, and penetration remained constant: 20 
+mm/s, 20 mm, and 1.5 mm, respectively. The full parameter matrix is 
+presented in Table 3.
+2.4. Experimental results
+2.4.1. Static loading results
+Due to the inherent heterogeneity of the sandstone material, damage 
+from previous cuts may influence subsequent results. Therefore, based 
+on Gong et al. (2016),25 average values from multi-layer cuts under 
+identical parameters were used for analysis. The force in the direction of 
+the cutter’s movement is the rolling force, while the force perpendicular 
+to the cutter-rock contact surface is the normal force. Fig. 2 shows the 
+normal and rolling forces exerted on the scaled cutter at a 1.5 mm 
+penetration under static loading. The peak normal and rolling forces 
+reach 23.665 kN and 1.042 kN, while the average normal and rolling 
+forces are 14.397 kN and 0.633 kN.
+2.4.2. Effect of impact force
+The effect of impact force magnitude on the cutting forces is illus­
+trated in Fig. 3. Under coupled static-dynamic loading with an impact 
+force of 200 N, the average rolling force drops to 0.510 kN—a reduction 
+of 19 % from 0.633 kN under static loading. For the tested impact force 
+range of 0–800 N, the average rolling force initially decreases before 
+eventually increasing. This behavior is attributed to the impact effect on 
+Table 1 
+Parameters of the prototype and scaled disc cutter.
+Disc 
+cutter
+Cutter 
+diameter 
+(mm)
+Cutting 
+edge width 
+(mm)
+Cutting 
+edge angle 
+(◦)
+Cutting 
+Penetration 
+(mm)
+Cutting 
+Spacing 
+(mm)
+17-inch 
+cutter
+432
+20
+20
+0~8
+80
+Scaled 
+cutter
+108
+5
+20
+0~2
+20
+Z. Liu et al.                                                                                                                                                                                                                                       
+International Journal of Rock Mechanics and Mining Sciences 194 (2025) 106248 
+2 
+
+the cutter: greater impact forces cause more pronounced cyclic impacts, 
+facilitating crack propagation and rock fragmentation. However, when 
+the impact force surpasses a certain threshold, the rock sustains exces­
+sive damage, increasing the cutter load. This is attributed to the cyclic 
+impact promoting crack propagation and fragmentation. Excessive 
+impact, however, causes over-fracturing, increasing resistance. For the 
+normal force, it initially experiences an increase at an impact force of 
+200 N. However, as the impact force increases, its influence on the 
+normal force decreases.
+2.4.3. Effect of impact frequency
+The effect of impact frequency on the cutting forces is illustrated in 
+Fig. 4. It is observed that the average rolling force decreases with an 
+increase in impact frequency. At an impact frequency of 40 Hz, the 
+average rolling force is reduced by roughly 45 % from static loading, 
+indicating a substantial reduction in specific energy. Similar to the effect 
+of impact force on the normal force, the effect of impact frequency on 
+the formal force is insignificant and disregarded. Higher impact 
+frequencies lead to a greater number of shock waves striking the rock per 
+unit time, which may cause secondary damage to already fractured rock 
+fragments.
+2.4.4. Effect of coupled loading on rock cutting
+The cutting coefficient, defined as the ratio of the rolling force to the 
+normal force, reflects the torque required for effective rock breakage by 
+the disc cutter. A lower cutting coefficient implies a smaller torque de­
+mand for effective rock fragmentation. Fig. 5(a) shows that the coeffi­
+cient initially decreases and then increases with rising impact force. This 
+suggests that the rate of reduction in the normal force is lower than the 
+rate of reduction in rolling force, implying that less torque is required for 
+rock breaking. The maximum cutting coefficient under coupled loading 
+is 3.2 % compared to 4.4 % under static loadings, confirming that impact 
+loading reduces the torque needed for rock fragmentation. However, 
+once the impact force exceeds 600 N, the cutting coefficient increases, 
+indicating that the cutter requires more torque to break additional rock. 
+Similarly, the influence of impact frequency on the cutting coefficient is 
+shown in Fig. 5(b). As impact frequency increases, the cutting coefficient 
+Fig. 1. Scaled linear cutting machine used in the study.
+Table 2 
+Mechanical properties of the sandstone samples.
+Rock 
+species
+Density 
+ρ (g/ 
+cm3)
+Elastic 
+modulus 
+E (MPa)
+Poisson’s 
+ratio 
+μ
+Uniaxial 
+compressive 
+strength 
+σc (MPa)
+Tensile 
+strength 
+σt (MPa)
+Sandstone
+2.3
+2500
+0.32
+24.6
+2.7
+Table 3 
+Experimental parameters for coupled static–dynamic loading.
+Experiment 
+No.
+Cutting 
+penetration 
+(mm)
+Cutting 
+spacing 
+(mm)
+Impact 
+force (N)
+Impact 
+frequency 
+(Hz)
+1
+1.5
+20
+200
+10
+2
+400
+10
+3
+600
+10
+4
+800
+10
+5
+400
+10
+6
+400
+20
+7
+400
+30
+8
+400
+40
+Fig. 2. Cutting forces at 1.5 mm penetration under static loading.
+Z. Liu et al.                                                                                                                                                                                                                                       
+International Journal of Rock Mechanics and Mining Sciences 194 (2025) 106248 
+3 
+
+follows a decreasing trend, suggesting that higher impact frequencies 
+lower the torque demand for rock breaking.
+Fig. 6(a) illustrates the relationship between impact force, rock 
+breaking volume, and specific energy. It shows that as the impact force 
+increases, the breaking volume rises while specific energy initially drops 
+then increases. Specific energy is mainly influenced by the work done by 
+the rolling force. As previously discussed, an increase in impact force 
+reduces the rolling force, decreasing the work done by the cutter and 
+leading to a continuous decline in specific energy for rock breaking. 
+However, when the impact force surpasses a certain threshold, the 
+rolling force increases, which increases energy demand.
+Fig. 6(b) illustrates the influence of impact frequency on rock 
+breaking volume and specific energy. It shows that increasing impact 
+frequency enhances rock fragmentation and reduces energy demand up 
+to an optimal point. Beyond this, excessive internal damage and friction 
+between particles hinder energy transfer, increasing specific energy. 
+Under static loading, the specific energy required for rock breaking is 
+34.54 MJ/m3. In contrast, under coupled static-dynamic loading, the 
+minimum specific energy for different impact forces is 19.61 MJ/m3, 
+and for varying impact frequencies, it is 18.69 MJ/m3. This represents a 
+reduction of up to 46 % in specific energy under coupled loading 
+compared to static loading, demonstrating that coupled loading effec­
+tively lowers energy consumption and improves rock-breaking 
+efficiency.
+Fig. 3. Effect of impact forces on cutting forces at 10 Hz. (a) Average rolling force, (b) Average normal force.
+Fig. 4. Effect of impact frequencies on cutting forces at an impact force of 400 N. (a) Average rolling force, (b) Average normal force.
+Fig. 5. Influence of impact parameters on cutting coefficient. (a) Impact force (10 Hz), (b) Impact frequency (400 N).
+Z. Liu et al.                                                                                                                                                                                                                                       
+International Journal of Rock Mechanics and Mining Sciences 194 (2025) 106248 
+4 
+
+3. Scaled simulations
+3.1. Constitutive model
+The FDEM model28 simulates the rock fragmentation process by 
+examining the relationship between stress and displacement within the 
+cohesive units. When subjected to stress in either the normal or 
+tangential direction, the inserted cohesive unit undergoes relative 
+displacement. This interaction generates a pair of stress and displace­
+ment components in the normal direction, as well as two pairs of stress 
+and displacement components in the tangential direction. These com­
+ponents include normal stress tn, normal relative displacement δn, first 
+tangential stress ts, first tangential relative displacement δs, second 
+tangential stress tt and second tangential relative displacement δt. The 
+intrinsic model of the cohesive unit adheres to the bilinear 
+traction-separation relation, as illustrated in Fig. 7, accurately capturing 
+the progressive damage and failure of rock during fragmentation.
+The damage of the cohesive unit in both the normal and tangential 
+directions can be described by an overall damage variable, D, which 
+integrates the damage in each direction. When the cohesive unit deforms 
+elastically, no damage occurs (D = 0). During damage evolution, D 
+ranges from 0 to 1; complete failure is reached when D = 1, at which 
+point the cohesive unit is deleted.
+The damage variables are defined as26: 
+Dn =
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+0
+0 ≤δn < δ0
+n
+δf
+n
+(
+δmax
+n
+−δ0
+n
+)
+δmax
+n
+(
+δf
+n −δ0
+n
+)
+δ0
+n ≤δn < δf
+n
+1
+δf
+n < δn 
+Ds =
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+0
+0 ≤δs < δ0
+s
+δf
+s
+(
+δmax
+s
+−δ0
+s
+)
+δmax
+s
+(
+δf
+s −δ0
+s
+)
+δ0
+s ≤δs < δf
+s
+1
+δf
+s < δs 
+Dt =
+⎧
+⎪
+⎪
+⎪
+⎪
+⎪
+⎨
+⎪
+⎪
+⎪
+⎪
+⎪
+⎩
+0
+0 ≤δt < δ0
+t
+δf
+t
+(
+δmax
+t
+−δ0
+t
+)
+δmax
+t
+(
+δf
+t −δ0
+t
+)
+δ0
+t ≤δt < δf
+t
+1
+δf
+t < δt 
+D =
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅
+D2
+n + D2
+s + D2
+t
+√
+where Dn is the normal damage variable; Ds and Dt are the first 
+tangential and second tangential damage variables; D is the overall 
+damage variable; δmax
+n 
+is the maximum value of normal displacement 
+during loading of the cohesive unit; δmax
+s 
+and δmax
+t 
+are the maximum 
+value of the first tangential and second tangential displacements.
+The damage modes of the cohesive units include tension, shear and 
+hybrid tension-shear. When D = Dn = 1, the cohesive unit exhibits 
+tension damage; when Dn = 0, the cohesive unit exhibits shear damage; 
+the cohesive unit under other conditions exhibits mixed tension-shear 
+damage.
+3.2. Parameter calibration
+To ensure that the mechanical behaviors of the simulated rock align 
+with those of the sandstone used in the experiment, a uniaxial 
+Fig. 6. Influence of impact parameters on breaking volume and specific energy. (a) Impact force (10Hz), (b)Impact frequency (400 N).
+Fig. 7. Constitutive relationship of cohesive element model. (a) Tension, (b) Shear.
+Z. Liu et al.                                                                                                                                                                                                                                       
+International Journal of Rock Mechanics and Mining Sciences 194 (2025) 106248 
+5 
+
+compression test was modeled for calibration. The mesh size of the 
+numerical model significantly influences the simulation results.27
+However, variations in rock strength are minimal when the mesh size is 
+kept within the range of 1–2 mm.29 The specimen used in the simulation 
+matches the experimental dimensions: a Φ50 mm × 100 mm cylinder. 
+The bottom plate was displacement-fixed, while the top plate moved 
+vertically downward at a constant rate of 0.1 mm/s. A tetrahedral mesh 
+was adopted to balance computational accuracy with processing effi­
+ciency. Table 4 provides the microscopic parameters of the cohesive 
+unit.
+Fig. 8(a) shows the failure mode comparison between simulation and 
+experiment, indicating similar inclined shear planes as the dominant 
+failure mode. Fig. 8(b) compares the stress–displacement curves be­
+tween simulation and experiment, confirming that the calibrated model 
+reliably replicates the rock’s mechanical behavior. Therefore, parame­
+ters in Table 4 can well capture the mechanical behaviors of the 
+sandstone.
+3.3. Linear cutting model setup
+To establish the FDEM model for disc cutter linear cutting, the cutter 
+geometry was simplified while preserving its working mechanism. To 
+reduce computation time, the four experimental cutting trajectories 
+were reduced to three in the model, and the cutting length was set to half 
+of the experimental rock sample. The rock dimensions were propor­
+tionally scaled down. All three cutting trajectories in the model were 
+processed simultaneously, the middle cutter was slightly retracted to 
+minimize mutual interference. This modification enhances computa­
+tional speed without compromising accuracy. Only the middle trajectory 
+was used for force and energy analysis to maintain consistency with 
+experimental methodology.
+The model was constructed in ABAQUS, as illustrated in Fig. 9. The 
+rock block size was 170 mm × 130 mm × 50 mm, and the mesh was 
+tetrahedral. Mesh mapping was canceled to enhance randomness in the 
+internal mesh node distribution, allowing more realistic crack propa­
+gation. Mesh refinement was applied near the cutter–rock interface and 
+expected high-damage zones. Zero-thickness cohesive elements were 
+inserted between solid elements using a custom plug-in. The cutter’s 
+dimensions matched the experiment (diameter 108 mm, tip width 5 
+mm). Since the cutter hardness far exceeds that of sandstone, it was 
+modeled as a rigid body.30
+During simulation, the Z-direction 
+displacement was constrained to control penetration while still allowing 
+dynamic stress transmission. Rock base nodes were fully fixed. The 
+cutter moved at 20 mm/s in the X-direction, with rotational freedom 
+around the Y-axis; all other degrees of freedom were constrained.
+In the numerical model, several analysis steps are established to 
+facilitate layer-by-layer cutting of the rock. The first analysis step in­
+volves the cutter adopting a small penetration to roll across the rock 
+surface to achieve pre-conditioning. The second analysis step adjusts the 
+cutter’s trajectory in the Z-direction and modifies the penetration. 
+Lastly, the third analysis step simulates the rock breaking stage under 
+the specified penetration of the cutter.
+3.4. Validation of the numerical model
+To ensure the reliability of the FDEM numerical model in simulating 
+rock cutting, both the rock-breaking behavior and cutting forces were 
+compared against experimental results under static and coupled static- 
+dynamic loading conditions. Fig. 10 presents a visual comparison of 
+the damage effects observed during two key stages of cutting: the plastic 
+extrusion stage and the rock-breaking stage. In the plastic extrusion 
+stage (Fig. 10(a)), the simulation results closely replicate the experi­
+mental observations. The rock beneath the cutter undergoes localized 
+plastic deformation due to the initial compressive stress, forming a 
+shallow groove. Minor cracking is observed at the rock edges. This 
+response is attributed to the relatively small penetration depth and 
+lower cutting force at the beginning of the cutting process, which in­
+duces elastic-plastic deformation without significant fracturing. In the 
+rock-breaking stage Fig. 10 (b)), the simulation captures the formation 
+of multiple larger fragments—clusters of elements detaching as a 
+group—alongside finer rock powder, closely resembling the experi­
+mental outcomes. The damage extends further across the cutting face, 
+particularly near the edges, due to higher penetration and increased 
+cutting force. The rock undergoes both tensile and shear failure, 
+consistent with the complex fracture patterns observed in the 
+laboratory.
+Beyond qualitative validation, the simulation results were quanti­
+tatively compared with experiments under two different loading con­
+ditions, as summarized in Table 5.
+The corresponding cutting force results are shown in Table 6, 
+comparing both average and peak values for rolling and normal forces. 
+The results show good agreement between simulations and experiments. 
+The maximum error in average forces is approximately 14.57 %, and the 
+maximum error in peak forces is 10.34 %, which are within acceptable 
+limits for this type of modeling. Several factors contribute to these dis­
+crepancies: (1) Material heterogeneity and fabrication errors during 
+rock sample preparation introduce variability in experimental results. 
+(2) Experimental uncertainties, such as equipment sensitivity and 
+operational inconsistencies, may affect force measurements. (3) The 
+numerical model’s mesh cannot fully capture the microstructural char­
+acteristics of real rock, such as fine particle interactions. (4) Geometric 
+simplifications in the cutter design and loading mechanism may lead to 
+slight deviations from actual experimental conditions.
+Despite these limitations, the simulated fracture patterns and cutting 
+force curves align well with experimental data. This confirms that the 
+developed FDEM model is capable of accurately reproducing the rock- 
+breaking behavior and cutter response, providing a reliable foundation 
+for further parametric studies.
+4. Full-scale simulations
+To further understand the actual cutting conditions and evaluate the 
+effects of various parameters of coupled static-dynamic loading on the 
+cutting force and specific energy, this section employs a full-scale cut­
+ting simulation. The model features a 17-inch constant cross-section disc 
+cutter whose detailed parameters are listed in Table 1. The rock spec­
+imen used in the study measures 550 mm × 500 mm × 180 mm, with 
+boundary conditions for both the cutter and the rock consistent with 
+previous section. This study utilizes a one-factor-at-a-time approach to 
+assess the individual influence of key parameters—cutting penetration, 
+cutting speed, cutting spacing, impact force, and impact frequency—on 
+cutting performance. Table 7 lists the controlled values and ranges for 
+each parameter. When evaluating the influence of a specific parameter, 
+all other parameters are maintained at the controlled values specified in 
+Table 7.
+Table 4 
+Micromechanical parameters of cohesive element.
+Density ρ (t/mm3)
+2.3e-9
+Tangential rigidity ks/ kt 
+(MPa/mm)
+60000
+Normal rigidity kn (MPa/ 
+mm)
+60000
+Normal tensile strength tmax
+n 
+(MPa)
+6
+Tangential shear strength 
+tmax
+s
+/tmax
+t 
+(MPa)
+10
+Tangential breaking energy 
+Gc
+s/ Gc
+t (N/mm)
+0.38
+Normal breaking energy Gc
+n 
+(N/mm)
+0.2
+​
+​
+Z. Liu et al.                                                                                                                                                                                                                                       
+International Journal of Rock Mechanics and Mining Sciences 194 (2025) 106248 
+6 
+
+4.1. Effect of cutting parameters on linear cutting
+4.1.1. Cutting penetration
+Fig. 11 illustrates the rock-breaking characteristics at varying cutting 
+penetrations. As penetration increases, both the number of cracks and 
+the extent of rock breakage increase significantly. At 1 mm penetration, 
+only a few short cracks are observed beneath the cutter, attributed to 
+limited tensile stress on either side of the cutter tip. As penetration in­
+creases, the tensile stresses on the sides intensify, extending cracks from 
+the groove center toward adjacent grooves. When these cracks coalesce, 
+chipping occurs, producing larger rock fragments. At higher penetration 
+levels, excessive stress leads to over-fragmentation and the formation of 
+numerous smaller fragments, which negatively affects energy efficiency.
+Fig. 11(b) and (c) illustrates the three-dimensional waterfall diagram 
+depicting the rolling and normal forces over time at different cutting 
+penetrations. The curves reveal that the cutting forces fluctuate around a 
+stable baseline throughout the cutting process. Moreover, as the pene­
+tration increases, both the rolling and normal forces exhibit a consistent 
+upward trend.
+To estimate the broken volume, mesh displacement is analyzed: el­
+ements displaced by more than one mesh size are considered damaged, 
+as illustrated in Fig. 12(a). This broken volume is the result of three 
+cutting trajectories; however, we only selected data from the middle 
+trajectory when calculating the average cutting force.
+Fig. 12(b) shows the evolution of average cutting forces at varying 
+cutting penetrations. Under coupled static-dynamic loading, increasing 
+penetration results in approximately linearly increasing rolling and 
+normal forces due to a larger cutter-rock contact area. Fig. 12(c) reveals 
+Fig. 8. Comparison of experimental and numerical simulations. (a) Failure model, (b) Stress-displacement curves.
+Fig. 9. Numerical modeling of rock breaking by the scaled disc cutter.
+Fig. 10. Comparison of numerical simulation and experimental effects. (a) Comparison of plastic extrusion stage, (b) Comparison of rock breaking stage.
+Table 5 
+Numerical simulation validation experiments.
+Experiment 
+number
+Loading 
+conditions
+Cutting 
+penetration 
+(mm)
+Impact 
+force (N)
+Impact 
+frequency 
+(Hz)
+1
+Static loading
+0.5
+0
+0
+2
+Coupled static- 
+dynamic 
+loading
+1.5
+400
+10
+Z. Liu et al.                                                                                                                                                                                                                                       
+International Journal of Rock Mechanics and Mining Sciences 194 (2025) 106248 
+7 
+
+that although crushed volume increases with penetration, specific en­
+ergy first decreases, reaching a minimum at 5 mm, and then rises again. 
+This implies that beyond 5 mm, the additional force required outweighs 
+the gain in fragmentation. Therefore, 5 mm is identified as the optimal 
+penetration under the given conditions.
+4.1.2. Cutting speed
+Fig. 13(a) shows that both average rolling force and average normal 
+force increase with cutting speed. As the cutter moves faster, it engages 
+more aggressively with the rock surface, intensifying dynamic interac­
+tion and requiring higher cutting forces to maintain penetration and 
+fracture formation. Fig. 13(b) illustrates that the volume of fragmented 
+rock increases with cutting speed. However, the specific ener­
+gy—defined as the energy required to break a unit volume of rock­
+—initially decreases, reaches a minimum, and then begins to rise again. 
+At lower speeds, productivity is limited, and energy use is inefficient. As 
+speed increases, fragmentation improves and energy efficiency in­
+creases. However, beyond a certain point, excessive speed results in 
+increased friction, tool wear, and reduced control over the fracture 
+process, all of which contribute to a rise in specific energy. Among the 
+tested speeds, 300 mm/s provides the best balance. It delivers a high 
+fragmentation volume while maintaining a low specific energy value, 
+indicating optimal rock-breaking efficiency. Cutting speeds below this 
+threshold underperform in productivity, while higher speeds reduce 
+energy efficiency and may accelerate cutter wear.
+4.1.3. Cutting spacing
+The influence of cutting spacing on rock fragmentation is analyzed 
+through full-scale numerical simulations. Significant differences in rock- 
+breaking behavior are observed as spacing varied. When the cutting 
+spacing is 80 mm, cracks generated at adjacent cutting positions interact 
+strongly, forming numerous small rock fragments. This interaction 
+limits the outward extension of cracks, resulting in excessive fragmen­
+tation of the rock between cutters and a reduced fragment size. As 
+spacing increases to 90 mm and 100 mm, cracks still interact, but more 
+favorably. The cracks from adjacent cutting positions begin to coalesce 
+more effectively, producing larger rock fragments. This condition 
+Table 6 
+Comparison of numerical simulation and experimental data.
+Cutting forces
+Static 
+loading
+Coupled static-dynamic 
+loading
+Average rolling 
+force
+Experiment
+0.208 kN
+0.445 kN
+Simulation
+0.232 kN
+0.504 kN
+Error
+11.54 %
+13.26 %
+Average normal 
+force
+Experiment
+6.130 kN
+15.073 kN
+Simulation
+7.023 kN
+16.866 kN
+Error
+14.57 %
+11.89 %
+Peak rolling force
+Experiment
+0.372 kN
+1.044 kN
+Simulation
+0.380 kN
+1.152 kN
+Error
+2.15 %
+10.34 %
+Peak normal force
+Experiment
+9.550 kN
+26.392 kN
+Simulation
+8.663 kN
+24.384 kN
+Error
+9.29 %
+7.61 %
+Table 7 
+Parameter settings for full-scale numerical simulation.
+Parameters
+Controlled value
+Range of values
+Cutting penetration (mm)
+5
+1, 3, 5, 7, 9
+Cutting speed (mm/s)
+300
+100, 200, 300, 400, 500
+Cutting spacing (mm)
+100
+80, 90, 100, 110, 120
+Impact force (kN)
+6
+4, 6, 8, 10, 12
+Impact frequency (Hz)
+20
+10, 20, 30, 40, 50
+Fig. 11. Effect of cutting penetrations on rock fragmentation and cutting forces. (a) Rock fragmentation, (b) Rolling force, (c) Normal force.
+Z. Liu et al.                                                                                                                                                                                                                                       
+International Journal of Rock Mechanics and Mining Sciences 194 (2025) 106248 
+8 
+
+represents an optimal state, where the interaction between cutters fa­
+cilitates efficient rock chipping without excessive breakage. However, at 
+wider spacing of 110 mm and 120 mm, the cracks generated beneath 
+each cutter fail to reach adjacent positions. Without sufficient overlap, 
+crack propagation is incomplete, preventing the formation of continuous 
+rock flaking. As a result, large unbroken ridges remain between cutters, 
+reducing rock-breaking efficiency.
+As shown in Fig. 14(a), both the average rolling force and average 
+normal force initially decrease with increasing spacing and then rise 
+again. This is because, at narrow spacing (e.g., 80 mm), the outer cutters 
+compress the rock toward the center, increasing the force required for 
+the middle cutter. As spacing increases, this compressive effect di­
+minishes, leading to a temporary drop in cutting force. Beyond 100 mm, 
+however, the lack of interaction between adjacent cutters causes more 
+resistance, requiring higher cutting forces.
+Fig. 14(b) presents the effects of spacing on crushed volume and 
+specific energy. As spacing increases, the volume of fragmented rock 
+initially increases, then declines. Specific energy follows an inverse 
+Fig. 12. Effect of cutting penetrations on rock crushed volume and specific energy. (a) Calculation of volume of broken rock, (b) Average cutting force, (c) Crushed 
+volume and specific energy.
+Fig. 13. Effect of different cutting speeds. (a) Average cutting force, (b) Crushing volume and specific energy.
+Z. Liu et al.                                                                                                                                                                                                                                       
+International Journal of Rock Mechanics and Mining Sciences 194 (2025) 106248 
+9 
+
+trend—decreasing until spacing reaches 100 mm, then rising rapidly. 
+When spacing exceeds 100 mm, the cutter must expend more energy to 
+fracture isolated zones, lowering efficiency. Conversely, overly small 
+spacing increases the number of cutters required, driving up project 
+costs without significant gains in performance. In this study, the specific 
+energy at a spacing of 90 mm is 19.23 MJ/m3, and at 100 mm, it is 19.56 
+MJ/m3—indicating both are near-optimal. These findings suggest that, 
+given the current parameter set, the ideal cutting spacing lies between 
+90 mm and 100 mm. Selecting an appropriate spacing is thus crucial to 
+achieving efficient rock breakage and minimizing cutter wear and en­
+ergy consumption.
+4.2. Effect of impact parameters on linear cutting
+4.2.1. Impact force
+Fig. 15(a) reveals distinct trends in how rolling and normal forces 
+respond to increasing impact force. As the impact force increases, the 
+average rolling force initially decreases and then rises, while the average 
+normal force exhibits a continuous downward trend. At impact forces 
+below 10 kN, the cutter delivers stronger dynamic stress to the rock, 
+promoting crack propagation and increasing fragmentation. This re­
+duces resistance and lowers both cutting forces, particularly the rolling 
+force. However, when the impact force exceeds 10 kN, the rock beneath 
+the cutter experiences greater vertical compressive stress, which com­
+pacts the fragmented rock powder (the so-called “rock powder 
+Fig. 14. Effect of different cutter spacings. (a) Average cutting force, (b) Crushing volume and specific energy.
+Fig. 15. Effect of different impact forces on rock fragmentation. (a) Average cutting force, (b) Crushing volume and specific energy, (c) Cutting force and specific 
+energy reduction rate.
+Z. Liu et al.                                                                                                                                                                                                                                       
+International Journal of Rock Mechanics and Mining Sciences 194 (2025) 106248 
+10 
+
+
+---PAGE 11---
+conditions, an impact frequency of 40 Hz provides the most efficient 
+balance between fragmentation and energy consumption.
+5. Conclusions and future work
+5.1. Conclusions
+This paper compares the rock breaking characteristics of disc cutters 
+under coupled static-dynamic loading and static loading, utilizing both 
+experimental and simulation methods. This study lies in the validation 
+of the simulation model’s effectiveness through scaled tests, enabling 
+full-scale simulations that reveal microscopic rock fracture patterns and 
+provide critical data on cutting forces, fragmentation volumes, and 
+specific energy consumption, offering valuable insights for the design 
+and optimization of TBM disc cutters. The following conclusions are 
+drawn: 
+(1) Scaled experiments show that under coupled static-dynamic 
+loading, the average rolling forces can be reduced by at least 
+19 % at a cutting penetration of 1.5 mm compared to static 
+loading. Initially, the cutter experiences a greater normal force 
+due to the impact force compared to the static loading phase, and 
+as the impact force increases, the normal force subsequently de­
+creases. Furthermore, with the rise in impact force, the average 
+rolling force initially decreases before eventually increasing. This 
+is because, when the impact force surpasses a certain threshold, 
+the rock sustains excessive damage, increasing the cutter load.
+(2) Additionally, it is observed that the average rolling force de­
+creases with an increase in impact frequency. Initially, the cutter 
+experiences a higher normal force due to the impact force when 
+compared to the static loading phase. As the impact frequency 
+rises, the normal force subsequently diminishes. Higher impact 
+frequencies lead to a greater number of shock waves striking the 
+rock per unit time, which may cause secondary damage to 
+already fractured rock fragments.
+(3) Scaled experiments also show that the cutting coefficient initially 
+decreases and then increases with rising impact force. Under 
+coupled loading, the minimum cutting coefficient was 3.2 %, 
+compared to 4.4 % under static loading, indicating that the 
+application of impact force reduces the torque required for rock 
+breaking. Furthermore, as the impact frequency increases, the 
+cutting coefficient shows a downward trend. Compared to static 
+loading, the maximum reduction in the specific energy of the 
+cutter under coupled loading is 46 %, indicating that coupled 
+loading effectively reduces the specific energy of the cutter and 
+enhances rock-breaking efficiency.
+5.2. Future work
+When subjected to impact loading, the stresses generated within the 
+cutter may influence its rock-breaking performance and service life. 
+Subsequent numerical simulation studies can model the cutter as an 
+elastic body instead of a rigid body, allowing for an examination of the 
+effects of coupled static-dynamic loading parameters on the cutter. 
+Moreover, in the full-scale simulations, sandstone with low-strength is 
+adopted. In the future, simulations should be conducted on high- 
+strength rocks.
+CRediT authorship contribution statement
+Zenghui Liu: Writing – original draft, Supervision, Resources, 
+Project administration, Methodology, Investigation, Funding acquisi­
+tion, Formal analysis, Data curation, Conceptualization. Shouwu Su: 
+Writing – original draft, Investigation, Formal analysis, Data curation. 
+Shiguang Zhao: Writing – original draft, Software, Investigation, 
+Formal analysis, Data curation. Yanlong Zheng: Writing – review & 
+editing, Supervision, Resources, Formal analysis, Conceptualization.
+Declaration of competing interest
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper.
+Acknowledgment
+This study was supported by the Natural Science Foundation of 
+Jiangsu Province, China (BK20241781), the China Postdoctoral Science 
+Foundation (2021M690879), the Fundamental Research Funds for the 
+Central Universities (B240203002, 2242025K30027), the National 
+Natural Science Foundation (52371275), the Changzhou Applied Basic 
+Research Program (CJ20230044).
+Data availability
+Data will be made available on request.
+References
+1. Hood M, Alehossein H. A development in rock cutting technology. Int J Rock Mech 
+Min Sci. 2000;37(1-2):297–305.
+2. Barla G, Pelizza S. Tbm Tunnelling in Difficult Ground Conditions. Accessed May 23, 
+2025. https://dx.doi.org/.
+3. Gong Q, Yin L, Ma H, Zhao J. TBM tunnelling under adverse geological conditions: 
+an overview. Tunn Undergr Space Technol. 2016;57:4–17. https://doi.org/10.1016/j. 
+tust.2016.04.002.
+4. Ren DJ, Shen SL, Arulrajah A, Cheng WC. Prediction model of TBM disc cutter wear 
+during tunnelling in heterogeneous ground. Rock Mech Rock Eng. 2018;51(11): 
+3599–3611. https://doi.org/10.1007/s00603-018-1549-3.
+5. Zheng YL, Zhang QB, Zhao J. Challenges and opportunities of using tunnel boring 
+machines in mining. Tunn Undergr Space Technol. 2016;57:287–299. https://doi.org/ 
+10.1016/j.tust.2016.01.023.
+6. Xia YM, Guo B, Cong GQ, Zhang XH, Zeng GY. Numerical simulation of rock 
+fragmentation induced by a single TBM disc cutter close to a side free surface. Int J 
+Rock Mech Min Sci. 2017;91:40–48. https://doi.org/10.1016/j.ijrmms.2016.11.004.
+7. Xu H, Gong Q, Liu D, Xu C, Yin L, Han B. Study on interaction between TBM cutter 
+and assisting kerfs based on full-scale cutting tests. Int J Rock Mech Min Sci. 2025; 
+191, 106120. https://doi.org/10.1016/j.ijrmms.2025.106120.
+8. Zhang Q, Song RF, Li AJ, et al. Influence of cutting speed of TBM hob on rock 
+breaking performance under the action of prefabricated slotting. Coal Eng. 2023;55 
+(12):203–208.
+9. Stoxreiter T, Martin A, Teza D, Galler R. Hard rock cutting with high pressure jets in 
+various ambient pressure regimes. Int J Rock Mech Min Sci. 2018;108:179–188. 
+https://doi.org/10.1016/j.ijrmms.2018.06.007.
+10. Jiang Y, Zeng J, Jing L, Xu C, Xiong F. Numerical study on the rock breaking 
+mechanism of high-pressure water jet-assisted TBM digging technique based on 2D- 
+DEM modelling. Front Earth Sci. 2023;10, 1047484.
+11. Ning B, Liu F, Liu H, Xia Y. Experimental study on rock breaking using a microwave- 
+assisted tunnel boring machine cutter. Bull Eng Geol Environ. 2024;83(4):114. 
+https://doi.org/10.1007/s10064-024-03632-x.
+12. Shepel T, Grafe B, Hartlieb P, Drebenstedt C, Malovyk A. Evaluation of cutting forces 
+in granite treated with microwaves on the basis of multiple linear regression 
+analysis. Int J Rock Mech Min Sci. 2018;107:69–74. https://doi.org/10.1016/j. 
+ijrmms.2018.04.043.
+13. Ma Z, Zheng Y, Zhao X, Li J. Microwave-assisted hard rock breakage by impact 
+hammers: heating, fracturing and mechanical breakage. Bull Eng Geol Environ. 2022; 
+81(8):308. https://doi.org/10.1007/s10064-022-02808-7.
+14. Rui F, Zhao GF. Experimental and numerical investigation of laser-induced rock 
+damage and the implications for laser-assisted rock cutting. Int J Rock Mech Min Sci. 
+2021;139, 104653. https://doi.org/10.1016/j.ijrmms.2021.104653.
+15. Burton RT, Ukrainetz PR. Frozen soil cutting using vibratory blades. SAE Trans. 
+1977;86:2113–2119.
+16. Zhao F, Li X, Feng T, Xie S. Theoretical analysis and experiments of rock 
+fragmentation under coupling dynamic and static loads. Chin J Rock Mech Eng. 2005; 
+(8):1315–1320.
+17. Zhao F, Xie S, Pan J, Huang S. Numerical simulation and experimental investigation 
+on rock fragmentation under combined dynamic and static loading. Chin J Geotech 
+Eng. 2011;33(8):1290–1295.
+18. Tan Q, Kong H, Xia YM, Yi L. Experimental research of TBM disc cutter cutting rock 
+on different load case. J Railw Sci Eng. 2018;15(11):2956–2963. https://doi.org/ 
+10.19713/j.cnki.43-1423/u.2018.11.028.
+19. Lin L, Xia Y, Zhang X, Yi L, Fu J. Comparison study on rock breaking characteristics 
+of disc cutters under coupled static–dynamic loads and static loads. C R Mec. 2023; 
+351(G1):1–15. https://doi.org/10.5802/crmeca.163.
+Z. Liu et al.                                                                                                                                                                                                                                       
+International Journal of Rock Mechanics and Mining Sciences 194 (2025) 106248 
+12 
+
+
+---PAGE 12---
+20. Liu J, Cao P, Jiang Z, Liu J, Tan XW. Simulation of TBM cutter penetration under 
+static and dynamic coupled loads. J Cent S Univ. 2015;46(4):1393–1401.
+21. Zhang GJ, Tan Q, Lao T. Disc cutter cutting mechanism under different combined 
+dynamic and static loading conditions. J Cent S Univ. 2019;50(3):540–549.
+22. Li X, Zhang Y, Sun X. Numerical analysis for rock cutting force prediction in the 
+tunnel boring process. Int J Rock Mech Min Sci. 2021;144, 104696. https://doi.org/ 
+10.1016/j.ijrmms.2021.104696.
+23. Wang OG. Research on Rock Breaking Performance of dish-shape Cutter Assisted by 
+Advance Kerf. China University of Mining and Technology; 2023. https://doi.org/ 
+10.27623/d.cnki.gzkyu.2022.000223.
+24. Jiang H, Zhang X, Liu S, Cai Z. Research on the mechanism and performance of free- 
+surface rock breakage by a disc cutter. Eng Fract Mech. 2022;264, 108336. https:// 
+doi.org/10.1016/j.engfracmech.2022.108336.
+25. Gong QM, He GW, Zhao XB, et al. Influence of penetration on the rock-breaking 
+efficiency of a TBM cutter. Mod Tunnell Technol. 2016;53(1):62–68. https://doi.org/ 
+10.13807/j.cnki.mtt.2016.01.010.
+26. Wu Z, Zhang P, Fan L, Liu Q. Numerical study of the effect of confining pressure on 
+the rock breakage efficiency and fragment size distribution of a TBM cutter using a 
+coupled FEM-DEM method. Tunn Undergr Space Technol. 2019;88:260–275. https:// 
+doi.org/10.1016/j.tust.2019.03.012.
+27. Kong XX, Liu QS, Zhang QB, Wu YX, Zhao J. A method to estimate the pressure arch 
+formation above underground excavation in rock mass. Tunn Undergr Space Technol. 
+2018;71:382–390. https://doi.org/10.1016/j.tust.2017.09.004.
+28. Yan C, Zheng Y, Wang G. A 2D adaptive finite-discrete element method for 
+simulating fracture and fragmentation in geomaterials. Int J Rock Mech Min Sci. 
+2023;169, 105439. https://doi.org/10.1016/j.ijrmms.2023.105439.
+29. Jiang H, Cai Z, Zhao H. Numerical study of hard rock breakage under indenter 
+impact by the hybrid FDEM. Eng Fract Mech. 2020;233, 107068. https://doi.org/ 
+10.1016/j.engfracmech.2020.107068.
+30. Kang Y, Yang R, Yang L, et al. Study on the influence of cutterhead cone angle on 
+rock breaking by double disc cutters in shaft boring machines. Int J Rock Mech Min 
+Sci. 2025;191, 106127. https://doi.org/10.1016/j.ijrmms.2025.106127.
+Z. Liu et al.                                                                                                                                                                                                                                       
+International Journal of Rock Mechanics and Mining Sciences 194 (2025) 106248 
+13 

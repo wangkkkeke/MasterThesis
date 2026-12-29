@@ -1,0 +1,20 @@
+Prototype V2 - P1 Proxy Kinematics
+
+Question: does the Proxy strictly follow its Host Tet's motion?
+Scope: FEM -> Host Tet -> Shape Function -> Proxy ONLY.
+No force / DEM / InterfaceBond / Bond break / Symbiotic Runtime involved.
+
+Setup: 1 reference unit Tet (0,0,0)-(1,0,0)-(0,1,0)-(0,0,1); 1 Proxy sphere at (0.20,0.30,0.15).
+Host Tet resolved = 0 (only candidate). Shape function weights fixed at assignment.
+
+Tolerances: |err_u| < 1.0e-09, |err_v| < 1.0e-09, |sum(Ni)-1| < 1.0e-09
+
+P1-A Static Identity       PASS
+P1-B Rigid Translation     PASS
+P1-C Affine Deformation    PASS
+P1-D Rigid Rotation        PASS
+
+OVERALL: PASS
+
+Metrics table: Result/P1/curve/kinematics.csv
+  (Position Error, Velocity Error, Shape Function Sum, Barycentric range, NaN/Inf)

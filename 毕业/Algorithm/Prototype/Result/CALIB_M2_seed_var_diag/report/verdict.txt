@@ -1,0 +1,13 @@
+M2 seed-variance diagnostic
+BUILD_STAMP=seed_var_diag_20260826
+kn=4.000000e+08 ks=1.160000e+08 (fixed; NOT locked)
+PRIMARY_SET=19/20/21/23  COMPLETENESS=22
+primary_elastic_ok=4 / 4
+nu_estimator_span>0.03_any_seed=YES
+lat_force_ratio>0.15_any_seed=NO
+n_strong_corr_nu=2  n_strong_corr_E=0
+CAUSE: PACKING_REPRODUCIBILITY_FIRST
+GO_lock_kn_ks: NO
+GO_T2_Ft: HOLD
+Brazilian: HOLD
+NOTE: this run does not lock kn/ks and does not open T2.

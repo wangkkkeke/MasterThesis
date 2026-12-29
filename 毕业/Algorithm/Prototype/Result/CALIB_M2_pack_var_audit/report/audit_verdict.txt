@@ -1,0 +1,30 @@
+M2 packing-variance root-cause audit
+BUILD_STAMP=pack_var_audit_20260826
+scope: read-only; no algorithm change; no lock; no T2
+focus: seed20 vs seed23 (+19 ref)
+
+ROOT CAUSE (ranked)
+1. PRIMARY — RSA/start particle-count fork
+   - start_N: 20=290, 23=305 (d=+15); N stays nearly fixed to jam_exit
+   - N0 comes from seed-dependent unit radii draw -> E[R^2] -> different N0
+   - start_phi already differs (~0.580 vs 0.586); early void-fill does not close the N gap
+2. SECONDARY — jam path / recovery diverge on top of different N
+   - stages 36 vs 28; recov 97 vs 79; drift_calls 26 vs 17
+   - alpha-Z and orient evolve differently (exit Z_alpha 4.25 vs 4.42)
+   - CONTACT at POST_PACK already: Nb 499 vs 550 (d=51), Z_int 3.69 vs 3.89, fabric 0.028 vs 0.016
+3. OVclean — NOT the main bifurcation
+   - dNb: +1 (seed20) / +6 (seed23); gap widens only +5
+   - fabric almost unchanged; positions-only cleanup
+   - CONCLUSION: OVclean does not create the Nb/Z/fabric seed gap
+
+KEY OBSERVATION
+- exit_phi close (0.805 vs 0.808) while CONTACT topology far apart
+- phi alone cannot gate reproducibility; Nb / Z_int / fabric required
+
+GATE DRAFT: report/gate_draft.txt (NOT frozen)
+DETAILS: report/bifurcation_20_vs_23.txt
+STAGE CSV: report/stage_summary.csv
+
+GO_lock_kn_ks: NO
+GO_T2_Ft: HOLD
+Brazilian: HOLD

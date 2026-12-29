@@ -1,0 +1,29 @@
+DEM effective shear stiffness GA_eff diagnostic
+PARALLEL_MIN v0.1 unchanged; sp=0.005 2x2; P=-1
+
+Continuum: GA_c=E*W*H/(2(1+nu))=2.500000e+06
+Continuum Timoshenko delta_shear=P*L/GA_c=-4.000000e-07 (negligible vs EB)
+Continuum delta_EB=-6.666667e-03
+
+A) Pure transverse-shear probe (uz=s*DU_SH, DU=1.0e-07):
+  GA_probe=1.963495e+06  GA_probe/GA_c=0.7854
+  V_probe=1.963495e-01  gamma_probe=0.000000e+00
+  sum|Fs|/sum|Mb|=39073558629063253209397390737408.0000  pe_Fs/pe_Mb=9768389657275895119872.0000
+
+B) End-force cantilever QS:
+  tip=-2.815896e-04  tip_EB=-6.666667e-03  |tip_EB/tip|=23.6751
+  delta_total=-2.815896e-04  delta_EB=-6.666667e-03  delta_shear_cont=-4.000000e-07
+  delta_shear_resid=delta-(delta_EB+delta_s_cont)=6.385477e-03
+  Timoshenko GA_inv=P*L/(delta-delta_EB): 1.000000e+30  (GA_c/GA_inv=0.0000e+00)
+  Field mid gamma=7.601948e-05  GA_field=V/gamma=1.315452e+04
+  GA_field/GA_c=0.0053  GA_field/GA_probe=0.0067
+  gamma root/mid/tip: 0.000e+00 / 7.602e-05 / 1.088e-03
+  uz_warp_rms(mid)=1.892098e-07
+  sum|Fs|/sum|Mb|=43.4443  pe_Fs/pe_Mb=0.0054
+
+Comparison / verdict on 23.7x vs discrete shear stiffness:
+  stiff_factor |tip_EB/tip|=23.6751
+  probe GA/GA_c=0.7854 (pure shear ~continuum-soft)
+  cantilever GA_field/GA_probe=0.0067
+  cantilever Fs/Mb=43.4 vs probe Fs/Mb=39073558629063253209397390737408.0
+  Timoshenko split: beam stiffer than EB-only; cannot assign extra flexibility to shear — excess stiffness is non-Timoshenko shear compliance (locked lattice bending/shear path).

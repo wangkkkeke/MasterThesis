@@ -1,0 +1,7 @@
+ADR027 Phase 4.3 — NEVER vs PP-break contrast
+Interface: pc_attach fail_mode=NEVER (not bond_ft)
+Domain:    PP bond with Ft=50.0 broke when Fn=100.0
+n_break=1 bond_active: 1 -> 2
+PC valid after break=1 attach_fz=-8.0000e+02
+Overall: PASS
+VTK: Result/ADR027_Phase4.3/vtk/

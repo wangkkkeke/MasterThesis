@@ -1,0 +1,6 @@
+B6-E0 ParaView (kinematics only)
+files: Disc_step_*.vtk Ground.vtk
+check: disc translates +x while spinning (fins move)
+scheme A: V=omega*R_d, R_roll=R_d fixed
+NO Bond / NO rock breakage expected
+next: B6-E1 PureDEM after E0 ok

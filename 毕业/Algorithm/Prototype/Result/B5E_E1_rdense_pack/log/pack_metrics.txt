@@ -1,0 +1,72 @@
+case,B5E_E1_rdense_pack
+identity,exploratory packing swap only
+formal_pass,FORBIDDEN
+unique_variable,SC_structured_box -> rect_random_dense
+box_W,8.00000000e-02
+box_H,8.00000000e-02
+box_cx,0.00000000e+00
+box_cy,-4.00000000e-02
+R_min_cfg,1.60000000e-03
+R_max_cfg,2.40000000e-03
+phi_target,8.40000000e-01
+seed,20260827
+
+==== GEOMETRIC_GENERATION_METRICS (this round ONLY) ====
+note,initial geometry after O'Hern packer; no MultiFracS force/Bond/indent
+generator,sphere_generate_rect_random_dense
+generator_internal_MD,uses packer-local kn/dt/damp for jamming ONLY; does NOT set proto bond kn/ks/Ft
+N,406
+R_mean,1.98418778e-03
+R_min,1.57712551e-03
+R_max,2.35894720e-03
+R_polydisperse,YES
+nn_mean,3.79594107e-03
+nn_min,3.21405257e-03
+nn_max,4.47632697e-03
+nn_stdev,2.21247760e-04
+phi_2D_area,7.94041435e-01
+phi_jammed_report,7.94041435e-01
+phi_achieved_report,7.94041435e-01
+phi_interior_report,8.12532808e-01
+s_final,9.83064786e-01
+Z_mean_alpha105,3.99507389e+00
+Z_min,1
+Z_max,6
+n_contact_pairs_axis_aligned,0
+n_contact_pairs_near_diagonal,159
+lattice_fingerprint,disordered_random_dense
+pack_converged,1
+n_inserted,1
+overlap_hard_max_geom,0.00000000e+00
+n_overlap_pairs_geom,0
+
+==== MECHANICAL_STATE_METRICS (NOT EVALUATED this round) ====
+status,SKIPPED
+reason,E1-PACK geometry-only; no indent loop, no Bond force, no equilibrium under MultiFracS kn/ks/Ft
+MultiFracS_kn,NOT_SET
+MultiFracS_ks,NOT_SET
+MultiFracS_Ft,NOT_SET
+bond_num,0
+indent_steps,0
+F_peak,N/A
+n_broken,N/A
+
+==== COMPARE_VS_SC_BASELINE (E1 spheres_000000) ====
+SC_type,SC_square_lattice_NZ1
+SC_N,441
+SC_R,2.00000000e-03
+SC_nn,3.80000000e-03
+SC_phi_2D,8.65901475e-01
+SC_Z_mean,3.80952381e+00
+delta_N,-35
+delta_R_mean,-1.58122237e-05
+delta_nn_mean,-4.05892558e-06
+delta_phi_2D,-7.18600398e-02
+delta_Z_mean,1.85550082e-01
+SC_nn_stdev,0 (single lattice spacing)
+rdense_nn_stdev,2.21247760e-04
+SC_polydisperse,NO
+rdense_polydisperse,YES
+
+verdict,exploratory_pack_ok
+NOT_FORMAL_PASS,1

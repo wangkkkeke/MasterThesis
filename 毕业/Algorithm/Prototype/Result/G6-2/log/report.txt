@@ -1,0 +1,17 @@
+Phase-2 G6-2 â€?Dynamic Time Loop
+Mission: continuous DEM evolution (Structured SC first).
+Particle source: Structured (SC) (NOT RSA)
+
+N=125 bonds=300 steps=100 dt=1.000e-06
+E0=0.000000e+00 ET_final=0.000000e+00 max_drift=0.000000e+00
+max_displacement=0.000000e+00 max_step_jump=0.000000e+00
+
+Checks:
+  Continuous run (100 steps)           PASS
+  NaN=0 Inf=0 (pos/vel/force/energy)  PASS
+  Energy ~ conserved (no load)        PASS
+  max displacement smooth             PASS
+  VTK step000..step100 + pvd           PASS
+RESULT: PASS
+Next: G6-3 Boundary Loading
+Later: swap input to RSA â€?Solver unchanged

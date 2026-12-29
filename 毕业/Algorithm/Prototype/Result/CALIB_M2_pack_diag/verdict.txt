@@ -1,0 +1,16 @@
+M2 packing diagnostic: recovery-only drift + void-fill + jam
+NOT calibration; Lock phi gate unchanged; no terminal drift
+drift_frac=0.250 (once per failed expansion only)
+phi_all=0.786161 phi_interior=0.814781 band=[0.83,0.85]
+pre_harden: s=0.985741 N=299 phi_all=0.794082 phi_int=0.821058
+post_harden: s=0.980812 N=299 phi_all=0.786161 phi_int=0.814781
+delta_harden: ds=-0.004929 dphi_all=-0.007921 dN=0
+N=299 n_ins=3 n_drift=47 Z_caseC=3.779264
+overlap_max=0.000000e+00 n_ov=0
+R=[1.569737e-03,2.350328e-03] mean=1.992949e-03 unit_family=KEEP
+drift_audit=Result/CALIB_M2_pack_diag/drift_audit.csv
+seed_repro=PASS
+phi_gate=FAIL_SHORT
+Z_gate=PASS
+overlap_gate=PASS
+GO_formal_E_nu=NO

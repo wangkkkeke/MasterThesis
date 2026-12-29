@@ -1,0 +1,14 @@
+RN-011 Phase K1 -- J3 minimal time-sync experiment
+
+Mode: K1 SYNC: proxy->bond->map->fem_step (F^n consumed at n)
+Same model/params as J3. Formal solver API unchanged.
+
+E0=3.125000e-03  max_E=3.149498e-03
+cum W_proxy (F·v·dt)=-1.502726e-02
+cum W_map_same      =1.974309e-02
+cum W_consume (at FEM)=1.897123e-02
+cum W_damp          =-7.951433e-04
+final creation E-E0-cumWd=-1.369101e-05
+max |R_E|=6.652854e-03
+
+VERDICT: ENERGY_BOUNDED

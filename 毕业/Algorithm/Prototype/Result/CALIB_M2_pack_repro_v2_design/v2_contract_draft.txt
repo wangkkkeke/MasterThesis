@@ -1,0 +1,26 @@
+v2 contract draft (NOT implemented this round)
+
+FIXED
+  N
+  {unit_i} multiset  (hence {Ri} at any common s)
+  box geometry
+  jam + OVclean protocol (unchanged algorithms for now)
+
+VARIED for seed recheck
+  arrangement_seed only  (positions / permitted shakes)
+
+DISABLED during calib seed recheck
+  void-fill that draws new radii or changes N
+  coupling composition draw to arrangement_seed
+
+OBSERVE
+  phi_int, Z_int, Nb, fabric_aniso
+  then E, nu (downstream only)
+
+PASS INTENT (qualitative; thresholds deferred)
+  composition identical across seeds
+  topology metrics in a narrow band
+  only then re-run E-nu multi-seed before any kn/ks lock
+
+GO_lock_kn_ks: NO
+GO_T2_Ft: HOLD

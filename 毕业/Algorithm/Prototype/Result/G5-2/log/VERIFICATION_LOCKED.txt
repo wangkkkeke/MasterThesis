@@ -1,0 +1,4 @@
+Prototype Phase-2 G5-2 PASS
+Inactive Tet filter + composite Region verified.
+No Host / Packing / Solver.
+Next: G5-3 Host Search

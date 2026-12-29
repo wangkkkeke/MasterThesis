@@ -1,0 +1,30 @@
+# Candidate seed screen (Path A step 2)
+
+Driver: CAL_PHI_MIN raised to 0.785
+Fabric-resample candidates from M2 probe (F<=0.015)
+
+## Results
+- seed 20260828: PASS phi=0.7890 Z=3.898 sigma_t=6.026 UCS=270.9
+- seed 20260837: FAIL phi=0.7858 Z=3.778 sigma_t=6.915 UCS=217.4
+- seed 20260829: PASS phi=0.7935 Z=3.862 sigma_t=6.371 UCS=214.6
+- seed 20260824: PASS phi=0.7994 Z=3.995 sigma_t=7.201 UCS=238.2
+- seed 20260840: PASS phi=0.7986 Z=3.996 sigma_t=7.154 UCS=288.5
+
+## Ranking (balance T0+UCS)
+- seed 20260824: score=0.483
+- seed 20260829: score=0.583
+- seed 20260840: score=0.938
+- seed 20260828: score=1.383
+
+## Expanded pool trial {19,20,23,37,29}
+- T0: mean=6.402 stdev=0.212 CV=3.3% rel_err=7.22%
+- C0: mean=233.0 stdev=18.1 CV=7.8% rel_err=5.90%
+
+## Recommendation
+- ADD to pool: seed37 (sigma_t=6.91, UCS=217), seed29 (sigma_t=6.37, UCS=215)
+- KEEP: 19,20,23; DROP manual use of 21,22
+- OPTIONAL drop seed19 from reporting (UCS high) once 37/29 confirmed in S0
+- verdict: candidate_screen_ok
+- freeze: NO
+
+proposed_pool: ['20260819', '20260820', '20260823', '20260824', '20260829']

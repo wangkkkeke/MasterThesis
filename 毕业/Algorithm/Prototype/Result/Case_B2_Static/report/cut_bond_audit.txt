@@ -1,0 +1,23 @@
+Case B2 Scheme A — dual-face gap cut audit
+after 20000 coupling steps, Fz_hold=-1 on FEM tip
+
+n_active_all=1165
+=== Cut GAP_X0 x=0.4875 ===
+n_cross=39 n_FF=0 n_FP=39 n_PP=0 n_FP_bridge=39
+sum |fn| FP=2.739155e-04
+FEM face node SigmaFz=8.874140e-06
+
+=== Cut GAP_X1 x=0.5125 ===
+n_cross=36 n_FF=0 n_FP=36 n_PP=0 n_FP_bridge=36
+sum |fn| FP=1.263129e-03
+FEM face node SigmaFz=1.741324e-04
+
+=== Sphere Fz AFTER bonds only ===
+PROXY SigmaFz=1.856398e-04
+FREE  SigmaFz=-1.856398e-04
+
+=== FEM after map + tip_load_fem ===
+FEM root node SigmaFz=0.000000e+00  (expect ~ -1 from tip alone before internal; mapped DEM may alter)
+
+=== Verdict ===
+CLASS=FP_EXIST_BUT_PROXY_NET_FZ_NEAR_ZERO

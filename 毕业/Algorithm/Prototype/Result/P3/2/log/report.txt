@@ -1,0 +1,46 @@
+Prototype V2 - P3.2 Interface Dynamic Continuity
+
+Layout: Free-Free, FEM[0,0.070] | DEM gap[0.070,0.130] | FEM[0.130,0.200]
+kn=3.000e+08 spacing=0.0050 (B1R/P3.1 calibration), damping=0 (energy check)
+Excitation: left-face prescribed axial velocity half-sine pulse (F3-style)
+V0=0.0100 m/s tp=4.000e-06 s dt=1.000e-07 s N_STEPS=731 c_analytic=5477.226 m/s
+
+proxy=1792 free=768 bonds=6976 PF=128 FF=2048
+
+--- P3.2-A Static Ghost Force ---
+RESULT: PASS
+
+--- P3.2-B Rigid-body Ghost Force ---
+RESULT: PASS
+
+--- P3.2-C Dynamic Interface Continuity ---
+Displacement jump  L: peak=3.558539e-09 RMS=1.501815e-09
+Displacement jump  R: peak=4.335513e-09 RMS=1.625588e-09
+Velocity jump      L: peak=1.120503e-03
+Velocity jump      R: peak=1.153605e-03
+
+Probes (x, arrived, t_arrival, peak|vx|):
+  P1 x=0.0175 arrived=yes t=1.700000e-06 peak=5.598415e-03
+  P2 x=0.1000 arrived=yes t=1.420000e-05 peak=3.692831e-03
+  P3 x=0.1475 arrived=yes t=2.330000e-05 peak=3.746355e-03
+  P4 x=0.1825 arrived=yes t=2.930000e-05 peak=4.519997e-03
+Arrival order (t1<t2<t3<t4): PASS
+
+Transmission ratio (REFERENCE only, not a pass/fail gate):
+  P1->Gap(P2)  peak ratio = 0.6596
+  Gap(P2)->P3  peak ratio = 1.0145
+  P1->P4 (overall) peak ratio = 0.8074
+
+Runtime stability: NaN/Inf=none  Etotal(t>tp) drift(range)=39.2026% of baseline
+RESULT: PASS
+
+Checks:
+  1 Static Ghost Force               PASS
+  2 Rigid-body Ghost Force            PASS
+  3 Arrival order (dynamic continuity) PASS
+  4 Runtime stability                 PASS
+  5 Reflection/Transmission coeff.     Reference only (see above)
+OVERALL: PASS
+
+Data: Result/P3/2/curve/wave_history.csv
+Next: P4 Failure Evolution.

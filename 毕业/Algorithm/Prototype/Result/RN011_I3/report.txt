@@ -1,0 +1,17 @@
+RN-011 Phase I-3 -- Pure FEM Brazilian control
+
+No DEM / Proxy / Bond / Mapping. W_map=0.
+
+cum W_ext  = 6.056493e-04
+cum W_int  = -6.051408e-04
+cum W_damp = -2.887108e-07
+cum dKE    = 1.456117e-06
+cum dSE    = 6.039607e-04
+cum Residual = -6.051970e-04
+cum (W_int+dSE) = -1.180130e-06
+max KE=1.456117e-06  max SE=6.042415e-04
+max |per-step Residual|=-1.912309e-08 at step 218908
+
+VERDICT: A_FEM_OK
+
+Compare to I-1 (BR1 with coupling).

@@ -1,0 +1,111 @@
+identity,exploratory E2-VTK Geometry Audit
+formal_pass,FORBIDDEN
+
+=== VTK frame ===
+first_step,0
+last_step,5500
+n_frames,12
+step_interval,500
+steps_list,0 500 1000 1500 2000 2500 3000 3500 4000 4500 5000 5500
+why_few_frames,VTK_EVERY=500 and dump only at 0/every/end; not a crash
+first_break_step,681
+frame_nearest_first_break,500
+gap_frame_to_first_break,181
+has_frame_before_first_break,1
+has_frame_on_or_after_first_break,1
+n_frames_before_first_break,2
+n_frames_on_or_after_first_break,10
+recommend_interval_for_30_frames,190 (est_n=29 over 0..5500)
+recommend_interval_for_45_frames,125 (est_n=45 over 0..5500)
+recommend_interval_for_60_frames,93 (est_n=60 over 0..5500)
+
+=== Particle geometry (definitions) ===
+overlap_aabb,ball intersects specimen AABB of FEM mesh
+note_overlap_aabb,E2 Mesh covers FULL block including DEM pocket;
+note_overlap_aabb2,so FREE/PROXY in pocket ALWAYS overlap Mesh AABB — not a physics bug by itself
+in_FAR_FEM,|x| > band_half+iface_half (placement should be 0)
+clearance,to specimen AABB faces; <0 means ball crosses free surface/sides
+band_half,3.000000e-02
+iface_half,1.000000e-03
+
+--- step 0 FREE ---
+sphere_count,257
+sphere_FEM_AABB_overlap_count,257
+sphere_FEM_minimum_clearance,8.078390e-06
+sphere_clearance_neg_count,0
+sphere_in_FAR_FEM_lane_count,0
+sphere_overlap_and_FAR_count,0
+
+--- step 0 PROXY ---
+sphere_count,61
+sphere_FEM_AABB_overlap_count,61
+sphere_FEM_minimum_clearance,8.825480e-06
+sphere_clearance_neg_count,0
+sphere_in_FAR_FEM_lane_count,0
+sphere_overlap_and_FAR_count,0
+
+--- step 0 OTHER ---
+sphere_count,0
+sphere_FEM_AABB_overlap_count,0
+sphere_FEM_minimum_clearance,nan
+sphere_clearance_neg_count,0
+sphere_in_FAR_FEM_lane_count,0
+sphere_overlap_and_FAR_count,0
+cutter_file_present,1
+
+--- step 3000 FREE ---
+sphere_count,257
+sphere_FEM_AABB_overlap_count,257
+sphere_FEM_minimum_clearance,-1.103658e-04
+sphere_clearance_neg_count,1
+sphere_in_FAR_FEM_lane_count,0
+sphere_overlap_and_FAR_count,0
+
+--- step 3000 PROXY ---
+sphere_count,61
+sphere_FEM_AABB_overlap_count,61
+sphere_FEM_minimum_clearance,8.810220e-06
+sphere_clearance_neg_count,0
+sphere_in_FAR_FEM_lane_count,0
+sphere_overlap_and_FAR_count,0
+
+--- step 3000 OTHER ---
+sphere_count,0
+sphere_FEM_AABB_overlap_count,0
+sphere_FEM_minimum_clearance,nan
+sphere_clearance_neg_count,0
+sphere_in_FAR_FEM_lane_count,0
+sphere_overlap_and_FAR_count,0
+cutter_file_present,1
+
+--- step 5500 FREE ---
+sphere_count,257
+sphere_FEM_AABB_overlap_count,257
+sphere_FEM_minimum_clearance,-1.633586e-04
+sphere_clearance_neg_count,2
+sphere_in_FAR_FEM_lane_count,0
+sphere_overlap_and_FAR_count,0
+
+--- step 5500 PROXY ---
+sphere_count,61
+sphere_FEM_AABB_overlap_count,61
+sphere_FEM_minimum_clearance,8.531890e-06
+sphere_clearance_neg_count,0
+sphere_in_FAR_FEM_lane_count,0
+sphere_overlap_and_FAR_count,0
+
+--- step 5500 OTHER ---
+sphere_count,0
+sphere_FEM_AABB_overlap_count,0
+sphere_FEM_minimum_clearance,nan
+sphere_clearance_neg_count,0
+sphere_in_FAR_FEM_lane_count,0
+sphere_overlap_and_FAR_count,0
+cutter_file_present,1
+
+=== verdict notes ===
+frame_count_issue,YES sparse dump (interval large vs steps_end)
+true_FAR_lane_intrusion,see sphere_in_FAR_FEM_lane_count (should be 0)
+pocket_vs_mesh_overlap,EXPECTED for full-block Mesh + DEM pocket
+proxy_vs_free,interpret PROXY overlap with FEM as interface layer semantics
+cutter_sphere_visual_embed,soft contact + full Glyph radius; separate from FEM audit

@@ -1,0 +1,2 @@
+W1 connected with 2 spokes (not 36) but remaining spokes still net inward/compression; C1 multiplicity alone does not cure
+V0=CONNECTED W1=CONNECTED

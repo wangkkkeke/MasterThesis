@@ -1,0 +1,10 @@
+Symbiotic tensile bar report
+L=0.200000 W=0.020000 H=0.020000 E=6.000000e+10 nu=0.200
+Lf=0.080000 Ld=0.040000 Lr=0.080000
+Fmax=1.20000000e+04 ux_ref=1.00000000e-04
+spheres=640 proxy=512 free=128 bonds=1584 active=336 PF=32
+ux_right=9.94505292e-05 ux_left=0.00000000e+00 rel_err=0.5495%
+KE=2.273607e-09 SE=4.617032e-01
+iface|Fx| left=1.200000e+04 right=1.200002e+04 (target F=1.200000e+04)
+iface rel_err left=0.00% right=0.00%
+RESULT: PASS
