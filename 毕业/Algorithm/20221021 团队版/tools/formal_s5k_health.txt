@@ -1,0 +1,18 @@
+formal_s5k health
+overlap uses the outer rim circle R=0.216 and |z|<0.0113, plus particle radius 0.0028.
+n_fly = displacement > 5 mm or center y > 0.09 m.
+step1_MN_impact=False Fx=0 Fy=0
+console_tail:
+copy_device_to_host-finished!
+copy_device_to_host-finished!
+
+step 5000 璁＄畻-瀹屾垚!
+all-瀹屾垚!
+
+step,Ux_m,Fx_N,Fy_N,Fz_N,Ncontact,max_overlap_mm,contact_xmin,contact_xmax,ymax_m,n_fly,Vcm_m_s
+1,1.201535E-06,0,0,0,0,0,,,0.0722,0,6.48001E-31
+1000,0.001201513,-2.282432E-11,1.488976E-11,-9.909878E-13,0,0,,,0.0722,0,2.55152E-12
+2000,0.002402981,-4.685614E-11,3.090472E-11,1.592021E-12,0,0,,,0.0722,0,4.81553E-12
+3000,0.003604404,-6.782081E-11,4.289595E-11,4.539458E-14,0,0,,,0.0722,0,2.46617E-12
+4000,0.004805784,-9.256682E-11,5.670928E-11,-4.688367E-13,0,0,,,0.0722,0,1.01031E-12
+5000,0.006007118,-257.4886,3560.582,1.132954,5,0.191693,0.00521180615,0.00522541147,0.0722027,0,0.014307

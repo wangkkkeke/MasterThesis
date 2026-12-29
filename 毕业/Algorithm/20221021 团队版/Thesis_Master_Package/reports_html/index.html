@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>硕士论文 FEM–DEM 局部共生全算例阶段汇报手册总览</title>
+<style>
+body { margin:0; font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:#f4f7fb; color:#1f2937; }
+.header {
+  background:linear-gradient(135deg,#0f2942 0%,#1a4b84 100%); color:#fff;
+  padding:38px 48px; box-shadow:0 6px 20px rgba(15,41,66,0.18);
+}
+.header h1 { margin:0 0 8px; font-size:28px; }
+.header p { margin:0; color:#dce8f5; font-size:14.5px; max-width:960px; line-height:1.65; }
+.wrap { max-width:1320px; margin:28px auto 60px; padding:0 28px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(380px, 1fr)); gap:22px; }
+.portal-card {
+  display:flex; flex-direction:column; background:#fff; border:1px solid #dde3ee;
+  border-radius:12px; overflow:hidden; text-decoration:none; color:inherit;
+  box-shadow:0 3px 10px rgba(0,0,0,0.04); transition:transform 0.18s, box-shadow 0.18s;
+}
+.portal-card:hover { transform:translateY(-4px); box-shadow:0 12px 26px rgba(26,75,132,0.14); }
+.thumb { height:200px; background:#f8fafc; overflow:hidden; border-bottom:1px solid #e5eaf2; display:flex; align-items:center; justify-content:center; }
+.thumb img { width:100%; height:100%; object-fit:cover; }
+.pbody { padding:16px 20px 20px; flex:1; display:flex; flex-direction:column; }
+.pchap { font-size:12px; font-weight:700; color:#1a4b84; text-transform:uppercase; letter-spacing:0.5px; }
+.pbody h3 { margin:6px 0 8px; font-size:17px; color:#102a43; }
+.pbody p { margin:0 0 14px; font-size:13px; color:#4b5563; line-height:1.58; flex:1; }
+.pmetrics { display:flex; flex-direction:column; gap:4px; font-size:12px; background:#f1f6fc; padding:9px 11px; border-radius:7px; color:#1e3a5f; }
+.footer-note {
+  margin-top:32px; background:#fff; border:1px solid #dde3ee; border-radius:10px;
+  padding:18px 24px; font-size:13.5px; color:#374151; line-height:1.7;
+}
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>硕士论文 FEM–DEM 局部共生算法全算例阶段汇报手册总览</h1>
+    <p>涵盖第 4 章（静/动力学基础验证：4.1–4.5 五维基准全部验收）与第 5 章（三维准静态/动态/复合断裂及 TBM 工程应用：5.1–5.5 齐备）共 <strong>10 大已验收核心算例</strong>。点击任意卡片即可进入该算例的独立详尽 HTML 阶段汇报手册（含文献对标、实现排雷、几何建模、材料/计算参数、边界条件、ParaView/Origin 实操、高清静帧/曲线、循环 GIF 演示及定量验收表）。</p>
+  </div>
+  <div class="wrap">
+    <div class="grid">
+        <a class="portal-card" href="01_Ch4_1_Uniaxial_P1_Report.html">
+          <div class="thumb"><img src="../../P1_uniaxial_coordination_benchmark/figs/P1_01_Model_Schematic_and_Quasistatic_Equilibrium.png" alt="P1 三维单轴拉压变形协调基准"></div>
+          <div class="pbody">
+            <div class="pchap">第四章 §4.1 · 算例 01</div>
+            <h3>P1 三维单轴拉压变形协调基准</h3>
+            <p>对标 Yahya et al. (2024) 60 mm 标尺，通过 10 组同构准静态算例定量揭示零间隙 HCP 拉压双线性机理、单轮拉伸标定精度与双界面串联柔度律。</p>
+            <div class="pmetrics">
+              <span><strong>纯 FEM 参照精度:</strong> -0.194% / -0.085%</span>
+              <span><strong>拉伸单轮标定模量:</strong> 28.0034 GPa</span>
+            </div>
+          </div>
+        </a>
+        <a class="portal-card" href="02_Ch4_2_Cantilever_Report.html">
+          <div class="thumb"><img src="../../Thesis_Figures_Archive/01_Ch4_2_Cantilever/combo_cantilever_vtk_C1_C2_C3.png" alt="悬臂梁三维弯曲大变形验证"></div>
+          <div class="pbody">
+            <div class="pchap">第四章 §4.2 · 算例 02</div>
+            <h3>悬臂梁三维弯曲大变形验证</h3>
+            <p>在纯弯矩与横向剪力复合应力状态下，对比小变形 EB 解与大变形 Elastica 精确解，检验局部 FEM–DEM 共生模型大挠度（117.3 mm）全过程的位移连续性与轴向缩短精度。</p>
+            <div class="pmetrics">
+              <span><strong>载荷梯度覆盖:</strong> C1 / C2 / C3</span>
+              <span><strong>最大实测挠度:</strong> 117.3 mm (C3, +4.28% vs Elastica)</span>
+            </div>
+          </div>
+        </a>
+        <a class="portal-card" href="03_Ch4_3_StressWave_P0_Report.html">
+          <div class="thumb"><img src="../../Thesis_Figures_Archive/02_Ch4_3_StressWave_P0/combo_P0_vtk_wave_3frames.png" alt="P0 一维弹性应力波跨界面传播"></div>
+          <div class="pbody">
+            <div class="pchap">第四章 §4.3 · 算例 03</div>
+            <h3>P0 一维弹性应力波跨界面传播</h3>
+            <p>通过 Model A（纯 FEM）、Model B（纯 DEM 未标定/标定）与 Model C（FEM–DEM 耦合）三构型对比，定量验证波阻抗匹配、高透射率与低虚假反射。</p>
+            <div class="pmetrics">
+              <span><strong>模型构型:</strong> Model A / B / C</span>
+              <span><strong>物理时长:</strong> 115 μs (46,000 步)</span>
+            </div>
+          </div>
+        </a>
+        <a class="portal-card" href="03b_Ch4_4_Itasca_Settlement_Report.html">
+          <div class="thumb"><img src="../../Thesis_Figures_Archive/08_Ch4_4_Itasca_Settlement/Ch4_4_settlement_validation_curves.png" alt="三维基础沉降与弹性半空间盒状共生验证"></div>
+          <div class="pbody">
+            <div class="pchap">第四章 §4.4 · 算例 04</div>
+            <h3>三维基础沉降与弹性半空间盒状共生验证</h3>
+            <p>对标 Boussinesq–Timoshenko–Fox 有限厚度弹性层理论解与 Itasca FLAC3D–PFC3D 浅基础沉降耦合基准，检验近场 5 面嵌入 DEM 盒 + 远场 FEM 围岩在静力接触压密下的荷载传递与三维沉降泡连续性。</p>
+            <div class="pmetrics">
+              <span><strong>实测等效地基刚度:</strong> 1.4998 GN/m</span>
+              <span><strong>相对 Boussinesq-Fox 误差:</strong> -2.2%</span>
+            </div>
+          </div>
+        </a>
+        <a class="portal-card" href="03c_Ch4_5_Kirsch_Hole_Report.html">
+          <div class="thumb"><img src="../../Thesis_Figures_Archive/09_Ch4_5_Kirsch_Hole/combo_kirsch_vtk_field.png" alt="Kirsch 圆孔应力集中跨界面验证"></div>
+          <div class="pbody">
+            <div class="pchap">第四章 §4.5 · 算例 05</div>
+            <h3>Kirsch（1898）圆孔应力集中跨界面验证</h3>
+            <p>对标经典 Kirsch (1898) 双向不等压（K0=0.5）含圆孔弹性板解析解，检验近孔 5,016 球 HCP 核 + 远场 FEM 围岩在 5:1 环向应力集中与四面 25 μm 对称粘结界面下的位移连续与应力保真度。</p>
+            <div class="pmetrics">
+              <span><strong>远场反力 Fy 偏差 (vs K0):</strong> -2.35% (静力闭合 0.000%)</span>
+              <span><strong>拱顶收敛误差 / 断键:</strong> -0.44% / 0 断键</span>
+            </div>
+          </div>
+        </a>
+        <a class="portal-card" href="03c_Ch4_5_PureShear_Report.html">
+          <div class="thumb"><img src="../../Thesis_Figures_Archive/09_Ch4_5_PureShear/Ch4_5_shear_validation_curves.png" alt="三维跨双界面剪切传力验证"></div>
+          <div class="pbody">
+            <div class="pchap">历史归档 · 不占正式节号（已被 §4.5 Kirsch 替代）</div>
+            <h3>三维跨双界面剪切传力验证（历史保留）</h3>
+            <p>自行设计的三层剪切传力检验。验收对照是同尺寸纯 FEM：SH1 顶面剪力相对 SH0 为 +2.33%，上下闭合 0.13%。名义 GAγ = 12.902 kN 只作参照线。</p>
+            <div class="pmetrics">
+              <span><strong>SH1 相对纯 FEM:</strong> +2.33%</span>
+              <span><strong>SH1 上下闭合:</strong> 0.13%</span>
+            </div>
+          </div>
+        </a>
+        <a class="portal-card" href="04_Ch5_2a_BrazilSplit_Report.html">
+          <div class="thumb"><img src="../../Thesis_Figures_Archive/03_Ch5_2_BrazilSplit/combo_brazil_v3_PPTstyle_Ux.png" alt="巴西劈裂三方法正式对比定版（D_v3）"></div>
+          <div class="pbody">
+            <div class="pchap">第五章 §5.1（原 §5.2a） · 算例 06</div>
+            <h3>巴西劈裂三方法正式对比定版（D_v3）</h3>
+            <p>基于 V100（ctype=11）定版归档 D_v3（WP3-A，x=±16 mm 平壁堆积，N=10,780），完成与全盘纯 DEM（d50_fin_b255）及 LS-DYNA（CDPM4）的三方法峰值承载力、破坏形态、两翼零损伤与单因素演进链完整验收。</p>
+            <div class="pmetrics">
+              <span><strong>共生定版峰值 σ_t:</strong> 1.0021 MPa</span>
+              <span><strong>相对全盘纯 DEM 偏差:</strong> -0.94%</span>
+            </div>
+          </div>
+        </a>
+        <a class="portal-card" href="05_Ch5_2b_CornejoSkew_Report.html">
+          <div class="thumb"><img src="../../Thesis_Figures_Archive/04_Ch5_2b_CornejoSkew/combo_cornejo_vtk_evolution.png" alt="Cornejo 斜界面三维 I+III 断裂"></div>
+          <div class="pbody">
+            <div class="pchap">第五章 §5.2b · 算例 07</div>
+            <h3>Cornejo 斜界面三维 I+III 断裂</h3>
+            <p>对标 Cornejo 经典三维斜切口三点弯梁（246 × 60 × 10 mm），在存在斜向耦合界面的严苛构型下验证三维空间螺旋扭转裂纹扩展能力。</p>
+            <div class="pmetrics">
+              <span><strong>梁体几何尺寸:</strong> 246 × 60 × 10 mm</span>
+              <span><strong>断裂模式:</strong> 三维 I+III 复合</span>
+            </div>
+          </div>
+        </a>
+        <a class="portal-card" href="06_Ch5_2c_SENDB_MixedMode_Report.html">
+          <div class="thumb"><img src="../../Thesis_Figures_Archive/07_Ch5_2c_SENDB_MixedMode/combo_SENDB_4angles_vtk.png" alt="SENDB 砂岩多角度复合断裂"></div>
+          <div class="pbody">
+            <div class="pchap">第五章 §5.2c · 算例 08</div>
+            <h3>SENDB 砂岩多角度复合断裂</h3>
+            <p>1:1 复现孙欣等（2017）全尺寸砂岩单边斜切口三点弯梁（180 × 90 × 72 mm），定量验证连续变化倾角下承载力强化与三维螺旋裂纹面积成倍增长规律。</p>
+            <div class="pmetrics">
+              <span><strong>全尺寸 1:1 几何:</strong> 180 × 90 × 72 mm</span>
+              <span><strong>四倾角全贯通:</strong> 0° / 20° / 30° / 45.9°</span>
+            </div>
+          </div>
+        </a>
+        <a class="portal-card" href="07_Ch5_3_5_4_ModeI_Plate_Report.html">
+          <div class="thumb"><img src="../../Thesis_Figures_Archive/05_Ch5_3_ModeI_Plate/combo_ModeI_vtk_evolution_W60.png" alt="Mode-I 动态裂纹板与效能基准"></div>
+          <div class="pbody">
+            <div class="pchap">第五章 §5.3 – §5.4 · 算例 09</div>
+            <h3>Mode-I 动态裂纹板与效能基准</h3>
+            <p>对标 Zhou et al. (2022, FFEMS) PMMA 动态三点弯，系统完成基准扩展（W60）、条带宽度收敛性（W40/W60/W80 vs FullDEM）、冲击速率扫描（1.5/2.0/2.5 m/s）与 2.23×~3.24× 实测加速基准。</p>
+            <div class="pmetrics">
+              <span><strong>实测并行加速比:</strong> 2.23× ~ 3.24×</span>
+              <span><strong>W60 平均扩展速度:</strong> 202.4 m/s</span>
+            </div>
+          </div>
+        </a>
+        <a class="portal-card" href="08_Ch5_5_DiscCutter_Report.html">
+          <div class="thumb"><img src="../../Thesis_Figures_Archive/06_Ch5_5_DiscCutter/combo_cutter_vtk_sym_vs_dem.png" alt="TBM 滚刀三维滚动破岩工程应用"></div>
+          <div class="pbody">
+            <div class="pchap">第五章 §5.5 · 算例 10</div>
+            <h3>TBM 滚刀三维滚动破岩工程应用</h3>
+            <p>面向硬岩隧道掘进机（TBM）滚刀压剪滚压破岩大尺度工程问题，验证局部共生模型在三维滚动接触、局部压碎核形成与远场围岩弹性支撑中的工程实用性。</p>
+            <div class="pmetrics">
+              <span><strong>工程应用场景:</strong> TBM 盘形滚刀破岩</span>
+              <span><strong>对比方案:</strong> 局部共生 vs 全域纯 DEM</span>
+            </div>
+          </div>
+        </a></div>
+    <div class="footer-note">
+      <strong>配套全局资料位置（位于 <code>D:\WK\毕业\Algorithm21021 团队版\Thesis_Master_Package\</code>）：</strong><br>
+      • <code>00_总索引_论文全部算例路径与交付清单.md</code> — 全论文数据文件夹、脚本、图件与论文章节精确映射表<br>
+      • <code>01_ParaView_VTK可视化实操手册.md</code> — ParaView 逐算例图层/Glyph/Threshold/色带/相机参数速查手册<br>
+      • <code>gifs\</code> — 全部 10 大已验收算例答辩 PPT 可直接播放的高清循环 GIF 动画（含巴西劈裂双版本）<br>
+      • <code>..\Thesis_Origin_Data\Import_All_To_Origin2024.ogs</code> — Origin 2024 一键导入全部可编辑曲线工作簿
+    </div>
+  </div>
+</body>
+</html>

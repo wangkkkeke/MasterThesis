@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>颗粒生成脚本使用教程（gen_irregular_packing / make_irregular_decks）</title>
+<style>
+:root{--ink:#1a1d21;--sub:#5a6570;--line:#e3e7ec;--bg:#f6f8fa;--acc:#2c6fbb;--warn:#c0392b;--ok:#2f7d5e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;line-height:1.72;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:34px 26px 70px}
+h1{font-size:25px;margin:0 0 6px;letter-spacing:.3px}
+.sub{color:var(--sub);font-size:13.5px;margin-bottom:26px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;margin:0 0 20px;
+ box-shadow:0 1px 2px rgba(20,30,45,.05)}
+h2{font-size:18px;margin:0 0 14px;padding-left:11px;border-left:4px solid var(--acc);line-height:1.3}
+h3{font-size:15.5px;margin:20px 0 8px;color:#39434e}
+p{margin:9px 0}
+.lead{background:linear-gradient(180deg,#f4f8ff,#fff);border:1px solid #d6e2f3;border-radius:10px;
+ padding:18px 22px;margin-bottom:20px}
+.lead b{color:var(--acc)}
+table{width:100%;border-collapse:collapse;margin:12px 0 6px;font-size:13.4px}
+th,td{border-bottom:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f3f5f8;font-weight:600;font-size:12.8px;color:#39434e}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.note{color:var(--sub);font-size:12.6px}
+code{font-family:Consolas,"Cascadia Mono",monospace;background:#eef1f4;padding:1px 5px;border-radius:4px;font-size:12.8px}
+pre{background:#1d232b;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow-x:auto;font-size:12.6px;line-height:1.6}
+pre .c{color:#8b98a5}.hl{color:#ffb86b}.hl2{color:#7fd1a8}
+ul{margin:8px 0 8px 22px;padding:0}li{margin:5px 0}
+.warn{border-left:4px solid #d68910;background:#fffbf2;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+.ok{border-left:4px solid var(--ok);background:#f4faf7;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+.bad{border-left:4px solid var(--warn);background:#fdf5f4;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0;font-size:14px}
+</style></head><body><div class="wrap">
+
+<h1>颗粒生成脚本：哪个、怎么用</h1>
+<div class="sub">MultiFracS 分区耦合（盘体 = 密集无序颗粒 / 压头 = FEM）· 2026-10-21<br>
+位置：<code>D:\2026-10-02-FemDem-三维FEM-DEM\build_brazil\</code>　Python：<code>C:\Users\Administrator\.workbuddy\binaries\python\envs\default\Scripts\python.exe</code></div>
+
+<div class="lead">
+<b>一句话：颗粒不是求解器生成的，是外部 Python 算好坐标后逐行写进 deck 的。</b><br>
+真正实现堆积累积的是 <code>gen_irregular_packing.py</code>（<b>库</b>，无命令行），
+实际调用它的入口是 <code>make_irregular_decks.py</code>（<b>可执行</b>，一条命令生成堆积 + 两套 deck）。
+</div>
+
+<div class="card">
+<h2>0　三个文件各管什么</h2>
+<table>
+<tr><th style="width:30%">文件</th><th style="width:14%">类型</th><th>职责</th></tr>
+<tr><td><code>gen_irregular_packing.py</code></td><td>库（无 main）</td>
+<td>核心算法：Lubachevsky–Stillinger 集体重排。对外 4 个函数：<code>generate()</code> 生成坐标、<code>report()</code> 出质量指标、<code>particle_lines()</code> 转 10 列文本、<code>write_particle_element()</code> 直接写 <code>*ParticleElement</code> 段</td></tr>
+<tr><td><code>make_irregular_decks.py</code></td><td><b>可执行</b></td>
+<td>算 N、调 <code>generate()</code>、缓存为 <code>pack_irregular_A/B.xyz</code>、再把坐标灌进两套 deck（A = 原有 D63.4×t31.7 模型；B = 1.inp 的 D50×T25）</td></tr>
+<tr><td><code>verify_decks.py</code></td><td>可执行（无参数）</td>
+<td>校验 A/B 两个 deck：关键字顺序、颗粒数、节点/单元数、<code>*MaterialParticle</code> 等参数行是否与 v2kn 逐字节一致、是否残留 <code>*Material=disk</code>。<b>路径写死在脚本里</b>（<code>v2kn_irreg.inp</code> 与团队版 <code>d50_irreg.inp</code>），换 deck 要改脚本</td></tr>
+</table>
+<div class="warn">不要把 <code>gen_irregular_packing.py</code> 当命令行脚本跑（它没有 <code>__main__</code>，直接运行什么也不发生，
+不报错也不出文件）。要命令行就用 <code>make_irregular_decks.py</code>。</div>
+</div>
+
+<div class="card">
+<h2>1　为什么不直接用软件自带的填充</h2>
+<p>求解器有两条内置路径，本项目的实测结论都是<b>不能用</b>：</p>
+<table>
+<tr><th style="width:26%">内置方式</th><th style="width:24%">产物</th><th>问题</th></tr>
+<tr><td><code>*MaterialSph=区域</code> + <code>dx&gt;0</code></td><td>规则点阵，零重叠</td><td>完全有序（晶体），不是“无序”；φ 固定且偏低</td></tr>
+<tr><td><code>*MaterialSph=区域</code> + <code>dx&lt;0</code></td><td>半径扩大法（RVO）</td><td>生成即带 <b>14–36 % d 的互穿</b>，4 μs 内全床以 10<sup>3</sup> m/s 飞散；D50 真实网格上填充 40 min 不产出任何颗粒；φ 上限 π/6 ≈ 0.524</td></tr>
+<tr><td><b>外部堆积 + <code>*ParticleElement</code></b></td><td>随机密堆，残余重叠 ≈ 0</td><td><b>本项目采用</b>：φ 可到 0.62，且可指定任意粒径/域</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>2　快速上手（3 条命令）</h2>
+<pre><span class="c"># 0) 进项目根目录</span>
+cd /d D:\2026-10-02-FemDem-三维FEM-DEM
+
+<span class="c"># 1) 生成堆积 + 两套 deck（约 30 s；已有 pack_irregular_*.xyz 时会走缓存）</span>
+"C:\Users\Administrator\.workbuddy\binaries\python\envs\default\Scripts\python.exe" build_brazil\make_irregular_decks.py
+
+<span class="c"># 2) 校验产物结构</span>
+... build_brazil\verify_decks.py
+
+<span class="c"># 3) 跑（8.4.40，命令行参数方式）</span>
+... build_brazil\_run_seq.py d50_v1.inp --wait=3000</pre>
+<div class="ok"><b>产物：</b><code>build_brazil\pack_irregular_A.xyz</code> / <code>_B.xyz</code>（坐标，纯文本）、
+<code>pack_irregular_A.json</code> / <code>_B.json</code>（质量报告）、
+<code>d50_irreg.inp</code>（写到<b>团队版目录</b>，已存在则跳过）。</div>
+<div class="warn"><b>注意：</b><code>make_irregular_decks.py</code> 里的 deck B 输出路径写死在 <code>TEAM = D:\团队版-2026-10-13\...</code>，
+而且是 <b>“存在就不覆盖”</b>。要重新生成，先删掉目标 deck。<code>build_brazil\</code> 下的
+<code>d50_v1.inp</code> / <code>d50_final_sigt4p5.inp</code> 是从它复制出来再手改的。</div>
+</div>
+
+<div class="card">
+<h2>3　核心参数：只有 4 个独立量</h2>
+<table>
+<tr><th style="width:16%">参数</th><th style="width:20%">含义</th><th style="width:18%">D50×T25 里的值</th><th>怎么定</th></tr>
+<tr><td><code>N</code></td><td>颗粒数</td><td class="num">14 488</td><td><b>由 φ 反算</b>：<code>N = round(φ·V_dom / V_s)</code></td></tr>
+<tr><td><code>r</code></td><td>球半径（m）</td><td class="num">0.762109×10<sup>−3</sup></td><td>目标粒径 d/2；单分散时全域唯一值</td></tr>
+<tr><td><code>Rc</code></td><td><b>球心</b>圆柱域半径</td><td class="num">24.23789×10<sup>−3</sup></td><td><code>Rc = R_disk − r</code>（内缩一个半径，使<b>球面正好贴壁</b>）</td></tr>
+<tr><td><code>zlo / zhi</code></td><td>球心 z 范围</td><td class="num">0.7621 / 24.23789 mm</td><td><code>= r</code> 与 <code>T − r</code>（同理贴上下端面）</td></tr>
+</table>
+<pre>V_dom = π·Rc²·(zhi − zlo)        <span class="c"># 球心可达域体积</span>
+V_s   = (4/3)π·r³                <span class="c"># 单球体积</span>
+φ     = N·V_s / V_dom            <span class="c"># 局部孔隙率的倒数口径 —— 注意分母是 V_dom，不是盘体积</span></pre>
+<div class="bad"><b>最容易错的一步：</b>孔隙率有两个口径。
+按 <code>V_dom</code>（球心可达域）算是 <b>0.6200</b>；按整个盘体 π·25²·25 算是 <b>0.5472</b>。
+两者差的就是壁面那圈厚 r 的空隙（占盘体积 11.7 %）。<b>与标定值比对时必须用 0.6200</b>（E–kn 常数是在 φ=0.6178 的堆积上量的）。</div>
+<h3>算法内部参数（一般不用改）</h3>
+<table>
+<tr><th style="width:16%">参数</th><th style="width:12%">默认</th><th>作用</th></tr>
+<tr><td><code>seed</code></td><td class="num">20261015</td><td>随机撒点种子。换种子 = 换一种无序实现（但 φ、z̄ 统计上一致）</td></tr>
+<tr><td><code>stages</code></td><td class="num">150</td><td>半径从 r0 涨到 r 的级数；末段按 <code>x^1.6</code> 放慢</td></tr>
+<tr><td><code>r0frac</code></td><td class="num">0.38</td><td>初始半径 = 0.38 r（撒点阶段不重叠，容易松弛）</td></tr>
+<tr><td><code>iters</code></td><td class="num">30</td><td>每个 stage 的重叠松弛次数（末段自动 ×5）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>4　完整可复现示例：自己做一个 D30×T15、d=1 mm 的盘</h2>
+<p>不用改 <code>make_irregular_decks.py</code>，新写 15 行脚本调用库函数即可（下面这段可直接跑）：</p>
+<pre>import sys, math
+sys.path.insert(0, r"D:\2026-10-02-FemDem-三维FEM-DEM\build_brazil")
+from gen_irregular_packing import generate, report, write_particle_element
+
+R, T, d = 15e-3, 15e-3, 1.0e-3        <span class="c"># 盘半径 / 厚度 / 粒径 (m)</span>
+r   = d / 2
+Rc  = R - r                            <span class="c"># 球心域半径：球面正好贴到 R</span>
+zlo, zhi = r, T - r                    <span class="c"># 球心 z 范围：球面正好贴到 0 / T</span>
+phi = 0.62                             <span class="c"># 目标局部密实度（单分散上限 ≈0.64）</span>
+
+Vdom = math.pi * Rc**2 * (zhi - zlo)
+Vs   = 4/3 * math.pi * r**3
+N    = int(round(phi * Vdom / Vs))      <span class="c"># 10950 颗</span>
+
+pos, (r_deck, mx, mo, npair) = generate(
+        N, r, Rc, (zhi - zlo) / 2, zlo=zlo, zhi=zhi,
+        seed=20261015, stages=150, r0frac=0.38, iters=30, verbose=True)
+
+rep, _ = report(pos, r_deck, Rc, Rc, zlo=zlo, zhi=zhi, npairs_tol=1.02)
+print("N=%d  phi=%.4f  z_bar=%.2f  maxOverlap=%.2e%%"
+      % (rep["N"], rep["phi_domain"], rep["coord_mean"], rep["overlap_rel_max_pct"]))
+
+write_particle_element(r"pack_d30.inc", pos, r_deck,
+                       header=["D30xT15, d=1mm, phi=%.3f" % rep["phi_domain"]])</pre>
+<p><b>实测耗时（单核，本机）：</b>上面这个带 10 950 颗、φ = 0.6200 的例子跑 <b>127 s</b>；
+同样域内只放 3000 颗（φ = 0.17）只要 <b>8 s</b>。
+耗时不随 N 线性，而是随<b>接触对数</b>增长——满密阶段每次松弛要处理的邻居多得多。
+D50×T25 的 14 488 颗按同密度外推约 <b>3 min</b>。</p>
+<h3>写出来的 <code>*ParticleElement</code> 长这样</h3>
+<pre>*ParticleElement
+-0.02423675448,-0.00023461456,0.02423789,0.00076210927,0,0,0,0,0,-9
+-0.0231...,...                                   <span class="c"># 每行 10 列</span></pre>
+<table>
+<tr><th style="width:8%">列</th><th style="width:22%">含义</th><th>取值</th></tr>
+<tr><td class="num">1–3</td><td>x, y, z（m）</td><td>球心坐标</td></tr>
+<tr><td class="num">4</td><td>半径 r（m）</td><td><b>用 <code>r_deck = r·(1−maxov)</code></b>，不是原始 r</td></tr>
+<tr><td class="num">5</td><td>matid</td><td>0（对应第 1 个 <code>*MaterialParticle</code>）</td></tr>
+<tr><td class="num">6–8</td><td>vx, vy, vz</td><td>0（静止初态）</td></tr>
+<tr><td class="num">9</td><td>ifix</td><td>0 = 自由；1 = 固定；2 = 规定速度</td></tr>
+<tr><td class="num">10</td><td>占位</td><td>−9</td></tr>
+</table>
+<div class="warn"><b>为什么半径要乘 (1−maxov)：</b>松弛后仍有 <code>maxov</code> 量级的残余重叠（本项目 ≈7×10<sup>−7</sup>）。
+把粒径统一缩这一点点，可保证<b>全局零重叠</b>，只留下均匀的小间隙。
+<b>不能</b>用 0.994r 这种大比例缩放——那会把接触全部切断，颗粒变成“悬浮”（实测 65.6 % 无接触）。</div>
+</div>
+
+<div class="card">
+<h2>5　质量指标怎么看（<code>pack_irregular_B.json</code>）</h2>
+<table>
+<tr><th style="width:26%">字段</th><th style="width:20%">D50×T25 实测</th><th>判据</th></tr>
+<tr><td><code>phi_domain</code></td><td class="num">0.6200</td><td>单分散随机密堆 RCP ≈ 0.64，0.60–0.62 属正常；&gt;0.64 要怀疑结晶化</td></tr>
+<tr><td><code>coord_mean</code></td><td class="num">5.67</td><td>配位数，随 φ 上升；致密砂岩目标 9–10（单分散难以达到）</td></tr>
+<tr><td><code>coord_rattler_frac</code></td><td class="num">0.014 %</td><td>浮动颗粒比例，应 &lt; 0.1 %；高了说明松弛不足</td></tr>
+<tr><td><code>overlap_rel_max_pct</code></td><td class="num">0.0</td><td><b>必须为 0</b>；&gt; 0.01 % 说明抛光没收敛（收粒径之前的原始值约 7×10<sup>−5</sup> %）</td></tr>
+<tr><td><code>nn_over_d_mean</code></td><td class="num">1.00003</td><td>最近邻距/粒径，应 ≈1（恰好相切）；&lt;1 即重叠。<code>nn_over_d_max</code> 可达 1.20，属局部空隙，正常</td></tr>
+<tr><td><code>surface_r_max_mm</code></td><td class="num">24.9999993</td><td>球面最大半径，应等于盘半径（贴壁）；小于它说明没填满</td></tr>
+<tr><td><code>y_surface_max/min</code></td><td class="num">+24.99996 / −24.99964</td><td>加载方向的球面极值，决定初始是否与压头接触（应 = ±25；差 0.0004 mm 可忽略）</td></tr>
+</table>
+</div>
+
+<div class="card">
+<h2>6　常见问题</h2>
+<h3>Q1 生成太慢 / 想更快</h3>
+<p>把 <code>stages</code> 从 150 降到 100、<code>iters</code> 从 30 降到 20，速度约翻倍（10 950 颗由 127 s 降到 ~70 s），代价是残余重叠略大（后面抛光 7 轮会补回来）。
+真正贵的是最后 7 轮 <code>relax(..., 600)</code> 抛光，不要省。</p>
+<h3>Q2 想做多粒径级配（φ 想到 0.70+）</h3>
+<p>当前 <code>generate()</code> 只支持<b>单一半径</b>。级配需要改算法：先按粒径比 k:1 撒大小两组球，
+半径增长时分别按各自目标半径缩放，并在 <code>relax()</code> 里用 <code>r_i + r_j</code> 代替 <code>2r</code>。
+另外 D/d 会从 32.8 降到 ~12，劈裂缝内颗粒数变少、分辨率下降。</p>
+<h3>Q3 换个形状（长方体 / 只填下半盘 / 带缺口）</h3>
+<p>改 <code>_project()</code>（把球心投影回域内）与 <code>report()</code> 里的 V_dom 公式即可；撒点部分换成对应域内的均匀采样。
+求解器端不需要任何改动——<code>*ParticleElement</code> 只认坐标和半径。</p>
+<h3>Q4 颗粒要粘在压头上 / 要初始压紧</h3>
+<p>粘压头：把 <code>*MaterialParticle</code> 第 3 列 v 设成 2（会额外建颗粒–FEM 面粘结，本项目实测会让载荷偏高约 7 %）。
+初始压紧：把 <code>zhi</code> 减小一点点让球心域压缩，但会引入重叠，<b>不建议</b>。</p>
+<h3>Q5 生成完直接跑求解器？</h3>
+<p>不行，还差三件事：① <code>*MaterialParticle</code> 的 40 列（ρ / kn / kt / μ / ζ / σ<sub>t</sub> / cfl）；
+② 删掉原盘体的 <code>*Material=disk</code>、<code>*ELSET=disk</code>、<code>*NSET=disk</code> 及其 <code>*FixBoundary</code>；
+③ 加载/输出/时间步控制段。参数怎么对应见 <code>1inp分区耦合_参数标定报告.html</code>。</p>
+</div>
+
+<div class="card">
+<h2>7　文件清单</h2>
+<table>
+<tr><th style="width:38%">文件</th><th>说明</th></tr>
+<tr><td><code>build_brazil/gen_irregular_packing.py</code></td><td>堆积算法库（generate / report / particle_lines / write_particle_element）</td></tr>
+<tr><td><code>build_brazil/make_irregular_decks.py</code></td><td><b>入口</b>：生成 A/B 两套堆积与 deck</td></tr>
+<tr><td><code>build_brazil/verify_decks.py</code></td><td>结构校验</td></tr>
+<tr><td><code>build_brazil/pack_irregular_A.xyz / .json</code></td><td>A 堆积（D63.4×t31.7，φ≈0.62）</td></tr>
+<tr><td><code>build_brazil/pack_irregular_B.xyz / .json</code></td><td>B 堆积（D50×T25，14 488 颗）</td></tr>
+<tr><td><code>D:\团队版-2026-10-13\...\d50_irreg.inp</code></td><td>B 生成的 deck（团队版目录）</td></tr>
+<tr><td><code>d50_v1.inp</code> / <code>d50_final_sigt4p5.inp</code></td><td>本项目实际使用的 deck（由 B 复制并改 v / σ<sub>t</sub> 而得）</td></tr>
+</table>
+</div>
+
+</div></body></html>

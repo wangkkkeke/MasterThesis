@@ -1,0 +1,23 @@
+{
+ "N": 2476,
+ "r_m": 0.0007499996250164072,
+ "d_mm": 1.4999992500328145,
+ "x_lock_mm": 3.0,
+ "y_lock_mm": 24.0,
+ "rad_lim_mm": 24.749999999999996,
+ "z_lo_mm": 0.75,
+ "z_hi_mm": 25.249999999999996,
+ "phi_domain": 0.6201029769554803,
+ "Vdom_m3": 7.056e-06,
+ "n_contact_pairs": 5757,
+ "coord_mean": 4.650242326332795,
+ "coord_rattler_frac": 0.0012116316639741518,
+ "overlap_rel_max_pct": 0.0,
+ "nn_over_d_mean": 1.0000912193174516,
+ "nn_over_d_min": 1.0,
+ "x_surface_max_mm": 3.749999625016407,
+ "y_surface_max_mm": 24.749999625016407,
+ "r_target_m": 0.00075,
+ "r_achieved_m": 0.0007499996250164072,
+ "phi_at_target_d": 0.6201039070701792
+}

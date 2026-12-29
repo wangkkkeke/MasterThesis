@@ -1,0 +1,13 @@
+﻿// Origin 2024 LabTalk 一键导入脚本：将全论文 7 个多表 Excel 曲线工作簿导入为可编辑 Origin 工程
+// 使用方法：打开 Origin 2024 -> 菜单 Window -> Script Window -> 输入: run.section("D:\WK\毕业\Algorithm\20221021 团队版\Thesis_Origin_Data\Import_All_To_Origin2024.ogs", Main);
+[Main]
+string base$ = "D:\WK\毕业\Algorithm\20221021 团队版\Thesis_Origin_Data\";
+string files$ = "Origin_Ch4_1_Uniaxial_P1.xlsx|Origin_Ch4_2_Cantilever.xlsx|Origin_Ch4_3_StressWave_P0.xlsx|Origin_Ch5_2_BrazilSplit.xlsx|Origin_Ch5_2b_CornejoSkew.xlsx|Origin_Ch5_2c_SENDB.xlsx|Origin_Ch5_3_5_4_ModeI_Plate.xlsx";
+int n = files.GetNumTokens('|');
+loop(ii, 1, n) {
+    string fn$ = files.GetToken(ii, '|')$;
+    string full$ = base$ + fn$;
+    newbook;
+    impExcel fname:=full$ options.Headers.LongName:=1 options.Headers.Units:=2 options.Headers.Comments:=3 options.Sheets.All:=1;
+}
+type -b "全部 7 本论文曲线工作簿已导入完成！可直接选中数据列点击左下角 Line/Column 按钮生成并美化 Origin 曲线图。";
