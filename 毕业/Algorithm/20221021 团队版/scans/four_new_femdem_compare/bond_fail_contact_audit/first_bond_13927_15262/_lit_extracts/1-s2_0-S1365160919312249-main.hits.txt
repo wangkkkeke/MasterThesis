@@ -1,0 +1,120 @@
+Experimental verification of the boundary conditions in the success of the
+Brazilian test with loading arcs. An uncertainty approach using
+The present work analyses the reliability of the Brazilian test with loading arcs. A new testing set up has allowed
+to determine in an effective way the real load of the failure initiation as this moment was not always or correctly
+to know the possible pressure distribution in the contact zone as well as the final contact angle. It has been
+observed that the success of the test depends mainly on the surface finish of the parts involved, their geometric
+tolerances and the symmetry of the applied load. These boundary conditions have a direct effect in the contact
+pressure distribution. The possible failure modes observed experimentally have been simulated with the finite
+element methods. For this, the contact boundary condition has been changed and the possible stress distribution
+uncertainty analysis in the expression of the tensile strength confirms that, when the test is valid, a crack appears
+suddenly in the central area of the disk, as observed experimentally, so there is no need to determine if the
+starting point is in the centre. Additionally, it has been observed that the initial crack length depends on the type
+of pressure distribution in the contact zone. Finally, a series of recommendations are given in order to minimize
+both the variability of the final contact angle and the risk of premature failure of the Brazilian disk.
+The tensile strength of rock and concrete is necessary to predict their
+uniaxial tensile strength (direct methods) and others in which this
+parameter is measured indirectly (indirect methods). A direct tensile test
+is conducted by applying an axial tensile force to the specimen. How -
+ever, the direct determination of the tensile strength is difficult to
+The uniaxial tensile test has a few weaknesses:
+Brazilian test is the most popular indirect tensile strength method for
+until its failure, in such a way that its compression induces tensile
+The Brazilian test was officially proposed in 1978 by the Interna -
+the maximum tensile stress criterion (when the initial crack point is in
+long as the compressive strength is much greater than the tensile
+strength. If the ratio between compressive and tensile strengths de -
+creases, the determination of the indirect tensile strength is less per -
+The theoretical considerations of Brazilian test involve the following
+� The contact length between the specimen and the loading jaws is a
+� Any friction forces between the disk-jaws interface are ignored.
+According to the Griffith criterion, the crack initiation has
+stress corresponds to the uniaxial tensile strength.
+test for the determination of the tensile strength.
+proposed to use loading arcs ( Fig. 1 b) instead of the classical
+ISRM jaws ( Fig. 1 a), in order to improve the control of the contact angle.
+because the arc ends can penetrate the disk and invalidate the test. Years
+experimentally proved that when the contact angle is
+, the crack starts in the centre of the disk and the
+dispersion of the final tensile strength is small. Additionally, Erarslan
+observed that when the loading arcs are used, the central failure of
+placed between a flat loading plate and the disk, the load transfer and
+ian test with flat platens. Moreover, they concluded that the premature
+disk failure is avoided if the contact angle 2 α � 15
+Correlation techniques (DIC) that the crack might initiate in the disk
+important to note that the authors did not observe a crack initiation
+There are different boundary conditions that can affect to the crack
+The contact angle between the jaws (loading device) and the
+the indirect tensile test depends on the specimen material and its
+the tensile strength of rocks and concrete, there are nowadays some
+unsolved questions related to the Brazilian test:
+� What is the value of the real contact angle at the time of the disk
+� How to observe experimentally the crack initiation point.
+For the study of crack initiation and propagation, several
+photography are a promising tool to verify the validity of the Brazilian
+and identify the crack initiation. The acoustic emission technique
+has also been used to study the failure process in the Brazilian
+of the load at the first crack detection can be different to the final failure
+load. Therefore, a false indirect tensile strength could be obtained.
+which the test with loading arcs is successful. To do so, the questions
+Fig. 1. a Brazilian test with a classical jaws and b with loading arc.
+loading arc. Moreover, the quantification of the uncertainties for the
+experimentally observe the crack initiation point in the Brazilian disk.
+A series of indirect tensile tests with a 30
+samples of the concrete group, the water/cement ratio varies from 0.2 to
+and the coarse aggregate is crushed limestone with a maximum size of 6
+mm. A 52.5 N CEM I portland cement was used according to the Euro -
+the total cementitious material was introduced into the mix design to
+of the weight of the cement was used. The concrete disks for the second
+composition (cement with fragments of rock and sand), the concrete
+The indirect tensile tests were carried out using an electro-mechanic
+The disks were compressed by two loading arcs of 30
+order to avoid premature failure, following the recommendations
+to design the jaws or loading arcs considering the geometric tolerance of
+the studied sample. Thus, the final dimensions of the loading arcs are
+that it can be ensured that all the disks fit into the loading arcs.
+The loading arcs are manufactured from an S355 steel cylinder. The
+In order to verify the final contact angle, the top loading arc has been
+bonded on the edge of the arc and aligned with the transverse and radial
+force, displacement and strain has been made with the equipment that
+The crack initiation point in the disks, was recorded with a Photron
+very limited. Once the crack has been detected, the recording mode is
+that the initial contact between the disks and the loading arcs was as
+2.3. Brazilian test for verification of optimal test conditions
+to the one of the loading arcs, in order to recreate the condition of
+length, aligned with the transverse and radial direction and bonded
+condition in the Brazilian test with the steel disk and loading arcs.
+The compressive strengths of the Brazilian steel disk were tested with
+the load rate recommended by the ISRM standard.
+from flat specimens of the same material that the disk following the
+In order to check the final contact angle
+and the possible crack initiation point, the indirect tensile test was
+loading arcs have been included in the model with the material prop -
+of 0.33). The loading arcs materials selected guarantee the stiffness of
+The contact between the loading arcs and the disk was
+defined over a finite region instead of at each node, which tends to
+arc) penetrates the slave surface (Brazilian disk). This is appropriate in
+are opposite, as is the case of the Brazilian test.
+continually update which part of the master surface (loading arc) is in
+same element type and size than the loading arc, except in the contact
+effective contact angle. The mesh size used guarantees the convergence
+was applied to the flat surface of the top loading arc, while the bottom
+Fig. 2. Testing design: a instrumented top loading arc and b Experimental set up.
+Fig. 3. Initial boundary condition in the contact area: a Disk D_I4 b Disk D_III1.
+the radii ratio of the loading arcs and the concrete disks ( ρ ¼ radius of
+the arcs/radius of the disk). For this purpose, a central composite
+modulus (30 – 70 MPa), the Poisson ’ s coefficient (0.2 – 0.3), the tensile
+angle than the loading arc. In order to guarantee the stability of the
+loading arcs instead of the one of the disks, according to the ρ values
+ters. The simulation stops when the maximum tensile strength value has
+type of compression jaws does not guarantee that the effective contact
+angle is equal to the loading arc. During the test, it is possible to know
+the effective contact angle if the test is stopped just when the first crack
+gation of the crack is uncertain. Moreover, a clear transition has been
+measure the arc length, and thus, the effective contact angle. Fig. 6
+Table 3 shows the arc length measured on the disk surface at the end
+of the test and the effective contact angles calculated with that length,
+except for disk D_II1 where the contact angle could not be measured
+Fig. 4. a Experimental mounting and b initial boundary condition in the contact area of the Brazilian steel disk.
+Fig. 5. Numerical indirect test with loading arcs of 30
+Data set for the Central Composite Design for the numerical Brazilian test.

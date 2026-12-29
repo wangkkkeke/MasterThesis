@@ -1,0 +1,9 @@
+mpa,rc,dt_s,n_bonds_log,n_bonds_vtk,pair_hash
+5,3489660927,1005.0,None,None,None
+10,318767152,5.1,None,None,None
+15,318767152,2.2,None,None,None
+20,3489660927,68.8,None,None,None
+25,318767152,2.7,None,None,None
+identical_bond_count=False
+identical_pair_hash=False
+note: 1-step used CalulationType=1 smoke copies only; production inps untouched

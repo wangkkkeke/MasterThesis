@@ -1,0 +1,120 @@
+Computational Particle Mechanics (2025) 12:1861–1881
+Numerical assessment of the rupture mechanisms in Brazilian test
+The Brazilian test is probably the most widely accepted method for estimating the tensile strength of brittle materials due
+determining the tensile strength of a given material. This study employs discrete element numerical simulations to explore
+some of these shortcomings in detail, with a particular interest in the loading platen curvature and stress distribution within
+the Brazilian disc and their impacts on the process of crack initiation and propagation. Micro-properties of the bonded particle
+model were ﬁrst calibrated for a typical brittle material under different loading conditions. Loading platens with different
+jaw curvatures (disc-to-jaw curvature ratio in the range of 0 to 0.8) were simulated and the cracking mechanism inside the
+Brazilian disc was investigated. Results show that for curvature ratios less than 0.67, cracks are almost always generated in the
+vicinity of loading platens. When the curvature ratio approaches 0.8, tensile cracks initiate from the disc centre possibly due
+to the longer contact length available. A sensitivity analysis on the effect of disc and loading platen parameters was further
+conducted and it was found that particle and bond modulus, wall modulus, and particle & bond normal/shear stiffness are the
+key parameters controlling the transition of the crack initiation point from underneath of loading platens to the disc centre.
+Keywords Tensile Strength · Brazilian Test · Jaw Curvature · Crack initiation · Bonded Particle Model
+The tensile strength of brittle materials is of great importance
+ground openings tensile damage may play dominant roles
+the tensile strength of geomaterials has been a longstanding
+assess the tensile strength of brittle and semi-brittle solids,
+with the Brazilian test method emerging as the most favoured
+test. The popularity of the Brazilian test primarily stems
+refers to initiation of the tensile crack from the disc centre.
+the tensile strength of rock material according to Eq. 1:
+1862 Computational Particle Mechanics (2025) 12:1861–1881
+To provide a valid estimate of the tensile strength in the
+Brazilian test, it is vital to understand the stress distribution
+and mechanism of crack initiation inside a Brazilian sample.
+tration at the loading points and enforce the crack to initiate
+Brazilian discs [ 12, 13], platens having identical curvature
+of the disc [14, 15], different types of spacers between platen
+and disc [ 16, 17], and incurved Brazilian disc [ 18]. How-
+mechanism in Brazilian tests can be divided into three main
+gential stresses inside a Brazilian disc subjected to uniform
+platens to develop analytical models to calculate the stress
+ﬁeld and its distribution in the Brazilian disc [ 20–25].
+proposed the ﬂattened Brazilian disc to guarantee crack ini-
+ﬂat end must be greater than a crucial value (2 α ≥ 20
+is the half of contact angle at the disc centre)) to ensure
+tensile crack initiates at the centre. However, their results
+and Erarsalan and Williams [15] designed platens having the
+curvature ratio (radius of loading platen to the disc radius)
+of the tensile strength. However, using the curvature ratio
+of 1 stress concentration occurs at the boundary of loading
+platens and the disc circumference. In a more recent study
+modes in Brazilian test. Their ﬁndings, supported by further
+sity of failure modes could be attributed to factors such as
+jaw curvature, undesired friction mobilized at contact areas,
+stress distribution and failure mechanisms in the Brazilian
+studying the cracking mechanism in geomaterials where the
+tact points. Particle ﬂow code (PFC), in particular, is a DEM
+the cracking mechanism under different loading conditions
+in brittle materials [ 41–43]. Ma et al. [ 44] studied the crack-
+ing mechanism in the Brazilian test to investigate the failure
+into (microcracks) explosive (tensile), shear and implosive
+toughness of cement sheath in Brazilian disc having hol-
+low centre cracked (HCC) and the cracked straight through
+ilar fracture toughness due to a tensile stress distribution.
+shale in the Brazilian splitting test using the particle ﬂow code
+their experiments including; shale matrix tensile failure, ten-
+sile failure along the bedding plane and tensile–shear failure
+the bond strength and makes it more apt to rupture. Similar
+studies have also been carried out to record generated crack
+registration in the Brazilian disc [ 48–52]. Farhidzadeh et al.
+(2014) separated two types of shear and tensile cracks based
+cracks into implosion, explosion, and shear cracks. Despite
+fractures on the failure mechanisms in the Brazilian test, stud-
+ies on crack evolution during the test and the effect of loading
+platen curvature on stress distribution and failure mechanism
+sile and shear-generated cracks has been less explored. DEM
+offer a systematic approach to categorize total cracks gener-
+ated into shear and tensile types, presenting a robust solution
+This study aims to explore the impact of jaw curvature on
+the failure mechanism, crack initiation, and fracture propa-
+gation within the Brazilian test utilizing the bonded particle
+Computational Particle Mechanics (2025) 12:1861–1881 1863
+Fig. 1 Classiﬁcation of acoustic emission events a A typical AE signal [ 53, 54], b Conventional crack classiﬁcation method [ 55]
+in assessing stress distribution within the Brazilian tests was
+models. Next, the inﬂuence of jaw curvature on crack initia-
+tion and failure modes was investigated by simulating loading
+platens with disc-to-jaw curvature ratios ranging from 0 to
+and tensile strength, further exploring the impact of different
+In this study, the failure mechanism in Brazilian discs was
+material is simulated using elastic circular particles bonded
+bonds between particles. Three main elements of wall, par-
+ticle and bond are used for the simulation of the different
+phenomena in PFC. Particles obey Newton’s laws of motion
+while walls follow the force–displacement law. Particles are
+connected using bonds, resulting in a bonded material that
+can resist tension and restrict the free shear movement of the
+particles towards each other. Three main bonding approaches
+rials, namely contact bond (CB), parallel bond (PB) and ﬂat
+ial compressive strength to tensile strength as well as a low
+are due to the circular shape of particles and the excessive
+rotation of particles at contact points [56, 57]. However, these
+bond is applied between particles with a distance less than
+elements. The FJ elements can be bonded or unbonded. The
+strength of bonded element follows the Coulomb criterion
+exceeds the element’s tensile strength, the element breaks
+in tension and a tensile crack is generated which is followed
+by changing the element state to unbonded. Likewise, the
+shear strength of the bonded element is deﬁned by micro-
+parameters of FJ cohesion and friction angle. When the shear
+stress exceeds the shear strength, the element breaks in shear.
+A shear crack is then generated and the element state is
+changed to unbonded with the residual shear strength [ 57].
+a synthetic brittle material. The grout, cement-based and
+Fluids was used which is a compound of Portland cement,
+based on the recommended ratio by the manufacturer (4 L of
+compressive tests, and Brazilian tests were undertaken using
+was generated. Particles having a minimum radius (R
+max/Rmin) of 1.5 with normal distribution were randomly
+1864 Computational Particle Mechanics (2025) 12:1861–1881
+placed in the vessel. The mechanical properties of particles
+particles to achieve a dense packing of well-connected parti-
+cles. Finally, bonds are installed at grain-grain contacts with
+The micro-properties of particles and bonds were cali-
+Brazilian tensile tests (according to ASTM standards) were
+performed to reproduce the tensile strength measured in the
+laboratory. The tensile strength is controlled by the FJ bonded
+fraction and the FJ tensile strength. Then, by undertaking
+by the normal stiffness-to-shear stiffness ratio of particles

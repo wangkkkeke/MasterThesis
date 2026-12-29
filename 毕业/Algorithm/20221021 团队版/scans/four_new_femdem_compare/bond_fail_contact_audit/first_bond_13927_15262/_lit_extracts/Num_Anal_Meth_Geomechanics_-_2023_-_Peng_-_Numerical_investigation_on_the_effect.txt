@@ -1,0 +1,524 @@
+
+
+===== PAGE 1/23 =====
+Received:15March2022 Revised:23December2022 Accepted:26December2022
+DOI:10.1002/nag.3488
+RESEARCH ARTICLE
+Numericalinvestigationontheeffectofintergranular
+contactbondingstrengthonthemechanicalproperties
+ofgraniteusingPFC3D-GBM
+YuxuanPeng1 TaoZhang1 LiyuanYu1,2 JieLi2 Yanan Gao1
+WenlingTian1
+1StateKeyLaboratoryforGeomechanics
+andDeepUndergroundEngineering,
+ChinaUniversityofMiningand
+Technology,Xuzhou,Jiangsu,China
+2StateKeyLaboratoryofExplosionShock
+PreventionandMitigation,Army
+EngineeringUniversity,Nanjing,China
+Correspondence
+LiyuanYu,StateKeyLaboratoryfor
+GeomechanicsandDeepUnderground
+Engineering,ChinaUniversityofMining
+andTechnology,Xuzhou,Jiangsu221116,
+China.
+Email:yuliyuancumt@163.com
+Fundinginformation
+NationalNaturalScienceFoundationof
+China,Grant/AwardNumbers:52179118,
+52078477;YouthProjectofNational
+NaturalScienceFoundationofChina,
+Grant/AwardNumber:42107159
+Abstract
+In rock materials, the intergranular structure is more affected by various
+external conditions than the transgranular structure, and then dominates the
+macroscopicmechanicalpropertiesofrocks.Inthispaper,aninnovativethree-
+dimensional grain-based model based on Particle Flow Code (PFC3D-GBM)
+for reproducing granite crystalline structures was developed. Based on this
+model, the Brazilian splitting test was conducted to investigate the effects of
+intergranular contact (IC) bonding strength on the mechanical properties and
+micro-cracking behavior of the granite. Additionally, in this paper, the force
+chainsandtheorientationdistributionoftheforcechainsareshownintheform
+ofthree-dimensionalrosediagrams.Theresultsarecomparedtothenumerical
+results obtained by an initial particle-based model to demonstrate the superi-
+ority of the proposed PFC3D-GBM. The results indicate that the stress–strain
+curveofthesampleintheBraziliansplittingtestcanbeclassifiedintofourdis-
+tinctstages:initialcompaction,linearelasticity,damage,andsplittingfailure.ICs
+fractureatahigherratethantransgranularcontacts(TCs)understaticloading,
+asevidencedbyexperimentalresultsoflaboratorytests;duringtheentireloading
+process,allforcechainsuniformlydistributeinalldirectionsofasample.Asthe
+externalloadincreases,thenumberoftotalforcechainsdecreasesandthenum-
+berofcracksincreases.Themainorientationofthehigh-strengthforcechainsis
+consistentwiththeexternalloadingdirectionandisverticalwithrespecttothe
+mainorientationofthecracks.Furthermore,thenumberofhigh-strengthforce
+chainsincreaseswiththelevelofexternalload.Thesample’sfailuremechanism
+intheBraziliansplittingtestisalwaysatensilefailure,andthischaracteristicis
+unaffected by the modeling method or the IC bonding strength. Both the ten-
+sile strength and peak strain increase as the IC bonding strength increases. In
+this process, the number of total cracks in PFC3D-GBM decreases, the propor-
+tionoftransgranularcracks(Tcs)increases,andtheproportionofintergranular
+cracks (Ics) decreases. The micro-cracking behavior described above based on
+the PFC3D-GBM can be explained more rationally. As the bonding strength of
+694 ©2022JohnWiley&SonsLtd. IntJNumerAnalMethodsGeomech. 2023;47:694–716.wileyonlinelibrary.com/journal/nag
+
+
+
+===== PAGE 2/23 =====
+PENGetal. 695
+the IC increases, the particles involved in sample deformation are subjected to
+a greaterstressconcentrationprior to the sample experiencingmacro-fracture,
+leadingtoanincreaseinthenumberofhigh-strengthforcechains,whichisthe
+fundamentalreasonfortheincreaseofthesample’stensilestrength.
+KEYWORDS
+intergranular contact, micro-cracking behavior, rock mechanics, tensile strength, three-
+dimensionalgrain-basedmodel
+1 INTRODUCTION
+Withtheadvancementofcomputertechnology,numericalsimulationhasevolvedintoahighlyeffectivetoolforstudying
+the microscopic properties of rock materials subjected to loading.1–4Numerous modeling techniques, such as discrete
+element method (DEM),5,6finite element method (FEM),7,8finite difference method (FDM),9 and rock failure process
+analysis(RFPA),10,11arebeingusedtobuildnumericalrocksamples.Amongthem,theinitialparticle-basedmodelbased
+on DEM is widely used in numerical studies by a large number of scholars to simulate relevant laboratory tests.12–14Li
+etal.12performeddynamicuniaxialcompressiontestsusingDEMandanalyzedtheforceequilibriumprocessatbothends
+ofthesampleduringthedynamicloadingprocess.Thesample’svariousdetails,suchasthevelocityfield,contactforce
+network,andcrackfield,wererevealed.Huangetal. 13conducteduniaxialcompressiontestsonnumericalsampleswith
+preexistingholesandexplainedhowthemechanicalstrengthandfailuremodeofthesamplesvariedasaresultoftheforce
+fieldanddisplacementfieldevolutionprocessesaroundthepreexistingholes.Dynamicfracturetestswereconductedby
+Xu etal.,14andthedynamic fracturingof anotchedsemicircular bend(NSCB)sample in split Hopkinson pressurebar
+(SHPB)testingwasnumericallysimulatedandevaluatedfrombothamicrolevelandanenergyperspective.
+However, the initial particle-based model has a fatal flaw: all contacts in this model are calibrated with the same
+micro-parameters, such as tensile strength,13cohesion strength,14and Young’s modulus,15which dominate the numer-
+icalsample’smacroscopicmechanicalcharacteristics.Thenumericalsampleiscompletelyhomogeneousinthiscase,in
+contrasttotheheterogeneousstructureofrealcrystallinerocksrepresentedbygranites. 16,17Asaresult,numericalresults
+basedonaninitialparticle-basedmodelhavesignificantlimitationsinregardtocharacterizingthemechanicalproperties
+ofcrystallinerocks.Additionally,theeffectsofseveralcriticalfactorsonthemechanicalpropertiesoftherockcannotbe
+determinedusinganinitialparticle-basedmodel,suchasaveragegrainsize, 18,19mineralvolumecomposite, 20,21andso
+on.
+To more accurately reproduce the heterogeneous structure of crystalline rocks, Potyondy and Cundall proposed the
+grain-basedmodelbasedonPFC(PFC2D-GBM)in2004. 22Aswiththeinitialparticle-basedmodel,PFC2D-GBMiscom-
+posed of numerous particles acting as basic elements.23However, in subsequent PFC2D-GBM generation steps, these
+particles are further divided into clusters representing mineral grains.24The clusters are then grouped and calibrated
+withcorrespondingmicro-parameterstosimulatethemineralgrainsinnaturalrockmaterialssuchasquartz,feldspar,
+andbiotite.25Additionally,alowbondingstrengthiscalibratedtotheintergranularcontacts(ICs)betweentheseclusters
+tomimicthegrainboundarystructureinnaturalrock. 26
+Based on PFC2D-GBM, the micro-information of crystalline rocks under load is further revealed.27–29Peng et al.27
+constructedtheuniaxialcompressionnumericaltestbasedonPFC2D-GBMtoinvestigatetheeffectofthegrainsize-to-
+particle size ratio on the micro-cracking behavior of samples, finding that both the uniaxial compressive strength and
+Young’s modulus show an increasing trend as the grain size-to-particle size ratio gradually increases, and then reach
+constantvalueswhenthegrainsize-to-particlesizeratioincreasestoathreshold.Tianetal. 28investigatedtheinfluence
+of high-temperature treatment on granites with different grain sizes modeled by PFC2D-GBM, and found that coarse-
+grainedgranitesamplesexhibitlowerreductionsinuniaxialcompressivestrengththanfine-grainedgranitesamples.Li
+etal.29usedPFC2D-GBMtoreplicatetheheterogeneousstructureofcrystallinegraniteandperformeddynamicimpact
+tests, elucidating the strain rate effect of rock under dynamic loading at the grain scale. However, while the PFC2D-
+GBMofferthebenefitsofhighcomputingefficiencyandlowmodelingdifficulty,thenumericalfindingshavesignificant
+limitsinregardtodefiningthemechanicalcharacteristicsofthetruethree-dimensionalinteriorstructureofrock. 30As
+aresult,someresearchershaveconductedGBMstudiesonathree-dimensionalscale.However,themajorityofexisting
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 3/23 =====
+696 PENGetal.
+three-dimensionalGBMshavenotyetachievedmineralgraingrouping,insteadclassifyingallcontactswithinthemodel
+asintergranularortransgranular. 30,31Asaresult,thedevelopmentofanovelthree-dimensionalgrain-basedmodelbased
+onParticleFlowCode(PFC3D-GBM)capableofcharacterizingtheheterogeneousstructureofcrystallinerocksiscritical.
+During the process of deep rock mass mining, the underground rock mass must face not only complex static or
+dynamicloadingdisturbances, 32butalsoacomplexgeologicalenvironmentcharacterizedbyhightemperatures, 33water
+saturation,34andchemicalaction, 35thuscausingdamagetorocks.Incomparisonwithnaturalrock,themechanicalprop-
+ertiesofdamagedrockwillinevitablydeteriorate,posingathreattoengineeringsafety. 36–38Numerousresearchershave
+conducted laboratory tests to determine the effect of various types of damage on the weakening laws of rock mechani-
+cal properties.39–41However, due to the limitations of the testing techniques, the majority of conclusions are limited to
+the variation law of the macroscopic mechanical parameters of the damaged samples, with little attention given to the
+deterioration mechanism. For crystalline rocks, the mineral grains are significantly more resistant to damage than the
+grainboundarystructure.Thedeteriorationsoftherespectivemacroscopicmechanicalpropertiesprimarilyresultfrom
+the decrease in the bonding strength of the IC. As a result, it is necessary to examine the effect of IC strength on the
+mechanicalpropertiesandmicro-crackingbehaviorofsamplesatthegrainscale.
+This article proposed a novel PFC3D-GBM for simulating the crystalline structure of granite. Based on this model,
+a batch of numerical samples with varying IC bonding strengths was modeled, and then Brazilian splitting tests were
+performed to describe the deformation process of the sample and determine the effect of IC bonding strength on the
+mechanicalpropertiesandmicro-crackingbehaviorsofthesamples.Furthermore,theorientationdistributionofhigh-
+strengthforcechainsandcracksaredisplayedintheformofthree-dimensionalrosediagrams,andthenumericalresults
+of PFC3D-GBM are compared with those of the initial particle-based model with respect to the overall trend of the
+stress–strain curves, the macroscopic mechanical parameters, the macroscopic fracture mode, and the micro-cracking
+characteristicswhichdemonstratesthesuperiorityandeffectivenessoftheproposedPFC3D-GBM.
+2 INVESTIGATIONMETHODOLOGY
+2.1 GenerationofPFC3D-GBM
+TheproposedmodelingprocessofPFC3D-GBMproposedisshowninFigure 1,asfollows:
+a. Stepa,asshowninFigure 1A:Aparticle-basedmodelisconstructed,whosegeometricsizeisconsistentwiththatof
+the disc sample in the laboratory test, that is, 50.0 mm in diameter and 25.0 mm in thickness. The particles in this
+modelrepresentthesubsequentmineralgrains.Theaveragegrainsizeofmineralgrainscanbechangedinthisstep.
+Stepaisthefirststageofthemodelingprocess.
+b. Step b, as shown in Figure1B: A rectangular-parallelepiped-shaped “Geometry” circumscribing the initial particle-
+basedmodelisconstructed;
+c. Stepc,asshowninFigure 1C:Thelarge“Geometry”unitistransformedintoaclustercomposedofmanysmall“Block”
+units,whosenumberisconsistentwiththatoftheparticlesinstepa;
+d. Step d, as shown in Figure1D: The “Block” unit is one of the basic units in PFC, which can be grouped to achieve
+thegroupingofmineralgrainsonathree-dimensionalscale.Inthisstep,thevolumecompositesofvariousminerals
+inthemodelaredeterminedbythex-raydiffraction(XRD)testingresultofthetestedgranitematerial.Inthispaper,
+themineralcomponentsofthetestedgranitearemainlyfeldspar(60.0%),quartz(25.0%),biotite(10.0%),andminor
+quantitiesofotherminerals(5.0%);
+e. Stepe,asshowninFigure 1E:Allthe“Block”unitshavebeengrouped,andvariousmineralgrainsaredistinguished
+bycorrespondingcolors.Stepsb–erepresentstageIIinthewholemodelingprocess,thatis,thegroupingofmineral
+grainsbythe“Block”unit;
+f. Stepf,asshowninFigure 1F:Theclusterof“Block”unitsistransformedintoaclustercomposedof“Geometry”units;
+g. Stepg,asshowninFigure 1G:AfterstageII,the“Geometry”unitshavebeengrouped;
+h. Steph,asshowninFigure 1H:The“Geometry”unitisoneofthebasicunitsinPFC,anditcanbefilledwithparticles
+actingasthebasicelements.The“Geometry”unitsinthisstephavebeengrouped,sotheycanbefilledwithdifferent
+typesofparticles;
+i. Stepi,asshowninFigure 1I:All“Geometry”unitshavebeenfilled;
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 4/23 =====
+PENGetal. 697
+FIGURE 1 Flowchartofthegenerationofthree-dimensionalgrain-basedmodelbasedonParticleFlowCode(PFC3D-GBM):(A)initial
+particle-basedmodel,(B)rectangular-parallelepiped-shaped“geometry”unitcircumscribingtheinitialparticle-basedmodel,(C)clusterof
+“block”units,(D)“Block”unitsgrouping,(E)grouped“block”units,(F)clusterof“geometry”units,(G)grouped“geometry”units,(H)
+fillingof“Geometry”units,(I)samplefilledwithnumerousparticles,and(J)groupedparticlesrepresentingvariousminerals
+j. Stepj,asshowninFigure 1J:Themineralgrainsfilledwithparticlesactingasbasicelementscanbefurthergroupedto
+representdifferenttypesofminerals.Stepsf–jrepresentthestageIIIinthewholemodelingprocess,thatis,thefilling
+ofmineralgrainsbyusingthe“Geometry”unit.
+2.2 Numericalsamplebasedontwomodelingmethods
+Table1illustratesthenumericalsamplesbasedontheinitialparticle-basedmodelandPFC3D-GBM.Theparallelbond
+model(PBM)hasbeenusedsuccessfullytosimulatethemechanicalpropertiesofvariousrockmaterials. 13Asaresult,
+thePBMwaschosenforthenumericalanalysisinthisstudy.
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 5/23 =====
+698 PENGetal.
+TABLE 1 Realgranitesample,initialparticle-basedmodel,andthree-dimensionalgrain-basedmodelbasedonParticleFlowCode
+(PFC3D-GBM)
+Realgranitesample Initialparticle-basedmodel PFC3D-GBM
+Allcontactsintheinitialparticle-basedmodelhavethesamebondingstrength,implyingthatagranitesamplewitha
+heterogeneousstructureismodeledasahomogeneousmaterial.Thecracksgeneratedcanbeclassifiedintotensilecracks
+(cT/PcT)andshearcracks(cS/ PcS)basedonthecrackinitiationmechanism. 30
+Incomparison,thePFC3D-GBMmaterialismoreconsistentwithnaturalrock.AsillustratedinTable 1,internalcon-
+tactsinthismodelcanbeclassifiedastransgranularcontacts(TC/ PTC),whichincludetransgranularcontactsinfeldspar
+(TCF/PTCF), quartz (TCQ/PTCQ), biotite (TCB/PTCB), and other minerals (TCO/PTCO), and ICs (IC/PIC), which include
+ICs between the same minerals (ICS/PICS) and different minerals (ICD/PICD). In addition to the above crack initiation
+mechanism, all cracks in PFC3D-GBM can be classified according to the crack initiation position, that is, transgranu-
+larcracks(Tc/ PTc),whichincludetransgranularcracksinfeldspar(TcF/ PTcF),quartz(TcQ/ PTcQ),biotite(TcB/ PTcB),and
+other minerals (TcO/PTcO), and intergranular cracks (Ic/PIc), which include Ics between the same minerals (IcS/PIcS),
+and different minerals (IcD/PIcD). The abbreviations in the preceding brackets refer to contact/crack terms and to the
+proportionofthecorrespondingnumbertothetotalnumberofcontacts/cracks.
+2.3 Micro-parametercalibration
+FornumericalsamplesbasedonDEM,the“trial-and-error”methodiswidelyusedinmicro-parametercalibration, 13and
+theprimaryprocedureisasfollows:
+1. To begin, a fundamental mechanical laboratory test is conducted on a real granite sample to determine its key
+macroscopicmechanicalproperties,suchasuniaxialcompressivestrength,tensilestrength,andYoung’smodulus.
+2. Subsequently,acorrespondingnumericaltestisconducted;
+3. Then, by adjusting the micro-parameters of the numerical sample, the consistency between the numerical and
+experimentalresultsisimproved;
+4. Finally,themicro-parametersreflectingthemechanicalpropertiesofrealrockmaterialsareobtained.
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 6/23 =====
+PENGetal. 699
+TABLE 2 Micro-parametersofthree-dimensionalgrain-basedmodelbasedonParticleFlowCode(PFC3D-GBM)andtheinitial
+particle-basedmodel
+Micro-parameters PFC3D-GBM Micro-parameters
+Initialparticle-
+basedmodel
+Mineralgrain Feldspar Quartz Biotite Others Particle
+Volumecomposite(%) 60.0 25.0 10.0 5.0 Minimumparticle
+radiusRP (mm)
+0.5
+Minimumgrainradius RG
+(mm)
+1.3 Ratioofmaximum
+tominimum
+particleradius rP
+1.6
+Ratioofmaximumto
+minimumgrainradius rG
+1.6 Young’smodulus
+(GPa)
+80.0
+Particle Stiffnessratio 0.45
+Minimumparticleradius RP
+(mm)
+0.5 Frictioncoefficient 10.0
+Ratioofmaximumto
+minimumparticleradius rP
+1.6 Contact
+Young’smodulus(GPa) 70.0 90.0 50.0 40.0 Young’smodulus
+(GPa)
+80.0
+Stiffnessratio 1.3 1.1 2.7 3.7 Stiffnessratio 1.0
+Frictioncoefficient 0.67 0.48 0.32 0.40 Cohesionstrength
+(MPa)
+90.0
+Transgranularcontact Tensionstrength
+(MPa)
+45.0
+Young’smodulus(GPa) 70.0 90.0 50.0 40.0
+Cohesionstrength(MPa) 110.0 130.0 80.0 60.0
+Tensilestrength(MPa) 55.0 65.0 40.0 30.0
+Stiffnessratio 1.5 1.2 2.5 3.5
+Frictionangle( ◦)1 8 1 2 2 2 2 5
+Intergranularcontactsbetweensamemineral
+Young’smodulus(GPa) 4.0
+Cohesionstrength(MPa) 20.0
+Tensilestrength(MPa) 10.0
+Stiffnessratio 0.6
+Frictionangle( ◦) 25.0
+Intergranularcontactsbetweendifferentmineral
+Young’smodulus(GPa) 4.0
+Cohesionstrength(MPa) 16.0
+Tensilestrength(MPa) 8.0
+Stiffnessratio 0.6
+Frictionangle( ◦)2 0 . 0
+Themicro-parametersofnumericalsamplesbasedontwomodelingmethodswerecalibratedinthisstudyusingthe
+“trial-and-error” method, with the Brazilian splitting test serving as the fundamental laboratory test. The calibration
+resultsareshowninTable 2.
+2.4 Braziliansplittingtest
+As illustrated in Figure2A, using the MTS816 mechanical testing system at the China University of Mining and Tech-
+nology, the Brazilian splitting laboratory test was conducted on the real granite sample.42The experiment used axial
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 7/23 =====
+700 PENGetal.
+FIGURE 2 Braziliansplittingtest:(A)laboratorytest,(B)numericalsimulationbasedoninitialparticle-basedmodel,and(C)numerical
+simulationbasedonthree-dimensionalgrain-basedmodelbasedonParticleFlowCode(PFC3D-GBM)
+displacement control, and the loading rate was 0.02 mm/min.35The computational formula of tensile strengthσt is as
+follows43:
+𝜎t = 2𝑃max
+𝜋𝐷𝐵 (1)
+wherePmax denotestheappliedloadmaximum.
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 8/23 =====
+PENGetal. 701
+FIGURE 3 ContactfracturemechanismsoftheBraziliansplittingsimulationinParticleFlowCode(PFC):(A)forceorientation φF and
+crackorientation φc.(B)Forcechaindistribution,(C)loadingdirection
+Figure2B,Cillustrates Brazilian splitting numerical tests using two different modeling methods. When the sample’s
+post-peakstrengthreaches50%ofitspeakstrength,theverticalloadisremoved,thatis,theloadingends.
+Astheexternalloadappliedonthesamplecontinuestoincrease,thecontactwillfractureuntiltheconcentratedstressis
+greaterthanthebondingstrengthofthecontactasshowninFigure 3A,andthenamicro-crackwillbegenerated.InPFC,
+theorientationofthegeneratedmicro-cracksisalwaysverticalwithrespecttotheorientationofthecontacts.Inthisstudy,
+theexternalloadisimposedupontherocksamplesalongthe z-axisasshowninFigure 3B.Duringtheloadingprocess,
+a large number of cracks are generated inside the numerical sample and are mainly distributed along the centerline of
+theBraziliandisc,asshowninthebluemarkedregionofFigure 3C.Thecircumstanceaboveresultsinthegenerationof
+massiveforcechainswithrelativelylargevalueatthecenterlineofthedisc,seetheregionhighlightedinredinFigure 3B.
+Forquantitativeanalysis,theaveragevalueofallforcechainsiscalculated.Wedefinetheforcechainswithavalueabove
+thisaverageashigh-strengthforcechains.Comparingallforcechains,weinferthatthehigh-strengthforcechainscan
+helpustobetterexplorethemechanicalmechanismofthesamples.
+3 VALIDATIONOFTHEMODEL
+3.1 LoadingprocessintheBraziliansplittingtest
+Figure 4displays the comparison of the experimental results and numerical results, including the stress–strain curves
+obtainedbythelaboratorytesting(curve–E),numericalsimulationbasedontheinitialparticle-basedmodel(curve–P)
+andPFC3D-GBM(curve–G),andnumericaltotalcracknumber Nc basedontheinitialparticle-basedmodel( Nc –P)and
+PFC3D-GBM(Nc –G).Thesethreestress–straincurvesarehighlyconsistentandcanbeclassifiedintofourstages:initial
+compaction,linearelasticity,damage,andsplittingfailure.Additionally,thepeakstressandpeakstrainareapproximately
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 9/23 =====
+702 PENGetal.
+FIGURE 4 Comparisonofexperimentalresultsand
+numericalresults,includingstress–straincurvesobtainedby
+laboratorytesting(curve–E),numericalsimulationbasedonthe
+initialparticle-basedmodel(curve–P)andthree-dimensional
+grain-basedmodelbasedonParticleFlowCode(PFC3D-GBM)
+(curve–G),andnumericalcracknumberbasedontheinitial
+particle-basedmodel( Nc –P)andPFC3D-GBM(Nc –G)
+FIGURE 5 Loadingprocessobtainedbynumericalsimulationbasedontheinitialparticle-basedmodelandthree-dimensional
+grain-basedmodelbasedonParticleFlowCode(PFC3D-GBM):(A)displacementfield,(B)crackfield
+equalforthenumericallysimulatedandexperimentalvalues,indicatingthatthecalibratedmicro-parameters(listedin
+Table2)arereasonable.
+Combined with the evolution process ofNc, and the detailed information of the numerical sample based on the two
+modelingmethods,includingthedisplacementfield,crackfield,forcechainfield,andorientationdistributionofthehigh-
+strengthforcechainasshowninFigures 5and6.Tofacilitatesubsequentanalysis,weselectsixrepresentativemoments
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 10/23 =====
+PENGetal. 703
+FIGURE 6 Orientationdistributionofhigh-strengthforcechainandregionaldistributionofforcechainbasedoninitialparticle-based
+modelandthree-dimensionalgrain-basedmodelbasedonParticleFlowCode(PFC3D-GBM):(A)forcechainfield,(B)orientation
+distributionofhigh-strengthforcechain
+throughouttheloadingprocess:20% Pmax,40%Pmax,60%Pmax,80%Pmax,100%Pmax,andfailuremoment,where Pmax isthe
+peakload.Theplacementdirectionofthethree-dimensionalrosediagramsinthispaperisconsistentwiththecoordinate
+axisinFigure 3.Theheightofthecolumnintheserosediagramsrepresentsthenumberofparametersonthisorientation.
+AccordingtotheanalysisofFigures 5and6,theloadingprocesscanbedividedintothefollowingstages:
+1. 20%Pmax:Atthebeginningofloading,thesamplebeginstobesubjectedtoanexternalload,andthecontactforcechain
+network gradually forms. The orientation distribution of the force chains is relatively uniform. Stress concentration
+beginstoformaroundtheupperandlowerloadingpoints.Whentheexternalloadreaches20%ofthepeakload,due
+tothelowstressconcentration,onlyasmallnumberofcracksoccurandthenumberofhigh-strengthforcechainsis
+relativelysmall.Theorientationdistributionofhigh-strengthforcechainsoccursmainlyalongtheloadingdirection
+oftheexternalload.
+2. 40%Pmax: The stress concentration around the loading points gradually increases, resulting in the initiation of fresh
+cracksandthepropagationoforiginalcracks,whichinturncausesthetotalnumberofforcechainstodecreaseslightly.
+Then,withtheslowgrowthof Nc,thehighstressconcentrationregioninsidethesamplegraduallypropagatesfromthe
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 11/23 =====
+704 PENGetal.
+FIGURE 7 Orientationdistributionofvariouscracks:(A)basedontheinitialparticle-basedmodel,(B)basedonthree-dimensional
+grain-basedmodelbasedonParticleFlowCode(PFC3D-GBM)
+loadingpointstothecenter.However,thenumberofhigh-strengthforcechainsincreaseswiththecontinuousincrease
+intheexternalloadlevel,forwhichthemainorientationisstillalongtheloadingdirection;
+3. 60%Pmax:Althoughthecrackpropagationrateincreasesatthisstage,butthenumberofcracksremainsatarelatively
+low level. It can be observed from the displacement field that the deformation degree of the samples at this stage is
+lowandthedeformationisnotobvious.Asthenumberoffracturedcontactsincreases,thenumberofallforcechains
+decreases.However,thenumberofhigh-strengthforcechainsincreasesinaccordancewiththeexternalloadlevel.
+4. 80%Pmax:Thecrackpropagationpathbeginstopropagatetothecenterofthesamplesandthemaincrackpathbegins
+toform.
+5. 100%Pmax:Atthistime,theloadonthesamplesreachesthemaximumvalue.Therelativelylargenumberof Nc leads
+tosignificantparticledisplacementaroundtheloadingpoints,andthemaincrackgraduallypropagatestothecenter
+of the samples. The samples are on the threshold entry to the splitting failure stage, andNc increases at a relatively
+rapidrate.
+6. Failure: Before the samples are completely destroyed,the crack propagation rate and the number of cracks increase
+rapidly. At the moment of failure, all samples are divided into two pieces by the main crack propagating along the
+connectionlinebetweentheupperandlowerloadingpoints.
+3.2 Micro-crackingbehavior
+Figure7comparesthequantityandorientationdistributionofcracksbasedontheinitialparticle-basedmodelandthe
+PFC3D-GBM,andthendevelopsthemulti-leveldescriptionofcracksinPFC3D-GBM.Themainorientationdistribution
+of cracks is vertical to that of the high-strength force chains. At the same time, we note that the initial particle-based
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 12/23 =====
+PENGetal. 705
+FIGURE 8 Proportionsofthenumbersofvariouscrackstothenumberoftotalcracksaftersamplefailurebasedontheinitial
+particle-basedmodelandthree-dimensionalgrain-basedmodelbasedonParticleFlowCode(PFC3D-GBM)
+modelcannotrealizethemulti-levelclassificationofcracksandcannotrestoretheheterogeneousstructureinsidethereal
+granite. However, the GBM model proposed in this paper is capable of reproducing the heterogeneous structure inside
+granite.Toquantitativelydescribethenumberofvariouscracksinbrokengranites,Figures 7and8listthenumberand
+proportionofvariouscracksto Nc inthenumericalsamplesbasedonthetwomodelingmethods.Itcanbefoundfrom
+theblackdottedboxthatthe PcT valuesofthenumericalsamplesbasedonthetwomodelingmethodsareallgreaterthan
+85%,muchlargerthan PcS,indicatingthattensilefailureisthemainfailuremechanismintheBraziliansplittingtest. 30
+ThecracksgeneratedinPFC3D-GBMcanbefurtherdividedaccordingtothecrackinitiationposition(reddottedbox).
+Ascanbeobserved,thenumberofTcisslightlymorethanhalfthatofIc.Inproportion, PIc isgreaterthan PTc,at69.1%
+and30.9%,respectively,indicatingthatmoreintergranularstructurefractureduringstaticloading. 28,30Forthetwotypes
+ofsubdividedIcs,thevalueof PIcD 42.4%ismuchgreaterthanthatof PIcS at26.7%.Furthermore,theirnumbersare2000
+and 1069 in quantitative terms. Moreover, the three-dimensional rose diagram established by the model applied in this
+paper can also quantify the Tcs of four minerals in the numerical samples, their numbers areNTcF=1049,NTcQ=483,
+NTcB=104,andNTcO=197.ForthefourtypesofsubdividedTcs, PTcF,PTcQ,PTcB,and PTcOare18.4%,6.8%,2.0%,and3.7%,
+respectively.
+Figure9illustrates the results of optical microscopy observation of the microstructure in a real granite sample after
+failure. The total amount of Ics (identified by the blue dotted line) is significantly greater than the total amount of Tcs
+(identifiedbythereddottedline)alongthemaincrackpropagationpath,asshownbythenumericalresults.Inthisway,
+the reliability of this model is verified. Moreover, it can be found that the setting of multi-level contacts and cracks in
+PFC3D-GBMishelpfulforamorespecificdescriptionofmicro-crackingbehaviorincrystallinerocks.
+4 INFLUENCEOFINTERGRANULARCONTACTSTRENGTH
+4.1 Samplemodeling
+ThissectiondescribesmodelingofabatchofnumericalsampleswithvaryingICstrengthsusingtwomodelingmethods
+toinvestigatetheeffectsofICstrengthonthemechanicalpropertiesandmicro-crackingbehaviorsofgranite.
+InPFC3D-GBM,aslistedinTable 3,thetensilestrengthoftheICSinvestigatedinthisstudyrangesfrom5.0to20.0MPa
+withanincrementof2.5MPa,whilethetensilestrengthofICDrangesfrom4.0to16.0MPawitha2.0MPaincrement.
+Thecohesionstrengthisproportionaltothetensilestrengthataratioof2.0.Allsamplesareclassifiedintosevengroups:
+0.50G,0.75G,1.00G,1.25G,1.50G,1.75G,and2.00 G,respectively. GdenotesthetensilestrengthslistedinTable 2.The
+othermicro-parametersofthecontactsareconstant.
+The random distribution of mineral grains in crystalline rocks is the main reason for the dispersion of experimental
+resultsinlaboratorytests. 44,45Thisfactorwasalsoconsideredinthisstudy.AsillustratedinFigure 10,threenumerical
+samples with varying mineral distributions were modeled in each group by multiple implementations of the modeling
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 22/23 =====
+PENGetal. 715
+5. ZhangT,YuLY,SuHJ,etal.Experimentalandnumericalinvestigationsonthetensilemechanicalbehaviorofmarblescontainingdynamic
+damage.IntJMinSciT echnol.2022;39:89-102.
+6. DuHB,DaiF,XuY,etal.Numericalinvestigationonthedynamicstrengthandfailurebehaviorofrocksunderhydrostaticconfinement
+inSHPBtesting. IntJRockMechMinSci .2018;108:43-57.
+7. HaoY,HaoH,ZhangXH.Numericalanalysisofconcretematerialpropertiesathighstrainrateunderdirecttension. IntJImpactEng .
+2012;39(1):51-62.
+8. FangX,XuJ.Amodifiedoverstressmodeltosimulatedynamicsplittensiletestsanditsexperimentalvalidation. RockMechRockEng .
+2016;49(9):3823-3828.
+9. ZhongWZ,RusinekA,JankowiakT,etal.InfluenceofinterfacialfrictionandspecimenconfigurationinSplitHopkinsonPressureBar
+system.TribolInt.2015;90:1-14.
+10. ZhuWC, Niu LL, Li SH, etal. DynamicBraziliantest ofrockunderintermediatestrainrate:pendulum hammer-drivenSHPB test and
+numericalsimulation. RockMechRockEng .2015;48(5):1867-1881.
+11. Liao ZY, Zhu JB, Xia KW, et al. Determination of dynamic compressive and tensile behavior of rocks from numerical tests of split
+Hopkinsonpressureandtensionbars. RockMechRockEng .2016;49(10):3917-3934.
+12. LiXB,ZouY,ZhouZL.NumericalsimulationoftherockSHPBtestwithaspecialshapestrikerbasedonthediscreteelementmethod.
+RockMechRockEng .2014;47(5):1693-1709.
+13. HuangYH,YangSQ,RanjithPG,etal.Strengthfailurebehaviorandcrackevolutionmechanismofgranitecontainingpre-existingnon-
+coplanarholes:experimentalstudyandparticleflowmodeling. ComputGeotech.2017;88:182-198.
+14. XuY,DaiF,XuNW,etal.Numericalinvestigationofdynamicrockfracturetoughnessdeterminationusingasemi-circularbendspecimen
+insplitHopkinsonpressurebartesting. RockMechRockEng .2016;49(3):731-745.
+15. Yang SQ, Tian WL, Huang YH, et al. An experimental and numerical study on cracking behavior of brittle sandstone containing two
+non-coplanarfissuresunderuniaxialcompression. RockMechRockEng .2016;49(4):1497-1515.
+16. YangSQ,RanjithPG,JingHW,etal.Anexperimentalinvestigationonthermaldamageandfailuremechanicalbehaviorofgraniteafter
+exposuretodifferenthightemperaturetreatments. Geothermics.2017;65:180-197.
+17. Yoon JS, Zang A, Stephansson O. Simulating fracture and friction of Aue granite under confined asymmetric compressive test using
+clumpedparticlemodel. IntJRockMechMinSci .2012;49:68-83.
+18. WasanthaPLP,RanjithPG,ZhaoJ,etal.Strainrateeffectonthemechanicalbehaviourofsandstoneswithdifferentgrainsizes. RockMech
+RockEng.2015;48(5):1883-1895.
+19. YinW,FengZ,ZhaoY.Effectofgrainsizeonthemechanicalbehaviourofgraniteunderhightemperatureandtriaxialstresses. RockMech
+RockEng.2021;54(2):745-758.
+20. JanioDeCastroLimaJ,ParaguassAB.Linearthermalexpansionofgraniticrocks:influenceofapparentporosity,grainsizeandquartz
+content.BullEngGeolEnviron .2004;63(3):215-220.
+21. PengJ,WongLNY,TehCI.Influenceofgrainsizeheterogeneityonstrengthandmicrocrackingbehaviorofcrystallinerocks. JGeophys
+ResSolidEarth .2017;122(2):1054-1073.
+22. PotyondyDO,CundallPA.Abonded-particlemodelforrock. IntJRockMechMinSci .2004;41(8):1329-1364.
+23. PengJ,WongLNY,TehCI.Are-examinationofslendernessratioeffectonrockstrength:insightsfromDEMgrain-basedmodelling. Eng
+Geol.2018;246:245-254.
+24. Li XF, Li X, Li HB, et al. Dynamic tensile behaviours of heterogeneous rocks: the grain scale fracturing characteristics on strength and
+fragmentation.IntJImpactEng .2018;118:98-118.
+25. SaadatM,TaheriA.Modellingmicro-crackingbehaviourofpre-crackedgraniteusinggrain-baseddistinctelementmodel. RockMechRock
+Eng.2019;52(11):4669-4692.
+26. PengJ,WongLNY,TheCI,etal.Modelingmicro-crackingbehaviorofbukittimahgraniteusinggrain-basedmodel. RockMechRockEng .
+2018;51(1):135-154.
+27. Peng J, Wong LNY, The CI. Effects of grain size-to-particle size ratio on micro-cracking behavior using a bonded-particle grain-based
+model.IntJRockMechMinSci .2017;100:207-217.
+28. TianWL,YangSQ,HuangYH,etal.Mechanicalbehaviorofgranitewithdifferentgrainsizesafterhigh-temperaturetreatmentbyparticle
+flowsimulation. RockMechRockEng .2020;53(4):1791-1807.
+29. LiXF,ZhangQB,LiHB,etal.Grain-baseddiscreteelementmethod(GB-DEM)modellingofmulti-scalefracturinginrocksunderdynamic
+loading.RockMechRockEng .2018;51(12):3785-3817.
+30. Li H, Ma HL, Shi XL, et al. A 3D grain-based model for simulating the micromechanical behavior of salt rock.Rock Mech Rock Eng.
+2020;53(6):2819-2837.
+31. Wang ZH, Yang SL, Li LH, et al. A 3D voronoi clump based model for simulating failure behavior of brittle rock.Eng Fract Mech.
+2021;248(2):107720.
+32. Wang P, Yin TB, Li XB, et al. Dynamic properties of thermally treated granite subjected to cyclic impact loading.RockMechRockEng .
+2019;52(4):991-1010.
+33. ZhaoZH,LiuZN,PuH,etal.EffectofthermaltreatmentonBraziliantensilestrengthofgraniteswithdifferentgrainsizedistributions.
+RockMechRockEng .2018;51(4):1293-1303.
+34. Wong LNY, Jong MC. Water saturation effects on the Brazilian tensile strength of gypsum and assessment of cracking processes using
+high-speedvideo. RockMechRockEng .2014;47(4):1103-1115.
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+
+
+
+===== PAGE 23/23 =====
+716 PENGetal.
+35. LinY,ZhouKP,LinYL,etal.Weakeninglawsofmechanicalpropertiesofsandstoneundertheeffectofchemicalcorrosion. RockMech
+RockEng.2020;53(4):1857-1877.
+36. Dwivedi RD, Goel RK, Prasad VVR, et al. Thermo-mechanical properties of Indian and other granites.Int J Rock Mech Min Sci.
+2008;45(3):303-315.
+37. WakimJ,Hadj-HassenF,DeWindtL.EffectofaqueoussolutionchemistryontheswellingandshrinkageoftheTournemireshale. IntJ
+RockMechMinSci .2009;46(8):1378-1382.
+38. ZhouZ,CaiX,MaD,etal.Dynamictensilepropertiesofsandstonesubjectedtowettinganddryingcycles. ConstrBuildMater .2018;182:215-
+232.
+39. Xu Y, Yao W, Wang S, et al. Investigation of the heat-treatment effect on rock fragmentation characteristics using the dynamic ball
+compressiontest. RockMechRockEng .2020;53(5):2095-2108.
+40. MiaoSJ,CaiMF,GuaQF,etal.Damageeffectsandmechanismsingranitetreatedwithacidicchemicalsolutions. IntJRockMechMin
+Sci.2016;88:77-86.
+41. HanT,ShiJ,CaoX.Fracturinganddamagetosandstoneundercouplingeffectsofchemicalcorrosionandfreeze–thawcycles. RockMech
+RockEng.2016;49(11):4245-4255.
+42. MengYY,JingHW,LiuXW,etal.Experimentalandnumericalinvestigationontheeffectsofbeddingplanepropertiesonthemechanical
+andacousticemissioncharacteristicsofsandymudstone. EngFractMech .2021;245(10):107582.
+43. KhanlariGR,HeidariM,SepahigeroAA,etal.QuantificationofstrengthanisotropyofmetamorphicrocksoftheHamedanprovince,Iran,
+asdeterminedfromcylindricalpunch,pointloadandBraziliantests. EngGeol.2014;169:80-90.
+44. VishalV,PradhanSP,SinghTN.Tensilestrengthofrockunderelevatedtemperatures. GeotechGeolEng .2011;29(6):1127-1133.
+45. Huang Y, Pradhan SP, Singh TN. Influence of super-critical CO2 on the strength and fracture behavior of brine-saturated sandstone
+specimens.RockMechRockEng .2020;53(2):653-670.
+Howtocitethisarticle: PengY,ZhangT,YuL,LiJ,GaoY,TianW.Numericalinvestigationontheeffectof
+intergranularcontactbondingstrengthonthemechanicalpropertiesofgraniteusingPFC3D-GBM. IntJNumer
+AnalMethodsGeomech .2023;47:694–716.https://doi.org/10.1002/nag.3488
+ 10969853, 2023, 5, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nag.3488 by China University Of Geosciences (Hubei), Wiley Online Library on [01/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

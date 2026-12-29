@@ -1,0 +1,120 @@
+Computational Particle Mechanics (2024) 11:1313–1327
+A statistical bonded particle model study on the effects of rock
+heterogeneity and cement strength on dynamic rock fracture
+crack propagation. In this work, a recently published heterogeneous bonded particle model is further developed and used to
+investigate dynamic rock fracture in a Brazilian disc test. The rock heterogeneities are introduced in two steps—a geometrical
+properties using three Weibull distributions. The ﬁrst distribution is used for assigning average bond properties of the grains,
+the second one for the intragranular bond properties and the third one for the bond properties of the intergranular cementing.
+of Brazilian discs in a split-Hopkinson pressure bar device, where high-speed imaging was used to detect initiations of cracks
+and their growth. A parametric study is conducted on the Weibull heterogeneity index of the average bond properties and
+the grain cement strength and evaluated in terms of crack initiation and propagation, indirect tensile stress, strain and strain
+as stochastic crack initiation and propagation, as well as the magnitude and variations of measured quantities. Furthermore,
+the cement strength is found to be a key parameter for crack propagation path and time, overloading magnitudes and indirect
+The initiation, propagation and coalescence of cracks are
+Brazilian disc test (BDT), which is used to determine the indi-
+rect tensile strength of rock materials [ 12]. Furthermore, the
+BDT constitutes a suitable test for evaluating the initiation,
+propagation and coalescence of cracks in rock materials. For
+40]. For dynamic tensile testing of rock materials, the BDT is
+1314 Computational Particle Mechanics (2024) 11:1313–1327
+obtaining the dynamic tensile strength [ 40]. Today, the BDT
+is widely used to characterise the dynamic tensile behaviour
+for obtaining the dynamic tensile stress–strain curve of gran-
+ite [14]. Although being the most practical method for tensile
+[12, 20], mainly due to improper points of crack initiation
+dynamic BDT of granite to identify the time of crack initia-
+tion and demonstrated that fracture initiated at 20 % of the
+only valid up until the point of fracture initiation, the excess
+peak stress does not represent the tensile strength in the rock
+study the effects of preexisting cracks in granite [ 19]. Also
+erals in a granite rock by randomly distributing polygonal
+ods, the bonded particle model (BPM) [ 23] represents a
+continuum through discrete, rigid spheres that are bonded
+load in tension, shearing, twisting, and bending, and material
+deformation and fracture depend on microscopic stiffness
+and strength parameters. Fracture initiates at a microme-
+chanical scale by one broken bond which then propagates
+through more broken bonds and coalesce with other cracks
+pressive to tensile strength ratio [ 22], one of the reasons
+complex grains through clumped particles [1, 18]o rb yi n t r o -
+ducing smooth-joint contacts between some particles that
+in this model are represented as random ellipsoidal subsets
+of bonded particles, with mechanical properties being gov-
+and grain cement strengths has on dynamic rock fracture.
+ing the repeatability of measured quantities and the initiation
+and propagation of cracks. To this end, the repeatability is
+this study. That is, strain rate dependency is not considered
+and indirect tensile strain are matched. Secondly, the grain
+cement strength, and the results are compared to experiments
+in terms of variations in predicted tensile strength, fracture
+path in the sample and time of crack initiation. In addition,
+and crack propagation time are evaluated. By ensuring that
+Computational Particle Mechanics (2024) 11:1313–1327 1315
+Dynamic crack initiation stress [MPa] 30.5 ± 2.7
+Furthermore, the fundamental theory of the bonded particle
+the tensile strength, tensile strain and instant of crack initia-
+the peak stress and tensile strength by taking the overloading
+2.2 Split-Hopkinson and the Brazilian disc test
+The simulations of the dynamic Brazilian disc test are
+The Brazilian disc test is an experimental method for
+obtaining the indirect tensile strength of rock materials. Here,
+an indirect tensile stress is induced at the centre of a disc by
+compressing it diametrically. The tensile stress at the centre
+for dynamic tensile testing [40]. It should be noted that Eq. 1
+is only an approximation of the tensile strength as obtained
+than direct methods, the Brazilian disc test is most commonly
+applied for tensile testing of rock materials. In order for the
+test to be accurate, the main splitting crack should initiate
+erogeneity present in rock materials, the crack initiation point
+has been observed to deviate from the centre [4], even initiat-
+carry signiﬁcant load after crack initiation, after which the
+timation of the dynamic tensile strength [ 13, 35, 37].
+1316 Computational Particle Mechanics (2024) 11:1313–1327
+The indirect tensile strain is measured using a methodol-
+to avoid local effects, such as microcracks, but small enough
+to capture the indirect tensile strength close to the centre of
+material is through a set of particles that interact with each
+other through contact laws [2]. The motion of each particle is
+ticle i, respectively. The total force Fi acting on this particle
+i contains the external forces acting on particle i,
+neighbouring particles j. The angular motion is governed by
+and Mij is the torque applied from particle j.
+damping, cn and ct , and particle-particle friction μ p− p.T h e
+which is controlled through particle-FEM friction μ
+particle-FEM damping cF . The integrations of Eqs. ( 5) and
+Computational Particle Mechanics (2024) 11:1313–1327 1317
+Fig. 4 A homogeneous Brazilian disc ﬁlled with 840,000 discrete element particles (a), a heterogeneous Brazilian disc ﬁlled with ellipsoidal subsets
+of bonded particles ( b) and examples of various types of ellipsoidal subsets that can be obtained ( c)
+an assembly of cemented discrete particles. The particles are
+cemented together with linear elastic beams, or bonds, that
+can transmit load in tension, shearing, twisting and bending.
+Furthermore, these bonds break once the stress state exceeds
+a predescribed value. These bonds also work in parallel to the
+once the bond breaks. A bond will break if the bond tensile
+σmax or τmax, exceeds the prescribed tensile
+and shear bond strengths, σc and τc, i.e.
+where A, I and J are the bond area, moment and polar moment
+of inertia of each bond. The bond radius ¯R is evaluated as
+the minimum radius of the two bonding particles, i.e. R =
+λ min(r 1, r 2), with the bond radius multiplier λ set to unity
+in this study. For simplicity, a homogeneous particle radius
+r = 0.1 mm is used in this study. Therefore, the bond radius is
+constant throughout the rock body. The bond forces, Fn and
+where n and s represent the normal and shear direction,
+mal and shear bond stiffness, respectively, and /Delta1U n/s and
+/Delta1θn/s correspond to the relative displacement and rotation.
+Furthermore, damping is present in the bonds through a local
+where α is the bond damping coefﬁcient. Finally, the amount
+of particles being bonded together initially is governed
+are bonded together if the distance between their perimeters
+DEM and BPM. Apart from the particle radius, these param-
+a geometrical heterogeneity due to randomised grain sizes
+statistically distributed bond strengths and stiffnesses. The
+grains are represented by randomised, irregular ellipsoidal
+subsets of bonded particles. The grain generation process
+starts with a body discretised with discrete particles of uni-
+particles. Then, the following steps are performed:
+1318 Computational Particle Mechanics (2024) 11:1313–1327
+1. A parent discrete element particle is randomly selected
+particle, is generated using the uniform distribution of
+3. A set is formed from all discrete element particles that lie

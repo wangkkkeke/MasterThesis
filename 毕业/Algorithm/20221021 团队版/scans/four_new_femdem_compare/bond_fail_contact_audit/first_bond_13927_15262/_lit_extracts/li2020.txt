@@ -1,0 +1,1811 @@
+
+
+===== PAGE 1/20 =====
+International Journal of Rock Mechanics & Mining Sciences 127 (2020) 104219
+Available online 31 January 2020
+1365-1609/© 2020 Elsevier Ltd. All rights reserved.
+Investigating the crack initiation and propagation mechanism in brittle 
+rocks using grain-based finite-discrete element method 
+X.F. Li
+a , b , c
+, H.B. Li
+a , b , *
+, L.W. Liu
+a
+, Y.Q. Liu
+a
+, M.H. Ju
+c , **
+, J. Zhao
+c 
+a
+State Key Laboratory of Geomechanics and Geotechnical Engineering, Institute of Rock and Soil Mechanics, Chinese Academy of Sciences, Wuhan, 430071, China 
+b
+University of Chinese Academy of Sciences, Beijing, 10049, China 
+c
+Department of Civil Engineering, Monash University, Clayton, VIC, 3800, Australia   
+ARTICLE INFO  
+Keywords: 
+Rock heterogeneity 
+Micro fracturing 
+Crack stress 
+Realistic granular model 
+Finite-discrete element model 
+ABSTRACT  
+Fracturing process and possible factors influencing crack initiation, propagation and coalescence of granitic rocks 
+are investigated using a grain-based finite-discrete element method (GB-FDEM). In contrast to conventional 
+methods, the GB-FDEM used herein consists of dual-scale contact models ensuring grain breakage, and pre- 
+processing scheme for reproducing the realistic micro heterogeneity of rocks. A standardised calibration pro -
+cedure is proposed after an analysis of uncertain parameters. An optimized model is built according to calibration 
+results of benchmark experiments including uniaxial compression test, confined compression test and Brazilian 
+disc test in laboratory. The compression testing under different end friction, slenderness, loading rate and 
+confining stress are systematically performed to investigate the external influences on rock fracturing. Boundary 
+constraint is revealed in association with the macro failure pattern, in which the shearing slide leads to slight 
+extension on ends and causes limited influence on the stress distribution in the far field. Effects on crack stresses 
+are consistent with that of uniaxial compressive strength when the end friction takes effect. Slenderness affects 
+the stress distribution and in turn changes the fracture pattern of rocks. Slight influence on the stress level of 
+crack initiation and crack damage can be caused by the change of height-to-width ratio. Loading rate dramat -
+ically increase the rock strength based on two underlying mechanisms that the increase in overall number of 
+micro cracks and the transition from intergranular fracturing to transgranular fracturing. These effects on crack 
+initiation and crack damage stresses are inconsistent because the responses of normalized crack initiation and 
+crack damage stresses subject to strain rate have inverse responses. The proportion of different micro cracks is 
+shown to characterize the unchanged micro fracturing when the confining stress is increased. The enhancement 
+of crack initiation and the change of the pattern of crack coalescence are attributed as the mechanism of 
+confinement effect.   
+1. Introduction 
+Characterization on the process of rock failure and estimation of 
+failure strength based on fracture mechanism and material heteroge -
+neity span a wide range of engineering applications including deep 
+underground excavation,
+1 , 2 
+mining,
+3 
+geological disposal,
+4 
+core extract -
+ing from deep boreholes
+5 
+and rock breakage subject to dynamic loads.
+6 , 7 
+Early methods using peak failure strengths to characterize mechanical 
+behaviour of rocks in practical engineering is proved to be insufficient.
+1 
+The long-term compression testing of Lac du Bonnet (LdB) granites in -
+dicates that the increase in load above the crack stresses is a temporary 
+strain hardening effect and the peak strength is only a short-term 
+strength which is influenced by loading conditions.
+8 , 9 
+Rock deforma -
+tion observed in laboratory is a nonlinear process which can be divided 
+into five regimes as: (a) crack closure, (b) linear elasticity, (c) stable 
+crack development, (d) unstable crack development and (e) post-peak 
+failure.
+10 – 12 
+Initiation, growth and coalescence of microcracks are 
+considered to be major causes resulting in nonlinearity, dilatancy and 
+peak failure of rocks. Crack initiation (CI), the onset of dilation and the 
+beginning of crack growth, is attributed to local tensile stress concen -
+tration at the tips of pre-existed flaws, inclusions and other heteroge -
+neities according to Griffith crack
+13 
+and sliding crack models under 
+* Corresponding author. 
+** Corresponding author. 
+E-mail addresses: xfli@whrsm.ac.cn (X.F. Li), hbli@whrsm.ac.cn (H.B. Li), minghe.ju@monash.edu (M.H. Ju).  
+Contents lists available at ScienceDirect 
+International Journal of Rock Mechanics and Mining Sciences 
+journal homep age: http://w ww.elsevier. com/locate/ij rmms 
+https://doi.org/10.1016/j.ijrmms.2020.104219 
+Received 1 October 2018; Received in revised form 12 December 2019; Accepted 12 January 2020   
+
+
+===== PAGE 2/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+2
+compressive stress.
+14,15 
+From the comparative study of the crack initi -
+ation in laboratory scale with spalling strength of granitic rocks in the 
+field, CI can be regarded as the indicator to assess the integrity of rock 
+mass and provide a lower bound of the in situ failure strength.
+11 
+Wing 
+cracks formation corresponding to the satisfaction of minimum tensile 
+stress is commonly used to estimate the tensile strength and parameter m 
+in the Hoek-Brown criterion for rock mass.
+16 
+Crack damage (CD) is 
+caused by unstable crack growth resulting from coalescence and inter -
+action of secondary cracks or wing cracks under successive compres -
+sion.
+17 
+The stress level where the volumetric strain reversal occurs is 
+between 70 and 85% of the peak strength.
+11 
+Observations from micro 
+photomicrographs showed that a proliferation of grain-crossed shear 
+cracks is evident when the stress level reached CD stress.
+17 
+This 
+threshold is recognised as the long-term strength of rocks and the higher 
+bound of in situ strength in engineering.
+1 
+Crack initiation stress and 
+crack damage stress have been regarded as the intrinsic properties of 
+brittle rocks and are independent on loading conditions and environ -
+ment.
+9 
+This advantage attracts focused attention on objective de -
+scriptions of the rock failure processes and prediction of the possible 
+existence of precursory activity in association with crack initiation and 
+damage. 
+Investigation on the influence factors of crack stresses is important to 
+estimate the failure level of rocks in engineering. Diederichs et al.
+1 
+indicated that the crack growth is dependent on a lot of factors including 
+scale size; confining stress; rate dependence; saturation and material 
+heterogeneity. From microscopic modelling of the grain heterogeneity, 
+Li et al.
+17 
+investigated the effect of intrinsic properties on rock strength 
+and quantitatively analysed the relationships between the grain size, 
+morphology and mineralogy with CI and CD. Other studies on the field 
+strength ratio corresponds to rock types, grain size, foliation, porosity 
+and mineralogy have been carried out.
+1 
+Apart from the inherent factors 
+of rock samples, external effects related to sample geometry and loading 
+condition have been widely discussed, for example, scale effect on crack 
+stresses of LdB granites,
+9,18 
+sample size on rock strength
+19
+; crack and 
+damage mechanism under confinement
+20,21
+; identifying methods on 
+crack initiation
+22 
+as well as sample shape influence on rock strength.
+23 
+However, other effects such as the end constraint, slenderness and strain 
+rate on crack stresses have received less attention. 
+Numerical simulation is an aided approach can be used to reproduce 
+the fracture processing of rocks. Many continuum methods such as finite 
+element method with failure capability
+24,25
+; extended/generalized finite 
+element
+26,27
+; meshfree,
+28 
+cohesion element methods
+29 
+and numerical 
+manifold method (NMM)
+30 
+have been widely used for simulating the 
+fracture behaviors of rocks. Considering the truths that separation of 
+blocks after fractures formation and larger deformation among ele -
+ments, discrete element method (DEM), for example, particle-based 
+DEM
+31
+; block-based DEM
+32,33 
+and related hybrid methods,
+34,35 
+have 
+become significantly important to reproduce the fracturing process 
+explicitly. Some other sophisticated numerical methods such as direct 
+and indirect boundary element methods have also been used for crack 
+analyses in brittle rocks and rock like materials. for example, the higher 
+order displacement discontinuity method (HODDM) which is a version 
+of indirect boundary element method have been used for studying the 
+mechanism of cracks initiation, cracks propagation and cracks coales -
+cence in rocks and concretes.
+36–38 
+Rocks are heterogeneous geomaterials 
+in nature having pre-existing flaws and microstructures at grain scale. 
+This grain-scale heterogeneity is attributed to two main causes: (a) ge -
+ometry heterogeneity due to randomly distributed grain structures and 
+(b) material heterogeneity resulted from variation of mineralogy.
+17 
+Reproduction of the micro heterogeneity is a challenging encountered in 
+DEM modeling. Many attempts on the characterization of grain-scale 
+morphology have been explored by UDEC-Grain Boundary Model 
+(UDEC-GBM),
+32,39,40 
+3DEC-Voronoi model
+41
+; 3PDEM
+33
+; PFC-Grain 
+Boundary Model (PFC-GBM)
+42
+; Particle multiscale DEM
+6,7 
+and Ira -
+zu-GBM.
+43 
+Generally, these methods can be divided into (a) 
+triangle-based granular method; (b) particle-based granular method and 
+(c) polygon-based granular method depending on the fundamental 
+shape of grains. Numerous studies indicate the circular grains usually 
+result in higher strength ratio of tensile strength to uniaxial compressive 
+strength (UCS) and lower macro friction coefficient in comparing with 
+laboratory observations.
+44,45 
+The Voronoi tessellation technique 
+implemented in UDEC and Neper codes
+46 
+has been widely used to 
+reproduce the heterogeneity of grains structures. Polygonal grains in -
+crease the restraint of block rotation and lead to a more comparable 
+agreement with experimental results. Moreover, realistic reproduction 
+of grain distribution in association with the image processing technique 
+has been adopted by Li et al.
+6,7,17,47 
+According to the comparative 
+analysis of grain shapes on rock fracturing,
+32 
+grain breakable capability 
+is an important factor to investigate the transgranular behaviors. In this 
+study, the authors extend the multiscale method proposed in Li et al.
+6,7 
+to polygonal grains and proposed a novel method based on hybrid FEM 
+and DEM. This method has advantages of describing intergranular and 
+transgranular behaviour of rocks and reproducing realistic micro het -
+erogeneity of minerals than other numerical methods. 
+The aim of this study is to investigate the possible external factors 
+that affect the crack initiation and propagation of heterogeneous rocks 
+based on a novel finite-discrete element method (FDEM) allowing for 
+grain breakage. The term ‘external factors’ in this study is regarded as 
+influences that related to extrinsic properties such as loading conditions, 
+boundary friction and sample geometry rather than the micro properties 
+of samples themselves. The intrinsic properties from a viewpoint of 
+grain-scale heterogeneity have already been discussed in the literature 
+Li et al.
+17 
+An overview of characteristic crack stresses are summarized in 
+section 2 and followed that is a brief introduction of the computational 
+framework of grain-based FDEM. Calibration is detailed discussed in 
+section 4 and uncertain micro parameters are calibrated from laboratory 
+results. After that, a systematic discussion on the effects of end friction, 
+slenderness, loading rate and confinement has been presented. 
+2. Overview on crack stresses of brittle rocks 
+2.1. Crack closure stress 
+The crack closure is a result of the contraction of microcracks ori -
+ented at an angle under compressive stress.
+48 
+The crack closure de -
+creases the porosity of rocks and increases the modulus of elasticity, 
+resulting in a nonlinear region before the stress exceeds the crack closure 
+(CC) stress, σ
+cc
+. The closure region is dependent on the physical prop -
+erties of rocks such as initial porosity, crack geometry, as well as 
+confinement states. For example, the nonlinear increase is seldom 
+observed in hard rocks such as quartzite, granites or some sedimentary 
+rocks under high confined stresses.
+11,20 
+Fig. 1 presented the CC stress of 
+different rocks under uniaxial compression and confining conditions. 
+The crack closure ratio, denoted as σ
+cc
+/ σ
+p
+, ranges from 0.18 to 0.42 for 
+rocks in uniaxial compression tests and this range drops to less than 0.05 
+for confined rocks. The method used for measuring CC stress is the axial 
+strain method (ASM) which identifies the CC point as the beginning of 
+linear behaviour of axial strain. In practical engineering, the CC stress 
+shows close relations to the study on permeability of rocks under 
+different confining states and stress-induced cracks in core drilling.
+49 
+2.2. Crack initiation stress 
+Crack initiation can be used to assess the mechanical response of 
+rocks in rock burst
+51
+; roof fall controlling
+52
+; underground excavation
+9,22 
+and blasting damage in rock dynamics.
+53 
+Brace and Byerlee
+54 
+studied 
+that the stress level of the onset of dilatancy which ranges from 0.3 to 0.5 
+of the peak strength for low porosity rocks such as basalt, diabase, 
+granite, and quartzite. Inelastic strain induced by dilatation is widely 
+observed under deviatoric stress and has been regarded as an important 
+factor of deformational behaviour of granular aggregates such as crys -
+talline rocks. Fig. 2 summarized a total of 953 tests (703 igneous rock 
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 3/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+3
+Fig. 1. (a) crack closure stress as functions of peak failure stress for uniaxial and confined compression tests on different rocks. (b) the crack closure stress ratio, σ
+cc
+/ 
+σ
+p
+, as a function of confining stress. (Data from Refs. 
+12,20,23,50
+). 
+Fig. 2. The relationship between crack stresses and peak strength in different rocks. (a). crack initiation and crack damage stresses as functions of UCS; (b). Crack 
+stress ratio distributions of igneous, metamorphic and sedimentary rock types. (Data from Refs. 
+4,9,10,12,16,22,23,50,54,55,63,67–87
+). 
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 4/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+4
+data, 129 metamorphic rock data and 121 sedimentary rock data, 
+respectively) to investigate the relations between the crack stresses and 
+UCS. The results indicate that the normalized CI stress to peak strength is 
+about 0.48 and that value of CD stress is 0.79. Variation of CI and CD to 
+peak strength for different rock types is plotted in Fig. 2 b. The results 
+show that the mean values of CI stress for igneous rock, metamorphic 
+rock and sedimentary rock are 0.49, 0.48 and 0.50, respectively. The 
+rock types have little influence on the normalized CI stress to peak 
+strength and the material properties mainly affect the variance of CI 
+stresses distribution, for example the sedimentary rocks have the highest 
+variance value of 0.22. The crack volumetric strain defined as ε
+vol, 
+crk
+¼ ε
+vol
+-(1-2 ν ) σ /E is an indicator used to estimate the crack initiation 
+stress and the non-zero ε
+vol,crk 
+indicates the ending of the initial linearity 
+of volumetric strain or lateral strain curves. Many methods have been 
+investigated for determining crack initiation in laboratory by using 
+volumetric strain methods (VSM)
+11 , 49 , 55
+; lateral strain method (LSM)
+56
+; 
+crack volumetric strain method (CVSM)
+11
+; acoustic emission method 
+(AEM)
+1 , 49 , 57 
+and wave transmission method (WTM).
+9 , 58 
+Subjectivity 
+originated from the delayed response of linearity in lateral strain greatly 
+decreases the accuracy of the estimation on CI based on the conventional 
+lateral strain method (LSM) or volumetric strain method (VSM). Eber -
+hardt et al.
+12 
+found that the CI can be better estimated using an approach 
+that combined the acoustic emission method (AEM) and moving point 
+regression technique. This stress can be further quantitatively confirmed 
+using the AEs count,
+59 
+magnitude,
+60 
+rising time
+12 
+and frequency.
+61 
+Zhang et al
+61 
+compared different methods used to identify crack initi -
+ation in granites and concluded that the AEM can accurately detect the 
+CI stress with lower variances. 
+With the aid of sonic wave and acoustic emission synchronized 
+technique, the crack induced anisotropy can be evaluated and the real- 
+time velocity is calculated using wave transmission method (WTM) to 
+precisely locate the AEs. The conventional AEM has a disadvantage of 
+uncertain background noise interference which may influence the 
+identification of CI point. Some new progresses such as log-log scale of 
+cumulative AE count method (CAECM)
+62
+; cumulative AE hit method 
+(CAEHM),
+63 
+and modified cumulative AE hit method (MCAEHM)
+64 
+have 
+been made to improve the applicability of AEs. Fig. 3 illustrated the CI 
+stress results of different rocks identified by different methods. The AEM 
+and CVSM have lower estimation of CI stress than other methods and the 
+WTM seems to give the highest prediction values. Overall, the difference 
+originated from measurement methods has limited influence on the 
+accuracy of the CI prediction. Other intrinsic factors resulted from rock 
+heterogeneity such as rock types; mineral composition; grain size and 
+grain texture are believed to be the main contributors influencing rock 
+strength. 
+Confining stress has an inhibitory effect on crack initiation and 
+development. The relationship between CI stress and peak strength 
+under different confined stresses is plotted in Fig. 4 . Slightly dependent 
+on confining stress is observed for normalized crack initiation stress to 
+peak strength. The peak strength used herein is denoted by the peak 
+strength at current confining stress. The results indicate the CI stress 
+ratio ranges from 0.48 to 0.6 for rocks at a confining stress from 0 to 60 
+MPa. The positive correlation factor is about 0.002 and the variance at 
+lower confining stress is much higher than that of higher confining 
+stress. The low correlation value indicates the effects of confining stress 
+on CI stress and peak strength are synchronous and similar results have 
+been obtained by Nicksiar and Martin.
+22 
+Crack initiation stress is an important indicator to estimate the ten -
+sile strength of rocks in practical engineering and numerous theoretical 
+models have been proposed based on fracture mechanics. In Hoek- 
+Brown criterion, strength ratio R of UCS to tensile strength is approxi -
+mately equal to material constant m
+i 
+which depends on many factors 
+such as intrinsic mineralogy properties and rock types.
+16 
+The strength 
+ratio observed in laboratory ranges from 2.7 to 39 in Sheorey
+65 
+and 10 to 
+50 in Vutukuri et al.
+66 
+This large variance results in uncertainty in 
+practical using and brings difficulty for tensile strength estimation. Cai
+16 
+indicated this strength ratio can be divided into two parts as R ¼ σ
+ucs
+/ σ
+t
+¼
+σ
+ci
+/ σ
+t
+� σ
+ucs
+/ σ
+ci
+. The crack initiation stress ratio of CI stress to tensile 
+strength σ
+ci
+/ σ
+t 
+is determined from crack nucleation model and the 
+strength ratio of UCS to CI stress σ
+ucs
+/ σ
+ci 
+is obtained from laboratory 
+tests.The CI stress to tensile strength ratio in sliding crack model is 
+dependent on the confining stress, friction coefficient and initial damage 
+states. The results of the tensile strength ratio ( σ
+ci
+/ σ
+t
+) in uniaxial stress 
+state were plotted in Fig. 5 and the average ratio is 7.24 with a variance 
+of 2.79. Similar results in Nicksiar and Martin22, indicated that this ratio 
+ranges 7.76 to 9.28 for different rocks such as granite, quartz mon -
+zodiorite, metagranodiorite and mica genesis. Overall, the crack initia -
+tion stress ratio of CI stress to tensile strength σ
+ci
+/ σ
+t 
+can be derived from 
+crack nucleation model having an average value from 4.0 to 9.0 and the 
+strength ratio of UCS to CI stress σ
+ucs
+/ σ
+ci 
+is obtained from laboratory 
+tests, which is valued as 1/0.48 in Fig. 2 . 
+2.3. Crack damage stress 
+The axial stress corresponding to the volumetric strain reversal is 
+defined as the beginning of regime IV and represents the onset of un -
+stable crack growth.
+10 
+This point implies the deformation of rocks is 
+dominated by the dilatancy and the volumetric strain increment Δ ε
+v 
+has 
+the same increase trend with the lateral strain. From a viewpoint of 
+mathematic, Δ ε
+v 
+¼ 0.0 is the condition the crack damage begins and the 
+volumetric strain increments is defined as Δ ε
+v
+¼
+Δ ε
+axi
+þ 2 Δ ε
+lat
+¼ (1-2 ν ) Δ ε
+axi
+. The crack damage also corresponds to the 
+onset that the incremental Poisson ’ s ratio ν equals to 0.5. The increase in 
+lateral strain with increasing compressive stress leads to greater dila -
+tation and break the continuum hypothesis which results the Poisson ’ s 
+ratio exceeding 0.5. The unstable dilatancy occurs at stress level ranges 
+from 0.7 to 0.85 of the peak strength
+11 
+and after that the axial strain 
+departs from linearity. The results in Fig. 2 indicate the crack damage 
+stress ratio is 0.79 and the detailed values for igneous rock, meta -
+morphic rock and sedimentary rock are 0.79, 0.81 and 0.82, respec -
+tively. The variance of CD stress distribution is smaller than that of CI 
+stress. The linearity in axial strain is regarded as the sliding along the 
+inclined cracks or generation of wing cracks which results in evident 
+inelastic volumetric strain. Confining stress has limited influence on 
+crack damage stress ratio as shown in Fig. 4 b and the negative corre -
+lation parameter is   0.003. In addition, the variance of the effect of 
+confining stress is also smaller than that on CI stress. As the short-term 
+strength of in situ rocks or the higher bound in situ strength used in 
+practical engineering, many other identification methods such as AEM 
+and AVS have been utilized as list in Table 1 . 
+Fig. 3. The comparison of different methods on the identification of crack 
+initiation stress. (Data from Fig. 2 ). 
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 5/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+5
+3. Fundamental principles of grain-based FDEM 
+3.1. Grain-scale heterogeneity reproduced by Voronoi tessellation 
+Many methods have been developed to reproduce the micro struc -
+ture of rocks including: (a) square-based grains; (b) triangular grains; (c) 
+particle clustered grains and (d) polygon grains as shown in Fig. 6 . 
+Square grains are commonly implemented in continuum methods and 
+the microstructure failure is revealed by element degradation in asso -
+ciation with damage or plasticity indicator.
+92 , 93 
+Particle clustered grains 
+have advantages of high efficiency in contact detection and are widely 
+used in geomaterials.
+44 
+Bonded particle model (BPM) treats the contact 
+as a beam element therefore grain rotation resistance is achieved to 
+some extent. The intrinsic circular geometry results in some shortcom -
+ings such as low strength ratio which is UCS to tensile strength in 
+comparing with laboratory results as well as unrealistic high friction 
+coefficient parameter calibration in confined tests. Although some 
+modifications such as clustering particles and clumping particles have 
+been proposed to overcome these drawbacks but the results indicate 
+these improvements are limited.
+45 
+Other methods such as triangular 
+grains and polygon grains have been cooperated in DEM to characterize 
+the heterogeneity of mineral materials. Polygon elements provide better 
+representation of grain structures than triangular elements but result in 
+higher UCS and macro-scale friction.
+32 
+Mayer and Stead
+32 
+provided a 
+detailed discussion on the uncertainty caused by grain boundary models 
+and concluded that the polygon model is likely to increase the 
+locking-up of blocks. This phenomenon is resulted from the unbreakable 
+grains in conventional polygon models which increase the rotation 
+resistance of grains. To reproduce the transgranular fracturing within 
+grains, the grain breakable model is proposed in this study and a FDEM 
+scheme is proposed. The grain boundaries are treated as distinct ele -
+ments with initial defects in DEM framework and the grains are repre -
+sented by continuum elements with triangular meshing in FEM 
+framework. This method characterizes (a) the intrinsic micro hetero -
+geneity as initial defects with reduced elastic properties; (b) material 
+heterogeneity of different mineral components and (c) transgranular 
+fracturing. 
+In GB-FDEM, the Voronoi tessellation technique
+46 
+is utilized to 
+model the mineral grains and generate a more realistic micro hetero -
+geneous model which considers grain morphology. Considering a set of 
+seed points G
+i 
+in 2D domain D ( D 2 ℝ
+2
+), the Voronoi cell is denoted as 
+C
+i
+¼
+�
+P ð x Þ 2 D
+�
+�
+dist ð P ; G
+i
+Þ < d
+ 
+P ; D
+j
+�
+8 j 6¼ i
+�
+(5)  
+where dist() is the Euclidean distance and the seeds are randomly 
+located in a specified distribution (e.g. Poisson ’ s distribution, Gauss 
+distribution or uniform distribution) in domain D. The Voronoi is 
+regarded as convex polygons and intersections between polygons are 
+grain boundaries. In order to incorporate better meshing results, other 
+aided approaches such as tessellation regularization and multiscale 
+separating have been utilized in pre-processing stage. The regularization 
+removes ‘bad edges ’ of the tessellation, which have an edge length much 
+lower than the cell size, and promotes higher computation efficiency. 
+Fig. 4. The relationship between crack stresses ratios and confining stress (a) crack initiation stress ratio as a function of confining stress. (b) crack damage stress 
+ratio as a function of confining stress (Data from Refs. 
+4 , 20 , 48 , 75 , 77 , 79 , 81 , 82 , 84 , 88 – 91
+). 
+Fig. 5. Tensile strength ratio distribution of different rocks (Data from 
+Refs. 
+16 , 67 , 74 , 77
+). 
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 6/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+6
+The grain heterogeneity is a major factor determines macro behav -
+iour of crystalline rocks.
+17 
+Apart from the common approach using a 
+stochastic distribution to represent the grain geometry, the realistic 
+reproduction of grain heterogeneity from image processing technique is 
+realized.
+6 , 7 
+The diameter of grains is controlled by the specified size 
+distribution with two important parameters, mean grains size μ
+mean 
+and 
+size variance δ
+var
+. In addition to grain size distribution, grain 
+morphology is also a dominant microstructural feature of granitic rocks. 
+In 2D algorithm Neper,
+46 
+the cell sphericity which is the area ratio of the 
+blank area to the equivalent circle area is used to control the grain 
+shapes. In general, the sphericity indicator obeys a normal distribution 
+having a mean value of χ
+mean 
+and variance χ
+var
+. 
+3.2. The inter/transgranular fracturing behaviours 
+The role of grain breakage is important in the study of rock failure 
+under successive compression stress. Dual-layer discretization is adop -
+ted in GB-FDEM to distinguish the mechanical behaviours of inter and 
+intra grains. The continuum sample is constructed by an assembly of 
+polygon-shaped grains and the contacts between grains are discrete 
+spring elements. The mineral grains are treated as deformable domains 
+and the deformability is revealed by the triangular meshes (as shown in 
+Fig. 7 a). The mesh boundaries are cohesive elements and transgranular 
+cracks are generated when the element exceeds its fracture toughness. 
+GB-FDEM inherits the contact algorithm proposed in 3PDEM
+33 
+and grain 
+boundaries obey Mohr-Coulomb criterion which in simplified as 
+σ
+n
+� σ
+IG
+t
+(6)  
+�
+j σ
+s
+j � c þ σ
+n
+tan φ
+IG
+; In pre   peak
+σ
+s
+¼ σ
+n
+tan φ
+IG
+; In post   peak
+(7)  
+where σ
+n 
+and σ
+s 
+are the magnitudes of normal and shear stresses of 
+Table 1 
+Definition, identification methods and practical using for CC, CI and CD stresses.  
+Stress 
+thresholds 
+Identification method Mechanical point Practical application Reference 
+CC stress ASM*: the linear behaviour of axial strain begins  a. Pre-existing cracks orientated at an angle 
+range closing  
+b. Closure of initial porosity  
+a. Permeability transition  
+b. Core drilling 
+49 
+CI stress LSM*: the lateral strain departs from linearity 
+VSM*: the volumetric strain departs from linearity 
+CSVM***:beginning of the crack volumetric strain from zero 
+AEM*****:the point in cumulative AEs where the curves 
+begin to significantly increase  
+a. onset of dilation  
+b. ‘wing crack ’ initiates from pre-existing 
+flaws  
+a. long-term strength of rocks  
+b. lower bound in situ strength  
+c. strength threshold in rock 
+dynamics  
+d. UCS in situ  
+e. EDZ zone in underground 
+excavation 
+1 , 9 , 10 , 49 , 54 , 56 , 6 , 7 
+CD stress VSM***: the maximum point of volumetric strain 
+AEM**:the point where cumulative AEs reincrease abruptly 
+AVS***:the point where the volumetric stiffness changes 
+from positive to negative  
+a. initiation of secondary crack which 
+causes shear failure  
+b. crack coalescence between flaws  
+c. uncontrollable growth of wing crack  
+a. short-term strength of rocks  
+b. higher bound in situ 
+strength 
+1 
+ASM: axial strain method; VSM: volumetric strain method; CVSM: crack volumetric strain method; LSM: lateral strain method; AVS: average volumetric stiffness; PRM: 
+Poisson ’ s ratio method; AEM: acoustic emission method; WTM: wave transmission method. 
+* prediction with most uncertainty; ***:prediction with allowable accuracy; *****:prediction with most accuracy. 
+Fig. 6. The realistic reproducing of grain morphology using different methods in polygon based grains. (a)realistic reproducing by square-based grains; (b)realistic 
+reproducing by triangle-based grains; (c)realistic reproducing by particle-based grains; (d)realistic reproducing by polygon-based grains; (e)rotation resistance 
+induced grain pulverization in polygon-based grains (modified after Li et al 
+33
+). 
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 7/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+7
+contact and σ
+IG
+t 
+is the tensile strength of intergranular contacts. c is the 
+cohesive strength and φ
+IG 
+is the friction angle of grain boundaries. The 
+nonlinear fracture processing model has been widely used in ductile 
+metal
+94 
+and hard rocks such as granite.
+95 
+A linear degradation model is 
+adopted in this study and the transgranular contacts are characterized as 
+cohesive zone model which is presented in Fig. 7 d and e. Depending on 
+the local stress on mesh edges, transgranular cracks can initiate and 
+propagate in mode I, mode II and a mixed mode of I and II: 
+σ
+n
+¼ k
+n ; TG
+δ
+n
+; δ
+n
+< δ
+p ; n
+σ
+n
+¼ k
+n ; TG
+ð 1   d Þ δ
+n
+; δ
+p ; n
+� δ
+n
+� δ
+r ; n
+:mode I fracture
+σ
+n
+¼ 0 : 0 ; δ
+n
+> δ
+r ; n
+(8)  
+σ
+s
+¼ k
+s ; TG
+δ
+s
+; δ
+s
+< δ
+p ; s
+σ
+s
+¼ k
+s ; TG
+ð 1   d Þ δ
+s
+; δ
+p ; s
+� δ
+s
+� δ
+r ; s
+:mode II fracture
+σ
+s
+¼ σ
+c ; n
+tan φ
+TG
+; δ
+s
+> δ
+r ; s
+(9)  
+where k
+n ; TG
+and k
+s ; TG
+are the normal and shear stiffness of the trans -
+granular contact, d is the damage indicator of the elementary boundary 
+as d ¼
+ffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffiffi
+d
+n
+2
+þ d
+s
+2
+q
+, d
+n 
+and d
+s 
+are damage factors of mode I and mode II 
+fractures, respectively. 
+d
+n
+¼
+δ
+n
+  δ
+p ; n
+δ
+r ; n
+  δ
+p ; n
+; δ
+p ; n
+� δ
+n
+� δ
+r ; n
+d
+s
+¼
+δ
+s
+  δ
+p ; s
+δ
+r ; s
+  δ
+p ; s
+; δ
+p ; s
+� δ
+s
+� δ
+r ; s
+(10) 
+The critical displacements δ
+p,n 
+and δ
+p,s 
+in Eq. (10) can be computed 
+from the peaks strengths and elastic properties of elements as δ
+p ; n
+¼
+σ
+TG
+t
+d = E , δ
+p ; s
+¼ σ
+TG
+s
+d = G . While the residual displacements δ
+r,n 
+and δ
+r,s 
+are 
+computed from the energy release rates G
+IC 
+and G
+IIC 
+as 
+G
+IC
+¼
+Z
+δ r ; n
+δ p ; n
+σ
+n
+d δ
+n
+G
+IIC
+¼
+Z
+δ r ; s
+δ p ; s
+ð σ
+s
+ð s Þ   σ
+s ; r
+Þ d δ
+s
+(11)  
+4. Numerical modelling and parameters calibration 
+Calibration procedure is provided in this section to obtain reasonable 
+micro parameters of granitic rocks. In comparing with conventional 
+DEMs, the physical properties used in GB-FDEM are more straightfor -
+ward and the parameters are grouped as continuum parameters and 
+discontinuum parameters. Continuum parameters such as density, grain 
+size, elastic properties and fracture strengths are measurable in labora -
+tory and can be directly assigned according to microindentation tests or 
+reviewing.
+17 
+Grain boundaries are simplified as virtual springs having 
+normal and tangential stiffness, micro failure strength and friction co -
+efficients. These parameters are unmeasurable directly and only can be 
+obtained by the process of calibration. 
+4.1. Calibration assumptions 
+Parameters calibration is important in rock modelling using DEMs. 
+Bridges between micro parameters and macro behaviours are not unique 
+and the determination of macro properties is usually influenced by 
+several factors. In order to reduce the number of uncertain parameters, 
+some empirical assumptions should be made to standardise the cali -
+bration procedure. As mentioned above, parameters used in GB-FDEM 
+are grouped as continuum parameters and discontinuum parameters. 
+Continuum parameters including grain size, density, Young ’ s modulus 
+and Poisson ratio are not involved in the calibration. Therefore, the 
+model ’ s parameters need to be calibrated are grain boundary parame -
+ters such as stiffness, friction coefficient, tension strength, cohesion and 
+intra-grain parameters such as friction coefficient and failure strength. 
+As a rule of thumb, several assumptions are made to simplify the cali -
+bration difficulty as follows: 
+Remark 1 . Uniaxial compression test and tension test (e.g. Brazilian 
+disc test or direct tension test) are fundamentally required to calibrate 
+the material properties. Confined tests can be used as validating model 
+to check calibration result or calibrate the important parameters of 
+Fig. 7. The algorithm of multi-scale structures implemented in GB-FDEM. (a). the dual-layer structures in grain-based model, the grain boundaries are distinct 
+elements and the mineral grains are continuum elements; (b). the formation of intergranular cracks; (c). the generation of transgranular cracks between element 
+boundaries; (d). the mechanical behaviour of mode I fracturing and (e). the mechanical behaviour of mode II fracturing (modified after Li et al
+17
+). 
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 8/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+8
+cohesion and friction coefficients. Grain size effect has been discussed in 
+the literature
+17 
+and the grains size is constructed according to the 
+realistic grain distribution of samples in GB-FDEM. Mesh sensitivity is 
+proved to have limited influence on failure strengths when the mesh size 
+is small enough. For simplicity, the mesh size is controlled by deter -
+mining the minimum number of mesh in each grain. In this study, each 
+mineral grain should have at least 20 mesh elements. 
+Remark 2 . It is assumed the stiffness of grain boundaries (e.g. k
+n,IG 
+and 
+k
+s,IG
+) are proportionally scaled from the elastic modulus of neighbouring 
+elements as k
+n,IG
+¼ η (K þ 4/3G)/ d and k
+s,TG
+¼ η G/d. η and d are the scaling 
+coefficient and equivalent element size which is denoted as d ¼ 0.5 (d
+A
+þ
+d
+B
+). Without loss of generality, the scaling coefficient η ranges from 0 to 
+1.0 for granulated rocks and 0.2 – 0.4 for granitic rocks. 
+Remark 3 . Tension strength of grain boundary σ
+t,IG 
+is a decisive factor 
+of macro tension strength for rocks. Microfractruing mechanism in 
+direct tension testing is straightforward and the macro behaviours are 
+dominantly controlled by intergranular contacts. Scaling coefficient can 
+be calibrated as the ratio of elastic modulus in tension test to that of 
+Fig. 8. The response of macro properties after the change of different micro properties. (a). the effect of scaling stiffness on Young ’ s modulus, Poisson ’ s ratio and 
+UCS, the values in the bracket mean the ratios of IG:tensile, IG:shear, TG:tensile and TG:shear cracks; (b). the effect of friction angle on Young ’ s modulus, Poisson ’ s 
+ratio and UCS; (c). the effect of friction angle on confinement behaviour of rocks; the values in the bracket mean 2 c cos φ = ð 1   sin φ Þ and ð 1 þ sin φ Þ = ð 1   sin φ Þ ; (d). 
+the change of compression and tension strengths when the micro tension strength increases from   10 to 90 MPa; (e). the role of cohesion on macro strengths; and (f). 
+the stress-strain and dilation responses at different transgranular cohesions. 
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 9/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+9
+compression test. 
+Remark 4 . Microfractureing on grain boundaries are mainly tension 
+cracks. The shear parameters of cohesion c
+IG 
+and friction angle φ
+IG 
+have 
+limited influence on macro tension and compression behaviours. Early 
+studies indicate the friction angle on grain boundary is much larger that 
+the of intra grains.
+96 
+Remark 5 . Failure strengths of mineral grains are calibrated from 
+experimental results by microindentations. The peak load in micro ex -
+periments is codetermined by tension strength σ
+t,TG
+, cohesion c
+TG 
+and 
+friction angle φ
+TG
+. Tension strength is important for brittle materials and 
+the magnitude of mineral grains is several times of that on grain 
+boundary.
+97 
+Besides, transgranular tension strength is the only other 
+factor may influence the macro tension strength. 
+Remarks 6 . Frictional property of mineral grains is important in 
+compression test according to strength envelop of Mohr-Coulomb cri -
+terion. Variation of friction angles between different mineral grains in 
+same rock sample is not significant. The average friction coefficient 
+φ
+TG
+� ( φ
+TG,Qtz
+þ φ
+TG,Fsp
+þ φ
+TG,Ma
+)/3 can be estimated from mineral experi -
+ments directly, or calibrated from residual behaviours in uniaxial 
+compression test or macro friction behaviours in confined compression 
+tests. 
+4.2. Parameter analysis 
+4.2.1. The effect of scaled stiffness of intergranular contacts 
+Grain boundaries are initial weakened defects pre-existed in host 
+rocks. Scale coefficient denoted as the stiffness ratio of intergranular 
+contacts to equivalent stiffness in grains is investigated to describe the 
+effect of scaled stiffness of grain boundaries on rock macro behaviours. 
+Fig. 8 a presents the effect of scaling coefficient on macro properties. 
+Four samples with scaling coefficient from η ¼ 0.1 to η ¼ 1.0 are com -
+pressed to failure at a constant velocity of v ¼ 0.1 mm/s. Young ’ s 
+modulus is the only evident response to increased grain boundary 
+stiffness. However, the increase in macro Young ’ s modulus is no more 
+than 10 GPa when the scaling coefficient increases from 0.1 to 1.0. From 
+the microcracks proportions in Fig. 8 a, no significant fracturing mech -
+anism transition is caused with the enhancement of stiffness on grain 
+boundaries. 
+4.2.2. The effect of inter/intra friction coefficients 
+According to the Mohr-Coulomb criterion, friction angle is an 
+important parameter influences the peak strength and confining effect. 
+UCS is a function of σ
+ucs
+¼
+2 c cos φ
+1   sin φ 
+macro friction angle which exhibits 
+power-like increase. Two frictional parameters, inter friction coefficient 
+and intra friction coefficient, have been distinguished in this section and 
+the intra friction angle is denoted by the average value of three mineral 
+grains. Fig. 8 b depicts the influence of friction coefficients when the 
+scaling coefficient is kept as η ¼ 0.2. It is seen that the responses of macro 
+properties (solid lines in Fig. 8 b) on intergranular friction coefficient 
+with an angle variance from   20
+�
+to þ 20
+�
+are slight. These results 
+verified that the IG:shear cracks are not dominant in micro fracturing. 
+On the contrary, intra friction coefficient significantly influences the 
+peak strength and the increase in UCS ranges from 1.0 to 1.7 when the 
+friction angle increases from 7.6
+�
+to 47.6
+�
+(the increase variance is 40
+�
+in Fig. 8 b). This result agrees well with the theoretical analysis from 
+Mohr-Coulomb criterion in increase trend. Not only the UCS but also the 
+confinement effect is highly influenced by the intra friction coefficient. 
+Results shown in Fig. 8 c are the major principal stress changes with 
+confining stress under different friction angles which has been illus -
+trated in Fig. 8 b. When the intergranular friction angle has a change 
+range from   20
+�
+to 20
+�
+, the fitted Mohr-Coulomb lines are slightly 
+varied. However, the influence induced by transgranular friction coef -
+ficient is evident and the slope coefficient is increased from 6.7 to 11.1. 
+4.2.3. The effect of σ
+t,IG 
+and σ
+t,TG 
+on rock strength 
+Shown in Fig. 8 d is the influence of micro tension strengths on UCS 
+and direct tension strength. It is should be accepted that the direct 
+tension strength is sensitive to intergranular and transgranular tension 
+strengths. Comparatively speaking, σ
+t,IG 
+has a more direct influence on 
+macro tension strength and this value is increased from 0.43 to 1.43 
+when the micro tension strength variance increases from   10 to 40 MPa. 
+The increase stops when the tension strength exceeds one value which is 
+approximate to transgranular tension strength. There is a fracturing 
+pattern transition at this point that the dominant fracturing changes 
+from transgranular cracks to intergranular cracks. This transition can be 
+observed in Fig. 9 and the dot size represents the magnitude of failure 
+strength. The fracture position also migrates to the central position of 
+the sample when the strength of intergranular cracks increases. 
+Although σ
+t,TG 
+has a slight influence on direct tension strength, but this 
+change never affects the determination of calibration of σ
+t,IG 
+from ten -
+sion testing. As a rule of thumb, σ
+t,IG 
+has a magnitude of macro tension 
+strength and the value of σ
+t,TG 
+is larger than that of σ
+t,IG
+, which is usually 
+2~3 times of the σ
+t,IG. 
+Moreover, these two parameters have slight in -
+fluence on elastic properties and the characterization of confinement 
+effect. 
+4.2.4. The effect of σ
+c,IG 
+and σ
+c,TG 
+on rock strength 
+Cohesion is an important parameter in Mohr-Coulomb criterion 
+which evaluates the failure envelope for rocks. Initial cohesion has a 
+similar influence on macro strengths in comparing with friction angles. 
+Early studies
+17 
+concluded that the IG:shear cracks play limited influence 
+on micro fracturing of rocks, especially when the stress level not exceeds 
+the peak strength. Fig. 8 e presents the role of cohesion (intergranular 
+cohesion and transgranular cohesion) on the change of macro failure 
+strengths. Firstly, the increase in σ
+c,TG 
+never promotes the hardening of 
+tension strength. The underlying truth is that the TG:shear cracks never 
+play a dominant role in the mode I fracturing of rocks in tension testing. 
+Although UCS and tension strength are positively correlated to cohesion 
+on grain boundaries, this change is ignorable in comparing with the 
+influence induced by intergranular tension strength. To reduce the 
+complexity of calibration, we do not consider the influence of the 
+cohesion change on the macro tension strength. 
+The influence of cohesion on UCS is approximate to linearity. The 
+normalized UCS increases from 1.0 to 1.7 after an increase of cohesion 
+from 0 to 150 MPa. The theoretical analysis from Mohr-Coulomb failure 
+is plotted in Fig. 8 e. Fig. 8 f presents the stress-strain curves simulated at 
+different transgranular cohesions. The cohesion influences the peak 
+strength and changes the dilation of rocks at the same time. 
+4.3. Calibration procedure 
+Based on the preliminary assumptions and parameter analysis 
+mentioned above, the discontinuum parameters are reduced to four 
+parameters for intergranular contacts and five parameters for trans -
+granular contacts (average values are used for different minerals in the 
+calibration procedure). Without loss of generality, the scaling stiffness is 
+calibrated from macro Young ’ s modulus E and intergranular tension 
+strength is calibrated from tension test. Cohesion parameter of grain 
+boundaries is empirically assigned as 2~3 times of micro tension 
+strength. This parameter has little influence on rock macro properties. 
+Micro tension strengths of various minerals can be calibrated from 
+microindentation testing, or assigned as 2~3 times of σ
+t,IG 
+when the 
+microindentation is absent. Friction coefficient and cohesion of trans -
+granular contacts are important to determine the compression behav -
+iours of rocks. Friction angle can be directly computed from confining 
+tests or calibrated from UCS test when the confinement test is absent. 
+Cohesion can be calibrated from UCS and checked the validation by 
+confinement test. The flow chart of the calibration procedure is plotted 
+in Fig. 10 . Other two parameters such as mode I, II fracture energies are 
+assigned according to an empirical result which has a similar magnitude 
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 10/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+10
+with the stored strain energy in samples before the stress level exceeding 
+peak strength. 
+5. Numerical results and discussions 
+5.1. Behaviour under uniaxial compressive loading condition 
+The grain-scale heterogeneity has significant influences on the 
+fracturing of rocks and in turn determines the crack stresses.
+17 
+Labora -
+tory scale investigation on granite is performed with the aid of sonic 
+wave and acoustic emission synchronized technique as shown in 
+Fig. 11 a. Eleven acoustiec mission sensors having a flat frequency 
+response from 125 kHz to 950 kHz are used to measure the micro 
+fracturing in the experiment and two sonic wave sensors are installed in 
+the plates at two ends of the sample to study the wave attenuation under 
+different stresses. The sample has a size of 50 � 100 mm following the 
+suggestion of ISRM.
+98 
+The sample is compressed to failure at a constant 
+velocity of v ¼ 0.001 mm/s. The mineral components of the sample are 
+27% quartz, 54.3% feldspar, 15.6% mica and 3.1% other minerals. The 
+average density is 2590 kg/m
+3 
+and the P wave velocity is about 4962 
+m/s. 
+The sample geometry in GB-FDEM is plotted in Fig. 11 b and mineral 
+structures are displayed with different colours. Mineralogy is controlled 
+by mineral area ratio and the sample has a similar mineral composition 
+proportion of 26%Qtz, 57%Fsp and 17%Ma in comparing with labora -
+tory sample. The grain number in the model is 1297 and the element 
+number is 38457. The failure mode of the sample in uniaxial compres -
+sion test is presented in Fig. 11 c. From a viewpoint of heterogeneous 
+stress distribution, the micro heterogeneity (either geometry heteroge -
+neity or material heterogeneity) causes local stress concentration at tips 
+of grain boundaries as shown in Fig. 11 d. As discussed in the literature Li 
+et al.
+17
+, this local stress concentration is the major reason that leads to 
+crack initiation at low stress level and results unwanted destroy on rocks 
+when the stress exceeds crack damage stress. Using the calibrated micro 
+parameters listed in Table 2 , the comparative results between numerical 
+modelling and laboratory test is summarized in Table 3 . As expected, 
+considerable results are obtained in terms of macro behaviours such as 
+failure strengths, elastic properties and failure envelope of 
+Mohr-Coulomb criterion. In this study, Brazilian disc test is used to 
+assess the tension strength of rocks. 
+Lateral, crack and volumetric strains are plotted in Fig. 12 a to check 
+the validity of modelling result. Dotted lines are results obtained from 
+simulation and solid lines are experimental results. Crack closure is 
+absent in simulation because the initial porosity and voids are not 
+considered in the rock model. This is the cause the mismatch of negative 
+crack volumetric strain in numerical modelling. Previous study 
+explained that the CI is a result of micro tensile cracks initiation and a 
+proliferation of shear cracks is evident when the stress level reaches CD 
+stress.
+17 
+Six crack types found in photomicrographs of rocks during the 
+compressing process are considered as the fracturing mechanism and 
+relevant evidences also appeared in simulation results. As a conse -
+quence, tensile crack is the indicator that predicts the initiation of micro 
+Fig. 9. The location of micro cracks of samples with different micro tension strengths in tension tests. (a). Δ σ
+t,IG 
+¼   10 MPa, Δ σ
+t,TG 
+¼ 0 MPa; (b). Δ σ
+t,IG 
+¼ 0 MPa, Δ σ
+t, 
+TG 
+¼ 0 MPa; (c). Δ σ
+t,IG 
+¼ 20 MPa, Δ σ
+t,TG 
+¼ 0 MPa; (d). Δ σ
+t,IG 
+¼ 40 MPa, Δ σ
+t,TG 
+¼ 0 MPa; (e). Δ σ
+t,IG 
+¼ 0 MPa, Δ σ
+t,TG 
+¼ 20 MPa; and (f). Δ σ
+t,IG 
+¼ 0 MPa, Δ σ
+t,TG 
+¼ 40 MPa. 
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 11/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+11
+Fig. 10. Suggested calibration procedure of granitic rocks modelled in GB-FDEM.  
+Fig. 11. Typical uniaxial compression test in laboratory and the grain-scale heterogeneous model used in GB-FDEM. (a). the setting of AE sensors and sonic sensors in 
+UCS testing
+61
+; (b). the generated model in GB-FDEM, green mineral is quartz, blue mineral is feldspar and red mineral is mica; (c). failure mode of the sample after a 
+compression; (d). the local minor principal stress distribution in rocks and the crossed section of stress at different positions. (For interpretation of the references to 
+colour in this figure legend, the reader is referred to the Web version of this article). 
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 12/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+12
+cracks from grain boundaries. Micro cracks propagate and coalesce 
+when the stress is increasing. After a degree of interaction between 
+existed fractures, shear cracks crossed through minerals are widely 
+found. Fig. 12 also presents the AE locations within the sample and the 
+corresponded results in modelling. 
+5.2. The effect of end friction 
+End friction induced by natural roughness on sample boundaries has 
+an inhibitory effect on the extension of rocks which results an increase in 
+peak strength.
+99 
+During compressive loading, the boundary condition 
+becomes unstable because the friction constraint increases at the inter -
+face of between sample and loading plates.
+100 
+Lubrication and choosing 
+appropriate slenderness of samples are treated as valid choices to 
+overcome the uncertain influences of end friction in laboratory.
+98 , 99 
+Although the influence of end constraint on peak strength or confined 
+peak strength have been investigated by experimental tests
+101 
+and nu -
+merical modelling,
+25 , 102 
+the effect of end friction on crack stresses has 
+received less attention. 
+The rock strength of samples under different end friction coefficients 
+is plotted in Fig. 13 a. Three cases having different mean transgranular 
+friction angles are modelled. It is accepted that the end constraint in -
+creases the fracture strength of rocks when the end friction angle in -
+creases. However, this influence is associated with macro fracturing 
+pattern, for example, less extension is induced at lower transgranular 
+friction angle, because the realistic displacement between sample and 
+plates is determined by the failure pattern. Under lower TG friction 
+angle, the sample is destroyed by sliding which results in slight end 
+extension. Contrary result is obtained when the friction angle is 
+increased to 51
+�
+. The failure mechanism is an important factor that 
+determines the influence of end friction. But for most crystalline rocks 
+such as granite, monzogranite, gabbro and quartzite, the samples are 
+commonly axially fractured showing evident dilatancy. 
+From the normalized crack stresses shown in Fig. 13 b, it is clear that 
+the end constrain has little influence on micro fracturing both from the 
+responses of CI and CD stresses. As discussed above, crack initiation is 
+resulted from local tensile stress concentration which is not influenced 
+by end constraint. That may be caused by two reasons (a) local tension 
+stress is much higher than the inhibitory stress induced by end 
+constraint and (b) far field stress is less influenced by the end effect. 
+Crack damage is identified as the interaction, nucleation and coales -
+cence of developed cracks.
+61 
+Prior the peak failure of the sample, the 
+friction induced radial stress changes the cracking threshold and in -
+creases CD stress. The change of lateral strain as a function of axial strain 
+shown in Fig. 13 c verified this hypothesis. 
+5.3. Slenderness 
+The suggested height-to-diameter ratio of cylindrical samples by 
+ISRM is between 2.0 – 3.0.
+98 
+The effect of slenderness has evident influ -
+ence on apparent strength of rocks because it is induced by the presence 
+of end friction. In this study, the diameter of sample is kept constant at a 
+value of 50 mm. Five samples have different heights are generated in 
+Fig. 14 a and the height-to diameter ratios are 0.5, 1.0, 1.5, 2.0 and 2.5, 
+respectively. The friction effect on rock strength has been discussed 
+above and therefore only the geometry effect of slenderness is involved 
+in this section. The end friction is ignored in modelling and all samples 
+are compressed at a same velocity. Micro cracks are presented in 
+Fig. 14 b to distinguish the effect of geometry. Double shearing is 
+observed at the end of sample when the slenderness is 2.5. The middle 
+part is influenced by local tension stress and the failure is behaved as 
+axial splitting. Single shearings are found at two ends of the sample 
+when the geometry ratio is reduced to 2.0. This shearing is not initiated 
+from the free boundaries rather than from the mid of plates. After that, 
+this failure transits to crossed shearing, parallel shearing and multi 
+shearing when the slenderness is decreased to 1.5, 1.0 and 0.5, respec -
+tively. Results indicate that the slenderness has considerable influence 
+on the macro failure of rocks. These influences are induced in the means 
+of changing stress distribution within samples. 
+Slenderness changes the stress distribution of the sample and results 
+in different failure mechanism. Fig. 13 d and e shows the responses of 
+elastic properties and crack stresses after changing the slenderness of 
+samples. The increased slenderness reduces the Young ’ s modulus and 
+other properties such as peak strength. The influence on Poisson ’ s ratio 
+is unclear in this study. Reduction of UCS is not apparent as expected, 
+while the trend that the lower slenderness induces higher failure 
+strength seems to agree with previous studies. The possible reason why 
+the slenderness has little influence on strength may be that (a) the end 
+friction is not coupled in the effect of geometry and (b) the reduced- 
+height sample has less mineral grains which will decrease UCS.
+17 
+From the simulated results, normalized crack damage stress is almost 
+kept stable when the height is increases, although the peak strength is 
+reduced. However, the crack initiation stress is decreased in consistence 
+with UCS when the slenderness is increased. 
+5.4. Strain rate effect on crack stresses 
+The effect of loading rate is evident on rock strength, elastic prop -
+erties and fracturing toughness.
+103 , 104 
+The intermediate strain rate 
+testing on granites are detailed discussed in literatures,
+103 , 105 
+Li et al.
+106 
+and Li et al.
+107 
+using a high-strength dynamic loading apparatus which 
+Table 2 
+Suggested micro parameters of Ningde granites used in this study.  
+Mechanical 
+parameter 
+Qtz Fsp Ma IG 
+boundary 
+Calibration 
+method 
+Grain size, 
+mm 
+1.8 – 3.3 2.5 – 5.5 1.1 – 1.8  Realistic 
+structures 
+Density, g/ 
+cm
+3 
+2.65 2.6 3.05  Reference 
+reviewing 
+Young ’ s 
+modulus, 
+GPa 
+94.0 54.3 37.2 k
+n 
+¼
+0.2E/z
+min 
+k
+s 
+¼
+0.2G/z
+min 
+Poisson ’ s 
+ratio 
+0.12 0.32 0.36 
+Tensile 
+strength, 
+MPa 
+44.0
+a 
+28.0
+a 
+22.0
+a 
+16.0
+b a
+Empirical 
+estimation 
+b
+Calibration from 
+tension test 
+c
+Calibration from 
+UCS 
+Cohesive 
+strength, 
+MPa 
+145.0
+c 
+133.0
+c 
+85.0
+c 
+58.0
+a 
+Mode I 
+fracture 
+energy. J/ 
+m
+2 
+1421.5 842.3 1142.5  
+Mode II 
+fracture 
+energy, J/ 
+m
+2 
+3553.7 1853.5 2856.5  
+Friction 
+coefficient 
+0.28
+d 
+0.17
+d 
+0.12
+d 
+1.64
+c d
+Calibration from 
+CUS 
+Area ratio, % 26 57 17   
+Note: E is the average Young ’ s modulus of adjacent grains, E ¼ 0.5(E
+1
+þ E
+2
+); G is 
+the average shear modulus of adjacent grains. z
+min 
+is the minimum zone edge 
+length. 
+Table 3 
+GB-FDEM simulated results of granites and the comparison with and laboratory 
+measurements.  
+Macro properties Simulated results Laboratory test Note 
+Young ’ s modulus, GPa 52.3 49.6 e
+error 
+¼ 5.4% 
+Poisson ’ s ratio 0.246 0.25  
+Tension strength, MPa 19.7 22.2 Brazilian disc test 
+UCS, MPa 157 163 e
+error 
+¼ 3.7%  
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 19/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+19
+30 Li X, Li XF, Zhang QB, Zhao J. A numerical study of spalling and related rockburst 
+under dynamic disturbance using a particle-based numerical manifold method 
+(PNMM). Tunn Undergr Space Technol . 2018. https://doi.org/10.1016/j. 
+tust.2018.08.026 . 
+31 Scholt �es L, Donz �e FV. Modelling progressive failure in fractured rock masses using a 
+3D discrete element method. Int J Rock Mech Min Sci . 2012;52(June):18 – 30. 
+https://doi.org/10.1016/j.ijrmms.2012.02.009 . 
+32 Mayer JM, Stead D. Exploration into the causes of uncertainty in UDEC grain 
+boundary models. Comput Geotech . 2017;82:110 – 123. https://doi.org/10.1016/j. 
+compgeo.2016.10.003 . 
+33 Li XF, Li HB, Zhao J. 3D polycrystalline discrete element method (3PDEM) for 
+simulation of crack initiation and propagation in granular rock. Comput Geotech . 
+2017;90:96 – 112. https://doi.org/10.1016/j.compgeo.2017.05.023 . 
+34 Paluszny A, Tang X, Nejati M, Zimmerman RW. A direct fragmentation method with 
+Weibull function distribution of sizes based on finite- and discrete element 
+simulations. Int J Solids Struct . 2016;80:38 – 51. https://doi.org/10.1016/j. 
+ijsolstr.2015.10.019 . 
+35 Saksala T. Modelling of dynamic rock fracture process with a rate-dependent 
+combined continuum damage-embedded discontinuity model incorporating 
+microstructure. Rock Mech Rock Eng . 2016;49(10):3947 – 3962. https://doi.org/ 
+10.1007/s00603-016-0994-0 . 
+36 Hosseini-Nasab H, Marji MF. A semi-infinite higher-order displacement 
+discontinuity method and its application to the quasistatic analysis of radial cracks 
+produced by blasting. J Mech Mater Struct . 2007. https://doi.org/10.2140/ 
+jomms.2007.2.439 . 
+37 Marji MF. On the use of power series solution method in the crack analysis of brittle 
+materials by indirect boundary element method. Eng Fract Mech . 2013. https://doi. 
+org/10.1016/j.engfracmech.2012.11.015 . 
+38 Abdollahipour A, Fatehi Marji M, Yarahmadi Bafghi A, Gholamnejad J. Simulating 
+the propagation of hydraulic fractures from a circular wellbore using the 
+Displacement Discontinuity Method. Int J Rock Mech Min Sci . 2015. https://doi.org/ 
+10.1016/j.ijrmms.2015.10.004 . 
+39 Lan H, Martin CD, Hu B. Effect of heterogeneity of brittle rock on micromechanical 
+extensile behavior during compression loading. J Geophys Res . 2010;115(B1). 
+https://doi.org/10.1029/2009jb006496 . 
+40 Gao FQ, Stead D. The application of a modified Voronoi logic to brittle fracture 
+modelling at the laboratory and field scale. Int J Rock Mech Min Sci . 2014;68:1 – 14. 
+https://doi.org/10.1016/j.ijrmms.2014.02.003 . 
+41 Ghazvinian E, Diederichs MS, Quey R. 3D random Voronoi grain-based models for 
+simulation of brittle rock damage and fabric-guided micro-fracturing. J Rock Mech 
+Geotech Eng . 2014;6(6):506 – 521. https://doi.org/10.1016/j.jrmge.2014.09.001 . 
+42 Bewick RP, Kaiser PK, Bawden WF, Bahrani N. DEM simulation of direct shear: 1. 
+Rupture under constant normal stress boundary conditions. Rock Mech Rock Eng . 
+2014;47(5):1647 – 1671. https://doi.org/10.1007/s00603-013-0490-8 . 
+43 Abdelaziz A, Zhao Q, Grasselli G. Grain based modelling of rocks using the 
+combined finite-discrete element method. Comput Geotech . 2018;103(October 
+2017):73 – 81. https://doi.org/10.1016/j.compgeo.2018.07.003 . 
+44 Potyondy DO, Cundall PA. A bonded-particle model for rock. Int J Rock Mech Min 
+Sci . 2004;41(8):1329 – 1364. https://doi.org/10.1016/j.ijrmms.2004.09.011 . SPEC. 
+ISS. 
+45 Li XF, Li HB, Liu YQ, Zhou QC, Xia X. Numerical simulation of rock fragmentation 
+mechanisms subject to wedge penetration for TBMs. Tunn Undergr Space Technol . 
+2016;53:96 – 108. https://doi.org/10.1016/j.tust.2015.12.010 . 
+46 Quey R, Dawson PR, Barbe F. Large-scale 3D random polycrystals for the finite 
+element method: generation, meshing and remeshing. Comput Methods Appl Mech 
+Eng . 2011;200(17-20):1729 – 1745. https://doi.org/10.1016/j.cma.2011.01.002 . 
+47 Li XF, Li HB, Zhao J. The role of transgranular capability in grain-based modelling 
+of crystalline rocks. Comput Geotech . 2019;110:161 – 183. https://doi.org/10.1016/ 
+j.compgeo.2019.02.018 . 
+48 Bruning T, Karakus M, Nguyen GD, Goodchild D. Experimental study on the 
+damage evolution of brittle rock under triaxial confinement with full 
+circumferential strain control. Rock Mech Rock Eng . 2018. https://doi.org/10.1007/ 
+s00603-018-1537-7 . 
+49 Eberhardt EB. Brittle rock fracture and progressive damage in uniaxial compression . 
+Arbor Cienc Pensam Y Cult; 1998. https://doi.org/10.16953/deusbed.74839 . 
+50 Kim JS, Lee KS, Cho WJ, Choi HJ, Cho GC. A comparative evaluation of 
+stress – strain and acoustic emission methods for quantitative damage assessments of 
+brittle rock. Rock Mech Rock Eng . 2014. https://doi.org/10.1007/s00603-014- 
+0590-0 . 
+51 Alcott JM, Kaiser PK, Simser BP. Use of microseismic source parameters for 
+rockburst hazard assessment. In: Pure and Applied Geophysics . vol. 152. Springer; 
+1998:41 – 65. https://doi.org/10.1007/s000240050184 . 
+52 Butt SD, Mukherjee C, Lebans G. Evaluation of acoustic attenuation as an indicator 
+of roof stability in advancing headings. Int J Rock Mech Min Sci . 2000. https://doi. 
+org/10.1016/S1365-1609(00)00048-4 . 
+53 Xia X, Li HB, Li JC, Liu B, Yu C. A case study on rock damage prediction and control 
+method for underground tunnels subjected to adjacent excavation blasting. Tunn 
+Undergr Space Technol . 2013. https://doi.org/10.1016/j.tust.2012.11.010 . 
+54 Brace WF, Byerlee JD. Recent experimental studies of brittle fracture of rocks. In: 
+8th U.S. Symposium on Rock Mechanics, USRMS 1966 . American Rock Mechanics 
+Association; 1966:58 – 81 . 
+55 Ündül 
+€
+O, Amann F, Aysal N, Pl €otze ML. Micro-textural effects on crack initiation 
+and crack propagation of andesitic rocks. Eng Geol . 2015;193:267 – 275. https://doi. 
+org/10.1016/j.enggeo.2015.04.024 . 
+56 Lajtai EZ, Lajtai VN. The evolution of brittle fracture in rocks. J Geol Soc London . 
+1974. https://doi.org/10.1144/gsjgs.130.1.0001 . 
+57 Moradian Z, Einstein HH, Ballivy G. Detection of cracking levels in brittle rocks by 
+parametric analysis of the acoustic emission signals. Rock Mech Rock Eng . 2016;49 
+(3):785 – 800. https://doi.org/10.1007/s00603-015-0775-1 . 
+58 Young RP, Collins DS. Seismic studies of rock fracture at the underground research 
+laboratory, Canada. Int J Rock Mech Min Sci . 2001. https://doi.org/10.1016/S1365- 
+1609(01)00043-0 . 
+59 Zhang G, Li H, Xia X, Li J, Li X, Song T. Effects of microstructure and micro 
+parameters on macro mechanical properties and failure of rock. Yanshilixue Yu 
+Gongcheng Xuebao/Chin J Rock Mech Eng. 2016;35(7):1341 – 1352. https://doi.org/ 
+10.13722/j.cnki.jrme.2015.1154 . 
+60 Bunger AP, Kear J, Dyskin AV, Pasternak E. Sustained acoustic emissions following 
+tensile crack propagation in a crystalline rock. Int J Fract . 2015. https://doi.org/ 
+10.1007/s10704-015-0020-7 . 
+61 Zhang GK, Li HB, Wang MY, Li XF. Crack initiation of granites in uniaxial test by 
+acoustic emission and ultrasonic transmission methods. J Rock Mech Geotech Eng . 
+2019 . 
+62 Diederichs MS, Martin CD. Measurement of spalling parameters from laboratory 
+testing. In: Rock Mechanics in Civil and Environmental Engineering - Proceedings of the 
+European Rock Mechanics Symposium . EUROCK 2010.; 2010 . 
+63 Zhao XG, Cai M, Wang J, Li PF, Ma LK. Objective determination of crack initiation 
+stress of brittle rocks under compression using AE measurement. Rock Mech Rock 
+Eng . 2015. https://doi.org/10.1007/s00603-014-0703-9 . 
+64 Meyer BJ. New Objective Method for the Determination of Crack Initiation Stress Using 
+Acoustic Emission Data, A . 2018 . 
+65 Sheorey PR. Empirical Rock Failure Criteria . AA Balkema; 1997 . 
+66 Hammett RD. Handbook on Mechanical Properties of Rocks — Volume II: Book Review . 
+vol. 16. Trans Tech Publ.; 1979. https://doi.org/10.1139/t79-071 . 
+67 Ghazvinian E. Fracture Initiation and Propagation in Low Porosity Crystalline Rocks: 
+Implications for Excavation Damage Zone (EDZ) Mechanics . 2015 . 
+68 Eloranta P, Hakala M. Posiva laboratory testing report WR-98-49. http://www. 
+posiva.fi/. Report. 1998 . 
+69 Eloranta P, Siren T. Posiva laboratory testing report WR-2015-10. WR-2015-16 
+http://www.posiva.fi/. Report. 2015 . 
+70 Nicksiar M. Effective Parameters on Crack Initiation Stress in Low Porosity Rocks . 2013 . 
+71 Eberhardt E, Stimpson B, Stead D. Effects of grain size on the initiation and 
+propagation thresholds of stress-induced brittle fractures. Rock Mech Rock Eng . 
+1999;32(2):81 – 99. https://doi.org/10.1007/s006030050026 . 
+72 Fonseka GM, Murrell SAF, Barnes P. Scanning electron microscope and acoustic 
+emission studies of crack development in rocks. Int J Rock Mech Min Sci . 1985. 
+https://doi.org/10.1016/0148-9062(85)92060-1 . 
+73 Li PF, Zhao XG, Cai MF. Discussion on approaches to identifying cracking initiation 
+stress of rocks under compression condition: a case study of Tianhu granodiorite in 
+Xinjiang Autonomous Region. Yantu Lixue/Rock Soil Mech . 2015. https://doi.org/ 
+10.16285/j.rsm.2015.08.027 . 
+74 Zhang XP, Wong LNY, Wang SJ, Han GY. Engineering properties of quartz mica 
+schist. Eng Geol . 2011. https://doi.org/10.1016/j.enggeo.2011.04.020 . 
+75 Hatzor YH, Palchik V. The influence of grain size and porosity on crack initiation 
+stress and critical flaw length in dolomites. Int J Rock Mech Min Sci . 1997. https:// 
+doi.org/10.1016/S1365-1609(96)00066-6 . 
+76 Chang YL, Chen TH, Weng MC. Modeling particle rolling behavior by the modified 
+eccentric circle model of DEM. Rock Mech Rock Eng . 2012;45(5):851 – 862. https:// 
+doi.org/10.1007/s00603-012-0227-0 . 
+77 Hoek E, Martin CD. Fracture initiation and propagation in intact rock - a review. 
+J Rock Mech Geotech Eng . 2014. https://doi.org/10.1016/j.jrmge.2014.06.001 . 
+78 Huang D, Huang R, Zhang Y. Experimental investigations on static loading rate 
+effects on mechanical properties and energy mechanism of coarse crystal grain 
+marble under uniaxial compression. Yanshilixue Yu Gongcheng Xuebao/Chin J Rock 
+Mech Eng. . 2012 . 
+79 Hatzor YH, Zur A, Mimran Y. Microstructure effects on microcracking and brittle 
+failure of dolomites. Tectonophysics . 1997. https://doi.org/10.1016/S0040-1951 
+(97)00073-5 . 
+80 Amann F, Button EA, Evans KF, Gischig VS, Blümel M. Experimental study of the 
+brittle behavior of clay shale in rapid unconfined compression. Rock Mech Rock Eng . 
+2011. https://doi.org/10.1007/s00603-011-0156-3 . 
+81 Amann F, Ündül 
+€
+O, Kaiser PK. Crack initiation and crack propagation in 
+heterogeneous sulfate-rich clay rocks. Rock Mech Rock Eng . 2014. https://doi.org/ 
+10.1007/s00603-013-0495-3 . 
+82 Klein E, Reuschl �e T. A pore crack model for the mechanical behaviour of porous 
+granular rocks in the brittle deformation regime. Int J Rock Mech Min Sci . 2004. 
+https://doi.org/10.1016/j.ijrmms.2004.03.003 . 
+83 Jacobsson L, B €ackstr €om A. reportDECOVALEX. Uniaxial Compression Tests of 
+Intact Rock Specimens at Dry Condition and at Saturation by Three Different 
+Liquids: Distilled, Saline and Formation Water[J]. IPR-05-33. Report. 2005. 
+84 Jacobsson L. reportOskarshamn Site Investigation Drill Hole KSH02A Uniaxial 
+Compression Test of Intact Rock. P-04-207, P-04-208 , P-04-209, P-04-223, P-04- 
+224, P-04-225, P-04-226. Report. 2004. 
+85 Jacobsson L. Forsmark Site Investigation Borehole KFM06A Uniaxial Compression Test 
+of Intact Rock P-05-120 . Report; 2005 . 
+86 Jacobsson L. Oskarshamn Site Investigation Borehole KLX08 Uniaxial Compression Test 
+of Intact Rock P-06-32 . Report; 2006 . 
+87 Eloranta P. Laboratory Testing of Gneissic Rocks in Olkiluoto Borehole Ol-KR24 Report 
+2006-80. Report . 2006 . 
+88 Ning J, Wang J, Jiang J, Hu S, Jiang L, Liu X. Estimation of crack initiation and 
+propagation thresholds of confined brittle coal specimens based on energy 
+dissipation theory. Rock Mech Rock Eng . 2018. https://doi.org/10.1007/s00603- 
+017-1317-9 . 
+X.F. Li et al.                                                                                                                                                                                                                                      
+
+
+===== PAGE 20/20 =====
+International Journal of Rock Mechanics and Mining Sciences 127 (2020) 104219
+20
+89 Lam Castro. Analysis of Stress-Induced Damage Initiation Around Deep Openings 
+Excavated in a Moderately Jointed Brittle Rock Mass. 1998. 
+90 Hakala P, Heikkila P. Summary Report -Development of Laboratory Tests and the 
+Stress-Strain Behaviour of Olkiluoto Mica Gneiss POSIVA-97-04. Report; 1997. 
+91 Haied A, Kondo D, Henry JP. Strain localization in Fontainebleau sandstone. Mech 
+Cohesive-Frict Mater Int J Exp Model Comput Mater Struct. 2000;5(3):239–253. 
+92 Li L, Lee PKK, Tsui Y, Tham LG, Tang CA. Failure process of granite. Int J Geomech. 
+2003;3(1):84–98. https://doi.org/10.1061/(ASCE)1532-3641(2003)3:1(84). 
+93 Villeneuve MC, Diederichs MS, Kaiser PK. Effects of grain scale heterogeneity on 
+rock strength and the chipping process. Int J Geomech. 2012;12(6):632–647. 
+https://doi.org/10.1061/(ASCE)GM.1943-5622.0000194. 
+94 Barenblatt GI. The mathematical theory of equilibrium cracks in brittle fracture. 
+Adv Appl Mech. 1962. https://doi.org/10.1016/S0065-2156(08)70121-2. 
+95 Lisjak A, Liu Q, Zhao Q, Mahabadi OK, Grasselli G. Numerical simulation of 
+acoustic emission in brittle rocks by two-dimensional finite-discrete element 
+analysis. Geophys J Int. 2013;195(1):423–443. https://doi.org/10.1093/gji/ggt221. 
+96 Horn HM, Deere DU. Frictional characteristics of minerals. Geotechnique. 1962;12 
+(4):319–335. https://doi.org/10.1680/geot.1962.12.4.319. 
+97 Savanick GA, Johnson DI. Measurements of the strength of grain boundaries in 
+rock. Int J Rock Mech Min Sci Geomech Abstr. 1974;11:173–180. https://doi.org/ 
+10.1016/0148-9062(74)90884-5. Elsevier. 
+98 Fairhurst CE, Hudson JA. Draft ISRM suggested method for the complete stress- 
+strain curve for intact rock in uniaxial compression. Int J Rock Mech Min Sci. 1999; 
+36(3):281–289. 
+99 Labuz JF, Bridell JM. Reducing frictional constraint in compression testing through 
+lubrication. Int J Rock Mech Min Sci. 1993. https://doi.org/10.1016/0148-9062(93) 
+91726-Y. 
+100 Al-Chalabi M, Huang CL. Stress distribution within circular cylinders in 
+compression. Int J Rock Mech Min Sci. 1974. https://doi.org/10.1016/0148-9062 
+(74)92648-5. 
+101 Shi L, Li XC. Analysis of end friction effect in true triaxial test. Yantu Lixue/Rock Soil 
+Mech. 2009. 
+102 Wei XX, Chau KT. Finite and transversely isotropic elastic cylinders under 
+compression with end constraint induced by friction. Int J Solids Struct. 2009. 
+https://doi.org/10.1016/j.ijsolstr.2009.01.007. 
+103 Zhao J, Li HB, Wu MB, Li TJ. Dynamic uniaxial compression tests on a granite. Int J 
+Rock Mech Min Sci. 1999;36(2):273–277. https://doi.org/10.1016/S0148-9062(99) 
+00008-X. 
+104 Zhao J, Li HB. Experimental determination of dynamic tensile properties of a 
+granite. Int J Rock Mech Min Sci. 2000;37(5):861–866. https://doi.org/10.1016/ 
+S1365-1609(00)00015-0. 
+105 Zhao J, Zhou YX, Hefny AM, et al. Rock dynamics research related to cavern 
+development for ammunition storage. Tunn Undergr Space Technol. 1999;14(4): 
+513–526. https://doi.org/10.1016/S0886-7798(00)00013-4. 
+106 Li HB, Zhao J, Li TJ. Triaxial compression tests on a granite at different strain rates 
+and confining pressures. Int J Rock Mech Min Sci. 1999;36(8):1057–1063. https:// 
+doi.org/10.1016/S1365-1609(99)00120-3. 
+107 Li H, Li J, Liu B, Li J, Li S, Xia X. Direct tension test for rock material under different 
+strain rates at quasi-static loads. Rock Mech Rock Eng. 2013. https://doi.org/ 
+10.1007/s00603-013-0406-7. 
+108 Li XF, Li HB, Zhang QB, Jiang JL, Zhao J. Dynamic fragmentation of rock material: 
+characteristic size, fragment distribution and pulverization law. Eng Fract Mech. 
+2018;199:739–759. https://doi.org/10.1016/j.engfracmech.2018.06.024. 
+109 Li XF, Li HB, Zhang QB, Zhao J. Research on the dynamic behaviour of rock 
+material: rate dependency and pulverization. In: Rock Dynamics &Amp;Amp;Amp; 
+Amp;Amp;Amp;Amp;Ndash; Experiments, Theories and Applications - Proceedings of the 
+3rd International Conference on Rock Dynamics and Applications. 2018:265–270. 
+ROCDYN-3 2018. 
+110 Li X, Li H, Liu K, et al. Dynamic properties and fracture characteristics of rocks 
+subject to impact loading. Yanshilixue Yu Gongcheng Xuebao/Chin J Rock Mech Eng. 
+2017;36(10):2393–2405. https://doi.org/10.13722/j.cnki.jrme.2017.0539. 
+X.F. Li et al.                                                                                                                                                                                                                                      

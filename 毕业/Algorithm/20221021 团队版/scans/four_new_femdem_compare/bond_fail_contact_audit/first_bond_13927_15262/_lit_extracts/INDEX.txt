@@ -1,0 +1,55 @@
+1-s2.0-S1365160917301715-main.pdf
+   ===== PAGE 1/11 ===== Contents lists available at ScienceDirect International Journal of Rock Mechanics and Mining Sciences journal homepage: www.elsevier.com/locate/ijrmms DEM analysis of failure mechanisms in the intact Brazilian test Yifei Ma, Haiying Huang ⁎ School of Civil and Environmental En
+  hits=120
+
+1-s2.0-S0950061822037886-main.pdf
+   ===== PAGE 1/11 ===== Construction and Building Materials 365 (2023) 130132 Available online 22 December 2022 0950-0618/© 2022 The Author(s). Published by Elsevier Ltd. This is an open access article under the CC BY license ( http://creativecommons.org/licenses/by/4.0/). Modelling fracturing proces
+  hits=120
+
+1-s2.0-S1365160919312249-main.pdf
+   ===== PAGE 1/21 ===== International Journal of Rock Mechanics & Mining Sciences 132 (2020) 104380 Available online 24 May 2020 1365-1609/© 2020 Elsevier Ltd. All rights reserved. Experimental verification of the boundary conditions in the success of the Brazilian test with loading arcs. An uncertai
+  hits=120
+
+1-s2.0-S136516091730045X-main.pdf
+   ===== PAGE 1/12 ===== Contents lists available at ScienceDirect International Journal of Rock Mechanics & Mining Sciences journal homepage: www.elsevier.com/locate/ijrmms Numerical modelling of the contact condition of a Brazilian disk test and its inﬂuence on the tensile strength of rock Ruifu Yua
+  hits=120
+
+mathematics-10-02681-v2.pdf
+   ===== PAGE 1/19 ===== Citation: Xiao, P .; Zhao, G.; Liu, H. Failure Transition and Validity of Brazilian Disc Test under Different Loading Conﬁgurations: A Numerical Study. Mathematics 2022, 10, 2681. https://doi.org/10.3390/ math10152681 Academic Editor: Andrey Amosov Received: 23 June 2022 Accep
+  hits=120
+
+1-s2.0-S1365160917305567-main.pdf
+   ===== PAGE 1/13 ===== Contents lists available at ScienceDirect International Journal of Rock Mechanics and Mining Sciences journal homepage: www.elsevier.com/locate/ijrmms Three-dimensional bonded-particle discrete element modeling of mechanical behavior of transversely isotropic rock Bona Park a,
+  hits=120
+
+Wessling2021_Article_AStatisticalDEMApproachForMode.pdf
+   ===== PAGE 1/17 ===== Computational Particle Mechanics https://doi.org/10.1007/s40571-021-00434-w A statistical DEM approach for modelling heterogeneous brittle materials Albin Wessling 1 · Simon Larsson 1 · Pär Jonsén 1 · Jörgen Kajberg 1 Received: 28 May 2021 / Revised: 17 August 2021 / Accepted:
+  hits=120
+
+s40571-023-00688-6.pdf
+   ===== PAGE 1/15 ===== Computational Particle Mechanics (2024) 11:1313–1327 https://doi.org/10.1007/s40571-023-00688-6 A statistical bonded particle model study on the effects of rock heterogeneity and cement strength on dynamic rock fracture Albin Wessling 1 · Simon Larsson 1 · Jörgen Kajberg 1 Rec
+  hits=120
+
+applsci-11-03573-v4.pdf
+   ===== PAGE 1/21 ===== applied sciences Article Numerical Simulation of the Effect of Loading Angle on Initial Cracks Position Point: Application to the Brazilian Test Meriem Fakhreddine Bouali 1,* and Mounir Bouassida 2 /gid00030/gid00035/gid00032/gid00030/gid00038/gid00001/gid00033/gid00042/gid000
+  hits=120
+
+Num Anal Meth Geomechanics - 2023 - Peng - Numerical investigation on the effect of intergranular contact bonding strength.pdf
+   ===== PAGE 1/23 ===== Received:15March2022 Revised:23December2022 Accepted:26December2022 DOI:10.1002/nag.3488 RESEARCH ARTICLE Numericalinvestigationontheeffectofintergranular contactbondingstrengthonthemechanicalproperties ofgraniteusingPFC3D-GBM YuxuanPeng1 TaoZhang1 LiyuanYu1,2 JieLi2 Yanan Gao
+  hits=120
+
+li2020.pdf
+   ===== PAGE 1/20 ===== International Journal of Rock Mechanics & Mining Sciences 127 (2020) 104219 Available online 31 January 2020 1365-1609/© 2020 Elsevier Ltd. All rights reserved. Investigating the crack initiation and propagation mechanism in brittle rocks using grain-based finite-discrete elem
+  hits=120
+
+s40069-017-0194-7.pdf
+   ===== PAGE 1/21 ===== Brazilian Test of Concrete Specimens Subjected to Different Loading Geometries: Review and New Insights Víctor J. García 1,2),*, Carmen O. Márquez 2,3), Alonso R. Zúñiga-Suárez 1), Berenice C. Zuñiga-Torres 1), and Luis J. Villalta-Granda 1) (Received April 14, 2016, Accepted 
+  hits=120
+
+1-s2.0-S0020768319303154-main.pdf
+   ===== PAGE 1/12 ===== International Journal of Solids and Structures 180–181 (2019) 1–12 Contents lists available at ScienceDirect International Journal of Solids and Structures journal homepage: www.elsevier.com/locate/ijsolstr Numerical assessment of rupture mechanisms in Brazilian test of brittl
+  hits=120
+
+s40571-025-00903-6.pdf
+   ===== PAGE 1/21 ===== Computational Particle Mechanics (2025) 12:1861–1881 https://doi.org/10.1007/s40571-025-00903-6 Numerical assessment of the rupture mechanisms in Brazilian test of brittle materials N. Rajaei Moghaddam 1 · M. Bahaaddini 2 · H. Jalalifar 1 · M. Serati 3 Received: 17 June 2024 /
+  hits=120

@@ -1,0 +1,120 @@
+Numerical assessment of rupture mechanisms in Brazilian test of
+Due to the diﬃculties associated with performing a direct uniaxial tensile test, the tensile strength of brit-
+tle materials is commonly estimated indirectly. The Brazilian test is probably the most widely accepted
+indirect technique among others. Since the development of the Brazilian test, the test has received con-
+tions and stress distributions induced in the Brazilian test. Brazilian discs having contact angles ranging
+which is followed by an initiation and propagation of the cracks from these high-stressed zones. With
+rims decreases leading to the disc’s tensile rupture initiation at its centre. Also, it was found that the
+transition in the observed failure mode from cracking under the loading rims to central tensile crack-
+ing is material dependent in a Brazilian test. Finally, the ratio of uniaxial compressive strength to tensile
+strength was suggested as a controlling parameter for the evaluation of failure transition in a Brazilian
+Shear failure is a dominant failure mechanism in shallow ex-
+understanding of the crack initiation mechanism as well as an
+accurate estimation of the intact rock tensile strength is essential
+performing a direct tensile test, this critical design parameter is
+The Brazilian test is the most widely accepted indirect ten-
+useful approach for estimating the tensile strength of a wide range
+and Häggblad, 2007 ). In the Brazilian test, a thin disc-shaped spec-
+point can be used to determine the material’s tensile strength σt
+Hondros (1959) further extended the application of Eq. (1) to a
+Fig. 1. A disc subjected to diametrically distributed loads in the Brazilian test.
+Brazilian disc subjected to a uniform pressure distributed over
+the radius of the disc and α is half of the loading contact angle in
+radians. Compressive stress denotes negative and tensile stress de-
+Along the vertical diameter of disc, shear stresses are zero and
+stresses. The tensile stress at the centre of the Brazilian disc can
+For small values of α ( α < 10 °), the tensile strength predicted
+by Eq. (6) coincides with Eq. (1) . Ma and Hung (2008) extended
+Brazilian test in the form of Fourier–Bessel series. Later, Serati et al.
+strip loaded Brazilian disc subjected to varying load along its thick-
+ian test for estimation of materials’ tensile strength property, the
+in 1940s. In a valid Brazilian test of brittle materials such as con-
+crete, the rupture forms a single straight tensile crack initiated at
+are tested, the expected tensile breakage is always characterised by
+tertiary fracture, multiple cracks, inverse shear conical plugs and
+validity of Brazilian test for brittle materials and noted that the
+calculated tensile strength in Brazilian test is lower than the true
+rock types observed that when ﬂat loading platens were used for
+ameter, the failure initiated under the loading points which re-
+sults in invalid tensile strength determination. Wijk (1978) showed
+tre is a function of properties of disc’s and jaw’s materials which
+dictates the extent of the contact angle. Erarslan et al. (2012) by
+undertaking Brazilian tests on tuff specimens using ISRM sug-
+gested jaws ( Ulusay and Hudson, 2007 ) and various loading arcs
+observed that the catastrophic failure occurs for standard jaws
+rather than tensile splitting failure which initiates at the disc cen-
+numerical study showed that the loading contact angle of 30 °
+provides the most accurate tensile strength estimation for this
+ness and Brazilian tests with different loading arcs on three types
+of rock and concluded that 20 ° loading arc gives the best esti-
+mation of indirect tensile strength. Kourkoulis et al. (2012) noted
+that the loading conﬁguration for ISRM suggested jaws is not uni-
+form and developed an analytical solution for displacement ﬁeld
+3D linear elastic numerical study on a 50 mm Brazilian disc and
+found that the maximum tensile stress and strain occur about
+specimen. Li and Wong (2013) stated that the crack may initiate
+near the loading points when the tensile strain meets the critical
+tensile strain criterion or may occur at the surface centre when
+the tensile stress meets the tensile strength. Markides and Kourk-
+disc to jaw curvature ratio on stress distribution and found when
+the curvature ratio is in the range of 0 (ﬂat platen) to 0.67 (ISRM
+suggested jaws ( Ulusay and Hudson, 2007 )), the stress ﬁeld at the
+disc centre is insensitive to the jaws curvature while for greater
+the contact angle of greater than 12 ° is the most advisable and ro-
+bust set-up for implementation of Brazilian test on concrete spec-
+Fig. 2. A valid Brazilian test conducted on (a) andesite and (b) Gosford sandstone. Invalid Brazilian test results conducted on materials including: (c) basalt (d) glass, (e)
+Fig. 3. Ultra-high speed photography of a Brazilian test conducted on a brick ( Serati et al., 2017b ) captured at above 30 0,0 0 0 frame per second. Assessment of the central
+crack thickness indicates that the tensile crack has started away from the centre at the top contact zone.
+and guarantee that crack initiates at the centre of the specimen,
+tries, such as using ﬂattened Brazilian disks ( Huang et al., 2015;
+this test is different from the standard Brazilian test, more analyt-
+the stress distribution and crack initiation mechanisms during
+the loading process of a Brazilian test. In this paper, Hawkesbury
+numerical models. The dependency of failure mechanism on the
+a new criterion for the evaluation of Brazilian test validity at
+distribution in the Brazilian test, disc specimens having 50 mm
+Coulomb strain-softening criterion was assigned to the model
+boundary condition of the disc was kept free and a uniform load
+3.1. Stress distribution inside the disc prior to crack initiation
+Brazilian tests for disc specimens having the contact loading an-
+steps prior to crack initiation, where the specimen is still in the
+Fig. 4. Numerical model set-up for the Brazilian indirect tensile test.
+gle, the magnitude of tensile stresses inside the specimen increases
+a few calculation steps prior to crack initiation and then compared
+imens gradually decrease and tangential stresses convert to tensile
+Density (kg/m 3 ) Young’s modulus (GPa) Poisson’s ratio Cohesion (MPa) Friction angle (Deg.) Tensile strength (MPa)
+Fig. 5. Distribution of absolute major principal stress inside the Brazilian disc of Hawkesbury sandstone a few calculation steps prior to crack initiation at different contact
+Fig. 6. Distribution of minor principal stress inside the Brazilian disc of Hawkesbury sandstone a few calculation steps prior to crack initiation at different contact loading
+Fig. 7. Numerical and analytical stresses along the vertical diameter a few steps prior to initiation of cracks inside the Brazilian disc of Hawkesbury sandstone (within Elastic
+reaches the tensile strength of material while the value of radial
+3.2. Failure mechanisms of Brazilian discs at different contact loading
+The effect of contact loading angle on the process of crack
+initiation and propagation is shown in Fig. 8 . For the point load
+condition (2 α = 1 °), cracks initiate under the loading points
+Fig. 8. Initiation and propagation of cracks inside the Brazilian disc of Hawkesbury sandstone at different contact loading angles.
+Fig. 9. Factor of safety (FOS) variation from the centre ( r / R = 0) to the top or bottom ( r / R = 1) of Hawkesbury sandstone Brazilian disc at different contact loading angles at
+of specimen. For contact angles lower than 15 °, cracks originate
+which is followed by catastrophic failure mode. However, for
+contact loading angle greater than 15 °, failure starts by initiation
+of tensile crack at the centre of disc and propagation of tensile
+rial in zones along the vertical radius when cracks initiate inside
+the tensile strength limit ( Itasca Consulting Group Inc., 2018 ).
+FOS is always greater than zero at the centre of the Brazilian disc
+indicating the failure mechanism is not a tensile rupture and the
+icant difference in the trend of FOS graphs. As the contact load-
+gle increases, the size of zone with the minimum tensile stress
+sults presented in this section suggest that the Brazilian test for
+which angles lower than 15 °, the cracking initiates under the load-
+ing rims while at higher than 15 °, tensile cracking commences
+from cracking under the loading rims to the central tensile crack-
+of the Brazilian test. As in the previous section, Hawkesbury sand-
+dependant or not. To answer this question, the effect of material
+type on the transition in the failure mechanism of Brazilian test
+the contact loading angle of 10 ° is cracking under the loading zone
+while at the contact loading angle of 12 °, central tensile cracking
+transition in the failure mechanism is material dependent. Inter-
+Intact material Density (kg/m 3 ) Young’s modulus (GPa) Poisson’s ratio Cohesion (MPa) Friction angle (Deg.) Tensile strength (MPa)
+Fig. 10. Transition in the failure mode of numerical Brazilian tests performed on Aspo diorite, Gosford sandstone and Hydro-Stone.
+Fig. 11. Effect of cohesion on the transition contact loading angle.
+of steel loading jaws with the contact loading angle of 10 ° for the
+Brazilian test. Yu et al. (2009) through undertaking experiments on

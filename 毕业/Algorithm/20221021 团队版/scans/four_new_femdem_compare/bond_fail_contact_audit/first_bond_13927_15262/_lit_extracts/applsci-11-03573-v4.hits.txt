@@ -1,0 +1,120 @@
+Cracks Position Point: Application to the Brazilian Test
+Abstract: The Brazilian Test is the most used test to determine the indirect tensile strength for brittle
+materials like concrete. It has been observed that the success of the test depends on the cracks
+initiation point position and therefore the arch loading angle; a crack appears in the center of the disk
+analyses were performed to study the impact of the arch loading angle on the initial crack’s position
+in a 70 mm diameter Brazilian disk of concrete and mortar under loading arch 2α which varies from
+5–45◦. The distribution of stresses and the tensile strength at the center of the Brazilian disk obtained
+that to obtain a meaningful and validated test with the most accurate indirect tensile strength, it is
+recommended to take a loading arch 2α ≥ 20◦ for the concrete and 2α ≥ 10◦ for the mortar.
+Keywords: indirect tensile strength; Brazilian test; concrete; mortar; crack initiation points; stress dis-
+mechanical failure of brittle materials, it is appropriate to evaluate the tensile strength
+direct tensile strength is so difﬁcult to perform [4]. Therefore, indirect tensile tests have
+been developed, including the diametrical compression on a disk to calculate the tensile
+The so-called ”Brazilian Test” is the most used test to determine the indirect tensile
+determining the tensile strength. For reasons of economy and simplicity, this test has been
+widely used to measure the tensile strength of concrete [3]. The indirect tensile strength is
+calculated assuming that failure initiates at the point of maximum tensile stress, i.e., at the
+interested by the observation of crack initiation point positions in the Brazilian disk [6–15],
+underlined out that to obtain a valid tensile test; the failure must initiate at the center of
+the disk. However, under certain conditions, a failure can be initiated at the loading points
+a maximum tensile stress away from the center of the disk. Yu et al. [ 16] demonstrated
+that if the contact angle exceeds 20 ◦, the crack initiates in the center of the disk and the
+dispersion of the ﬁnal tensile strength is small. It has been observed by Erarslan et al. [6]
+that the central failure of the disk is guaranteed for the used loading archs 20◦ ≤ 2α ≤ 30◦.
+Accordingly, the position of the crack’s initiation point is highly related to the contact
+arch loading angle between the jaws and the disk specimen, so the contact angle plays a
+et al. [8] to investigate the inﬂuence of the specimen size on the tensile strength for concrete
+and mortar disks in Brazilian tests with a loading arch of 20 ◦. It has been concluded by
+Carmona [18] that the values of indirect tensile strength is independent from the size of
+the specimen. In their studies, Jin et al. [ 8] did not give any recommendation regarding
+crack’s initiation position of concrete-like materials is one of the main problems of the
+Brazilian test. The application of numerical simulation methods such as Finite Element
+Method or Discretize Element Method has been extended to study the crack initiation and
+suitable to analyze the crack initiation process.
+loading arch under which the Brazilian Test can become meaningful and guaranteed?
+of the impact of arch loading angle and initial cracks position point on the success of the
+disks of concrete and mortar tested by Jin et al. [ 8] under loading arch 2 α which varies
+from 5–45◦. The ratio between the tensile and compressive stress at the specimen center
+t ) was calculated for all simulated loading cases. Furthermore, the tensile strength,
+stress distribution, and crack initiation point position of concrete and mortar were studied
+The Brazilian test is a standardized laboratory method measuring the tensile strength
+of brittle solids including brittle materials [ 22]. The Brazilian test was carried out for
+1978 as a test to measure the tensile strength of rock materials [ 24]. Also referred to as
+the cracks should occur at the center of the Brazilian disk [26,27]. The value of maximum
+tions [5–7,28]. In this study, the software FLAC2D [21] was used to simulate the Brazilian
+failure is independent of stress that develops normal to the disk face [ 21]. Taking into
+account the symmetry of the Brazilian test as indicated in Figure 1, only the top half of the
+elastic until the crack initiation occurs. The simulations were carried out considering the
+strain-softening material model. To control the variation in friction, cohesion, and dilation
+as a function of plastic shear strain, and tension limit as a function of plastic tensile strain,
+the strain-hardening/softening behavior is used [ 21]. With a total loss of cohesion and
+tensile strength, the material is assumed brittle.
+Figure 1. The Brazilian test conﬁguration (loading arch).
+indirect tensile strength. Consequently, the numerical results were compared with the
+As indicated in Table 1, the experimental indirect tensile strength of Brisbane tuff disk
+with a diameter of 52 mm (R = 26 mm) with different contact angles of 15◦, 20◦, and 30◦
+Table 1. Predicted indirect tensile strength σt (MPa) compared to [6,7].
+Loading arch Angle (◦) Erarslan et al. [6] Gutiérrez et al. [7]
+Table 1 compares the predicted tensile strength by FLAC2D code with those suggested
+the center, the tensile strength is evaluated (Equation (3)) [5,23]. The elastic modulus and
+an acceptable estimation of the indirect tensile strength with a maximum absolute relative
+As shown in Table 1, the analytical indirect tensile strength obtained by Equation (3)
+(1) and (2)). Thus, before few steps prior to initiation failure, the numerical values for σr
+As indicated in [30], the Splitting Tension Test (or Brazilian test) makes it possible to
+impose a practically homogeneous tensile stress ﬁeld in the central zone of the disk in 0.8H
+After a few steps of the elastic phase, the plastic phase is initiated (after the ﬁrst
+crack initiation). The failure is brutal and qualiﬁed a brittle failure. As indicated by
+Erarslan et al. [6], a crack initiation from the center of the disk for the different cases of arch
+Distribution of maximum shear strains, crack initiation point positions, and applied pressure in the disk tested by [6].
+The effect of the specimen size on the tensile strength has been studied by Jin et al. [8]
+t = (30–50 mm), and a loading arch of 20 ◦. Table 2 gives the predicted indirect tensile
+Table 2. Predicted indirect tensile strength σt (MPa) compared to [7,8] (2α = 20◦).
+Loading Arch Angle (◦) Jin et al. [8] Gutiérrez et al. [7]
+As indicated previously, the results of the analytically indirect tensile strength pro-
+tensile strength of the concrete and mortar disks and their study was limited to an arch
+loading 2α = 20◦. As indicated by Erarslan et al. [6], the ﬁrst failure and/or crack initiation
+occurred at the center of the disk in all loading arch simulations (Figure 5). Moreover, the
+capacity of our model to analyze and to determine the indirect tensile stress in the Brazilian
+of the Brazilian test. Furthermore, the purpose of this work is to determine the values of
+loading arch under which the test is successful for concrete and mortar disks.
+In order to recommend the best loading conﬁguration which gives a successful test
+with a correct estimation of the indirect tensile strength of concrete and mortar, the inﬂuence
+of arch loading angle and initial cracks position point on the success of the disks of concrete
+and mortar tested by Jin et al. [ 8] under loading arch 2 α, which varies from 5–45◦, was
+Consequently, numerical simulations of the Brazilian test were conducted of a concrete
+order to see its inﬂuence on the position of the initiation of the cracks and consequently on
+case the initial position of the cracks for all simulated disks. The horizontal ( σG
+Table 4. Predicted stresses at the center of the disk and the initial position of the crack of Concrete
+position of the crack for simulated mortar disk.
+t between the tensile and compressive stress at
+The initial crack location observed numerically was presented for each case studied in
+Figures 6 and 7 respectively give the crack initiation positions for all simulated con-
+extended to the General Directory of Scientiﬁc Research and Technological Development (DGRSDT);
+2. Wei, X.X.; Chau, K.T. Three dimensional analytical solution for ﬁnite circular cylinders subjected to indirect tensile test.Int. J.
+3. Carmona, S.; Aguado, A. New model for the indirect determination of the tensile stress–strain curve of concrete by means of the
+Brazilian test. Mater. Struct. 2012, 45, 1473–1485. [CrossRef]
+5. Li, D.; Wong, L.N.Y. The Brazilian disc test for rock mechanics applications: Review and new insights. Rock Mech. Rock Eng. 2013,
+6. Erarslan, N.; Liang, Z.Z.; Williams, D.J. Experimental and numerical studies on determination of indirect tensile strength of rocks.
+7. Gutiérrez-Moizant, R.; Ramiez-Berasategui, M.; Sánchez-Sanz, S.; Santos-Cuadros, S. Experimental veriﬁcation of the boundary
+conditions in the success of the Brazilian test with loading arcs. An uncertainty approach using concrete disks. Int. J. Rock Mech.
+8. Jin, X.; Hou, C.; Fan, X.; Lu, C.; Yang, H.; Shu, X.; Wang, Z. Quasi-static and dynamic experimental studies on the tensile strength
+9. Khosravani, M.R.; Weinberg, K. Experimental fracture studies of ultrahigh performance concrete using Brazilian test by splithop-
+10. Fairhurst, C. On the validity of the ‘Brazilian’test for brittle materials. Int. J. Rock Mech. Min. Sci. Geomech. Abstr. 1964, 1, 535–546.
+11. Colback, P .S.B. An analysis of brittle fracture initiation and propagation in the Brazilian test. In1st ISRM Congress; International
+12. Lanaro, F.; Sato, T.; Stephansson, O. Microcrack modelling of Brazilian tensile tests with the boundary element method.Int. J.
+13. Markides, C.F.; Pazis, D.N.; Kourkoulis, S.K. Closed full-ﬁeld solutions for stresses and displacements in the Brazilian disk under
+14. Markides, C.F.; Pazis, D.N.; Kourkoulis, S.K. Inﬂuence of friction on the stress ﬁeld of the Brazilian tensile test. Rock Mech. Rock
+15. Yu, Y.; Meng, C.-Y. 3-D distribution of tensile stress in rock specimens for the Brazilian test.Int. J. Min. Metall. Mater. 2005, 12,
+16. Yu, Y.; Zhang, J.; Zhang, J. A modiﬁed Brazilian disk tension test. Int. J. Rock Mech. Min. Sci. 2009, 46, 421–425. [CrossRef]
+17. Satoh, Y. Position and load of failure in Brazilian test, a numerical analysis by Grifﬁth criterion.J. Soc. Mater. Sci. Jpn. 1987, 36,
+18. Carmona, S. Effect of specimen size and loading conditions on indirect tensile test results.Mater. Constr. 2009, 59, 7–18. [CrossRef]
+of dynamic Brazilian test on Barre granite. Rock Mech. Rock Eng. 2010, 43, 707–716. [CrossRef]
+22. Mehrabian, A.; Abousleiman, Y.N. Poroelastic solution to the Brazilian test. Int. J. Rock Mech. Min. Sci. 2020, 126, 104201.
+brazilian test conditions. Rock Mech. Rock Eng. 2020, 53, 3325–3340. [CrossRef]
+24. García, V .J.; Márquez, C.O.; Zuñiga-Torres, A.R. Brazilian test of concrete specimens subjected to different loading geometries:
+25. Hondros, G. The evaluation of Poisson’s ratio and the modulus of materials of low tensile resistance by the Brazilian (indirect
+tensile) test with particular reference to concrete. Aust. J. Appl. Sci. 1959, 10, 243–268.
+26. Yanagidani, T.; Sano, O.; Terada, M.; Ito, I. The observation of cracks propagating in diametrically-compressed rock discs.Int. J.
+28. Komurlu, E.; Kesimal, A.; Demir, S. Experimental and numerical study on determination of indirect (splitting) tensile strength of
+31. Huang, Y.G.; Wang, L.G.; Lu, Y.L.; Chen, J.R.; Zhang, J.H. Semi-analytical and numerical studies on the ﬂattened Brazilian

@@ -1,0 +1,1122 @@
+
+
+===== PAGE 1/11 =====
+Construction and Building Materials 365 (2023) 130132
+Available online 22 December 2022
+0950-0618/© 2022 The Author(s). Published by Elsevier Ltd. This is an open access article under the CC BY license ( http://creativecommons.org/licenses/by/4.0/).
+Modelling fracturing process using cohesive interface elements: theoretical 
+verification and experimental validation 
+Bin Zhang
+a
+, Sadegh Nadimi
+a , *
+, Ali Eissa
+a , b
+, Mohamed Rouainia
+a 
+a
+School of Engineering, Newcastle University, UK 
+b
+ESTP- 
+´
+Ecole Sp ´eciale des Travaux Publics, France   
+ARTICLE INFO  
+Keywords: 
+Fracture Simulation 
+Cohesive Interface Elements 
+Finite Element Method 
+Brazilian Test 
+ABSTRACT  
+The tensile strength estimated from the Brazilian test on brittle materials is highly dependent on the contact 
+topology between sample and loading platens. Common topologies such as flat-to-point, arch-to-arch and flat-to- 
+flat contacts have been proposed in the literature. By employing cohesive interface elements (CIEs), a finite 
+element method (FEM) is developed in this paper to explore the fracture behaviour of samples using different 
+contact topologies. The feasibility of adopting CIEs is verified theoretically using the crack extension test and 
+validated experimentally using the Brazilian test. A mesh sensitivity and a parametric study are performed for 
+model calibration. The simulation results demonstrated the good performance of the proposed CIEs and agree -
+ment with a range of experimental data in terms of stress – strain curves, strain distribution, crack initiation and 
+propagation, and tensile strength. Based on the numerical results, it is concluded that the flat-to-flat contact 
+topology is preferred for the Brazilian test due to its fracture behaviour that crack initiates at the centre of the 
+disc and propagates toward the top and bottom, without any compression failure at the loading ends. This study 
+provides a new conceptual numerical framework for fracture simulation and a promising way to assess the 
+preferred contact topology for the Brazilian test.   
+1. Introduction 
+Tensile strength is the critical design parameter that can provide an 
+in-depth understanding of the mechanisms of crack initiation and 
+propagation. Due to the practical difficulties in performing a direct 
+tensile test, the tensile strength of rock is often inferred from experi -
+mental tests. In 1943, the Brazilian disc test was independently proposed 
+by Akazawa [2] and Carneiro [7] to perform an indirect tensile test. 
+Although Fairhurst [12] doubted the validity of the Brazilian test due to 
+the location of failure which may occur away from the disc centre, it has 
+been gradually accepted in the rock engineering community. In 1978, 
+The International Society for Rock Mechanics (ISRM) established a 
+guideline to perform the test using manufactured loading platens [18] , 
+and in 1988 the American Society for Testing and Materials (ASTM) 
+published a standard for the sample preparation and test procedure [4] . 
+Subsequently, Wang and Xing [33] proposed a flattened Brazilian disc to 
+conduct the test. 
+The ISRM guideline suggests using curved loading platens of radius 
+1.5 times that of the disc sample. Thus, manufactured loading platens 
+with different curvatures are required based on the sample diameter. 
+The stress distribution and fracture behaviour of the Brazilian disc under 
+different arc loading angles have been investigated experimentally and 
+numerically [39] . The results indicated that the Brazilian test with 
+curved loading caused the stress concentration to be lower at the loading 
+ends, but cannot promise that cracks initiate from the disc centre due to 
+the ununiformed stress distribution at curved contact [25] . 
+The ASTM standard describes a simplified setup of the Brazilian test 
+where flat platens are used to apply loads to the disc at diametrically 
+opposite ends. This loading method results in a compression failure of 
+the disc caused by the stress concentration at the loaded area. To 
+minimize this failure behaviour, Andreev [3] and Yu et al. [39] modified 
+the test by introducing cushions between the flat platens and the disc to 
+reduce the stress concentration. They performed the test with different 
+cushions that contain various stiffness relative to the sample. The results 
+proved that the cushion works for the purpose of reducing stress con -
+centration, but it also generates a new variable for the tensile strength 
+calculation. 
+The flattened Brazilian disc proposed by Wang and Xing [33] rec -
+ommends a manufactured disc, where the top and the bottom have been 
+cut parallel to provide better contact at the loading ends. The angular 
+* Corresponding author. 
+E-mail address: sadegh.nadimi-shahraki@ncl.ac.uk (S. Nadimi).  
+Contents lists available at ScienceDirect 
+Construction and Building Materials 
+journal homep age: www.el sevier.com/l ocate/conbu ildmat 
+https://doi.org/10.1016/j.conbuildmat.2022.130132 
+Received 1 September 2022; Received in revised form 4 November 2022; Accepted 17 December 2022   
+
+
+===== PAGE 2/11 =====
+Construction and Building Materials 365 (2023) 130132
+2
+distance of 2 α , which can guarantee central crack initiation in the flat -
+tened disc, has been studied theoretically and numerically [31,23,17] . 
+They found that the optimal angular distance is 20
+◦
+≤ 2 α ≤ 30
+◦
+. This 
+conclusion has been verified through the flattened Brazilian test in 
+laboratory tests by Wang and Wu [32] . 
+Besides the existing research on validations and improvements, 
+numerous studies have been undertaken to solve the engineering prac -
+tical problems by utilizing the Brazilian test with different contact to -
+pologies [28,20,38,13] . Sarfarazi et al. [28] used Particle Flow Code in 
+two dimensions (PFC2d) to study multiple parallel cracks in the ASTM 
+setup. By increasing the joint spacing, they found that the crack initia -
+tion stress and failure stress are increasing for horizontal distribution 
+and are decreasing for vertical distribution. Liu et al. [20] found that the 
+fatigue failure modes of flattened Brazilian disc are independent of 
+cycling loads by using the Discrete Element Method (DEM). In the ISRM 
+setup, Yang et al. [38] used PFC2d to reveal that tensile fracture and 
+shear fracture along the bedding plane are the major fracture pattern of 
+shale materials. Haeri et al. [13] applied the eXtended Finite Element 
+Method (XFEM) to study pre-cracked mortar samples in the ASTM setup. 
+The results indicated that the strength of samples decreases by 
+increasing the joint number and joint angularity. 
+The ISRM, ASTM and flattened Brazilian disc contact topologies have 
+been studied extensively through theoretical, experimental and nu -
+merical simulations, but relatively limited research has focused on the 
+comparison between different contact topologies in similar experi -
+mental conditions. The outcome could reveal the optimal contact to -
+pology and guide the future method development and other engineering 
+applications, e.g. [26] . 
+Therefore, by taking advantage of continuum fracture mechanics, 
+the Finite Element Method (FEM) combined with Cohesive Interface 
+Elements (CIEs) is used in this study to investigate the fracture behav -
+iour between different Brazilian test contact topologies. Finer elements 
+bonded by CIEs allow the crack to propagate freely within the mesh 
+[21,8,9] , thus the physical separation process in the experiment is 
+simulated. The fracture angle of the model was validated against the 
+crack extension test proposed by Erdogan and Sih [11] . A mesh analysis 
+and a parametric study are also performed for the model calibration. 
+Finally, the ISRM, ASTM and flattened Brazilian disc contact topologies 
+are simulated and compared to the experimental tests, in terms of 
+load – strain curves, strain distribution, crack initiation and propagation 
+and tensile strength. 
+2. Materials and methods 
+By employing CIEs, the contact detection and interaction of FEM is 
+not limited to simulating the continuum behaviour within the particle, 
+but also has the ability to replicate the initiation and propagation of 
+internal cracks. Abaqus/Explicit is adopted to perform FEM simulations 
+due to its computational efficiency for the analysis of models consisting 
+of numerous elements experiencing large deformation within relatively 
+short dynamic response times and for the analysis of discontinuous 
+events within the model. 
+2.1. Cohesive interface elements 
+During the fracture process, the energy dissipation within the 
+cohesive zone, where CIEs exist, can be simulated using the cohesive 
+crack model established by Barenblatt [5] and Dugdale [10] and the 
+fictional crack model proposed by Hillerborg et al. [15] . Based on their 
+hypothesis, there is a normal traction t
+n 
+and a tangential traction (shear) 
+t
+s 
+at the fracture surfaces through mechanical behaviours such as ma -
+terial bonding, aggregate interlocking and surface friction within the 
+cohesive zone. Tension or strain-softening occurs once the tractions of 
+crack surfaces drop constantly as a function of their relative displace -
+ments (crack opening displacement δ
+n 
+and crack sliding displacement δ
+s 
+in 2D cases). Fig. 1 a and b illustrate typical linear softening curves for 
+t
+n
+  δ
+n 
+and t
+s
+  δ
+s
+, respectively, where δ
+o
+n 
+( δ
+o
+s
+) and δ
+sep
+n 
+( δ
+sep
+s
+) are corre -
+sponding displacements for crack initiation and fracture completion. To 
+reproduce the stage before crack initiation, a linear ascending branch is 
+introduced to each softening curve. The unloading paths are also 
+demonstrated. Regions under the curves shown in Fig. 1 a and b, 
+respectively, denote the computational mode I fracture energy, G
+n
+, and 
+double the computational mode II fracture energy, G
+s
+. In this study, both 
+of the G
+n 
+and G
+s 
+are considered as material properties. The initial tensile 
+stiffness k
+o
+n 
+should be large enough to mimic the undamaged material, as 
+well as the initial shear stiffness, k
+o
+s
+. However, excessive stiffness may 
+lead to a distorted result, therefore a trial and error approach is applied 
+here to obtain acceptably k
+o
+n 
+and k
+o
+s
+. 
+In Abaqus/Explicit, COH2D4 donates a cohesive element with zero 
+in-plane thickness and is based on the cohesive crack model. The soft -
+ening laws shown in Fig. 1 are applied to define the constitutive 
+behaviour of the cohesive element. Since the progressive damage within 
+the material is irreversible, the resilient feature of COH2D4 is that it can 
+make this happen by setting stiffness k
+n 
+and k
+s 
+degrade while δ
+n 
+and δ
+s 
+increase, during the unloading and reloading process. A scalar damage 
+variable D is used to describe the material ’ s overall damage caused by all 
+active mechanisms. It can be derived from the effective relative 
+displacement δ
+m
+: 
+D =
+δ
+sep
+m
+( δ
+max
+m
+  δ
+0
+m
+)
+δ
+max
+m
+( δ
+sep
+m
+  δ
+0
+m
+)
+(1)  
+where δ
+max
+m 
+refers to the maximum effective displacement attained 
+during the loading history. δ
+0
+m 
+and δ
+sep
+m 
+are effective relative displacement 
+referring to δ
+o
+n 
+( δ
+o
+s
+) and δ
+sep
+n 
+( δ
+sep
+s
+). δ
+m 
+can be defined as a combination of δ
+n 
+and δ
+s
+: 
+δ
+m
+=
+̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅̅ ̅
+〈 δ
+n
+〉
+2
++ δ
+2
+s
+√
+(2)  
+where 〈〉 is the Macaulay bracket and: 
+〈 δ
+n
+〉 =
+{
+δ
+n
+, δ
+n
+≥ 0 ( tension )
+0 , δ
+n
+< 0 ( compression )
+(3) 
+Based on Eq. (1) , D monotonically evolves from 0 to 1 upon further 
+loading after the initiation of damage. Then, the k
+n 
+and k
+s 
+can be 
+calculated as: 
+k
+n
+= ( 1   D ) k
+o
+n
+(4a)  
+k
+s
+= ( 1   D ) k
+o
+s
+(4b) 
+The tractions are also affected by the scalar damage variable D ac -
+cording to: 
+t
+n
+=
+{
+( 1   D ) t
+n
+, t
+n
+≥ 0 ( tension )
+t
+n
+, t
+n
+< 0 ( no damage to compressive stif f ness )
+(5)  
+t
+s
+= ( 1   D ) t
+s
+(6)  
+where t
+n 
+and t
+s 
+are the traction components predicted by the elastic 
+traction-separation behaviour for the current separation without dam -
+age. 
+In addition to the damage evolution explained by the scalar damage 
+variable D , a damage evolution definition is needed to specify the energy 
+dissipated due to fracture. Since mix mode (mode I + mode II) fractures 
+are the dominant failure behaviours of brittle materials compared to 
+single mode fractures, the Benzeggagh-Kenane (B-K) fracture criterion 
+[6] is adopted to define the mixed-mode fracture energy: 
+G
+c
+= G
+c
+n
++
+ 
+G
+c
+s
+  G
+c
+n
+)
+{
+G
+s
+G
+n
++ G
+s
+}
+η
+(7)  
+where G
+c 
+is mixed-mode fracture energy. G
+c
+n 
+and G
+c
+s 
+are mode I and mode 
+B. Zhang et al.                                                                                                                                                                                                                                   
+
+
+===== PAGE 3/11 =====
+Construction and Building Materials 365 (2023) 130132
+3
+II fracture energies, respectively. η is a semi-empirical criterion expo -
+nent applied to delamination initiation and growth. Since there are 
+limited studies on η in the context of geotechnical materials, the 
+parameter values of resin material ranging from 2 (brittle) to 3 (ductile) 
+are assumed in this study [1] . 
+Apart from the damage evolution, a damage initiation criterion that 
+refers to the beginning of stiffness degradation is required. The 
+maximum nominal stress criterion is suggested by Rocha [27] to simu -
+late materials with lower tensile strength. i.e., the damage is assumed to 
+initiate when the maximum nominal traction ratio (as defined in the 
+following expression) reaches a value of one. 
+max
+{
+〈 t
+n
+〉
+t
+0
+n
+,
+t
+s
+t
+0
+s
+}
+= 1 (8)  
+2.2. Theoretical verification 
+In this study, the framework of using CIEs to simulate the fracture 
+process is completed in two steps: ( a ) the verification of the fracture 
+angle against the crack extension test, and ( b ) the validation of fracture 
+behaviour versus the Brazilian test. In this section, the methodology of 
+the first part will be explained in detail. 
+2.2.1. Crack extension test 
+Erdogan and Sih [11] examined the crack extension in a large plate 
+subjected to general plane loading theoretically and experimentally. 
+They found that crack extension starts at its tip and propagates in a di -
+rection that is dependent on the existing crack angle. This fracture 
+behaviour can be illustrated using the following equation: 
+sin θ
+0
++ ( 3cos θ
+0
+  1 ) cot β = 0 (9)  
+where β is the crack angle and θ
+0 
+is the fracture angle as demonstrated in 
+Fig. 2 a. 
+According to Eq. (9) , when 0 < β <
+π
+2
+, θ
+0 
+is negative and the crack 
+propagates in the directions indicated by the black curved lines at the 
+crack tip in Fig. 2 a. Fig. 2 b shows the solution of Eq. (9) in graphical 
+format with some experimental results. 
+2.2.2. Numerical model 
+The cracked plate under uniaxial tension is modeled using the 
+developed method as a validation. The simulation is performed in 
+Abaqus/Explicit. A 228.6 mm by 457.2 mm rectangular mesh with an 
+existing crack of 50.8 mm by 1 mm is generated using 3-node linear 
+plane strain triangle (CPE3) elements to reproduce the sample used in 
+the crack extension test. COH2D4 elements are inserted between CPE3 
+elements using open-source software developed by Zare-Rami and Kim 
+[40] . Since the COH2D4 elements have zero in-plane thickness, the 
+mesh geometry is not changing. Each element can locally deform 
+depending on the current nodal forces and the traction-separation 
+relation allows crack initiation and propagation where CIEs exist. A 
+constrained bottom and a uniform displacement over the top are 
+assigned to the mesh to reproduce the loading condition. 
+The sample used in the experiment was plexiglass, which is not a 
+commonly used material in geotechnical engineering. Therefore, mate -
+rial parameters of quartz sand particles were selected to investigate the 
+fracture behaviour in a geotechnical material. The parameters listed in 
+Table 1 come from Wei et al. [35] and were calibrated to produce the 
+best fit with the experiment. 
+2.3. Experimental validation 
+The second part of the framework is to validate the failure load and 
+Fig. 1. Linear softening laws for the CIEs ( a ) Normal direction and ( b ) Tangential direction.  
+Fig. 2. ( a ) Cracked plate under uniform tension and ( b ) fracture angle-crack angle plot.  
+B. Zhang et al.                                                                                                                                                                                                                                   
+
+
+===== PAGE 4/11 =====
+Construction and Building Materials 365 (2023) 130132
+4
+strain of the model using experimental data from the Brazilian test. 
+2.3.1. Brazilian test 
+To investigate the crack propagation, failure load and strain during 
+the Brazilian test, three different contact topologies of the experimental 
+setup are used and illustrated in Fig. 3 . Flat-to-point, arch-to-arch and 
+flat-to-flat contact topologies are following the guidance of ASTM [4] , 
+ISRM [18] and Wang & Xing [33] , respectively. The loading is indicated 
+by the letter P and the loaded area is shown by black bold arrows. 
+Flat-to-point contact topology suggests the use of flat platens, 
+applying load to the sample at diametrically opposite ends ( Fig. 3 a), and 
+recommends the thickness over diameter (t/D) ratios between 0.2 and 
+0.75 as being valid. The arch-to-arch and flat-to-flat contact topologies 
+are sharing a common angular distance 2 α , which defines the boundary 
+of the loaded area ( Fig. 3 b and c). To maintain the same angular dis -
+tance, the loading platens in arch-to-arch contact topology are manu -
+factured to provide a curve contact where the radius is 1.5 times bigger 
+than the radius of the disc, and loading ends of the disc in flat-to-flat 
+contact topology are cut to a depth where 2 α is achieved. The area 
+subject to loading in the arch-to-arch contact topology is noted to be 
+comparatively greater than that of the flat-to-flat contact topology as it 
+is applied over a curved surface. 
+2.3.2. Numerical model 
+Following the same procedure mentioned in the previous section, 
+three models are generated in Abaqus/Explicit. CPE3 elements were 
+used to create the mesh sample and COH2D4 elements are inserted to 
+simulate crack initiation and propagation. The sphere meshes in the first 
+two models, which reproduced the flat-to-point and arch-to-arch contact 
+topologies, are 74 mm in diameter following the dimension used in the 
+experiments [29] . Therefore, the radius of the curved platen in the arch- 
+to-arch model is 55.5 mm. In the flat-to-flat model, the 74 mm sphere is 
+cut to a width of 12.8 mm at the top and the bottom with a depth of 72.9 
+mm. All three meshes followed the t/D ratio of 0.5 utilized in the ex -
+periments to minimize the divergence between models. Two loading 
+platens in each model are set to be discrete rigid, without any defor -
+mation during the loading process. The bottom platen is fully con -
+strained, and a negative displacement is assigned to the top platen to 
+mimic the compression load. 
+The material parameters assigned to the meshes are identical to the 
+ones shown in Table 2 , which are based on the Springwell sandstone 
+tested in the experiments [29] . 
+Table 1 
+Material parameters of quartz sand particles.  
+Solid Elements   
+Density ρ ( kg / m
+3
+) 2500 
+Young ’ s modulus E ( GPa ) 63 
+Poisson ’ s ratio ϑ 0.22 
+Cohesive interface elements (CIEs)   
+Normal stiffness k
+n
+( N / mm
+2
+) 63,000 
+First shear stiffness k
+s
+( N / mm
+2
+) 31,500 
+Second shear stiffness k
+t
+( N / mm
+2
+) 31,500 
+Tensile strength N
+max
+( MPa ) 25 
+First shear strength S
+max
+( MPa ) 12 
+Second shear strength T
+max
+( MPa ) 12 
+Mode I fracture energy G
+n
+( N / mm ) 0.1 
+Mode II fracture energy G
+s
+( N / mm ) 0.2 
+Mode III fracture energy G
+t
+( N / mm ) 0.2 
+Semi-empirical criterion exponent η 2 
+Contact law   
+Friction coefficient μ 0.5  
+Fig. 3. Contact topologies ( a ) Flat-to-point, ( b ) Arch-to-arch and ( c ) Flat-to-flat.  
+Table 2 
+Material parameters of Springwell Sandstone.  
+Solid Elements   
+Density ρ ( kg / m
+3
+) 2226 
+Young ’ s modulus E ( GPa ) 7.527 
+Poisson ’ s ratio ϑ 0.261 
+Cohesive interface elements (CIEs)   
+Normal stiffness k
+n
+( N / mm
+2
+) 10,000 
+First shear stiffness k
+s
+( N / mm
+2
+) 5000 
+Second shear stiffness k
+t
+( N / mm
+2
+) 5000 
+Tensile strength N
+max
+( MPa ) 3.725 
+First shear strength S
+max
+( MPa ) 16 
+Second shear strength T
+max
+( MPa ) 16 
+Mode I fracture energy G
+n
+( N / mm ) 0.1 
+Mode II fracture energy G
+s
+( N / mm ) 0.2 
+Mode III fracture energy G
+t
+( N / mm ) 0.2 
+Semi-empirical criterion exponent η 2 
+Contact law   
+Friction coefficient μ 0.5  
+B. Zhang et al.                                                                                                                                                                                                                                   
+
+
+===== PAGE 5/11 =====
+Construction and Building Materials 365 (2023) 130132
+5
+3. Results and discussion 
+In this section, we focus on statistical analysis and result discussion 
+correlating fracture behaviour in the crack extension test and the Bra -
+zilian test. 
+3.1. Mesh sensitivity study 
+One limitation of using CIEs in breakage simulation is that it only 
+allows crack initiation and propagation where CIEs exist. Thus, the 
+simulated crack path is a form of secant lines connecting element nodes 
+together, whereas the real fracture propagation trend is a smooth curve 
+line according to the experimental observation [11] . This form varies 
+due to the mesh regularity and the mesh size. It is important to minimize 
+this variation to reproduce the real fracture path. For mesh regularity, 
+default parameters from the Abaqus are used to create randomized mesh 
+assembly for the targeted shape and these parameters are utilized for all 
+cases to avoid the difference in mesh regularity. Additionally, by 
+decreasing the mesh size, the effect of mesh regularity becomes negli -
+gible. As a result, the form of the secant line is able to turn into a smooth 
+shape. While the application of a very fine mesh yields more accurate 
+results, it increases computational time [24] . It is necessary to optimise 
+and find a balance between the accuracy of results and simulation time. 
+A mesh size sensitivity study is performed to ensure the accurate rep -
+resentation of fracture behaviour, with acceptable computation costs. To 
+investigate the effect of mesh size and find the optimal mesh size value, 
+three different mesh sizes are examined from coarse to fine ( Fig. 4 ). All 
+other environment setups are kept the same during the simulations. 
+The trends of crack propagation in Fig. 4 are similar for each 
+different mesh tested, while the fracture angles are decreasing from 70
+◦
+to 60
+◦
+and then to 58
+◦
+. Based on the theoretical values from Erdogan and 
+Sih [11] , the fracture angle is around 57
+◦
+when the crack angle is 40
+◦
+. It 
+is noteworthy that the fracture angle difference is significant when the 
+mesh size is changing from 4 mm to 2 mm, and then becomes trivial 
+when the mesh size is changing from 2 mm to 1 mm. Thus, the fracture 
+behaviour of the mesh with an element size of 1 mm was selected. 
+The mesh size of 1 mm corresponds to 213,164 CPE3 elements and 
+319,007 COH2D4 elements, considering the balance of computational 
+efficiency and accuracy, is chosen for simulations of the crack extension 
+test. According to the literature review, the 1 mm mesh size is also 
+preferred in many other studies [34,30,14,36] . 
+3.2. Fracture angle-crack angle analysis 
+Models with eight different representative crack angles, from 10
+◦
+to 
+80
+◦
+, are generated to verify the fracture angle against theoretical values 
+and experimental results: a good agreement is shown in Fig. 5 . The 
+fracture angle is measured from the existing crack to a straight line 
+which is balancing the dynamic crack propagating direction caused by 
+multiple secant lines, at 4, 6, 8 and 10 nodes away from the crack tip. 
+This straight line behaves as a potential direction where a crack prop -
+agates through the elements. The numerical predictions in Fig. 5 indi -
+cate the average value of every-four fracture angle measurements and 
+the flat-end bar indicates the standard deviation. 
+3.3. Cohesive zone analysis 
+According to the linear softening laws, cracks can only propagate 
+where CIEs exist. Given this, it is important to establish a rational 
+cohesive zone that enables simulation to reproduce crack distribution 
+and propagation observed experimentally. Models using flat-to-point 
+contact topology with three different cohesive zones are investigated, 
+ranging from no cohesive zone to a cohesive zone width that equals to 
+the sample width (full cohesive zone). Material parameters of Springwell 
+Sandstone are assigned to the models. The mesh information of each 
+model is listed in Table 3 . 
+When no cohesive zone exists, the mesh behaved like a deformable 
+body without any cracks during the simulation ( Fig. 6 a and d). A partial 
+cohesive zone resulted in fewer CIEs along which cracks can propagate 
+and thus simulated fracture patterns in a confined and restricted zone 
+( Fig. 6 b and e). Such simulations produced crack paths that are 
+controlled by the cohesive zone width and are distinct from what was 
+observed during experiments. A wider cohesive zone could reduce this 
+issue and allow the linear softening laws to be applied over a wider area 
+Fig. 4. The fracture angles for test samples discretised with different mesh sizes.  
+B. Zhang et al.                                                                                                                                                                                                                                   
+
+
+===== PAGE 6/11 =====
+Construction and Building Materials 365 (2023) 130132
+6
+and develop a crack where traction is greatest. Thus, the full cohesive 
+zone allowed randomized crack initiation and propagation within the 
+mesh ( Fig. 6 c and f). 
+Since different fracture behaviours caused by sample-apparatus ge -
+ometries of the Brazilian test lead to distinct load – strain curves from test 
+to test, the full cohesive zone is selected for simulations in the next 
+section. 
+3.4. Parametric study 
+One major challenge of using CIEs to simulate fracture behaviour is 
+parameter calibration. Due to limited experimental information for the 
+targeted materials, a parametric study using flat-to-flat contact topology 
+is performed to have an enhanced understanding of the parameters of 
+CIEs and how they affect the failure load and strain. Except for the semi- 
+empirical criterion exponent η which is only affecting the post-fracture 
+behaviour [37] , key parameters including stiffness k
+n
+, k
+s
+, k
+t
+, tensile 
+strength N
+max
+, shear strength S
+max
+, T
+max 
+and fracture energy G
+n
+, G
+s
+, G
+t 
+are investigated by varying the target parameter and leaving the rest 
+constant. 
+Fig. 7 a shows that increasing stiffness leads to a steeper stress – strain 
+curve that the sample fails at lower strain with lower load. Since the 
+stiffness remains constant for Fig. 7 b, 7c and 7d, the slopes of load – strain 
+curves are the same before failure. By increasing the tensile strength and 
+shear strength simultaneously, the fracture occurs at higher strain with 
+higher load ( Fig. 7 b). While the increment of shear strength itself leads 
+to a raise of failure load first but finishes with zero effect soon after 
+( Fig. 7 c) and a similar trend happens to the fracture energy. The failure 
+load continues to increase till G
+s
+= G
+t
+= 8 G
+n
+. 
+3.5. Sample-apparatus geometry effects 
+Samples of the Brazilian test can be considered homogeneous, 
+isotropic and linearly elastic before crack initiation [22] . For compari -
+son, the same displacement is applied in Abaqus/Explicit to obtain the 
+load – strain curves, strain distribution, crack initiation & propagation 
+and tensile strength of the models using different contact topologies. The 
+mesh information of each model is listed in Table 4 . 
+3.5.1. Load-strain relationships 
+The load – strain curves of the Brazilian test simulations using 
+different contact topologies just before breakage are shown in Fig. 8 . For 
+arch-to-arch and flat-to-flat contact topologies, the simulated failure 
+loads and strains are comparable to the experimental results. However, 
+the breakage in the model using flat-to-point contact topology occurred 
+at a higher strain with a lower failure load compared to the experiment. 
+Overall, the model simulations, which agree well with those measured 
+by digital image correlation (DIC) [29] , illustrate that the failure load is 
+increasing when sample-apparatus geometry changes from flat-to-point 
+contact topology to arch-to-arch contact topology and then to flat-to-flat 
+contact topology. It should be noted that there is a slight difference with 
+the external experimental measurement reported in Fig. 8 , in which 
+arch-to-arch contact shows softer behaviour. This can be attributed to 
+the imperfect contact between the sample and the curved loading 
+platens. This will be explained in Section 3.5.2 using strain distribution 
+contours. Simulation representing the model with flat-to-flat contact 
+Fig. 5. Validated fracture angle-crack angle plot.  
+Table 3 
+Mesh information of models using different cohesive zones.  
+‘ Mesh size (mm) CPE3 element COH2D4 element 
+No cohesive zone 1 9,000 0 
+Partial cohesive zone 1 8,832 4,372 
+Full cohesive zone 1 9,000 13,384  
+B. Zhang et al.                                                                                                                                                                                                                                   
+
+
+===== PAGE 7/11 =====
+Construction and Building Materials 365 (2023) 130132
+7
+topology shows the stiffest response to loading, failing at higher loads 
+while experiencing less vertical strain than the other two contact 
+topologies. 
+3.5.2. Strain distribution analysis 
+Since strain concentration induces crack initiation, the horizontal 
+and vertical strain distribution of models using different contact topol -
+ogies were generated in Abaqus/Explicit. Contour plots represent the 
+(a)
+ (b) (c)
+(d) (e) (f)
+Fig. 6. Fracture behaviours of different cohesive zones ( a ) no cohesive zone, ( b ) partial cohesive zone, ( c ) full cohesive zone, ( d ) no cohesive zone mesh under 
+uniaxial compression, ( e ) partial cohesive zone mesh under uniaxial compression and ( f ) full cohesive zone mesh under uniaxial compression. 
+= 7.5, = 3.75, = 3.75
+= 15, = 7.5, = 7.5
+= 22.5, = 11.25, = 11.25
+= 30, = 15, = 15
+= 37.5, = 18.75, = 18.75
+= 3.725, = 8, = 8
+= 5, = 10, = 10
+= 6, = 12, = 12
+= 7, = 14, = 14
+= 8, = 16, = 16
+= 3.725, = 8, = 8
+= 3.725, = 12, = 12
+= 3.725, = 16, = 16
+= 3.725, = 20, = 20
+= 3.725, = 24, = 24
+= 0.1, = 0.2, = 0.2
+= 0.1, = 0.4, = 0.4
+= 0.1, = 0.6, = 0.6
+= 0.1, = 0.8, = 0.
+= 0.1, = 1, = 1
+Fig. 7. Load-strain curves affected by different CIEs parameters ( a ) stiffness ( GPa ) , ( b ) tensile strength ( MPa ) , ( c ) shear strength ( MPa ) and ( d ) frac -
+ture energy.. ( N / mm )
+B. Zhang et al.                                                                                                                                                                                                                                   
+
+
+===== PAGE 8/11 =====
+Construction and Building Materials 365 (2023) 130132
+8
+captured state immediately prior to failure are shown in Fig. 9 . The dark 
+red area indicates the strain concentration due to tension and the dark 
+blue area indicates the strain concentration due to compression. 
+For the model using flat-to-point contact topology, Fig. 9 a highlights 
+the two areas of dominant horizontal extension located at the top and 
+bottom of the sample. The greatest vertical compressive strain occurs at 
+the loading ends and can be clearly seen in Fig. 9 d. Therefore, the 
+highest horizontal strain and biggest vertical strain are sharing the same 
+Table 4 
+Mesh information of models using different contact topologies.  
+Test Mesh size (mm) CPE3 element COH2D4 element 
+Flat-to-point 1 9,000 13,384 
+Arch-to-arch 1 9,000 13,384 
+Flat-to-flat 1 8,853 13,164  
+Fig. 8. Simulated load – strain curves of different sample-apparatus geometries.  
+Fig. 9. Simulated strain distributions of different contact topologies ( a ) ( d ) flat-to-point contact topology, ( b ) ( e ) arch-to-arch contact topology and ( c )( f ) flat-to-flat 
+contact topology. 
+B. Zhang et al.                                                                                                                                                                                                                                   
+
+
+===== PAGE 9/11 =====
+Construction and Building Materials 365 (2023) 130132
+9
+region. This supports the observation of crushing occurring at the 
+loading ends during the experiment [29] . 
+For the model using arch-to-arch contact topology, the strain con -
+centration in both horizontal ( Fig. 9 b) and vertical ( Fig. 9 e) plots are 
+similar to the ones using flat-to-point contact topology. Additionally, the 
+higher horizontal strains due to extension are well spread along the 
+vertical axis ( Fig. 9 b). It is noteworthy that the DIC results from the 
+experiment indicated that the strain distribution is not perfectly, dia -
+metrically opposed within the disc [29] . This eccentric behaviour has 
+also been reported by several authors [16,33,31,19] and is due to the 
+imperfect contact between the sample and curved loading platens. The 
+eccentric strain distribution is not observed in the contour plots. Thus, 
+this experimental defect has been addressed by numerical simulation. 
+For the model using flat-to-flat contact topology, compared to the 
+first two contact topologies, the strain is distributed broadly along the 
+vertical axis in both horizontal ( Fig. 9 c) and vertical ( Fig. 9 f) plots, 
+without any strain concentration at the loading ends. This reveals the 
+reason why the crack initiated at the centre of the disc and propagated to 
+the loading ends [29] . Such behaviour represents the greatest compli -
+ance with the idealized theoretical failure criteria. 
+3.5.3. Crack initiation and propagation study 
+Since the tensile strength is estimated according to the assumptions 
+that failure occurs at the point of maximum tensile stress (i.e. at the disc 
+centre) and that the radial compressive stress has no influence on failure 
+[12] , the study of crack initiation and propagation is necessary for the 
+purpose of validating a Brazilian test. Post-fracture behaviours of 
+different contact topologies have been captured photographically in 
+Abaqus/Explicit ( Fig. 10 ). 
+For flat-to-point contact topology, the crack occurs at one loading 
+end caused by the greatest compressive strain and propagates to the 
+other loading end ( Fig. 10 a). For arch-to-arch contact topology, the 
+crack also starts from the disc top and grows towards the bottom due to 
+the strain concentration at the loading ends ( Fig. 10 b). Notably, since 
+the higher strains are well distributed along the diameter, there are some 
+secondary cracks at the disc centre. For flat-to-flat contact topology, the 
+strain is distributed broadly across the diameter and the strain concen -
+tration is negligible owing to the flattened disc geometry. The crack 
+begins from the disc centre and propagates to the loading ends. This 
+fracture behaviour is identical to the assumptions used for tensile 
+strength estimation. 
+3.5.4. Tensile strength comparison 
+According to the guidance of flat-to-point and arch-to-arch contact 
+topologies, the tensile strengths of the discs were calculated based on Eq. 
+(10) , which assumes the materials maintain linear elasticity until failure 
+and the maximum tensile stresses are induced normally to the loaded 
+diameter. The tensile strength of the disc using flat-to-flat contact to -
+pology was calculated using Eq. (11) , which introduces a coefficient k 
+that is related to the angular distance 2 α . When 2 α = 20
+◦
+, as it was 
+applied in the flattened Brazilian disc within this paper, k = 0 . 9644 
+[31] . 
+σ
+t
+=
+2 P
+π Dt
+(10)  
+σ
+t
+= k ×
+2 P
+π Dt
+(11) 
+Tensile strengths calculated by Stirling et al. [29] using experimental 
+results were used and averaged in Table 5 , to compare with tensile 
+strengths calculated from the simulations. 
+In Table 5 , the observed failure loads and calculated tensile strengths 
+from both experimental results and numerical simulations are compa -
+rable. Notably, the failure load and tensile strength from experimental 
+results using arch-to-arch contact topology are slightly less than those 
+using flat-to-point contact topology, whereas the failure load and tensile 
+Fig. 10. Crack initiation and propagation ( a ) flat-to-point contact topology, ( b ) arch-to-arch contact topology and ( c ) flat-to-flat contact topology.  
+B. Zhang et al.                                                                                                                                                                                                                                   
+
+
+===== PAGE 10/11 =====
+Construction and Building Materials 365 (2023) 130132
+10
+strength from simulation results are increasing gradually when switch -
+ing from flat-to-point to arch-to-arch and then to flat-to-flat contact to -
+pology. One possible reason is the eccentric loading behaviour of arch- 
+to-arch contact topology during the experiment. 
+4. Conclusion 
+In this study, a computational modelling method has been developed 
+to simulate crack initiation and propagation in brittle material with 
+homogeneous, isotropic and linear elastic properties. The highlight of 
+this method is the application of CIEs which enable using FEM to 
+simulate fracturing behaviour. The feasibility of this method has been 
+verified theoretically using the crack extension test and validated 
+experimentally using the Brazilian test with different contact topologies. 
+The main conclusions are as follows:  
+(1). The fracture angles measured from the simulations provide a 
+good agreement with the theoretical values and experimental 
+results of the crack extension test.  
+(2). The load – strain curves, strain distribution, crack initiation & 
+propagation and tensile strength observed from the simulations 
+using different contact topologies are similar to the ones of the 
+Brazilian test with the same contact topology in the experiment 
+setup.  
+(3). The flat-to-flat contact topology is preferred for the Brazilian test 
+due to its fracture behaviour that crack initiates at the centre of 
+the disc and propagates towards the loading ends. This fracture 
+behaviour is identical to the assumptions used for tensile strength 
+estimation. 
+The results and findings in this study provide a conceptual numerical 
+framework for fracture simulation and a promising way to unravel the 
+preferred contact topology for the Brazilian test. It also paves the way for 
+future investigations into the behaviour of brittle granular media, as 
+well as a novel approach to interpreting the existing experimental data 
+on specimen breakage. Further research will investigate the fracture 
+behaviour in micro-scale with different loading orientations. 
+CRediT authorship contribution statement 
+Bin Zhang: Conceptualization, Methodology, Software, Visualiza -
+tion, Writing – original draft, Writing – review & editing. Sadegh 
+Nadimi: Conceptualization, Methodology, Funding acquisition, Formal 
+analysis, Supervision, Writing – review & editing. Ali Eissa: Conceptu -
+alization, Investigation, Software. Mohamed Rouainia: Resources, 
+Investigation, Supervision, Writing – review & editing. 
+Declaration of Competing Interest 
+The authors declare that they have no known competing financial 
+interests or personal relationships that could have appeared to influence 
+the work reported in this paper. 
+Data availability 
+Data will be made available on request. 
+Acknowledgment 
+The first author is funded by China Scholarship Council – Newcastle 
+University Scholarships (CSC-NU). 
+References 
+[1] Z. Aboura, Etude du processus de d ´elaminage mode I, mode II et mode mixte (I + II) 
+de mat ´eriaux composites `a renforts tiss ´es `a diff ´erentes vitesses de sollicitation, 
+Compi `egne, 1993. Doctoral dissertation . 
+[2] T. Akazawa, New test method for evaluating internal stress due to compression of 
+concrete (the splitting tension test) (part 1), J Jpn Soc Civ Eng 29 (1943) 777 – 787 . 
+[3] G.E. Andreev, A review of the Brazilian test for rock tensile strength determination. 
+Part I: calculation formula, Min. Sci. Technol. 13 (3) (1991) 445 – 456 . 
+[4] ASTM, 1988. Standard test method for splitting tensile strength of intact rock core 
+specimens. 04.08:471-475. 
+[5] G.I. Barenblatt, The formation of equilibrium cracks during brittle fracture. General 
+ideas and hypotheses. Axially-symmetric cracks, J. Appl. Math. Mech. 23 (3) 
+(1959) 622 – 636 . 
+[6] M.L. Benzeggagh, M.J.C.S. Kenane, Measurement of mixed-mode delamination 
+fracture toughness of unidirectional glass/epoxy composites with mixed-mode 
+bending apparatus, Compos. Sci. Technol. 56 (4) (1996) 439 – 449 . 
+[7] Carneiro, F.L.L.B., 1943, September. A new method to determine the tensile 
+strength of concrete. In Proceedings of the 5th meeting of the Brazilian Association for 
+Technical Rules (Vol. 3, No. 16, pp. 126-129). 
+[8] X. Chen, J. Yuan, Q. Dong, X. Zhao, Meso-scale cracking behavior of Cement 
+Treated Base material, Constr. Build. Mater. 239 (2020), 117823 . 
+[9] A. Chen, G.D. Airey, N. Thom, Y. Li, L. Wan, Simulation of micro-crack initiation 
+and propagation under repeated load in asphalt concrete using zero-thickness 
+cohesive elements, Constr. Build. Mater. 342 (2022), 127934 . 
+[10] D.S. Dugdale, Yielding of steel sheets containing slits, J. Mech. Phys. Solids 8 (2) 
+(1960) 100 – 104 . 
+[11] F. Erdogan, G.C. Sih, On the crack extension in plates under plane loading and 
+transverse shear, J. Basic Eng. 85 (4) (1963) 519 – 525 . 
+[12] Fairhurst, C., 1964, October. On the validity of the ‘Brazilian ’ test for brittle 
+materials. In International Journal of Rock Mechanics and Mining Sciences & 
+Geomechanics Abstracts (Vol. 1, No. 4, pp. 535-546). Pergamon. 
+[13] H. Haeri, V. Sarfarazi, P. Ebneabbasi, A. Shahbazian, M.F. Marji, A.R. Mohamadi, 
+XFEM and experimental simulation of failure mechanism of non-persistent joints in 
+mortar under compression, Constr. Build. Mater. 236 (2020), 117500 . 
+[14] Y. Hao, H. Hao, Finite element modelling of mesoscale concrete material in 
+dynamic splitting test, Adv. Struct. Eng. 19 (6) (2016) 1027 – 1039 . 
+[15] A. Hillerborg, M. Mod ´eer, P.E. Petersson, Analysis of crack formation and crack 
+growth in concrete by means of fracture mechanics and finite elements, Cem. 
+Concr. Res. 6 (6) (1976) 773 – 781 . 
+[16] G. Hondros, The evaluation of Poisson ’ s ratio and the modulus of materials of low 
+tensile resistance by the Brazilian (indirect tensile) test with particular reference to 
+concrete, Australian J. Appl. Sci. 10 (3) (1959) 243 – 268 . 
+[17] Y.G. Huang, L.G. Wang, Y.L. Lu, J.R. Chen, J.H. Zhang, Semi-analytical and 
+numerical studies on the flattened Brazilian splitting test used for measuring the 
+indirect tensile strength of rocks, Rock Mech. Rock Eng. 48 (5) (2015) 1849 – 1866 . 
+[18] Isrm, Suggested methods for determining tensile strength of rock materials, Int J 
+Rock Mech Min Sci Geomech Abstr. 15 (1978) 99 – 103 . 
+[19] Y. Jianhong, F.Q. Wu, J.Z. Sun, Estimation of the tensile elastic modulus using 
+Brazilian disc by applying diametrically opposed concentrated loads, Int. J. Rock 
+Mech. Min. Sci. 46 (3) (2009) 568 – 576 . 
+[20] Y.I. Liu, F. Dai, N. Xu, T. Zhao, P. Feng, Experimental and numerical investigation 
+on the tensile fatigue properties of rocks using the cyclic flattened Brazilian disc 
+method, Soil Dyn. Earthq. Eng. 105 (2018) 68 – 82 . 
+[21] G. Ma, W. Zhou, R.A. Regueiro, Q. Wang, X. Chang, Modeling the fragmentation of 
+rock grains using computed tomography and combined FDEM, Powder Technol. 
+308 (2017) 388 – 397 . 
+[22] M. Mellor, I. Hawkes, Measurement of tensile strength by diametral compression of 
+discs and annuli, Eng. Geol. 5 (3) (1971) 173 – 225 . 
+[23] J.J. Meng, P. Cao, K. Zhang, P. Tan, Brazil split test of flattened disk and rock 
+tensile strength using particle flow code, Journal of Central South University 
+(Science and Technology) 44 (6) (2013) 2449 – 2454 . 
+[24] S. Nadimi, J. Fonseca, A micro finite-element model for soil behaviour: numerical 
+validation, G ´eotechnique 68 (4) (2018) 364 – 369 . 
+[25] S. Nadimi, J. Fonseca, Single-grain virtualization for contact behavior analysis on 
+sand, Journal of Geotechnical and Geoenvironmental Engineering 143 (9) (2017) 
+06017010 . 
+Table 5 
+Tensile strengths calculated for experiments (average) and simulations.  
+Test Experimental results [29] Simulation results 
+Failure load P ( kN ) Tensile strength σ
+t
+( MPa ) Failure load P ( kN ) Error Tensile strength σ
+t
+( MPa ) Error 
+Flat-to-point  14.35  3.34  12.24  14.7 %  2.85  14.7 % 
+Arch-to-arch  14.32  3.33  16.14  12.7 %  3.75  12.7 % 
+Flat-to-flat  17.53  3.93  19.46  11.0 %  4.37  11.2 %  
+B. Zhang et al.                                                                                                                                                                                                                                   
+
+
+===== PAGE 11/11 =====
+Construction and Building Materials 365 (2023) 130132
+11
+[26] S. Nadimi, A. Ghanbarzadeh, A. Neville, M. Ghadiri, Effect of particle roughness on 
+the bulk deformation using coupled boundary element and discrete element 
+methods, Computational Particle Mechanics 7 (3) (2020) 603 – 613 . 
+[27] Rocha, R.J.B.D., 2016. Evaluation of different damage initiation and growth criteria in 
+the cohesive zone modelling analysis of single-lap bonded joints (Doctoral dissertation). 
+[28] V. Sarfarazi, H. Haeri, M.F. Marji, Z. Zhu, Fracture mechanism of Brazilian discs 
+with multiple parallel notches using PFC2D, Periodica Polytechnica Civil 
+Engineering 61 (4) (2017) 653 – 663 . 
+[29] R.A. Stirling, D.J. Simpson, C.T. Davie, The application of digital image correlation 
+to Brazilian testing of sandstone, Int J Rock Mech Min Sci 60 (6) (2013) 1 – 11 . 
+[30] W. Trawi ´nski, J. Bobi ´nski, J. Tejchman, Two-dimensional simulations of concrete 
+fracture at aggregate level with cohesive elements based on X-ray μ CT images, Eng. 
+Fract. Mech. 168 (2016) 204 – 226 . 
+[31] Q.Z. Wang, X.M. Jia, S.Q. Kou, Z.X. Zhang, P.A. Lindqvist, The flattened Brazilian 
+disc specimen used for testing elastic modulus, tensile strength and fracture 
+toughness of brittle rocks: analytical and numerical results, Int. J. Rock Mech. Min. 
+Sci. 41 (2) (2004) 245 – 253 . 
+[32] Q.Z. Wang, L.Z. Wu, Determination of elastic modulus tensile strength and fracture 
+toughness of brittle rocks by using flattened Brazilian disk specimen — part II: 
+analytical and numerical results, Chin J Rock Mech Eng 23 (2) (2004) 199 – 204 . 
+[33] Q.Z. Wang, L. Xing, Determination of fracture toughness KIC by using the flattened 
+Brazilian disk specimen for rocks, Eng. Fract. Mech. 64 (2) (1999) 193 – 201 . 
+[34] X.F. Wang, Z.J. Yang, J.R. Yates, A.P. Jivkov, C. Zhang, Monte Carlo simulations of 
+mesoscale fracture modelling of concrete with random aggregates and pores, 
+Constr. Build. Mater. 75 (2015) 35 – 45 . 
+[35] D. Wei, B. Zhao, D. Dias-da-Costa, Y. Gan, An FDEM study of particle breakage 
+under rotational point loading, Eng. Fract. Mech. 212 (2019) 221 – 237 . 
+[36] Z. Wu, W. Cui, L. Fan, Q. Liu, Mesomechanism of the dynamic tensile fracture and 
+fragmentation behaviour of concrete with heterogeneous mesostructure, Constr. 
+Build. Mater. 217 (2019) 573 – 591 . 
+[37] X. Xiong, Q. Xiao, Meso-scale simulation of concrete based on fracture and 
+interaction behavior, Appl. Sci. 9 (15) (2019) 2986 . 
+[38] S.Q. Yang, P.F. Yin, Y.H. Huang, Experiment and discrete element modelling on 
+strength, deformation and failure behaviour of shale under Brazilian compression, 
+Rock Mech. Rock Eng. 52 (11) (2019) 4339 – 4359 . 
+[39] Y. Yu, J. Zhang, J. Zhang, A modified Brazilian disk tension test, Int. J. Rock Mech. 
+Min. Sci. 2 (46) (2009) 421 – 425 . 
+[40] K. Zare-Rami, Y.R. Kim, MIDAS-VT-Pre: Software to generate 2D finite element 
+model of particle/fiber embedded composites with cohesive zones, SoftwareX 10 
+(2019), 100292 . 
+B. Zhang et al.                                                                                                                                                                                                                                   

@@ -1,0 +1,69 @@
+sig_t scan preflight final — 2026-10-28
+========================================
+
+## Check 2: run-directory inp audit — PASS
+
+All five production inps under scans/sigt_scan_from12/sigt_*MPa/:
+
+| case | file | step | vy | dt has 1.20e-08 | sig_t | tau_s |
+|------|------|------|----|-----------------|-------|-------|
+| 05 | ..._sigt_05MPa.inp | *step 12000000 | 2,-0.05,... | yes | 5e6 | 5e6 |
+| 10 | ..._sigt_10MPa.inp | *step 12000000 | 2,-0.05,... | yes | 1e7 | 5e6 |
+| 15 | ..._sigt_15MPa.inp | *step 12000000 | 2,-0.05,... | yes | 1.5e7 | 5e6 |
+| 20 | ..._sigt_20MPa.inp | *step 12000000 | 2,-0.05,... | yes | 2e7 | 5e6 |
+| 25 | ..._sigt_25MPa.inp | *step 12000000 | 2,-0.05,... | yes | 2.5e7 | 5e6 |
+
+Particle x,y,z,r,matid SHA256 prefix identical for all five:
+  26746:c227c64f250a4040bec99409
+
+No foreign "10M" / wrong-directory inps used.
+
+## Check 1: DEM bond topology after init — LIMITED (ID hash NOT obtained)
+
+Static:
+- inp contains no explicit bond table; bonds are created at DEM initialization
+  from particle positions / contact detection.
+- sig_t is bond strength only; it is not an input to neighbor search / bond
+  formation (FemDem_关键词输入格式.md §2.1).
+- All five cases share byte-identical ParticleElement geometry lists (hash above).
+- Therefore init neighbor sets are expected identical; this is an argument from
+  solver design + identical geometry, NOT an ID-level empirical proof.
+
+Empirical 1-step attempt on this PC:
+- Created temporary CalulationType=1 / *step 1 smoke copies (production inps untouched).
+- Ran FemDem.exe from 2026-10-02-FemDem-三维FEM-DEM for all five smokes.
+- Result: no stdout/stderr content, no out-* folders, no dem-bonds VTK.
+  Exit codes abnormal (e.g. 318767152 / 3489660927). Bond count / pair-ID hash
+  could NOT be extracted.
+- Hardware: no nvidia-smi GPU; D:\w-brazil (V100) path absent on this machine.
+
+Conclusion for Check 1:
+- PASS (static geometry identity) with EXPLICIT LIMITATION: cannot prove
+  bond-endpoint particle-ID lists are identical without a successful 1-step
+  init dump on a working solver host (preferably same type 11 binary as production).
+
+## Batch start decision — STOPPED on this machine
+
+Per review rule: do not start batch if topology cannot be proven / environment
+cannot run the intended GPU jobs.
+
+Actions NOT taken:
+- Did not launch the five 12e6-step production runs locally.
+- Did not alter production scan inps.
+
+Required to proceed:
+1) Copy scans/sigt_scan_from12/sigt_*MPa/*.inp to the V100 run tree
+   (e.g. D:\w-brazil\团队版-2026-10-13 or 10-22).
+2) On V100, run 1-step (or step 1) type 11 for two extremes (05 & 25) and hash
+   dem-bonds VTK / console 粘结 count; confirm identical.
+3) Then start five production jobs with:
+   - common compare checkpoint: step 12e6
+   - post-peak soft stop (proposed): after Fy peak, if |Fy| < 0.25*|Fy_peak|
+     sustained AND Uy past peak; else continue beyond 12e6 and mark INCOMPLETE
+     until soft criterion met (do not compare final broken% across incomplete).
+4) Post-process: Fy_peak, Uy_peak, nominal sigma_t=2P/(pi D t),
+   load ratio at common Uy, zone broken stats (refined zones), crack path,
+   residual Fy; KE/IE if available.
+
+Production inps remain at:
+  D:\WK\毕业\Algorithm\20221021 团队版\scans\sigt_scan_from12\

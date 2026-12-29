@@ -1,0 +1,120 @@
+Numerical modelling of the contact condition of a Brazilian disk test and its
+The stress distribution and failure process in the Brazilian test disk are numerically studied using the
+disk and jaws with two types of contact conditions are compared, and the position of failure initiation is
+determined based on the generalised Gri ﬃ th criteria. Moreover, the whole process of the Brazilian test is
+modelled for disks with various material properties under two contact conditions and the modelled Brazilian
+tensile strengths of the disks are obtained. Numerical simulations show that the distribution of stress
+compressive strength to tensile strength are the main factors that in ﬂuence the distribution of stresses in the
+vicinity of the contact, thereby a ﬀecting the failure initiation and tensile strength, especially under no-cushion
+between the disk and jaws, and cracks initiating from the vicinity of the contact can be avoided for almost all of
+results and the real tensile strength. An improved Brazilian test method considering two contact conditions of
+conducting the tests, the Brazilian disk testing method has been widely
+used to obtain the tensile strength of rock and rock-like material. The
+Brazilian disk test was proposed independently by Carneiro and
+Akazawo in 1943. 1,2 Although various aspects of the Brazilian disk test
+consists of two steel loading jaws of prede ﬁned internal radius of
+biaxial stress ﬁelds failing in tension at their uniaxial tensile strength
+when one principal stress is tensile and the other ﬁnite principal stress
+the jaws and the specimen ( Fig. 2 b). In 1959, Hondros
+apparent di ﬀerence of the loading distribution. Therefore, the tensile
+whether failure will initiate in the central part of the specimen or in the
+represented the maximum contact stress. The jaws with internal
+ISRM and ASTM and widely used in Brazilian test. The contact
+conditions between the jaws and the disk were more consistent than
+12,13 provided the maximum stress in the Brazilian test and the breadth
+was presented, considering the specimen and the jaws as a system of
+16 focused on the in ﬂuence of jaw's curvature on the results of Brazilian
+to make the stress ﬁeld at the disk's centre independent of contact
+initiation around the contact vicinity. With assumption of elliptic
+tensile stresses always gives a greater or smaller overestimation of
+maximum tensile stress in the centre of disk.
+relative deformability of the jaws and disk, vary signi ﬁcantly with the
+failure in a small region, it has a tremendous e ﬀect on the whole stress
+distribution, or even the validity of the Brazilian test.
+stresses and the initiation and propagation of cracks in the Brazilian
+criteria of General Gri ﬃ th. Finally, the tensile strengths modelled by
+Fig. 1. Suggested apparatus for the execution of the Brazilian test by ISRM.
+dashed circle presents the disk specimen. The stress components are normalised by 2 P/πDst, and conventionally, the quantity of the tensile component is positive.
+the numerical Brazilian test and their validity are discussed, consider-
+and then an improved Brazilian test method that could avoid the
+invalid results of the Brazilian test is proposed.
+the research objects such as the intact disk specimens, loading jaws,
+Only the most application cases that the material of jaws is much sti ﬀer
+The geometrical and loading conditions for the numerical Brazilian
+modelling, the loading jaws have an elastic modulus Ej =210 GPa.
+The radius of jaw's curve and disk specimens, and the disk's mechanical
+cushions with 0.5 mm thickness insert between disk and jaws, however,
+The Brazilian test model is simpli ﬁed to plane stress state. The
+Coulomb criterion in compressive stress state and tensile strength
+criterion in tensile stress state. It is must be noticed that the fracture
+loading jaws have an elastic modulus Ej =210 GPa. The radius of disk
+Rs and jaw Rj are 50 mm and 75 mm, respectively. The loading
+The radial displacements of three characteristic points with
+modelling (the legend header is denoted NM) and Kourkoulis and
+Markides’ test (the legend header is denoted TK). The comparison
+displacement components on the specimen's lower half is plotted in
+2.3. Split of the Brazilian disk in numerical modelling
+Fig. 3. Meshing and loading conditions for the Brazilian test modelling.
+Fig. 4. (a) Compassion between the numerical modelling and the test of radial displacement versus the applied load; the monitored points are r=0.95Rs and θ=0°, 45° and 90°. (b) The
+polar distribution of the displacement components along a radius with r=0.95Rs for P=10 kN.
+full Brazilian test modelling (from elastic deformation, initiation of
+cracks, crack propagation, to the disk splitting) has been conducted. A
+shown in Fig. 16 . The diameters of the disk specimens and the jaw's
+Fig. 5 shows the stress-strain curve gotten from laboratory Brazilian
+test and numerical Brazilian test, along with the deformation nepho-
+deformation caused by compacting between specimens, jaws and the
+metallic platens above the upper jaw. It is also easy to see that there are
+four typical states in this numerical Brazilian test: elastic deformation
+level, crack initiation and propagation, and splitting of the disk which
+numerical test are also in good agreement with the real Brazilian tests
+Brazilian test modelling. The ﬁrst is direct contact between the disk and
+the jaws, which is denoted as NC condition, and the second is inserting
+jaws, which is denoted as the WC condition. The cushion's elastic
+Es=33 GPa, and the friction coe ﬃ cient f between specimens and jaws
+disk-specimen and jaws are same as those in Section 2 , and the same
+central area of the disks between the two contact conditions; however,
+Fig. 5. (a) The stress-strain curve in the numerical Brazilian test, where the stress is calculated by Eq. (1a) and the stain is diametrical deformation along compressive diameter d dived
+and only the middle parts of the half disks with the central angle θ
+while the distribution of the shear stress is antisymmetric. The σr
+same loading level by jaws. This result indicates that the cushions
+buﬀer the rough contact between disk and jaws. The cushioned stress
+NC condition, because of the incompatibility of deformation in jaw and
+may result in local failure prior to the occurrence of tensile cracks in
+increased contact range increases the deviation of tensile stress
+and jaws/cushions cannot cause serious disturbance at the centre of
+stress σr and the shear stress σrθ along the arc with r=Rs are plotted in
+of f, while the absolute value of σrθ show opposite trend. It is easy to
+σθ translating to shear stress σrθ. However, the in ﬂuences on stress
+inﬂuence of contact friction on the Brazilian test can be taken as a
+contact vicinity of the disk. The cushion between the jaws and disk
+jaws is constant) also substantially contributes to the variety of contact
+It is not easy to ﬁnd strictly contact end-points between two
+contact region, their maximum contact shear stress must occur at end-
+end points by the distribution of shear stress component in the cushion
+for the WC condition, see Fig. 11 b. More exactly, the end-points of
+(inﬂection points) of shear stresses ’ curve on the disk’ edge, see the
+loading level is equal to 10 kN, the contact angles 2α of disks with
+inexact determination of the tensile strength from the Brazilian tests.
+microscopic, pre-existing ﬂaws randomly distributed throughout the
+tively, and T0 is the uniaxial tensile strength (UTS) of the rock material.
+where τ and σ is the shear stress and the normal stress at the point of
+Fig. 11. The maximum shear stress components at the contact vicinity. (a) Stress components σrθ, in the NC condition, (b) Stress component σrθ on the cushion, in the WC condition.
+Fig. 12. Variations of the half contact angle α versus (a), maximum magnitude of σr at the contact vicinity (b) and σθ at the centre of the disks (c) the applied load, for the two types of
+4.3. Determination of the validity of Brazilian test results
+considered. If the initial failure position occurs in the disk's central
+area, then the Brazilian test result is valid for that disk specimen; if the
+Brazilian test result is not valid for that disk specimen.
+θ-0. Assuming that σθ-0 in every disk is equal to its tensile
+it is not su ﬃ cient to decide that the initial cracks occur on the centre
+Brazilian test would be invalid if the ratio between UCS and UTS m less
+limitation of Brazilian test would be enlarged to m < 12.6.
+distribution; the failure initiation and propagation are not modelled,
+and the Brazilian test tensile strength also was not obtained. Moreover,
+the contact angles in the tests with the WC contact condition are
+approximately 20°, which is too large to obtain the exact tensile
+4.4. Failure process of Brazilian disk and its strength
+CDEM has the function to simulate the crack initiation and
+prorogation in rock material; thus, the whole process of Brazilian test
+Brazilian tests have been modelled for the two contact conditions and a
+legends for the curves are also suitable for ﬁgure (b)) and (b) WC contact condition.
+Fig. 14 shows the process of crack initiation and propagation in

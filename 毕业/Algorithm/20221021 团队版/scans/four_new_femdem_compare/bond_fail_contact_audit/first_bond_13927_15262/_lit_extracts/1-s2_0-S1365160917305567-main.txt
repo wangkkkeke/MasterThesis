@@ -1,0 +1,846 @@
+
+
+===== PAGE 1/13 =====
+Contents lists available at ScienceDirect
+International Journal of
+Rock Mechanics and Mining Sciences
+journal homepage: www.elsevier.com/locate/ijrmms
+Three-dimensional bonded-particle discrete element modeling of
+mechanical behavior of transversely isotropic rock
+Bona Park a,b, Ki-Bok Min b,⁎
+, Nicholas Thompson c, Per Horsrud c
+a Korea Institute of Nuclear Safety, Daejeon, Republic of Korea
+b Department of Energy Resources Engineering, Seoul National University, Seoul, Republic of Korea
+c Equinor ASA, Trondheim, Norway
+ARTICLE INFO
+Keywords:
+Transversely isotropic rock
+Discrete element method
+Smooth-joint contact model
+ABSTRACT
+This paper presents the three-dimensional bonded-particle discrete element modeling of mechanical behavior of
+transversely isotropic rock as an extension to the previous work conducted in two dimensions (Park B, Min K-B.
+Bonded-particle discrete element modeling of mechanical behavior of transversely isotropic rock. Int J Rock
+Mech Min Sci 2015a;76:243 –55). Systematic veri ﬁcations of the elastic and strength anisotropy were performed
+by comparing the numerical results with the analytical solutions, which indicated that there was good agreement
+with appropriate consideration of overlapping ratio of smooth-joint contacts. Two validation cases are presented
+in this study. First, the three-dimensional bonded-particle DEM model successfully captured the monotonic and
+concave variations of elastic and strength anisotropy and Brazilian tensile strength anisotropy observed in the
+laboratory tests of Asan gneiss, Boryeong shale, and Yeoncheon schist. Improved match in Brazilian tensile
+strength was attributed to higher average coordination number in three-dimensional numerical model than that
+in two-dimensional model whereby leading to higher interlocking. The second validation case was conducted
+against CIU (isotropically consolidated undrained triaxial) and Brazilian tensile strength tests of a Tertiary shale
+from the Norwegian Continental Shelf (NCS). The three-dimensional bonded-particle DEM modeling of the
+triaxial tests with di ﬀerent initial eﬀective conﬁning pressures showed that the peak strength at failure provided
+by the numerical model reasonably simulated the strength variation as well as the various elastic moduli with
+respect to the inclination angles. Brazilian tensile strength of the numerical model was in range of the laboratory
+data. Furthermore, the numerical model produced similar post failure patterns as exhibited on the disk-shaped
+NCS shale, e.g., axial splitting and crushing failure. The results demonstrated that the three-dimensional bonded-
+particle DEM model with embedded smooth-joint contacts is a viable model for emulating the mechanical be-
+havior of transversely isotropic rock with the potential of enhanced predictive capability of anisotropic nu-
+merical model.
+1. Introduction
+Anisotropic rock presents one of the most distinct challenges of
+engineering rock mechanics. 1 Among the many forms of anisotropic
+models, a transversely isotropic (TI) model, in which one set of weak
+planes possesses full rotational elastic symmetry around one axis, is
+known to be the most relevant for many types of rocks. 1,2 Especially in
+sedimentary and metamorphic rocks that contain weak cohesive planes,
+such as bedding, foliation, or schistosity, the direction normal to the
+weak planes can be regarded as the axis of rotational symmetry, so
+transverse isotropy is pertinent to modeling these types of rocks.
+3
+Since the existence of a set of weak planes makes the mechanical
+behavior of a TI rock substantially vulnerable to the stress applied at the
+boundary, predicting the deformation and strength of anisotropic rock
+observed in situ is challenging in many geomechanics applications, e.g.,
+wellbore stability analyses in shale formation. Therefore, a thorough
+understanding of the e ﬀects of the weak cohesive planes is necessary to
+investigate the anisotropic mechanical behavior. Since previous studies
+on the mechanical behavior of anisotropic rock have focused more on
+experimental observations,
+2,4–7 there is a need for research on the nu-
+merical approach in order to be able to predict anisotropic behavior in
+large-scale engineering problems.
+The bonded-particle discrete element method (DEM) is a powerful
+approach for simulating the dynamic behavior of materials for given
+boundary conditions without the need to establish the constitutive
+law.
+8,9 The main advantage of bonded-particle DEM is its ability to take
+https://doi.org/10.1016/j.ijrmms.2018.07.018
+Received 22 May 2017; Received in revised form 9 July 2018; Accepted 31 July 2018
+⁎ Corresponding author.
+E-mail address: kbmin@snu.ac.kr (K.-B. Min).
+International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+Available online 10 August 2018
+1365-1609/ © 2018 Elsevier Ltd. All rights reserved.
+T
+
+
+===== PAGE 2/13 =====
+into account the evolving micromechanisms of progressive rock failure.
+Applications of bonded-particle DEM have been expanded into the
+modeling of large-scale, complex rock masses, in which natural frac-
+tures are taken into account using the discrete fracture network (DFN)
+model by means of the “smooth-joint contact model ” (SJM).10 Although
+the fractured rock mass behavior mostly has described the natural
+fractures that normally are separated from one another with very low
+mechanical properties, it is necessary to emulate the behavior of the
+weak cohesive planes within the intact rock, such as the bedding planes
+embedded in TI shale.
+Recent studies have shown that the two-dimensional bonded-par-
+ticle DEM model can simulate the elastic and strength behavior of TI
+rocks e ﬀectively.
+11–19 These studies have shown that the behavior of
+weak cohesive planes can be modeled by the smooth-joint contact
+model or aligned contact angles to model TI rocks. Park and Min
+15,16,19
+conducted laboratory-scale DEM modeling of TI rock with systematic
+veriﬁcation of its elastic and strength properties, including validation
+against the laboratory observations. Moreover, as an extension to large-
+scale foundation and borehole problems, the stress redistribution in the
+discontinuum DEM model resulting from the applied line load and
+borehole excavation compared well with both analytical solutions and
+the results of the continuum ﬁnite element model.
+Duan and Kwok
+13,14 proposed an inherent anisotropic model in
+which intrinsic anisotropy was imposed by replacing the parallel bonds
+that dipped within a range of angles with smooth-joint contacts, and
+they showed how the micro-parameters a ﬀected the mechanical beha-
+vior of the anisotropic model with di ﬀerent anisotropy angles. In ad-
+dition, these authors observed the development of stress-induced
+borehole breakout in an anisotropic rock formation model at the la-
+boratory-scale.18 Several recent studies have shown that two-
+Fig. 1. Transversely isotropic rock specimens with seven di ﬀerent inclination angles. Smooth-joint contacts are inserted into bonded-particle model at 9.5 mm
+intervals: (a) cylindrical specimens for compressive strength test (16,179 particles, D = 38 mm, L = 76 mm), and (b) disk-shaped specimens for Brazilian tensile
+strength test (4013 particles, D = 38 mm, thickness = 19 mm).
+Fig. 2. (a) Three-dimensional transversely isotropic model embedding a set of horizontal weak planes, which have rough surface comprised of densely overlapped
+smooth-joint contacts, (b) de ﬁnition of the area of weak plane observed from analytical model and numerical model, and (c) normal sti ﬀness (kn,sj) of elastic springs
+uniformly distributed on smooth-joint contacts connected in parallel on the overlapped cross-section.
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+121
+
+
+===== PAGE 3/13 =====
+dimensional analyses are e ﬀective for the conceptual understanding of
+the mechanical behavior of anisotropic rock.
+However, two-dimensional modeling is certainly limited in ana-
+lyzing many real-world anisotropic problems, because stress distribu-
+tions and associated failures are not necessarily captured in two di-
+mensions. One example is the borehole instability in inclined wells
+drilled in anisotropic formations, 20–22 where the stress distribution
+around a borehole depends signi ﬁcantly on the relative inclination
+angle between the borehole axis and the normal of the weak planes. In
+such cases, the stress distribution and the behavior of rock in two di-
+mensions cannot be assumed to be the same as they would be in an
+inclined well, because the weak planes are modeled only to have strikes
+that are normal to the model plane in a two-dimensional model. 23
+Another example is the blocky discrete element modeling of equivalent
+elastic moduli and Poisson's ratio for transversely isotropic rock in
+which two-dimensional representation only account for the case when
+the bedding planes are normal to the model plane which can under- or
+over-estimate the elastic properties.
+24 Therefore, three-dimensional
+modeling is required to obtain a true representation of anisotropic rock.
+There was an attempt to model a pronounced schistosity of the
+gnessic tonalite, which is the result of oriented and clustered biotite
+grains, by randomly generating oriented bandings within the isotropic
+model in three dimensions.
+25 This three-dimensional approach was
+capable of modeling schistosity of rock intrinsically and capturing the
+overall trend of strength and deformation anisotropy. The failure pat-
+terns observed in the laboratory were successfully reproduced as well.
+As for accuracy, however, the exact values of peak strength and Young's
+modulus of the numerical model varying with the banding orientations
+were not closely matched with those of rock specimen. Consequently,
+this approach needs to be improved for emulating the mechanical be-
+havior of anisotropic rock quantitatively.
+The objective of this paper is to present the three-dimensional
+bonded-particle discrete element modeling of a TI rock as an extension
+of the previous work conducted in two-dimensions.
+15 Extensive ver-
+iﬁcations regarding the elastic and strength properties of the TI model
+were conducted by comparing the results with analytical solutions. This
+study includes two validations against laboratory experiments. The ﬁrst
+validation was carried out for the elastic moduli, uniaxial compressive
+strengths and tensile strengths of three types of anisotropic rock, i.e.,
+Asan (AS) gneiss, Boryeong (BR) shale, and Yeoncheon (YC) schist
+obtained in the outcrop.
+2 The second validation was conducted for the
+triaxial compressive behavior and the tensile strength of shale retrieved
+from a Tertiary Norwegian Continental Shelf (NCS) shale.
+2. Methodology
+Three-dimensional particle ﬂow code (PFC3D), which is based on
+discrete element method numerical algorithm, was used for anisotropic
+modeling.
+26 A TI rock can be modeled by embedding a set of weak
+cohesive planes, which were reproduced by a parallel-bonded model
+incorporating a smooth-joint contact model. The key conceptual idea
+suggested in the previous work
+15 was to include the weak cohesive
+planes using a smooth-joint contact model by assigning a relatively
+larger cohesion than joints or natural fractures.
+Fig. 3. Variations of normalized elastic modulus of transversely isotropic model
+(symbol) with di ﬀerent sti ﬀness ratios ( K) are compared to those of analytical
+solution (line).
+Table 1
+Input microparameters of parallel-bonded model and smooth-joint contact model for elastic veri ﬁcation.
+Parallel-bonded model Smooth-joint contact model
+Eﬀective modulus, Epbm [GPa] 33 Normal stiﬀness, kn,sj [GPa/m] 2200 ( ﬁxed)
+Stiﬀness ratio, Kpbm (ks,pbm/kn,pbm) 0.3 Shear sti ﬀness, ks,sj [GPa/m] 440, 1100, 2200, 4400, 11,000
+Tensile strength, σt,pbm [MPa] 26 Tensile strength, σt,sj [MPa] 2000
+Cohesion, Cpbm [MPa] 40 Cohesion, Csj [MPa] 2000
+Friction angle, φ pbm,( μpbm) [°] 40° (0.839) Friction angle, φ sj,( μsj) [°] 89° (57.29)
+Fig. 4. Applied force distribution in (a)
+intact rock model packed with mono-
+sized spheres, (b) transversely isotropic
+model embedding planar and vertical
+weak planes packed with mono-sized
+spheres, and (c) transversely isotropic
+model embedding vertical weak planes
+packed with arbitrary-sized spheres.
+Black and red lines indicate compres-
+sion and tension, respectively.
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+122
+
+
+===== PAGE 4/13 =====
+The modeling of anisotropic rock involves two consecutive stages,
+i.e., (1) generation of intact rock using the parallel-bonded model and
+(2) representation of weak cohesive planes using the smooth-joint
+contact model.
+2.1. Generation of intact rock
+The three-dimensional bonded-particle DEM (or simply the bonded
+particle model (BPM)) consists of densely packed spherical particles of
+diﬀerent sizes joined at their contacts with parallel bonds. 8 All parallel
+bonds having speciﬁc microparameters, such as stiﬀ ness and strength,27
+can interact with each other in accordance with a given boundary
+condition by following an internal algorithm, i.e., Newton's second law
+of motion and a force-displacement law. During the interaction, two
+neighboring bonded particles can be detached completely when the
+applied stress on the contact exceeds either its tensile strength or its
+shear strength, which result in a bond breakage. The breakages of in-
+dividual bonds can exhibit the micro-cracking process, and, conse-
+quently, these events may coalesce into macroscopic fractures
+8,26.
+In order to represent the portion of the rock that is intact in a TI
+model, we generated a cylindrical specimen ( D = 38 mm, L = 76 mm)
+and a disk-shaped specimen ( D = 38 mm, thickness = 19 mm). The two
+specimens were comprised of 16,179 and 4013 particles, respectively,
+glued by parallel bonds. The model resolution, which is de ﬁned as the
+average number of spheres across the sample diameter, was chosen to
+be approximately 22 based on previous study.
+8
+2.2. Representation of weak cohesive planes
+The smooth-joint contact model (SJM) behaves as a smooth inter-
+face with the newly created contact bond model that has a pre-de ﬁned
+orientation and microparameters, such as normal and shear sti ﬀness,
+friction coe ﬃ cient, tensile strength, and cohesion. 10 Once the smooth
+joint is assigned in the intact rock model, the pre-existing parallel-
+bonded contacts are deleted and replaced by smooth-joint contacts.
+26
+The mechanical behavior of a TI rock can be emulated by inserting a
+set of smooth-joint contact models into the intact rock model. We at-
+tempted to model weak cohesive planes embedded the intact rock, for
+example, bedding planes in TI shale rather than real fractures em-
+bedded in fractured rock mass. 15 This study distinguishes the me-
+chanical properties of weak cohesive planes embedded in TI rock and
+those of real fractures. Thus, relatively larger cohesion and friction
+angle than joints or natural fractures were set as microparameters of the
+smooth-joint contact model so they can resist the applied force to some
+extent. The competence of the smooth-joint contact model as a form of
+weak cohesive plane was con ﬁrmed through systematic veri ﬁcation as
+shown in the following section.
+3. Veriﬁ cation of the three-dimensional bonded-particle DEM
+model for transversely isotropic rock
+As shown in Fig. 1, cylindrical and disk-shaped specimens with
+seven di ﬀerent inclined smooth joint angles, i.e., 0°, 15°, 30°, 45°, 60°,
+75°, and 90°, were generated to verify the elastic and strength behavior
+of a TI model. ‘Inclination angle ( β)’ is deﬁned as the angle between the
+Fig. 5. Variations of strength of the transversely isotropic model (symbol) with respect to (a) various friction angles of 0°, 10°, 20°, and 30° with cohesion of 10 MPa,
+and (b) various cohesions of 5, 10, 15, and 20 MPa with friction angle of 20 o are compared to those of analytical solution (line).
+Table 2
+Input microparameters of parallel-bonded model and smooth-joint contact model for transversely isotropic modeling of AS gneiss, BR shale, and YC schist.
+Microparameter AS gneiss BR shale YC schist
+Parallel-bonded model E ﬀective modulus, Epbm [GPa] 61 33 44
+Stiﬀness ratio, Kpbm (ks,pbm/kn,pbm) 0.2 0.3 1.0
+Tensile strength, σt,pbm [MPa] 57 26 33
+Cohesion, Cpbm [MPa] 70 40 37
+Friction angle, φ pbm,( μpbm) [°] 40° (0.839) 40° (0.839) 40° (0.839)
+Smooth-joint contact model Normal sti ﬀness, kn,sj [GPa/m] 7460 2200 1180
+Shear sti ﬀness, ks,sj [GPa/m] 1660 630 1180
+Tensile strength, σt,sj [MPa] 5 5 2
+Cohesion, Csj [MPa] 20 9 4
+Friction angle, φ sj,( μsj) [°] 30° (0.577) 30° (0.577) 25° (0.466)
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+123
+
+
+===== PAGE 5/13 =====
+loading axis and the normal of the weak planes. These anisotropic
+models can behave as an equivalent anisotropic continuum that is
+composed of an intact rock with a set of weak planes at the mean
+vertical spacing ( δ) of 9.5 mm.
+3.1. Veri ﬁcation of elastic anisotropy
+The equivalent continuum model has the advantage of being able to
+explicitly model a TI rock as a form of an equivalent anisotropic con-
+tinuum by using relatively simple analytical and numerical models. 28
+By using the fourth-order elastic compliance tensor transformation in a
+TI model, the analytical solution of the elastic modulus with an in-
+clination angle of β (E
+β) can be calculated as shown in Eq. (1)1:
+⎜ ⎟=+ ⎛
+⎝ ⋅ + ⋅
+⎞
+⎠
+EE β β
+kδ
+β
+kδ
+11 cos cos sin
+βr n s
+2
+22
+(1)
+where Er is the elastic modulus of the intact rock and kn and ks are the
+normal and shear sti ﬀness of the weak planes, respectively. For the
+elastic veriﬁcation of the TI model, the elastic moduli ( Eβ) derived from
+the analytical solution were compared with those from the numerical
+tests.
+One important consideration in applying DEM using smooth-joint
+contacts is that they inherently overlap each other when a group of
+smooth-joint contacts behaves as a single weak plane of the TI model. 15
+Likewise, we have observed densely overlapped smooth-joint contacts
+representing weak cohesive planes in the three-dimensional TI model,
+Fig. 6. Comparisons of elastic modulus, uniaxial compressive strength and Brazilian tensile strength obtained from laboratory experiments (symbol) and from three-
+dimensional bonded-particle DEM modeling (line): (a) Asan gneiss, (b) Boryeong shale, and (c) Yeoncheon schist.
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+124
+
+
+===== PAGE 6/13 =====
+Fig. 7. Axial stress-strain curves of transversely isotropic model with various inclination angles obtained from uniaxial compressive strength tests: (a) Asan gneiss, (b)
+Boryeong shale, and (c) Yeoncheon schist.
+Fig. 8. Comparisons of post failure specimens obtained from laboratory experiments on Boryeong shale (from Cho et al. 2), top) and from three-dimensional bonded-
+particle DEM modeling (bottom). After performing (a) uniaxial compressive strength tests and (b) Brazilian tensile strength tests. Red or blue crack items represent
+tensile or shear failure of parallel bonds, while green or black crack items represent tensile or shear failure of smooth-joint contacts.
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+125
+
+
+===== PAGE 7/13 =====
+as shown in Fig. 2(a). From Fig. 2(b), the overlapping ratio is de-
+termined as the ratio of the area of weak plane on numerical model
+(Anum) to the area of weak plane on analytical model ( Aanal), i.e., total
+area of discrete yellow-colored circular cross-sections divided by cir-
+cular cross-section area with the diameter of 38 mm. If we envision the
+smooth-joint contact as a set of elastic springs uniformly distributed
+over a circular cross-section,
+26 the elastic springs that have normal and
+shear stiﬀness (kn,sj and ks,sj) are connected in parallel on the overlapped
+smooth-joint contact cross-section ( Fig. 2(c)). As a result, the sti ﬀness of
+the weak cohesive planes ( kn and ks) becomes greater than the sti ﬀness
+of the smooth-joint contacts ( kn,sj and ks,sj), and their sti ﬀness (kn and ks)
+is estimated proportional to the overlapping ratio of the smooth-joint
+contact cross-section. Therefore, the actual normal sti ﬀness and shear
+stiﬀness values that are put into the smooth-joint contact model has to
+be reduced by a factor of the overlapping ratio in order to match the
+analytical model. For example, the overlapping ratio was around 2.4 in
+the current model, and the normal sti ﬀness of smooth-joint contact
+model was chosen to be 2200 GPa/m when the normal sti ﬀness of the
+weak planes ( k
+n) was 5250 GPa/m.
+Fig. 3 shows the normalized elastic moduli of the TI model with
+respect to various inclination angles from 0° to 90°. The analytical so-
+lution of the elastic moduli for di ﬀerent stiﬀ ness ratios of the weak
+planes (i.e., 0.2, 0.5, 1.0, 2.0, and 5.0) was calculated using Eq. (1). The
+stiﬀness ratio, K,i sd e ﬁned as the ratio of the shear stiﬀ ness to the
+normal stiﬀness of the smooth-joint contact model ( ks,sj /kn,sj). As listed
+in Table 1, the normal stiﬀ ness ( kn,sj) was ﬁxed as 2200 GPa/m, while
+the shear stiﬀ ness ( ks,sj) was varied from 440 GPa/m to 11,000 GPa/m,
+corresponding to the various sti ﬀness ratios ( K). The microparameters
+of tensile strength ( σt,sj), cohesion ( Csj), and friction angle ( φ sj) were
+2000 MPa, 2000 MPa and 89°, respectively, thereby completely
+avoiding any failures along the smooth-joint contacts during elastic
+deformation. The elastic moduli were normalized by the value of intact
+rock model ( E
+r). Fig. 3 shows that there were good agreements between
+the results of the numerical simulations and the analytical solution.
+Theoretically, the elastic modulus at the inclination angle of 90°
+(Eβ=90) is identical to the value of the intact rock ( Er). However, in
+bonded-particle DEM, we have observed that the elastic modulus of the
+TI model with a 90° inclination angle is always lower than that of the
+intact rock model, irrespective of the various shear sti ﬀness values.
+Furthermore, the measured elastic modulus of the TI model with the 90°
+inclination angle increased in accordance with the increasing shear
+stiﬀness of the smooth-joint contact model ( k
+s,sj), as shown in Fig. 3.
+These observations imply that the bumpiness of the weak plane com-
+posed of discrete smooth-joint contacts may a ﬀect the axial deforma-
+tion of the TI model.
+For a more elaborate investigation, a regular assembly packed with
+mono-sized spheres was used to create the three-dimensional intact
+rock model and three-dimensional TI rock model embedding straight
+weak planes without roughness as shown in Fig. 4(a)-(b). The black/red
+lines appeared on Fig. 4 are the compressive/tensile force chains, of
+which the thickness indicates the magnitude of its force. Comparing the
+thickness and direction of the black lines on Fig. 4(a) and those on
+Fig. 4(b), we found that the force distribution of the intact rock model is
+similar to that of the TI rock model. It demonstrated that deformability
+of TI rock model with planar weak planes in the direction parallel to the
+loading axis was not a ﬀected by the existence of smooth-joint contacts
+during uniaxial loading. As a result, the elastic moduli of the model in
+Fig. 4(a) and in Fig. 4(b) had the same value of 45.5 GPa. On the
+contrary, the smooth-joint contacts embedded in the model with arbi-
+trary-sized spheres ( Fig. 4(c)) signi ﬁcantly disturbed force distribution,
+thereby accompanying additional axial deformation due to the lower
+shear sti ﬀness. In addition, the sti ﬀness of the smooth-joint contacts
+was lower than that of the parallel bonds, and, therefore, the elastic
+modulus of the TI model was lower than that of the intact rock model.
+The bumpiness of the weak plane consisting of discrete smooth-joint
+contacts allows for elastic spring connection both in parallel and in
+series. The elastic spring connection in series makes the model weak
+plane less stiﬀ , thereby reducing the deformability of the numerical
+model, most notably at the high inclination angle. The elastic modulus
+reduction at high inclination angle was observed in three-dimensional
+model ( Fig. 3 ).
+3.2. Veri ﬁcation of strength anisotropy
+In order to verify the strength anisotropy, the variations in the
+strength of layered rock ( σ
+1) obtained from the analytical solution 3
+were compared to the variations from the numerical tests. For simpli-
+city, the e ﬀect of the con ﬁning pressure ( σ
+3) was not considered in this
+study. Hence, the analytical solution of uncon ﬁned strength can be
+expressed as a function of the friction angle ( φ w), cohesion (Cw), and the
+inclination angle ( β) of a set of weak cohesive planes, as follows:
+= −⋅σ C
+φβ β
+2
+(1 tan cot ) sin 2
+w
+w
+1
+(2)
+When it comes to the micro-scale view, the shear failure of in-
+dividual smooth-joint contacts is governed by the Coulomb's failure
+criterion. Thus, the shear strength of the smooth-joint contact model
+can be de ﬁned as a function of the cohesion and friction angle of
+smooth-joint contact model ( C
+sj and φ sj). Once the resultant shear force
+acting on the smooth-joint contact exceeds the shear strength multi-
+plied by the contact area, the bond breakage occurs in shear. 26 As
+discussed earlier, the cohesion value that was chosen for the DEM study
+also had to be reduced by a factor of the overlapping ratio.
+Fig. 5 shows that the three-dimensional bonded-particle model can
+capture the trend of strength anisotropy varying with the cohesion or
+friction angle. As observed in numerical experiments,
+15 strength re-
+duction in DEM modeling was more extensive because the weak plane
+used in this study was not straight as imposed by the analytical solution
+and due to the interaction of the weak cohesive plane with intact rock.
+We argue that this wider reduction could be more realistic than the
+results of the analytical solution, as observed in laboratory studies.
+7,29
+4. Case Study I: Asan Gneiss, Boryeong Shale, Yeoncheon Schist
+4.1. Laboratory data
+The three-dimensional bonded-particle DEM modeling of TI rock
+was validated against laboratory experiments on three types of rocks,
+i.e., Asan gneiss (AS gneiss), Boryeong shale (BR shale), and Yeoncheon
+schist (YC schist), which were obtained from outcrop. 2 For each type of
+Table 3
+Input microparameters of parallel-bonded model and smooth-joint contact model for transversely isotropic modeling of Tertiary NCS shale.
+Parallel-bonded model Smooth-joint contact model
+Eﬀective modulus, Epbm [GPa] 7.5 Normal sti ﬀness, kn,sj [GPa/m] 310
+Stiﬀness ratio, Kpbm (ks,pbm/kn,pbm) 0.6 Shear sti ﬀness, ks,sj [GPa/m] 172
+Tensile strength, σt,pbm [MPa] 6.5 Tensile strength, σt,sj [MPa] 0.4
+Cohesion, Cpbm [MPa] 6.5 Cohesion, Csj [MPa] 2.5
+Friction angle, φ pbm,( μpbm) [°] 24° (0.445) Friction angle, φ sj,( μsj) [°] 20° (0.364)
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+126
+
+
+===== PAGE 8/13 =====
+Fig. 9. Comparisons of elastic modulus and CIU compressive strength obtained from laboratory experiments on NCS shale (symbol) and from three-dimensional
+bonded-particle DEM modeling (line). Initial eﬀ ective con ﬁning pressures of (a) 5 MPa, (b) 10 MPa, and (c) 20 MPa.
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+127
+
+
+===== PAGE 9/13 =====
+rock, three sets of cylindrical specimens and disk-shaped specimens
+with seven di ﬀerent inclination angles, from 0° to 90° in 15° intervals,
+were used in the uniaxial compressive strength and Brazilian tensile
+strength tests
+2. The average mechanical properties of the rock were
+adopted as the target properties for determining the microparameters of
+the TI model.
+4.2. Determination of microparameters
+The strength and elastic modulus, which have the least e ﬀect of
+weak planes, were selected based on the inclination angles of 0° and
+90°, respectively.
+15 Thus, strength of intact rock model was chosen as
+the value of anisotropic rock having weak cohesive planes with 0° in-
+clination angle, which is relatively less a ﬀected by the developing
+fracture along the weak cohesive planes. The elastic modulus of ani-
+sotropic rock with 90° inclination was considered to be that of the intact
+rock since the weak planes have negligible contributions to axial de-
+formation. Table 2 summarizes all of the microparameters of the par-
+allel-bonded model and the smooth-joint contact model for the TI
+modeling of AS gneiss, BR shale, and YC schist.
+After determining the microparameters of the parallel-bonded
+model, the TI model was produced by inserting a speci ﬁc inclination
+angle into the smooth-joint contact model. Regarding the micro tensile
+strength of the smooth-joint contact model, it is reasonable to choose a
+value less than the indirect tensile strength of the disk-shaped specimen
+at the 90° angle of inclination because the micro tensile cracks along the
+smooth-joint contacts were initiated prior to the peak tensile strength.
+15
+Consequently, we can determine the appropriate microparameters of
+the smooth-joint contact model through iterative comparisons of the
+numerical simulation results with the experimental anisotropic rock
+testing results acquired from the laboratory.
+4.3. Elastic and strength anisotropy
+Elastic modulus, uniaxial compressive strength and Brazilian tensile
+strength from laboratory experiments and from three-dimensional
+bonded-particle DEM modeling on AS gneiss, BR shale, and YC schist are
+presented in Fig. 6. Elastic moduli and uniaxial strength values estimated
+from the current numerical models captured both the monotonic and
+concave responses of anisotropic behavior reasonably accurate for all
+three types of rocks. A good match was also achieved for Brazilian tensile
+strength except for some discrepancy for AS gneiss. Compared with the
+results of the two-dimensional model,
+15 the numerical model captured
+better match for Brazilian tensile strength, thereby improving the in-
+trinsic limitation of being unable to achieve simultaneous calibrations of
+the uniaxial compressive strength and the tensile strength.
+30 Scholtès and
+Donzé31 conﬁrmed that the degree of interlocking between the con-
+stitutive particles can be enhanced in accordance with the increasing
+coordination number, which is de ﬁned as the average number of active
+contacts per one particle. If we consider that the average coordination
+numbers of the two- and three-dimensional models were roughly three
+and six, respectively, the relatively higher grain interlocking in the three-
+dimensional model can lead to better calibration results.
+Fig. 7 shows the axial stress-strain curves of TI models obtained
+from the uniaxial compressive strength tests demonstrating the aniso-
+tropic stress-strain curves and uniaxial strength. Note that the aniso-
+tropic strength with similar elastic modulus was reproduced in AS
+gneiss, and the highest anisotropy in both strength and elastic moduli
+occurred in the YS schist. The three-dimensional bonded-particle DEM
+used in this study is capable of simulating the various degrees of elastic
+and strength anisotropy by means of an elaborate calibration process.
+Concerning the failure mechanisms of the TI rock, Fig. 8 shows that
+the patterns of failure obtained from the BR shale laboratory tests 2 were
+comparable to those from three-dimensional bonded-particle DEM. In
+the ﬁgure, the breakage of parallel bonds is marked as red (tensile) or
+blue (shear) crack items, while the breakage of smooth-joint contacts is
+represented as green (tensile) or black (shear) crack items. Looking at
+the distribution of micro-cracks in the numerical model, we observed
+the extension of the fracture zone more clearly than in the two-di-
+mensional case.
+15 That was attributed to the fact that the relatively
+higher coordination number had a dominant role in constraining each
+particle, so the three-dimensional model produced a more di ﬀused
+distribution of cracks.
+31 However, this constraint did not seem to have a
+signiﬁcant impact on the fracture propagation along the smooth-joint
+contacts, meaning that the failure on the smooth-joint contacts can
+occur readily. The shear failure along the inclined smooth-joint contacts
+is the critical factor responsible for the severe reduction in the com-
+pressive strength that was observed in the inclination angle range from
+45° to 75°. It was also responsible for the gradual decrease of the in-
+direct tensile strength as the inclinations of the angles increased.
+5. Case Study II: Tertiary Norwegian Continental Shelf Shale
+5.1. Laboratory data
+A 5.25-in. diameter core was taken in a Tertiary shale from the
+Fig. 10. Comparisons of axial stress-strain curves obtained from CIU tests on (a) NCS shale and (b) three-dimensional DEM model. Initial eﬀ ective conﬁning pressure
+was 5 MPa.
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+128
+
+
+===== PAGE 10/13 =====
+Norwegian Continental Shelf (NCS). Cylindrical and disk-shaped speci-
+mens with various inclined bedding angles were plugged from the re-
+trieved core for preforming triaxial and Brazilian tensile strength tests.
+The diameter of the cylindrical and disk-shaped samples was 38.1 mm,
+their diameter-to-length ratio was 1:2, and the thickness was 15 mm.
+A set of CIU (isotropically consolidated undrained triaxial) tests
+subject to various initial e ﬀective con ﬁning pressures of 5, 10, and
+20 MPa was conducted on cylindrical specimens at di ﬀerent inclination
+angles of 0°, 25°, 46°, 63°, and 90°. Since the undrained boundary
+condition was applied, the pore pressure inside the sample increased as
+Fig. 11. Comparisons of axial stress-strain curves with respect to various initial eﬀ ective conﬁning pressures obtained from CIU tests on NCS shale (1st column) and
+three-dimensional DEM model (2nd column). Bedding inclination angles of (a) 0°, (b) 25°, and (c) 90°.
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+129
+
+
+===== PAGE 11/13 =====
+the axial loading increased until the axial stress reached its maximum
+value at failure. To eliminate the e ﬀect of pore pressure, e ﬀective axial
+stresses and e ﬀective con ﬁning pressures at failure were used for the
+second validation.
+Brazilian tensile strength tests were performed on three disk-shaped
+specimens oriented with bedding planes perpendicular to the direction
+of the applied diametrical force and on two disk-shaped specimens
+oriented with bedding planes parallel to the direction of the applied
+diametrical force. On average, Brazilian tensile strength values of rock
+plugs at the inclination angles of 0° and 90° were 2.13 MPa and
+1.14 MPa, respectively.
+5.2. Determination of microparameters
+Cohesion and internal friction angle of the NCS shale with the
+bedding inclination of 0° were obtained from the Coulomb's failure
+criterion, which was derived by conducting three triaxial tests with
+diﬀerent e ﬀective con ﬁning pressures; thus, the cohesion and internal
+friction angle were calculated as 7.2 MPa and 30.6°, respectively. These
+parameters were used as references for determining the micro-
+parameters of the parallel-bonded model, including tensile strength
+(σ
+t,pbm), cohesion ( Cpbm), and friction angle ( φ pbm). In addition, the
+elastic modulus of shale with the bedding inclination of 90° subject to
+the e ﬀective con ﬁning pressure of 5 MPa was used as a reference for
+determining the microparameters of the parallel-bonded model, i.e., the
+eﬀective modulus ( E
+pbm) and the stiﬀ ness ratio ( Kpbm). Based on the
+reference values, the microparameters for the parallel-bonded model
+were determined by iteratively comparing the experimental and nu-
+merical values. The tensile strength of the smooth-joint contact model
+(σ
+t,sj) was determined to be 0.4 MPa, which was somewhat lower than
+the indirect tensile strength of the disk-shaped specimen with 90°
+bedding inclination. The normal and shear stiﬀ ness values of the
+smooth-joint contact model ( k
+n,sj and ks,sj) were determined to be
+310 GPa/m and 172 GPa/m, respectively, to compensate for the over-
+lapping e ﬀect of the smooth-joint contact model. The other micro-
+parameters ( Csj and φ sj) were estimated by considering the strength of
+the TI model with the intermediate inclination angles of 46° and 63°. All
+of the microparameters used to model this shale are presented in
+Table 3.
+5.3. Elastic and strength anisotropy
+Three sets of triaxial tests on the NCS shale with initial e ﬀective
+conﬁning pressures of 5, 10, and 20 MPa were reproduced through
+three-dimensional bonded-particle DEM modeling. As a result of the
+calibration, the macroproperties, including the elastic modulus and the
+axial deviatoric compressive strength from the numerical experiments,
+were compared with those in the laboratory tests, as presented in Fig. 9.
+In the laboratory tests, there were ﬁve orientations of data available for
+the initial e ﬀective con ﬁning pressure of 5 MPa, but there were only
+three orientations for the other con ﬁning pressures. The three-dimen-
+sional bonded-particle DEM simulations reasonably represented the
+overall anisotropic mechanical behavior of the NCS shale with various
+inclination angles and con ﬁning pressures. In addition, the di ﬀerent
+local slopes during the elastic deformation and peak strength at failure
+with respect to the various inclination angles in Fig. 10 demonstrated
+the validity of the three-dimensional bonded-particle DEM model as TI
+rock. The elastic modulus of the shale became stiﬀ er as the con ﬁning
+pressure was increased, which is known to be the characteristics of rock
+observed in laboratory tests.
+32 However, current DEM modeling did not
+indicate these results because, for the sake of simplifying the process, it
+did not adopt the stress-dependent elastic modulus. In Fig. 11, axial
+stress-strain curves with three di ﬀerent initial e ﬀective con ﬁning
+pressures obtained from laboratory tests on NCS shale (1st column) and
+three-dimensional DEM model (2nd column) were plotted. It was
+shown that numerical model can mimic the strength increment corre-
+sponding to the increasing con ﬁning pressure, whereas the elastic
+modulus was not increased in accordance with the increasing con ﬁning
+pressure. Nevertheless, with appropriate choice of stress dependent
+micro parameters, the match can be readily improved.
+Brazilian tensile strength tests were conducted on the TI models
+with horizontally- and vertically-aligned bedding planes, and the
+strength of the TI models was estimated as 2.75 MPa and 0.9 MPa, as
+indicated by solid symbols in Fig. 12. Compared with the laboratory
+results (hollow symbols), both tensile strength of the TI models were in
+range of the laboratory data, resulting in reasonable agreements.
+The failure mechanisms observed from the triaxial laboratory tests
+with the con ﬁning pressure of 5 MPa were compared with the failure
+patterns observed from shale and the numerical specimen, as shown in
+Fig. 13(a). Many compression-induced tensile cracks of parallel bonds
+were observed in the TI models with 0° and 90° inclinations since the
+strength values of these specimens were a ﬀected the least by weak
+cohesive planes. On the other hand, many shear cracks along the
+smooth-joint contacts were observed in the TI models embedding the
+intermediate inclination angles. In the numerical models, these micro
+cracks coalesced into macroscopic fractures, leading to shear slip.
+Fig. 13(b) compares the post failure patterns on the disk-shaped spe-
+cimens acquired from laboratory tests with those from the DEM simu-
+lations. Crushing failure forming at rock-platen interfaces and axial
+splitting failure aligned with the direction of the applied force were
+observed in both the laboratory specimen and in the TI model with 0°
+inclination. On the other hand, axial splitting fractures originated from
+local transverse tensile stresses at the smooth-joint contacts were ex-
+hibited in the TI model with 90° inclination, thereby representing the
+vertically aligned macroscopic fractures that developed in the labora-
+tory specimen. Fracture patterns in the laboratory and the numerical
+model matched well, indicating that the bonded-particle DEM model
+can successfully capture the failure process of transversely isotropic
+rock.
+6. Conclusions
+Three-dimensional modeling is necessary for a true representation
+of the behavior of transversely isotropic (TI) rock that often en-
+countered in engineering problems, such as borehole stability in in-
+clined drilling. In this study, a three-dimensional bonded-particle
+Fig. 12. Comparisons of Brazilian tensile strength obtained from laboratory
+experiments on NCS shale (hollow symbol) and from three-dimensional
+bonded-particle DEM modeling (solid symbol).
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+130
+
+
+===== PAGE 12/13 =====
+discrete element model that embedded the smooth-joint contact model
+was established to simulate the mechanical behavior of transversely
+isotropic rock as an extension to the previous work that was conducted
+in two dimensions.
+By way of representing equivalent anisotropic continuum, a trans-
+versely isotropic rock composed of the intact rock with weak cohesive
+planes was generated by a parallel-bonded model containing the
+smooth-joint contact model that mimics the behavior of weak cohesive
+planes within a transversely isotropic rock.
+Elastic anisotropy of the three-dimensional bonded-particle DEM
+model was veriﬁed by comparing the variation of the normalized elastic
+moduli obtained from numerical and analytical models, and it was
+found that the results of the two models were in good agreement.
+Likewise, strength anisotropy of the DEM model was veri ﬁed against
+the variation of the strength with respect to the various inclination
+angles calculated from the analytical solution. Due to the multiple
+smooth-joint contacts presented in the DEM model, a proper reduction
+of input sti ﬀness and cohesion was necessary by a factor of the over-
+lapping ratio.
+In order to validate the transversely isotropic model, the three-di-
+mensional bonded-particle DEM modeling was applied to two valida-
+tion cases.
+Fig. 13. Comparisons of post failure specimens obtained from laboratory experiments on NCS shale (top) and from three-dimensional bonded-particle DEM modeling
+(bottom). After performing (a) CIU tests with the initial eﬀ ective conﬁning pressure of 5 MPa and (b) Brazilian tensile strength tests. Red or blue crack items represent
+tensile or shear failure of parallel bonds, while green or black crack items represent tensile or shear failure of smooth-joint contacts.
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+131
+
+
+===== PAGE 13/13 =====
+The ﬁrst validation was on anisotropic elastic moduli, uniaxial
+compressive strength, and Brazilian tensile strength tests performed on
+AS gneiss, BR shale, and YC schist. The numerical model successfully
+predicted the monotonic and concave variation of elastic and strength
+anisotropy observed in the laboratory. Improved match in Brazilian
+tensile strength was also observed due to higher average coordination
+number in the three-dimensional model, which led to higher inter-
+locking.
+The second validation case was conducted using the isotropically
+consolidated undrained triaxial test and the Brazilian tensile strength
+test of a Tertiary shale core from the NCS. The bonded-particle DEM
+model for triaxial tests with di ﬀerent initial e ﬀective con ﬁning pres-
+sures reasonably simulated the strength variations with respect to the
+conﬁning pressures as well as inclination angles. The numerical model
+also reproduced the anisotropic elastic behavior found in the laboratory
+experiment, whereas increase in the elastic modulus with increasing
+conﬁning pressure was not modeled. Brazilian tensile strength on the
+disk-shaped TI model matched well with the laboratory data and with
+distinct failure patterns, such as crushing failure near rock-platen in-
+terfaces and axial splitting failure, both of which were observed in both
+the rock and the TI model.
+The results demonstrated that the three-dimensional bonded-par-
+ticle DEM model with embedded smooth-joint contacts is a pertinent
+model for emulating the mechanical behavior of transversely isotropic
+rock. Further, larger-scale studies can enhance the predictive capability
+of numerical models for numerous engineering problems in anisotropic
+rock formations, such as wellbore stability analysis in transversely
+isotropic rock formations.
+Acknowledgment
+We would like to thank Equinor ASA for their permission to publish
+this paper. This work was supported by the Korea-EU Joint Research
+Support Program of the National Research Foundation of Korea (NRF)
+through a grant funded by the Korean Government's Ministry of Science
+and ICT (No. NRF-2015K1A3A7A03074226) as part of the EU
+DESTRESS project that has received funding from the European Union's
+Horizon 2020 research and innovation programme under grant agree-
+ment No 691728. Institute of Engineering Research at Seoul National
+University is acknowledged for the support on manuscript preparation.
+References
+1. Amadei B. The In ﬂuence of Rock Anisotropy on Measurement of Stresses in situ [dis-
+sertation]. Berkeley, CA: University of California Berkeley; 1982.
+2. Cho JW, Kim H, Jeon S, Min K-B. Deformation and strength anisotropy of Asan
+gneiss, Boryeong shale, and Yeoncheon schist. Int J Rock Mech Min Sci.
+2012;50(12):158–169.
+3. Jaeger JC, Cook NGW, Zimmerman RW. Fundamentals of Rock Mechanics . 4th ed.
+Oxford: Blackwell Publishing Ltd; 2007.
+4. Niandou H, Shao JF, Henry JP, Fourmaintraux D. Laboratory investigation of the
+mechanical behavior of Tournemire shale. Int J Rock Mech Min Sci. 1997;34(1):3–16.
+5. Tien YM, Kuo MC, Juang CH. An experimental investigation of the failure mechanism
+of simulated transversely isotropic rocks. Int J Rock Mech Min Sci.
+2006;43(8):1163–1181.
+6. Abbass T, Vervoort A. E ﬀect of layer orientation on the failure of layered sandstone
+under Brazilian test conditions. Int J Rock Mech Min Sci. 2010;47(2):313–322.
+7. Fjær E, Nes O-M. The impact of heterogeneity on the anisotropic strength of an
+outcrop shale. Rock Mech Rock Eng. 2014;47(5):1603–1611.
+8. Potyondy DO, Cundall PA. A bonded-particle model for rock. Int J Rock Mech Min Sci.
+2004;41(8):1329–1364.
+9. Potyondy DO. The bonded-particle model as a tool for rock mechanics research and
+application: current trends and future directions. Geosys Eng. 2015;18(1):1–28.
+10. Mas Ivars D, Pierce ME, Darcel C, et al. The synthetic rock mass approach for jointed
+rock mass modelling. Int J Rock Mech Min Sci. 2011;48(2):219–244.
+11. Park B, Min K-B. Discrete element modeling of shale as a transversely isotropic rock.
+In: Proceedings of the 7th Asian Rock Mechanics Symposium . Seoul: Korean Society for
+Rock Mechanics; 2012: 336 –342.
+12. Chiu CC, Wang TT, Weng MC, Huang TH. Modeling the anisotropic behavior of
+jointed rock mass using a modi ﬁed smooth-joint model. Int J Rock Mech Min Sci.
+2013;62:14–22.
+13. Duan K, Kwok CY. Discrete element modeling of anisotropic rock under Brazilian test
+conditions. Int J Rock Mech Min Sci. 2015;78:46–56.
+14. Duan K, Kwok CY, Pierce M. Discrete element method modeling of inherently ani-
+sotropic rocks under uniaxial compression loading. Int J Numer Anal Met.
+2015;40(8):1150–1183.
+15. Park B, Min K-B. Bonded-particle discrete element modeling of mechanical behavior
+of transversely isotropic rock. Int
+ J Rock Mech Min Sci. 2015;76:243–255.
+16. Park B, Min K-B. Discrete element modeling of transversely isotropic rock applied to
+foundation and borehole problems. In: Proceedings of the 13th ISRM International
+Congress of Rock Mechanics . Motreal: International Society for Rock Mechanics; 2015:
+Paper 843.
+17. Wang T, Xu D, Elsworth D, Zhou W. Distinct element modeling of strength variation
+in jointed rock masses under uniaxial compression. Geomech Geophys Geo-Energy Geo-
+Resour. 2016;2(1):11–24.
+18. Duan K, Kwok CY. Evolution of stress-induced borehole breakout in inherently ani-
+sotropic rock: Insights from discrete element modeling. J Geophys Res-Solid Earth.
+2016;121(4):2361–2381.
+19. Min K-B, Park B, Kim H, Cho J-W, Jing L. Experimental and numerical anisotropic
+rock mechanics. In: Feng X-T, ed. Rock Mechanics and Engineering Volume 1: Principles.
+Leiden: CRC Press/Balkema; 2017:109 –138.
+20. Økland D, Cook JM. Bedding-related borehole instability in high-angle wells. In:
+SPE/ISRM Rock Mechanics in Petroleum Engineering . Trondheim: Society of Petroleum
+Engineers; 1998: Paper SPE/ISRM 47285.
+21. Zhang J. Borehole stability analysis accounting for anisotropies in drilling to weak
+bedding planes. Int J Rock Mech Min Sci. 2013;60:160–170.
+22. Meier T, Rybacki E, Backers T, Dresen G. In ﬂuence of bedding angle on borehole
+stability: a laboratory investigation of transversely isotropic oil shale. Rock Mech
+Rock Eng. 2014;48(4):1–12.
+23. Min K-B, Jing L. Stress dependent mechanical properties and bounds of Poisson ’s
+ratio for fractured rock masses investigated by a DFN-DEM technique. Int J Rock
+Mech Min Sci. 2004;41(3):390–395.
+24. Min K-B, Thoraval A. Comparison of two- and three-dimensional approaches for the
+numerical determination of equivalent mechanical properties of fractured rock
+masses. J Korean Soc for Rock Mech. 2012;22(2):93–105.
+25. Wanne T. Rock Strength and Deformation Dependence on Schistosity. Simulation of Rock
+with PFC3D . Helsinki: POSIVA; 2002. POSIVA 2002-05.
+26. Itasca Consulting Group Inc. PFC3D (Particle Flow Code in 3 Dimensions). Version 5.
+0. Minneapolis, MN: ICG; 2014.
+27. Cundall PA. A discontinuous future for numerical modelling in geomechanics? Geotec
+Eng. 2001;149(1):41–47.
+28. Amadei B, Goodman RE. A 3-D constitutive relation for fractured rock masses. In:
+Selvadurai APS, ed. Mechanics of Structured Media Part B. Amsterdam: Elsevier;
+1981:249–268.
+29. Hoek E. Strength of jointed rock masses. Géotechnique. 1983;33(3):187–223.
+30. Diederich MS. Instability of Hard Rock Masses: The Role of Tensile Damage and
+Relaxation
+[dissertation]. Waterloo: UW: University of Waterloo; 2000.
+31. Scholtès L, Donzé F-VA. DEM model for soft and hard rocks: role of grain interlocking
+on strength. J Mech Phys Solids. 2013;61(2):352–369.
+32. Brown ET, Bray JW, Santarelli FJ. In ﬂuence of stress-dependent elastic moduli on
+stresses and strains around axisymmetric boreholes. Rock Mech Rock Eng.
+1989;22(3):189–203.
+B. Park et al. International Journal of Rock Mechanics and Mining Sciences 110 (2018) 120–132
+132

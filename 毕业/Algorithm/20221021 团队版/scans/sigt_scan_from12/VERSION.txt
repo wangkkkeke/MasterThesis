@@ -1,0 +1,9 @@
+sig_t scan prepared from case 12
+baseline: D:\WK\毕业\Algorithm\20221021 团队版\2026-10-02-FemDem-三维FEM-DEM\12brazil_vstrip_arc_lscirc_r050.inp
+baseline_sha256_16: 7f7953f36de1870e
+field_evidence: FemDem_关键词输入格式.md §2.1 MaterialParticle
+sig_t column (0-based): 11
+tau_s column (0-based): 13  (NOT modified)
+units: Pa (5 MPa -> 5e6)
+BC: vy=-0.05, dt includes 1.20e-08 (from baseline 12)
+status: files generated; FemDem NOT started

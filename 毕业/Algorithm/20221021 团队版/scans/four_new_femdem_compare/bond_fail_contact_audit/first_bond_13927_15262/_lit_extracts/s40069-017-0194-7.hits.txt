@@ -1,0 +1,120 @@
+Brazilian Test of Concrete Specimens Subjected to Different Loading
+terization of the tensile strength (TS) of concrete disks. The independent variables were the loading geometry, the angle subtended by
+independent variables was studied in a three groups of experiments using a factorial design with two levels and four factors. The
+angle in the loading setup to be larger than or equal to a threshold value. Nevertheless, the measured indirect tensile strength must be
+adjusted to get a close estimate of the uniaxial TS of the material. The correction depends on the loading geometry, and we got their
+the disk, and a contact angle bigger of 12 ° is the most advisable and robust setup for implementation of BT on concrete disks. This
+of cement based material that have been enabled to display new and improved properties with nanomaterials.
+Keywords: splitting test, Brazilian test, indirect tensile strength, tensile strength, concrete strength, splitting concrete.
+α Contact angle or angle subtended from the
+F Flattened portion of the lateral surface of a right
+projects, can be attributed to some form of tensile stress.
+The tensile strength (TS) is determined by the direct tensile
+indirect tensile strength (ITS). The ITS is related to the
+compression strength (CS), water-cement ratio, and age of
+ceramics, rocks, coal, polymers, cemented carbides, and
+used on cylindrical specimens (fabricated in molds or
+a pair of antipodal points. In this way, a tensile stress is
+induced in the direction perpendicular to the applied load,
+the induced tensile stress is greatest in magnitude at the
+forward that tensile stress at failure under a compression
+tensile stress at failure under uniaxial tension (Newman
+ture initiates at the geometric center of the disk. In agree-
+the tensile stress equals the uniaxial strength of the tested
+accepted if fracture initiates at the center of the disk, and in
+compression points; otherwise, the observed failure mode is
+ends with a sudden, violent failure of the specimen when it
+unstable crack (Carmona and Aguado 2012).
+tended by the contact area, disk diameter and thickness,
+tiation is most likely depending on the angle subtended by
+formed to study the effect of the independent variables and
+held constant, and the effects of contact angle, disk diam-
+measured ITS values were studied: contact angle, CS,
+studied: contact angle, CS, disk diameter and thickness of
+BT results have shown evidence that crack begins near to
+loading geometry bearing in mind: (1) the geometric shape
+boundary of the sample (a curved (C) portion of the lateral
+When the contact is rigid, there is a linear dependence
+Whereas, if contact is Hertzian, a non-linear dependence
+theory. Although the geometry of the disk and its boundary
+depend on the elastic constants of the solid. At present, it
+1924), the displacement function (Marguerre 1933), or the
+block. This stress concentration leads to failure initiation
+distribution over a small area at the geometric boundary of
+Table 1 Summary of the loading geometries studied and the equations used to calculate the Indirect tensile strength.
+the maximum load at the moment of failure, α is the angle subtended by the contact area, and b is the horizontal distance over which the load is distributed in the CUP conﬁguration. GF denotes the Grifﬁth function.
+for failure initiation are satisﬁed. Because the ITT is “valid”
+only when a failure initiation occurs along the vertical line
+and cracks within the concrete disk. Stresses concentrations
+then the location of failure initiation could be analyzed
+the conditions are satisﬁed for tensile failure at a value
+equal to the uniaxial tensile strength (Huang et al. 2014).
+Concrete typically contains aggregates and randomly and
+non-randomly oriented cracks in the form of micro-cracks.
+Crack initiate and propagate when the stress is above a
+initiates when the equivalent Grifﬁth stress is greater than or
+If failure initiates at the geometric center of the disk, then
+In this way, the correction factor when failure initiates at
+To determine the region where failure initiates, we can
+its maximum value, where αi is the contact angle and m = r/
+between the point of failure initiation to the geometric
+center of the sample versus the angle subtended by the
+contact angle, there is a natural tendency for failure to
+initiate in the vicinity of the loading block m ¼ r=R ! 1ðÞ ;
+Also, it can point out that as the contact angle increases,
+failure could initiate in locations closer to the geometric
+the CUP conﬁguration, when the contact angle is greater
+than or equal to 10 °, the location of failure initiation sud-
+f changes as a function of the contact angle α and in
+contact angle. Contact angle above the threshold values
+leads to failure initiation near to the geometric center of the
+factors can only be used when the contact angle has a value
+superior to the threshold contact angle (see Fig. 1a).
+norms and recommendations on the experimental conditions
+shows a summary of the recommended practical consider-
+irregularities of the geometric boundary of the disk. The
+lations that assume a uniform load distribution. Placement
+failures initiation near to the loading block caused by
+singularities in the stress ﬁeld, although, the boundary
+recommends the use of the cushion, the European norm
+(Wendner et al. 2014). The contact conditions are the main
+Fig. 1 a The plot illustrates how the angle subtended by the contact area determines the location with the greatest possibilities of
+failure initiation for each of the three load geometries studied. b Correction factor that must be used with the CUR setup; the
+decreases. High values of tensile stress occur when the same
+concluded that if the dominant failure mode occurs in the
+on the failure mode or the measured ITS when t=D\1
+Table 3 A summary of the recommended practical considerations for mitigating the effect of stress concentration on the contact
+area, specimen diameter, and thickness, aggregates size, and load velocity on the Brazilian T est results.
+Speed of displacement 0:2 inch/min !/C20 84:7 lm=s
+The most appropriate loading speed in a BT depends on
+depends on loading speed). (2) The strain increases when
+of loading speed, a BT is executed at low displacement
+pressure bar) for measuring the dynamic tensile strength
+be of relevance in cement-based materials range from 10
+contained an Ecuadorian pozzolanic Portland cement cate-
+C1157 (ASTM 2015) and as type-HE hydraulic cement
+from the same blend, and the molds were ﬁlled with one
+tests were carried out in the controlled displacement mode
+a Aditek® 100 N additive was used in a proportion of 150 cc per 50 kg of cement to improve the workability of the blend when fabricating
+b To perform the calculations, we followed the recommendation of the ACI of adding 8.5 MPa to each value.
+ments. The load blocks were fabricated using carbon steel.
+area is subtended by the speciﬁed contact angle on a speciﬁc
+loading geometry, contact angle, disk diameter and thick-
+Randomized trials were performed with all combinations
+measure ITS value), we randomly tested ﬁve replicates of
+the loading geometry, contact angle, and factors such as the
+the effects of the loading geometry, contact angle, and
+focused on the individual effects of contact angle on the
+LGb–CUR; Contact angle ( α) 10 22 degrees
+LGb–FUP; Contact angle ( α) 12 25 degrees
+measured ITS value when the effect of one factor depends
+contact angle, disk diameter and thickness, and the maxi-
+Mellor, M., & Hawkes, I. (1971). Measurement of tensile
+plane theory of elasticity torsion and bending . Springer-
+hendimiento. Santiago de Chile: Instituto Nacional de
+NTE-INEN. (2011). 2380:2011 Cemento hidráulico. Requisitos
+de desempeño para cementos hidráulicos . Quito Ecuador:
+In technical recommendation for the testing and use of
+mechanics point of view. Cement and Concrete Research,
+Satoh, Y. (1986). Position and load of failure by in Brazilian
+UNE-EN. (2001). 12390-6 Ensayos de hormigo ´n endurecido-

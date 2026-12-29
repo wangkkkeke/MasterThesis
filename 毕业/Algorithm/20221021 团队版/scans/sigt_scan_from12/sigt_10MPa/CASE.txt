@@ -1,0 +1,6 @@
+tag=sigt_10MPa
+sig_t=10 MPa = 1e7 Pa
+tau_s=5e6 (unchanged)
+inp=12brazil_vstrip_arc_lscirc_r050_sigt_10MPa.inp
+baseline=12brazil_vstrip_arc_lscirc_r050.inp sha16=7f7953f36de1870e
+FemDem_NOT_started

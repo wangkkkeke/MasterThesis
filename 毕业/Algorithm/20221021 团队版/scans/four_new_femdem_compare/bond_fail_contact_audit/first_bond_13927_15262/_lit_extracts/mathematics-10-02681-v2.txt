@@ -1,0 +1,911 @@
+
+
+===== PAGE 1/19 =====
+Citation: Xiao, P .; Zhao, G.; Liu, H.
+Failure Transition and Validity of
+Brazilian Disc Test under Different
+Loading Conﬁgurations: A
+Numerical Study. Mathematics 2022,
+10, 2681. https://doi.org/10.3390/
+math10152681
+Academic Editor: Andrey Amosov
+Received: 23 June 2022
+Accepted: 27 July 2022
+Published: 29 July 2022
+Publisher’s Note: MDPI stays neutral
+with regard to jurisdictional claims in
+published maps and institutional afﬁl-
+iations.
+Copyright: © 2022 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+conditions of the Creative Commons
+Attribution (CC BY) license (https://
+creativecommons.org/licenses/by/
+4.0/).
+mathematics
+Article
+Failure Transition and Validity of Brazilian Disc Test under
+Different Loading Conﬁgurations: A Numerical Study
+Peng Xiao 1, Guoyan Zhao 1
+ and Huanxin Liu 2,3, *
+1 School of Resources and Safety Engineering, Central South University, Changsha 410083, China;
+xiaopengaizhanghuimin@csu.edu.cn (P .X.); gyzhao@csu.edu.cn (G.Z.)
+2 Deep Mining Laboratory, Shandong Gold Group, Yantai 264000, China
+3 Shandong Province Key Laboratory of Deep Earth and Deep Sea Intelligent Mining, Shandong Gold Group,
+Yantai 264000, China
+* Correspondence: liuhuanxin@sd-gold.com
+Abstract: The Brazilian disc test is a popular tensile strength test method for engineering materials.
+The fracture behavior of specimens in the Brazilian disc test is closely related to the validity of the
+test results. In this paper, the fracture process of granite discs under different loading conﬁgurations
+is simulated by using a coupled ﬁnite–discrete element method. The results show that the maximum
+tensile stress value is located within 18 mm (0.7 times the disc radius) of the vertical range of the disc
+center under different loading conﬁgurations. In small diameter rods loading, the invalid tensile
+strength is obtained because the crack initiation and plastic strain is at the end of the disc. The crack
+initiation points of ﬂat platen loading and curved jaws loading are all within the center of the disc,
+and the valid tensile strength can be obtained. The tensile strength test results under different loading
+conﬁgurations show that the error of small diameter rods loading is 13%, while the errors of ﬂat
+platen loading and curved jaws loading are both 1%. The curved jaws loading is the most suitable for
+measuring the tensile strength of brittle materials such as rock, followed by ﬂat platen loading. The
+small diameter rods loading is not recommended for the Brazilian test.
+Keywords: Brazilian disc test; numerical simulation; crack evolution; failure mode; indirect
+tensile strength
+MSC: 65Z05
+1. Introduction
+The tensile strength of brittle materials such as rock is far less than the compressive
+strength. The initiation and development of a tensile crack is an important factor leading to
+brittle materials failure [1–5]. The brittle materials fail in tension under the uniaxial tension
+or Brazilian test [6–8]. In addition, the macroscopic shear cracks of brittle materials under
+uniaxial compression or dynamic impact are mainly caused by the development of internal
+tensile micro-cracks [9–12]. In order to measure the tensile strength of brittle materials, the
+Brazilian test was put forward by Carneiro and Akazawa [13,14]. At present, the Brazilian
+disc test is still a popular tensile strength test method because its specimen preparation and
+test procedures are much more convenient than the uniaxial tensile test [15–19].
+The loading conﬁguration for the Brazilian disc test were originally ﬂat loading platens.
+In the Brazilian tensile test with ﬂat loading platens, Hudson, Swab et al. observed that the
+crack initiation point and the maximum tensile strain of the Brazilian disc are frequently
+away from the center of the disc under ﬂat platen loading [ 20,21]. It may lead to the
+invalid estimation of tensile strength because it does not accord with the assumptions
+of the Brazilian disc test and the Grifﬁth criterion. As a supplement, the Brazilian tests
+with different loading conﬁgurations were proposed in the past. In addition to ﬂat platen
+loading, the other two popular conﬁgurations are a small diameter rod and curved jaw
+Mathematics 2022, 10, 2681. https://doi.org/10.3390/math10152681 https://www.mdpi.com/journal/mathematics
+
+
+===== PAGE 2/19 =====
+Mathematics 2022, 10, 2681 2 of 19
+loading. The small diameter rod loading can make the disc have a relatively complete
+splitting failure along the loading direction [22]. The curved jaw loading can reduce the
+shear stress concentration at the end of the disc [23].
+Among the tensile strength test values, the tensile strength obtained by small diameter
+loading rod is the smallest, the tensile strength obtained by ﬂat platen loading is the second,
+and the tensile strength obtained by curved jaw loading is the largest [24,25]. It should be
+noted that the tensile strength of the small diameter loading rod is signiﬁcantly lower than
+that of the other two kinds of loading, and the tensile strength of curved jaw loading is only
+slightly higher than that of ﬂat platen loading. According to the basic assumption of the
+Brazilian disc test recommended by ISRM, the crack initiation point must be at the location
+of maximum tensile stress [26]. That is, the valid tensile strength can be calculated only
+when the tensile failure occurs ﬁrst at the position of maximum tensile stress under the
+peak load. In the Brazilian disc test under different loading conﬁgurations, the analytical
+solution and numerical simulation results show that the maximum tensile stress appears
+in a certain range of the center of the disc in the loading direction [ 27–30]. Yanagidani
+et al. observed that the crack originated in the center of the disc under ﬂat platen loading
+through the strain gages as a crack detector [31]. Through numerical simulation and digital
+image correlation technology, Li and Stirling et al. [ 15,24,32] found that the maximum
+tensile strain occurs far away from the center of disc under small diameter rod loading and
+ﬂat platen loading, even at the end of the disc, and the maximum tensile strain appears in
+the center of disc under curved jaw loading. There are still some debates about the validity
+of the Brazilian disc test under different loading conﬁgurations.
+The tensile strength of materials is an important parameter for engineering stability
+analysis and is often obtained through Brazilian tests. Considering that the Brazilian tests
+of three loading conﬁgurations are widely used, some loading conﬁgurations may lead to
+an invalid tensile strength value of brittle materials. In general, the existing studies mainly
+evaluate the validity of the Brazilian test by the maximum tensile stress distribution and
+the crack initiation point. Few studies have considered the development of the damage
+zone or plastic strain in the disc. Some studies have shown that cracks originate in the
+fracture process zone (damage zone), which is an important basis for judging the initiation
+and propagation of cracks [ 33–35]. In this research, a coupled ﬁnite −discrete element
+method (FDEM) is used to study the crack propagation, stress ﬁeld, and damage (plastic)
+zone of Brazilian discs under three loading conﬁgurations. The validity of three loading
+conﬁgurations is evaluated and some new insights into the Brazilian disc test are presented.
+This is helpful for testers to select the appropriate loading conﬁguration to obtain an
+effective tensile strength value of brittle materials.
+2. Numerical Method and Model
+2.1. FDEM Method
+The coupled ﬁnite–discrete element method (FDEM) can realize the real simulation
+of material failure process by combining ﬁnite and discrete elements and introducing
+the principle of fracture mechanics. The unique feature of the method is to simulate
+the transition from continuous state to discontinuous state by explicitly simulating the
+fracturing and crushing process [36]. A hybrid code ELFEN has been increasingly used to
+simulate the fracture process of brittle materials under laboratory tests [37–40], which is also
+the code used in this research. The code can simulate the fracture initiation, propagation,
+and penetration of brittle material under increasing strain. If the failure criterion of intact
+model (initially expressed as ﬁnite element domain) is satisﬁed, cracks will occur, and the
+model will become discrete element. As shown in Figure 1, the code allows new fractures
+to pass through the existing grid element, and the insertion of discrete fractures can be
+intra−element fracturing and inter−element fracturing. As shown in Figure 1b, using
+the intra−element fracturing method with small grid size, a single small fracture can be
+inserted according to the appropriate fracture stress direction, thereby obtaining a more real
+
+
+===== PAGE 3/19 =====
+Mathematics 2022, 10, 2681 3 of 19
+fracture propagation behavior. Some studies show that this method successfully simulates
+the fracture process of rock under static and dynamic loading [41–43].
+Mathematics 2022, 10, x FOR PEER REVIEW 3 of 20 
+ 
+ 
+intra−element fracturing method with small grid size, a single small fracture can be in-
+serted according to the appropriate fracture stress direction, thereby obtaining a more real 
+fracture propagation behavior. Some studies show that this method successfully simulates 
+the fracture process of rock under static and dynamic loading [41–43]. 
+The ELFEN formula assumes that the new crack in the quasi −brittle material model 
+is related to tensile deformation. The model under compressive load will expand in the 
+orthogonal direction of the loading direction due to the Poisson effect, and the crack orig-
+inates on the loading path and expands along the loading direction. Cai believes that the 
+formation of typical shear bands observed in  compression tests is actually a secondary 
+process of interaction polymerization of extension cracks [12]. 
+ 
+(a) ( b) ( c) 
+Figure 1. The crack insertion procedure: (a) failure plane, (b) intra−element fracture, (c) inter−ele-
+ment fracture. 
+The Mohr–Coulomb with Rankine tensile yiel d criterion is used to judge the failure 
+of Brazilian discs under different loading configurations. The model includes five material 
+parameters: cohesion (c), friction angle (𝜑), expansion angle (𝜓), tensile strength (𝜎
+௧), and 
+fracture energy (Gf). Compared with the traditional Mohr–Coulomb criterion, the modi-
+fied criterion can better describe the shear and tensile failure of the material, as shown in 
+Figure 2. 
+ 
+Figure 2. Mohr–Coulomb with Rankine tensile yield surface. 
+  
+Figure 1. The crack insertion procedure: ( a) failure plane, ( b) intra−element fracture, ( c) inter−
+element fracture.
+The ELFEN formula assumes that the new crack in the quasi−brittle material model
+is related to tensile deformation. The model under compressive load will expand in the
+orthogonal direction of the loading direction due to the Poisson effect, and the crack
+originates on the loading path and expands along the loading direction. Cai believes that
+the formation of typical shear bands observed in compression tests is actually a secondary
+process of interaction polymerization of extension cracks [12].
+The Mohr–Coulomb with Rankine tensile yield criterion is used to judge the failure of
+Brazilian discs under different loading conﬁgurations. The model includes ﬁve material
+parameters: cohesion (c), friction angle (ϕ), expansion angle (ψ), tensile strength (σt), and
+fracture energy (Gf). Compared with the traditional Mohr–Coulomb criterion, the modiﬁed
+criterion can better describe the shear and tensile failure of the material, as shown in
+Figure 2.
+Mathematics 2022, 10, x FOR PEER REVIEW 3 of 20 
+ 
+ 
+intra−element fracturing method with small grid size, a single small fracture can be in-
+serted according to the appropriate fracture stress direction, thereby obtaining a more real 
+fracture propagation behavior. Some studies show that this method successfully simulates 
+the fracture process of rock under static and dynamic loading [41–43]. 
+The ELFEN formula assumes that the new crack in the quasi −brittle material model 
+is related to tensile deformation. The model under compressive load will expand in the 
+orthogonal direction of the loading direction due to the Poisson effect, and the crack orig-
+inates on the loading path and expands along the loading direction. Cai believes that the 
+formation of typical shear bands observed in  compression tests is actually a secondary 
+process of interaction polymerization of extension cracks [12]. 
+ 
+(a) ( b) ( c) 
+Figure 1. The crack insertion procedure: (a) failure plane, (b) intra−element fracture, (c) inter−ele-
+ment fracture. 
+The Mohr–Coulomb with Rankine tensile yiel d criterion is used to judge the failure 
+of Brazilian discs under different loading configurations. The model includes five material 
+parameters: cohesion (c), friction angle (𝜑), expansion angle (𝜓), tensile strength (𝜎
+௧), and 
+fracture energy (Gf). Compared with the traditional Mohr–Coulomb criterion, the modi-
+fied criterion can better describe the shear and tensile failure of the material, as shown in 
+Figure 2. 
+ 
+Figure 2. Mohr–Coulomb with Rankine tensile yield surface. 
+  
+Figure 2. Mohr–Coulomb with Rankine tensile yield surface.
+The Mohr–Coulomb with Rankine tensile yield criterion combines the Mohr–Coulomb
+yield criterion and the Rankine tensile yield criterion. The Mohr–Coulomb yield criterion
+is used to judge shear failure and is described by:
+τ = c− σn tan ϕ (1)
+
+
+===== PAGE 4/19 =====
+Mathematics 2022, 10, 2681 4 of 19
+where τ is the shear stress, c is the cohesion, σn is the normal pressure, and ϕ is the friction
+angle. The Rankine tensile yield criterion is used to judge tensile failure and isdescribed by:
+σi− σt = 0 i = 1, 2, 3 (2)
+where σi is the principal stress and σt is the tensile strength. The cohesion of model
+decreases after plastic strain occurs, and the tensile strength is softened by the decrease in
+cohesion, as shown in Equation (3). This ensures that there is always normal stress on the
+failure shear surface.
+σt≤ c(1− sin ϕ)/ cos ϕ (3)
+The stress−strain relationship of the discrete crack model is shown in Figure 3, which
+includes an elastic part and a softening (plastic) part [44], and damage begins after peak
+intensity. The cracks can be introduced in a direction perpendicular to the principal strain
+and are assumed to rotate upon further loading to maintain this orthogonal relationship.
+Mathematics 2022, 10, x FOR PEER REVIEW 4 of 20 
+ 
+ 
+The Mohr–Coulomb with Rankine tensile yield criterion combines the Mohr–Cou-
+lomb yield criterion and the Rankine tensile yield criterion. The Mohr–Coulomb yield cri-
+terion is used to judge shear failure and is described by: 
+tanncτσ ϕ=−  (1)
+Where 𝜏 is the shear stress, 𝑐 is the cohesion, 𝜎௡ is the normal pressure, and 𝜑 is the 
+friction angle. The Rankine tensile yield criterion is used to judge tensile failure and is 
+described by: 
+0     1, 2,3it iσσ −= =  (2)
+where 𝜎௜ is the principal stress and 𝜎௧ is the tensile strength. The cohesion of model de-
+creases after plastic strain occurs, and the tens ile strength is softened by the decrease in 
+cohesion, as shown in Equation (3). This ensures that there is always normal stress on the 
+failure shear surface. 
+(1 sin ) / cost cσ ϕϕ≤−  (3)
+The stress−strain relationship of the discrete crack model is shown in Figure 3, which 
+includes an elastic part and a softening (plastic) part [44], and damage begins after peak 
+intensity. The cracks can be introduced in a direction perpendicular to the principal strain 
+and are assumed to rotate upon further loading to maintain this orthogonal relationship. 
+ 
+Figure 3. The stress−strain curve of discrete crack model. 
+In the post−peak region, the rotational crack formulation shows the anisotropic dam-
+age evolution by decreasing the elastic modulus in the direction of major principal stress, 
+and is formulated as: 
+(1 )d
+nn nn nnE Eσε ω ε== −  (4)
+where n-s is the local coordinate rela ted to the principal stress, Ed is the elastic damage 
+secant modulus, E is the Young’s modulus, and 𝜔 is the damage parameter. The scalar 
+damage evolution of the linear strain softening curve is defined by: 
+Figure 3. The stress−strain curve of discrete crack model.
+In the post−peak region, the rotational crack formulation shows the anisotropic
+damage evolution by decreasing the elastic modulus in the direction of major principal
+stress, and is formulated as:
+σnn = Edεnn = (1− ω)Eεnn (4)
+where n-s is the local coordinate related to the principal stress, Ed is the elastic damage
+secant modulus, E is the Young’s modulus, and ω is the damage parameter. The scalar
+damage evolution of the linear strain softening curve is deﬁned by:
+ω = ψ(ε)− 1
+ψ(ε) (5)
+where ψ(ε) is a function of strain described by [45]:
+For ε≤ σt
+E ψ(ε) = 1 ω = 0
+For σt
+E < ε≤ σt
+E + σt
+Et ψ(ε) = E2ε
+Etσt+Eσt−Et Eε 0 < ω < 1
+For ε > σt
+E + σt
+Et ψ(ε)→ ∞ ω = 1
+(6)
+
+
+===== PAGE 5/19 =====
+Mathematics 2022, 10, 2681 5 of 19
+where Et is the tangential softening modulus. The fracture energy Gf is an important
+parameter for fracture development. It refers to the energy required to generate continuous
+cracks per unit area, which is deﬁned as:
+G f =
+∫
+σdu =
+∫
+σε(s)ds (7)
+where σ is the tensile stress and u is the tensile displacement. The fracture energy is related
+to the stress intensity factor (KIC) and elastic modulus (E):
+G f = K2
+IC
+E (8)
+The localized bandwidth lc of the linear slope softening model is integrated to obtain:
+Et =− σ2
+t lc
+2G f
+(9)
+2.2. Numerical Model
+The three loading conﬁgurations commonly used in Brazilian testing are small diame-
+ter rod, ﬂat plate, and curved jaw. As shown in Figure 4, three Brazilian disc models with
+different loading conﬁgurations are built: small diameter loading rods (Type I), ﬂat loading
+platens (Type II), and curved loading jaws (Type III). The diameter of Brazilian discs is
+50 mm and the thickness is 25 mm. The two rods of Type I test are 2 mm in diameter. The
+loading speed is set to 0.5 mm/s and the corresponding strain rate is 0.01, which can be
+regarded as quasi−static loading.
+Mathematics 2022, 10, x FOR PEER REVIEW 6 of 20 
+ 
+ 
+ 
+(a) ( b) ( c) 
+Figure 4. Three Brazilian disc models and meshes under different loading configurations. (a) small 
+diameter loading rods (Type I), (b) flat loading platens (Type II), and (c) curved loading jaws (Type 
+III). Note: The loading rod of Type I is composed of a small semicircle and a small rectangle. The 
+semicircle part contacts the disc to transmit the lo ad, and the upper right corner of the rectangle is 
+used to record the load–displacement data. 
+Table 1. Material properties adopted in Brazilian test. 
+Name Granite Disc Loading Platen 
+Young’s modulus (E, GPa) 43.2 211.00 
+Poisson’s ratio (ν) 0.23 0.29 
+Shear modulus (G, GPa) 17.5 - 
+Density (ρ, Ns2/mm4) 2.8 × 10 9 7.84 × 109 
+Cohesion (c, MPa) 50 - 
+Friction angle (𝜑) 34° - 
+Tensile strength (𝜎௧, MPa) 12.0 - 
+Fracture energy (Gf, N/mm) 0.05 - 
+Discrete contact parameters 
+Normal penalty (Pn, N/mm2) 43,200 211,000 
+Tangential penalty (Pt, N/mm2) 4320 21,100 
+Friction (γ) 0.1 0.1 
+Mesh size (mm) 0.5 0.5 
+Contact type Node −Edge Node −Edge 
+3. Results 
+3.1. Load Versus Displacement Curve 
+The load and displacement are recorded th rough the loading plate. The horizontal 
+direction is the X direction and the vertical direction is the Y direction. Figure 5 is the load–
+displacement curve for the Type I Brazilian disc testing. The peak load and peak displace-
+ment are 20.7 kN and 0.189 mm, respectively. The load–displacement curve before the 
+peak value is approximately a straight line, and the vertical stress at the contact part 
+Figure 4. Three Brazilian disc models and meshes under different loading conﬁgurations. (a) small
+diameter loading rods (Type I), (b) ﬂat loading platens (Type II), and (c) curved loading jaws (Type
+III). Note: The loading rod of Type I is composed of a small semicircle and a small rectangle. The
+semicircle part contacts the disc to transmit the load, and the upper right corner of the rectangle is
+used to record the load–displacement data.
+
+
+===== PAGE 6/19 =====
+Mathematics 2022, 10, 2681 6 of 19
+The mechanical parameters of a granite are selected as the parameters of the Brazilian
+disc and the mechanical parameters of loading platen and granite disc are shown in Table 1.
+The material properties of the granite disc come from Li’s research [ 24,46]. The failure
+energy of hard and brittle materials are the range of 0.01 N/mm to 0.3 N/mm [ 47], and
+0.05 N/mm is used as the failure energy of granite in this study. The normal penalty is
+generally 1.0 times the elastic modulus, and the tangential penalty is 0.1 times the normal
+penalty. The friction refers to the friction between the disc and loading plate. The element
+size of model is 0.5 mm, and the diameter of disc is 100 times the element size, which
+ensures that the element size can obtain accurate crack propagation. The inﬂuence of the
+mesh size is shown in Appendix A.
+Table 1. Material properties adopted in Brazilian test.
+Name Granite Disc Loading Platen
+Young’s modulus (E, GPa) 43.2 211.00
+Poisson’s ratio (ν) 0.23 0.29
+Shear modulus (G, GPa) 17.5 -
+Density (ρ, Ns2/mm4) 2.8 × 109 7.84× 109
+Cohesion (c, MPa) 50 -
+Friction angle (ϕ ) 34 ◦ -
+Tensile strength (σt , MPa) 12.0 -
+Fracture energy (Gf, N/mm) 0.05 -
+Discrete contact parameters
+Normal penalty (Pn, N/mm2) 43,200 211,000
+Tangential penalty (Pt,
+N/mm2) 4320 21,100
+Friction (γ) 0.1 0.1
+Mesh size (mm) 0.5 0.5
+Contact type Node −Edge Node −Edge
+3. Results
+3.1. Load Versus Displacement Curve
+The load and displacement are recorded through the loading plate. The horizontal
+direction is the X direction and the vertical direction is the Y direction. Figure 5 is the
+load–displacement curve for the Type I Brazilian disc testing. The peak load and peak
+displacement are 20.7 kN and 0.189 mm, respectively. The load–displacement curve before
+the peak value is approximately a straight line, and the vertical stress at the contact
+part between the rod and disc is much greater than that at other positions. Due to the
+small contact area between the rod and the disc, there is a large local compression stress
+concentration. When the macro crack almost penetrates the disc after the peak load, there
+is a certain vertical stress on both sides of the crack, and the vertical stress in other areas is
+very small.
+Figure 6 is the load−displacement curve for the Type II Brazilian disc testing. The peak
+load and peak displacement are 23.8 kN and 0.126 mm, respectively. The load–displacement
+curve of the Type II test is similar to that of Type I. The stress concentration of the disc
+before the peak load under the Type II test is less than that of Type I. After the peak load,
+the vertical stress distribution of the disc is more evenly distributed on both sides of the
+crack. There are some arc−shaped stress zones around the vertical main crack, and the
+value of the arc−shaped stress zone decreases from the center to the circumference. The
+crack inside the disc is consistent with the loading direction and the occurrence of a straight
+crack is related to the spreading of stress propagation.
+
+
+===== PAGE 7/19 =====
+Mathematics 2022, 10, 2681 7 of 19
+Mathematics 2022, 10, x FOR PEER REVIEW 7 of 20 
+ 
+ 
+between the rod and disc is much greater than that at other positions. Due to the small 
+contact area between the rod and the disc, there is a large local compression stress con-
+centration. When the macro crack almost penetr ates the disc after the peak load, there is 
+a certain vertical stress on both sides of the cr ack, and the vertical stress in other areas is 
+very small. 
+ 
+Figure 5. Load−displacement curves for the Type I Brazilian disc testing. 
+Figure 6 is the load −displacement curve for the Type II Brazilian disc testing. The 
+peak load and peak displacement are 23.8 kN and 0.126 mm, respectively. The load–dis-
+placement curve of the Type II test is similar to that of Type I. The stress concentration of 
+the disc before the peak load under the Type II test is less than that of Type I. After the 
+peak load, the vertical stress distribution of the disc is more evenly distributed on both 
+sides of the crack. There are some arc−shaped stress zones around the vertical main crack, 
+and the value of the arc−shaped stress zone decreases from the center to the circumference. 
+The crack inside the disc is consistent with the loading direction and the occurrence of a 
+straight crack is related to the spreading of stress propagation. 
+ 
+Figure 6. Load–displacement curves for the Type II Brazilian disc testing. 
+Figure 5. Load−displacement curves for the Type I Brazilian disc testing.
+Mathematics 2022, 10, x FOR PEER REVIEW 7 of 20 
+ 
+ 
+between the rod and disc is much greater than that at other positions. Due to the small 
+contact area between the rod and the disc, there is a large local compression stress con-
+centration. When the macro crack almost penetr ates the disc after the peak load, there is 
+a certain vertical stress on both sides of the cr ack, and the vertical stress in other areas is 
+very small. 
+ 
+Figure 5. Load−displacement curves for the Type I Brazilian disc testing. 
+Figure 6 is the load −displacement curve for the Type II Brazilian disc testing. The 
+peak load and peak displacement are 23.8 kN and 0.126 mm, respectively. The load–dis-
+placement curve of the Type II test is similar to that of Type I. The stress concentration of 
+the disc before the peak load under the Type II test is less than that of Type I. After the 
+peak load, the vertical stress distribution of the disc is more evenly distributed on both 
+sides of the crack. There are some arc−shaped stress zones around the vertical main crack, 
+and the value of the arc−shaped stress zone decreases from the center to the circumference. 
+The crack inside the disc is consistent with the loading direction and the occurrence of a 
+straight crack is related to the spreading of stress propagation. 
+ 
+Figure 6. Load–displacement curves for the Type II Brazilian disc testing. 
+Figure 6. Load–displacement curves for the Type II Brazilian disc testing.
+Figure 7 is the load–displacement curve for the Type III Brazilian disc testing. The peak
+load and peak displacement are 24.1 kN and 0.103 mm, respectively. The load–displacement
+curve of the Type III test before peak value is similar to that of Type II and Type I. After the
+crack penetrates the disc, the disc still has a certain bearing capacity, due to the contact area
+being larger than the Type II and Type I test. The stress concentration of the disc before
+the peak load of the Type III test is less than that of Type II and Type I, and the vertical
+stress distribution of the disc is more uniform in the whole loading stage. A more dense
+arc−shaped stress zone appears around the vertical main crack.
+
+
+===== PAGE 8/19 =====
+Mathematics 2022, 10, 2681 8 of 19
+Mathematics 2022, 10, x FOR PEER REVIEW 8 of 20 
+ 
+ 
+Figure 7 is the load–displacement curve fo r the Type III Brazilian disc testing. The 
+peak load and peak displacement are 24.1 kN and 0.103 mm, respectively. The load–dis-
+placement curve of the Type III test before peak value is similar to that of Type II and Type 
+I. After the crack penetrates the disc, the disc  still has a certain bearing capacity, due to 
+the contact area being larger than the Type II and Type I test. The stress concentration of 
+the disc before the peak load of the Type III test is less than that of Type II and Type I, and 
+the vertical stress distribution of the disc is more uniform in the whole loading stage. A 
+more dense arc−shaped stress zone appears around the vertical main crack. 
+ 
+Figure 7. Load–displacement curves for the Type III Brazilian disc testing. 
+3.2. Fracture Process 
+In order to express the whole fracture process of the disc, the crack propagation pro-
+cess is divided into four parts: crack initiation, crack propagation, crack penetration, and 
+final failure. Figure 8 is the fracture process for the Type I Brazilian disc testing. The crack 
+of the Type I test starts at the end of the disc, then develops towards the center of the disc, 
+and finally penetrates the disc . The disc is finally divided into two halves by the main 
+crack. Although the final failur e mode is good under Type I testing, the crack initiation 
+point is located at the end of the disc due to the high degree of compressive stress concen-
+tration. It was also found by the digital image correlation method in Li’s physical test of 
+five types of rocks [24]. 
+ 
+Figure 8. Failure process for the Type I Brazilian disc testing. 
+Figure 7. Load–displacement curves for the Type III Brazilian disc testing.
+3.2. Fracture Process
+In order to express the whole fracture process of the disc, the crack propagation process
+is divided into four parts: crack initiation, crack propagation, crack penetration, and ﬁnal
+failure. Figure 8 is the fracture process for the Type I Brazilian disc testing. The crack of the
+Type I test starts at the end of the disc, then develops towards the center of the disc, and
+ﬁnally penetrates the disc. The disc is ﬁnally divided into two halves by the main crack.
+Although the ﬁnal failure mode is good under Type I testing, the crack initiation point is
+located at the end of the disc due to the high degree of compressive stress concentration. It
+was also found by the digital image correlation method in Li’s physical test of ﬁve types of
+rocks [24].
+Mathematics 2022, 10, x FOR PEER REVIEW 8 of 20 
+ 
+ 
+Figure 7 is the load–displacement curve fo r the Type III Brazilian disc testing. The 
+peak load and peak displacement are 24.1 kN and 0.103 mm, respectively. The load–dis-
+placement curve of the Type III test before peak value is similar to that of Type II and Type 
+I. After the crack penetrates the disc, the disc  still has a certain bearing capacity, due to 
+the contact area being larger than the Type II and Type I test. The stress concentration of 
+the disc before the peak load of the Type III test is less than that of Type II and Type I, and 
+the vertical stress distribution of the disc is more uniform in the whole loading stage. A 
+more dense arc−shaped stress zone appears around the vertical main crack. 
+ 
+Figure 7. Load–displacement curves for the Type III Brazilian disc testing. 
+3.2. Fracture Process 
+In order to express the whole fracture process of the disc, the crack propagation pro-
+cess is divided into four parts: crack initiation, crack propagation, crack penetration, and 
+final failure. Figure 8 is the fracture process for the Type I Brazilian disc testing. The crack 
+of the Type I test starts at the end of the disc, then develops towards the center of the disc, 
+and finally penetrates the disc . The disc is finally divided into two halves by the main 
+crack. Although the final failur e mode is good under Type I testing, the crack initiation 
+point is located at the end of the disc due to the high degree of compressive stress concen-
+tration. It was also found by the digital image correlation method in Li’s physical test of 
+five types of rocks [24]. 
+ 
+Figure 8. Failure process for the Type I Brazilian disc testing. 
+Figure 8. Failure process for the Type I Brazilian disc testing.
+Figure 9 is the fracture process for the Type II Brazilian disc testing. The crack in
+the Type II test starts from the center of the disc, then develops to both ends of the disc,
+and ﬁnally penetrates the disc. The disc was eventually divided into two halves, and the
+damage degree of the end of the disc is greater than that of the center. Although the end
+failure of the disc is serious under the Type II testing, the crack initiation point is close to
+the center of the disc, which is consistent with the hypothesis of the Brazilian disc test.
+
+
+===== PAGE 9/19 =====
+Mathematics 2022, 10, 2681 9 of 19
+Mathematics 2022, 10, x FOR PEER REVIEW 9 of 20 
+ 
+ 
+Figure 9 is the fracture process for the Type II Brazilian disc testing. The crack in the 
+Type II test starts from the center of the disc, then develops to both ends of the disc, and 
+finally penetrates the disc. The disc was eventually divided into two halves, and the dam-
+age degree of the end of the disc is greater than that of the center. Although the end failure 
+of the disc is serious under the Type II testin g, the crack initiation point is close to the 
+center of the disc, which is consistent with the hypothesis of the Brazilian disc test. 
+ 
+Figure 9. Failure process for the Type II Brazilian disc testing. 
+Figure 10 is the fracture process for the Type III Brazilian disc testing. The crack in 
+the Type III test starts from the center of the disc and then develops to both ends of the 
+disc. When the main crack penetrates the disc, the secondary cracks are generated on both 
+sides of the main crack. The disc is finally divided into two parts, accompanied by obvious 
+secondary cracks. Although four secondary cracks appeared at the end of the disc under 
+Type III testing, the starting point of the main  crack was close to the center of the disc, 
+which was also consistent with the hypothesis of the Brazilian disc test. 
+ 
+Figure 10. Failure process for the Type III Brazilian disc testing. 
+3.3. Stress Distribution in Central Line 
+As shown in Figure 11, a horizontal stress monitoring line is arranged in the center 
+of the Brazilian disc. Figure 12 is the horizontal stress X-X distribution in the monitoring 
+line for Type I testing under an external load of 10 kN. It shows that the horizontal stress 
+distribution within the range of less than 20mm from the center is relatively uniform, and 
+the horizontal tensile stress is approximately 5.08 MPa. When the distance from the center 
+Figure 9. Failure process for the Type II Brazilian disc testing.
+Figure 10 is the fracture process for the Type III Brazilian disc testing. The crack in
+the Type III test starts from the center of the disc and then develops to both ends of the
+disc. When the main crack penetrates the disc, the secondary cracks are generated on both
+sides of the main crack. The disc is ﬁnally divided into two parts, accompanied by obvious
+secondary cracks. Although four secondary cracks appeared at the end of the disc under
+Type III testing, the starting point of the main crack was close to the center of the disc,
+which was also consistent with the hypothesis of the Brazilian disc test.
+Mathematics 2022, 10, x FOR PEER REVIEW 9 of 20 
+ 
+ 
+Figure 9 is the fracture process for the Type II Brazilian disc testing. The crack in the 
+Type II test starts from the center of the disc, then develops to both ends of the disc, and 
+finally penetrates the disc. The disc was eventually divided into two halves, and the dam-
+age degree of the end of the disc is greater than that of the center. Although the end failure 
+of the disc is serious under the Type II testin g, the crack initiation point is close to the 
+center of the disc, which is consistent with the hypothesis of the Brazilian disc test. 
+ 
+Figure 9. Failure process for the Type II Brazilian disc testing. 
+Figure 10 is the fracture process for the Type III Brazilian disc testing. The crack in 
+the Type III test starts from the center of the disc and then develops to both ends of the 
+disc. When the main crack penetrates the disc, the secondary cracks are generated on both 
+sides of the main crack. The disc is finally divided into two parts, accompanied by obvious 
+secondary cracks. Although four secondary cracks appeared at the end of the disc under 
+Type III testing, the starting point of the main  crack was close to the center of the disc, 
+which was also consistent with the hypothesis of the Brazilian disc test. 
+ 
+Figure 10. Failure process for the Type III Brazilian disc testing. 
+3.3. Stress Distribution in Central Line 
+As shown in Figure 11, a horizontal stress monitoring line is arranged in the center 
+of the Brazilian disc. Figure 12 is the horizontal stress X-X distribution in the monitoring 
+line for Type I testing under an external load of 10 kN. It shows that the horizontal stress 
+distribution within the range of less than 20mm from the center is relatively uniform, and 
+the horizontal tensile stress is approximately 5.08 MPa. When the distance from the center 
+Figure 10. Failure process for the Type III Brazilian disc testing.
+3.3. Stress Distribution in Central Line
+As shown in Figure 11, a horizontal stress monitoring line is arranged in the center
+of the Brazilian disc. Figure 12 is the horizontal stress X-X distribution in the monitoring
+line for Type I testing under an external load of 10 kN. It shows that the horizontal stress
+distribution within the range of less than 20 mm from the center is relatively uniform, and
+the horizontal tensile stress is approximately 5.08 MPa. When the distance from the center
+is more than 20 mm, the horizontal stress changes rapidly from tensile stress to compressive
+stress with a large value. When the distance from the center is 24.5 mm, the horizontal
+compressive stress reaches 90 MPa.
+
+
+===== PAGE 10/19 =====
+Mathematics 2022, 10, 2681 10 of 19
+Mathematics 2022, 10, x FOR PEER REVIEW 10 of 20 
+ 
+ 
+is more than 20 mm, the horizontal stress changes rapidly from tensile stress to compres-
+sive stress with a large value. When the distance from the center is 24.5 mm, the horizontal 
+compressive stress reaches 90 MPa. 
+Figure 13 is the horizontal stress X-X distribution in the monitoring line for Type II 
+testing under an external load of 10 kN. It shows that the horizontal stress is approxi-
+mately a tensile stress of 5.02 MPa within the range of less than 18 mm from the center. 
+When the distance from the center is more than 18 mm, the horizontal stress changes rap-
+idly from tensile stress to compressive stress with a large value. When the distance from 
+the center is 24.5 mm, the horizontal compressive stress reaches 78 MPa. 
+Figure 14 is the horizontal stress X-X distribution in the monitoring line for Type III 
+testing under an external load of 10 kN. It shows that the horizontal stress is approxi-
+mately a tensile stress of 4.96 MPa within the range of less than 18 mm from the center. 
+When the distance from the center is more than 18 mm, the horizontal stress changes rap-
+idly from tensile stress to compressive stress with a large value. When the distance from 
+the center is 24.5 mm, the horizontal compressive stress reaches 77 MPa. 
+ 
+Figure 11. Location of stress monitoring line in Brazilian disc. 
+ 
+Figure 12. The stress X−X distribution in the monitoring line for Type I testing under external load 
+of 10 kN. 
+Figure 11. Location of stress monitoring line in Brazilian disc.
+Mathematics 2022, 10, x FOR PEER REVIEW 10 of 20 
+ 
+ 
+is more than 20 mm, the horizontal stress changes rapidly from tensile stress to compres-
+sive stress with a large value. When the distance from the center is 24.5 mm, the horizontal 
+compressive stress reaches 90 MPa. 
+Figure 13 is the horizontal stress X-X distribution in the monitoring line for Type II 
+testing under an external load of 10 kN. It shows that the horizontal stress is approxi-
+mately a tensile stress of 5.02 MPa within the range of less than 18 mm from the center. 
+When the distance from the center is more than 18 mm, the horizontal stress changes rap-
+idly from tensile stress to compressive stress with a large value. When the distance from 
+the center is 24.5 mm, the horizontal compressive stress reaches 78 MPa. 
+Figure 14 is the horizontal stress X-X distribution in the monitoring line for Type III 
+testing under an external load of 10 kN. It shows that the horizontal stress is approxi-
+mately a tensile stress of 4.96 MPa within the range of less than 18 mm from the center. 
+When the distance from the center is more than 18 mm, the horizontal stress changes rap-
+idly from tensile stress to compressive stress with a large value. When the distance from 
+the center is 24.5 mm, the horizontal compressive stress reaches 77 MPa. 
+ 
+Figure 11. Location of stress monitoring line in Brazilian disc. 
+ 
+Figure 12. The stress X−X distribution in the monitoring line for Type I testing under external load 
+of 10 kN. 
+Figure 12. The stress X−X distribution in the monitoring line for Type I testing under external load
+of 10 kN.
+Figure 13 is the horizontal stress X-X distribution in the monitoring line for Type II
+testing under an external load of 10 kN. It shows that the horizontal stress is approximately
+a tensile stress of 5.02 MPa within the range of less than 18 mm from the center. When the
+distance from the center is more than 18 mm, the horizontal stress changes rapidly from
+tensile stress to compressive stress with a large value. When the distance from the center is
+24.5 mm, the horizontal compressive stress reaches 78 MPa.
+
+
+===== PAGE 11/19 =====
+Mathematics 2022, 10, 2681 11 of 19
+Mathematics 2022, 10, x FOR PEER REVIEW 11 of 20 
+ 
+ 
+ 
+Figure 13. The stress X−X distribution in the monitoring line for Type II testing under external load 
+of 10 kN. 
+ 
+Figure 14. The stress X−X distribution in the monitoring line for Type III testing under external load 
+of 10 kN. 
+Comparing Figures 12–14, it can be seen that under the same load, the stress concen-
+tration on the stress monitoring line of the Type I test is the most obvious. The stress con-
+centration of Type II and Type III tests decrease in turn, which can also be seen from Fig-
+ures 5–7. Under the same external load, the difference of the maximum tensile stress 
+within 18 mm (0.7 times the disc radius) of the center for the three Types of tests is small, 
+and the difference is mainly reflected in the compressive stress at the end of the disc. Type 
+III testing is beneficial for reducing stress conc entrations at the ends of the disc, which is 
+conducive to the initiation of cracks in the center of the disc. 
+3.4. Evolution of Fracture Process Zone 
+The plastic strain law in the model has been described in Figure 3. The strain gener-
+ated after the peak elastic strain is defined as the plastic strain, which is used to character-
+ize the fracture process zone before fracture. Figure 15 is the plastic strain evolution with 
+load for the Type I loading. When the external load is 6.8 kN, two plastic zones appear in 
+Figure 13. The stress X−X distribution in the monitoring line for Type II testing under external load
+of 10 kN.
+Figure 14 is the horizontal stress X-X distribution in the monitoring line for Type III
+testing under an external load of 10 kN. It shows that the horizontal stress is approximately
+a tensile stress of 4.96 MPa within the range of less than 18 mm from the center. When the
+distance from the center is more than 18 mm, the horizontal stress changes rapidly from
+tensile stress to compressive stress with a large value. When the distance from the center is
+24.5 mm, the horizontal compressive stress reaches 77 MPa.
+Mathematics 2022, 10, x FOR PEER REVIEW 11 of 20 
+ 
+ 
+ 
+Figure 13. The stress X−X distribution in the monitoring line for Type II testing under external load 
+of 10 kN. 
+ 
+Figure 14. The stress X−X distribution in the monitoring line for Type III testing under external load 
+of 10 kN. 
+Comparing Figures 12–14, it can be seen that under the same load, the stress concen-
+tration on the stress monitoring line of the Type I test is the most obvious. The stress con-
+centration of Type II and Type III tests decrease in turn, which can also be seen from Fig-
+ures 5–7. Under the same external load, the difference of the maximum tensile stress 
+within 18 mm (0.7 times the disc radius) of the center for the three Types of tests is small, 
+and the difference is mainly reflected in the compressive stress at the end of the disc. Type 
+III testing is beneficial for reducing stress conc entrations at the ends of the disc, which is 
+conducive to the initiation of cracks in the center of the disc. 
+3.4. Evolution of Fracture Process Zone 
+The plastic strain law in the model has been described in Figure 3. The strain gener-
+ated after the peak elastic strain is defined as the plastic strain, which is used to character-
+ize the fracture process zone before fracture. Figure 15 is the plastic strain evolution with 
+load for the Type I loading. When the external load is 6.8 kN, two plastic zones appear in 
+Figure 14. The stress X−X distribution in the monitoring line for Type III testing under external load
+of 10 kN.
+Comparing Figures 12–14, it can be seen that under the same load, the stress con-
+centration on the stress monitoring line of the Type I test is the most obvious. The stress
+concentration of Type II and Type III tests decrease in turn, which can also be seen from
+Figures 5–7. Under the same external load, the difference of the maximum tensile stress
+within 18 mm (0.7 times the disc radius) of the center for the three Types of tests is small,
+and the difference is mainly reﬂected in the compressive stress at the end of the disc. Type
+III testing is beneﬁcial for reducing stress concentrations at the ends of the disc, which is
+conducive to the initiation of cracks in the center of the disc.
+
+
+===== PAGE 12/19 =====
+Mathematics 2022, 10, 2681 12 of 19
+3.4. Evolution of Fracture Process Zone
+The plastic strain law in the model has been described in Figure 3. The strain generated
+after the peak elastic strain is deﬁned as the plastic strain, which is used to characterize
+the fracture process zone before fracture. Figure 15 is the plastic strain evolution with load
+for the Type I loading. When the external load is 6.8 kN, two plastic zones appear in the
+contact part between the disc and the rod. When the external load is 20.6 kN, the plastic
+strain at the end of the disc is approximately 0.2%, which indicates that the damage at the
+end is obvious. As the loading progresses, the crack initiates from the plastic zone at the
+bottom of the disc. At 19.2 kN, after the peak load, the plastic zone develops rapidly to the
+center of the disc, and the crack develops rapidly in the plastic zone. Finally, the plastic
+zone continues to develop rapidly throughout the disc, resulting in a rapid decrease in the
+load−carrying capacity of the disc.
+Mathematics 2022, 10, x FOR PEER REVIEW 12 of 20 
+ 
+ 
+the contact part between the disc and the rod. When the external load is 20.6 kN, the plastic 
+strain at the end of the disc is approximately 0.2%, which indicates that the damage at the 
+end is obvious. As the loading progresses, the crack initiates from the plastic zone at the 
+bottom of the disc. At 19.2 kN, after the peak load, the plastic zone develops rapidly to the 
+center of the disc, and the crack develops rapi dly in the plastic zone. Finally, the plastic 
+zone continues to develop rapidly throughout the disc, resulting in a rapid decrease in the 
+load−carrying capacity of the disc. 
+  
+(a) ( b) 
+  
+(c) ( d) 
+Figure 15. The plastic strain evolution with load for the Type I testing: ( a) 6.8 kN, ( b) 20.6 kN, ( c) 
+19.2 kN (post−peak), (d) 4.2 kN (post−peak). 
+Figure 16 is the plastic strain evolution with  load for the Type II loading. When the 
+external load is 17.5 kN, the plastic zone appears in the contact part between the disc and 
+the flat platen. When the external load is 22.0 kN, the plastic zone develops rapidly in the 
+center of the disc. As the loading progresses, the crack initiates from the center of the plas-
+tic zone of the disc. At 20.0 kN, after the peak load, the plastic zone continues to develop 
+rapidly throughout the disc and a crack develops rapidly in the plastic zone. At 7.7 kN, 
+after the peak load, two triangular plastic zones are formed at the end of the disc, which 
+is the cause of shear failure at the end of the disc under Type II loading. 
+Figure 15. The plastic strain evolution with load for the Type I testing: (a) 6.8 kN, (b) 20.6 kN, (c) 19.2 kN
+(post−peak), (d) 4.2 kN (post−peak).
+Figure 16 is the plastic strain evolution with load for the Type II loading. When the
+external load is 17.5 kN, the plastic zone appears in the contact part between the disc and
+the ﬂat platen. When the external load is 22.0 kN, the plastic zone develops rapidly in the
+center of the disc. As the loading progresses, the crack initiates from the center of the plastic
+
+
+===== PAGE 18/19 =====
+Mathematics 2022, 10, 2681 18 of 19
+Mathematics 2022, 10, x FOR PEER REVIEW 18 of 20 
+ 
+ 
+ 
+Figure A3. The influence of mesh size on the loading curve for the Type III Brazilian testing. 
+References 
+1. Dan, D.Q.; Konietzky, H.; Herbst, M. Brazilian tensile strength tests on some anisotropic rocks. Int. J. Rock Mech. Min. Sci. 2013, 
+58, 1–7. https://doi.org/10.1016/j.ijrmms.2012.08.010. 
+2. Zhou, J.; Zhang, L.Q.; Yang, D.X.; Braun, A.; Han, Z.H. Investigation of the Quasi-Brittle Failure of Alashan Granite Viewed 
+from Laboratory Experiments and Grain-Based Discrete Element Modeling. Materials 2017, 10, 835. 
+https://doi.org/10.3390/ma10070835. 
+3. Zhu, Q.Q.; Li, D.Y.; Han, Z.Y.; Li, X.B.; Zhou, Z.L. Mechanical properties and fracture evolution of sandstone specimens 
+containing different inclusions  under uniaxial compression. Int. J. Rock Mech. Min. Sci. 2019, 115, 33–47. 
+https://doi.org/10.1016/j.ijrmms.2019.01.010. 
+4. Tao, R.; Sharifzadeh, M.; Zhang, Y.; Feng, X.-T. Analysis of Mafic rocks Microstructure damage and failure Process under 
+Compression Test Using Quantitative Scanning Electron Microscopy and Digital Images Processing. Eng. Fract. Mech. 2020, 231, 
+107019. https://doi.org/10.1016/j.engfracmech.2020.107019. 
+5. Xiao, P.; Li, D.; Zhao, G.; Liu, H. New criterion for the spalli ng failure of deep rock engineering based on energy release. Int. J. 
+Rock Mech. Min. Sci. 2021, 148, 1–12. https://doi.org/10.1016/j.ijrmms.2021.104943. 
+6. Li, D.; Li, X.; Li, C.C. Experimental Studies of Mechanical Properties of Two Rocks Under Direct Compression and Tension. 
+Chin. J. Rock Mech. Eng. 2010, 29, 624–632. 
+7. Erarslan, N.; Liang, Z.Z.; Williams, D.J. Experimental and Numerical Studies on Determination of Indirect Tensile Strength of 
+Rocks. Rock Mech. Rock Eng. 2012, 45, 739–751. https://doi.org/10.1007/s00603-011-0205-y. 
+8. Hashiba, K.; Fukui, K. Effect of Water on the Deformation and Failure of Rock in Uniaxial Tension. Rock Mech. Rock Eng. 2015, 
+48, 1751–1761. https://doi.org/10.1007/s00603-014-0674-x. 
+9. Li, H.B.; Zhao, J.; Li, T.J. Micromechanical modelling of the mechanical properties of a granite under dynamic uniaxial 
+compressive loads. Int. J. Rock Mech. Min. Sci. 2000, 37, 923–935. https://doi.org/10.1016/s1365-160900025-3. 
+10. Wong, L.N.Y.; Einstein, H.H. Crack Coalescence in Molded Gypsum and Carrara Marble: Part 2-Microscopic Observations and 
+Interpretation. Rock Mech. Rock Eng. 2009, 42, 513–545. https://doi.org/10.1007/s00603-008-0003-3. 
+11. Xiao, P.; Li, D.; Zhao, G.; Zhu, Q.; Liu, H.; Zhang, C. Mechanical  properties and failure behavior of rock with different flaw 
+inclinations under coupled static and dynamic loads. J. Cent. South Univ. 2020, 27, 2945–2958. 
+12. Cai, M. Influence of intermediate principal stress on rock fr acturing and strength near exca vation boundaries-Insight from 
+numerical modeling. Int. J. Rock Mech. Min. Sci. 2008, 45, 763–772. https://doi.org/10.1016/j.ijrmms.2007.07.026. 
+13. Carneiro, F. A new method to determine the tensile strength of  concrete. In Proceedings of the 5th Meeting of the Brazilian 
+Association for Technical Rules (“Associacao Brasileire de Normas Tecnicas—ABNT”). Brazil, September, 1943. 
+14. Akazawa, T. New test method for evaluating internal stress due to compression of concrete: The splitting tension test. J. Jpn. 
+Soc. Civ. Eng. 1943, 29, 777–787. 
+15. Li, D.; Wong, L.N.Y. The Brazilian Disc Test for Rock Mechanics Applications: Review and New Insights. Rock Mech. Rock Eng. 
+2013, 46, 269–287. 
+Figure A3. The inﬂuence of mesh size on the loading curve for the Type III Brazilian testing.
+References
+1. Dan, D.Q.; Konietzky, H.; Herbst, M. Brazilian tensile strength tests on some anisotropic rocks. Int. J. Rock Mech. Min. Sci. 2013,
+58, 1–7. [CrossRef]
+2. Zhou, J.; Zhang, L.Q.; Yang, D.X.; Braun, A.; Han, Z.H. Investigation of the Quasi-Brittle Failure of Alashan Granite Viewed from
+Laboratory Experiments and Grain-Based Discrete Element Modeling. Materials 2017, 10, 835. [CrossRef]
+3. Zhu, Q.Q.; Li, D.Y.; Han, Z.Y.; Li, X.B.; Zhou, Z.L. Mechanical properties and fracture evolution of sandstone specimens containing
+different inclusions under uniaxial compression. Int. J. Rock Mech. Min. Sci. 2019, 115, 33–47. [CrossRef]
+4. Tao, R.; Sharifzadeh, M.; Zhang, Y.; Feng, X.-T. Analysis of Maﬁc rocks Microstructure damage and failure Process under
+Compression Test Using Quantitative Scanning Electron Microscopy and Digital Images Processing. Eng. Fract. Mech. 2020,
+231, 107019. [CrossRef]
+5. Xiao, P .; Li, D.; Zhao, G.; Liu, H. New criterion for the spalling failure of deep rock engineering based on energy release.Int. J.
+Rock Mech. Min. Sci. 2021, 148, 1–12. [CrossRef]
+6. Li, D.; Li, X.; Li, C.C. Experimental Studies of Mechanical Properties of Two Rocks Under Direct Compression and Tension. Chin.
+J. Rock Mech. Eng. 2010, 29, 624–632.
+7. Erarslan, N.; Liang, Z.Z.; Williams, D.J. Experimental and Numerical Studies on Determination of Indirect Tensile Strength of
+Rocks. Rock Mech. Rock Eng. 2012, 45, 739–751. [CrossRef]
+8. Hashiba, K.; Fukui, K. Effect of Water on the Deformation and Failure of Rock in Uniaxial Tension. Rock Mech. Rock Eng. 2015, 48,
+1751–1761. [CrossRef]
+9. Li, H.B.; Zhao, J.; Li, T.J. Micromechanical modelling of the mechanical properties of a granite under dynamic uniaxial compressive
+loads. Int. J. Rock Mech. Min. Sci. 2000, 37, 923–935. [CrossRef]
+10. Wong, L.N.Y.; Einstein, H.H. Crack Coalescence in Molded Gypsum and Carrara Marble: Part 2-Microscopic Observations and
+Interpretation. Rock Mech. Rock Eng. 2009, 42, 513–545. [CrossRef]
+11. Xiao, P .; Li, D.; Zhao, G.; Zhu, Q.; Liu, H.; Zhang, C. Mechanical properties and failure behavior of rock with different ﬂaw
+inclinations under coupled static and dynamic loads. J. Cent. South Univ. 2020, 27, 2945–2958. [CrossRef]
+12. Cai, M. Inﬂuence of intermediate principal stress on rock fracturing and strength near excavation boundaries-Insight from
+numerical modeling. Int. J. Rock Mech. Min. Sci. 2008, 45, 763–772. [CrossRef]
+13. Carneiro, F. A new method to determine the tensile strength of concrete. In Proceedings of the 5th Meeting of the Brazilian
+Association for Technical Rules (“Associacao Brasileire de Normas Tecnicas—ABNT”), Brazil, September 1943.
+14. Akazawa, T. New test method for evaluating internal stress due to compression of concrete: The splitting tension test. J. Jpn. Soc.
+Civ. Eng. 1943, 29, 777–787.
+15. Li, D.; Wong, L.N.Y. The Brazilian Disc Test for Rock Mechanics Applications: Review and New Insights.Rock Mech. Rock Eng.
+2013, 46, 269–287. [CrossRef]
+16. Yu, Y.; Zhang, J.X.; Zhang, J.C. A modiﬁed Brazilian disk tension test. Int. J. Rock Mech. Min. Sci. 2009, 46, 421–425. [CrossRef]
+17. Erarslan, N.; Williams, D.J. Experimental, numerical and analytical studies on tensile strength of rocks. Int. J. Rock Mech. Min. Sci.
+2012, 49, 21–30. [CrossRef]
+
+
+===== PAGE 19/19 =====
+Mathematics 2022, 10, 2681 19 of 19
+18. Komurlu, E.; Kesimal, A. Evaluation of Indirect Tensile Strength of Rocks Using Different Types of Jaws.Rock Mech. Rock Eng.
+2015, 48, 1723–1730. [CrossRef]
+19. Aliabadian, Z.; Zhao, G.F.; Russell, A.R. Crack development in transversely isotropic sandstone discs subjected to Brazilian tests
+observed using digital image correlation. Int. J. Rock Mech. Min. Sci. 2019, 119, 211–221. [CrossRef]
+20. Hudson, J.; Brown, E.; Rummel, F. The controlled failure of rock discs and rings loaded in diametral compression. Int. J. Rock
+Mech. Min. Sci. Geomech. Abstr. 1972, 9, 241–248. [CrossRef]
+21. Swab, J.J.; Yu, J.; Gamble, R.; Kilczewski, S. Analysis of the diametral compression method for determining the tensile strength of
+transparent magnesium aluminate spinel. Int. J. Fract. 2011, 172, 187–192. [CrossRef]
+22. GB/T 50266-99; National Standards Compilation Group of People’s Republic of China. Standard for Tests Method of Engineering
+Rock Masses. China Plan Press: Beijing, China, 1999.
+23. Mellor, M.; Hawkes, I. Measurement of tensile strength by diametral compression of discs and annuli. Eng. Geol. 1971, 5, 173–225.
+[CrossRef]
+24. Li, D.; Li, B.; Han, Z.; Zhu, Q. Evaluation on Rock Tensile Failure of the Brazilian Discs under Different Loading Conﬁgurations
+by Digital Image Correlation. Appl. Sci. 2020, 10, 5513. [CrossRef]
+25. Sgambitterra, E.; Lamuta, C.; Candamano, S.; Pagnotta, L. Brazilian disk test and digital image correlation: A methodology for
+the mechanical characterization of brittle materials. Mater. Struct. 2018, 51, 19. [CrossRef]
+26. ISRM. Suggested methods for determining tensile strength of rock materials. Int. J. Rock Mech. Min. Sci. Geomech. Abstr. 1978, 15,
+99–103. [CrossRef]
+27. Hondros, G. The evaluation of Poisson’s ratio and the modulus of materials of a low tensile resistance by the Brazilian (indirect
+tensile) test with particular reference to concrete. Aust. J. Appl. Sci. 1959, 10, 243–268.
+28. Yu, Y.; Yin, J.M.; Zhong, Z.W. Shape effects in the Brazilian tensile strength test and a 3D FEM correction.Int. J. Rock Mech. Min.
+Sci. 2006, 43, 623–627. [CrossRef]
+29. Markides, C.F.; Pazis, D.N.; Kourkoulis, S.K. Closed full-ﬁeld solutions for stresses and displacements in the Brazilian disk under
+distributed radial load. Int. J. Rock Mech. Min. Sci. 2010, 47, 227–237. [CrossRef]
+30. Markides, C.F.; Kourkoulis, S.K. The Stress Field in a Standardized Brazilian Disc: The Inﬂuence of the Loading Type Acting on
+the Actual Contact Length. Rock Mech. Rock Eng. 2012, 45, 145–158. [CrossRef]
+31. Yanagidani, T.; Sano, O.; Terada, M.; Ito, I. The observation of cracks propagating in diametrically-compressed rock discs.Int. J.
+Rock Mech. Min. Sci. Geomech. Abstr. 1978, 15, 225–235. [CrossRef]
+32. Stirling, R.A.; Simpson, D.J.; Davie, C.T. The application of digital image correlation to Brazilian testing of sandstone. Int. J. Rock
+Mech. Min. Sci. 2013, 60, 1–11. [CrossRef]
+33. Wei, M.; Dai, F.; Xu, N.; Zhao, T.; Xia, K.W. Experimental and numerical study on the fracture process zone and fracture toughness
+determination for ISRM-suggested semi-circular bend rock specimen. Eng. Fract. Mech. 2016, 154, 43–56. [CrossRef]
+34. Nallathambi, P .; Karihaloo, B. Determination of the specimen size independent fracture toughness of plain concrete.Mag. Concr.
+Res. 1986, 38, 67–76. [CrossRef]
+35. Xu, S.; Reinhardt, H. Determination of double-K criterion for crack propagation in quasi-brittle materials, Part I: Experimental
+investigation of crack propagation. Int. J. Fract. 1999, 98, 111–149. [CrossRef]
+36. Mahabadi, O.K.; Cottrell, B.E.; Grasselli, G. An Example of Realistic Modelling of Rock Dynamics Problems: FEM/DEM
+Simulation of Dynamic Brazilian Test on Barre Granite. Rock Mech. Rock Eng. 2010, 43, 707–716. [CrossRef]
+37. Feng, F.; Li, X.; Luo, L.; Zhao, X.; Chen, S.; Jiang, N.; Huang, W.; Wang, Y. Rockburst response in hard rock owing to excavation
+unloading of twin tunnels at great depth. Bull. Eng. Geol. Environ. 2021, 80, 7613–7631. [CrossRef]
+38. Cai, M.; Kaiser, P .K. Numerical simulation of the Brazilian test and the tensile strength of anisotropic rocks and rocks with
+pre-existing cracks. Int. J. Rock Mech. Min. Sci. 2004, 41, 450–451. [CrossRef]
+39. Hamdi, P .; Stead, D.; Elmo, D. Damage characterization during laboratory strength testing: A 3D-ﬁnite-discrete element approach.
+Comput. Geotech. 2014, 60, 33–46. [CrossRef]
+40. Mitelman, A.; Elmo, D. Analysis of tunnel support design to withstand spalling induced by blasting. T unn. Undergr. Space T echnol.
+2016, 51, 354–361. [CrossRef]
+41. Li, X.; Feng, F.; Li, D. Numerical simulation of rock failure under static and dynamic loading by splitting test of circular ring. Eng.
+Fract. Mech. 2018, 188, 184–201. [CrossRef]
+42. Feng, F.; Li, X.; Rostami, J.; Li, D. Modeling hard rock failure induced by structural planes around deep circular tunnels. Eng.
+Fract. Mech. 2019, 205, 152–174. [CrossRef]
+43. Xiao, P .; Li, D.; Zhao, G.; Liu, M. Experimental and Numerical Analysis of Mode I Fracture Process of Rock by Semi-Circular
+Bend Specimen. Mathematics 2021, 9, 1769. [CrossRef]
+44. Rockﬁeld. ELFEN Explicit/Implicit Manual, V .R.S.L.; Rockﬁeld: West Glamorgan, UK, 2013.
+45. Cai, M. Fracture Initiation and Propagation in a Brazilian Disc with a Plane Interface: A Numerical Study. Rock Mech. Rock Eng.
+2013, 46, 289–302. [CrossRef]
+46. Li, D.; Li, B.; Han, Z.; Zhu, Q.; Liu, M. Evaluation of Bi-modular Behavior of Rocks Subjected to Uniaxial Compression and
+Brazilian Tensile Testing. Rock Mech. Rock Eng. 2021, 54, 3961–3975. [CrossRef]
+47. Klerck, P .A. The Finite Element Modelling of Discrete Fracture in Quasi-Brittle Materials. Ph.D. Thesis, University of Wales
+Swansea, Wales Swansea, UK, 2000.

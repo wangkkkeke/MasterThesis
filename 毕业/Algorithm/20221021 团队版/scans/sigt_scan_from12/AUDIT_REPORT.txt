@@ -1,0 +1,20 @@
+## Field evidence
+- Doc: `FemDem_关键词输入格式.md` §2.1: col11=sig_t(Pa), col12=cfl, col13=tau_s(Pa)
+- Baseline MP col11=5e6 col13=5e6
+- Baseline BC: vy=2,-0.05,-1,-2,-3,-4,-5, step=*step 12000000
+- Baseline dt contains 1.20e-08: yes
+- Particles=26746 Material headers=5
+
+## Parameter table
+case | dir | sig_t_Pa | tau_s_Pa | kn | vy | dt_has_1.2e-8 | n_particle | sha16
+---|---|---|---|---|---|---|---|---
+sigt_05MPa | sigt_05MPa | 5e6 | 5e6 | 5e+07 | 2,-0.05,-1,-2,-3,-4,-5, | True | 26746 | 251adbff0ebd6067
+sigt_10MPa | sigt_10MPa | 1e7 | 5e6 | 5e+07 | 2,-0.05,-1,-2,-3,-4,-5, | True | 26746 | 2ab29cb5b9972950
+sigt_15MPa | sigt_15MPa | 1.5e7 | 5e6 | 5e+07 | 2,-0.05,-1,-2,-3,-4,-5, | True | 26746 | c050c5f5cedc8482
+sigt_20MPa | sigt_20MPa | 2e7 | 5e6 | 5e+07 | 2,-0.05,-1,-2,-3,-4,-5, | True | 26746 | 49ea9df4b4f65625
+sigt_25MPa | sigt_25MPa | 2.5e7 | 5e6 | 5e+07 | 2,-0.05,-1,-2,-3,-4,-5, | True | 26746 | 772f41f1438994ed
+
+## Diff summary (unified)
+Relative to baseline 12, each case differs only by: (1) one // SIGT_SCAN comment line; (2) MaterialParticle column[11] sig_t value; (3) output filename.
+AUDIT_PASS=True
+FemDem batch: NOT started (await review).

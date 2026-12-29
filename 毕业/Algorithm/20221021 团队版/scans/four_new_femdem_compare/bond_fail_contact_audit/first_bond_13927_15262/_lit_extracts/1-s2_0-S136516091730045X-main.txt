@@ -1,0 +1,906 @@
+
+
+===== PAGE 1/12 =====
+Contents lists available at ScienceDirect
+International Journal of
+Rock Mechanics & Mining Sciences
+journal homepage: www.elsevier.com/locate/ijrmms
+Numerical modelling of the contact condition of a Brazilian disk test and its
+inﬂuence on the tensile strength of rock
+Ruifu Yuan a,⁎
+, Baotang Shen b
+a School of Energy Science and Engineering, Henan Polytechnic University, Jiaozuo, Henan 454003, China
+b The Commonwealth Scienti ﬁc and Industrial Research Organisation (CSIRO), PO Box 883, Kenmore, Queensland 4069, Australia
+ARTICLE INFO
+Keywords:
+Brazilian disk test
+Contact condition
+Stress distribution
+Contact range
+Tensile strength
+ABSTRACT
+The stress distribution and failure process in the Brazilian test disk are numerically studied using the
+continuum-based discrete element method. The stress distribution in the immediate contact vicinity between
+disk and jaws with two types of contact conditions are compared, and the position of failure initiation is
+determined based on the generalised Gri ﬃ th criteria. Moreover, the whole process of the Brazilian test is
+modelled for disks with various material properties under two contact conditions and the modelled Brazilian
+tensile strengths of the disks are obtained. Numerical simulations show that the distribution of stress
+components in the vicinity of the contact have remarkable di ﬀerences between the two contact conditions,
+and the di ﬀerence increase with the increasing of loading level and disk's elastic modulus. However, the stress
+distributions exhibit almost no di ﬀerence on the disk's centre area. The disk's elastic modulus and the ratio of
+compressive strength to tensile strength are the main factors that in ﬂuence the distribution of stresses in the
+vicinity of the contact, thereby a ﬀecting the failure initiation and tensile strength, especially under no-cushion
+contact conditions. The thin plastic cushion can alleviate the stress concentration in the vicinity of the contact
+between the disk and jaws, and cracks initiating from the vicinity of the contact can be avoided for almost all of
+the rock-like materials. However, the enlarging contact ranges will result in a larger deviation between the test
+results and the real tensile strength. An improved Brazilian test method considering two contact conditions of
+with and without cushions for rock and rock-like material is proposed.
+1. Introduction
+Because of the convenience in preparing the specimens and
+conducting the tests, the Brazilian disk testing method has been widely
+used to obtain the tensile strength of rock and rock-like material. The
+Brazilian disk test was proposed independently by Carneiro and
+Akazawo in 1943. 1,2 Although various aspects of the Brazilian disk test
+were critically discussed in 1964, 3,4 it has been gradually accepted in
+international academia. In 1978, ISRM 5 presented a suggested method
+for performing the experiment using the apparatus schematically
+shown in Fig. 1 , and in 1988, ASTM established the speci ﬁcations for
+the testing procedure and the specimen preparation. 6 The apparatus
+consists of two steel loading jaws of prede ﬁned internal radius of
+curvature Rj=1.5Rs, where Rs is the radius of the specimen.
+The theory is based on two critical aspects: one is the biaxial
+stresses distribution in a circular disk with diametrically compressed 7
+(shown in Fig. 2 a and Eq. 1); the other is Gri ﬃ th's strength criterion,
+which can be simply described as the phenomenon of most rocks in
+biaxial stress ﬁelds failing in tension at their uniaxial tensile strength
+when one principal stress is tensile and the other ﬁnite principal stress
+is compressive with a magnitude not exceeding three times that of the
+tensile component
+8.
+σ P
+πD t=+ 2
+pθ
+s (1a)
+⎛
+⎝
+⎜
+⎞
+⎠
+⎟σ P
+πD t
+D
+Dr
+=− 2 1− 4
+−4
+pr
+s
+s
+s
+2
+2 2 (1b)
+where P is the load (kN), and Ds and t are the diameter and thickness of
+the specimen, respectively.
+However, in practice, the load P cannot pointedly bear on the
+specimen (i.e., as a line loads in three dimensions); rather, the load
+would result in a stress distribution over arcs (i.e., strips in three
+dimensions) of ﬁnite width; thus, the distribution of the principal stress
+components along the compressed diametric line vary with the width of
+ﬁnite arcs, especially in the immediate vicinity of the contact points of
+the jaws and the specimen ( Fig. 2 b). In 1959, Hondros
+9 provided the
+solution of the principle stress components σsr and σsθ as:
+http://dx.doi.org/10.1016/j.ijrmms.2017.01.010
+Received 22 December 2015; Received in revised form 19 September 2016; Accepted 13 January 2017
+⁎ Corresponding author.
+E-mail address: yrf@hpu.edu.cn (R. Yuan).
+International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+Available online 18 January 2017
+1365-1609/ © 2017 Published by Elsevier Ltd.
+MARK
+
+
+===== PAGE 2/12 =====
+⎛
+⎝⎜
+⎞
+⎠⎟σ P
+πD t
+α
+α=+ 2s i n 2 −1sθ
+s (2a)
+⎛
+⎝⎜
+⎞
+⎠⎟σ P
+πD t
+α
+α=− 2s i n 2 +1sr
+s (2b)
+If 2 α is less than 15°, then the error induced by the arc of contact
+for the approximate expression for σsθ is less than 2%; in this case, σpθ
+and σsθ have the same expression (Eq. 1a and Eq. 2a), despite the
+apparent di ﬀerence of the loading distribution. Therefore, the tensile
+strength of the specimen σt can be calculated by the component of σpθ
+in Eq. (1a) or σsθ in Eq. (2a), when P reaches its maximum value,
+namely, at the failure of the specimen.
+However, the principle stresses in the immediate vicinity of contact
+area are much higher than that at the centre area of disk specimens and
+are very sensitive to the variation in the contact conditions. The main
+problem is that it is the contact conditions themselves that determine
+whether failure will initiate in the central part of the specimen or in the
+vicinity of contact parts.
+Proceeding from the equality between the strains of two materials
+in contact area, Fairhurst, 3 Mellor and Hawkes, 10 and Fadeev 11
+represented the maximum contact stress. The jaws with internal
+curvature were proposed by Mellor and Hawkes, and accepted by
+ISRM and ASTM and widely used in Brazilian test. The contact
+conditions between the jaws and the disk were more consistent than
+the contact conditions for plane plates and small steel bars. Andreev
+12,13 provided the maximum stress in the Brazilian test and the breadth
+of the contact strip for both curve and plane loading devices and
+analysed the advantages of the soft inserts for a more uniform
+distribution of the loading. Based on the complex potentials method,
+the analytic results for the pressure distribution and the contact width
+was presented, considering the specimen and the jaws as a system of
+elastic bodies according to the approach of Kourkoulis and
+Markides
+14,15; however, the strain distribution, which exhibited a
+saddle shape, obtained by the Digital Image Correlation system in the
+test was not consistent with the loading types exerted on the specimen
+in the theoretical analysis. Markides and Kourkoulis's recent research
+16 focused on the in ﬂuence of jaw's curvature on the results of Brazilian
+disk test, they consider that the proper range of curvature (0,0.67) need
+to make the stress ﬁeld at the disk's centre independent of contact
+conditions while keeping at the same time the contact range large
+enough to reduce the stress concentrations and risk premature fracture
+initiation around the contact vicinity. With assumption of elliptic
+normal contact stresses and no contact friction between specimen
+and loading platens, Japaridze
+17 given the displacements and stresses
+distribution for various loading curvature and sti ﬀness and gotten the
+conclusion that the concentrated loads and corresponding equation of
+tensile stresses always gives a greater or smaller overestimation of
+maximum tensile stress in the centre of disk.
+Although such approaches were rather rough approximations of
+reality or even had evident limitations, they were widely considered
+and employed for test purposes. 18–24 The main reason for this situation
+is that it is generally accepted the stress ﬁeld in the centre area of disk
+does not vary obviously with the contact conditions. But, the local
+stress ﬁeld on the contact vicinity, which is critically in ﬂuenced by the
+contact length, the magnitude of the radial pressure, and also the
+relative deformability of the jaws and disk, vary signi ﬁcantly with the
+contact conditions. Therefore, the high magnitude of stress ﬁeld in the
+contact area often results in premature local factures; although it is just
+failure in a small region, it has a tremendous e ﬀect on the whole stress
+distribution, or even the validity of the Brazilian test.
+In this context, a numerical method named CDEM (Continuum-
+based discrete element method), which combines the FEM (Finite
+Element Method) and the DEM (Discrete Element Method), is able to
+model continuous or discontinuous deformation and asymptotic failure
+under static or dynamic loads,
+25–28 is used to model the distribution of
+stresses and the initiation and propagation of cracks in the Brazilian
+disk test. The distribution of stresses in the immediate vicinity of the
+contact and its variety with the contact conditions and material
+properties are analysed in detail. Moreover, the failure initial positions
+are determined based on the distribution of stresses and the failure
+criteria of General Gri ﬃ th. Finally, the tensile strengths modelled by
+Fig. 1. Suggested apparatus for the execution of the Brazilian test by ISRM.
+Fig. 2. (a) Principal stress components along the diametric line compressed by a point load; (b) Principal stress components along the diametric line compressed by a strip load. The
+dashed circle presents the disk specimen. The stress components are normalised by 2 P/πDst, and conventionally, the quantity of the tensile component is positive.
+R. Yuan, B. Shen International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+55
+
+
+===== PAGE 3/12 =====
+the numerical Brazilian test and their validity are discussed, consider-
+ing the material properties, contact conditions, and failure patterns,
+and then an improved Brazilian test method that could avoid the
+invalid results of the Brazilian test is proposed.
+The problem in this research is treated as a plane stress one and all
+the research objects such as the intact disk specimens, loading jaws,
+cushions are assumed to be linear elastic, isotropic and homogeneous.
+Only the most application cases that the material of jaws is much sti ﬀer
+than that of the disk are considered.
+2. Numerical method validation
+2.1. Numerical model
+The geometrical and loading conditions for the numerical Brazilian
+tests are modelled as shown in Fig. 3 . In all cases of numerical
+modelling, the loading jaws have an elastic modulus Ej =210 GPa.
+The radius of jaw's curve and disk specimens, and the disk's mechanical
+property vary with the di ﬀerent cases. All the disks are meshed to about
+10,000 quadrilateral elements in spite of any size of disks. Two plastic
+cushions with 0.5 mm thickness insert between disk and jaws, however,
+the cushions are not used in every case.
+The Brazilian test model is simpli ﬁed to plane stress state. The
+elements and the joints between them are assumed to be homogeneous.
+The yield of elements and fracture of joints are judged by Mohr-
+Coulomb criterion in compressive stress state and tensile strength
+criterion in tensile stress state. It is must be noticed that the fracture
+can only occurred at the joints, namely between two elements, the
+element itself cannot be fractured.
+2.2. Comparison between the results from numerical modelling and
+the tests
+For the purpose of validating the numerical modelling, the test
+results by Kourkoulis and Markides
+13 are taken as the comparable
+example; in their test, they acquired accurate local strain of the whole
+specimens under loading using a contact-less video-based technique
+called DIC(3-D digital image correlation). The disk-specimens have a
+Young's modulus of Es =3.3 GPa and a Poisson ratio of ns =0.38. The
+loading jaws have an elastic modulus Ej =210 GPa. The radius of disk
+Rs and jaw Rj are 50 mm and 75 mm, respectively. The loading
+procedure is from 1 to 20 kN with a 2 kN interval, following the
+conditions of Kourkoulis and Markides ’ test.
+The radial displacements of three characteristic points with
+r=0.95R
+s and θ=0° ( x-axis), θ=90° ( y-axis) and θ=45° are plotted
+versus the applied load in Fig. 4a; these data are gathered via numerical
+modelling (the legend header is denoted NM) and Kourkoulis and
+Markides’ test (the legend header is denoted TK). The comparison
+shows good agreement between the numerical modelling and the test,
+along with a perfect linearity of the specimen's response at the points
+θ=0° and θ=90° in the loading range from 0 to 20 kN.
+The polar distribution of both the radial and the transverse
+displacement components on the specimen's lower half is plotted in
+Fig. 4b for an applied loading equal to 10 kN. The plots are also exacted
+along a semi-circle of radius r=0.95R
+s with the centre that of the
+specimens. Again, the numerical results of both ur and uθ are in good
+agreement with the test results.
+2.3. Split of the Brazilian disk in numerical modelling
+In this section, the comparison between an experimental test and a
+Fig. 3. Meshing and loading conditions for the Brazilian test modelling.
+Fig. 4. (a) Compassion between the numerical modelling and the test of radial displacement versus the applied load; the monitored points are r=0.95Rs and θ=0°, 45° and 90°. (b) The
+polar distribution of the displacement components along a radius with r=0.95Rs for P=10 kN.
+R. Yuan, B. Shen International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+56
+
+
+===== PAGE 4/12 =====
+full Brazilian test modelling (from elastic deformation, initiation of
+cracks, crack propagation, to the disk splitting) has been conducted. A
+test result on the specimen of mid-grain sandstone has been chosen, its
+mechanical parameters are shown in Table 3 and the test set-up is
+shown in Fig. 16 . The diameters of the disk specimens and the jaw's
+curve are 50 mm and 75 mm, respectively.
+Fig. 5 shows the stress-strain curve gotten from laboratory Brazilian
+test and numerical Brazilian test, along with the deformation nepho-
+gram at four critical loading levels. They have good consistency
+between two stress-strain curves. The stress-strain curve of laboratory
+test is more concave at low loading level stage because of the
+deformation caused by compacting between specimens, jaws and the
+metallic platens above the upper jaw. It is also easy to see that there are
+four typical states in this numerical Brazilian test: elastic deformation
+under low-middle loading level, elastic deformation under high loading
+level, crack initiation and propagation, and splitting of the disk which
+corresponds to the points and nephograms (i), (ii), (iii) and (iv),
+respectively. The stress-strain curve and split pattern of disk in this
+numerical test are also in good agreement with the real Brazilian tests
+conducted by You and Su. 29
+3. Stress distribution around the compressive diametric line
+and the contact vicinity
+3.1. Stress distribution in a typical case
+To study the in ﬂuence of contact conditions on the stress distribu-
+tion in the disk, two types of contact conditions are employed in the
+Brazilian test modelling. The ﬁrst is direct contact between the disk and
+the jaws, which is denoted as NC condition, and the second is inserting
+a thin plastic cushion with a thickness of 0.5 mm between the disk and
+jaws, which is denoted as the WC condition. The cushion's elastic
+modulus E
+c is 0.4 GPa and the Poisson ratio is nc=0.35, which is the
+common property of rubber material. The disk's elastic modulus
+Es=33 GPa, and the friction coe ﬃ cient f between specimens and jaws
+(in NC condition) or cushions (in WC condition) is 0.25. The sizes of
+disk-specimen and jaws are same as those in Section 2 , and the same
+loading process is used.
+In Fig. 6 , the stress distributions in the compressed disk with two
+diﬀerent contact conditions for the load level equal to 10 kN are given.
+There are almost no di ﬀerences in the distribution of stresses in the
+central area of the disks between the two contact conditions; however,
+obvious di ﬀerences appear on the contact vicinities. Both of the
+maximum levels of σ
+r and σθ components in NC condition are
+remarkably higher than in the WC condition, based on a preliminary
+judgment of the four ﬁgures. Fig. 7 shows the stress distribution across
+the loaded diametric line of the disks. Due to symmetry, only the
+stresses distribution on lower half of the diameter is plotted, and the
+range of horizontal ordinates is from 0 to Rs. Generally, it shows the
+stresses components for the two contact conditions coincide over the
+majority of the radius ’ range except the range of r/R
+s > 0.8. At the
+immediate contact vicinity of r/Rs=1, the di ﬀerences among the stress
+components are substantial. The σr and σθ components in the NC
+condition (317 MPa and 208 MPa respectively) are over twice that in
+the WC condition (117 MPa and 94 MPa respectively).
+To obtain the stresses distribution on the contact vicinity compre-
+hensively, typical stresses components are extracted and shown in
+Fig. 5. (a) The stress-strain curve in the numerical Brazilian test, where the stress is calculated by Eq. (1a) and the stain is diametrical deformation along compressive diameter d dived
+by disk's diameter Ds. (b) The deformation nephogram at di ﬀerent loading levels, which correspond with the red diamonds on the stress-stain curve in ﬁgure.
+Fig. 6. Stress distribution in the compressed disks with two types of contact condition.
+(a) Radial stress σr in the NC condition. (b) Radial stress σr in the WC condition. (c)
+Tangential stress σθ in the NC condition. (d) Tangential stress σθ in the WC condition.
+R. Yuan, B. Shen International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+57
+
+
+===== PAGE 5/12 =====
+Fig. 8 . Due to symmetry, only the lower half of the disks are plotted,
+and only the middle parts of the half disks with the central angle θ
+range from 240° to 300° are chosen. The plots are realised along an arc
+with centre that of the disks. The stress components σr, σθ, and σrθ for
+the NC condition along radius of r=Rs are shown in Fig. 8 a. The
+distributions of the normal stresses are clearly doubly symmetric, and
+both have negative values, i.e., they are both compressive stresses,
+while the distribution of the shear stress is antisymmetric. The σr
+component along the arc of r=Rs shows a sharp peak shape symme-
+trically located on the two sides of compressive diameter. The stress
+components distributions in the lower half semi-arcs in the WC
+condition are shown in Fig. 8 b. The comparison of two contact
+conditions clearly show that the curves ’ shape for all stress components
+in the NC condition are sharper than in the WC condition with the
+same loading level by jaws. This result indicates that the cushions
+buﬀer the rough contact between disk and jaws. The cushioned stress
+distribution is calmer and covers a larger range. The maximum of σr is
+approximately 317 MPa in the NC condition, which is more than twice
+the level of σr in the WC condition. In addition, the variety of
+maximum magnitude of stresses from the contact edge to the inside
+area of disk in the NC condition is also drastically more than that in the
+WC condition.
+Therefore, all the above observations indicate the following: for the
+NC condition, because of the incompatibility of deformation in jaw and
+specimen, the direct contact will cause local stress concentrations that
+may result in local failure prior to the occurrence of tensile cracks in
+the disk's centre; for the WC condition, the cushion e ﬀectively
+alleviates the local stress concentrations on contact vicinity, but the
+increased contact range increases the deviation of tensile stress
+between the numerical results and the theoretical results from Eq. (1a).
+3.2. In ﬂuence of contact friction on Stress distribution
+It is no doubt that the friction coe ﬃ cients f between the specimen
+and jaws/cushions cannot cause serious disturbance at the centre of
+disk, but it would give in ﬂuence of the stress distributions around the
+contact vicinity. The variation of the tangential stress σ
+θ, the normal
+stress σr and the shear stress σrθ along the arc with r=Rs are plotted in
+Fig. 9 for various values of f, from f=0 to 1, for the two kinds of
+condition. The normal stress σr have little change with the various of f,
+while the variation σθ and σrθ are more obvious in both contact
+condition. The absolute value σθ appear to increase with the increasing
+of f, while the absolute value of σrθ show opposite trend. It is easy to
+understand that the contact friction cause a few part of tangential stress
+σθ translating to shear stress σrθ. However, the in ﬂuences on stress
+distribution from the increasing value of f are limited. When f is
+exceeds 0.25, it is hard to distinguish the di ﬀerences of stress
+distribution with various f values. It should be mentioned that, in
+most of applicable cases, the f value between steel material and stone
+material/rubber material range between 0.2 –1,30 which indicate the
+inﬂuence above is restricted to a very narrow region. Then, the
+inﬂuence of contact friction on the Brazilian test can be taken as a
+constant for most of cases.
+The variation of the maximum absolute value of principal stress σ1
+and σ3 around the contact vicinity for various values of f in two kinds of
+loading condition are shown in Fig. 10 . It is interesting to note the
+principal stress di ﬀerence increase obviously with increasing of f when
+f value range between 0 and 0.2. It means that the existing of contact
+friction is a positive factor to cause premature failure around the
+contact vicinity of the disk. The cushion between the jaws and disk
+could reduce the principal stress di ﬀerence remarkably, which from
+more than 100 MPa (in NC condition) to about 23 MPa (in WC
+condition).
+3.3. In ﬂuence of sti ﬀness ratio E
+s/Ej on contact range and stress
+distribution
+Moreover, other factors, such as applied loading level, elastic
+modulus of specimens (assuming the elastic modulus of the loading
+jaws is constant) also substantially contributes to the variety of contact
+lengths and localised stress concentrations.
+It is not easy to ﬁnd strictly contact end-points between two
+inscribed curves with inconsistent deformation. From the theoretical
+point of view, two elastic objects with di ﬀerent curvatures edges have a
+Fig. 7. Distribution of stresses on the compressive diameter for disks in the two types of
+contact conditions.
+Fig. 8. Distributions of the stresses over the contact vicinity with the loading level of 10 kN. (a) Stress components σr, σθ, and σrθ along the arc with radius r=Rs, in the NC condition,
+(b) Stress components σr, σθ, and σrθ along the arc with radius r=Rs, in the WC condition.
+R. Yuan, B. Shen International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+58
+
+
+===== PAGE 6/12 =====
+contact region, their maximum contact shear stress must occur at end-
+points of contact region, see Fig. 11a (Only lower half model is needed
+for the symmetrically reason). Then, it is also easy to ﬁnd the contact
+end points by the distribution of shear stress component in the cushion
+for the WC condition, see Fig. 11 b. More exactly, the end-points of
+contact range can be con ﬁrmed by the change of their curvature
+(inﬂection points) of shear stresses ’ curve on the disk’ edge, see the
+dashed vertical lines in Fig. 8 a and Fig. 8 b.
+Based on this method, the angles corresponding to the contact
+length are plotted in Fig. 12a, versus the externally imposed load from
+P=1–21 kN. The contact length is related to the sti ﬀness ratio Es/Ej,
+applied load, and contact condition. It is easy to understand that the
+contact length increases according to the increasing of the compres-
+sively deformational quantity of the disk specimen, i.e., a higher
+applied load and lower disk ’ elastic modulus Es results in a longer
+contact range. The cushion also in ﬂuences the contact length, especially
+for the specimens with higher elastic modulus, for example, when the
+loading level is equal to 10 kN, the contact angles 2α of disks with
+Es=3.3 GPa are 24.2° and 17.7° for the WC and NC conditions,
+respectively, while they are 18.8° and 5.0° for the WC and NC
+conditions, respectively, for the disks with Es=60 GPa.
+In addition, the contact lengths are the key factor determining the
+distribution of stresses at the contact vicinity. The maximum σr at the
+specimens’ contact vicinity is shown in Fig. 12b; compared to the α vs.
+applied loading curves ’ sequence, the maximum σr vs. applied loading
+curves show a reverse sequence, which depicts a negatively quantitative
+correlation between α and the maximum σ
+r. Therefore, the bu ﬀering
+eﬀect of cushion is found to substantially alleviate the concentration of
+stresses in the vicinity of the contact, especially for harder specimens.
+For the specimens with Es=60 GPa, the maximum σr obtained from
+the NC condition is more than 3 times larger than that from the WC
+condition. However, the varieties of stresses on the specimens ’ centre
+are almost linearly related to the applied loading (shown in Fig. 12 c),
+and the di ﬀerences between any contact-conditions or specimens ’
+property are negligible compared to those on the contact vicinity.
+Therefore, for a same applied loading, there are signi ﬁcant diﬀer-
+ences of the stress distribution at the vicinity of the contact between the
+variety of specimens ’ property and the contact conditions, while almost
+no diﬀerences are observed at the specimens ’ centre; this situation may
+cause unexpected failure at the contact vicinity and also result in
+inexact determination of the tensile strength from the Brazilian tests.
+Fig. 9. The variation of stress distribution, (a) σθ, (b) σr, (c) σrθ, around the contact vicinity for various values of the friction coe ﬃ cient f in two kinds of loading condition.
+Fig. 10. The variation of the maximum absolute value of principal stress σ1 and σ3
+around the contact vicinity for various values of the friction coe ﬃ cient f in two kinds of
+loading condition.
+R. Yuan, B. Shen International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+59
+
+
+===== PAGE 7/12 =====
+4. Failure position decided by generalised Gri ﬃth criterion
+4.1. Gri ﬃ th criterion
+It is generally accepted that Gri ﬃ th's hypothesis is one of the most
+satisfactory explanations for fracture in brittle materials. This hypoth-
+esis assumes that fracture occurs by the rapid extension of sub-
+microscopic, pre-existing ﬂaws randomly distributed throughout the
+material. The criterion is de ﬁned as follows 31:
+σT σσ=, w h e n 3+ ≥ 010 13 (3a)
+σσ T σσ σσ( − ) + 8 ( + ) = 0, when 3 + < 0o13 2 13 13 (3b)
+where σ1 and σ3 are the major and minor principal stresses, respec-
+tively, and T0 is the uniaxial tensile strength (UTS) of the rock material.
+Certainly, the criterion is only suitable for the stress distribution in
+two-dimensions and the assumption that the intermediate principal
+stress σ
+2 has no in ﬂuence on failure.
+The Gri ﬃ th criterion is one of the special cases in the Mohr
+criterion τ=f(σ), i.e., a parabola:
+σ τ
+T T= 4 −
+o
+o
+2
+(4)
+where τ and σ is the shear stress and the normal stress at the point of
+failure, respectively.
+4.2. Generalised Gri ﬃ th criterion
+The ratio between the uniaxial compressive strength (UCS) and the
+Fig. 11. The maximum shear stress components at the contact vicinity. (a) Stress components σrθ, in the NC condition, (b) Stress component σrθ on the cushion, in the WC condition.
+Fig. 12. Variations of the half contact angle α versus (a), maximum magnitude of σr at the contact vicinity (b) and σθ at the centre of the disks (c) the applied load, for the two types of
+contact conditions.
+R. Yuan, B. Shen International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+60
+
+
+===== PAGE 8/12 =====
+UTS predicted by Gri ﬃ th criterion is 8:1, which is usually lower than
+ratios observed experimentally. Fairhurst 3 proposed the generalised
+Griﬃ th criterion by allowing for an arbitrary UCS/UTS ratio. The
+generalised form can be presented as:
+σT a σσ= , w h e n 3 ( −1 ) + ≥010 13 (5a)
+σσ a T σσ a T a T a σσ( − ) = 2 ( + ) + 4 − when 3( − 1) + < 0o oo13 2 13
+2 2 2
+13
+(5b)
+where am m=/ ( 1 + 1 + )2 2, and m is the absolute value of ratio
+between UCS and UTS. Thus, the generalised criterion's parabolas are:
+σ τ
+aT T=−
+o
+o
+2
+(6)
+4.3. Determination of the validity of Brazilian test results
+From the numerical modelling, the stress components at any point
+on disk can be obtained; as a result, the failure at any point can be
+determined by the generalised criteria. Naturally, the points at the
+disk's centre area and the contact vicinity are the main objects to be
+considered. If the initial failure position occurs in the disk's central
+area, then the Brazilian test result is valid for that disk specimen; if the
+initial failure position occurs on the contact vicinity, then it cannot be
+conﬁrmed that the failure is caused by tension stress; in this case, the
+Brazilian test result is not valid for that disk specimen.
+As presented above, the distribution of stress components in the
+vicinity of the contact are in ﬂuenced by the loading level, elastic
+modulus and contact condition; in addition, the failure determination
+is also in ﬂuenced by other material properties of the specimen. Based
+on the generalised Gri ﬃ th criteria, the ratio between UCS and UTS, m,
+is a critical factor, and a series of Mohr envelopes can be plotted for
+various values of m.
+Using the same numerical model as in Section 2 , the stress
+distributions for the disks with di ﬀerent material property and contact
+condition were obtained. The detailed numerical test conditions are as
+follows: the loading level is 10 kN, the contact conditions are with
+cushion (WC) and without cushion (NC), and the disks ’ elastic moduli
+are 3.3 GPa, 33 GPa and 60 GPa, which are typical elastic moduli for
+soft rock, middle hard rock and hard rock, respectively.
+For every case of the numerical test, the stress components are non-
+dimensionalised by dividing its tension stress component in centre
+point σ
+θ-0. Assuming that σθ-0 in every disk is equal to its tensile
+strength T0, the Mohr envelopes (Eq. (6)) with m=8, 12, and 16 are
+plotted as shown in Fig. 13 .
+Because of the equality of σθ-0 and T0, the Mohr's circle of stresses
+in the centre point of a disk is tangent to the Mohr envelopes. However,
+it is not su ﬃ cient to decide that the initial cracks occur on the centre
+area, the stress distribution in the contact vicinity may be more severe.
+The most severe stress distribution point can be obtained by:
+σ σσ
+σσ= (− )
++
+sev
+13 2
+13 (7)
+The point with the maximum σsev can be found by Eq. (7), and the
+Mohr's circles of stresses in the centre points and points with
+maximum σ
+sev in the contact vicinity (MSC point) are plotted in
+Fig. 13 . The initial failure points can then be con ﬁrmed: if the
+Mohr's circle of stresses at MSC point intersects with the Mohr
+envelopes, then the initial failure would occur at this point; otherwise,
+if the Mohr's circle of MSC point does not intersect or tangent with the
+Mohr envelopes, then the initial failure occurs at the centre points
+(because Mohr's circle is tangent with the Mohr envelopes).
+Fig. 13 and Table 1 show the initial failure positions determined by
+the Mohr diagrams of the generalised Gri ﬃ th criteria. In the NC
+contact condition, the initial failure position varies with the specimen's
+material property: for the specimen with elastic modulus E
+s=3.3 GPa,
+failure occurs at the centre point for all values of m > 8; for Es=33 GPa,
+failure occurs at the point α=2.51° on r=Rs if m < 8.9, namely, the
+Brazilian test would be invalid if the ratio between UCS and UTS m less
+than 8.9 for the disk with Es=33 GPa; for Es=60 GPa, the invalid
+limitation of Brazilian test would be enlarged to m < 12.6.
+In the WC contact condition, because of the cushion relief of the
+stress concentration, the initial failure position occurs at the centre
+points for all the material property in this study.
+However, all the above judgments are only based on the stress
+distribution; the failure initiation and propagation are not modelled,
+and the Brazilian test tensile strength also was not obtained. Moreover,
+the contact angles in the tests with the WC contact condition are
+approximately 20°, which is too large to obtain the exact tensile
+strength from the Brazilian test.
+4.4. Failure process of Brazilian disk and its strength
+4.4.1. Failure process
+CDEM has the function to simulate the crack initiation and
+prorogation in rock material; thus, the whole process of Brazilian test
+can be modelled. Using the numerical model above described, the
+Brazilian tests have been modelled for the two contact conditions and a
+variety of specimens ’ properties; Table 2 lists the detailed information
+for the 18 modelling cases considered. The applied loading velocity on
+the top of upper jaw is 0.5 MPa/step.
+Fig. 13. Mohr diagrams of the stresses at the centre points and the MSC points for rock material with various elastic moduli; the loading level is 10 kN. (a) NC contact condition (the
+legends for the curves are also suitable for ﬁgure (b)) and (b) WC contact condition.
+R. Yuan, B. Shen International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+61
+
+
+===== PAGE 9/12 =====
+Fig. 14 shows the process of crack initiation and propagation in
+Brazilian test modelling for the disks ’ Es=60 GPa and m values of 8, 12,
+and 16. In the NC condition, there are two failure patterns: the cracks
+begin at lower contact vicinity and then propagate to the centre area for
+the disks with m=8 and m=12 ( Fig. 14 a, Fig. 14 b); in the disk with
+m=16, the cracks ﬁrst occur at the centre area ( Fig. 14 c) and are
+deﬁnitely con ﬁrmed to be caused by the tension stress component.
+Because the contact range is very small, the applied loading is
+concentrated on the immediate contact vicinity between the disk and
+the two jaws; the ﬁnal main failures are a similarly vertical line cross
+over the disks, and small cracks closely gather around the main failure.
+In the WC condition, the three disks with variety of m values (m=8,
+12, and 16) have the same failure pattern: the cracks ﬁrst occur at the
+centre area and then extend to the vicinity of the contact ( Fig. 14d, e, f).
+Note that the main failures are strips with widths approximately the
+same as the width of the contact arcs, and almost all of the small cracks
+are distributed inside the strips. The central angle contained in the
+strips is β, as shown in Fig. 14. For the three disks ( m=8, 12, and 16), β
+are 16.7°, 16.7° and 16.9°, respectively, which closely approach the
+contact angle 2 α=18.8. This result also proved that the contact range
+has a direct in ﬂuence on the disks ’ failure and strength.
+Fig. 15 shows the Brazilian tensile strength σ
+t modelled by CDEM
+for the disks in all modelling cases. In the WC contact condition,
+although the E
+s values and the m values of disks vary remarkably, all
+the modelled tensile strengths σt by CDEM are very similar (the black
+columns in Fig. 15 ): the average value of σt is 6.54 MPa, and the
+greatest deviation between an individual σt and the average σt is 3.6%.
+In the NC contact condition (the red columns in Fig. 15), the modelled
+tensile strength value varies as the changing of specimens ’ property; in
+some cases, the modelled tensile strength values are much lower than
+the average value, i.e., the Brazilian test is invalid in these cases (the
+red columns with “F” on top). When the m value of the disk is 8, the
+tensile strength is much lower than that of the disks of m=12 and
+m=16, and the stress concentration in the vicinity of the contact
+produces shear cracks earlier than tensile cracks in disk's centre; thus,
+the initial cracks would propagate from the vicinity of the contact to the
+disk's centre and then cause the main failure before the tensile stress
+reach to disk's tensile strength, namely the load P could not reach its
+maximum value. Another phenomenon needs to be mentioned: if the
+modelling for Brazilian test in the NC condition is valid, then the
+modelled tensile strength value is approximately 10% higher than the
+value obtained in the WC condition. From Eq. (2a), the larger contact
+angle for the WC condition is known to be the reason.
+Table1
+Initial failure position judged by the Mohr envelopes of the generalised Griffith criteria.
+m (Ratio between UCS and
+UTS)
+Initial failure position judged by the Mohr envelopes
+NC Contact condition WC Contact condition
+Es=3.3 GPa, 2 α=17.74 Es=33 GPa, 2 α=5.02 Es=60 GPa, 2 α=5.04 Es=3.3 GPa, 2 α=24.16 Es=33 GPa, 2 α=18.76 Es=60 GPa, 2 α=18.76
+m=8 r=0 r=Rs, α=2.51° r=Rs, α=2.52° r=0 r=0 r=0
+m=12 r=0 r=0 r=Rs, α=2.52° r=0 r=0 r=0
+m=16 r=0 r=0 r=0 r=0 r=0 r=0
+Table2
+Specimens’ property and contact conditions in the Brazilian test modelling.
+Specimen's property Jaw's
+property
+Cushion's
+property
+Contact
+condition
+Tensile
+strength of
+joints/MPa
+E
+s/GPa m-Ratio
+of UCS
+and UTS
+E
+j/GPa Ec/GPa
+10 3.3 8 210 0.4 With cushion
+(WC) &
+Without
+cushion (NC)
+10 33 12 210 0.4
+10 60 16 210 0.4
+Fig. 14. Crack initiation and prorogation in Brazilian test modelled by CDEM for disks with Es=60 GPa. (a) m=8, NC contact condition; (b) m=12, NC contact condition; (c) m=16, NC
+contact condition; (d) m=8, WC contact condition; (e) m=12, WC contact condition; (f) m=16, WC contact condition.
+R. Yuan, B. Shen International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+62
+
+
+===== PAGE 10/12 =====
+5. Experimental procedure
+5.1. The specimens, the experimental set-up and experimental
+procedure
+For the realization of the main experimental protocol, the standar-
+dized apparatus suggested by ISRM was mounted to a 100 kN servo
+hydraulic loading frame. The load was applied to the upper side of the
+upper metallic jaw. A semi-spherical head was internally mounted in
+the pressure platen of loading frame to ensure the normality of loading,
+see the Fig. 16 .
+Three kinds of specimens, mid-grain sandstone(abbreviated to MS),
+gritstone(abbreviated to GS) and black marble(abbreviated to BM),
+with diameter D
+s≈50 mm and thickness t≈10 mm were prepared, and
+their Es had been tested by uniaxial compressive test which are
+14.1 GPa, 23.8 GPa and 71.0 GPa, respectively. It is mentioned that
+the thickness-to-diameter ration of 0.2 used does not match that
+suggested by ISRM recommendations. However, for research pur-
+posed, it is preferred to use smaller thickness-to-diameter ration
+specimens in order to make the state of disk closer to plane stress.
+The experiments were quasi-static under displacement control
+mode at a rate of 0.002 m/min. The force values during the experiment
+were recorded by force sensor mounted in the loading machine with
+sensitivity 300 N and the displacement values were recorded by three
+displacement sensors with sensitivity 0.001 mm, which monitored
+vertical displacement and two sides of lateral displacements, respec-
+tively.
+5.2. The experimental results
+Ten disk specimens were chosen for each kind of stone and divided
+into two groups. The two groups for each kind of stone were tested on
+the experimental frame by NC condition and WC condition respec-
+tively. The tensile strength σ
+t from Brazilian test for the three kinds of
+specimens and their other mechanical parameters are shown in
+Table 3 . The photos of failure specimens are given in Fig. 17 .
+Without exception, for all the three kinds of specimens, the σ
+t
+obtained from the WC condition test are bigger than those obtained
+from the NC condition. In addition, the di ﬀerence value of σt between
+the NC condition and the WC condition increase with the increasing of
+specimens’ E
+s value. It imply that the stress concentration on contact
+vicinity cause premature fracture near the contact region which
+undermines the validity of the test. The failure photos of specimens
+also give the evidence, almost every specimen tested by NC condition
+has cracks or even local broken on contact vicinity, see the red dash
+circles in Fig. 17 .
+The basic theory of the Brazilian disk test involves the stress
+distribution in an elastic disk in 2D that su ﬀered diametrical point-
+compressed loading along with the Gri ﬃ th failure criteria for a brittle
+material. In fact, because the loading range on the disk's edge is too
+small, the stress components distribution in the vicinity of the contact
+is abrupt and the loading range varies with the loading level and the
+disk's material property; thus, a signi ﬁcant change of stress distribution
+in the immediate vicinity of the contact occurs. However, the contact
+range almost has no in ﬂuence on the stress distribution at the centre
+area of disk. The plastic cushion increases the loading range and makes
+the contact between the jaws and disk well coupled. But the larger the
+range of the loading contacts, the greater the error of the tested tensile
+strength. The modelled tensile strength in the WC condition is
+regularly lower than the strength in the NC condition from the valid
+Brazilian test modelling.
+Therefore, a compound Brazilian test method for rock material is
+proposed: two groups of disk specimens need be prepared: the ﬁrst
+group of specimens is loaded by the WC condition, and the second
+group is loaded by the NC condition. If the Brazilian tensile strength
+Fig. 15. The modelled tensile strength σt for disk specimens with a variety of material
+properties under two contact conditions.
+Fig. 16. The photos of experimental set-up.
+Table3
+Brazilian test results of three kinds of specimens and their other mechanical parameters.
+Abbreviation lithology Es/Gpa σc/MPa σt/MPa (by
+NC
+Condition)
+σ
+t/MPa (by
+WC
+Condition)
+m
+GS gritstone 14.1 87.9 6.3 7.0 12.6
+MS mid-grain
+sandstone
+23.8 116.8 7.9 9.6 12.2
+BM black
+marble
+71.0 130.4 10.3 13.1 10.0
+R. Yuan, B. Shen
+International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+63
+
+
+===== PAGE 11/12 =====
+obtained in the NC condition is greater than that in the WC condition,
+then the NC condition test is valid and the tensile strength is
+recommended; otherwise, the Brazilian test is invalid in the NC
+condition, and the tensile strength obtained in the WC condition is
+recommended; however, the phenomenon that this strength value is a
+slightly lower than the real tensile strength must be considered.
+6. Conclusions
+A numerical method named CDEM, which combined the ﬁnite
+element method and the discrete element method, was used to study
+the Brazilian disk test. The stress distribution in the immediate vicinity
+of the contact between the disk and the jaws with two types of contact
+conditions and the crack initiation and propagation in disk specimens
+with varying material properties were analysed. The following conclu-
+sions are drawn from the numerical analysis and experimental tests.
+(1) The distributions of the stress components in the vicinity of the
+contact have remarkable di ﬀerences between the two di ﬀerent contact
+conditions, and the di ﬀerence is greater with the increases of the
+loading level and the value of Es. The stress component distributions
+have almost no di ﬀerence in the disk's centre area with changes in the
+contact condition and the disks ’ material property.
+(2) The contact friction is a positive factor to cause premature
+failure around the contact vicinity of the disk, but the in ﬂuence of it on
+the Brazilian test can be taken as a constant for most of cases. The
+stiﬀness ratio of E
+s/Ej is the main factor in ﬂuencing stress distribution
+around contact vicinity and then a ﬀects the failure initiation and tensile
+strength of the disk. Moreover, another property, m (the ratio of UCS/
+UTS), also has a tremendous in ﬂuence on the occurrence cracks and
+the test tensile strength, especially for the NC contact condition.
+Fig. 17. Photos of failure specimens of mid-grain sandstone, gritstone and black marble in two contact conditions. The specimens that stick with black cushions were tested by WC
+condition.
+R. Yuan, B. Shen International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+64
+
+
+===== PAGE 12/12 =====
+(3) The use of a thin plastic cushion can alleviate the stress
+concentration in the vicinity of the contact between the disk and the
+jaws; this approach is able to avoid crack initiation in the vicinity of the
+contact for almost all the rock-like materials. However, the contact
+range increases tremendously in the WC loading condition, thereby
+causing the error of tensile strength calculated by Eq. (1a) to be
+signiﬁcant.
+(4) An improved Brazilian test method using both the NC condition
+and the WC condition for rock and rock-like material is proposed.
+Twice the number of disk specimens in the normal Brazilian test must
+be prepared; these disks are divided into two groups: one group is
+tested in the WC condition, and the other group is tested in the NC
+condition. If the Brazilian tensile strength obtained in the NC condition
+is greater than in that in the WC condition, then the NC condition test
+is considered to be valid and the tensile strength from the NC condition
+is recommended; otherwise, the Brazilian test is invalid in the NC
+condition, and the tensile strength obtained in the WC condition is
+recommended, albeit with a strength value that is slightly lower than
+the actual tensile strength of the specimen.
+Acknowledgements
+The authors acknowledge the ﬁnancial support from the Natural
+Science Foundation of China (51374096), the Program for Changjiang
+Scholars and Innovative Research Team in University (IRT1235) and
+Collaborative Innovation Center of Coal Work Safety of Henan
+Province.
+References
+1 Akazawa T. New test method for evaluating internal stress due to compression of
+concrete: the splitting tension test . J Jpn Soc Civ Eng. 1943;29:777–787.
+2 FLLB. Carneiro, A new method to determine the tensile strength of concrete. In:
+Proceedings of the ﬁfth meeting of the Brazilian association for technical rules, 3rd
+section. 16 Sept 1943, 126 –129 (in Portuguese).
+3 Fairhurst C. On the validity of the 'Brazilian' test for brittle materials . Int J Rock
+Mech Min Sci. 1964;1:535–546.
+4 Hobbs DW. The tensile strength of rocks . Int J Rock Mech Min Sci. 1964;1:385–396.
+5 ISRM . Suggested methods for determining tensile strength of rock materials . Int J
+Rock Mech Min Sci Geomech Abstr. 1978;15:99–103.
+6 ASTM. Standard test method for splitting tensile strength of intact rock core
+specimens;04.08:471-475; 1988.
+7 Timoshenko SP, Goodier JN. Theory of elasticity, , third edition, New York: McGraw-
+Hill; 1970.
+8 Hudson JA. Tensile strength and the ring test . Int J Rock Mech Min Sci Geomech
+Abstr. 1969;6:91–97.
+9 Hondros G. The evaluation of Posson's ratio and the modules of materials of a low
+tensile resistance by the Brazilian (indirect tensile) test with particular reference to
+concrete. Aust J Appl Sci. 1959;10:243–268.
+10 Mellor M, Hawkes I. Measurement of tensile strength by diametral compression of
+discs and annuli . Eng Geol. 1971;5:173–225.
+11 Fadeev AB. The use of the Brazilian test for rock tensile strength experiments. Fiz-
+Techn Probl Rzarab Polez Iskop. 1978;3:133–136.
+12 Andreev GE. A review of the Brazilian test for rock tensile strength determination.
+Part I: calculation formula . Min Sci Technol. 1991;13:445–456.
+13 Andreev GE. A review of the Brazilian test for rock tensile strength determination.
+Part II: contact conditions . Min Sci Technol. 1991;13:457–465.
+14 Kourkoulis SK, Markides CF, Chatzistergos PE. The standardized Brazilian disc test
+as a contact problem . Int J Rock Mech Min Sci. 2013;57:132–141.
+15 Markides CF, Kourkoulis SK. The stress ﬁeld in a standardized Brazilian disc: the
+inﬂuence of the loading type acting on the actual contact length . Rock Mech Rock
+Eng. 2012;45:145–158.
+16 Markides
+ CF, Kourkoulis SK. The in ﬂuence of jaw's curvature on the results of the
+Brazilian disc test . J Rock Mech Geotech Eng. 2016;8(2):127–146.
+17 Japaridze L. Stress-deformed state of cylindrical specimens during indirect tensile
+strength testing . J Rock Mech Geotech Eng. 2015;7(5):509–518.
+18 Vervoort A, Min KB, Konietzky H, et al. Failure of transversely isotropic rock under
+Brazilian test conditions . Int J Rock Mech Min Sci. 2014;70:343–352.
+19 Li D, Wong LNY. The Brazilian disc test for rock mechanics applications: review and
+new insights. Rock Mech Rock Eng. 2013;46:269–287.
+20 Tavallali A, Vervoort A. Failure of layered sandstone under Brazilian test conditions:
+eﬀect of micro-scale parameters on macro-scale behaviour . Rock Mech Rock Eng.
+2010;43:641–653.
+21 Eﬁmov VP. The rock strength in di ﬀerent tension conditions . J Min Sci.
+2009;45:569–575.
+22 Zhu WC, Tang CA. Numerical simulation of Brazilian disk rock failure under static
+and dynamic loading . Int J Rock Mech Min Sci. 2006;43:236–252.
+23 Chau KT, Wei XX. Finite solid circular cylinders subjected to arbitrary surface load.
+Part I - Analytic solution . Int J Solids Struct. 2000;37:5707–5732.
+24 Wei XX, Chau KT. Finite solid circular cylinders subjected to arbitrary surface load.
+Part II - Application to double-punch test . Int J Solids Struct. 2000;37:5733–5744.
+25 Li SH, Zhao MH, Wang YN, Rao Y. A new numerical method for DEM– block and
+particle model . Int J Rock Mech Min Sci. 2004;41:414–418.
+26 Feng C, Li S, Liu X, et al. A semi-spring and semi-edge combined contact model in
+CDEM and its application to analysis of Jiweishan landslide . J Rock Mech Geotech
+Eng. 2014;6:26–35.
+27 Li S, Zhou D. Progressive failure constitutive model of fracture plane in geomaterial
+based on strain strength distribution . Int J Solids Struct. 2013;50:570–577.
+28 Wang J, Li SH, Feng C. A shrunken edge algorithm for contact detection between
+convex polyhedral blocks . Comput Geotech. 2015;63:315–330.
+29 You
+MQ, Su CD. Experimental study on split test with ﬂattened disk and tensile
+strength of rock . Chin J Rock Mech Eng. 2004;23:3106–3112 [in Chinese].
+30 Yu XL. Tribology and lubrication technology, Hefei: Hefei university of technology
+press; 2013 [in Chinese].
+31 Jaeger JC, Cook NGW, Zimmerman RWZ. Fundamentals of rock mechanics, , forth
+edition, Oxford: Wiley-Blackwell; 2007.
+R. Yuan, B. Shen
+International Journal of Rock Mechanics & Mining Sciences 93 (2017) 54–65
+65

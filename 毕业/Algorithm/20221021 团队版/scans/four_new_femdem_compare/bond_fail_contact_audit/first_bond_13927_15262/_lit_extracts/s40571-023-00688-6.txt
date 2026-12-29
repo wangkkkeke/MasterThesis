@@ -1,0 +1,1164 @@
+
+
+===== PAGE 1/15 =====
+Computational Particle Mechanics (2024) 11:1313–1327
+https://doi.org/10.1007/s40571-023-00688-6
+A statistical bonded particle model study on the effects of rock
+heterogeneity and cement strength on dynamic rock fracture
+Albin Wessling 1 · Simon Larsson 1 · Jörgen Kajberg 1
+Received: 2 August 2023 / Revised: 11 October 2023 / Accepted: 27 October 2023 / Published online: 17 November 2023
+© The Author(s) 2023
+Abstract
+Numerical modelling and simulation can be used to gain insight about rock excavation processes such as rock drilling.
+Since rock materials are heterogeneous by nature due to varying mechanical and geometrical properties of constituent
+minerals, laboratory observations exhibit a certain degree of unpredictability, e.g. with regard to measured strength and
+crack propagation. In this work, a recently published heterogeneous bonded particle model is further developed and used to
+investigate dynamic rock fracture in a Brazilian disc test. The rock heterogeneities are introduced in two steps—a geometrical
+heterogeneity due to statistically distributed grain sizes and shapes, and a mechanical heterogeneity by distributing mechanical
+properties using three Weibull distributions. The ﬁrst distribution is used for assigning average bond properties of the grains,
+the second one for the intragranular bond properties and the third one for the bond properties of the intergranular cementing.
+The model is calibrated for Kuru black diorite using previously published experimental data from high-deformation rate tests
+of Brazilian discs in a split-Hopkinson pressure bar device, where high-speed imaging was used to detect initiations of cracks
+and their growth. A parametric study is conducted on the Weibull heterogeneity index of the average bond properties and
+the grain cement strength and evaluated in terms of crack initiation and propagation, indirect tensile stress, strain and strain
+rate. The results show that this modelling approach is able to reproduce key phenomena of the dynamic rock fracture, such
+as stochastic crack initiation and propagation, as well as the magnitude and variations of measured quantities. Furthermore,
+the cement strength is found to be a key parameter for crack propagation path and time, overloading magnitudes and indirect
+tensile strain rate.
+Keywords Rock · DEM · Heterogeneous · DEM · Split-Hopkinson pressure bar
+1 Introduction
+An understanding of the dynamic fracture process of rock
+materials is of importance for efﬁcient rock drilling in sev-
+eral applications e.g. in mining and geothermal industries.
+It is estimated that 50% of the total cost per installed
+megawatt geothermal energy is associated with drilling and
+well construction [3], with the predominant cost factor being
+associated with drill bit wear [ 21]. Knowledge and under-
+standing about the full-scale rock drilling processes can be
+gained from multiphysics simulations, where rock fracture,
+wear and rock cutting transport by ﬂuid is taken into consid-
+eration. These simulations can therefore be used to optimise
+B Albin Wessling
+albin.wessling@ltu.se
+1 Division of Solid Mechanics, Luleå University of
+Technology, 97187 Luleå, Sweden
+drilling operations in terms of rate of penetration and service
+life. Since rock materials are heterogeneous e.g. due to vary-
+ing mechanical and geometrical properties of the constituent
+minerals, an accurate rock fracture model needs to be able to
+account for this.
+The initiation, propagation and coalescence of cracks are
+well known to be governing factors for rock excavation pro-
+cesses [25, 27]. A common laboratory rock experiment is the
+Brazilian disc test (BDT), which is used to determine the indi-
+rect tensile strength of rock materials [ 12]. Furthermore, the
+BDT constitutes a suitable test for evaluating the initiation,
+propagation and coalescence of cracks in rock materials. For
+rock drilling, which is a dynamic process, the BDT should
+be conducted with dynamic loading. The split-Hopkinson
+pressure bar (SHPB), or Kolsky Bar [ 8], is an experimen-
+tal conﬁguration commonly used to evaluate the mechanical
+behaviour of rocks at high strain rates (10
+1-103 s− 1)[ 35,
+40]. For dynamic tensile testing of rock materials, the BDT is
+123
+
+
+===== PAGE 2/15 =====
+1314 Computational Particle Mechanics (2024) 11:1313–1327
+often used due to the difﬁculties with direct uniaxial methods
+[12], and is the suggested method by the International Soci-
+ety for Rock Mechanics and Rock Engineering (ISRM) for
+obtaining the dynamic tensile strength [ 40]. Today, the BDT
+is widely used to characterise the dynamic tensile behaviour
+of various rock materials. Xu et al. (2021) studied the mor-
+phological and temporal aspects of fracture in igneous rocks
+and obtained pixel traces of the fracture path in the sam-
+ple [38]. Li et al. (2021) demonstrated a novel method, using
+high-speed photography and digital image correlation (DIC),
+for obtaining the dynamic tensile stress–strain curve of gran-
+ite [14]. Although being the most practical method for tensile
+testing of rock, the validity of the BDT has long been debated
+[12, 20], mainly due to improper points of crack initiation
+[4]. Furthermore, Xia et al. (2017) used strain gauges in a
+dynamic BDT of granite to identify the time of crack initia-
+tion and demonstrated that fracture initiated at 20 % of the
+peak stress in the sample [37]. Since the Grifﬁth condition is
+only valid up until the point of fracture initiation, the excess
+peak stress does not represent the tensile strength in the rock
+material and should be accounted for. This method has also
+been used by Li et al (2020) where it was demonstrated how
+the overloading effect increases with loading rate [ 13]. This
+overloading effect has also been observed in granite and dior-
+ite by Wessling and Kajberg (2022) [ 35].
+For numerical modelling of rock materials, various works
+incorporating rock heterogeneity may be found. Using the
+Finite Element Method (FEM), Saadati et. al. [26] combined
+a plasticity model of compression and a damage model for
+tension, where rock defects were accounted for using the
+Weibull distribution. This approach has also been used to
+study the effects of preexisting cracks in granite [ 19]. Also
+using the FEM, Saksala et. al. [29] represented different min-
+erals in a granite rock by randomly distributing polygonal
+elements. Using a damage-viscoplastic model, the authors
+simulated a dynamic BDT and managed to capture the cor-
+rect axial splitting failure. A similar approach has been used
+to simulate dynamic BDT in a SHPB conﬁguration [ 28].
+In contrast to the aforementioned continuum based meth-
+ods, the bonded particle model (BPM) [ 23] represents a
+continuum through discrete, rigid spheres that are bonded
+together with linear elastic beams. These beams can transmit
+load in tension, shearing, twisting, and bending, and material
+deformation and fracture depend on microscopic stiffness
+and strength parameters. Fracture initiates at a microme-
+chanical scale by one broken bond which then propagates
+through more broken bonds and coalesce with other cracks
+to form larger fracture surfaces. The BPM has been used
+to evaluate common experimental methods for rock, such
+as the BDT [ 17], uniaxial compression [ 11], as well as
+industrial processes such as rock cutting [ 24, 31]. Unfor-
+tunately, the BPM has been found to suffer from not being
+able to accurately represent rock materials with a high com-
+pressive to tensile strength ratio [ 22], one of the reasons
+being due to the spherical shape of the discrete elements
+used to represent the rock material [ 23]. However, vari-
+ous solutions to this problems have been identiﬁed, such
+as increasing the interlocking range [ 30], representing more
+complex grains through clumped particles [1, 18]o rb yi n t r o -
+ducing smooth-joint contacts between some particles that
+allow for overlapping and sliding [ 6].
+Recently, Wessling et. al. [36] developed a heterogeneous
+clustering model for the BPM which takes both geometrical
+and mechanical heterogeneity into account. The rock grains
+in this model are represented as random ellipsoidal subsets
+of bonded particles, with mechanical properties being gov-
+erned by the Weibull distribution. It should be noted that
+this is an holistic approach for representing a heterogeneous
+rock material. This means that speciﬁc mineral types are not
+accounted for, which has been done by other authors e.g. by
+using polygonal grain-based discrete approaches in 2D [ 10,
+39].
+The main objective of this work is to use the model devel-
+oped in [ 36] to study the effects that sample heterogeneity
+and grain cement strengths has on dynamic rock fracture.
+The modelling approach is also further developed by util-
+ising three Weibull distributions for assigning mechanical
+properties to the grains and boundaries. Dynamic rock frac-
+ture accounting for heterogeneity has been simulated before
+(see e.g. [15, 29]); however, no studies can be found regard-
+ing the repeatability of measured quantities and the initiation
+and propagation of cracks. To this end, the repeatability is
+investigated in this work. It is important to note that a con-
+stant loading rate (1400–1500 GPa s
+− 1) is investigated in
+this study. That is, strain rate dependency is not considered
+in this work. First, a homogeneous BPM is calibrated towards
+dynamic experimental data on Kuru black diorite, where the
+macroscopic stiffness and strength as well as fracture mode
+and indirect tensile strain are matched. Secondly, the grain
+structure of the rock is represented using ellipsoidal subsets
+with an average size corresponding to that of the real rock
+material. A parametric study is conducted on the Weibull
+heterogeneity index of the average grain properties and the
+cement strength, and the results are compared to experiments
+in terms of variations in predicted tensile strength, fracture
+path in the sample and time of crack initiation. In addition,
+the magnitudes and repeatability of overloading, strain rate
+and crack propagation time are evaluated. By ensuring that
+this modelling approach is able to replicate the fracture pro-
+cess in a dynamic rock experiment, it can be used to study
+larger industrial rock excavation processes. For example, the
+model could be applied to a rock drilling process and used
+to evaluate performance and service life.
+123
+
+
+===== PAGE 3/15 =====
+Computational Particle Mechanics (2024) 11:1313–1327 1315
+Fig. 1 The surface of Kuru black diorite investigated in this study [ 35]
+Table 1 Dynamic mechanical properties of Kuru black diorite [ 35]
+Property Units V alue
+Dynamic peak stress [MPa] 39.8 ± 2.1
+Dynamic crack initiation stress [MPa] 30.5 ± 2.7
+Tensile strain rate [s − 1]5 1 ± 13
+Overloading [%] 23 ± 5
+2 Materials and methods
+In this section, the methodology of the work is presented.
+This includes a description of the studied rock material and
+the numerical set-up of the BDT in a SHPB conﬁguration.
+Furthermore, the fundamental theory of the bonded particle
+model (BPM) and the heterogeneous BPM as well as the
+calibration of these are explained.
+2.1 Rock material
+The rock material studied in this work is Kuru black diorite,
+which is a massive rock with an average grain size of 2.4 mm.
+The surface of a Kuru black diorite rock is shown in Fig. 1.
+This rock has previously been subject to a thorough exper-
+imental characterisation with dynamic loading in a SHPB
+conﬁguration [35], whose results are summarised in Table 1.
+The authors combined the SHPB, high-speed photography
+(HSP) and digital image correlation (DIC) in order to obtain
+the tensile strength, tensile strain and instant of crack initia-
+tion in the BDT. Note that the authors differentiate between
+the peak stress and tensile strength by taking the overloading
+effect into account.
+2.2 Split-Hopkinson and the Brazilian disc test
+The simulations of the dynamic Brazilian disc test are
+conducted by replicating the SHPB conﬁguration used in
+the dynamic experimental characterisation of diorite [ 35].
+A brief explanation of the simulated SHPB follows below.
+The SHPB conﬁguration consists of a 3 m long incident bar
+and a 2 m long transmitted bar of maraging steel with diam-
+eters 25.4 mm, between which the sample is placed (see
+Fig. 2). In the experiments, a projectile is accelerated by
+an air gun and impacts the incident bar, which generates a
+compressive stress wave. This wave propagates through the
+incident bar and is partly transmitted through the sample and
+partly reﬂected back into the incident bar. From strain gauge
+measurements and by assuming one dimensional wave prop-
+agation, the forces exerted on the sample can be obtained.
+The full length of the bars are represented in the simula-
+tions using linear elastic FEM with 180,000 and 120,000
+hexagonal solid elements for the incident and transmitted
+bar, respectively. By including the full length of the bars,
+the incident, reﬂected and transmitted force pulses can be
+obtained and used to evaluate the force equilibrium in the
+sample using the same method as in the experiments. Force
+equilibrium is necessary to fulﬁl according to the fundamen-
+tal theory of the SHPB experiment [5]. Instead of simulating
+the projectile striking the incident bar, a force pulse is gen-
+erated on the bar surface. This force pulse corresponds to an
+average of ﬁve experimental incident pulses (see Fig. 3).
+The Brazilian disc test is an experimental method for
+obtaining the indirect tensile strength of rock materials. Here,
+an indirect tensile stress is induced at the centre of a disc by
+compressing it diametrically. The tensile stress at the centre
+part of the disc can then be obtained as [ 40]
+σ
+t = 2P(t)
+π Dt (1)
+where P(t) is the load (see below). The diameter D of the
+simulated samples is 25 mm and the thickness t is 12.5 mm,
+both of which are in agreement with the suggested standards
+for dynamic tensile testing [40]. It should be noted that Eq. 1
+is only an approximation of the tensile strength as obtained
+from direct methods. However, due to being more practical
+than direct methods, the Brazilian disc test is most commonly
+applied for tensile testing of rock materials. In order for the
+test to be accurate, the main splitting crack should initiate
+close to the centre part of the disc. However, due to the het-
+erogeneity present in rock materials, the crack initiation point
+has been observed to deviate from the centre [4], even initiat-
+ing from the loading plates [33]. Furthermore, when dynamic
+loading is used, the sample has been found to continue to
+carry signiﬁcant load after crack initiation, after which the
+Grifﬁth failure criteria is invalid, which results in an overes-
+timation of the dynamic tensile strength [ 13, 35, 37].
+By utilising an incident pulse in the simulations similar
+to the experiments (see Fig. 3), and evaluating the reﬂected
+and transmitted force pulses following the same procedure
+123
+
+
+===== PAGE 4/15 =====
+1316 Computational Particle Mechanics (2024) 11:1313–1327
+Fig. 2 An experimental schematic of a split-Hopkinson pressure bar
+Fig. 3 Five experimental input pulses and the averaged input pulse used
+for the simulations
+as in the experiments, direct comparisons can be performed.
+The force at the interface between sample and incident bar
+is given by
+P
+1 = pi(t) + pr(t) (2)
+where pi(t) and pr (t) are the incident and reﬂected force
+pulses evaluated in the simulations. The force at the interface
+between sample and transmitted bar is given by
+P
+2 = pt(t) (3)
+where pt(t) is the transmitted force pulse evaluated from the
+simulations. It is important to note that force equilibrium in
+the sample is crucial for achieving reliable measurements.
+The force equilibrium can be evaluated by comparing the
+incident force P
+1 with the transmitted force P2. An example
+of this equilibrium evaluation follows in Sect. 3.
+The load P(t) in Eq. 1 is evaluated as the average of P1
+and P2 (3-wave analysis [5]), i.e.
+P(t) = P1 + P2
+2 = pi(t) + pr (t) + pt(t)
+2 (4)
+The indirect tensile strain is measured using a methodol-
+ogy proposed by Li et. al. [ 14]. Here, the indirect strain is
+measured as an average over a rectangular region at the cen-
+tre of the disc. This region is determined to be large enough
+to avoid local effects, such as microcracks, but small enough
+to capture the indirect tensile strength close to the centre of
+the disc. The size of this region in the simulations is the same
+as has been determined for Kuru black diorite previously, i.e.
+a width and height of 3.44 and 5.19 mm, respectively [ 35].
+2.3 Bonded particle model
+The discrete element method (DEM) represents a granular
+material is through a set of particles that interact with each
+other through contact laws [2]. The motion of each particle is
+obtained from explicit integration of Newton’s second law,
+mi
+dvi
+dt = Fi (5)
+where vi and mi are the velocity and mass of a individual par-
+ticle i, respectively. The total force Fi acting on this particle
+is given by
+Fi = Fext
+i +
+n j∑
+j=1
+Fij (6)
+where Fext
+i contains the external forces acting on particle i,
+such as gravity, and Fij contains the contact forces with the
+neighbouring particles j. The angular motion is governed by
+Ii
+dωi
+dt =
+∑
+j
+Mij (7)
+where Ii is the moment of inertia, ωi is the angular velocity
+and Mij is the torque applied from particle j.
+In this study, the commercial simulation software LS-
+Dyna [ 16] is used, where the DEM contact forces are
+represented by a linear spring-dashpot model [ 7]. There are
+ﬁve parameters controlling the DEM behaviour; normal and
+shear spring constants, k
+n and ks , normal and tangential
+damping, cn and ct , and particle-particle friction μ p− p.T h e
+contact between DEM and FEM, e.g. the contact between
+rock and SHPB bars in this study, is a penalty based contact
+which is controlled through particle-FEM friction μ
+p− F and
+particle-FEM damping cF . The integrations of Eqs. ( 5) and
+(7) are conducted using explicit integration.
+123
+
+
+===== PAGE 5/15 =====
+Computational Particle Mechanics (2024) 11:1313–1327 1317
+Fig. 4 A homogeneous Brazilian disc ﬁlled with 840,000 discrete element particles (a), a heterogeneous Brazilian disc ﬁlled with ellipsoidal subsets
+of bonded particles ( b) and examples of various types of ellipsoidal subsets that can be obtained ( c)
+The BPM is an extension to DEM used to model a brittle
+material, such as rock [ 23]. The rock is represented through
+an assembly of cemented discrete particles. The particles are
+cemented together with linear elastic beams, or bonds, that
+can transmit load in tension, shearing, twisting and bending.
+Furthermore, these bonds break once the stress state exceeds
+a predescribed value. These bonds also work in parallel to the
+conventional DEM. Therefore, the DEM contact is recovered
+once the bond breaks. A bond will break if the bond tensile
+or shear stress,
+σmax or τmax, exceeds the prescribed tensile
+and shear bond strengths, σc and τc, i.e.
+σmax = − Fn
+A +
+⏐⏐
+⏐
+Ms⏐
+⏐
+⏐
+R
+I ≥ σc (8)
+τmax =
+⏐⏐⏐Fs⏐⏐⏐
+A +
+⏐⏐⏐Mn⏐⏐⏐ R
+J ≥ τc (9)
+where A, I and J are the bond area, moment and polar moment
+of inertia of each bond. The bond radius ¯R is evaluated as
+the minimum radius of the two bonding particles, i.e. R =
+λ min(r 1, r 2), with the bond radius multiplier λ set to unity
+in this study. For simplicity, a homogeneous particle radius
+r = 0.1 mm is used in this study. Therefore, the bond radius is
+constant throughout the rock body. The bond forces, Fn and
+Fs , and moments, Mn and Ms , are incrementally updated
+for each time step according to
+⎧
+⎪⎪
+⎪
+⎪
+⎨
+⎪⎪
+⎪
+⎪
+⎩
+/Delta1
+Fn = kn A/Delta1U n
+/Delta1Fs =− ks A/Delta1U s
+/Delta1Mn =− ks J/Delta1θn
+/Delta1Ms =− kn I/Delta1θs
+(10)
+where n and s represent the normal and shear direction,
+respectively. In Eq. ( 10), kn and ks correspond to the nor-
+mal and shear bond stiffness, respectively, and /Delta1U n/s and
+/Delta1θn/s correspond to the relative displacement and rotation.
+Furthermore, damping is present in the bonds through a local
+non-viscous damping force F
+d
+i given by
+Fd
+i =− α|Fi| sign(vi) (11)
+where α is the bond damping coefﬁcient. Finally, the amount
+of particles being bonded together initially is governed
+through the interlocking range
+β, i.e. two spherical particles
+are bonded together if the distance between their perimeters
+is less than β.
+To summarise, there are 14 parameters governing the
+DEM and BPM. Apart from the particle radius, these param-
+eters consists of the 7 parameters associated with the DEM
+kn , ks ,cn , cs , μ p− p, μ p− F and cF , as well as the 6 parameters
+associated with the BPM, kn , ks , σc, τc, β and α. The choice
+of each of these parameters is presented and motivated in
+Sect. 2.5.
+2.4 Heterogeneous bonded particle model
+The heterogeneity is introduced in two steps in this work -
+a geometrical heterogeneity due to randomised grain sizes
+and shapes as well as a mechanical heterogeneity due to
+statistically distributed bond strengths and stiffnesses. The
+grains are represented by randomised, irregular ellipsoidal
+subsets of bonded particles. The grain generation process
+starts with a body discretised with discrete particles of uni-
+form size, such as the one in Fig. 4a consisting of 840,000
+particles. Then, the following steps are performed:
+123
+
+
+===== PAGE 6/15 =====
+1318 Computational Particle Mechanics (2024) 11:1313–1327
+Fig. 5 A schematic view of six example grains and boundaries and
+their associated Weibull distributions
+1. A parent discrete element particle is randomly selected
+and excluded from future selection.
+2. An ellipsoid, with its centre coinciding with the parent
+particle, is generated using the uniform distribution of
+the radii, i.e.
+Rx, Ry, Rz ∼ U(Rmin , Rmax ) (12)
+where Rx , Ry and Rz corresponds to the ellipsoidal
+radius in the x, y and z direction, respectively, and
+U(Rmin , Rmax ) is the uniform distribution between Rmin
+and Rmax .
+3. A set is formed from all discrete element particles that lie
+inside this ellipsoid. This set corresponds to a rock grain.
+An important note is that the particles inside this set is
+excluded from future selection.
+4. Steps 1 - 3 are repeated until there are no parent particles
+left for selection.
+For the BDT sample used in this study, a uniform discrete
+element radius of r = 0.1 mm is used. Furthermore, by
+using an ellipsoidal subset radii of (Rmin , Rmax )x,y,z =
+(0.1, 3.085) mm, an average grain size of 2.4 mm is obtained,
+which corresponds to the average grain size of Kuru black
+diorite. An example of a generated sample can be seen in
+Fig. 4b. It should be noted here that this is an holistic approach
+to represent the grain structure of a rock material. Hence,
+the grain size distribution is not represented, only the aver-
+age grain size. Since the fundamental shape of the discrete
+element subsets are ellipsoidal, some grains generated early
+in the process can be expected to exhibit that shape. How-
+ever, as the generation process progresses, and more discrete
+elements are excluded from selection, more complex grain
+shapes are obtained (see examples in Fig. 4c).
+The mechanical heterogeneity is achieved by statistically
+distributing the bond stiffnesses and strengths using three
+Weibull distributions [ 34]. The ﬁrst distribution is used to
+distribute average bond strengths and stiffnesses to the grains
+through
+f (η, η
+0, m) = m
+η0
+( η
+η0
+)m− 1e−(η/η0)m
+(13)
+Here, ηcorresponds to the parameters being distributed,η0 is
+the scale parameter and m is the shape parameter (or hetero-
+geneity index). For a larger value of the heterogeneity index,
+the smaller the variation of the distributed parameter, and
+vice versa. The second distribution is used to distribute bond
+strengths and stiffnesses within each grain. For example, for
+grain i with bond parameters η
+gi
+0 given by Eq. 13,
+f (ηgi ,ηgi
+0 , mg) = mg
+ηgi
+0
+( ηgi
+ηgi
+0
+)mg− 1e−(ηgi /ηgi
+0 )mg
+(14)
+where ηg,i is the distributed parameters and mg is the het-
+erogeneity index within the grain. In order to represent grain
+cementing that is weaker than the cement itself, the bond
+strengths
+σc
+c and τc
+c
+of the cement are obtained by scaling the
+prescribed strengths of the grains, i.e.
+{
+σc
+c = C f · σc
+τc
+c = C f · τc
+(15)
+where C f is the cement scaling factor. The third distribution
+is used for the cement strengths, σc
+c and τc
+c
+, between grains,
+given by
+f (ηc,ηc
+0, mc) = mc
+ηc
+0
+( ηc
+ηc
+0
+)mc− 1e−(ηc/ηc
+0)mc
+(16)
+where ηc is the distributed parameters, ηc
+0 is the scale param-
+eter and mc is the heterogeneity index for the cement. The
+schematics of the intragranular and cement distributions are
+shown in Fig. 5. A parametric study is conducted on the
+cement scale factor and the global heterogeneity index m.
+However, in order to limit the scope of this study, this is not
+done for the grain and cement heterogeneity indices mgi and
+mc. In order to obtain a rather large intragranular and cement
+heterogeneity [36], both of these are set to a value of ﬁve for
+all of the simulations.
+2.5 Calibration
+This section describes the calibration of the 14 parameters
+of the DEM and BPM, which can be an extensive process.
+A common approach is to use the BDT and UCT to capture
+the full elastic behaviour, tensile and compressive strength.
+In this work, however, a simpliﬁed approach, using only the
+BDT, is used [36]. Analytical expressions and literature val-
+ues are used in order to decrease the amount of trial-and-error.
+123
+
+
+===== PAGE 7/15 =====
+Computational Particle Mechanics (2024) 11:1313–1327 1319
+The normal stiffness of the DEM has been suggested to be
+evaluated as [23]
+kn = 4RE c (17)
+where Ec is the particle stiffness, set to 100 GPa in this study.
+For the shear stiffness of the DEM, elastic theory for the bulk
+and shear modulus is used [ 9],
+ks = kn
+2(1 + ν) (18)
+By increasing the interlocking range, the amount of brittle-
+ness, i.e. the ratio between compresssive and tensile strength,
+can be increased. Scholtés et. al. [ 30] pointed out that the
+interlocking range should be chosen with care as to minimise
+the number of particles embedded between two bonded par-
+ticles. With the uniform particle radius used in this study,
+a interlocking range of
+β = 0.2 mm is used. This is the
+maximum distance that assures that no particle is embedded
+between two bonding particles. The BPM damping coefﬁ-
+cient α is set to 0.7, which previously has been used to
+simulate Lac du Bonnet granite in quasi-static conditions
+[23]. All relevant parameters used in this study are sum-
+marised in Table 2. It is important to note that a constant
+loading rate (1400–1500 GPa s
+− 1) is investigated in this
+study. That is, strain rate dependency is not considered in
+this work.
+A homogeneous version of the BDT, i.e. using the sam-
+ple in Fig. 4a, is used to determine the bond stiffnesses and
+strengths. The normal bond stiffnesskn and the ratio between
+shear and normal bond stiffness ks/kn are determined so that
+the stiffness response and indirect tensile strain are similar
+to that of the dynamic experiments. It is of importance to
+set the mechanical properties so that the positions of crack
+initiations resemble the locations observed in the experi-
+ments. The shear strength is therefore chosen large enough
+to avoid severe shear damage or crack initiations at the con-
+tacts between sample and bars. Furthermore, the tensile bond
+strengths are determined as to yield the correct peak stress.
+A trial-and-error approach is used to achieve a response
+that corresponds to the experimental results. However, this
+process is accelerated by utilising linear dependency when
+applicable. For example, a linear dependency was found
+between the stiffness response and the normal bond stiff-
+ness, the indirect tensile strain rate and the ratio between
+shear and normal bond stiffness, as well as between the peak
+tensile stress and the normal bond strength.
+A parametric study is conducted on the heterogeneity
+index for the average grain properties and cement scale factor
+(see Table 3). As heterogeneity and weaker grain boundaries
+are introduced into the sample, the measured indirect ten-
+sile strength decreases. For a higher heterogeneity and lower
+Table 2 Input parameters for
+the simulation Parameter Units V alue
+kn [kN/mm] 48.0
+ks/kn [–] 0.42
+cn [–] 0.00
+cs [–] 0.00
+μ p− p [–] 0.50
+μ p− F [–] 0.20
+c f [–] 0.99
+kn [GPa] 6.60
+ks/kn [–] 0.55
+σc [MPa] 6.70
+τc [MPa] 141
+α [–] 0.70 ∗
+β [mm] 0.20
+mg [–] 5.00
+mc [–] 5.00
+∗ From [23]
+Table 3 The cement scaling factors of Eq. ( 15), shape parameters of
+Eq. (13) and strength scaling factors used for the different cases
+Case Cement scale factor C f Shape parameter mk f
+1 0.25 30 2.72
+2 0.50 30 2.10
+3 0.75 30 1.77
+4 0.25 15 2.82
+5 0.50 15 2.11
+6 0.75 15 1.80
+7 0.25 5 3.27
+8 0.50 5 2.38
+9 0.75 5 2.08
+cement scale factor, the strength decreases even more. In
+order to match the simulated tensile strength for each case
+with the experimental tensile strength, the bond strengths
+were scaled individually using a scaling coefﬁcientk
+f , which
+are listed in Table 3. For each of the cases in Table 3,ﬁ v e
+samples were generated and simulated, which results in a
+total of 45 samples. The samples were generated using Mat-
+lab (v.2022b) and the simulations were conducted using the
+commercial software LS-Dyna. Each simulation was con-
+ducted on a Xeon Gold 6248R 3GHz CPU with 48 cores.
+3 Results and discussion
+In this section, the results are presented and discussed. First,
+results from the calibrated homogeneous BDT are presented,
+where force equilibrium and a good correspondence with
+the experiments are shown. Secondly, the results from the
+123
+
+
+===== PAGE 8/15 =====
+1320 Computational Particle Mechanics (2024) 11:1313–1327
+Fig. 6 The tensile stress at the centre of the disc and strain versus time
+for a homogeneous numerical dynamic Brazilian disc test
+Fig. 7 The tensile stress at the centre of the disc and strain versus time
+for an experimental dynamic Brazilian disc test. Adapted from Wessling
+et al. [ 35]
+heterogeneous samples are shown. These results consist of
+the initiation and propagation of cracks in the BDT samples
+as well as the indirect tensile strength, strain and strain rate,
+and associated overloading. At the end of this section, the
+simulated crack paths are compared to high-speed images of
+an experimental test. Each of these samples was ensured to be
+in force equilibrium up until the point of fracture initiation.
+Each of these cases are compared to experimental data from
+ﬁve samples of Kuru black diorite. Each simulation had a
+total computational time of roughly 4 h.
+3.1 Homogeneous Brazilian disc
+In Fig. 6, the simulated stress and strain from the homoge-
+neous BDT are shown, which is to be compared to the results
+from the experiments in Fig. 7 [35]. The homogeneous BDT
+is able to capture the tensile stress at the centre of the disc
+and the indirect tensile strain rate is similar to the experi-
+ment. The simulation also captures the two distinct strain
+rate regions seen in the experiments, the knee of which coin-
+cides well with the point of crack initiation. Furthermore,
+as discussed in Sect. 2.2, equilibrium in the sample needs to
+Fig. 8 Force equilibrium evaluation from the split-Hopkinson simula-
+tion of a homogeneous dynamic Brazilian disc test
+Fig. 9 Force equilibrium evaluation from the split-Hopkinson exper-
+iment of a dynamic Brazilian disc test. Adapted from Wessling et al.
+[35]
+be ensured. Equilibrium in the sample can be evaluated by
+comparing the incident force P1 with the transmitted force
+P2, or equivalently the sum of the incident and reﬂected pulse
+with the transmitted pulse (see Eq.2-3). This is shown for the
+homogeneous simulated BDT in Fig. 8, which can be com-
+pared to an example of experimental equilibrium in Fig. 9.
+From this it is clear that the sample is in equilibrium up until
+the point of fracture. Further, it is shown that the calibrated
+homogeneous bonded particle model is able to replicate the
+experiments well.
+3.2 Heterogeneous Brazilian disc
+This section covers the results from the 45 heterogeneous
+samples from all cases in Table3. The results consist of points
+of crack initiation and propagation in the sample as well as
+the measured indirect tensile stress and strain, magnitude of
+overloading, crack propagation time and strain rate.
+123
+
+
+===== PAGE 9/15 =====
+Computational Particle Mechanics (2024) 11:1313–1327 1321
+Fig. 10 Points of crack initiations for different cement scale factors C f and heterogeneity indices m. The circular markers correspond to valid
+points of initiation while square markers correspond to invalid points of initiation
+3.2.1 Crack initiation
+In this study, only the initiation of the main axial split-
+ting crack was documented. The crack initiation for each
+case is shown in Fig. 10. The majority of the crack initiations
+occurred at one of the ﬂat sample surfaces. In most of the
+simulated samples, several cracks initiated at the same time,
+which is consistent with dynamic fracture of rock materials
+[32].
+Out of all 45 samples, three samples exhibited main crack
+initiation from damage originating from the contact with
+the Hopkinson bars. These are denoted by square markers
+in Fig. 10. Therefore, all but three tests can be considered
+valid. Although, the accuracy of the indirect tensile strain
+measurement of the tests with initiation points further away
+from the centre might be debated. In contrast to when this
+modelling approach is subjected to quasi-static loading [36],
+no apparent pattern regarding initiation points and statistical
+parameters can be discerned from the initiation points. How-
+ever, there are more initiation points on the incident side
+than on the transmitted side (30 vs 15 samples) in the SHPB
+conﬁguration. This suggests a slight force unbalance in the
+sample. However, for all practical purposes, the equilibrium
+achieved in the simulations is sufﬁcient (see Fig. 8).
+3.2.2 Crack propagation
+An example of the propagation of the main splitting crack
+can be seen in Fig. 11, with the associated tensile stress ver-
+sus time curve. In Fig. 11a–c, only discrete elements with a
+damage parameter of at least 85 % are shown. In other words,
+a discrete element is only shown if it has lost a minimum of
+85 % of its initial bonds with neighbouring particles. Here, it
+can be seen that one main crack initiates close to the centre
+of the disc, which then propagates horizontally towards the
+SHPB contact interfaces. At the same time as the main crack,
+two smaller cracks initiates as well. These smaller cracks
+does not propagate through the whole sample, rather, they
+stop as soon as the main crack is fully propagated. By com-
+paring the cracks in Fig. 11a–c with the tensile stress curve
+in Fig. 11d, it is clear that crack initiation occurs well before
+the peak stress. This is known as the overloading effect that
+dynamic BDT exhibits [13, 35, 37]. This means that the peak
+stress in a dynamic BDT does not correspond to the actual
+tensile strength of the rock material. Instead, the peak stress
+corresponds to the point in time when the main splitting crack
+has fully propagated through the sample. From this, the crack
+propagation time, i.e. the time between initiation and a fully
+propagated splitting crack, in the sample can be estimated as
+the time between initiation and peak stress. For the particu-
+lar example in Fig. 11, the crack propagation time was found
+to be 9 μs. Since all of the simulated samples follows the
+same trend, the crack propagation time was evaluated for all
+samples. Also, due to some weak grains at the contact point
+between the sample and SHPB bars, local crushing clusters
+can be seen (see Fig. 11).
+An example of crack propagation in a heterogeneous sam-
+ple with heterogeneity index m = 30 and cement scale factor
+C
+f = 0.25 can be seen in Fig. 12. Due to the low grain
+cement strength, a large amount of minor damage is built up
+in the grain boundaries around the horizontal centre line of
+the sample, which can be seen at the instant of crack initia-
+tion in Fig. 12a. From this built up grain boundary damage,
+two larger cracks initiate and propagate through the sample.
+Another consequence of the low cement strength is that the
+cracks are propagating almost exclusively in the grain bound-
+aries. At the point of crack initiation in Fig. 12a, the sample
+exhibits only a small amount of crushing at the contacts with
+the bars. However, the amount of contact crushing increases
+as the crack has propagated through the sample fully, i.e. at
+123
+
+
+===== PAGE 10/15 =====
+1322 Computational Particle Mechanics (2024) 11:1313–1327
+Fig. 11 A representative example of the crack initiation and propa-
+gation in a typical heterogeneous sample, with heterogeneity index
+m = 15 and cement scale factor C
+f = 0.50. Crack initiation ( a),
+before the peak stress ( b), at the peak stress ( c) and the corresponding
+stress-time curve (d). It is important note is that only discrete elements
+that has lost at least 85 % of their bonds with neighbouring particles are
+shown in ( a)–(c). Furthermore, the cylinder cross-section is perfectly
+circular for simplicity in ( a)–(c), while in reality it should be slightly
+compressed
+Fig. 12 A visualisation of crack propagation through a sample with
+heterogeneity index m = 30 and cement scale factor C f = 0.25. Crack
+initiation at 76 μs( a), 81 μs( b), fully propagated main crack at 87 μs
+(c) and post peak at 91 μs( d). The colour overlay represents the bond
+damage, i.e. the amount of broken bonds for each particle, where no
+colour represents completely intact bonds
+peak stress, see Fig. 12c. This is also when secondary cracks
+are initiated in grain boundaries around the perimeter of the
+sample. The fracture pattern after the peak stress can be seen
+in Fig. 12d, where more secondary perimeter cracks are vis-
+ible. Using the same approach as is shown in Fig. 11,t h e
+crack propagation time is found to be 11 μs for this particu-
+lar example.
+Another example of crack propagation in a heterogeneous
+sample can be seen in Fig.13, here with a heterogeneity index
+m = 15 and cement scale factor C f = 0.50. In contrast to
+the previous example in Fig. 12, the higher cement strength
+yields less built up minor damage in the sample before crack
+initiation. Nevertheless, the main splitting crack can be seen
+initiating from boundary damage close to the centre of the
+disc in Fig. 13a, b. Even with a higher cement strength, the
+crack still appears to prefer grain boundary propagation,
+although, the crack propagation path can be seen to cross
+some grains in Fig. 13c. Similarly to the previous case, the
+amount of crushing increases after peak stress (see Fig. 13d).
+Compared to the example in Fig. 12, more crushing occurs
+here due to weaker (darker) grains being located at the con-
+tact point between sample and the Hopkinson bars. However,
+compared to the previous sample, there is a smaller amount
+of secondary cracks initiating from the sample perimeter. It
+should be noted that, before the main crack initiation in the
+sample, a smaller crack has propagated from the incident bar
+face (see the left part of the sample in Fig. 13a, b). Due to
+this, the validity of the test can be debated, even though the
+main crack initiates from the sample centre. By measuring
+the time between crack initiation and peak stress, the crack
+propagation time is found to be 10 μs.
+As a last example of crack propagation in a heteroge-
+neous sample, a sample with heterogeneity index m = 5 and
+cement scale factor C
+f = 0.75 is shown in Fig. 14.C o m -
+pared to the previous two examples, there is only a small
+amount of built up damage in the grain boundaries due to the
+higher cement strength. Here, the main crack initiates in a
+grain boundary close to the transmitted bar (see Fig. 14a, b).
+123
+
+
+===== PAGE 11/15 =====
+Computational Particle Mechanics (2024) 11:1313–1327 1323
+Fig. 13 A visualisation of crack propagation through a sample with
+heterogeneity index m = 15 and cement scale factor C f = 0.50. Crack
+initiation at 78 μs( a), 82 μs( b), fully propagated main crack 88 μs
+(c) and post peak at 91 μs( d). The colour overlay represents the bond
+damage, i.e. the amount of broken bonds for each particle, where no
+colour represents completely intact bonds
+Fig. 14 A visualisation of crack propagation through a sample with
+heterogeneity index m = 5 and cement scale factor C f = 0.75. Crack
+initiation at 77 μs( a), 81 μs( b), fully propagated main crack at 84 μs
+(c) and post peak at 91 μs( d). The colour overlay represents the bond
+damage, i.e. the amount of broken bonds for each particle, where no
+colour represents completely intact bonds
+As the main crack propagates through the sample, another
+crack initiates close to the centre part of the disc. These two
+cracks then coalesce to form the ﬁnal crack path in Fig. 14.
+With this high cement strength, the crack propagation path
+crosses more grains compared to before. However, the crack
+still prefers the path of least resistance through the grain
+boundaries. Compared to the examples in Figs. 12, 13,t h e
+sample in Fig. 14 exhibits signiﬁcantly less secondary cracks
+at the perimeter. The crack propagation time in this example
+is found to be 7 μs.
+Generally, the crack path is found to exhibit a more zig-
+zag pattern for lower cement strengths, which also has been
+observed using this model for quasi-static conditions [ 36].
+Furthermore, the use of another Weibull distribution for the
+cement between different grains resulted in a more easily
+controlled grain boundary. Previously, the grain cementing
+between two grains was deﬁned as a scaled down version
+of the strengths of one of the grains being cemented. This
+means that grains with a signiﬁcantly low grain strength
+could result in grain boundaries with extremely low cement-
+ing strengths. By comparing the simulated heterogeneous
+samples in Figs. 12, 14 to the high-speed photography of
+the real crack propagation in Kuru black diorite, similari-
+ties are found. Although it is difﬁcult to determine the exact
+crack initiation point in the experimental BDT, the example in
+Fig. 15a–d appears to show two distinct crack initiations that
+coalesce to form the ﬁnal splitting crack. Also, secondary,
+smaller cracks can be seen around the main crack and close
+to the Hopkinson bars in both examples in Fig. 15. Further-
+more, the crushed zones at interfaces between the samples
+and Hopkinson bars are visible, particularly in the example
+in Fig. 15e–h.
+3.3 Measured results
+All of the results from measurements on the simulated
+heterogeneous samples are summarised in Table 4 together
+with the experimental counterparts [ 35]. The indirect ten-
+sile stress (Eq. 1) versus time for each of the nine cases are
+shown and compared with data from ﬁve experimental mea-
+surements of Kuru black diorite in Fig. 16, where solid lines
+correspond to the average stress at the centre of the disc and
+the dotted lines denote the ± standard deviations. The peak
+stress of all of the simulated cases show good correspon-
+dence with the experimental data. The experimental stress
+response in Fig. 16 shows initial variations that the simula-
+123
+
+
+===== PAGE 12/15 =====
+1324 Computational Particle Mechanics (2024) 11:1313–1327
+Fig. 15 High-speed photograph
+(381,000 fps) of two dynamic
+Brazilian disc test on Kuru black
+diorite [35]. Example one
+(a)–(d) and example two ( e),
+(f). Note that the surfaces are
+painted with paint for digital
+image correlation measurements
+and the actual rock surfaces are
+not visible
+Table 4 A summary of results from all of the heterogeneous cases summarised alongside their experimental counterparts
+Case Peak stress [MPa] Overloading [%] Tensile strength [MPa] Strain rate [% − 1] Crack propagation time [ μs]
+1 39.3 ± 2.5 32.4 ± 5.8 26.7 ± 3.8 52.9 ± 17.9 12 ± 2
+2 39.4 ± 1.4 20.0 ± 6.3 31.5 ± 2.6 41.5 ± 11.6 9 ± 1
+3 40.2 ± 1.6 12.9 ± 4.9 35.0 ± 2.5 44.8 ± 12.8 8 ± 2
+4 39.3 ± 1.9 28.3 ± 7.2 28.0 ± 3.4 52.2 ± 10.5 11 ± 1
+5 38.8 ± 1.7 21.8 ± 8.5 30.4 ± 4.2 43.5 ± 16.0 9 ± 2
+6 39.1 ± 0.4 19.0 ± 7.6 31.7 ± 2.9 33.9 ± 4.9 9 ± 2
+7 40.0 ± 3.2 27.6 ± 10.1 28.9 ± 4.5 56.4 ± 23.5 11 ± 2
+8 39.6 ± 3.5 24.0 ± 8.4 30.2 ± 4.6 46.8 ± 15.1 10 ± 2
+9 40.1 ± 2.5 16.5 ± 5.2 33.5 ± 3.9 35.5 ± 5.2 9 ± 1
+Experiment 39.8 ± 2.1 23 ± 5 30.5 ± 2.7 51 ± 13 9 ∗
+∗Based on one test from Wessling et al. [ 36]
+tions does not exhibit. This is largely due to the fact that the
+input pulse for each experiment is different from each other
+(see Fig. 3), while the input pulses for the simulations are
+identical. However, as the stress increases, the variations are
+clear. Generally, the variations in peak stress increase with
+lower m, except for case 4 ( m = 15, C f = 0.25) and case
+6( m = 15, C f = 0.75). This is expected since a lower het-
+erogeneity index yields a distribution with larger variations.
+There is also a trend for an increase in peak strength varia-
+tions for lower cement strengths, except for case 8 ( m = 5,
+C
+f = 0.50). This is also an expected result since a lower
+cement strength yields a sample more sensitive to the grain
+shape heterogeneity.
+For the overloading effect, the study shows a clear depen-
+dency on cement strength; the overloading effect decreases
+with an increase in cement strength. The reason for this is
+not clear to the authors, but it could be explained by the fact
+that samples with a lower cement strength will inhabit grain
+boundary particle bonds with extremely low strengths that
+will initiate a major crack at a signiﬁcantly lower stress level.
+This stress level might be large enough to initiate a crack,
+but not large enough to make it propagate through the whole
+sample, which would also result in a lower peak stress. This
+theory is further supported by the crack propagation time in
+Table4, where a clear decreasing trend in propagation time is
+seen when increasing the cement strength. As a consequence
+of higher overloading for lower cement strengths, the stress
+at the point of crack initiation is lower for the cases with
+lower cement strengths. This means that, even though the
+peak stresses are approximately the same, the actual indirect
+tensile strength is signiﬁcantly different for cases with lower
+cement strength. The measured indirect tensile strain rate
+decreases with an increase in cement strength. This is proba-
+bly due to the fact that samples with lower cement strengths
+exhibit a larger amount of induced damage before the main
+crack initiation. This induced damage degrades the sample
+material, which allows for larger vertical deformation.
+By comparing the simulated results to the experimental
+counterparts in Table 4, it is clear that the model is able to
+capture the peak stress, overloading, actual tensile strength,
+strain rate and crack propagation time with reasonable accu-
+123
+
+
+===== PAGE 14/15 =====
+1326 Computational Particle Mechanics (2024) 11:1313–1327
+– The heterogeneous samples are exhibiting the same over-
+loading phenomenon as seen in experimental dynamic
+Brazilian disc tests. Furthermore, the importance of com-
+pensating for this effect was demonstrated in this study.
+– The results show that the cement strength is affecting sev-
+eral factors of the test, such as the crack propagation path,
+overloading magnitude and consequently the actual ten-
+sile strength. Furthermore, the indirect tensile strain rate
+is increasing for lower cement strengths, which is sug-
+gested to be due to more material degradation for weaker
+grain boundaries.
+– It was demonstrated how the peak stress corresponds
+to the point in time when the main splitting crack had
+propagated fully through the sample. This suggests that
+the crack propagation time can be estimated as the time
+between crack initiation and peak stress.
+– Future work using the heterogeneous bonded particle
+model will include a full calibration, using e.g. the Brazil-
+ian disc test in conjunction with the uniaxial compression
+test. Furthermore, since it is ensured that this model to
+be able to replicate dynamic rock fracture, this modelling
+approach will be used to model a full-scale rock drilling
+process. This would further require a loading rate depen-
+dent BPM in order to account for a wide range of strain
+rates.
+Acknowledgements This study has been carried out as a part of the
+Vinnova project DigiRock (Grant No. 2021-04695), which is acknowl-
+edged for ﬁnancial support.
+Funding Open access funding provided by Lulea University of Tech-
+nology.
+Declarations
+Conﬂict of interest The authors declare that they have no conﬂict of
+interest.
+Open Access This article is licensed under a Creative Commons
+Attribution 4.0 International License, which permits use, sharing, adap-
+tation, distribution and reproduction in any medium or format, as
+long as you give appropriate credit to the original author(s) and the
+source, provide a link to the Creative Commons licence, and indi-
+cate if changes were made. The images or other third party material
+in this article are included in the article’s Creative Commons licence,
+unless indicated otherwise in a credit line to the material. If material
+is not included in the article’s Creative Commons licence and your
+intended use is not permitted by statutory regulation or exceeds the
+permitted use, you will need to obtain permission directly from the copy-
+right holder. To view a copy of this licence, visit http://creativecomm
+ons.org/licenses/by/4.0/.
+References
+1. Cho N, Martin CD, Sego DC (2007) A clumped particle model for
+rock. Int J Rock Mech Min Sci 44(7):997–1010. https://doi.org/10.
+1016/j.ijrmms.2007.02.002
+2. Cundall PA, Strack ODL (1979) A discrete numerical model for
+granular assemblies. Géotechnique 29(1):47–65. https://doi.org/
+10.1680/geot.1979.29.1.47
+3. DiPippo R (2016) Geothermal power generation: developments
+and innovation. Woodhead Publishing, Sawston. https://doi.org/
+10.1016/C2014-0-03384-9
+4. Fairhurst C (1964) On the validity of the “Brazilian” test for brittle
+materials. Int J Rock Mech Min Sci 1(4):535–546. https://doi.org/
+10.1016/0148-9062(64)90060-9
+5. Gray GT (2000) Classic split-Hopkinson pressure bar testing.
+In: ASM metals handbook: mechanical testing and evaluation,
+V ol 8. ASM International, Metals Park https://doi.org/10.1361/
+asmhba0003296
+6. Ivars DM, Potyondy DO, Group IC (2015) the smooth-joint con-
+tact model. In: 8th world congress on computational mechanics
+(WCCM8), pp 29–31
+7. Karajan N, Lisner E, Han Z, Teng H, Wang J (2012) Particles as
+discrete elements in LS-DYNA : interaction with themselves as
+well as deformable or rigid structures, pp 1–25
+8. Kolsky H (1949) An investigation of the mechanical properties
+of materials at very high rates of loading. Proc Phys Soc Sect B
+62(11):676–700. https://doi.org/10.1088/0370-1301/62/11/302
+9. Kudryavtsev OA, Sapozhnikov SB (2016) Numerical simulations
+of ceramic target subjected to ballistic impact using combined
+DEM/FEM approach. Int J Mech Sci 114:60–70. https://doi.org/
+10.1016/j.ijmecsci.2016.04.019
+10. Lan H, Martin CD, Hu B (2010) Effect of heterogeneity of brittle
+rock on micromechanical extensile behavior during compression
+loading. J Geophys Res. https://doi.org/10.1029/2009jb006496
+11. Lee H, Jeon S (2011) An experimental and numerical study of
+fracture coalescence in pre-cracked specimens under uniaxial com-
+pression. Int J Solids Struct 48(6):979–999. https://doi.org/10.
+1016/j.ijsolstr.2010.12.001
+12. Li D, Wong LNY (2013) The Brazilian disc test for rock mechan-
+ics applications: review and new insights. Rock Mech Rock Eng
+46(2):269–287. https://doi.org/10.1007/s00603-012-0257-7
+13. Li X, Wang S, Xia K, Tong T (2021) Dynamic tensile response
+of a microwave damaged granitic rock. Exp Mech 61(3):461–468.
+https://doi.org/10.1007/s11340-020-00677-3
+14. Li X, Xu Y , Xia K (2021) A novel method to obtain the dynamic ten-
+sile stress–strain curve of rocks. Geotech Lett 11(1):42–47. https://
+doi.org/10.1680/jgele.20.00067
+15. Li XF, Zhang QB, Li HB, Zhao J (2018) Grain-based discrete
+element method (GB-DEM) modelling of multi-scale fracturing
+in rocks under dynamic loading, vol 51. https://doi.org/10.1007/
+s00603-018-1566-2
+16. LSTC (2020) Keyword User ’ S Manual V olume 1. Livermore
+Software Technology Corporation (LSTC) I(12), 2350
+17. Ma Y , Huang H (2018) DEM analysis of failure mechanisms in
+the intact Brazilian test. Int J Rock Mech Min Sci 102:109–119.
+https://doi.org/10.1016/j.ijrmms.2017.11.010
+18. Manso J, Marcelino J, Caldeira L (2019) Effect of the clump size
+for bonded particle model on the uniaxial and tensile strength ratio
+of rock. Int J Rock Mech Min Sci 114:131–140. https://doi.org/10.
+1016/j.ijrmms.2018.12.024
+19. Olsson E, Jelagin D, Forquin PA (2019) Computational framework
+for analysis of contact-induced damage in brittle rocks. Int J Solids
+Struct 167:24–35. https://doi.org/10.1016/j.ijsolstr.2019.03.001
+20. Perras MA, Diederichs MS (2014) A review of the tensile strength
+of rock: concepts and testing. Geotech Geol Eng 32(2):525–546.
+https://doi.org/10.1007/s10706-014-9732-0
+21. Plinninger RJ (2008) Abrasiveness assessment for hard rock
+drilling. Geomechanik und Tunnelbau 1(1):38–46. https://doi.org/
+10.1002/geot.200800004
+123
+
+
+===== PAGE 15/15 =====
+Computational Particle Mechanics (2024) 11:1313–1327 1327
+22. Potyondy D (2011) Parallel-bond reﬁnements to match macroprop-
+erties of hard rock. In: 2nd FLAC/DEM Symposium (February),
+pp 14–16
+23. Potyondy DO, Cundall PA (2004) A bonded-particle model for
+rock. Int J Rock Mech Min Sci 41(8 SPEC. ISS.):1329–1364.
+https://doi.org/10.1016/j.ijrmms.2004.09.011
+24. Rojek J (2014) Discrete element thermomechanical modelling
+of rock cutting with valuation of tool wear. Comput Part Mech
+1(1):71–84. https://doi.org/10.1007/s40571-014-0008-5
+25. Saadati M (2015) On the mechanical behavior of granite: consti-
+tutive modeling and application to percussive drilling. Licentiate
+thesis, Royal Institute of Technology
+26. Saadati M, Forquin P , Weddfelt K, Larsson PL (2016) On the tensile
+strength of granite at high strain rates considering the inﬂuence
+from preexisting cracks. Adv Mater Sci Eng. https://doi.org/10.
+1155/2016/6279571
+27. Saksala T, Fourmeau M, Kane PA, Hokka M (2018) 3D ﬁnite ele-
+ments modelling of percussive rock drilling: estimation of rate of
+penetration based on multiple impact simulations with a commer-
+cial drill bit. Comput Geotech 99(February):55–63.https://doi.org/
+10.1016/j.compgeo.2018.02.006
+28. Saksala T, Hokka M, Kuokkala VT, Mäkinen J (2013) Numerical
+modeling and experimentation of dynamic Brazilian disc test on
+Kuru granite. Int J Rock Mech Min Sci 59:128–138. https://doi.
+org/10.1016/j.ijrmms.2012.12.018
+29. Saksala T, Jabareen M (2019) Numerical modeling of rock fail-
+ure under dynamic loading with polygonal elements. Int J Numer
+Anal Meth Geomech 43(12):2056–2074. https://doi.org/10.1002/
+nag.2947
+30. Scholtès L, Donzé FV , Donze F, Donzé FV (2013) A DEM model
+for soft and hard rocks: role of grain interlocking on strength. J
+Mech Phys Solids 61(2):352–369. https://doi.org/10.1016/j.jmps.
+2012.10.005
+31. Su O, Ali Akcin N (2011) Numerical simulation of rock cutting
+using the discrete element method. Int J Rock Mech Min Sci
+48(3):434–442. https://doi.org/10.1016/j.ijrmms.2010.08.012
+32. Subhash G (2000) Split-Hopkinson pressure bar testing of ceramics
+review of traditional split-Hopkinson pressure bar operational prin-
+ciples, vol 8, pp 497–504.https://doi.org/10.1361/asmhba0003299
+33. Swab JJ, Y u J, Gamble R, Kilczewski S (2011) Analysis of the
+diametral compression method for determining the tensile strength
+of transparent magnesium aluminate spinel. Int J Fract 172(2):187–
+192. https://doi.org/10.1007/s10704-011-9655-1
+34. Weibull W (1951) Wide applicability. J Appl Mech 103:293–297
+35. Wessling A, Kajberg J (2022) Dynamic compressive and tensile
+characterisation of igneous rocks using split-Hopkinson pressure
+bar and digital image correlation. Materials. https://doi.org/10.
+3390/ma15228264
+36. Wessling A, Larsson S, Jonsén P , Kajberg J (2022) A statisti-
+cal DEM approach for modelling heterogeneous brittle materials.
+Comput Part Mech 9(4):615–631.https://doi.org/10.1007/s40571-
+021-00434-w
+37. Xia K, Y ao W, Wu B (2017) Dynamic rock tensile strengths of
+Laurentian granite: experimental observation and micromechanical
+model. J Rock Mech Geotech Eng 9(1):116–124. https://doi.org/
+10.1016/j.jrmge.2016.08.007
+38. Xu X, Chi L Y , Y ang J, Y u Q (2021) Experimental study on
+the temporal and morphological characteristics of dynamic ten-
+sile fractures in igneous rocks. Appl Sci. https://doi.org/10.3390/
+app112311230
+39. Zhang XPP , Ji PQQ, Peng J, Wu SCC, Zhang Q (2020) A
+grain-based model considering pre-existing cracks for mod-
+elling mechanical properties of crystalline rock. Comput
+Geotech 127(May):103776. https://doi.org/10.1016/j.compgeo.
+2020.103776
+40. Zhou YX, Xia K, Li XB, Li HB, Ma GW, Zhao J, Zhou ZL, Dai
+F (2012) Suggested methods for determining the dynamic strength
+parameters and mode-I fracture toughness of rock materials. Int J
+Rock Mech Min Sci 49:105–112.https://doi.org/10.1016/j.ijrmms.
+2011.10.004
+Publisher’s Note Springer Nature remains neutral with regard to juris-
+dictional claims in published maps and institutional afﬁliations.
+123

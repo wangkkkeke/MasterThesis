@@ -1,0 +1,1336 @@
+
+
+===== PAGE 1/21 =====
+International Journal of Rock Mechanics & Mining Sciences 132 (2020) 104380
+Available online 24 May 2020
+1365-1609/© 2020 Elsevier Ltd. All rights reserved.
+Experimental verification of the boundary conditions in the success of the 
+Brazilian test with loading arcs. An uncertainty approach using 
+concrete disks 
+R. Guti �errez-Moizant
+*
+, M. Ramírez-Berasategui, S. S �anchez-Sanz, S. Santos-Cuadros 
+Mechanical Engineering Department, Universidad Carlos III de Madrid, Legan �es, Madrid, 28911, Spain   
+ARTICLE INFO  
+Keywords: 
+Brazilian disk 
+Indirect tensile strength 
+Contact pressure distribution 
+Crack initiation 
+Load failure 
+ABSTRACT  
+The present work analyses the reliability of the Brazilian test with loading arcs. A new testing set up has allowed 
+to determine in an effective way the real load of the failure initiation as this moment was not always or correctly 
+detected by the universal testing machine. The instrumentation used is a simple and low-cost method that allows 
+to know the possible pressure distribution in the contact zone as well as the final contact angle. It has been 
+observed that the success of the test depends mainly on the surface finish of the parts involved, their geometric 
+tolerances and the symmetry of the applied load. These boundary conditions have a direct effect in the contact 
+pressure distribution. The possible failure modes observed experimentally have been simulated with the finite 
+element methods. For this, the contact boundary condition has been changed and the possible stress distribution 
+in term of Griffith equivalent stress has been obtained. The numerical analysis allows to study the influence of the 
+initial contact condition on the success of the test and agrees with the experimental results. Furthermore, an 
+uncertainty analysis in the expression of the tensile strength confirms that, when the test is valid, a crack appears 
+suddenly in the central area of the disk, as observed experimentally, so there is no need to determine if the 
+starting point is in the centre. Additionally, it has been observed that the initial crack length depends on the type 
+of pressure distribution in the contact zone. Finally, a series of recommendations are given in order to minimize 
+both the variability of the final contact angle and the risk of premature failure of the Brazilian disk.   
+1. Introduction 
+The tensile strength of rock and concrete is necessary to predict their 
+mechanical behaviour.
+1 
+There are methods to measure directly the 
+uniaxial tensile strength (direct methods) and others in which this 
+parameter is measured indirectly (indirect methods). A direct tensile test 
+is conducted by applying an axial tensile force to the specimen. How -
+ever, the direct determination of the tensile strength is difficult to 
+perform.
+2 
+This has promoted the development of simpler tests using 
+indirect methods, as the uniaxial compressive strength test, the dia -
+metrical compression of disks and rings, and the three- or four-point 
+bending test.
+3 
+However, these indirect methods are usually criticised 
+since their proposal,
+4 
+because the stress field produced is far from being 
+uniaxial in the majority of cases.
+5 
+The uniaxial tensile test has a few weaknesses:
+6 , 7 
+the possible ec -
+centricity of the load and the additional stress of the holding devices 
+combined with the quasi-brittle nature of the material. Meanwhile, the 
+Brazilian test is the most popular indirect tensile strength method for 
+brittle materials.
+8 
+In this test, a circular disk is diametrically compressed 
+until its failure, in such a way that its compression induces tensile 
+stresses normal to the vertical diameter. It was initially proposed by 
+Carneiro
+9 
+and, later, analytically solved by Hondros
+10 
+for isotropic 
+rocks. 
+The Brazilian test was officially proposed in 1978 by the Interna -
+tional Society for Rock Mechanics (ISRM) as a method to determine the 
+tensile strength of rock materials.
+11 
+This standard uses two steel loading 
+jaws with an internal radius of R
+j 
+¼ 1.5 R , where R is the radius of the 
+disk-shaped specimen. The rock failure follows the Griffith criterion
+12 
+or 
+the maximum tensile stress criterion (when the initial crack point is in 
+the centre of the disk, these two criteria are equivalent). This is valid as 
+long as the compressive strength is much greater than the tensile 
+strength. If the ratio between compressive and tensile strengths de -
+creases, the determination of the indirect tensile strength is less per -
+formant due to a higher probability of failure in the contact zone.
+4 
+* Corresponding author. Universidad Carlos III de Madrid, Avenida de la Universidad n
+�
+30, Legan �es, Madrid, 28911, Spain. 
+E-mail address: ragutier@ing.uc3m.es (R. Guti �errez-Moizant).  
+Contents lists available at ScienceDirect 
+International Journal of Rock Mechanics and Mining Sciences 
+journal homep age: http://w ww.elsevier. com/locate/ij rmms 
+https://doi.org/10.1016/j.ijrmms.2020.104380 
+Received 25 November 2019; Received in revised form 16 April 2020; Accepted 8 May 2020   
+
+
+===== PAGE 2/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+2
+The theoretical considerations of Brazilian test involve the following 
+assumption:
+5  
+� The material of the disk is homogeneous, isotropic and linear elastic.  
+� The contact length between the specimen and the loading jaws is a 
+finite arc rather a single point.  
+� The contact is simulated by a uniform radial compressive pressure 
+acting on two arcs, symmetric with respect to the centre of the disk.  
+� The only stress in the contact is a radial compression.  
+� Any friction forces between the disk-jaws interface are ignored.  
+� The problem is modelled assuming a plane-stress behaviour. 
+Nevertheless, these assumptions are difficult to reproduce experi -
+mentally.
+7 , 13 
+According to the Griffith criterion, the crack initiation has 
+to be in the centre of the disk to ensure that the maximum transverse 
+stress corresponds to the uniaxial tensile strength.
+7 
+The range of contact 
+angles recommended by the ISRM
+14 
+does not seem to meet the Griffith ’ s 
+criterion, as it has been demonstrated that the failure, for these angles, 
+can be located near the loading zone.
+7 , 15 – 17 
+This would invalidate the 
+test for the determination of the tensile strength. 
+To reduce the stress concentration on the loading area, Jaeger and 
+Hoskins
+18 
+proposed to use loading arcs ( Fig. 1 b) instead of the classical 
+ISRM jaws ( Fig. 1 a), in order to improve the control of the contact angle. 
+However, Mellor and Hawkes
+19 
+disapproved this jaw configuration, 
+because the arc ends can penetrate the disk and invalidate the test. Years 
+later, Yu et al.
+20 
+experimentally proved that when the contact angle is 
+larger than 20
+�
+, the crack starts in the centre of the disk and the 
+dispersion of the final tensile strength is small. Additionally, Erarslan 
+et al.
+6 
+observed that when the loading arcs are used, the central failure of 
+the disk is guaranteed for 20
+�
+� 2 α � 30
+�
+. 
+Alibadian at al.
+21 , 22 
+demonstrated that when wooden cushions are 
+placed between a flat loading plate and the disk, the load transfer and 
+the failure procedure occur more gradually than in the classical Brazil -
+ian test with flat platens. Moreover, they concluded that the premature 
+disk failure is avoided if the contact angle 2 α � 15
+�
+. However, the load 
+distribution generated with this new experimental set up has not been 
+analyzed yet. Additionally, the authors observed through Digital Image 
+Correlation techniques (DIC) that the crack might initiate in the disk 
+centre, or somewhere between the contact zone and the centre. It is 
+important to note that the authors did not observe a crack initiation 
+point but a first line crack location. 
+There are different boundary conditions that can affect to the crack 
+initiation.
+7 
+The contact angle between the jaws (loading device) and the 
+disk specimen plays a significant role, since this is strongly related to the 
+location of the crack initiation point.
+6 , 23 
+The role of friction stresses has 
+also been treated in several researches
+24 , 25 
+and they concluded that the 
+influence of the contact friction on the stress at the centre of the disk can 
+be neglected if a uniform radial load is applied. Otherwise, its influence 
+cannot be neglected under the loading edge. Moreover, the success of 
+the indirect tensile test depends on the specimen material and its 
+composition.
+26 , 27 
+The presence of an initial defect in the specimen can 
+lead to a premature failure.
+28 
+Therefore, despite being a testing method widely used to determine 
+the tensile strength of rocks and concrete, there are nowadays some 
+unsolved questions related to the Brazilian test:
+6  
+� What is the value of the real contact angle at the time of the disk 
+failure?  
+� How to observe experimentally the crack initiation point.  
+� Is there a low-cost and easy to use technique to detect with precision 
+the load at the crack initiation? 
+For the study of crack initiation and propagation, several 
+researches
+6 , 7 , 29 – 35 
+concluded that numerical simulation methods (Finite 
+Element Methods or Discrete Elements Method) are a good tool to 
+analyse the crack initiation process. 
+On the other hand, non-contact measurement techniques, such as 
+Digital Image Correlation (DIC) in combination with high-speed 
+photography are a promising tool to verify the validity of the Brazilian 
+test 
+36 – 41
+. Moreover, high-speed cameras are the most convenient way to 
+capture the failure process.
+42 
+However, some authors
+37 
+concluded that 
+even with high acquisition frequency systems, it is difficult to observe 
+and identify the crack initiation. The acoustic emission technique 
+(AE)
+43 , 44 
+has also been used to study the failure process in the Brazilian 
+test and is useful to detect the premature failure of the disk and the 
+failure load. To guarantee a successful signal detection with the AE, a 
+layer of grease is applied to the area sensor in contact with the disk to 
+improve the coupling effect. Usually, the sensors are secured by rubber 
+bands or steel clamp to the disk.
+44 , 45 
+However, the signal detection 
+during the test can be seriously influenced by the texture of the rock
+44 
+and the noise due to the deformation on the zone where the sensors are 
+in contact with the disk, causing thus their relative movement. 
+Additionally, several research works
+8 , 15 , 43 
+advise that the magnitude 
+of the load at the first crack detection can be different to the final failure 
+load. Therefore, a false indirect tensile strength could be obtained. 
+This research work aims to determine the characteristics under 
+which the test with loading arcs is successful. To do so, the questions 
+mentioned above will be considered by performing an experimental test 
+Fig. 1. a Brazilian test with a classical jaws and b with loading arc.  
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 3/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+3
+with 12 concrete disks of different composition using an instrumented 
+loading arc. Moreover, the quantification of the uncertainties for the 
+possible theoretical solutions, allows to explain why it is so complex to 
+experimentally observe the crack initiation point in the Brazilian disk. 
+2. Experimental study 
+2.1. Material 
+A series of indirect tensile tests with a 30
+�
+loading arc were carried 
+out with high strength concrete disks of diameter 150 mm. It was chosen 
+to use concrete instead of rock in order to have a disk with an adequate 
+size that allows to analyse the possible distribution of pressure on the 
+contact. Three groups of four concrete disks with different designs of 
+mixtures were elaborated. The first group corresponds to a mix design 
+with a compressive strength above 80 N/mm
+2 
+(grade M80). In the first 
+samples of the concrete group, the water/cement ratio varies from 0.2 to 
+0.3, the fine aggregate used is river sand with a density of 2.60 g/cm
+3 
+and the coarse aggregate is crushed limestone with a maximum size of 6 
+mm. A 52.5 N CEM I portland cement was used according to the Euro -
+pean standard EN 197 – 1:2011.
+46 
+A silica fume concentration of 9% of 
+the total cementitious material was introduced into the mix design to 
+improve the sample performance. In addition, a superplasticizer of 1% 
+of the weight of the cement was used. The concrete disks for the second 
+and third groups were made with the same mixing formula as the first 
+group, but with 20% and 33% more river sand, respectively. Due to the 
+composition (cement with fragments of rock and sand), the concrete 
+disks analyzed could be considered as a type of artificial rock similar to 
+sedimentary rocks as sandstone or shale.
+47 , 48 
+The variation of the sand 
+content is a way to analyse how it affects to the mechanical behaviour of 
+concrete and to the success of the test. Moreover, it introduced un -
+certainties in the concrete mix, as they are not marked by the standards. 
+This variability of composition also happens in nature with sedimentary 
+rocks. 
+The dimensional characteristics of the concrete disks are shown in 
+Table 1 . Each dimension is provided with its combined uncertainty. The 
+latest was calculated according to the Guide to the expression of un -
+certainty in measurement (GUM).
+49 
+Therefore, it takes into account the 
+standard uncertainty of the mean and the uncertainty of the calliper 
+used for the measurements ( u ( t ) ¼ u ( D ) ¼ 2.89 � 10
+-2 
+mm) for a con -
+fidence level of 95%. 
+2.2. Splitting test 
+The indirect tensile tests were carried out using an electro-mechanic 
+testing machine class II.
+50 
+The test was conducted in the controlled 
+loading mode with a rate of 200 N/s according the suggestion given by 
+the ISRM. 
+14 
+The disks were compressed by two loading arcs of 30
+�
+in 
+order to avoid premature failure, following the recommendations 
+published in previous articles.
+6 , 8 , 15 
+The disks tested do not have exactly 
+the same dimensions as it can be seen in Table 1 , so it has been necessary 
+to design the jaws or loading arcs considering the geometric tolerance of 
+the studied sample. Thus, the final dimensions of the loading arcs are 
+75.57 mm for the radius and 76.6 mm for the thickness. These di -
+mensions correspond to the maximum values measured in the sample, so 
+that it can be ensured that all the disks fit into the loading arcs. 
+The loading arcs are manufactured from an S355 steel cylinder. The 
+type of steel selected guarantees the structural rigidity of the loading 
+device and complies with the requirements of the ISRM.
+14 
+In order to verify the final contact angle, the top loading arc has been 
+instrumented with five 2 mm-grid length stacked rectangular rosettes 
+bonded on the edge of the arc and aligned with the transverse and radial 
+directions. Moreover, the strain gauges will also allow to determine the 
+possible pressure distribution near the contact zone. For the gauges a 3- 
+wire configuration and ¼ bridge has been used. The recording of the 
+force, displacement and strain has been made with the equipment that 
+controls the testing machine. The sampling frequency of all the variables 
+involved was 10 Hz. Fig. 2 shows the instrumented loading device and 
+the experimental set-up. 
+The crack initiation point in the disks, was recorded with a Photron 
+high-speed camera, model SA3. The recording speed has been set at 
+2000 fps with a resolution of 1024 x 1024 pixels. Due to the charac -
+teristics of the camera and the quality of the image, the recording time is 
+very limited. Once the crack has been detected, the recording mode is 
+activated manually. The camera can record everything that has 
+happened 8 s before the image capture is triggered. Thus, it has been 
+possible to detect the exact moment of the beginning of the disk failure. 
+In every manufacturing process, there are inaccuracies that affect to 
+the quality of the final product. In the case studied, this implies that the 
+contact between the disks and the loading device may not complete at 
+the beginning of the test. Because of this, it was made sure in all the tests 
+that the initial contact between the disks and the loading arcs was as 
+high as possible. To do this, the disk was rotated until the zone of best 
+contact with the loading device was detected. However, for the disk 
+D_II3, an incomplete initial contact was set up in order to verify how this 
+affects to the validity of the test. Fig. 3 shows an example of a complete 
+and uncompleted initial contact between two of the disks and the top 
+loading arc. 
+2.3. Brazilian test for verification of optimal test conditions 
+The verification of the optimal test conditions was also carried out 
+using an F114 steel disk. The disk was manufactured with a radius equal 
+to the one of the loading arcs, in order to recreate the condition of 
+complete contact from the beginning of the test. Additionally, the disk 
+was instrumented with three stacked rectangular rosettes of 6 mm-grid 
+length, aligned with the transverse and radial direction and bonded 
+along the loading radius. This strain gage rosette will allow to analyse 
+the effect that the contact conditions have on the result of the stress in 
+the disk. Fig. 4 shows the experimental set-up and the initial contact 
+condition in the Brazilian test with the steel disk and loading arcs. 
+The compressive strengths of the Brazilian steel disk were tested with 
+the load rate recommended by the ISRM standard.
+14 
+The transverse and 
+radial stresses were calculated using the biaxial form of Hooke ’ s law.
+51 
+A 
+Young modulus of 211 MPa � 1% and Poisson ratio of 0.3 � 0.5% were 
+considered for the F114 steel. The elastic properties were calculated 
+from flat specimens of the same material that the disk following the 
+recommendations given by ASTM.
+52 , 53 
+3. Numerical modelling 
+Several research studies performed so far prove that the Finite 
+Element Method (FEM) can effectively recreate the indirect test in its 
+different configurations.
+6 , 7 , 15 , 54 
+In order to check the final contact angle 
+and the possible crack initiation point, the indirect tensile test was 
+Table 1 
+Dimensional characteristics of the concrete disks.  
+Group number Disk number Diameter (mm) Thickness (mm) 
+Group I D_I1 149.97 � 0.19 75.71 � 0.46 
+D_I2 150.26 � 1.19 75.90 � 0.45 
+D_I3 150.05 � 0.48 75.97 � 0.25 
+D_I4 149.92 � 1.10 75.89 � 0.33  
+Group II D_II1 149.26 � 1.42 75.76 � 0.25 
+D_II2 149.77 � 1.23 75.72 � 0.64 
+D_II3 149.83 � 0.84 75.40 � 0.34 
+D_II4 149.99 � 1.16 75.57 � 0.55  
+Group III D_III1 150.65 � 0.78 75.72 � 0.20 
+D_III2 150.12 � 1.18 75.60 � 0.68 
+D_III3 150.65 � 1.38 75.76 � 0.33 
+D_III4 150.20 � 1.17 75.00 � 2.22  
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 4/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+4
+modelled with the commercial software Abaqus as a two-dimensional 
+plane strain models considering the literature review.
+6 , 54 
+The material 
+properties were supposed of elastic and homogeneous behaviour. The 
+loading arcs have been included in the model with the material prop -
+erties of the steel (Young ’ s modulus of 210 GPa and Poisson ’ s coefficient 
+of 0.33). The loading arcs materials selected guarantee the stiffness of 
+the loading device and is in agreement with the requirement given by 
+the ISRM. 
+14 
+The contact between the loading arcs and the disk was 
+simulated using the surface-to-surface contact algorithm with a friction 
+coefficients of 0.5, according the state of the art.
+55 
+The approach con -
+siders the shape of the contact geometries and provides more accurate 
+results than a node-to-surface discretization in surface geometry without 
+irregularities, such as crests and troughs.
+56 
+The contact conditions were 
+defined over a finite region instead of at each node, which tends to 
+minimize contact problems, as the master surface (in our case loading 
+arc) penetrates the slave surface (Brazilian disk). This is appropriate in 
+simulation models where the normal direction of the surfaces in contact 
+are opposite, as is the case of the Brazilian test. 
+The finite-sliding contact formulation was selected in order to 
+continually update which part of the master surface (loading arc) is in 
+contact with each slave node (disk) as the compression force is applied. 
+A minimum tolerance of 0 mm for the surfaces in contact was specified, 
+avoiding the probable converge problems due to overclosed nodes.
+56 
+The loading device was meshed with 4-node bilinear plane strain 
+quadrilateral elements of size 0.5 mm. The disk was modelled with the 
+same element type and size than the loading arc, except in the contact 
+zone where the size of the elements was 0.1 mm, in order to analyse the 
+effective contact angle. The mesh size used guarantees the convergence 
+of the solution with respect to the mesh refinement. A uniform pressure 
+was applied to the flat surface of the top loading arc, while the bottom 
+one was completely fixed in the lower face ( Fig. 5 ). The disk has a 
+diameter of 151.14 mm and a thickness of 76.6 mm. 
+Fig. 2. Testing design: a instrumented top loading arc and b Experimental set up.  
+Fig. 3. Initial boundary condition in the contact area: a Disk D_I4 b Disk D_III1.  
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 5/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+5
+The simulations were carried out considering the possible variations 
+of the mechanical properties of the material and the inaccuracy between 
+the radii ratio of the loading arcs and the concrete disks ( ρ ¼ radius of 
+the arcs/radius of the disk). For this purpose, a central composite 
+design
+57 
+has been made, considering ranges of variation for the Young ’ s 
+modulus (30 – 70 MPa), the Poisson ’ s coefficient (0.2 – 0.3), the tensile 
+strength (4 – 8 MPa) and the ratio between radii (1.008 – 1.02). Smaller 
+radii ratios are not possible as the disk would not fit into the arc of the 
+loading device, but bigger ratios would imply an initial smaller contact 
+angle than the loading arc. In order to guarantee the stability of the 
+numerical models, it has been decided to modify the radius of the 
+loading arcs instead of the one of the disks, according to the ρ values 
+analyzed. In this way, it is not necessary to re-mesh the disk as ρ values 
+change, avoiding the influence this can have on the precision of the 
+numerical results. Table 2 shows the levels used for the input parame -
+ters. The simulation stops when the maximum tensile strength value has 
+been reached. 
+4. Experimental results 
+4.1. Validity of the tests and load failure 
+In the present research work, it has been observed that the use of this 
+type of compression jaws does not guarantee that the effective contact 
+angle is equal to the loading arc. During the test, it is possible to know 
+the effective contact angle if the test is stopped just when the first crack 
+appears, although this is not always possible since the speed of propa -
+gation of the crack is uncertain. Moreover, a clear transition has been 
+observed between the surface texture of the disk in the contact zone and 
+the rest of the surface. The marks between the texture changes allow to 
+measure the arc length, and thus, the effective contact angle. Fig. 6 
+shows the marks observed in the contact zone of one of the disks tested. 
+Table 3 shows the arc length measured on the disk surface at the end 
+of the test and the effective contact angles calculated with that length, 
+except for disk D_II1 where the contact angle could not be measured 
+because the failure speed was of such magnitude that it destroyed the 
+Fig. 4. a Experimental mounting and b initial boundary condition in the contact area of the Brazilian steel disk.  
+Fig. 5. Numerical indirect test with loading arcs of 30
+�
+Table 2 
+Data set for the Central Composite Design for the numerical Brazilian test.  
+E (GPa) ν ( με / με ) σ
+t 
+(MPa) ρ (mm/mm) 
+10 0.15 2 1.002 
+30 0.2 4 1.008 
+50 0.25 6 1.014 
+70 0.3 8 1.020 
+90 0.35 10 1.026  
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 6/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+6
+sample completely. 
+In agreement with the Griffith criterion,
+12 
+the crack initiation in the 
+Brazilian test for rock and concrete has to be located in the centre of the 
+disk to guarantee the validity of the test. In most of the tests performed 
+in the present research work, the high-speed camera has recorded a 
+sudden appearance of a crack in the centre of the disk, as shown in 
+Fig. 7 a for disk DI_2. However, when the crack is detected it is difficult to 
+ensure that it started in the center. It can be confirmed that the crack 
+starts in the central zone, but not the exact point where it occurs. On the 
+other hand, it was observed that in the disk DII_3, the failure occurs at 
+the edge of the contact arc, as seen in Fig. 7 b. According to Table 3 , the 
+contact angle for the disk D_II3 is approximately eight degrees. As this 
+contact is smaller than 20
+�
+, the failure initiation in the centre of the disk 
+is not guaranteed.
+4 , 6 – 8 , 58 
+Therefore, it is important to pay special 
+attention to the initial contact arc between the disk and the jaws before 
+starting the test. However, in four of the disks a premature failure was 
+detected in the contact zone ( Fig. 7 c), even if the final contact angle is 
+greater than 20
+�
+. 
+Moreover, disk D_I1 presents a coexistence of the central crack and 
+cracks on the edges ( Fig. 7 d). However, the temporal analysis of the 
+images recorded by the high-speed camera, indicate that the central 
+crack appears before the ones in the contact zone. It has also been 
+observed that the central crack tends to propagate towards the crackled 
+edge, as was observed from previous research studies.
+6 , 8 , 59 
+According to Komurlu et al.
+15 
+the Brazilian test should be stopped 
+when the first crack has been detected, because the value of the load can 
+change between the crack initiation and the final failure of the disk and 
+therefore, the calculus of the tensile strength with the final load would 
+be incorrect. 
+During this research work, it has been observed that just when the 
+crack appears, there is usually a fluctuation in the force value registered 
+by the testing machine ( Fig. 8a1 ), although this is not always the case 
+( Fig. 8a2 and 8a3) . It has been seen that in five of the samples, it was not 
+possible to detect the load failure of the disk from the force recorded. 
+Fig. 8 a and b shows the records of force from the testing machine and the 
+strain of one of the gauges near the contact, respectively for the time of 
+the disk failure. 
+It has been observed that the strain gauge bonded to the upper 
+loading arc subjected to greater deformations tend to change its value 
+abruptly just when the crack appears ( Fig. 8 b). This behavior is sys -
+tematic since initially, the strains are stable and then they increase or 
+decrease quickly just when the crack appears in the disk. This behavior 
+was also noted by Aliabadian et al.
+21 
+The authors used three strain 
+gauges in different points of the loading diameter of a sandstone Bra -
+zilian disk. They observed an abrupt change in the strain measured by 
+the gauges just at the time of disk failure. In the actual research work, 
+instead of instrumenting the disk, the loading arc has been instru -
+mented; therefore, the strain gages can be used many times. Table 4 
+shows the magnitudes of the compressive load at the time of disk failure, 
+obtained both with the testing machine and the strain gauges 
+measurements. 
+As it can be seen from the results of Table 4 , only for group I, all the 
+compressive forces corresponding to the crack initiation could be 
+determined with the force-time records of the testing machine. How -
+ever, thanks to the high sensitivity of the strain gauges, the load corre -
+sponding with the crack initiation could be determined for all the cases. 
+If we compare both force results in the disks of group I, it can be 
+concluded that the instrumentation of the loading arcs with strain 
+gauges can be a low-cost, effective and reliable method to detect the 
+crack initiation load. It has been also possible to verify that the load 
+corresponding to the first crack detected is different from the final 
+failure load of the disk. This coincides with the observations of Komurlu 
+et al.
+15 
+and Rodriguez at al.
+43 
+It should also be noted that in several 
+research papers using the DIC technique,
+21 , 60 , 61 
+the maximum registered 
+load is related to the maximum deformation. Therefore, it is very 
+important to determine the crack initiation load, something that, as we 
+have seen, is not always detected by the testing machine. 
+From the experimental results shown in Table 4 , it can be deduced 
+that there is a relationship between the dispersion of the crack initiation 
+force values and the sand concentration of the sample. All the samples 
+belonging to group I have failed in the center of the disk, this is why the 
+crack initiation load values are analogous with both methods. However, 
+for group II (sand concentration 20% greater than group I), it can be seen 
+that there is a higher dispersion of results. In the samples D_II1 and D_II4 
+a central crack was observed, it is for that reason that the values of the 
+failure load are similar. Therefore, these values correspond with the 
+failure strength of the disk since they fulfill the Griffith criterion.
+12 
+On 
+the other hand, in samples D_II2 and D_II3, the crack initiation was 
+located near to one of the contact edges and after was propagated to the 
+center. Therefore, the values of these loads cannot be used to calculate 
+the indirect tensile strength, because they don ’ t fulfill the failure 
+criterion. 
+For the third disks group, two of them presented a central crack 
+(D_III2 and D_III3) while for disk D_III4 a premature failure near the 
+contact edge was observed. Special attention must be paid to disk D_III1, 
+since a large difference can be observed between the failure load 
+detected by the testing machine and the one measured with the strain 
+gauges (See Table 4 ). During the test of this specimen, there was no 
+initial crack, nevertheless, an unusual behavior was observed. When the 
+compressive force was greater than 83 kN, the strain in the gauges began 
+to decrease as if the applied load had decreased. It was then decided to 
+continue with the test until the detection of cracks. However, at 120kN, 
+there was a catastrophic failure of the disk that could not be detected 
+with the high-speed camera. Fig. 9 shows the failure of the disk D_III1. 
+The behavior of the disk D_III1 is not entirely clear but it could be 
+related to the additional sand content of this group. As the sand content 
+in the mix increases, the disk becomes less rigid. Table 5 shows the 
+Fig. 6. Marks observed in the contact zone of the disk.  
+Table 3 
+Effective contact angle calculated from the measurement of the length of the 
+contact arc.  
+Group 
+number 
+Disk 
+number 
+ρ (mm/ 
+mm) 
+Arc length 
+(mm) 
+Efecctive contact 
+angle (
+�
+) 
+Group I D_I1 1.007 39.3 30.0 
+D_I2 1.006 34.0 25.9 
+D_I3 1.007 38.0 29.0 
+D_I4 1.008 39.2 30.0      
+Group II D_II1 1.013 32.0 24.6 
+D_II2 1.009 39.1 29.8 
+D_II3 1.009 11.0 8.4 
+D_II4 1.008 38.0 29.0      
+Group III D_III1 1.003 undeterminate underteminate 
+D_III2 1.007 39.2 30.0 
+D_III3 1.003 36 27.4 
+D_III4 1.006 39.2 30.0  
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 7/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+7
+average stiffness values for each of the analyzed concrete groups with 
+their respective standard deviation for a 95% confidence level. As it can 
+be seen, the increase in sand concentration causes a decrease in the 
+stiffness of the Brazilian disk. It is also observed that there is an increase 
+in the dispersion of stiffness values as the sand river content increases in 
+the mix. 
+The decrease of the stiffness could explain that at a certain 
+compression load, the disk presents a higher deformation in the contact 
+zone than in the rest, until the edges of the loading devices penetrate in 
+the disk. This would explain the decrease in the strain gauge measure -
+ment during the test of disk D_III1. Therefore, the test for this specimen 
+finishes when the behavior of the gauges begins to be unusual, as they 
+inform us that disk failure has occurred even though it cannot be 
+appreciated externally. 
+According to the results obtained so far, the sand content of the 
+concrete disk affects to the success of the Brazilian test with loading arcs. 
+4.2. Verification of the probable contact pressure distribution of the 
+concrete disk 
+In this research work, it has been observed that the use of this type of 
+compression jaws, does not guarantee that the effective contact angle is 
+equal to the loading arc length, since it seems to depend on the elastic 
+properties of the tested material and on the quality of the initial contact 
+between the disk and the jaw. Once the load of failure has been deter -
+mined, the next step is to determine the indirect tensile strength of the 
+Brazilian disk. There are different analytical and empirical models that 
+allows to calculate this stress,
+6 , 23 
+as long as the crack initiation is located 
+in the centre of the disk. These models depend on the final contact angle 
+and the pressure distribution in the contact. Guti �errez et al.
+16 
+demon -
+strated through simulations with the finite element method that the load 
+distribution in the contact zone is not uniform, even if the contact angle 
+coincides with the loading arc. 
+Fig. 10 presents the most representative transverse and radial strain 
+measurement at the upper loading arc. Different types of load distribu -
+tions where found from the strain measurements: asymmetrical para -
+bolic Fig. 10 (a1-b1), symmetrical parabolic Fig. 10 (a2-b2) and 
+asymmetrical punch Fig. 10 (a3-b3). It can be deduced that, if ρ is greater 
+than one and the initial load is symmetrically applied the load distri -
+bution tends to be parabolic. On the other hand, if the initial load is not 
+well aligned with the vertical radius, then the distribution load will be 
+asymmetrical parabolic or punch. 
+Table 6 presents a summary of the results, indicating the radii ratio, 
+the pressure distribution and the initial location of the crack for each 
+tested disk. It can be deduced that, for the group I, the distribution of the 
+contact pressure does not affect to the location of the initial crack. 
+Moreover, for this group, the relative standard deviation of the failure 
+loads shown in Table 4 is the lowest of the sample (3.88%). However, for 
+groups II and III it can be observed that when the distribution is para -
+bolic the crack occurs in the centre, while a punch distribution increases 
+the premature failure of the disk in the contact edge. It could therefore 
+be concluded that the success of the concrete tensile test with loading 
+Fig. 7. Different failure mode of concrete Brazilian disk sample tested with loading arc of 30
+�
+.  
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 8/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+8
+arcs depends on the sand concentration of the mix and on the type of 
+contact distribution pressure. 
+The results of the strain gauges indicate that the distribution of the 
+load changes with the set-up of the disk in the loading arcs. This set up 
+depends mainly on the surface finish of the parts involved and their 
+geometric tolerances. 
+4.3. Verification of the possible contact pressure distribution with the steel 
+disk 
+Fig. 11 shows the distributions of the transverse and radial strains 
+measurement made by the strain gauges of the upper loading arc. It can 
+be seen that, although there is a complete contact between the loading 
+arcs and the disk ( Fig. 4 b), the distribution of the strains are not sym -
+metrical and they increase at the contact edges. The strains shown 
+suggests that when the test boundary conditions are close to the ideal 
+ones, the pressure distribution in the contact is not uniform, as observed 
+in a previous research.
+16 
+The distributions obtained in the concrete and steel disks, indicate 
+that it is complicated to reproduce experimentally the ideal application 
+of the force that is, perfectly centred and vertical. However, according to 
+the results obtained so far in this research work, it can be deduced there 
+can be two types of contact pressure distributions generating the crack in 
+the centre of the disk. The punch distribution is more probable when 
+there is a complete contact from the beginning of the test, whereas the 
+parabolic distribution occurs when the radius of the disk is smaller than 
+Fig. 8. a Time-dependent force records and b strain values experienced by the most deformed gauge at the time of disk failure for the samples D_I1, D_II1 and D_III3.  
+Table 4 
+Failure load detected by the testing machine and by the strain gages 
+measurement.  
+Group number Disk number Failure load (kN) 
+Testing machine Strain gauges 
+Group I D_I1 -69.75 -69.75 
+D_I2 -73.18 -73.18 
+D_I3 -67.34 -67.34 
+D_I4 -72.78 -72.78  
+Group II D_II1 No detected -69.32 
+D_II2 No detected -46.62 
+D_II3 -48.12 -48.12 
+D_II4 No detected -67.96  
+Group III D_III1 -120.00 (Not detected) -86.60 
+D_III2 -68.58 -68.46 
+D_III3 No detected -62.39 
+D_III4 -58.371 -58.37  
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 9/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+9
+the loading arcs and the edges are not initially in contact with the disk. 
+These two distributions can only happen if the load is symmetrically 
+applied. If not, the final pressure distribution will be punch asymmet -
+rical or parabolic asymmetrical. 
+Fig. 9. Failed disk sample D_III1.  
+Table 5 
+Final stiffness of the concrete Brazilian disk.  
+Group number Stiffness (kN/mm) 
+Group I 145.88 � 2.06 
+Group II 133.31 � 5.16 
+Group III 123.22 � 6.05  
+Fig. 10. Distribution of: a transverse strain and b radial strain recorded by the stacked rosette strain gages for the concrete disks.  
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 10/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+10
+5. Numerical results 
+5.1. Verification of the numerical model 
+In all the simulations results, it was confirmed that the predominant 
+failure condition is 3 σ
+θ 
+þ σ
+r 
+< 0, which is in agreement with several 
+research works.
+11 , 16 , 23 
+Therefore, the tensile strength can be given by 
+the equivalent Griffith ’ s stress:
+12 
+σ
+G
+¼  
+ð σ
+θ
+  σ
+r
+Þ
+2
+8 ð σ
+θ
+þ σ
+r
+Þ
+(1)  
+where, σ
+θ 
+and σ
+r 
+are the transverse and radial stresses respectively. 
+To confirm that the developed finite element models are well 
+defined, it is necessary to compare the computational results with 
+experimental ones. Therefore, the computational results of the model 
+have been compared with the experimental results obtained by Jin 
+et al.
+59 
+in Brazilian tests with loading arc of 20
+�
+. The authors studied the 
+influence of the specimen size on the tensile strength for concrete and 
+mortar disks. The elastic modulus of the concrete and mortar calculated 
+by the authors were 30.32 GPa and 27.45 GPa, respectively. The Poisson 
+ratio for both materials disk was 0.18. 
+Table 7 shows the experimental tensile strength range obtained by 
+Jin et al.
+59 
+for a confidence level of 95% and the numerical simulations 
+results from our finite element model. 
+In Table 7 it can be seen that the results of the finite element model 
+developed in the actual research work, are within the range of the 
+experimental tensile strengths for both material disks tested by these 
+authors. 
+The simulations results also has been compared with those obtained 
+by Erarslan et al.
+6 
+for different contact angles. The simulations results of 
+Erarslan et al. include the heterogeneity of the mechanical properties of 
+the rock in the numerical model. The authors proved that the simulation 
+results correctly characterize the real fracture behaviour of the tested 
+rock. The sample used by these authors was a Brisbane tuff Brazilian disk 
+with a diameter of 52 mm and a thickness of 26 mm. The loads used were 
+14.81 kN, 19.20 kN and 22.30 kN for loading arc of 15
+�
+, 20
+�
+and 30
+�
+, 
+respectively. The comparative analysis is shown in Table 8 . 
+According to the results of Table 8 , it can be concluded that the 
+heterogeneity of the material disk does not significantly affect the final 
+value of the indirect tensile strength. 
+Erarslan et al.
+6 
+also obtained the experimental indirect tensile 
+strength of Brisbane tuff. To do so, the authors use the empirical 
+expression (2) between the mode I fracture toughness K
+IC 
+and the tensile 
+strength of rock σ
+t 
+for the loading arc configuration that guarantees the 
+central crack of the disk (20
+�
+and 30
+�
+) 
+K
+IC
+¼ 0 : 27 þ 0 : 107 σ
+t
+(2) 
+The experimental indirect tensile strength obtained by the authors 
+was 8.55 MPa for a fracture toughness of this type of rock of K
+IC 
+¼ 0.18 
+MPa m
+1/2
+. According to Table 8 , it can be verified that this experimental 
+value is in agreement with the results of our simulations. 
+Therefore, it is verified that the computational model developed in 
+this research work is suitable for the analysis and the calculus of the 
+indirect tensile stress in the Brazilian disk with loading arcs. 
+5.2. Verification of the effective contact angle from the simulations results 
+The numerical simulations allow to verify the influence of the elastic, 
+mechanical and geometrical properties of the disk in the effective con -
+tact angle. Table 9 shows the results of the computational design. Of the 
+26 simulations carried out, only 10 of them present an effective contact 
+angle almost equal to the loading arcs. This is in agreement with the 
+experimental results of the concrete disk and confirm that this alterna -
+tive method does not guarantee that the effective contact angle will be 
+Table 6 
+Possible pressure distribution and initial location of the crack for each concrete 
+disk tested.  
+Group 
+number 
+Disk 
+number 
+ρ (mm/ 
+mm) 
+Possible pressure 
+distribution 
+Initial crack 
+location 
+Group I D_I1 1.007 Asimetric punch 
+distribution 
+Center 
+D_I2 1.006 Asimetric parabolic 
+distribution 
+Center 
+D_I3 1.007 Parabolic distribution Center 
+D_I4 1.008 Asimetric punch 
+distribution 
+Center  
+Group II D_II1 1.013 Asimetric parabolic 
+distribution 
+Center 
+D_II2 1.009 Asimetric parabolic 
+distribution 
+Center 
+D_II3 1.009 Asimetric punch 
+distribution 
+Edge contact 
+D_II4 1.008 Asimetric punch 
+distribution 
+Edge contact 
+and center  
+Group III D_III1 1.003 Asimetric punch 
+distribution 
+Edge contact 
+D_III2 1.007 Asimetric punch 
+distribution 
+Center 
+D_III3 1.003 Asimetric parabolic 
+distribution 
+Center 
+D_III4 1.006 Asimetric punch 
+distribution 
+Edge contact  
+Fig. 11. Distribution of: a transverse strain and b radial strain recorded by the stacked rosette strain gages for the steel disk.  
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 11/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+11
+equal to the loading arc. The final angles from the simulations coincide 
+in most cases with the angles measured on the disks tested. For instance, 
+for the greatest value of radii ratio ( ρ ¼ 1.013) of the concrete disks, the 
+effective contact angle calculated was 24.6
+�
+( Table 3 ). At the same time, 
+in the simulated Brazilian disks for a similar ratio ( ρ ¼ 1.014), the final 
+contact angle was 22.8
+�
+� 2.8
+�
+for six of the runs. 
+An ANOVA analysis with the statistical Statgraphic Centurion soft -
+ware has been performed to study the variability of the effective contact 
+angle. The statistical parameters resulting from the analysis of the 
+variance of the results of Table 9 indicate that the Young ’ s modulus of 
+the disk, the maximum tensile strength and the radii ratio ρ are signif -
+icant for a 95% confidence level, i.e. they have an influence in the 
+magnitude of the final contact angle. However, there is no influence of 
+the Poisson ’ s ratio, at least for the ranges considered. 
+Of the influencing factors, the radii ratio is the only factor that we 
+can control since it depends on the machining of the disks. For this 
+reason, we have analyzed the influence of the Young ’ s Modulus together 
+with the maximum tensile strength on the three radii ratios 1.008, 1.014 
+and 1.02 indicated in Table 9 . 
+Fig. 12 shows the response surface of the effective contact angle for 
+these radii ratios considering the joint interaction of the Young ’ s 
+modulus and maximum tensile strength from the computational design. 
+In Fig. 12 , it can be seen that the variability of the effective contact 
+angle depends on the mechanical and elastic properties of the disk 
+tested. This variability is small in materials with low Young ’ s modulus 
+(less than 20 GPa), that is for rocks like soft and medium sandstone, coal 
+and shale.
+62 
+On the other hand, when the Brazilian test with loading arc is per -
+formed on materials with a higher Young ’ s modulus ( E � 60 GPa) as 
+hard sandstone, marble and limestone,
+62 , 63 
+a better control in disk 
+preparation is necessary. It is only for ρ ¼ 1.008 and tensile strengths 
+greater or equal to 8 MPa ( Fig. 12 a) that the contact angle correspond to 
+the loading device (30
+�
+) at the moment of the central failure of the disk. 
+The results of the computational study carried out in this research 
+work show a quite complex scenario to analytically determine the value 
+of the effective contact angle. As was mentioned before, in a real Bra -
+zilian test with loading arcs it is possible to know the effective contact 
+angle if the test is stopped just when the first crack appears. The 
+experimental results show that this is possible if the upper loading arc is 
+instrumented with strain gauges, since the abrupt change in the 
+behavior of these gauges just before the failure of the disk has been 
+found to be systematic. Furthermore, the marks caused by the pressure 
+exerted by the loading arcs in the contact area of the disk allow to 
+measure the arc length, and thus, the effective contact angle. 
+5.3. Computational verification of the possible failure mode of concrete 
+Brazilian disk tested with loading arc of 30
+�
+According to several research works,
+11 , 16 , 23 
+when the tensile 
+strength is given by the equivalent Griffith ’ s stress (1) the probability of 
+premature failure increases as the contact angle decreases. In order to 
+guarantee that the maximum equivalent stress is located in the center of 
+the disk, it is recommended that 2 α � 20
+�
+. However, in the mentioned 
+research works it is assumed that the load distribution is symmetrical 
+with the vertical diameter of the disk. 
+Recreating the failure modes observed experimentally in the 
+different concrete disks shown in Fig. 7 by analytical methods is quite 
+complicated. However, it is possible to check how the possible boundary 
+conditions affect to the stress distribution using the finite element 
+model. Fig. 13 shows the numerical simulations of the possible failure 
+modes in term of Griffith stress distribution (1) of the concrete Brazilian 
+disk tested with loading arc of 30
+�
+. In all the cases reproduced, the 
+contact condition was imposed at the beginning of the simulation. 
+Fig. 13 a shows the distribution of the equivalent tensile stress for a 
+disk with a diameter tolerance similar to DII_3. In this numerical model, 
+the initial contact was on one of the edges of the loading device. Ac -
+cording to the stress distribution shown, the maximum stresses are 
+present in the contact area, which causes the premature failure of the 
+disk in this zone as it was observed in the real concrete disks tested DI_2 
+and DII_3 ( Fig. 7 b and c , respectively). On the other hand, if the initial 
+contact is only half the arc length of the loading arc, because a 
+misalignment of the load has been generated, the maximum equivalent 
+stresses occur between the contact zone and the center of the disk 
+( Fig. 13 b). Therefore, there is a high probability that the failure mode 
+resembles that of disk D_I1 ( Fig. 7 d), which presents a central crack and 
+also cracks on the contact edge. The final contact angle, according to the 
+Table 7 
+Comparative analysis of the numerical simulations with the experimental results of Jin et al.
+59  
+Diameter (mm) Thickness (mm) Failure load (kN) Tensile strength at the centre of the disk (MPa)
+59 
+Tensile stress from our simulations (MPa)  
+Concrete Mortar Concrete Mortar Concrete Mortar 
+70 30 8.71 11.44 [2.5 ̵ 2.8] [3.5 – 3.7] 2.5 3.4 
+55 15.71 20.26 [2.5 ̵ 2.7] [3.2 – 3.5] 2.4 3.2  
+Table 8 
+Comparison analysis of indirect tensile strength between the Erarslan et al.
+6 
+results and the simulations of this research work.  
+Loading arc 
+angle (
+�
+) 
+Indirect tensile 
+strength 
+(MPa)
+6 
+Indirect tensile 
+strength from our 
+simulations (MPa) 
+Absolute relative 
+difference between 
+both solutions 
+15 8.04 8.20 2.0% 
+20 8.29 8.45 1.9% 
+30 8.70 8.64 0.7%  
+Table 9 
+Results of the Central Composite Design for the verification of the effective 
+contact angle.  
+Run number E (GPa) ν ( με / με ) σ
+t 
+(MPa) ρ (mm/mm) 2 α (
+�
+) 
+1 50 0.25 6 1.002 30 
+2 30 0.2 4 1.008 30 
+3 70 0.2 8 1.008 30 
+4 30 0.3 8 1.008 30 
+5 70 0.2 4 1.008 22.10 
+6 70 0.3 8 1.008 28.42 
+7 70 0.3 4 1.008 22.10 
+8 30 0.3 4 1.008 30 
+9 30 0.2 8 1.008 30 
+10 50 0.15 6 1.014 22.10 
+11 50 0.25 2 1.014 13.42 
+12 50 0.25 6 1.014 22.10 
+13 50 0.35 6 1.014 22.10 
+14 50 0.25 6 1.014 23.23 
+15 90 0.25 6 1.014 18.95 
+16 50 0.25 10 1.014 28.42 
+17 10 0.25 6 1.014 30 
+18 70 0.3 4 1.02 13.42 
+19 70 0.3 8 1.02 18.95 
+20 30 0.3 8 1.02 26.84 
+21 70 0.2 8 1.02 18.95 
+22 30 0.3 4 1.02 18.95 
+23 70 0.2 4 1.02 13.42 
+24 30 0.2 8 1.02 26.84 
+25 30 0.2 4 1.02 18.95 
+26 50 0.25 6 1.026 17.37  
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 12/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+12
+Fig. 12. Variability of the effective contact angle for the radii ratio of: a 1.008, b 1.014 and c 1.02.  
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 20/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+20
+7 Li D, Wong LNY. The brazilian disc test for rock mechanics applications: review and 
+new insights. Rock Mech Rock Eng . 2013;46(2):269 – 287. https://doi.org/10.1007/ 
+s00603-012-0257-7 . 
+8 Komurlu E, Kesimal A. Evaluation of indirect tensile strength of rocks using different 
+types of jaws. Rock Mech Rock Eng . 2015:1723 – 1730. https://doi.org/10.1007/ 
+s00603-014-0644-3 . 
+9 Carneiro FLLB. A new method for determining the tension stress in the concrete. 
+Proceedings of 5th Meet of Association Brazilian for Standardization. In: Proceedings 
+of 5th Meet of Association Brazilian for Standardization - ABNT, 3th Section . 1943: 
+126 – 129. https://scholar.google.com/scholar_lookup?title ¼þ R . Accessed March 22, 
+2017. �e . sistance þ . �a . þ la þ traction þ des þ b . �e . tons þ - þ Une þ nouvelle þ m . �e . thode þ
+pour þ La þ d . �e . termination þ de þ La þ r . �e . sistance þ . �a . þ la þ traction þ des þ b . �e . tons 
+& author ¼ Carneiro þ F.L.L.B. & publication_year ¼ 1 . 
+10 Hondros G. The evaluation of Poisson ’ s ratio and modulus of materials of a low 
+tensile resistance by the Brazilian (indirect tensile) test with particular reference to 
+concrete. J Appl Sci . 1959;10:243 – 268 . 
+11 García VJ, M �arquez CO, Zú ~niga-Su �arez AR, Zu ~niga-Torres BC, Villalta-Granda LJ. 
+Brazilian test of concrete specimens subjected to different loading geometries: review 
+and new insights. Int J Concr Struct Mater . 2017;11(2):343 – 363. https://doi.org/ 
+10.1007/s40069-017-0194-7 . 
+12 Griffith AA. The phenomena of rupture and flow in solids. Philos Trans R Soc A Math 
+Phys Eng Sci . 1921;221(582-593):582 – 593. https://doi.org/10.1098/rsta.1921.0006 . 
+13 Liu C. Elastic constants determination and deformation observation using Brazilian 
+disk geometry. Exp Mech . 2010;50(7):1025 – 1039. https://doi.org/10.1007/s11340- 
+009-9281-2 . 
+14 ISRM. Suggested methods for determining tensile strength of rock materials. Int J 
+Rock Mech Min Sci . 1978;15:99 – 103 . 
+15 Komurlu E, Kesimal A, Demir S. Experimental and numerical study on determination 
+of indirect (splitting) tensile strength of rocks under various load apparatus. Can 
+Geotech J . 2016;53(2):360 – 372. https://doi.org/10.1139/cgj-2014-0356 . 
+16 Guti �errez-Moizant R, Ramírez-Berasategui M, Santos-Cuadros S, García-Fern �andez C. 
+Computational verification of the optimum boundary condition of the Brazilian 
+tensile test. Rock Mech Rock Eng . 2018. https://doi.org/10.1007/s00603-018-1553- 
+7 , 0(0):0. 
+17 Hudson JA, Brown ET, Rummel F. The controlled failure of rock discs and rings 
+loaded in diametral compression. Int J Rock Mech Min Sci . 1972;9(2):241 – 248. 
+https://doi.org/10.1016/0148-9062(72)90025-3 . 
+18 Jaeger JC, Hoskins ER. Rock failure under the confined Brazilian test. J Geophys Res . 
+1966;71(10):2651 – 2659. https://doi.org/10.1029/JZ071i010p02651 . 
+19 Mellor M, Hawkes I. Measurement of tensile strength by diametral compression of 
+discs and annuli. Eng Geol . 1971;5(3):173 – 225. https://doi.org/10.1016/0013-7952 
+(71)90001-9 . 
+20 Yu Y, Zhang J, Zhang J. A modified Brazilian disk tension test. Int J Rock Mech Min 
+Sci . 2009;46(2):421 – 425. https://doi.org/10.1016/j.ijrmms.2008.04.008 . 
+21 Aliabadian Z, Zhao GF, Russell AR. Crack development in transversely isotropic 
+sandstone discs subjected to Brazilian tests observed using digital image correlation. 
+Int J Rock Mech Min Sci . 2019;119(November 2018):211 – 221. https://doi.org/ 
+10.1016/j.ijrmms.2019.04.004 . 
+22 Aliabadian Z, Zhao GF, Russell AR. Failure, crack initiation and the tensile strength 
+of transversely isotropic rock using the Brazilian test. Int J Rock Mech Min Sci . 2019; 
+122(July):104073. https://doi.org/10.1016/j.ijrmms.2019.104073 . 
+23 Satoh Y. Position and load of failure in Brazilian Test ; A numerical analysis by 
+Griffith criterion. J Mater Sci Japan . 1986;140(36):1219 – 1224. https://doi.org/ 
+10.2472/jsms.36.1219 . 
+24 Lavrov A, Vervoort A. Theoretical treatment of tangential loading effects on the 
+Brazilian test stress distribution. Int J Rock Mech Min Sci . 2002;39(2):275 – 283. 
+https://doi.org/10.1016/S1365-1609(02)00010-2 . 
+25 Markides CF, Pazis DN, Kourkoulis SK. Influence of friction on the stress field of the 
+brazilian tensile test. Rock Mech Rock Eng . 2011;44(1):113 – 119. https://doi.org/ 
+10.1007/s00603-010-0115-4 . 
+26 van de Steen B, Vervoort A, Napier JAL. Observed and simulated fracture pattern in 
+diametrically loaded discs of rock material. Int J Fract . 2005;131(1):35 – 52. https:// 
+doi.org/10.1007/s10704-004-3177-z . 
+27 Cai M, Kaiser PK. Numerical simulation of the Brazilian test and the tensile strength 
+of anisotropic rocks and rocks with pre-existing cracks. Int J Rock Mech Min Sci . 2004; 
+41(SUPPL. 1):1 – 6. https://doi.org/10.1016/j.ijrmms.2004.03.086 . 
+28 Lanaro F, Sato T, Stephansson O. Microcrack modelling of Brazilian tensile tests with 
+the boundary element method. Int J Rock Mech Min Sci . 2009;46(3):450 – 461. 
+https://doi.org/10.1016/j.ijrmms.2008.11.007 . 
+29 Olesen JF, Ø stergaard L, Stang H. Nonlinear fracture mechanics and plasticity of the 
+split cylinder test. Mater Struct . 2007;39(4):421 – 432. https://doi.org/10.1617/ 
+s11527-005-9018-3 . 
+30 Mal �arics V, Müller HS. Evaluation of the splitting tension test for concrete from a 
+fracture mechanical point of view the. Proc Fract Mech Concr Concr Struct - 
+Assessment, Durability, Monit Retrofit Concr Struct. . 2010:709 – 716 . 
+31 Wang SY, Sloan SW, Tang CA. Three-dimensional numerical investigations of the 
+failure mechanism of a rock disc with a central or eccentric hole. Rock Mech Rock 
+Eng . 2013;47(6):2117 – 2137. https://doi.org/10.1007/s00603-013-0512-6 . 
+32 Lin H, Xiong W, Zhong W, Xia C. Location of the crack initiation points in the 
+Brazilian disc test. Geotech Geol Eng . 2014;32(5):1339 – 1345. https://doi.org/ 
+10.1007/s10706-014-9800-5 . 
+33 Riera JD, Miguel LFF, Iturrioz I. Assessment of Brazilian tensile test by means of the 
+truss-like Discrete Element Method (DEM) with imperfect mesh. Eng Struct . 2014;81: 
+10 – 21. https://doi.org/10.1016/j.engstruct.2014.09.036 . 
+34 Zhu JB, Liao ZY, Tang CA. Numerical SHPB tests of rocks under combined static and 
+dynamic loading conditions with application to dynamic behavior of rocks under in 
+situ stresses. Rock Mech Rock Eng . 2016;49(10):3935 – 3946. https://doi.org/ 
+10.1007/s00603-016-0993-1 . 
+35 Mahabadi OK, Cottrell BE, Grasselli G. An example of realistic modelling of rock 
+dynamics problems: FEM/DEM simulation of dynamic brazilian test on Barre 
+Granite. Rock Mech Rock Eng . 2010;43(6):707 – 716. https://doi.org/10.1007/ 
+s00603-010-0092-7 . 
+36 Zhang QB, Zhao J. A review of dynamic experimental techniques and mechanical 
+behaviour of rock materials. Rock Mech Rock Eng . 2014;47(4):1411 – 1478. https:// 
+doi.org/10.1007/s00603-013-0463-y . 
+37 Fourmeau M, Gomon D, Vacher R, Hokka M, Kane A, Kuokkala V-T. Application of 
+DIC technique for studies of kuru granite rock under static and dynamic loading. 
+Procedia Mater Sci . 2014;3(2211):691 – 697. https://doi.org/10.1016/j. 
+mspro.2014.06.114 . 
+38 Zhang QB, Zhao J. Determination of mechanical properties and full-field strain 
+measurements of rock material under dynamic loads. Int J Rock Mech Min Sci . 2013; 
+60:423 – 439. https://doi.org/10.1016/j.ijrmms.2013.01.005 . 
+39 Zhou Z, Li X, Zou Y, Jiang Y, Li G. Dynamic brazilian tests of granite under coupled 
+static and dynamic loads. Rock Mech Rock Eng . 2014;47(2):495 – 505. https://doi.org/ 
+10.1007/s00603-013-0441-4 . 
+40 Malyszko L, Bilko P, Kowalska E. Determination of elastic constants in Brazilian tests 
+using digital image correlation. In: Proc - 2017 Balt Geod Congr (Geomatics), BGC 
+Geomatics . 2017:153 – 157. https://doi.org/10.1109/BGC.Geomatics.2017.73 , 2017. 
+41 He W, Chen K, Zhang B, Dong K. Improving measurement accuracy of Brazilian 
+tensile strength of rock by digital image correlation. Rev Sci Instrum . 2018;89(11). 
+https://doi.org/10.1063/1.5065541 . 
+42 Ai D, Zhao Y, Xie B, Li C. Experimental study of fracture characterizations of rocks 
+under dynamic tension test with image processing. Shock Vib . 2019;2019:1 – 14. 
+https://doi.org/10.1155/2019/6352609 . 
+43 Rodríguez P, Arab PB, Celestino TB. Characterization of rock cracking patterns in 
+diametral compression tests by acoustic emission and petrographic analysis. Int J 
+Rock Mech Min Sci . 2016;83(December 2017):73 – 85. https://doi.org/10.1016/j. 
+ijrmms.2015.12.017 . 
+44 Zhang SW, Shou KJ, Xian XF, Zhou JP, Liu GJ. Fractal characteristics and acoustic 
+emission of anisotropic shale in Brazilian tests. Tunn Undergr Space Technol . 2018;71: 
+298 – 308. https://doi.org/10.1016/j.tust.2017.08.031 . 
+45 Wang J, Xie L, Xie H, et al. Effect of layer orientation on acoustic emission 
+characteristics of anisotropic shale in Brazilian tests. J Nat Gas Sci Eng . 2016;36: 
+1120 – 1129. https://doi.org/10.1016/j.jngse.2016.03.046 . 
+46 European Committee for Standardization. EN 197-1:2011 cement Part 1: 
+composition, specifications and conformity criteria for common cements. Eur Stand . 
+2011:50. https://doi.org/10.3403/30205527U . 
+47 Mibei G. INTRODUCTION TO TYPES AND CLASSIFICATION OF ROCKS. In: Presented 
+at Short Course IX on Exploration for Geothermal Resources . 2014:1 – 12 . 
+48 Mubiayi MP. Characterisation of sandstones: mineralogy and physical properties. 
+Lect Notes Eng Comput Sci . 2013;3 LNECS(July):2171 – 2176 . 
+49 Joint Committee for Guides in Metrology (JCGM). Evaluation of measurement data: 
+Guide to the expression of uncertainty in measurement . 2008:120. https://doi.org/ 
+10.1373/clinchem.2003.030528 . September. 
+50 Gabauer W. The determination of uncertainties in tensile testing. Man Codes Pract 
+Determ Uncertainies Mech tests Met Mater . 2000;1:35. http://www.npl.co.uk/upload/ 
+pdf/cop07.pdf . Accessed July 16, 2018. 
+51 Micro-Measurements V. Strain Gage Rosettes: Selection, Application and Data Reduction . 
+vol. 11065. 2008 . 
+52 ASTM International. ASTM e111-04 standard test method for Young ’ s modulus, tangent 
+modulus, and chord modulus . 2004. https://doi.org/10.1520/E0111-04 . 
+53 ASTM International. ASTM e132-04 standard test method for Poisson ’ s ratio at room 
+temperature . 2010. https://doi.org/10.1520/E0132-04R10 . 
+54 Indriyantho BR, Nuroji. Finite element modeling of concrete fracture in tension with 
+the Brazilian splitting test on the case of plane-stress and plane-strain. Procedia Eng . 
+2014;95(Scescm):252 – 259. https://doi.org/10.1016/j.proeng.2014.12.185 . 
+55 Burak E, Ahmet T. Determination of Frictional Behaviour between Concrete and Steel 
+Tube Interaction . 2014 (September) . 
+56 Simulia DS. Abaqus Documentation . 2016. http://abaqus-users.1086179.n5.nabble. 
+com/ABAQUS-REFERENCE-td18129.html . Accessed March 23, 2017. 
+57 Khuri AI, Mukhopadhyay S. Response surface methodology. Wiley Interdiscip Rev 
+Comput Stat . 2010;2(2):128 – 149. https://doi.org/10.1002/wics.73 . 
+58 Wang QZ, Jia XM, Kou SQ, Zhang ZX, Lindqvist PA. The flattened Brazilian disc 
+specimen used for testing elastic modulus, tensile strength and fracture toughness of 
+brittle rocks: analytical and numerical results. Int J Rock Mech Min Sci . 2004;41(2): 
+245 – 253. https://doi.org/10.1016/S1365-1609(03)00093-5 . 
+59 Jin X, Hou C, Fan X, et al. Quasi-static and dynamic experimental studies on the 
+tensile strength and failure pattern of concrete and mortar discs. Sci Rep . 2017;7(1): 
+1 – 15. https://doi.org/10.1038/s41598-017-15700-2 . 
+60 Stirling RA, Simpson DJ, Davie CT. The application of digital image correlation to 
+Brazilian testing of sandstone. Int J Rock Mech Min Sci . 2013;60:1 – 11. https://doi. 
+org/10.1016/j.ijrmms.2012.12.026 . 
+61 Belrhiti Y, Dupre JC, Pop O, et al. Combination of Brazilian test and digital image 
+correlation for mechanical characterization of refractory materials. J Eur Ceram Soc . 
+2017;37(5):2285 – 2293. https://doi.org/10.1016/j.jeurceramsoc.2016.12.032 . 
+62 Molina O, Vilarrasa V, Zeidouni M. Geologic carbon storage for shale gas recovery. 
+Energy Procedia . 2017;114(September):5748 – 5760. https://doi.org/10.1016/j. 
+egypro.2017.03.1713 . 
+63 Jianhong Y, Wu FQ, Sun JZ. Estimation of the tensile elastic modulus using Brazilian 
+disc by applying diametrically opposed concentrated loads. Int J Rock Mech Min Sci . 
+2009;46:568 – 576. https://doi.org/10.1016/j.ijrmms.2008.08.004 . 
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    
+
+
+===== PAGE 21/21 =====
+International Journal of Rock Mechanics and Mining Sciences 132 (2020) 104380
+21
+64 Chen W, Baghdasaryan L, Buranathiti T, Cao J. Model validation via uncertainty 
+propagation and data transformations. AIAA J . 2004;42(7):1406 – 1415. https://doi. 
+org/10.2514/1.491 . 
+65 Hills RG, Leslie IH. Statistical validation of engineering and scientific models: 
+validation experiments to application. Sandia Tech Rep . 2003. SAND2003-0706 . 
+66 Johnson KL. Contact Mechanics . vol. 108. 1985. https://doi.org/10.1115/1.3261297 . 
+67 Joint Committee for Guides in Metrology. JCGM 101: Evaluation of Measurement Data 
+— Supplement 1 to the “ Guide to the Expression of Uncertainty in Measurement ” — 
+Propagation of Distributions Using a Monte Carlo Method . 2008 . 
+68 Guti �errez R, Ramírez M, Olmeda E, Díaz V. Practical case application for stress model 
+validation and enhancement by means of metrological tools. Strain . 2015;51(5): 
+379 – 390. https://doi.org/10.1111/str.12149 . 
+69 ISO 13528. Statistical Methods for Use in Proficiency Testing by Interlaboratory 
+Comparison . 2015. Switzerland . 
+70 LNG F. A treatise on the mathematical theory of elasticity. Nature . 1920;105(2643): 
+511 – 512. https://doi.org/10.1038/105511a0 . 
+71 Guti �errez-Moizant R, Ramírez-Berasategui M, Santos-Cuadros S, García- 
+Fern �andez CC. A novel analytical solution for the Brazilian test with loading arcs. 
+Math Probl Eng . 2020;2020(c). https://doi.org/10.1155/2020/2935812 . 
+72 Toma IO, Covatariu D, Toma AM, Taranu G, Budescu M. Strength and elastic 
+properties of mortars with various percentages of environmentally sustainable 
+mineral binder. Construct Build Mater . 2013;43:348 – 361. https://doi.org/10.1016/j. 
+conbuildmat.2013.02.061 . 
+73 Jurowski K, Grzeszczyk S. The influence of concrete composition on Young ’ s 
+modulus. Procedia Eng . 2015;108:584 – 591. https://doi.org/10.1016/j. 
+proeng.2015.06.181 . 
+74 Barbosa CS, Lourenço PB, Hanai JB. On the compressive strength prediction for 
+concrete masonry prisms. Mater Struct Constr . 2010;43(3):331 – 344. https://doi.org/ 
+10.1617/s11527-009-9492-0 . 
+R. Guti �errez-Moizant et al.                                                                                                                                                                                                                    

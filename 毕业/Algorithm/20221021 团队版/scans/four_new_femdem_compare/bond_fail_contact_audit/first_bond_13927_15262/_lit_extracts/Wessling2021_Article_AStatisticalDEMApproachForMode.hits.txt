@@ -1,0 +1,120 @@
+this work, a new numerical approach, based on the Bonded Discrete Element Method, for modelling of heterogeneous brittle
+are randomized, which introduces a grain shape heterogeneity Secondly, the micromechanical parameters of the constituent
+particles of the grains are given by the Weibull distribution. The model was applied to the Brazilian Disc Test, where the
+crack initiation, propagation, coalescence and branching could be investigated for different sets of grain cement strengths and
+sample heterogeneities. The crack initiation and propagation was found to be highly dependent on the level of heterogeneity
+and cement strength. Speciﬁcally, the amount of cracks initiating from the loading contact was found to be more prevalent
+for cases with higher cement strength and lower heterogeneity, while a more severe zigzag shaped crack pattern was found
+for the cases with lower cement strength and higher heterogeneity. Generally, the proposed model was found to be able to
+Keywords Bonded DEM · Heterogeneous brittle materials · Fracture · Brazilian disc · Weibull
+response of these materials is dependent on the mechanical
+continuities may consist of microcracks, pores and grain
+boundaries cementing the different minerals together. Fur-
+tion, propagation and coalescence of cracks, which are well
+capture the residual strength at the crack. Using the edge-
+agreement with experimental results with regards to crack
+been applied to investigate the effects of preexisting cracks
+on tensile strength of granite subjected to high strain rates
+analyse the crack propagation and branching. Saksala et. al.
+is the Bonded-Particle Model (BPM) [ 38], where, in paral-
+parallel-bonds, are distributed between the particles. These
+bonds can transmit force and moment between two con-
+tacting particles and if the corresponding stress exceeds the
+pre-described strength, the bond breaks. Spontaneous crack
+initiation occurs on a micromechanical scale with a broken
+bond, propagates through the media through more broken
+bonds and coalesce with other cracks to form larger fracture
+the initiation, propagation and coalescence of cracks within
+test of concrete [49] and granite [55] as well as the Brazilian
+it impossible to match both the compressive and tensile
+ing the interlocking of particles by increasing the interaction
+range [44] and utilizing clumped particles to represent irreg-
+displacement-softening contact law [ 31] reduces this issue.
+polygonal elements, ﬁlled with parallel-bonds, that are con-
+nected to damage evolution and microcracking of granite
+[14] and the effect of pre-existing cracks [ 57] and grain size
+of the rock material is introduced by the particle size distri-
+be found regarding the repeatability of results, such as crack
+approaches. To this end, the present study uses the BPM to
+Fig. 1 A schematic view of the Brazilian disc test
+where the grains are randomly assigned to the rock model
+The model is applied to the Brazilian disc test, where the
+initiation, propagation and coalescence of cracks as well as
+macroscopic tensile strength are evaluated for different het-
+erogeneities and intergranular cementing strengths.
+This includes a description of the Brazilian Disc Test (BDT)
+(DEM) and Bonded-Particle Method (BPM). The proposed
+tion process and grain cementing. Lastly, the numerical cases
+The diametral compression test, or Brazilian Disc Test
+rect tensile strength of brittle materials, such as concretes [3]
+arc of length 2α, see Fig. 1, which induces tensile stresses to
+D and thickness t, Hondros showed that the induced tensile
+It is important to note that the indirect tensile strength
+obtained from Eq. ( 1) is only an estimation of the tensile
+the splitting crack has to initiate at the centre of the disc in
+however, as the initiation point is known to deviate from the
+centre [10] and even initiating from the loading plates [ 46].
+Cracks initiating from loading plates are more prevalent for
+tion associated with the point load. The curved loading jaws
+and is the ISRM recommended method. The suggested jaw
+the preferred method for measuring the tensile strength of
+pared to direct methods. The crack initiation and propagation
+to increase the knowledge about the test itself, the crack ini-
+tiation, propagation and coalescence of cracks as well as the
+predicted tensile strength were evaluated.
+where mi andvi are the mass and velocity of particlei, respec-
+tively. The total force acting on particle i m a yb ee x p r e s s e d
+the number of neighbouring particles and Fij are the con-
+tact forces between particles i and j. The angular motion is
+of particle i, respectively, and Mij is the applied torque from
+In the present study, the contact forces between particles
+ﬁve governing parameters for particle-particle interaction,
+namely normal and shear spring constants, k
+was extended to the BPM by Potyondy and Cundall [ 38].
+Here, the rock is described as an assembly of cemented par-
+ticles. This cementing, or bonding, of the particles work in
+parallel with the standard DEM formulation. These bonds
+where A is the bond area and I and J are the moment and
+polar moment of inertia of the bond. The radius of the bond
+between two particles A and B is given as the minimum
+of the bonding particles radii, i.e. ¯R = ¯λ min(R A, R B).I n
+this study, a homogeneous particle radius was used and the
+radius multiplier ¯λ was set to unity. The tensile and shear
+bond strengths are represented by σc and τc, respectively,
+and the bond breaks permanently and instantaneously once
+either the tensile stress or shear stress exceeds its limit value.
+where ¯kn and ¯ks is the normal and shear bond stiffness,
+respectively. The relative displacement and rotation in Eq. (7)
+index n and s denotes the normal and shear direction, respec-
+nal friction. The damping force applied to each particle is
+Lastly, the amount of particle interlocking is controlled via
+to perimeter distance that allow for bonding between two
+To conclude, apart from the particle radius, the BPM has a
+ﬁve of them are related to the bonds between the particles,
+sizes and shapes of these ellipsoidal subsets are random-
+using parallel bonds with mean micromechanical param-
+Fig. 3 The grain generation process of samples for the Brazilian disc
+responds to weaker grains. The yellow particles corresponds to grain
+distribution: the normal and shear stiffness and the tensile
+and shear strengths. The probability density function for a
+1. A parent discrete element sphere was randomly selected
+2. A randomized ellipsoid was created around the parent
+3. All particles within the ellipsoid were bound together
+4. Steps (1)–(3) were repeated until no particles were left.
+An example of a generated sample for the Brazilian disc test
+can be seen in Fig. 3b. Here, a particle radius of 0.1 mm and
+as seen in Fig. 3d. As more particles were excluded from
+bonding, more irregular grain shapes were obtained, such as
+Further, the normal and shear bond strengths were coupled,
+by a lower shear strength, and vice versa. For the generated
+lar binding, a cementing model with properties based on the
+tributed subsets of discrete spheres (or grains), the cementing
+is selected at random. Let this random subset be denoted by
+The particles of G j within interlocking range of Gi are
+then cemented together using parallel bonds with normal and
+c are the normal and shear bond strength of
+strengths of grain Gi and C f is the cement scaling param-
+identiﬁed and cemented together. Within this work, the grain
+Fig. 5 The sample and loading jaw conﬁguration used for the simula-
+tions of the Brazilian disc test. The samples have a diameter of 25 mm
+and a thickness of 5 mm. The jaws have radius 18.75 mm

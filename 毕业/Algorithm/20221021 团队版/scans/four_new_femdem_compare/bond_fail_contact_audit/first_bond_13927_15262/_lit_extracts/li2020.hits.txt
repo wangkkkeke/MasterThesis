@@ -1,0 +1,120 @@
+Investigating the crack initiation and propagation mechanism in brittle
+Fracturing process and possible factors influencing crack initiation, propagation and coalescence of granitic rocks
+results of benchmark experiments including uniaxial compression test, confined compression test and Brazilian
+disc test in laboratory. The compression testing under different end friction, slenderness, loading rate and
+confining stress are systematically performed to investigate the external influences on rock fracturing. Boundary
+constraint is revealed in association with the macro failure pattern, in which the shearing slide leads to slight
+extension on ends and causes limited influence on the stress distribution in the far field. Effects on crack stresses
+are consistent with that of uniaxial compressive strength when the end friction takes effect. Slenderness affects
+crack initiation and crack damage can be caused by the change of height-to-width ratio. Loading rate dramat -
+micro cracks and the transition from intergranular fracturing to transgranular fracturing. These effects on crack
+initiation and crack damage stresses are inconsistent because the responses of normalized crack initiation and
+crack damage stresses subject to strain rate have inverse responses. The proportion of different micro cracks is
+shown to characterize the unchanged micro fracturing when the confining stress is increased. The enhancement
+of crack initiation and the change of the pattern of crack coalescence are attributed as the mechanism of
+dicates that the increase in load above the crack stresses is a temporary
+into five regimes as: (a) crack closure, (b) linear elasticity, (c) stable
+crack development, (d) unstable crack development and (e) post-peak
+Initiation, growth and coalescence of microcracks are
+peak failure of rocks. Crack initiation (CI), the onset of dilation and the
+beginning of crack growth, is attributed to local tensile stress concen -
+From the comparative study of the crack initi -
+cracks formation corresponding to the satisfaction of minimum tensile
+stress is commonly used to estimate the tensile strength and parameter m
+caused by unstable crack growth resulting from coalescence and inter -
+action of secondary cracks or wing cracks under successive compres -
+photomicrographs showed that a proliferation of grain-crossed shear
+cracks is evident when the stress level reached CD stress.
+crack damage stress have been regarded as the intrinsic properties of
+brittle rocks and are independent on loading conditions and environ -
+existence of precursory activity in association with crack initiation and
+Investigation on the influence factors of crack stresses is important to
+indicated that the crack growth is dependent on a lot of factors including
+scale size; confining stress; rate dependence; saturation and material
+condition have been widely discussed, for example, scale effect on crack
+However, other effects such as the end constraint, slenderness and strain
+rate on crack stresses have received less attention.
+ments, discrete element method (DEM), for example, particle-based
+and indirect boundary element methods have also been used for crack
+order displacement discontinuity method (HODDM) which is a version
+of indirect boundary element method have been used for studying the
+mechanism of cracks initiation, cracks propagation and cracks coales -
+ometry heterogeneity due to randomly distributed grain structures and
+morphology have been explored by UDEC-Grain Boundary Model
+triangle-based granular method; (b) particle-based granular method and
+(c) polygon-based granular method depending on the fundamental
+result in higher strength ratio of tensile strength to uniaxial compressive
+study, the authors extend the multiscale method proposed in Li et al.
+that affect the crack initiation and propagation of heterogeneous rocks
+boundary friction and sample geometry rather than the micro properties
+An overview of characteristic crack stresses are summarized in
+results. After that, a systematic discussion on the effects of end friction,
+slenderness, loading rate and confinement has been presented.
+2. Overview on crack stresses of brittle rocks
+The crack closure is a result of the contraction of microcracks ori -
+resulting in a nonlinear region before the stress exceeds the crack closure
+. The closure region is dependent on the physical prop -
+erties of rocks such as initial porosity, crack geometry, as well as
+different confining states and stress-induced cracks in core drilling.
+Crack initiation can be used to assess the mechanical response of
+Fig. 1. (a) crack closure stress as functions of peak failure stress for uniaxial and confined compression tests on different rocks. (b) the crack closure stress ratio, σ
+Fig. 2. The relationship between crack stresses and peak strength in different rocks. (a). crack initiation and crack damage stresses as functions of UCS; (b). Crack
+respectively) to investigate the relations between the crack stresses and
+variance value of 0.22. The crack volumetric strain defined as ε
+-(1-2 ν ) σ /E is an indicator used to estimate the crack initiation
+indicates the ending of the initial linearity
+investigated for determining crack initiation in laboratory by using
+compared different methods used to identify crack initi -
+technique, the crack induced anisotropy can be evaluated and the real-
+Confining stress has an inhibitory effect on crack initiation and
+under different confined stresses is plotted in Fig. 4 . Slightly dependent
+on confining stress is observed for normalized crack initiation stress to
+Crack initiation stress is an important indicator to estimate the ten -
+Brown criterion, strength ratio R of UCS to tensile strength is approxi -
+practical using and brings difficulty for tensile strength estimation. Cai
+. The crack initiation stress ratio of CI stress to tensile
+is determined from crack nucleation model and the
+tests.The CI stress to tensile strength ratio in sliding crack model is
+dependent on the confining stress, friction coefficient and initial damage
+states. The results of the tensile strength ratio ( σ
+zodiorite, metagranodiorite and mica genesis. Overall, the crack initia -
+tion stress ratio of CI stress to tensile strength σ
+crack nucleation model having an average value from 4.0 to 9.0 and the
+the same increase trend with the lateral strain. From a viewpoint of
+¼ 0.0 is the condition the crack damage begins and the
+. The crack damage also corresponds to the
+departs from linearity. The results in Fig. 2 indicate the crack damage
+inclined cracks or generation of wing cracks which results in evident
+crack damage stress ratio as shown in Fig. 4 b and the negative corre -
+Fig. 3. The comparison of different methods on the identification of crack
+particle clustered grains and (d) polygon grains as shown in Fig. 6 .
+Bonded particle model (BPM) treats the contact
+ings such as low strength ratio which is UCS to tensile strength in
+modifications such as clustering particles and clumping particles have
+detailed discussion on the uncertainty caused by grain boundary models
+where dist() is the Euclidean distance and the seeds are randomly
+Fig. 4. The relationship between crack stresses ratios and confining stress (a) crack initiation stress ratio as a function of confining stress. (b) crack damage stress
+Fig. 5. Tensile strength ratio distribution of different rocks (Data from
+cracks are generated when the element exceeds its fracture toughness.
+are the magnitudes of normal and shear stresses of
+CC stress ASM*: the linear behaviour of axial strain begins  a. Pre-existing cracks orientated at an angle
+CSVM***:beginning of the crack volumetric strain from zero
+b. ‘wing crack ’ initiates from pre-existing
+ASM: axial strain method; VSM: volumetric strain method; CVSM: crack volumetric strain method; LSM: lateral strain method; AVS: average volumetric stiffness; PRM:
+reproducing by triangle-based grains; (c)realistic reproducing by particle-based grains; (d)realistic reproducing by polygon-based grains; (e)rotation resistance
+is the tensile strength of intergranular contacts. c is the
+cohesive zone model which is presented in Fig. 7 d and e. Depending on
+the local stress on mesh edges, transgranular cracks can initiate and
+are the normal and shear stiffness of the trans -
+granular contact, d is the damage indicator of the elementary boundary
+d = G . While the residual displacements δ
+model ’ s parameters need to be calibrated are grain boundary parame -
+ters such as stiffness, friction coefficient, tension strength, cohesion and
+Remark 1 . Uniaxial compression test and tension test (e.g. Brazilian
+elements and the mineral grains are continuum elements; (b). the formation of intergranular cracks; (c). the generation of transgranular cracks between element
+cohesion and friction coefficients. Grain size effect has been discussed in
+Remark 3 . Tension strength of grain boundary σ
+UCS, the values in the bracket mean the ratios of IG:tensile, IG:shear, TG:tensile and TG:shear cracks; (b). the effect of friction angle on Young ’ s modulus, Poisson ’ s
+the change of compression and tension strengths when the micro tension strength increases from   10 to 90 MPa; (e). the role of cohesion on macro strengths; and (f).
+the stress-strain and dilation responses at different transgranular cohesions.
+cracks. The shear parameters of cohesion c

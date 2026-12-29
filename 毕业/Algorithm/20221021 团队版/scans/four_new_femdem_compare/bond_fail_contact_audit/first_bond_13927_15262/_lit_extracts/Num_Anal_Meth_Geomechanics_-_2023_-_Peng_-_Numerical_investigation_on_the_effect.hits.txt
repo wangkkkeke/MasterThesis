@@ -1,0 +1,120 @@
+contactbondingstrengthonthemechanicalproperties
+dimensional grain-based model based on Particle Flow Code (PFC3D-GBM)
+model, the Brazilian splitting test was conducted to investigate the effects of
+intergranular contact (IC) bonding strength on the mechanical properties and
+micro-cracking behavior of the granite. Additionally, in this paper, the force
+results obtained by an initial particle-based model to demonstrate the superi-
+curveofthesampleintheBraziliansplittingtestcanbeclassifiedintofourdis-
+berofcracksincreases.Themainorientationofthehigh-strengthforcechainsis
+mainorientationofthecracks.Furthermore,thenumberofhigh-strengthforce
+intheBraziliansplittingtestisalwaysatensilefailure,andthischaracteristicis
+unaffected by the modeling method or the IC bonding strength. Both the ten-
+sile strength and peak strain increase as the IC bonding strength increases. In
+this process, the number of total cracks in PFC3D-GBM decreases, the propor-
+tionoftransgranularcracks(Tcs)increases,andtheproportionofintergranular
+cracks (Ics) decreases. The micro-cracking behavior described above based on
+the PFC3D-GBM can be explained more rationally. As the bonding strength of
+the IC increases, the particles involved in sample deformation are subjected to
+fundamentalreasonfortheincreaseofthesample’stensilestrength.
+intergranular contact, micro-cracking behavior, rock mechanics, tensile strength, three-
+Withtheadvancementofcomputertechnology,numericalsimulationhasevolvedintoahighlyeffectivetoolforstudying
+analysis(RFPA),10,11arebeingusedtobuildnumericalrocksamples.Amongthem,theinitialparticle-basedmodelbased
+etal.12performeddynamicuniaxialcompressiontestsusingDEMandanalyzedtheforceequilibriumprocessatbothends
+network,andcrackfield,wererevealed.Huangetal. 13conducteduniaxialcompressiontestsonnumericalsampleswith
+fieldanddisplacementfieldevolutionprocessesaroundthepreexistingholes.Dynamicfracturetestswereconductedby
+Xu etal.,14andthedynamic fracturingof anotchedsemicircular bend(NSCB)sample in split Hopkinson pressurebar
+However, the initial particle-based model has a fatal flaw: all contacts in this model are calibrated with the same
+micro-parameters, such as tensile strength,13cohesion strength,14and Young’s modulus,15which dominate the numer-
+basedonaninitialparticle-basedmodelhavesignificantlimitationsinregardtocharacterizingthemechanicalproperties
+determinedusinganinitialparticle-basedmodel,suchasaveragegrainsize, 18,19mineralvolumecomposite, 20,21andso
+grain-basedmodelbasedonPFC(PFC2D-GBM)in2004. 22Aswiththeinitialparticle-basedmodel,PFC2D-GBMiscom-
+posed of numerous particles acting as basic elements.23However, in subsequent PFC2D-GBM generation steps, these
+particles are further divided into clusters representing mineral grains.24The clusters are then grouped and calibrated
+andbiotite.25Additionally,alowbondingstrengthiscalibratedtotheintergranularcontacts(ICs)betweentheseclusters
+tomimicthegrainboundarystructureinnaturalrock. 26
+particle size ratio on the micro-cracking behavior of samples, finding that both the uniaxial compressive strength and
+Young’s modulus show an increasing trend as the grain size-to-particle size ratio gradually increases, and then reach
+constantvalueswhenthegrainsize-to-particlesizeratioincreasestoathreshold.Tianetal. 28investigatedtheinfluence
+onParticleFlowCode(PFC3D-GBM)capableofcharacterizingtheheterogeneousstructureofcrystallinerocksiscritical.
+grainboundarystructure.Thedeteriorationsoftherespectivemacroscopicmechanicalpropertiesprimarilyresultfrom
+the decrease in the bonding strength of the IC. As a result, it is necessary to examine the effect of IC strength on the
+mechanicalpropertiesandmicro-crackingbehaviorofsamplesatthegrainscale.
+a batch of numerical samples with varying IC bonding strengths was modeled, and then Brazilian splitting tests were
+performed to describe the deformation process of the sample and determine the effect of IC bonding strength on the
+mechanicalpropertiesandmicro-crackingbehaviorsofthesamples.Furthermore,theorientationdistributionofhigh-
+strengthforcechainsandcracksaredisplayedintheformofthree-dimensionalrosediagrams,andthenumericalresults
+of PFC3D-GBM are compared with those of the initial particle-based model with respect to the overall trend of the
+stress–strain curves, the macroscopic mechanical parameters, the macroscopic fracture mode, and the micro-cracking
+a. Stepa,asshowninFigure 1A:Aparticle-basedmodelisconstructed,whosegeometricsizeisconsistentwiththatof
+the disc sample in the laboratory test, that is, 50.0 mm in diameter and 25.0 mm in thickness. The particles in this
+b. Step b, as shown in Figure1B: A rectangular-parallelepiped-shaped “Geometry” circumscribing the initial particle-
+units,whosenumberisconsistentwiththatoftheparticlesinstepa;
+h. Steph,asshowninFigure 1H:The“Geometry”unitisoneofthebasicunitsinPFC,anditcanbefilledwithparticles
+FIGURE 1 Flowchartofthegenerationofthree-dimensionalgrain-basedmodelbasedonParticleFlowCode(PFC3D-GBM):(A)initial
+particle-basedmodel,(B)rectangular-parallelepiped-shaped“geometry”unitcircumscribingtheinitialparticle-basedmodel,(C)clusterof
+fillingof“Geometry”units,(I)samplefilledwithnumerousparticles,and(J)groupedparticlesrepresentingvariousminerals
+j. Stepj,asshowninFigure 1J:Themineralgrainsfilledwithparticlesactingasbasicelementscanbefurthergroupedto
+Table1illustratesthenumericalsamplesbasedontheinitialparticle-basedmodelandPFC3D-GBM.Theparallelbond
+TABLE 1 Realgranitesample,initialparticle-basedmodel,andthree-dimensionalgrain-basedmodelbasedonParticleFlowCode
+Realgranitesample Initialparticle-basedmodel PFC3D-GBM
+Allcontactsintheinitialparticle-basedmodelhavethesamebondingstrength,implyingthatagranitesamplewitha
+heterogeneousstructureismodeledasahomogeneousmaterial.Thecracksgeneratedcanbeclassifiedintotensilecracks
+(cT/PcT)andshearcracks(cS/ PcS)basedonthecrackinitiationmechanism. 30
+ICs between the same minerals (ICS/PICS) and different minerals (ICD/PICD). In addition to the above crack initiation
+mechanism, all cracks in PFC3D-GBM can be classified according to the crack initiation position, that is, transgranu-
+larcracks(Tc/ PTc),whichincludetransgranularcracksinfeldspar(TcF/ PTcF),quartz(TcQ/ PTcQ),biotite(TcB/ PTcB),and
+other minerals (TcO/PTcO), and intergranular cracks (Ic/PIc), which include Ics between the same minerals (IcS/PIcS),
+and different minerals (IcD/PIcD). The abbreviations in the preceding brackets refer to contact/crack terms and to the
+proportionofthecorrespondingnumbertothetotalnumberofcontacts/cracks.
+macroscopicmechanicalproperties,suchasuniaxialcompressivestrength,tensilestrength,andYoung’smodulus.
+TABLE 2 Micro-parametersofthree-dimensionalgrain-basedmodelbasedonParticleFlowCode(PFC3D-GBM)andtheinitial
+Mineralgrain Feldspar Quartz Biotite Others Particle
+Volumecomposite(%) 60.0 25.0 10.0 5.0 Minimumparticle
+Frictioncoefficient 0.67 0.48 0.32 0.40 Cohesionstrength
+Cohesionstrength(MPa) 110.0 130.0 80.0 60.0
+Intergranularcontactsbetweendifferentmineral
+“trial-and-error” method, with the Brazilian splitting test serving as the fundamental laboratory test. The calibration
+nology, the Brazilian splitting laboratory test was conducted on the real granite sample.42The experiment used axial
+FIGURE 2 Braziliansplittingtest:(A)laboratorytest,(B)numericalsimulationbasedoninitialparticle-basedmodel,and(C)numerical
+simulationbasedonthree-dimensionalgrain-basedmodelbasedonParticleFlowCode(PFC3D-GBM)
+displacement control, and the loading rate was 0.02 mm/min.35The computational formula of tensile strengthσt is as
+FIGURE 3 ContactfracturemechanismsoftheBraziliansplittingsimulationinParticleFlowCode(PFC):(A)forceorientation φF and
+crackorientation φc.(B)Forcechaindistribution,(C)loadingdirection
+Figure2B,Cillustrates Brazilian splitting numerical tests using two different modeling methods. When the sample’s
+post-peakstrengthreaches50%ofitspeakstrength,theverticalloadisremoved,thatis,theloadingends.
+greaterthanthebondingstrengthofthecontactasshowninFigure 3A,andthenamicro-crackwillbegenerated.InPFC,
+theorientationofthegeneratedmicro-cracksisalwaysverticalwithrespecttotheorientationofthecontacts.Inthisstudy,
+a large number of cracks are generated inside the numerical sample and are mainly distributed along the centerline of
+theBraziliandisc,asshowninthebluemarkedregionofFigure 3C.Thecircumstanceaboveresultsinthegenerationof
+3.1 LoadingprocessintheBraziliansplittingtest
+obtainedbythelaboratorytesting(curve–E),numericalsimulationbasedontheinitialparticle-basedmodel(curve–P)
+andPFC3D-GBM(curve–G),andnumericaltotalcracknumber Nc basedontheinitialparticle-basedmodel( Nc –P)and
+initialparticle-basedmodel(curve–P)andthree-dimensional
+grain-basedmodelbasedonParticleFlowCode(PFC3D-GBM)
+(curve–G),andnumericalcracknumberbasedontheinitial
+particle-basedmodel( Nc –P)andPFC3D-GBM(Nc –G)
+FIGURE 5 Loadingprocessobtainedbynumericalsimulationbasedontheinitialparticle-basedmodelandthree-dimensional
+grain-basedmodelbasedonParticleFlowCode(PFC3D-GBM):(A)displacementfield,(B)crackfield
+modelingmethods,includingthedisplacementfield,crackfield,forcechainfield,andorientationdistributionofthehigh-
+FIGURE 6 Orientationdistributionofhigh-strengthforcechainandregionaldistributionofforcechainbasedoninitialparticle-based
+modelandthree-dimensionalgrain-basedmodelbasedonParticleFlowCode(PFC3D-GBM):(A)forcechainfield,(B)orientation
+peakload.Theplacementdirectionofthethree-dimensionalrosediagramsinthispaperisconsistentwiththecoordinate
+tothelowstressconcentration,onlyasmallnumberofcracksoccurandthenumberofhigh-strengthforcechainsis
+2. 40%Pmax: The stress concentration around the loading points gradually increases, resulting in the initiation of fresh
+cracksandthepropagationoforiginalcracks,whichinturncausesthetotalnumberofforcechainstodecreaseslightly.
+FIGURE 7 Orientationdistributionofvariouscracks:(A)basedontheinitialparticle-basedmodel,(B)basedonthree-dimensional
+3. 60%Pmax:Althoughthecrackpropagationrateincreasesatthisstage,butthenumberofcracksremainsatarelatively
+low level. It can be observed from the displacement field that the deformation degree of the samples at this stage is
+4. 80%Pmax:Thecrackpropagationpathbeginstopropagatetothecenterofthesamplesandthemaincrackpathbegins
+tosignificantparticledisplacementaroundtheloadingpoints,andthemaincrackgraduallypropagatestothecenter
+6. Failure: Before the samples are completely destroyed,the crack propagation rate and the number of cracks increase
+rapidly. At the moment of failure, all samples are divided into two pieces by the main crack propagating along the
+Figure7comparesthequantityandorientationdistributionofcracksbasedontheinitialparticle-basedmodelandthe
+PFC3D-GBM,andthendevelopsthemulti-leveldescriptionofcracksinPFC3D-GBM.Themainorientationdistribution
+of cracks is vertical to that of the high-strength force chains. At the same time, we note that the initial particle-based
+FIGURE 8 Proportionsofthenumbersofvariouscrackstothenumberoftotalcracksaftersamplefailurebasedontheinitial
+particle-basedmodelandthree-dimensionalgrain-basedmodelbasedonParticleFlowCode(PFC3D-GBM)
+modelcannotrealizethemulti-levelclassificationofcracksandcannotrestoretheheterogeneousstructureinsidethereal
+granite.Toquantitativelydescribethenumberofvariouscracksinbrokengranites,Figures 7and8listthenumberand
+proportionofvariouscracksto Nc inthenumericalsamplesbasedonthetwomodelingmethods.Itcanbefoundfrom
+85%,muchlargerthan PcS,indicatingthattensilefailureisthemainfailuremechanismintheBraziliansplittingtest. 30

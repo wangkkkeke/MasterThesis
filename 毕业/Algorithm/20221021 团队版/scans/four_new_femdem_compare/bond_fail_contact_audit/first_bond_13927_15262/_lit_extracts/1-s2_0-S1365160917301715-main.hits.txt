@@ -1,0 +1,120 @@
+DEM analysis of failure mechanisms in the intact Brazilian test
+A comprehensive numerical study is conducted to examine the failure behaviors in the intact Brazilian test.
+Brazilian test is considered a robust laboratory test to obtain an indirect measure of the uniaxial tensile strength
+of quasi-brittle materials such as rocks. Though validity of the Brazilian test is based on the premise that the
+diametrical splitting failure is caused by tensile crack growth from the center of the specimen (Scenario I), an
+result of cracks emanating from the crushed zones adjacent to the loading areas, is often observed experimen-
+tally. In this work, how the failure mechanisms and consequently the Brazilian tensile strength are a ﬀected by
+placement-softening contact model is implemented in PFC2D/3D so that materials with realistic uniaxial com-
+pressive over tensile strength ratios as high as
+∼30 could be modeled. Formulation of the softening contact
+model and the eﬀ ect of the micro-scale softening parameter on the macro-scale mechanical properties are ﬁrst
+described. Intact Brazilian test is modeled in both 2D and 3D. We show that the failure scenarios transition from
+Scenario I to Scenario II, if the compressive over tensile strength ratio decreases or the sample size increases. For
+a low strength ratio material, if the failure mechanism follows Scenario II, the nominal Brazilian tensile strength
+could potentially underestimate the intrinsic tensile strength. Implications of this numerical analysis to la-
+Uniaxial tensile strength of quasi-brittle materials such as rocks and
+concretes is often measured indirectly by the Brazilian test. In the test, a
+fail in a splitting pattern. Essential to the justi ﬁcation for the Brazilian
+test is that the elastic solution 1 predicts that the tensile stress perpen-
+central loading plane. Meanwhile, experimental observations 2–6 suggest
+tensile strength, if the magnitude of the compressive principal stress in
+the biaxial stress state is no more than a few times of the tensile stress.
+The Brazilian tensile strength (BTS) is therefore considered a good
+measure of the uniaxial tensile strength (UTS) with the premise that
+tensile failure initiates from the center of the specimen and propagates
+unstably towards the two loading platens. Given the specimen diameter
+D and thickness t, the nominal Brazilian strength σB based on the peak
+Compared to the direct tension test, the Brazilian test is relatively
+robust to perform. Nevertheless, since the location of crack initiation is
+on how the loading platens and the contact condition/area a ﬀect the
+compressive over tensile strength ratio, failure could occur away from
+the center and the tensile strength could be underestimated. In other
+the splitting failure pattern forms as a result of cracks emanating from
+the crushed zones beneath the loading areas.
+displacement,12,13 strain gages,14 acoustic emission15 and digital image
+from a high-speed camera in the dynamic Brazilian tests. 17 These ex-
+The di ﬀerence between BTS and UTS obtained from laboratory ex-
+periments is well recognized. Depending on the rock types, BTS has
+Meanwhile, in some studies, 20,15 Brazilian test has been reported to
+exhibit size e ﬀect, namely, the dependence of the Brazilian tensile
+tistically insigniﬁcant in others. 13,21 Using perhaps the largest Brazilian
+BTS of concrete decreases with the diameter, but becomes nearly con-
+reversal of the decreasing trend was also suggested, 23 namely, as the
+diameter becomes large, BTS seems to increase instead of decreasing
+and growth of the process zones near the crack tips for geometrically
+similar samples 25–27 could explain the asymptote in BTS as the sample
+for the particles and the contacts so as to yield desirable properties at
+a randomly packed spherical particle assembly, while BTS is often re-
+ported as the tensile strength for the purpose of material properties
+failure mechanism in those studies is indeed in form of tensile crack
+sample size in the Brazilian test a ﬀect the BTS and how BTS compares
+29,30 to model the intact Brazilian test. In this work, we
+focus on the failure mechanisms and their dependence on the me-
+failure mechanisms and the BTS, the size e ﬀect in BTS and the com-
+parison between BTS and UTS will be reported in a separate study. A
+for displacement-softening in the contact bond strength is implemented
+uniaxial compressive over tensile strength ratio, can be obtained,
+Brazilian test, can also be reproduced in the numerical simulations. In
+center crack can now be simulated numerically in a randomly packed
+Formulation of the softening contact model and the e ﬀect of the
+micro-scale softening parameter on the macro-scale properties are ﬁrst
+described. Intact Brazilian test is then modeled in both 2D and 3D to
+2.1. Displacement-softening contact model
+Implementation of the displacement-softening contact model in
+PFC2D/3D is realized by incorporating a softening force-displacement
+relationship into the default parallel bond model option. A parallel
+bond in PFC can be envisioned as a series of elastic springs distributed
+over the contact area between a pair of particles. In addition to the
+normal and shear contact forces, bending moments can be transmitted
+particle-particle contact (point contact): normal and shear sti ﬀnesses,
+Kn and Ks ([F/L]), and friction coe ﬃ cient μ; 2) the parallel bond (area
+contact): apparent normal and shear stiﬀ nesses,kn andks ([F/L3]), the
+normal and shear bond strengths, σc andτc (F/L2), and the parallel bond
+radius for the parallel-bond via =R λR Rmin( , )AB , whereRA andRB are
+theradiiofthetwoparticlesincontact.Sincethestiﬀ nesses for the two
+the parallel bond can be determined from,
+parallel bond, respectively. The point contact is linearly elastic and
+frictional, where the normal and shear forces exist only if the two
+For the area contact or the parallel bond, before reaching the soft-
+eningcondition,thecontactforces, Fn andFs , and the bending moment,
+M,followthelinearrelationshipswiththeparallelbondstretch δn, slip
+δs and the angle of relative particle rotation θ,
+the parallel bond, respectively. Note that compression is assumed po-
+>δ 0n denotes the bond elongation along the contact axis.
+The softening force-displacement relationship is incorporated into
+the normal component of the contact (see Fig. 1). Softening occurs
+when the normal contact force Fn in a parallel bond reaches a limit
+deﬁned by the normal bond strength σc, i.e.,
+The force-displacement relationship during the softening stage can be
+where the softening coe ﬃ cient βdeﬁnes the ratio between the loading
+and softening stiﬀ nesses, i.e., =β kk/u ℓand =kk A nℓ . The perfectly
+brittle case when →∞β is the default parallel bond option in PFC and
+Fig. 1. Normal force-displacement contact law for the parallel bond.
+bond fails if one of the criteria below is satis ﬁed,
+whereδc is the critical stretch for the softening bond and τc is the shear
+bond strength. Both the normal and shear bond forces, Fn andFs , reduce
+to zero, when the bond breaks. If we use a beam as an analogy for the
+parallel bond, the normal bond failure criterion means that the bond
+fails if the stretch at the edge of the bond reaches the threshold value δc.
+Since the rotational contribution is included in the bond failure con-
+dition (Eq. (6)), for large β, it is possible in principle that the bond
+failure condition actually precludes the occurrence of softening, which
+Breakage of a parallel bond is termed a micro-crack event here. It
+whether the parallel bond fails in tension or in shear, does not directly
+translate to a tensile or shear failure mechanism at the macro-scale.
+that the micro-scale failure mechanism is inherently tensile, which is
+reasonable for quasi-brittle materials such as rocks. To this end, the
+shear bond strength is set to be much larger than the normal bond
+⪢τσcc , so that only micro-scale tensile failure occurs.
+Therefore, only the softening coe ﬃ cient β, in addition to the normal
+bond strength σc and stiﬀness kn, is required to fully describe the soft-
+parallel bonds, the softening law essentially increases the range of
+One of the long standing issues in DEM modeling using randomly
+packed circular/spherical particles having elasto-perfectly brittle con-
+rocks. Consequently, the uniaxial compressive and tensile strengths
+fectly brittle contact bond model, when the shear over normal bond
+mostly in shear and the macro-scale strength ratio ∼σσ/ 1ct . The
+strength ratioσσ/ct increases nearly linearly with the bond strength ratio
+the form of tensile rupture at the macro-scale, while a low strength ratio
+means that the material is more likely to fail in shear. A realistic

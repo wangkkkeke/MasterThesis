@@ -1,0 +1,1175 @@
+
+
+===== PAGE 1/21 =====
+Brazilian Test of Concrete Specimens Subjected to Different Loading
+Geometries: Review and New Insights
+Víctor J. García 1,2),*, Carmen O. Márquez 2,3), Alonso R. Zúñiga-Suárez 1),
+Berenice C. Zuñiga-Torres 1), and Luis J. Villalta-Granda 1)
+(Received April 14, 2016, Accepted January 28, 2017, Published online May 19, 2017)
+Abstract: The objective of this work was ﬁnding out the most advisable testing conditions for an effective and robust charac-
+terization of the tensile strength (TS) of concrete disks. The independent variables were the loading geometry, the angle subtended by
+the contact area, disk diameter and thickness, maximum aggregate size, and the sample compression strength (CS). The effect of the
+independent variables was studied in a three groups of experiments using a factorial design with two levels and four factors. The
+likeliest location where failure beginning was calculated using the equations that account for the stress–strain ﬁeld developed within
+the disk. The theoretical outcome shows that for failure beginning at the geometric center of the sample, it is necessary for the contact
+angle in the loading setup to be larger than or equal to a threshold value. Nevertheless, the measured indirect tensile strength must be
+adjusted to get a close estimate of the uniaxial TS of the material. The correction depends on the loading geometry, and we got their
+mathematical expression and cross-validated them with the reported in the literature. The experimental results show that a loading
+geometry with a curved contact area, uniform load distribution over the contact area, loads projected parallel to one another within
+the disk, and a contact angle bigger of 12 ° is the most advisable and robust setup for implementation of BT on concrete disks. This
+work provides a description of the BT carries on concrete disks and put forward a characterization technique to study costly samples
+of cement based material that have been enabled to display new and improved properties with nanomaterials.
+Keywords: splitting test, Brazilian test, indirect tensile strength, tensile strength, concrete strength, splitting concrete.
+List of Symbols
+BT Brazilian test
+ITT Indirect tensile test
+CS Compression strength ( fc)
+σG Grifﬁth stress
+D Disk diameter
+as Aggregate size
+α Contact angle or angle subtended from the
+geometric center of the sample by the contact area
+C Curved portion of the lateral surface of a right
+circular cylinder
+U Uniform load distribution in the contact area
+F Flattened portion of the lateral surface of a right
+circular cylinder
+P Load project parallel to one another within the
+specimen
+R Load project radially to the axis that passes through
+the geometric center of the sample
+CUR Loading geometry with a contact characterized by
+C, U, and R
+CUP Loading geometry with a contact characterized by
+C, U, and P
+FUP Loadinggeometry with a contact characterized by
+F, U, and P
+CCUR
+f Correction factor when using CUR loading
+geometry
+CCUP
+f Correction factor when using CUP loading
+geometry
+CFUP
+f Correction factor when using FUP loading
+geometry
+TS Tensile strength ( σTS)
+ITS Indirect tensile strength ( σITS)
+GF Grifﬁth function ( fG)
+Pmax Maximum applied load
+t Disk thickness
+1. Introduction
+Concrete is the most widely used construction material. It
+is a composite material that is complex over a wide range of
+1)Universidad Te´cnica Particular de Loja, UTPL, Loja,
+Ecuador.
+*Corresponding Author; E-mail: vjgarcia2@utpl.edu.ec
+2)Universidad Nacional de Chimborazo, Riobamba,
+Ecuador.
+3)Universidad de Los Andes, Me ´rida, Venezuela.
+Copyright © The Author(s) 2017. This article is an open
+access publication
+International Journal of Concrete Structures and Materials
+Vol.11, No.2, pp.343 –363, June 2017
+DOI 10.1007/s40069-017-0194-7
+ISSN 1976-0485 / eISSN 2234-1315
+343
+
+
+
+===== PAGE 2/21 =====
+length scales, ranging from nanometers to meters (Vorel
+et al. 2012). In general, failure in concrete structures,
+highway pavement, and dams, among other construction
+projects, can be attributed to some form of tensile stress.
+The tensile strength (TS) is determined by the direct tensile
+test or the ITT. The BT is an experimental test that permits
+an indirect inference of the TS even though it measures the
+indirect tensile strength (ITS). The ITS is related to the
+compression strength (CS), water-cement ratio, and age of
+the concrete, among other factors (Zain et al. 2002).
+The BT is useful when experimenting with brittle or
+quasi-brittle materials that have a much greater CS than
+their TS and is effective elastically deforming material and
+that are susceptible to brittle ruptures, such as concretes,
+ceramics, rocks, coal, polymers, cemented carbides, and
+pharmaceutical products, among others. Also, the BT has
+been used in assessing the strength and durability recycled
+aggregate concrete, ﬁne-aggregate concrete containing rice
+husk ash, and the effect of relative levels of mineral
+admixture on strength of concrete (Le et al. 2014; Mala
+et al. 2013; McNeil and Kang 2013; Yehia et al. 2015).
+The BT is also called the diametrical compression test,
+ITT, splitting test, and split-tension test, among other
+names. The BT is straightforward and economic and can be
+used on cylindrical specimens (fabricated in molds or
+extracted concrete cores) or on ﬂat disk-shaped specimens
+as well as cubes or prisms (Rocco et al. 2001). Also, the test
+can be performed with the same machine that is used to
+perform direct compression tests, and samples identical in
+shape and geometry as those used in direct compression can
+be employed. The BT was ﬁrst prescribed by Fernando LLB
+Carneiro in Brazil (Carneiro 1943) and by Tsunei Akazawa
+in Japan (Akazawa 1943) in 1943, where the TS was
+measured in cylindrical concrete samples. In the BT, a ﬂat,
+circular, solid disk is compressed with load concentrated on
+a pair of antipodal points. In this way, a tensile stress is
+induced in the direction perpendicular to the applied load,
+and it is proportional to the magnitude of the applied load.
+When the disk is a homogeneous, isotropic, elastic material,
+the induced tensile stress is greatest in magnitude at the
+geometric center of the disk. The stress trajectory near the
+geometric center and the shape of a typical biaxial com-
+pression and tension strength envelope of concrete, put
+forward that tensile stress at failure under a compression
+and tension stress ratio of −3 is nearly the same as the
+tensile stress at failure under uniaxial tension (Newman
+2003). Thus the ITS is almost the same as the uniaxial TS.
+In this way, when the induced stress exceeds the TS, frac-
+ture initiates at the geometric center of the disk. In agree-
+ment with the Grifﬁth criterion (Grifﬁth 1920), the exact
+center of the disk is the only point at which the conditions
+for failure under tension are satisﬁed because, in this site,
+the tensile stress equals the uniaxial strength of the tested
+material (Erarslan et al. 2012). In fact, the BT result is
+accepted if fracture initiates at the center of the disk, and in
+this case, the measured value is representative of the TS of
+the tested material (Markides and Kourkoulis 2013). In the
+BT, the specimen must fail along the vertical line between
+compression points; otherwise, the observed failure mode is
+considered invalid (Li and Wong 2013). The test typically
+ends with a sudden, violent failure of the specimen when it
+reaches the maximum load due to the propagation of an
+unstable crack (Carmona and Aguado 2012).
+Since its invention, the BT has motivated a wide variety
+of studies. One can gain an idea of its impact if one con-
+siders that the use of concrete test specimens has been
+standardized into norms in various countries, such as UNE-
+EN 12390-6, ASTM C-496, and CPC6 (Carmona and
+Aguado 2012). In 1951, the BT was standardized in the
+Japanese industry as a test method for determining the TS of
+concrete (Kourkoulis et al. 2013).
+However, the validity of BT results has been a source of
+concern since the test’s invention. Among the most crucial
+aspects is the point at which failure begins, which is related
+to the distribution of loads over the contact area (Markides
+and Kourkoulis 2013). In the BT, a stress ﬁeld is induced,
+which is greatly controlled by the material properties of the
+specimen and the loading geometry (Erarslan et al. 2012).
+However, the BT is far from a universal test, and it is
+unknown whether a geometric conﬁguration exists that
+favors effective, robust testing that is less sensitive to other
+experimental parameters other than the TS and CS of the
+specimen.
+The objective of this work was ﬁnding out the most
+advisable loading geometry for an effective and robust
+characterization of the TS of concrete disks. The indepen-
+dent variables were the loading geometry, the angle sub-
+tended by the contact area, disk diameter and thickness,
+maximum aggregate size, and the sample CS. This study is
+important because, in traditional BT, cylindrical concrete
+samples are used, and its dimensions require the use of a
+relative “large” quantity of material. Even so, when we
+study composite concrete materials and nanomaterials, a
+standard protocol that optimizes the costs of proving sam-
+ples does not exist, given that nanomaterials are still pricey
+even though they are used in low weight concentrations
+between 0.05 and 1%. At present, simple, low-cost, robust,
+and effective characterization techniques are required to
+make possible to study concrete that has been enabled to
+display new and improved properties with nanomaterials.
+Therefore, an effective and robust BT is of great importance
+for testing nanocomposite concrete (Birgisson et al. 2012;
+Hanus and Harris 2013; Mehdinezhad et al. 2013; Murty
+et al. 2013).
+To achieve our goal, the theoretical and experimental
+aspects of the BT with three different loading geometries
+were reviewed. The equations that account for the stress–
+strain ﬁeld developed within the disk were used to calculate
+(with the help of the GFC) the location where failure ini-
+tiation is most likely depending on the angle subtended by
+the contact area and the loading geometry. Correction fac-
+tors for the three loading setup were derived to adjust the
+measure ITS to be more representative of the uniaxial TS of
+the disk material. Three groups of experiments were per-
+formed to study the effect of the independent variables and
+their interactions. The experimental design for each
+344 | International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017)
+
+
+===== PAGE 3/21 =====
+experiment corresponds with a two-levels and four factors
+of a factorial design. Each experiment involves only one
+loading setup. In the ﬁrst groups of experiments, the CS was
+held constant, and the effects of contact angle, disk diam-
+eter, aggregate size, and thickness of the disk on the stan-
+dard deviation of the measured ITS values were studied. In
+the second group of experiments, the disk diameter was held
+constant, and the inﬂuences of the following factors on the
+measured ITS values were studied: contact angle, CS,
+maximum aggregate size, and disk thickness. In the third
+groups of experiments, with only one loading geometry, the
+maximum aggregate size was held constant, and the effects
+of the following factors on the measured ITS values were
+studied: contact angle, CS, disk diameter and thickness of
+the disk.
+2. Theoretical Aspects
+2.1 Loading Geometry
+BT results have shown evidence that crack begins near to
+the loading points, which occurs because stress–strain ﬁeld
+singularity that develops near to the loading points, and the
+stresses developed exceeds those developed at the center of
+the disk (Huang, et al. 2014). In fact, one of the primary
+preoccupations when using the BT is the stress ﬁeld that
+develops near the loading points. Therefore, for decades,
+researchers had performed experimental and theoretical
+studies to ﬁnd out ways to reduce this stress concentration.
+In general, the studies have focused on improving the
+contact geometry between the loading block and the spec-
+imen (loading geometry) and on incorporating the elastic
+properties of the two bodies in contact. We deﬁned the
+loading geometry bearing in mind: (1) the geometric shape
+of the contact area between the loading block and the
+specimens, (2) the load distribution on the contact area, and
+(3) the load projection toward the sample inside. If the
+bodies in contact can deform elastically and there are not
+cohesive forces between them, the contact is Hertzian. If the
+bodies in contact do not deform (or that their deformation is
+unimportant), the contact is rigid (Adams and Nosonovsky
+2000; Kourkoulis et al. 2013; Markides and Kourkoulis
+2012; Roux 1998).
+The contact area between the loading block and the
+specimen can have the shape of the lateral geometric
+boundary of the sample (a curved (C) portion of the lateral
+surface of a right circular cylinder). Also, the contact area
+can be ﬂat (a ﬂattened (F) portion of the lateral surface of a
+right circular cylinder). The applied load could be such the
+pressure spread uniformly (U) over the contact area or non-
+uniformly (NU) following a parabolic distribution or a
+sinusoidal distribution. Also, the load could project forces
+parallel (P) to one another toward the inside of the specimen
+or project forces radially (R) to the axis that passes through
+the geometric center of the sample.
+In a Hertzian contact, the load is at one point, and the
+pressure could be spread over the contact area in different
+ways, e.g., radially uniform, radially parabolic, and radially
+sinusoidal (Adams and Nosonovsky 2000; Kourkoulis et al.
+2013a, b; Markides and Kourkoulis 2012; Procopio et al.
+2003; Roux 1998; Timoshenko and Goodier 1969).
+When the contact is rigid, there is a linear dependence
+between the maximum applied load and the measured ITS.
+Whereas, if contact is Hertzian, a non-linear dependence
+develops between them (Awaji 1977; Kourkoulis et al.
+2013a, b; Markides and Kourkoulis 2012). The use of
+mathematical analysis methods from elasticity theory had
+allowed the study of the stress ﬁeld that develops within the
+sample under different loading geometry. Thus, there are
+available “simple” mathematical relations between the
+applied load and the ITS. Table 1 shows a summary of the
+loading geometries studied and the equations used to cal-
+culate the ITS. For the sake of comparison, Table 1 also
+shows the correction factors derived from our analysis. The
+derivations are in the following paragraphs. Note the cor-
+rection factors derived in this work applied when the con-
+tact angle is greater than or equal to a value that serves as a
+threshold for deﬁning the start of failure at the geometric
+center of the disk.
+2.2 The Stress Field
+The theoretical study of the stress ﬁeld that develops in a
+ﬂat circular disk subject to compression at two antipodal
+points at its geometric boundaries pertains to elasticity
+theory. Although the geometry of the disk and its boundary
+conditions are relatively straightforward, this has been a
+classic problem since 1883. In fact, an analysis of the
+stresses in a circular disk subject to compressive forces was
+ﬁrst solved by Hertz in 1985 (Hertz 1895). In Hertz solution
+is evident that the stress distribution within the disk does not
+depend on the elastic constants of the solid. At present, it
+widely accepted that this is a characteristic that can be
+veriﬁed in any study on elasticity that implies a simply
+connected, two-dimensional region “studied as an isolated
+body” and composed of a homogeneous and isotropic solid
+(Sadd 2009). However, in the ﬁrst half of the twentieth
+century, various mathematical methods were developed to
+determine the stress ﬁeld in two-dimensional space
+(MacGregor 1933). These mathematical methods allowed
+the determination of the stress–strain ﬁeld that develops
+within the solid, planar disk, where the geometric load
+conﬁgurations are more complex and diverse because the
+study of these cases is tough using classical elasticity the-
+ory. The basis of the new methods is the use of Airy
+functions (Love 1927), the strain function (Timoshenko
+1924), the displacement function (Marguerre 1933), or the
+potential function (Carothers 1920; Nada´i 1927).
+Another lesson from Hertz´s solution is that the com-
+pression with loads concentrated at two antipodal points of
+a disk produces a high-stress concentration near the loading
+block. This stress concentration leads to failure initiation
+near to the loading block in certain materials (a situation
+that is undesirable when performing the BT). The load
+distribution over a small area at the geometric boundary of
+the disk could avoid the high-stress concentration near the
+loading block. Hondros ( 1959) calculated the whole stress
+International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017) | 345
+
+
+===== PAGE 4/21 =====
+Table 1 Summary of the loading geometries studied and the equations used to calculate the Indirect tensile strength.
+Loading geometry ITS Correction factor Correction factor calculated using
+Grifﬁth function (GF)Sa Db Pc Geometry
+CUR
+ rITS ¼ 2Pmax
+pDt CCUR
+f CCUR
+f ¼ sin a cos2 a
+a
+(Satoh 1986)
+CCUR
+f ¼ sin a cos2 a
+a ; a /C21 20/C14
+(This paper)
+CUP
+ rITS ¼ 2Pmax
+pDt CCUP
+f CCUP
+f ¼ 1 /C0 b
+R
+/C0/C1 2hi 3
+2
+¼ cos3 a;
+sin a ¼ b
+R
+(Tang 1994)
+CCUP
+f ¼
+4 sin a sin2 a/C0 3ðÞ
+2
+3 8 sin 3 aþ24 sin a/C0 3 sin 2a/C0 6aðÞ ;
+a /C21 10/C14
+(This paper)
+FUP
+ rITS ¼ 2Pmax
+pDt CFUP
+f CFUP
+f ¼
+2A2 þAþBðÞ
+2
+8 AþBðÞ B ; A ¼ cos a;
+B ¼ sin a
+a
+(Wang et al. 2004)
+CFUP
+f ¼ /C0 cos2 a sin a
+sin a cos a/C0 2aðÞ ; a /C21 25/C14
+(Huang et al. 2014)
+C and F account for a curved and ﬂattened portion, respectively. U accounts for a uniform load distribution. R and P stand for radial and parallel projection, respectively. The letter D stand for disk diameter, t denotes the disk thickness, P is
+the maximum load at the moment of failure, α is the angle subtended by the contact area, and b is the horizontal distance over which the load is distributed in the CUP conﬁguration. GF denotes the Grifﬁth function.
+a The shape of the contact area.
+b Load distribution over the contact area.
+c Load projection toward the interior of the sample.
+346 | International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017)
+
+
+===== PAGE 5/21 =====
+ﬁeld within a disk subjected to a load distributed radially
+and uniform over an arc (in a CUR loading geometry, see
+Table 1). Mathematically, the analyses of Hertz and Hon-
+dros are exact solutions for an elastic solid that satisfy the
+equilibrium equations. The analyses of Hertz and Hondros
+converge to the known relation of σ
+ITS = 2Pmax/πDt when
+x = 0 and y = 0 and 2a ! 0/C14 . Hondros in his solution
+assumed: (1) Small deformations. (2) No friction at the
+surface of contact. (3) The load applied at two antipodals
+points (for the Hertz equations), and (4) Load distributed
+over the arc of contact (for the Hondros equations) (Pro-
+copio et al. 2003). The robustness of the Hertz and Hondros
+solutions is evident when we consider that various
+researchers have arrived at the same conclusions using
+different mathematical methods (Frocht 1947; Timoshenko
+and Goodier 1951; Muskhelishvili 1954; Sokolnikoff 1956).
+More recently, it has been found the stress ﬁeld developed
+within a specimen compressed through a CUP loading
+geometry (Wang et al. 2004) and a FUP loading setup
+(Huang et al. 2014), sees Table 2.
+For the sake of clarity, Table 2 presents a summary of the
+stresses ﬁeld developed in each of the load geometries
+shown in Table 1. Also, Table 1 shows the corresponding
+GF used calculating the location or region where conditions
+for failure initiation are satisﬁed. Because the ITT is “valid”
+only when a failure initiation occurs along the vertical line
+between compression points, the stress distribution along
+this line is of great interest. In polar coordinates, the com-
+ponent of the stress normal to the load line ( σ
+θ) and the
+component of stress along the load line ( σr) are principal
+stresses (Hung and Ma 2003).
+2.3 Failure Initiation
+Throughout a BT, stresses concentrations occur in pores
+and cracks within the concrete disk. Stresses concentrations
+are ignored when the stress ﬁeld is determined at the time of
+failure because the basic premise is the material is consid-
+ered homogeneous, isotropic, and to exhibit linear elastic
+behavior before failure occurs (Li and Wong 2013; Mellor
+and Hawkes 1971).
+If the material under analysis is brittle or quasi-brittle,
+then the location of failure initiation could be analyzed
+using the GFC (Grifﬁth 1920). In agreement with the GFC,
+the geometric center of the disk is the only point at which
+the conditions are satisﬁed for tensile failure at a value
+equal to the uniaxial tensile strength (Huang et al. 2014).
+Table 2 Main stresses and Grif ﬁth function for the three loading geometries shown in T able 1.
+Loading geometry Stress ﬁeld Grifﬁth function, GF Commentary
+CUR r1 ¼ rh ¼ 2P
+pDt
+1
+a A /C0 B½/C138
+fG r; aðÞ ¼ 1
+4 sin a
+A2
+B
+/C16/C17 Hondros ( 1959), Mellor and
+Hawkes ( 1971), Satoh
+(1986) and Hung and Ma
+(2003)
+r3 ¼ rr ¼/C0 2P
+pDt
+1
+a A þ B½/C138
+srh ¼ 0; m ¼ r=R
+A ¼
+1/C0 m2ðÞ sin 2a
+1/C0 2m2 cos 2aþm4 ; B ¼ arctan 1þm2
+1/C0 m2 tan a
+/C16/C17
+CUP r1 ¼ rh ¼ P
+pRt
+1
+2 A /C0 C
+/C2/C3
+fG r; aðÞ ¼ B/C0 CðÞ 2
+8 A/C0 B/C0 CðÞ
+Satoh ( 1986), Wang et al.
+(2004), and Yoshiaki ( 1980)r3 ¼ rr ¼ P
+pRt
+1
+2 A /C0 B
+/C2/C3
+srh ¼ 0; m ¼ r=R
+A ¼ 1
+2
+2aþsin 2aðÞ
+sin a ; B ¼ 4
+1/C0 m2 ; C ¼
+41 þ3m2ðÞ sin2 a
+31 /C0 m2ðÞ 3
+FUP r1 ¼/C0 ry
+/C12/C12
+x¼0¼ P
+pRt sin a
+B1
+A1
+/C0 C1 þ B3
+A3
+/C0 C3
+/C16/C17
+/C0 P cos a
+pRt
+fG y; aðÞ ¼
+/C0 B1
+A1
+þ
+B3
+A3
+/C16/C17 2
+4 sin a C1 þC3 þsin a cos aðÞ
+Huang et al. ( 2014)
+r3 ¼/C0 rxjx¼0¼
+/C0 P
+pRt sin a
+B1
+A1
+þ C1 þ B3
+A3
+þ C3
+/C16/C17
+/C0 P cos a
+pRt
+sxy ¼ P
+2pRt sin a A2 1
+A1
+/C0 1
+A2
+/C16/C17
+/C0 B2 1
+A3
+þ 1
+A4
+/C16/C17/C16/C17
+A ¼ R cos a þ y; B ¼ R cos a /C0 y
+C ¼ x þ R sin a; D ¼ x /C0 R sin a
+A1 ¼ A2 þ D2; B1 ¼/C0 AD; C1 ¼ arctan D=AðÞ
+A2 ¼ A2 þ C2; B2 ¼ AC; C2 ¼ arctan C=AðÞ
+A3 ¼ B2 þ D2; B3 ¼/C0 BD; C3 ¼ arctan D=BðÞ
+A4 ¼ B2 þ C2; B4 ¼ BC; C4 ¼ arctan C=BðÞ
+International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017) | 347
+
+
+===== PAGE 6/21 =====
+Concrete typically contains aggregates and randomly and
+non-randomly oriented cracks in the form of micro-cracks.
+Crack initiate and propagate when the stress is above a
+certain threshold (Cai 2013).
+If the compressive stress is “positive” and the value of the
+three principal stresses satisﬁes the relationship,
+r1 /C21 r2 /C21 r3, then the TS is represented by σTS. Failure
+initiates when the equivalent Grifﬁth stress is greater than or
+equal to the uniaxial TS. In Eq. ( 1), we represent the
+equivalent Grifﬁth stress ( σG) and deﬁne the auxiliary
+function ( gG).
+rG ¼ r1 /C0 r3ðÞ 2
+8 r1 þ r3ðÞ ; gG ¼ r1 þ 3r3ðÞ ð 1Þ
+If gG /C21 0, the GFC is expressed by Eq. ( 2).
+rG /C21/C0 rTS ð2Þ
+If gG\0, the GFC is expressed by Eq. ( 3).
+rG ¼ r3jj /C21 rTSjj ð3Þ
+If rG ¼/C0 fGr/C3
+TS ¼/C0 rTS, where fG is the GF and is
+deﬁned for each load geometry in Table 2, r/C3
+TS ¼
+2Pmax=pDt is also satisﬁed. At the center of the disk, the
+relationship between the principal stresses is σ1/σ3 = −3;
+thus, gG = 0, and Eq. ( 2) leads to σG = −σTS, which rep-
+resents the principle used to determine the TS from a BT
+(Wang et al. 2004). For this reason, the start of failure at the
+center of the disk is essential for the validity of a BT, i.e., is
+necessary if the test result is to correspond with the TS.
+If failure initiates at the geometric center of the disk, then
+rG ¼/C0 rTS ð4Þ
+rTS ¼/C0 fG 0; aðÞ /C2 r/C3
+TS ¼/C0 fG 0; aðÞ /C2 2Pmax
+pDt
+/C18/C19
+¼/C0 Cf /C2 2Pmax
+pDt ð5Þ
+In this way, the correction factor when failure initiates at
+the geometric center of the disk is
+Cf ¼ fG 0; aðÞ
+To determine the region where failure initiates, we can
+calculate where occurs the maximum Grifﬁth stress σG or,
+equivalently, for which value of m the function fG m; aiðÞ has
+its maximum value, where αi is the contact angle and m = r/
+R. Thus,
+{}
+()
+[]
+01
+G
+     , ,.., ,..
+; 0   
+                 ;
+in
+i
+i
+ii
+df m mmdm
+m
+αα αα α
+α
+α
+=
+↓
+=→ =
+↓
+ð6Þ
+The m-α plot displays the normalized vertical distance
+between the point of failure initiation to the geometric
+center of the sample versus the angle subtended by the
+contact area. A normalized vertical distance close to one
+point up a location that is near to the contact area, and a
+value close to zero indicates a location that is near to the
+geometric center of the disk.
+In Table 1 and Fig. 1, show the correction factor and the
+m-α plots for each of the CUR, CUP, and FUP loading
+geometries. Note in Table 1 that the procedure represented
+by Eq. ( 6) leads to the correction factor derived by Satoh
+(1986). In Fig. 1a, it can be seen that for small values of the
+contact angle, there is a natural tendency for failure to
+initiate in the vicinity of the loading block m ¼ r=R ! 1ðÞ ;
+we have already noted that elasticity theory predicts high-
+stress concentrations in regions near the loading block.
+Also, it can point out that as the contact angle increases,
+failure could initiate in locations closer to the geometric
+center of the disk m ¼ r=R ! 0ðÞ . Thus, for example, for
+the CUP conﬁguration, when the contact angle is greater
+than or equal to 10 °, the location of failure initiation sud-
+denly moves to the geometric center of the disk (see
+Fig. 1a).
+Figure 1b–d show how the magnitude of the correction
+factor C
+f changes as a function of the contact angle α and in
+correspondence with the loading geometric (see Table 2).
+The αCUR, αCUP, and αFUP are threshold values for the
+contact angle. Contact angle above the threshold values
+leads to failure initiation near to the geometric center of the
+disk. For the sake of clarity, the derived correction factors
+C
+CUR
+f and CCUP
+f together with the corrections factors
+reported in the literature are listed in Table 2. Note in
+Fig. 1b that the factor derived in this work for the CUR
+conﬁguration coincides with the reported by Satoh ( 1986),
+whereas with the CUP setup, the factor derived in this paper
+differs from that reported by Tang ( 1994) when the contact
+angle is greater than approximately 15 °. In agreement with
+the method followed for their derivation, the correction
+factors can only be used when the contact angle has a value
+superior to the threshold contact angle (see Fig. 1a).
+3. Experimental Aspects
+Although there is no consensus among different technical
+norms and recommendations on the experimental conditions
+to carry out a BT, there are various proposals in the liter-
+ature that are useful for achieving the best results. Table 3
+shows a summary of the recommended practical consider-
+ations for mitigating the effect of stress concentration on the
+contact area, specimen diameter and thickness, aggregate
+size, and load velocity.
+One way to reduce stresses on the contact area is by
+allowing plastic deformations or ensuring an inelastic con-
+348 | International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017)
+
+
+===== PAGE 7/21 =====
+tact; this is achieved by placing a cushion with a low yield
+point that distributes the load and reduces the stress con-
+centration in this area. The cushion compensates for the
+irregularities of the geometric boundary of the disk. The
+objective is to distribute the load and to avoid local effects
+because of stress concentration at points of geometric
+irregularities in the disk. A cushion of comparatively soft
+material is placed between the specimen and the loading
+block of the machine to prevent excessive pressure. A
+more uniform load distribution is ensured when a thick
+cushion is used, and it deforms. When the cushion
+deforms, it creates a band of contact in the specimen that
+is nearly hydrostatic, which is extremely useful in calcu-
+lations that assume a uniform load distribution. Placement
+of a cushion improves the stability of the test and avoids
+failures initiation near to the loading block caused by
+singularities in the stress ﬁeld, although, the boundary
+conditions become ambiguous. While the ASTM norm
+recommends the use of the cushion, the European norm
+EN 12390-6 requires a direct load on the cylinder
+(Wendner et al. 2014). The contact conditions are the main
+means that the experimenter has to inﬂuence the stress
+ﬁeld to be developed within the specimen. Thus, for
+example, a cushion made of material, such as steel, can be
+selected for use on soft materials, and soft material, such
+as cardboard, can be chosen for use on more rigid sam-
+ples. In practice, it is advisable to maintain a difference of
+ﬁve orders of magnitude between Young’s moduli of the
+cushion and the sample. If an ideal contact is desired, the
+condition E
+s=Ec ¼ ms=mc must be fulﬁlled, where vs and Es
+represent the Poisson ratio and Young’s modulus of the
+sample, respectively, and vc and Ec represent the Poisson
+ratio and Young’s modulus of the cushion material,
+respectively (Andreev 1991). In practice, application of the
+load using the cushion simpliﬁes the experiment without
+introducing undesirable effects (Andreev 1991).
+Fig. 1 a The plot illustrates how the angle subtended by the contact area determines the location with the greatest possibilities of
+failure initiation for each of the three load geometries studied. b Correction factor that must be used with the CUR setup; the
+factor derived by Satoh ( 1986) and the one derived in this work are shown. c Correction factor that must be used with the
+CUP loading geometry; the factor derived by T ang and the one derived in this work are shown. d Correction factor that must
+be used with the FUP setup; the factor derived by Wang et al. ( 2004) and the one derived by Huang et al. ( 2014) are shown.
+International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017) | 349
+
+
+===== PAGE 8/21 =====
+In the BT, one must consider the effect of the specimen
+thickness on the measured ITS value. It has been reported
+that measured ITS values increase when the disk thickness
+decreases. High values of tensile stress occur when the same
+ratio between load and thickness is maintained. In this way,
+the disk fails with lower than expected load values when the
+thickness increases (Komurlu and Kesimal 2014; Yu et al.
+2006). A clear understanding of the effects of diameter,
+thickness, and their ratio can contribute to achieving better
+BT results (Guo et al. 1993). However, Wang et al. ( 2014)
+concluded that if the dominant failure mode occurs in the
+load plane, then the disk thickness has no substantial effect
+on the failure mode or the measured ITS when t=D\1
+(Wang et al. 2014). It is advisable to introduce low values of
+the t/D ratio such that the state of the stress in the specimen
+is one of the plane stresses in the loading plane. With a
+plane stresses the stress distribution across the thickness is
+more homogeneous (Lavrov et al. 2002). Yu et al. ( 2006)
+Table 3 A summary of the recommended practical considerations for mitigating the effect of stress concentration on the contact
+area, specimen diameter, and thickness, aggregates size, and load velocity on the Brazilian T est results.
+Recommendation Commentary
+Cushion ( c)
+ Length (thickness) ( tc) tc /C21 t Ideal contact ! mcEs ¼ msEc
+vs and Es represent the Poisson
+ratio and Young’s modulus of
+the sample, respectively
+vc and Ec represent the Poisson
+ratio and Young’s modulus of
+the cushion material,
+respectively
+Andreev ( 1991), ISRM ( 2007),
+ASTM ( 2008), Mellor and
+Hawkes (1971), Wong and Jong
+(2013), and Hawkes and Mellor
+(1970)
+EYOUNG ¼ 10 GPa; m ¼ 0:3
+Wang et al. ( 2014) and
+Zhu and Tang ( 2006)
+Thickness ( gc) gc /C25 0:01 /C2 D
+gmin ¼ 0:254 mm
+Width ( wc) wc /C21 w, length of contact arc,
+deﬁned by 2a and by the loading
+set up
+Materials Cardboard
+Plywood
+Chipboard
+Diameter ( D) D = 100 mm; D = 150 mm ASTM ( 2003)
+Dmin = 39asmax Japanese Industrial Standards
+(1951)
+Maximum aggregates size ( as) as /C20 1
+3 D A size that does not interfere
+with the thickness
+dimension of the disk
+Japanese Industrial Standards
+(1951)
+Thickness ( t) 0:2D /C20 t /C20 0:7D ASTM ( 2008)
+t /C20 0:2D ! plane stress
+t /C21 0:5D ! plane strain
+Aliha ( 2013) and
+Yu et al. ( 2006)
+Load concentrated in two
+antipodal points
+t ¼ 0:5D !the volume under stress is similar to the volume
+under a typical uniaxial tensile test
+tmin [ 10 mm
+Mellor and Hawkes ( 1971)
+Speed of displacement 0:2 inch/min !/C20 84:7 lm=s
+0:7 inch/min !/C21 169 lm=s viscoelastic samplesðÞ
+ASTM ( 2004, 2008),
+The rate of loading is adjusted such that the duration of each test is
+between 2 and 3 min
+Carmona ( 2009)
+BS ( 1983), IS ( 1999), ISRM ( 2007), NBR ( 2010), NCh ( 1977), RILEM ( 1994), and UNE-EN ( 2001).
+350 | International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017)
+
+
+===== PAGE 9/21 =====
+adopted a 3-FEM and considered the effect of disk thick-
+ness ( 0:2 /C20 t=D /C20 1) in the BT. Yu et al. ( 2006) concluded
+that the traditionally used formula becomes imprecise as the
+disk thickness increases. Thus, the authors proposed a
+correction factor ( Y
+c) to account for the effect caused by the
+three-dimensionality of the disk in a BT (Yu et al. 2006).
+Thus,
+rITS ¼ 2Pmax
+pDt Yc and Yc ¼ 0:2621 t
+D
+/C16/C17
+þ 1 ð7Þ
+Aliha ( 2013) also adopted 3D-FEM and determined a
+thickness correction factor for samples with a ratio of
+t=D /C20 0:5, see Eq. ( 8).
+r
+ITS ¼ 2Pmax
+pDt Ac and Ac ¼ 0:312 t
+D
+/C16/C17
+þ 0:964 ð8Þ
+The loading geometry cons idered in the Aliha´s and
+Yu´s analysis included loads concentrated at antipodal
+points in a traditional setting. Therefore, Yu and Aliha
+3D-FEM analysis ignored the effect of stress concen-
+trations. Thus, the Yu and Aliha correction must be used
+with care when the loading se tup is different from the
+traditional settings.
+The most appropriate loading speed in a BT depends on
+the specimen behavior over time (Hashiba and Fukui 2015),
+if: (1) The strength increases with loading speed (i.e.,
+depends on loading speed). (2) The strain increases when
+the stress is constant (creep). (3) The stress decreases when
+the strain remains constant (relaxation). To reduce the effect
+of loading speed, a BT is executed at low displacement
+speeds (≤84.7 μm/s), whereas in viscoelastic samples; a BT
+is carried out at greater speeds ( ≥169 μm/s) to reduce the
+effects of creep and relaxation. However, the BT has now
+expanded to high strain rate testing (using a split Hopkinson
+pressure bar) for measuring the dynamic tensile strength
+and dynamic fracture toughness of materials. Dynamic
+loads are characterized by high amplitude and short dura-
+tion stress pulse or a high strain rate. Strain rates reported to
+be of relevance in cement-based materials range from 10
+−8
+to 10 5 s−1 (Chen et al. 2014, 2016, 2017).
+4. Experimental Design
+Concrete mixes labeled as 21.1, 21.2, 30.1, and 30.2,
+contained an Ecuadorian pozzolanic Portland cement cate-
+gorized as high initial strength type-HE according to ASTM
+C1157 (ASTM 2015) and as type-HE hydraulic cement
+according to the Ecuadorian technical norm NTE INEN
+2380 (NTE-INEN 2011). Table 4 shows mix proportions
+and characteristic of the concrete specimens. The specimens
+characterization was carried out conforming standardized
+procedures using 150 mm 9 300 mm cylindrical test pieces
+and lengths of 200 and 300 mm, respectively. The cylinder
+length was more than ﬁve times larger than the maximum
+size of the sums. The test parts were worked with concrete
+from the same blend, and the molds were ﬁlled with one
+layer. After 24 h, the test pieces were unfolded and stored in
+a tank of water kept at room temperature until the assess-
+ment date. The samples were tested seven days after being
+made. Before testing the specimens, the cylinders were
+thoroughly cut and sectioned into disks with thicknesses of
+0.2 D and 0.5 D.
+A 10-kN load cell was used to perform the BT, and the
+tests were carried out in the controlled displacement mode
+at a speed of 0.02 inches/min (84.7 μm/s). The loading
+speed was extremely low, and the test was conducted in
+quasi-static conditions (Tarifa et al. 2013). This displace-
+ment speed was selected after testing various speeds and
+Table 4 Mix proportions and characteristics of concrete specimens.
+Content per m 3 of concrete
+Mix 21.1 21.2 30.1 30.2
+Cement (kg) 372 341 465 427
+Water (L) 207 190 207 190
+Sand (ﬁne aggregate) (kg) 912 703 834 631
+Gravel (coarse aggregate) (kg) 724 1052 724 1052
+Characteristicsa
+Water-cement ratio 0.56 0.56 0.45 0.45
+Maximum gravel size (inches) 3/8 3/4 3/8 3/4
+CS (MPa)-theoretical value b 21 21 30 30
+CS (MPa)-average strength
+values after 7 days c
+34.7 33.98 45.6 44.52
+a Aditek® 100 N additive was used in a proportion of 150 cc per 50 kg of cement to improve the workability of the blend when fabricating
+the cylinders.
+b To perform the calculations, we followed the recommendation of the ACI of adding 8.5 MPa to each value.
+c Each value is the average of three cylinders. CS account for compression strength.
+Bold letters means the title of the columns and represent “mix label”.
+International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017) | 351
+
+
+===== PAGE 10/21 =====
+observing that this speed considerably reduced the zone of
+compression in the vicinity of the load block and that failure
+originated with greater frequency at the geometric center of
+the disk.
+Table 5 shows the load geometries used in our experi-
+ments. The load blocks were fabricated using carbon steel.
+Blocks were designed such that the length of the contact
+area is subtended by the speciﬁed contact angle on a speciﬁc
+disk.
+A factorial design with four-factor and each factor with
+two levels were carried out to study the effects of the
+loading geometry, contact angle, disk diameter and thick-
+ness, aggregate size, and CS have on the measured ITS
+values. The four factors have two possible values. Thus
+there are 2
+4 = 16 combinations or treatments. The possible
+factor values are coded as “ −” and “.”
+Randomized trials were performed with all combinations
+that can be formed with the levels of factors to be investi-
+gated. Table 6 lists the factors and levels considered, and
+Table 7 shows all the tested combinations. To gain a better
+idea of the response variability (the variability of the
+measure ITS value), we randomly tested ﬁve replicates of
+each sample (with the same treatment). Thus, the total
+number of samples for each experiment was 16 9 5 = 80.
+Table 8 shows the experimental design. The ﬁrst group of
+experiments, 1.1, 1.2, and 1.3, was focused on the effects of
+the loading geometry, contact angle, and factors such as the
+diameter, thickness, aggregates size, and CS on the vari-
+ability (standard deviation) of the measured ITS value. In
+this group, 240 concrete disk −2
+4(treatments) 95(replicas)
+93(load geometries)—were prepared and tested such that
+they exhibited the same theoretical CS fc/C0ðÞ .T h second
+Table 5 Loading geometries.
+Geometry α1 α2
+CUR
+CUP
+FUP
+352 | International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017)
+
+
+===== PAGE 11/21 =====
+group of experiments , 2.1, 2.2, and 2.3, was concerned with
+the effects of the loading geometry, contact angle, and
+factors such as the diameter, thickness, aggregates size, and
+CS on the measured value of the ITS. In this group, 240
+concrete disks −2
+4(treatments) 9 5 (replicas) 9 3 (load
+geometries)—were prepared and tested such that that have
+the same diameter ( D−). The third experiment 3.1 was
+focused on the individual effects of contact angle on the
+CUP loading geometry and the effects of the CS, diameter,
+and thickness on the measured ITS values. In experiment
+3.1, 80 concrete disks −2
+4(treatments) 9 5 (replicas) 91
+(load geometric)— were prepared and tested with aggre-
+gates that had a size corresponding to the lowest value ( as−).
+While testing the second group of experiments, 50% of
+the results achieved in the ﬁrst group of experiments were
+taken into account, and 120 samples with a CS of fcþ were
+prepared and tested. A similar procedure was followed in
+experiment 3.1, in which 40 additional samples with
+diameter D were made and tested. All the data were pro-
+cessed using the statistical software Minitab
+® (MiniTab Inc.
+State College, PA, USA).
+Before continuing, we will review several ideas that are
+essential to our experimental study. The effect of a factor is
+deﬁned as the change observed in the ITS measured value
+(response variable) due to a change in the level of the said
+factor. The primary effect of a factor is the difference
+Table 7 Factorial design of two levels and four factors a.
+Treatment Factors
+ABCD
+1 −−−−
+2+ −−−
+3 − + −−
+4++ −−
+5 −− + −
+6+ − + −
+7 − ++ −
+8+++ −
+9 −−− +
+10 + −− +
+11 − + − +
+12 + + − +
+13 −− ++
+14 + − ++
+15 − +++
+1 6 ++++
+a Gutie´rrez Pulido and Salazar ( 2008).
+Table 6 Factors and levels.
+Factor Level Units
+(−) (+)
+CS ( fc)a 21 30 MPa
+Diameter ( D) 100 150 mm
+Thickness ( t) 0.2 D 0.5 D mm
+Maximum aggregates size ( as) 9.5 (3/8) 19.1 (5/8) mm (inches)
+LGb–CUR; Contact angle ( α) 10 22 degrees
+LGb–CUP; Contact angle ( α) 5 12 degrees
+LGb–FUP; Contact angle ( α) 12 25 degrees
+a The theoretical value of the CS.
+b Loading geometry.
+International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017) | 353
+
+
+===== PAGE 12/21 =====
+between the average value of the measured ITS when the
+factor is at a low level and the average value of the mea-
+sured ITS when the factor is at a high level. Moreover, it
+can be said that two factors interact signiﬁcantly on the
+measured ITS value when the effect of one factor depends
+on the level of another factor. The effect of the interaction
+between two factors is denoted as AxB. The effect of the
+interaction is the difference between the average of the
+measured ITS value when both factors are at the same level,
+i.e., (−, −) or (, ) and the average value of the measured ITS
+when the factors are at opposite levels, i.e., ( −, ) or (, −).
+Thus, the absolute values of the primary effects and, of the
+interactions are an important measure of the effect on the
+response variable (the measured ITS value). An analysis of
+variance (ANOVA) was performed to determine whether
+the effects were statistically signiﬁcant (Gutie ´rrez Pulido
+and Salazar 2008).
+The ratio of the effect offers a measure of the practical
+signiﬁcance of the effect of a factor or of an interaction. It is
+used in variability analysis and is equal to the value
+obtained by dividing the standard deviation of the measured
+ITS values when the factor is at a high level by the standard
+deviation of the measured ITS values when the factor is at a
+low level. Thus, the value of the ratio of the effect indicates
+a proportional increase in the standard deviation of the
+measured ITS values when the factor changes from a low
+level to a high level. This quotient is used because the
+Minitab statistical software analyzes the natural logarithm
+of the standard deviation. The formula is ratio of the
+effect = exp(effect). For example, if the effect of factor A is
+0.10, the ratio of the effect is exp(0.10), which is equal to
+1.10517. This value is interpreted as an increase in the
+standard deviation by 1.10517 times (approx. 10.5%) when
+the factor changes from a low level to a high level (Minitab
+Inc. 2009).
+The p value is used to help decide when to reject or accept
+the null hypothesis. The p value is equal to the probability
+of the null hypothesis. If we consider that the predeﬁned
+signiﬁcance is the maximum risk that we are prepared to
+take by rejecting the null hypothesis and that the observed
+or calculated signiﬁcance corresponds to the p value, then
+the null hypothesis is rejected if the observed signiﬁcance is
+less than the predeﬁned signiﬁcance. The acceptable level
+of risk is typically 0.050, and thus, the null hypothesis is
+usually rejected if the p value is less than or equal to 0.050.
+In other words, the p value indicates the possibility that the
+observed value occurs if the null hypothesis were true
+(Gutie´rrez Pulido and Salazar 2008).
+5. Experimental Results and Discussion
+The ﬁrst group of experiments deals with the effects of the
+contact angle, disk diameter and thickness, and the maxi-
+mum aggregate size on the variability of the measured ITS
+value. The factors and interactions related to changes in the
+variability (standard deviation) of the measured ITS value
+Table 8 Experimental design.
+Factors →
+Experiment
+Geometry CS a Diameter Thickness Aggregates size
+A BCD
+LGb α− α fc− fc D− Dt − ta s − as
+1.1 CUR ✓✓✓ – ✓✓✓✓✓✓
+1.2 CUP ✓✓✓ – ✓✓✓✓✓✓
+1.3 FUP ✓✓✓ – ✓✓✓✓✓✓
+AB CD
+2.1 CUR ✓✓✓✓✓ – ✓✓✓✓
+2.2 CUP ✓✓✓✓✓ – ✓✓✓✓
+2.3 FUP ✓✓✓✓✓ – ✓✓✓✓
+ABCD
+3.1 CUP ✓✓✓✓✓✓✓✓✓ –
+a Theoretical CS.
+b Loading geometry (see Table 5).
+354 | International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017)
+
+
+===== PAGE 20/21 =====
+Structures and Materials, 7 (1), 61–69. doi: 10.1007/
+s40069-013-0032-5.
+Mehdinezhad, M. R., Nikbakht, H., & Nowruzi, S. (2013).
+Application of nanotechnology in construction industry.
+Journal of Basic and Applied Scienti ﬁc Research, 3 (8),
+509–519.
+Mellor, M., & Hawkes, I. (1971). Measurement of tensile
+stregth by diametral compression of discs and snnuli.
+Engineering Geology, 5, 173–225. doi: 10.1016/j.
+enggeo.2008.06.006.
+Minitab Inc. (2009). Minitab statistical software. State College,
+PA, USA. Retrieved from www.minitab.com.
+Murty, B. S. M., Shankar, P., Raj, B., Rath, B. B., & Murday, J.
+(2013). Nanoscience nanotechnology. In B. Raj (Ed.). New
+Delhi: Springer. doi: 10.1007/978-3-642-28030-6 .
+Muskhelishvili, N. I. (1954). Some basic problems of the
+mathematical theory of elasticity: fundamental equations
+plane theory of elasticity torsion and bending . Springer-
+science Business Media, B. V. doi: 10.1007/s13398-014-
+0173-7.2.
+Nada´i, A. (1927). Darstellung ebener Spannungszustande mit
+Hilfe von winkeltreuen Abbildungen. Zeitschrift fur Phy-
+sik, 41 (1), 48–50.
+NBR. (2010). 7222 Concreto e argamassa – Determinação da
+resistência à tração por compressão diametral de corpos
+de prova cilíndricos . Rio de Janeiro: ASSOCIAC ¸A˜ O
+BRASILEIRA DE NORMAS TE´ CNICAS.
+NCh. (1977). 1170: Of 77 Hormigo ´n-Ensayo de traccio´n por
+hendimiento. Santiago de Chile: Instituto Nacional de
+Normalizacio´n.
+Newman, J. B. (2003). Strength-testing machines for concrete.
+In J. B. Newman & B. S. Choo (Eds.), Advanced concrete
+technology set: Testing and quality . New York: Elsevier
+Butterworth Heinemann. doi: 10.1016/b978-075065686-
+3/50265-2.
+NTE-INEN. (2011). 2380:2011 Cemento hidráulico. Requisitos
+de desempeño para cementos hidráulicos . Quito Ecuador:
+Instituto Ecuatoriano de Normalizacio´n.
+Procopio, A. T., Zavaliangos, A., & Cunningham, J. C. (2003).
+Analysis of the diametrical compression test and the
+applicability to plastically deforming materials. Journal of
+Materials Science, 38, 3629–3639. doi: 10.1023/
+A:1025681432260.
+RILEM. (1994). CPC6 Tension splitting of concrete specimen.
+In technical recommendation for the testing and use of
+construction materials (pp. 21–22). London: RILEM.
+Rocco, C., Guinea, G. V., Planas, J., & Elices, M. (2001).
+Review of the splitting-test standards from a fracture
+mechanics point of view. Cement and Concrete Research,
+31, 73–82. doi:
+10.1016/S0008-8846(00)00425-7.
+Roux, S. (1998). Quasi-static contacts. In H. J. Herrmann, J.-P.
+Hovi, & S. Luding (Eds.), Physics of dry granular media
+(pp. 267–284). Dordrecht: Kluwer Academic Publishers.
+Sadd, M. H. (2009). Elasticity theory, applications and
+numerics. New York: Elsevier Inc.
+Satoh, Y. (1986). Position and load of failure by in Brazilian
+test: A numerical analysis by Grifﬁth criterion. Journal of
+Materials Science, Japan, 140 (36), 1219–1224.
+Sokolnikoff, L. S. (1956). Mathematical theory of elasticity .
+New York: McGraw-Hill.
+Tang, T. (1994). Effects of load-distributed width on split
+tension of unnotched and notched cylindrical specimens.
+Journal of Testing and Evaluation, 22 (5), 401–409. doi:
+10.1520/JTE12656J.
+Tarifa, M., Poveda, E., Yu, R. C., Zhang, X., & Ruiz, G.
+(2013). Effect of loading rate on high-strength concrete:
+Numerical simulations. In J. G. M. Van Mier, G. Ruiz, C.
+Andrade, R. C. Yu, & X. X. Zhabg (Eds.), FraMCoS-8
+(pp. 953–963).
+Timoshenko, S. (1924). The approximate solution of two
+dimensional problems in elasticity. Philosophical Maga-
+zine, 47, 1095–1104.
+Timoshenko, S., & Goodier, J. N. (1951). Theory of elasticity .
+New York, PA: The Maple Press Company.
+Timoshenko, S., & Goodier, J. N. (1969). Teoria de la elasti-
+cidad. Curso de ﬁsica teorica . Elmsford: Pergamon Press.
+UNE-EN. (2001). 12390-6 Ensayos de hormigo ´n endurecido-
+Parte 6: Resistencia a traccio ´n indirecta de probetas.
+Madrid Espan˜a: Asociacio´n Espan˜ola de Normalizacio´ny
+Certiﬁcacio´n.
+Vorel, J., Sˇ milauer, V., & Bittnar, Z. (2012). Multiscale sim-
+ulations of concrete mechanical tests. Journal of Compu-
+tational and Applied Mathematics, 236, 4882–4892. doi:
+10.1016/j.cam.2012.01.009.
+Wang, Q. Z., Jia, X. M., Kou, S. Q., Zhang, Z., & Lindqvist, P.
+A. (2004). The ﬂattened Brazilian disc specimen used for
+testing elastic modulus, tensile strength and fracture
+toughness of brittle rocks: analytical and numerical results.
+International Journal of Rock Mechanics and Mining Sci-
+ences, 41, 245–253. doi: 10.1016/S1365-1609(03)00093-5.
+Wang, S. Y., Sloan, S. W., & Tang, C. A. (2014). Three-
+dimensional numerical investigations of the failure
+mechanism of a rock disc with a central or eccentric hole.
+Rock Mechanics and Rock Engineering, 47 (6), 2117–2137.
+doi:10.1007/s00603-013-0512-6.
+Wendner, R., Vorel, J., Smith, J., Hoover, C. G., Baz ˇant, Z. P.,
+& Cusatis, G. (2014). Characterization of concrete failure
+behavior: A comprehensive experimental database for the
+calibration and validation of concrete models. Materials
+and Structures . doi: 10.1617/s11527-014-0426-0.
+Wong, L. N. Y., & Jong, M. C. (2013). Water saturation effects
+on the Brazilian tensile strength of gypsum and assessment
+of cracking processes using high-speed video. Rock
+Mechanics and Rock Engineering . doi: 10.1007/s00603-
+013-0436-1.
+Yehia, S., Helal, K., Abusharkh, A., Zaher, A., & Istaitiyeh, H.
+(2015). Strength and durability evaluation of recycled
+aggregate concrete. International Journal of Concrete
+Structures and Materials, 9 (2), 219–239. doi: 10.1007/
+s40069-015-0100-0.
+Yoshiaki, S. (1980). Master Degree Desertation . Tokio
+University.
+Yu, Y., Yin, J., & Zhong, Z. (2006). Shape effects in the
+Brazilian tensile strength test and a 3D FEM correction.
+International Journal of Rock Mechanics and Mining Sci-
+ences, 43, 623–627. doi: 10.1016/j.ijrmms.2005.09.005.
+362 | International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017)
+
+
+===== PAGE 21/21 =====
+Zain, M. F. M., Mahmud, H. B., Ilham, A., & Faizal, M.
+(2002). Prediction of splitting tensile strength of high-
+performance concrete. Cement and Concrete Research, 32,
+1251–1258. doi: 10.1016/S0008-8846(02)00768-8.
+Zhu, W. C., & Tang, C. A. (2006). Numerical simulation of
+Brazilian disk rock failure under static and dynamic loading.
+International Journal of Rock Mechanics and Mining Sci-
+ences, 43, 236–252. doi:10.1016/j.ijrmms.2005.06.008.
+International Journal of Concrete Structures and Materials (Vol.11, No.2, June 2017) | 363

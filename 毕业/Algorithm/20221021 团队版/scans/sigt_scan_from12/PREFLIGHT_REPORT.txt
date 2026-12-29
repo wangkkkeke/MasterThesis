@@ -1,0 +1,5 @@
+audit_inp_pass=True
+particle_hash_unique=True
+particle_hash=26746:c227c64f250a4040bec99409
+bond_topology_static=geometry_identical_implies_same_init_neighbors
+bond_topology_id_hash=PENDING_1STEP

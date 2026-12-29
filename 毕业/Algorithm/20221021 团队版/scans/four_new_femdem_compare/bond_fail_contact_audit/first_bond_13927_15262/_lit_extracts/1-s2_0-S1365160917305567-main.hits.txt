@@ -1,0 +1,120 @@
+Three-dimensional bonded-particle discrete element modeling of
+This paper presents the three-dimensional bonded-particle discrete element modeling of mechanical behavior of
+Bonded-particle discrete element modeling of mechanical behavior of transversely isotropic rock. Int J Rock
+in this study. First, the three-dimensional bonded-particle DEM model successfully captured the monotonic and
+concave variations of elastic and strength anisotropy and Brazilian tensile strength anisotropy observed in the
+laboratory tests of Asan gneiss, Boryeong shale, and Yeoncheon schist. Improved match in Brazilian tensile
+strength was attributed to higher average coordination number in three-dimensional numerical model than that
+against CIU (isotropically consolidated undrained triaxial) and Brazilian tensile strength tests of a Tertiary shale
+from the Norwegian Continental Shelf (NCS). The three-dimensional bonded-particle DEM modeling of the
+respect to the inclination angles. Brazilian tensile strength of the numerical model was in range of the laboratory
+NCS shale, e.g., axial splitting and crushing failure. The results demonstrated that the three-dimensional bonded-
+particle DEM model with embedded smooth-joint contacts is a viable model for emulating the mechanical be-
+boundary, predicting the deformation and strength of anisotropic rock
+The bonded-particle discrete element method (DEM) is a powerful
+boundary conditions without the need to establish the constitutive
+8,9 The main advantage of bonded-particle DEM is its ability to take
+Applications of bonded-particle DEM have been expanded into the
+Recent studies have shown that the two-dimensional bonded-par-
+model or aligned contact angles to model TI rocks. Park and Min
+which intrinsic anisotropy was imposed by replacing the parallel bonds
+Fig. 1. Transversely isotropic rock specimens with seven di ﬀerent inclination angles. Smooth-joint contacts are inserted into bonded-particle model at 9.5 mm
+intervals: (a) cylindrical specimens for compressive strength test (16,179 particles, D = 38 mm, L = 76 mm), and (b) disk-shaped specimens for Brazilian tensile
+strength test (4013 particles, D = 38 mm, thickness = 19 mm).
+around a borehole depends signi ﬁcantly on the relative inclination
+grains, by randomly generating oriented bandings within the isotropic
+overall trend of strength and deformation anisotropy. The failure pat-
+bonded-particle discrete element modeling of a TI rock as an extension
+strengths and tensile strengths of three types of anisotropic rock, i.e.,
+triaxial compressive behavior and the tensile strength of shale retrieved
+Three-dimensional particle ﬂow code (PFC3D), which is based on
+cohesive planes, which were reproduced by a parallel-bonded model
+larger cohesion than joints or natural fractures.
+Input microparameters of parallel-bonded model and smooth-joint contact model for elastic veri ﬁcation.
+Parallel-bonded model Smooth-joint contact model
+Stiﬀness ratio, Kpbm (ks,pbm/kn,pbm) 0.3 Shear sti ﬀness, ks,sj [GPa/m] 440, 1100, 2200, 4400, 11,000
+Tensile strength, σt,pbm [MPa] 26 Tensile strength, σt,sj [MPa] 2000
+Cohesion, Cpbm [MPa] 40 Cohesion, Csj [MPa] 2000
+i.e., (1) generation of intact rock using the parallel-bonded model and
+The three-dimensional bonded-particle DEM (or simply the bonded
+particle model (BPM)) consists of densely packed spherical particles of
+diﬀerent sizes joined at their contacts with parallel bonds. 8 All parallel
+bonds having speciﬁc microparameters, such as stiﬀ ness and strength,27
+can interact with each other in accordance with a given boundary
+of motion and a force-displacement law. During the interaction, two
+neighboring bonded particles can be detached completely when the
+applied stress on the contact exceeds either its tensile strength or its
+shear strength, which result in a bond breakage. The breakages of in-
+dividual bonds can exhibit the micro-cracking process, and, conse-
+specimens were comprised of 16,179 and 4013 particles, respectively,
+glued by parallel bonds. The model resolution, which is de ﬁned as the
+face with the newly created contact bond model that has a pre-de ﬁned
+orientation and microparameters, such as normal and shear sti ﬀness,
+friction coe ﬃ cient, tensile strength, and cohesion. 10 Once the smooth
+bonded contacts are deleted and replaced by smooth-joint contacts.
+those of real fractures. Thus, relatively larger cohesion and friction
+3. Veriﬁ cation of the three-dimensional bonded-particle DEM
+Fig. 5. Variations of strength of the transversely isotropic model (symbol) with respect to (a) various friction angles of 0°, 10°, 20°, and 30° with cohesion of 10 MPa,
+and (b) various cohesions of 5, 10, 15, and 20 MPa with friction angle of 20 o are compared to those of analytical solution (line).
+Input microparameters of parallel-bonded model and smooth-joint contact model for transversely isotropic modeling of AS gneiss, BR shale, and YC schist.
+Parallel-bonded model E ﬀective modulus, Epbm [GPa] 61 33 44
+Shear sti ﬀness, ks,sj [GPa/m] 1660 630 1180
+normal and shear sti ﬀness of the weak planes, respectively. For the
+Fig. 6. Comparisons of elastic modulus, uniaxial compressive strength and Brazilian tensile strength obtained from laboratory experiments (symbol) and from three-
+dimensional bonded-particle DEM modeling (line): (a) Asan gneiss, (b) Boryeong shale, and (c) Yeoncheon schist.
+Fig. 8. Comparisons of post failure specimens obtained from laboratory experiments on Boryeong shale (from Cho et al. 2), top) and from three-dimensional bonded-
+particle DEM modeling (bottom). After performing (a) uniaxial compressive strength tests and (b) Brazilian tensile strength tests. Red or blue crack items represent
+tensile or shear failure of parallel bonds, while green or black crack items represent tensile or shear failure of smooth-joint contacts.
+shear stiﬀness (kn,sj and ks,sj) are connected in parallel on the overlapped
+contact cross-section. Therefore, the actual normal sti ﬀness and shear
+stiﬀness ratio, K,i sd e ﬁned as the ratio of the shear stiﬀ ness to the
+the shear stiﬀ ness ( ks,sj) was varied from 440 GPa/m to 11,000 GPa/m,
+of tensile strength ( σt,sj), cohesion ( Csj), and friction angle ( φ sj) were
+bonded-particle DEM, we have observed that the elastic modulus of the
+intact rock model, irrespective of the various shear sti ﬀness values.
+inclination angle increased in accordance with the increasing shear
+For a more elaborate investigation, a regular assembly packed with
+lines appeared on Fig. 4 are the compressive/tensile force chains, of
+shear sti ﬀness. In addition, the sti ﬀness of the smooth-joint contacts
+was lower than that of the parallel bonds, and, therefore, the elastic
+expressed as a function of the friction angle ( φ w), cohesion (Cw), and the
+When it comes to the micro-scale view, the shear failure of in-
+criterion. Thus, the shear strength of the smooth-joint contact model
+can be de ﬁned as a function of the cohesion and friction angle of
+sj and φ sj). Once the resultant shear force
+acting on the smooth-joint contact exceeds the shear strength multi-
+plied by the contact area, the bond breakage occurs in shear. 26 As
+discussed earlier, the cohesion value that was chosen for the DEM study
+Fig. 5 shows that the three-dimensional bonded-particle model can
+capture the trend of strength anisotropy varying with the cohesion or
+The three-dimensional bonded-particle DEM modeling of TI rock
+Input microparameters of parallel-bonded model and smooth-joint contact model for transversely isotropic modeling of Tertiary NCS shale.
+Stiﬀness ratio, Kpbm (ks,pbm/kn,pbm) 0.6 Shear sti ﬀness, ks,sj [GPa/m] 172
+Tensile strength, σt,pbm [MPa] 6.5 Tensile strength, σt,sj [MPa] 0.4
+Cohesion, Cpbm [MPa] 6.5 Cohesion, Csj [MPa] 2.5
+bonded-particle DEM modeling (line). Initial eﬀ ective con ﬁning pressures of (a) 5 MPa, (b) 10 MPa, and (c) 20 MPa.
+were used in the uniaxial compressive strength and Brazilian tensile
+allel-bonded model and the smooth-joint contact model for the TI
+After determining the microparameters of the parallel-bonded
+angle into the smooth-joint contact model. Regarding the micro tensile
+value less than the indirect tensile strength of the disk-shaped specimen
+at the 90° angle of inclination because the micro tensile cracks along the
+smooth-joint contacts were initiated prior to the peak tensile strength.
+Elastic modulus, uniaxial compressive strength and Brazilian tensile
+bonded-particle DEM modeling on AS gneiss, BR shale, and YC schist are
+three types of rocks. A good match was also achieved for Brazilian tensile
+better match for Brazilian tensile strength, thereby improving the in-
+the uniaxial compressive strength and the tensile strength.
+stitutive particles can be enhanced in accordance with the increasing
+coordination number, which is de ﬁned as the average number of active
+contacts per one particle. If we consider that the average coordination
+occurred in the YS schist. The three-dimensional bonded-particle DEM
+comparable to those from three-dimensional bonded-particle DEM. In
+the ﬁgure, the breakage of parallel bonds is marked as red (tensile) or
+blue (shear) crack items, while the breakage of smooth-joint contacts is
+represented as green (tensile) or black (shear) crack items. Looking at
+the distribution of micro-cracks in the numerical model, we observed
+higher coordination number had a dominant role in constraining each
+particle, so the three-dimensional model produced a more di ﬀused
+occur readily. The shear failure along the inclined smooth-joint contacts
+direct tensile strength as the inclinations of the angles increased.

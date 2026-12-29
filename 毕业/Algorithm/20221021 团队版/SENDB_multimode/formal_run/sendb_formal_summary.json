@@ -1,0 +1,78 @@
+[
+  {
+    "case": "SENDB_b00",
+    "beta_deg": 0.0,
+    "exit_code": 0,
+    "wall_s": 193.91,
+    "p_head_kN": 7.418,
+    "p_sup_kN": 9.0,
+    "p_mean_kN": 8.209,
+    "p_exp_kN": 5.505,
+    "rel_err_pct": 49.11,
+    "uy_peak_mm": 0.501,
+    "n_broken_bonds": 838,
+    "n_total_bonds": 54661,
+    "crack_ymax_mm": 83.27,
+    "crack_x_range_mm": [
+      -3.55,
+      4.88
+    ]
+  },
+  {
+    "case": "SENDB_b20",
+    "beta_deg": 20.0,
+    "exit_code": 0,
+    "wall_s": 235.29,
+    "p_head_kN": 7.713,
+    "p_sup_kN": 9.25,
+    "p_mean_kN": 8.481,
+    "p_exp_kN": 6.469,
+    "rel_err_pct": 31.1,
+    "uy_peak_mm": 0.521,
+    "n_broken_bonds": 1100,
+    "n_total_bonds": 54476,
+    "crack_ymax_mm": 83.28,
+    "crack_x_range_mm": [
+      -0.15,
+      8.72
+    ]
+  },
+  {
+    "case": "SENDB_b30",
+    "beta_deg": 30.0,
+    "exit_code": 0,
+    "wall_s": 212.07,
+    "p_head_kN": 7.726,
+    "p_sup_kN": 9.012,
+    "p_mean_kN": 8.369,
+    "p_exp_kN": 7.111,
+    "rel_err_pct": 17.69,
+    "uy_peak_mm": 0.513,
+    "n_broken_bonds": 1284,
+    "n_total_bonds": 54408,
+    "crack_ymax_mm": 83.32,
+    "crack_x_range_mm": [
+      -0.15,
+      15.82
+    ]
+  },
+  {
+    "case": "SENDB_b459",
+    "beta_deg": 45.9,
+    "exit_code": 0,
+    "wall_s": 204.6,
+    "p_head_kN": 8.821,
+    "p_sup_kN": 9.833,
+    "p_mean_kN": 9.327,
+    "p_exp_kN": 10.612,
+    "rel_err_pct": -12.11,
+    "uy_peak_mm": 0.559,
+    "n_broken_bonds": 1627,
+    "n_total_bonds": 54390,
+    "crack_ymax_mm": 83.36,
+    "crack_x_range_mm": [
+      -0.12,
+      22.84
+    ]
+  }
+]

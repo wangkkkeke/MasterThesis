@@ -1,0 +1,120 @@
+The tensile strength estimated from the Brazilian test on brittle materials is highly dependent on the contact
+topology between sample and loading platens. Common topologies such as flat-to-point, arch-to-arch and flat-to-
+flat contacts have been proposed in the literature. By employing cohesive interface elements (CIEs), a finite
+contact topologies. The feasibility of adopting CIEs is verified theoretically using the crack extension test and
+validated experimentally using the Brazilian test. A mesh sensitivity and a parametric study are performed for
+ment with a range of experimental data in terms of stress – strain curves, strain distribution, crack initiation and
+propagation, and tensile strength. Based on the numerical results, it is concluded that the flat-to-flat contact
+topology is preferred for the Brazilian test due to its fracture behaviour that crack initiates at the centre of the
+disc and propagates toward the top and bottom, without any compression failure at the loading ends. This study
+preferred contact topology for the Brazilian test.
+Tensile strength is the critical design parameter that can provide an
+in-depth understanding of the mechanisms of crack initiation and
+tensile test, the tensile strength of rock is often inferred from experi -
+mental tests. In 1943, the Brazilian disc test was independently proposed
+by Akazawa [2] and Carneiro [7] to perform an indirect tensile test.
+Although Fairhurst [12] doubted the validity of the Brazilian test due to
+guideline to perform the test using manufactured loading platens [18] ,
+Subsequently, Wang and Xing [33] proposed a flattened Brazilian disc to
+The ISRM guideline suggests using curved loading platens of radius
+1.5 times that of the disc sample. Thus, manufactured loading platens
+The stress distribution and fracture behaviour of the Brazilian disc under
+numerically [39] . The results indicated that the Brazilian test with
+ends, but cannot promise that cracks initiate from the disc centre due to
+The ASTM standard describes a simplified setup of the Brazilian test
+where flat platens are used to apply loads to the disc at diametrically
+opposite ends. This loading method results in a compression failure of
+the test by introducing cushions between the flat platens and the disc to
+centration, but it also generates a new variable for the tensile strength
+The flattened Brazilian disc proposed by Wang and Xing [33] rec -
+ommends a manufactured disc, where the top and the bottom have been
+cut parallel to provide better contact at the loading ends. The angular
+distance of 2 α , which can guarantee central crack initiation in the flat -
+conclusion has been verified through the flattened Brazilian test in
+tical problems by utilizing the Brazilian test with different contact to -
+pologies [28,20,38,13] . Sarfarazi et al. [28] used Particle Flow Code in
+two dimensions (PFC2d) to study multiple parallel cracks in the ASTM
+setup. By increasing the joint spacing, they found that the crack initia -
+fatigue failure modes of flattened Brazilian disc are independent of
+setup, Yang et al. [38] used PFC2d to reveal that tensile fracture and
+shear fracture along the bedding plane are the major fracture pattern of
+shale materials. Haeri et al. [13] applied the eXtended Finite Element
+Method (XFEM) to study pre-cracked mortar samples in the ASTM setup.
+The ISRM, ASTM and flattened Brazilian disc contact topologies have
+iour between different Brazilian test contact topologies. Finer elements
+bonded by CIEs allow the crack to propagate freely within the mesh
+crack extension test proposed by Erdogan and Sih [11] . A mesh analysis
+Finally, the ISRM, ASTM and flattened Brazilian disc contact topologies
+load – strain curves, strain distribution, crack initiation and propagation
+not limited to simulating the continuum behaviour within the particle,
+but also has the ability to replicate the initiation and propagation of
+internal cracks. Abaqus/Explicit is adopted to perform FEM simulations
+crack model established by Barenblatt [5] and Dugdale [10] and the
+fictional crack model proposed by Hillerborg et al. [15] . Based on their
+terial bonding, aggregate interlocking and surface friction within the
+cohesive zone. Tension or strain-softening occurs once the tractions of
+crack surfaces drop constantly as a function of their relative displace -
+in 2D cases). Fig. 1 a and b illustrate typical linear softening curves for
+sponding displacements for crack initiation and fracture completion. To
+reproduce the stage before crack initiation, a linear ascending branch is
+introduced to each softening curve. The unloading paths are also
+are considered as material properties. The initial tensile
+in-plane thickness and is based on the cohesive crack model. The soft -
+refers to the maximum effective displacement attained
+loading after the initiation of damage. Then, the k
+nent applied to delamination initiation and growth. Since there are
+Apart from the damage evolution, a damage initiation criterion that
+late materials with lower tensile strength. i.e., the damage is assumed to
+initiate when the maximum nominal traction ratio (as defined in the
+angle against the crack extension test, and ( b ) the validation of fracture
+behaviour versus the Brazilian test. In this section, the methodology of
+Erdogan and Sih [11] examined the crack extension in a large plate
+They found that crack extension starts at its tip and propagates in a di -
+rection that is dependent on the existing crack angle. This fracture
+crack tip in Fig. 2 a. Fig. 2 b shows the solution of Eq. (9) in graphical
+The cracked plate under uniaxial tension is modeled using the
+existing crack of 50.8 mm by 1 mm is generated using 3-node linear
+the crack extension test. COH2D4 elements are inserted between CPE3
+depending on the current nodal forces and the traction-separation
+relation allows crack initiation and propagation where CIEs exist. A
+constrained bottom and a uniform displacement over the top are
+rial parameters of quartz sand particles were selected to investigate the
+Fig. 1. Linear softening laws for the CIEs ( a ) Normal direction and ( b ) Tangential direction.
+Fig. 2. ( a ) Cracked plate under uniform tension and ( b ) fracture angle-crack angle plot.
+strain of the model using experimental data from the Brazilian test.
+To investigate the crack propagation, failure load and strain during
+the Brazilian test, three different contact topologies of the experimental
+setup are used and illustrated in Fig. 3 . Flat-to-point, arch-to-arch and
+flat-to-flat contact topologies are following the guidance of ASTM [4] ,
+Flat-to-point contact topology suggests the use of flat platens,
+applying load to the sample at diametrically opposite ends ( Fig. 3 a), and
+recommends the thickness over diameter (t/D) ratios between 0.2 and
+0.75 as being valid. The arch-to-arch and flat-to-flat contact topologies
+are sharing a common angular distance 2 α , which defines the boundary
+tance, the loading platens in arch-to-arch contact topology are manu -
+than the radius of the disc, and loading ends of the disc in flat-to-flat
+comparatively greater than that of the flat-to-flat contact topology as it
+simulate crack initiation and propagation. The sphere meshes in the first
+two models, which reproduced the flat-to-point and arch-to-arch contact
+experiments [29] . Therefore, the radius of the curved platen in the arch-
+to-arch model is 55.5 mm. In the flat-to-flat model, the 74 mm sphere is
+platens in each model are set to be discrete rigid, without any defor -
+mation during the loading process. The bottom platen is fully con -
+strained, and a negative displacement is assigned to the top platen to
+Material parameters of quartz sand particles.
+Fig. 3. Contact topologies ( a ) Flat-to-point, ( b ) Arch-to-arch and ( c ) Flat-to-flat.
+correlating fracture behaviour in the crack extension test and the Bra -
+allows crack initiation and propagation where CIEs exist. Thus, the
+simulated crack path is a form of secant lines connecting element nodes
+together, whereas the real fracture propagation trend is a smooth curve
+default parameters from the Abaqus are used to create randomized mesh
+The trends of crack propagation in Fig. 4 are similar for each
+efficiency and accuracy, is chosen for simulations of the crack extension
+Models with eight different representative crack angles, from 10
+fracture angle is measured from the existing crack to a straight line
+which is balancing the dynamic crack propagating direction caused by
+multiple secant lines, at 4, 6, 8 and 10 nodes away from the crack tip.
+This straight line behaves as a potential direction where a crack prop -
+the flat-end bar indicates the standard deviation.
+According to the linear softening laws, cracks can only propagate
+cohesive zone that enables simulation to reproduce crack distribution

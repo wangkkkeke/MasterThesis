@@ -1,0 +1,718 @@
+
+
+===== PAGE 1/12 =====
+International Journal of Solids and Structures 180–181 (2019) 1–12 
+Contents lists available at ScienceDirect 
+International Journal of Solids and Structures 
+journal homepage: www.elsevier.com/locate/ijsolstr 
+Numerical assessment of rupture mechanisms in Brazilian test of 
+brittle materials 
+Mojtaba Bahaaddini a , ∗, Mehdi Serati b , Hossein Masoumi c , Erfan Rahimi d 
+a Shahid Bahonar University of Kerman, Kerman, Iran 
+b School of Civil Engineering, The University of Queensland, Brisbane, Australia 
+c Department of Civil Engineering, Monash University, Melbourne, Australia 
+d Department of Mining Engineering, Higher Education Complex of Zarand, Zarand, Iran 
+a r t i c l e i n f o 
+Article history: 
+Received 23 July 2018 
+Revised 27 May 2019 
+Accepted 6 July 2019 
+Available online 8 July 2019 
+Keywords: 
+Tensile strength 
+Brazilian test 
+Transition contact loading angle 
+Failure mechanism 
+FLAC 
+a b s t r a c t 
+Due to the diﬃculties associated with performing a direct uniaxial tensile test, the tensile strength of brit- 
+tle materials is commonly estimated indirectly. The Brazilian test is probably the most widely accepted 
+indirect technique among others. Since the development of the Brazilian test, the test has received con- 
+siderable attention due to its ease of sample preparation and interpretation. However, the accuracy of this 
+method has also been criticized for a long time in the literature. This paper aims to numerically study 
+some of these criticisms by mainly focusing on failure mechanisms, the effect of contact loading condi- 
+tions and stress distributions induced in the Brazilian test. Brazilian discs having contact angles ranging 
+from 1 to 30 ° (i.e. concentrated to distributed loading scenarios) were simulated in the Fast Lagrangian 
+Analysis of Continua (FLAC) based on the ﬁnite difference model. Results of this study show that at low 
+contact loading angles, zones of high compressive stresses are generated at the vicinity of loading rims 
+which is followed by an initiation and propagation of the cracks from these high-stressed zones. With 
+an increase in the contact loading angle, the magnitude of compressive stresses at the vicinity of loading 
+rims decreases leading to the disc’s tensile rupture initiation at its centre. Also, it was found that the 
+transition in the observed failure mode from cracking under the loading rims to central tensile crack- 
+ing is material dependent in a Brazilian test. Finally, the ratio of uniaxial compressive strength to tensile 
+strength was suggested as a controlling parameter for the evaluation of failure transition in a Brazilian 
+test. 
+©2 0 1 9 Elsevier Ltd. All rights reserved. 
+1. Introduction 
+Shear failure is a dominant failure mechanism in shallow ex- 
+cavations while for deep geotechnical projects, brittle failures play 
+a far more important role in the stability of deep underground 
+structures. To assess the brittle behaviour of rock materials, an 
+understanding of the crack initiation mechanism as well as an 
+accurate estimation of the intact rock tensile strength is essential 
+( Langford and Perras, 2014 ). Due to the practical diﬃculties in 
+performing a direct tensile test, this critical design parameter is 
+commonly measured indirectly ( Pros et al., 2011 ). 
+The Brazilian test is the most widely accepted indirect ten- 
+sile strength testing method mainly due to its ease in sample 
+preparation as well as simple compressive test set-up ( Barla and 
+Innaurato, 1973; Hobbs, 1964 ). The test has been shown to be a 
+useful approach for estimating the tensile strength of a wide range 
+∗ Corresponding author. 
+E-mail address: m_bahaaddini@uk.ac.ir (M. Bahaaddini). 
+of brittle and quasi-brittle materials, such as rocks, bricks, con- 
+cretes and even metal powder compacts ( García et al., 2017; Jonsén 
+and Häggblad, 2007 ). In the Brazilian test, a thin disc-shaped spec- 
+imen is loaded under a pair of concentrated compressive loads 
+applied across its diameter. It is assumed that the disc splits into 
+two halves, and the corresponding compressive load at the failure 
+point can be used to determine the material’s tensile strength σt 
+according to suggested standard methods of American Society for 
+Testing and Materials (ASTM, 2008) and International Society for 
+Rock Mechanics (ISRM) ( Ulusay and Hudson, 2007 ) as follows; 
+σt = 
+2 P 
+πDt 
+= 0 . 636 
+P 
+Dt 
+(1) 
+where P is the applied load at failure, D is the diameter of 
+test specimen and t is the thickness of specimen. In derivation 
+of Eq. (1) , it is assumed that the applied stresses are loads 
+concentrated over a line in an inﬁnitesimally small contact 
+width which may not be practically correct ( Wright, 1956 ). 
+Hondros (1959) further extended the application of Eq. (1) to a 
+https://doi.org/10.1016/j.ijsolstr.2019.07.004 
+0020-7683/© 2019 Elsevier Ltd. All rights reserved. 
+
+
+===== PAGE 2/12 =====
+2 M. Bahaaddini, M. Serati and H. Masoumi et al. / International Journal of Solids and Structures 180–181 (2019) 1–12 
+Fig. 1. A disc subjected to diametrically distributed loads in the Brazilian test. 
+Brazilian disc subjected to a uniform pressure distributed over 
+a short strip on the specimen circumference as shown in Fig. 1 . 
+Hondros (1959) proposed the full-ﬁeld stress solutions in series 
+form as follows: 
+σr = − 2 p 
+π
+{ 
+α+ 
+n = ∞  ∑ 
+n =1 
+[
+1 −
+(
+1 − 1 
+n 
+)( r 
+R 
+)2 ]( r 
+R 
+)2 n −2 
+sin 2 nαcos 2 nθ
+} 
+(2) 
+σθ = − 2 p 
+π
+{ 
+α−
+n = ∞  ∑ 
+n =1 
+[
+1 −
+(
+1 + 
+1 
+n 
+)( r 
+R 
+)2 ]( r 
+R 
+)2 n −2 
+sin 2 nαcos 2 nθ
+} 
+(3) 
+τrθ = − 2 p 
+π
+{ 
+n = ∞  ∑ 
+n =1 
+[
+1 −
+( r 
+R 
+)2 ]( r 
+R 
+)2 n −2 
+sin 2 nαcos 2 nθ
+} 
+(4) 
+where r and θare the polar coordinates of a point in the disc, R is 
+the radius of the disc and α is half of the loading contact angle in 
+radians. Compressive stress denotes negative and tensile stress de- 
+notes positive. Also, p is the applied stress and the corresponding 
+applied load ( P ) can be calculated as follows: 
+P = pαDt (5) 
+Along the vertical diameter of disc, shear stresses are zero and 
+both radial ( σr ) and tangential stresses ( σθ) become principal 
+stresses. The tensile stress at the centre of the Brazilian disc can 
+be readily obtained as, 
+σθ = 
+2 pα
+π
+{
+sin 2 α
+α − 1 
+}
+= 
+2 P 
+πDt 
+{
+sin 2 α
+α − 1 
+}
+(6) 
+For small values of α ( α < 10 °), the tensile strength predicted 
+by Eq. (6) coincides with Eq. (1) . Ma and Hung (2008) extended 
+the Hondoros (1959) analytical solution and presented a full-ﬁeld 
+stress and strain solutions explicitly in a simple form rather than 
+series equations noted above. Wei and Chau (2013) developed a 
+three-dimensional solution for ﬁnite elastic cylinder subjected to 
+Brazilian test in the form of Fourier–Bessel series. Later, Serati et al. 
+(2016 , 2014 ) introduced a three-dimensional solution using double 
+Fourier series technique for the study of stress distribution inside a 
+strip loaded Brazilian disc subjected to varying load along its thick- 
+ness. 
+Despite the published results indicating reliability of the Brazil- 
+ian test for estimation of materials’ tensile strength property, the 
+test has also been debated for a long time since its introduction 
+in 1940s. In a valid Brazilian test of brittle materials such as con- 
+crete, the rupture forms a single straight tensile crack initiated at 
+the centre of a disc that splits the specimen along the compres- 
+sive diametral line into two halves ( Carmona and Aguado, 2012; 
+Colback, 1966; García et al., 2017 ). However, reports, including au- 
+thors’ previous research ( Serati et al., 2017a ), indicate that when 
+hard rocks (like granite and basalt) or any type of materials with a 
+large brittleness index (e.g. ceramic, glass or diamond composites) 
+are tested, the expected tensile breakage is always characterised by 
+tertiary fracture, multiple cracks, inverse shear conical plugs and 
+triple-cleft type fractures (see Fig. 2 ). 
+Fairhurst (1964) was amongst the pioneers who questioned the 
+validity of Brazilian test for brittle materials and noted that the 
+failure may also occur away from the disc centre for small an- 
+gles of loading contact area. Fairhurst (1964) pointed out that the 
+calculated tensile strength in Brazilian test is lower than the true 
+value. Hudson et al. (1972) by undertaking experiments on three 
+rock types observed that when ﬂat loading platens were used for 
+applying the diametrical compressive load across the disc’s di- 
+ameter, the failure initiated under the loading points which re- 
+sults in invalid tensile strength determination. Wijk (1978) showed 
+that the assumed plane stress condition in the vicinity of load- 
+ing points results in a considerable distortion while for suﬃciently 
+thin specimens, the two dimensional solution provides reasonably 
+accurate results for the rest of specimen. Markedis and Kourk- 
+oulis (2012) pointed out that the stress ﬁeld even at the disc cen- 
+tre is a function of properties of disc’s and jaw’s materials which 
+dictates the extent of the contact angle. Erarslan et al. (2012) by 
+undertaking Brazilian tests on tuff specimens using ISRM sug- 
+gested jaws ( Ulusay and Hudson, 2007 ) and various loading arcs 
+observed that the catastrophic failure occurs for standard jaws 
+rather than tensile splitting failure which initiates at the disc cen- 
+tre. Finally, Erarslan et al. (2012) based on their experimental and 
+numerical study showed that the loading contact angle of 30 °
+provides the most accurate tensile strength estimation for this 
+rock. Erarsalan and Williams (2012) carried out fracture tough- 
+ness and Brazilian tests with different loading arcs on three types 
+of rock and concluded that 20 ° loading arc gives the best esti- 
+mation of indirect tensile strength. Kourkoulis et al. (2012) noted 
+that the loading conﬁguration for ISRM suggested jaws is not uni- 
+form and developed an analytical solution for displacement ﬁeld 
+using parabolic varying load. Li and Wong (2013) conducted a 
+3D linear elastic numerical study on a 50 mm Brazilian disc and 
+found that the maximum tensile stress and strain occur about 
+5 mm away from the loading points rather than at the centre of 
+specimen. Li and Wong (2013) stated that the crack may initiate 
+near the loading points when the tensile strain meets the critical 
+tensile strain criterion or may occur at the surface centre when 
+the tensile stress meets the tensile strength. Markides and Kourk- 
+oulis (2016) using closed form solution investigated the effect of 
+disc to jaw curvature ratio on stress distribution and found when 
+the curvature ratio is in the range of 0 (ﬂat platen) to 0.67 (ISRM 
+suggested jaws ( Ulusay and Hudson, 2007 )), the stress ﬁeld at the 
+disc centre is insensitive to the jaws curvature while for greater 
+curvature ratios, the stress ﬁeld at the disc’s centre is dramatically 
+distorted. Experimental studies of Garcia et al. (2017) showed that 
+the contact angle of greater than 12 ° is the most advisable and ro- 
+bust set-up for implementation of Brazilian test on concrete spec- 
+imens. In a yet unpublished work by the authors, suﬃcient evi- 
+dence was also found to show that failure can be induced to start 
+
+
+===== PAGE 3/12 =====
+M. Bahaaddini, M. Serati and H. Masoumi et al. / International Journal of Solids and Structures 180–181 (2019) 1–12 3 
+Fig. 2. A valid Brazilian test conducted on (a) andesite and (b) Gosford sandstone. Invalid Brazilian test results conducted on materials including: (c) basalt (d) glass, (e) 
+granite (f) monzonite, (g) ceramic, (h) Hydro-Stone ( Bahaaddini et al., 2016; Masoumi et al., 2017b; Serati et al., 2015; Swab et al., 2011 ). 
+Fig. 3. Ultra-high speed photography of a Brazilian test conducted on a brick ( Serati et al., 2017b ) captured at above 30 0,0 0 0 frame per second. Assessment of the central 
+crack thickness indicates that the tensile crack has started away from the centre at the top contact zone. 
+
+
+===== PAGE 4/12 =====
+4 M. Bahaaddini, M. Serati and H. Masoumi et al. / International Journal of Solids and Structures 180–181 (2019) 1–12 
+at contact zones (and not the disc centre) for which the actual 
+causes are yet unknown (see Fig. 3 ). 
+To eliminate the stress concentration near the loading points 
+and guarantee that crack initiates at the centre of the specimen, 
+some studies have been undertaken to employ different geome- 
+tries, such as using ﬂattened Brazilian disks ( Huang et al., 2015; 
+Meng et al., 2013; Wang et al., 2004 ). As the loading geometry in 
+this test is different from the standard Brazilian test, more analyt- 
+ical and experimental analyses are still required to determine the 
+proper ﬂat loading angle for different types of materials and also 
+provide more accurate estimation of the stress state. 
+To better understand the published contradictory reports re- 
+viewed above, numerical modelling can be invoked to investigate 
+the stress distribution and crack initiation mechanisms during 
+the loading process of a Brazilian test. In this paper, Hawkesbury 
+sandstone is chosen as a typical rock material to validate the 
+numerical models. The dependency of failure mechanism on the 
+mechanical properties of rock like materials is studied further, 
+and a parametric study on the effect of mechanical properties on 
+failure mechanism is carried out. Based on the numerical results, 
+a new criterion for the evaluation of Brazilian test validity at 
+different contact loading angles is proposed. 
+2. Numerical model set-up 
+To study the effect of contact loading angle on the stress 
+distribution in the Brazilian test, disc specimens having 50 mm 
+diameter were generated in Fast Lagrangian Analysis of Continua 
+(FLAC) code. The material was assumed to be homogenous and 
+tested under the plane-stress condition. As the stress distribution 
+along the vertical diameter of specimen is of prior importance in 
+this study, smaller grids were chosen along the vertical diameter 
+with a gradation factor of 1.1, as shown in Fig. 4 . The Mohr–
+Coulomb strain-softening criterion was assigned to the model 
+which enables the simulation of the brittle failure mechanism. The 
+boundary condition of the disc was kept free and a uniform load 
+was applied along the contact loading surfaces in a normal stress 
+control set-up in which the normal stress was increased with 
+a rate of 1 kPa/step. To investigate the effect of contact loading 
+geometry, the loading angle (2 α) was varied in the range of 1 
+(point load condition) to 30 °. 
+3. Effect of contact loading geometry on the failure 
+mechanism of Brazilian test 
+To investigate the effect of contact loading geometry, Hawkes- 
+bury sandstone was chosen as a typical rock material. Hawkesbury 
+sandstone dominates the state of New South Wales in Aus- 
+tralia and hosts a large number of civil and mining structures 
+( Bahaaddini et al., 2013a , b; Sharrock et al., 2009 ). The mechanical 
+properties of Hawkesbury sandstone are summarised in Table 1 . 
+These properties were assigned to the numerical models. 
+3.1. Stress distribution inside the disc prior to crack initiation 
+Brazilian tests for disc specimens having the contact loading an- 
+gles in the range of 1–30 ° were simulated. The distribution of ma- 
+jor and minor principal stresses inside the disc, a few calculation 
+steps prior to crack initiation, where the specimen is still in the 
+Fig. 4. Numerical model set-up for the Brazilian indirect tensile test. 
+elastic state, are shown in Figs. 5 and 6 , respectively. For the case 
+of 2 α= 1 ° ( Fig. 5 (a)), a zone with high compressive stress gener- 
+ates underneath of loading points and the magnitude of principal 
+stresses outside this region are negligible. As the contact loading 
+angle increases, the size of loading zone underneath of loading 
+rims increases and the magnitude of compressive stresses inside 
+this zone increases. However, the graph of minor principal stresses 
+(see Fig. 6 ) show that with an increase in the contact loading an- 
+gle, the magnitude of tensile stresses inside the specimen increases 
+and for the contact loading angle close to 15 °, a zone is generated 
+at the disc centre where the minor principal stress is close to ten- 
+sile strength of material. 
+To investigate the validity of numerical model, radial and tan- 
+gential stresses along the vertical diameter of discs were measured 
+a few calculation steps prior to crack initiation and then compared 
+with the analytical radial and tangential stresses Eqs. (2) and (3) , 
+as shown in Fig. 7 , where the radius of disc in these equations is 
+25 mm. These results show that the numerical results for differ- 
+ent contact loading angles are in good agreement with the analyt- 
+ical solutions under elastic regimes. As shown in Fig. 7 (a), for the 
+point load stress condition (2 α = 1 °), the radial stress at the top 
+and the bottom of disc (vicinity of loading rims) is several times 
+greater than tangential stress (both compressive) and the magni- 
+tude of stresses dramatically decreases with an increase in the dis- 
+tance from the top or bottom of disc. The magnitude of stresses at 
+the disc centre are negligible. With an increase in the contact load- 
+ing angle, the compressive stresses at the top and bottom of spec- 
+imens gradually decrease and tangential stresses convert to tensile 
+Table 1 
+The mechanical properties of Hawkesbury sandstone. 
+Density (kg/m 3 ) Young’s modulus (GPa) Poisson’s ratio Cohesion (MPa) Friction angle (Deg.) Tensile strength (MPa) 
+2650 4.2 0.2 4.9 50.7 2.01 
+
+
+===== PAGE 5/12 =====
+M. Bahaaddini, M. Serati and H. Masoumi et al. / International Journal of Solids and Structures 180–181 (2019) 1–12 5 
+Fig. 5. Distribution of absolute major principal stress inside the Brazilian disc of Hawkesbury sandstone a few calculation steps prior to crack initiation at different contact 
+loading angles: (a) 1 °,( b) 6 °, (c) 14 °, (d) 16 °, (e) 22 ° and (f) 30 °. . 
+Fig. 6. Distribution of minor principal stress inside the Brazilian disc of Hawkesbury sandstone a few calculation steps prior to crack initiation at different contact loading 
+angles: (a) 1 °, (b) 6 °, (c) 14 °, (d) 16 °, (e) 22 ° and (f) 30 °. 
+
+
+===== PAGE 6/12 =====
+6 M. Bahaaddini, M. Serati and H. Masoumi et al. / International Journal of Solids and Structures 180–181 (2019) 1–12 
+Fig. 7. Numerical and analytical stresses along the vertical diameter a few steps prior to initiation of cracks inside the Brazilian disc of Hawkesbury sandstone (within Elastic 
+state) for different contact loading angles: (a) 1 °, (b) 6 °, (c) 14 °, (d) 16 °, (e) 22 ° and (f) 30 °. 
+stresses. For 2 α = 16 °, the tangential stress at the centre of disc 
+reaches the tensile strength of material while the value of radial 
+and tangential stresses at top and bottom of disc are almost equal 
+and both compressive. It is noteworthy that as the contact loading 
+angle increases, the radial and tangential stresses at the loading 
+rims decreases. 
+3.2. Failure mechanisms of Brazilian discs at different contact loading 
+angles 
+The effect of contact loading angle on the process of crack 
+initiation and propagation is shown in Fig. 8 . For the point load 
+condition (2 α = 1 °), cracks initiate under the loading points 
+
+
+===== PAGE 7/12 =====
+M. Bahaaddini, M. Serati and H. Masoumi et al. / International Journal of Solids and Structures 180–181 (2019) 1–12 7 
+Fig. 8. Initiation and propagation of cracks inside the Brazilian disc of Hawkesbury sandstone at different contact loading angles. 
+
+
+===== PAGE 8/12 =====
+8 M. Bahaaddini, M. Serati and H. Masoumi et al. / International Journal of Solids and Structures 180–181 (2019) 1–12 
+Fig. 9. Factor of safety (FOS) variation from the centre ( r / R = 0) to the top or bottom ( r / R = 1) of Hawkesbury sandstone Brazilian disc at different contact loading angles at 
+the initiation of the ﬁrst crack. 
+and propagate along the loading direction to reach the centre 
+of specimen. For contact angles lower than 15 °, cracks originate 
+beneath the loading points and propagate towards the disc centre 
+which is followed by catastrophic failure mode. However, for 
+contact loading angle greater than 15 °, failure starts by initiation 
+of tensile crack at the centre of disc and propagation of tensile 
+cracks towards the loading region. 
+To compare the induced stresses against the strength of mate- 
+rial in zones along the vertical radius when cracks initiate inside 
+the specimen, factor of safety (FOS) was calculated as a function 
+of r/R where r/ R = 0 represents the centre of disc and r/ R = 1 in- 
+dicates the top or bottom of disc. The stress state in each zone 
+of material can be represented in terms of principal stresses. This 
+stress state can be shown by a Mohr circle with radius of r a in 
+which failure occurs when the circle reaches the failure envelope. 
+The strength of material for stress state represented by r a can be 
+obtained through keeping the minor principal stress constant and 
+increasing the radius of Mohr circle r b until the circle reaches the 
+failure envelope. Therefore, FOS which is deﬁned as the ratio of 
+strength per induced stress, can be calculated by these two circles 
+dividing the radius, in other words FOS = r a /r b . FOS lower than 1 
+indicates the induced stress is greater than the strength of mate- 
+rial and FOS of zero occurs when a minor principal stress exceeds 
+the tensile strength limit ( Itasca Consulting Group Inc., 2018 ). 
+The graph of FOS versus the normalised vertical radius of disc 
+(r/R) for different contact loading angles is depicted in Fig. 9 . For 
+the contact loading angles lower than 15 °, it is worth noting that 
+FOS is always greater than zero at the centre of the Brazilian disc 
+indicating the failure mechanism is not a tensile rupture and the 
+points with highest likelihood of failure are not located at the disc 
+centre while the minimum FOS occurs under the loading rims. 
+For the contact loading angles greater than 15 °, there is a signif- 
+icant difference in the trend of FOS graphs. As the contact load- 
+ing angle increases, the possibility of failure under the loading 
+rims decreases (FOS value under the loading rims increases) while 
+the zones with FOS value of zero are generated at the vicinity 
+of disc centre. It is worth noting that as the contact loading an- 
+gle increases, the size of zone with the minimum tensile stress 
+(FOS = 0) decreases which can be also observed in Fig. 6 . The re- 
+sults presented in this section suggest that the Brazilian test for 
+the Hawkesbury sandstone at contact loading angles lower than 
+15 ° is invalid. Thus, 15 ° contact loading angle can be referred as 
+a transition contact loading angle for Hawkesbury sandstone in 
+which angles lower than 15 °, the cracking initiates under the load- 
+ing rims while at higher than 15 °, tensile cracking commences 
+from the centre of disc. 
+4. Effect of material properties on the transition in the failure 
+mechanism of Brazilian test 
+The results from previous section showed that at the contact 
+loading angle of 15 °, there is a transition in the failure mechanism 
+from cracking under the loading rims to the central tensile crack- 
+ing in Hawkesbury sandstone. Determination of the contact load- 
+ing angle from which this transition occurs is of great importance 
+as this ‘transition contact loading angle’ dictates the validity range 
+of the Brazilian test. As in the previous section, Hawkesbury sand- 
+stone was chosen as a typical rock material and thus the question 
+arises is whether the transition contact loading angle is rock type 
+dependant or not. To answer this question, the effect of material 
+type on the transition in the failure mechanism of Brazilian test 
+was further investigated using the mechanical properties of three 
+other rock types including Aspo diorite ( Potyondy, 2012 ), Gosford 
+sandstone ( Masoumi, 2013; Masoumi et al., 2014 , 2016 , 2017a ) and 
+Hydro-Stone ( Bahaaddini, 2014 , 2017 ), as listed in Table 2 . The nu- 
+merical modelling results obtained from these three rock types are 
+illustrated in Fig. 10 . For Aspo diorite, the failure mechanism at 
+the contact loading angle of 10 ° is cracking under the loading zone 
+while at the contact loading angle of 12 °, central tensile cracking 
+occurs. The transition in the failure mechanism of Gosford sand- 
+stone is in the range of 14 to 16 ° while this transition occurs at 
+the contact loading angle between 16 and 19 ° for the Hydro-Stone. 
+The numerical results presented in Fig. 10 clearly show that the 
+transition in the failure mechanism is material dependent. Inter- 
+estingly, this outcome coincides with previous published reports in 
+the literature. ISRM ( Ulusay and Hudson, 2007 ) suggested the use 
+
+
+===== PAGE 9/12 =====
+M. Bahaaddini, M. Serati and H. Masoumi et al. / International Journal of Solids and Structures 180–181 (2019) 1–12 9 
+Table 2 
+The mechanical properties of Aspo diorite, Gosford sandstone and Hydro-stone. 
+Intact material Density (kg/m 3 ) Young’s modulus (GPa) Poisson’s ratio Cohesion (MPa) Friction angle (Deg.) Tensile strength (MPa) 
+Aspo diorite 2730 74 0.27 35 50 10.1 
+Gosford sandstone 2450 17.4 0.13 7.55 49.89 3.2 
+Hydro-stone 1716 9.26 0.245 12.85 40.86 5.06 
+Fig. 10. Transition in the failure mode of numerical Brazilian tests performed on Aspo diorite, Gosford sandstone and Hydro-Stone. 
+
+
+===== PAGE 10/12 =====
+10 M. Bahaaddini, M. Serati and H. Masoumi et al. / International Journal of Solids and Structures 180–181 (2019) 1–12 
+Fig. 11. Effect of cohesion on the transition contact loading angle. 
+of steel loading jaws with the contact loading angle of 10 ° for the 
+Brazilian test. Yu et al. (2009) through undertaking experiments on 
+cement mortar proposed the use of two special spacers with the 
+contact loading angles of 20 °. Erarsalan and Williams (2012) based 
+on experimental studies on three rock types along with numerical 
+analyses concluded that the contact loading angle of 20 ° is an ap- 
+propriate contact loading angle. However, Erarslan et al. (2012) in 
+another study based on experimental and numerical investigations 
+on Brisbane tuff suggested that the contact loading angle of 30 ° is 
+the best loading geometry. Garcia et al. (2017) in an experimental 
+study on concrete discs recommended the contact loading angle 
+greater than 12 ° as the most robust set-up for the Brazilian test. 
+Review of the previous studies as well as the numerical results 
+presented here elucidates a need for further assessment into the 
+effect of material properties on the transition in the failure mech- 
+anism of Brazilian test. 
+5. Parametric study 
+It was demonstrated earlier that the transition from cracking 
+under the loading rims to the central tensile cracking is mate- 
+rial dependent when different contact loading angles are deployed. 
+Three parameters including cohesion, friction angle and tensile 
+strength ( σt ) were selected for extensive parametric study on the 
+transition in the failure mechanism of Brazilian test. 
+5.1. Cohesion 
+In order to determine the effect of cohesion on the transition 
+contact loading angle, the mechanical properties of Hawkesbury 
+sandstone noted in Table 1 were used. The cohesion was varied in 
+the range of 4–10 MPa. The resulting trend for the transition con- 
+tact loading angle versus cohesion (see Fig. 11 ) shows that with an 
+increase in the cohesion, the transition contact loading angle re- 
+duces from 20 to 9 ° and then remains unchanged for the cohesion 
+values greater than 8 MPa. The contact loading length to sample 
+diameter (c/D) was set as the secondary axis of this graph where 
+this ratio can be easily measured in laboratory. 
+5.2. Friction angle 
+The effect of friction angle on the transition contact loading an- 
+gle was investigated within the range of 25–60 ° where the other 
+mechanical properties were kept constant ( Table 1 ). Fig. 12 illus- 
+trates that an increase in the friction angle results in a decrease in 
+the transition contact loading angle from 28 to 13 °. 
+Fig. 12. Effect of friction angle on the transition contact loading angle. 
+Fig. 13. Effect of tensile strength on the transition contact loading angle. 
+5.3. Tensile strength 
+The impact of tensile strength σt on the transition contact load- 
+ing angle was examined in which σt was varied between 1.3 and 
+2.4 MPa. The results are presented in Fig. 13 which shows that an 
+increase in σt leads to an increase in the transition contact loading 
+angle. 
+6. A criterion for the estimation of transition contact loading 
+angle 
+As noted earlier, determination of the transition contact load- 
+ing angle is important to specify the valid boundary of the Brazil- 
+ian test. The results from the previous sections showed that an in- 
+crease in the cohesion and friction angle leads to decrease in the 
+transition contact loading angle whereas an increase in the tensile 
+strength results in an increase in the transition contact loading an- 
+gle. Therefore, the ratio of the uniaxial compressive strength (UCS) 
+to σt was deﬁned as a criterion for the estimation of the transition 
+contact loading angle. The UCS / σt typically varies in the range of 
+8 to 28 for most rock like materials ( Goodman, 1980 ) and thus its 
+effect on the transition contact loading angle was investigated and 
+demonstrated in Fig. 14 . It is clear that an increase in the UCS / σt 
+results in a decrease in the transition contact loading angle from 
+28 to 9 °. Therefore, depending on the ratio of UCS / σt for each rock 
+type, the contact loading angle should be greater than the transi- 
+tion contact loading angle to provide a valid failure mechanism As 
+
+
+===== PAGE 11/12 =====
+M. Bahaaddini, M. Serati and H. Masoumi et al. / International Journal of Solids and Structures 180–181 (2019) 1–12 11 
+Fig. 14. The effect of UCS to tensile strength ratio on the transition contact loading 
+angle. 
+a result, from the analysis performed in this study, it is suggested 
+that the typical contact loading angle of 15 ° which is commonly 
+adopted in the Brazilian test may not necessarily warrant a valid 
+failure mechanism in all rock like materials. As shown in Fig. 14 , 
+a contact loading angle of 30 ° or higher, for example, could be 
+a more reliable testing conﬁguration to generate valid test results 
+with certain rock types. 
+7. Conclusions 
+In this paper the effect of loading geometry on the stress dis- 
+tribution and failure mechanism of Brazilian test were investigated 
+using numerical modelling. Brazilian discs having various contact 
+loading angles in the range of 1–30 ° were simulated in the FLAC 
+code. The results from the numerical models on Hawkesbury 
+sandstone, as a benchmark material, showed that at the contact 
+loading angle greater than 15 °, the failure mechanism is valid in 
+which the failure changes from cracking under the loading rims to 
+the central cracking. Detailed analysis of stress distribution inside 
+the Brazilian discs a few calculation steps prior to a crack initiation 
+showed that at low contact loading angles, the magnitude of com- 
+pressive stresses underneath of loading rims is signiﬁcantly high 
+that results in an initiation and propagation of cracks from the 
+loading rims. With an increase in the contact loading angle, the 
+size of compressive zones underneath the loading rims increases, 
+where the magnitude of compressive stresses in these zones are 
+decreased, and a tensile zone generates at the disc centre. At the 
+contact loading angle close to 15 °, the value of tensile stress in 
+the tensile zone reaches the tensile strength of Hawkesbury sand- 
+stone. Undertaking the numerical study on Aspo diorite, Gosford 
+sandstone and Hydro-Stone suggested that the transition contact 
+loading angle, which is the contact loading angle that failure 
+mechanism changes from cracking under the loading rims to the 
+centre of the disk, is material dependent. An extensive parametric 
+study on the effects of mechanical parameters including cohesion, 
+friction angle and tensile strength show that an increase in the 
+cohesion and friction angle leads to decrease in the transition con- 
+tact loading angle while an increase in the tensile strength results 
+in an increase in the transition contact loading angle. The ratio of 
+uniaxial compressive strength to tensile strength was proposed as 
+a criterion for estimation of the transition contact loading angle 
+for rocklike materials. Based on a comprehensive parametric study 
+on such a ratio it was concluded that a Brazilin test with contact 
+loading angle of 30 ° or higher is the most robust set-up to achieve 
+a valid failure mechanism in all rock like materials. 
+References 
+ASTM, 2008. Standard Test Method for Splitting Tensile Strength of Intact Rock Core 
+Specimens, ASTM D 3967. ASTM International, United States . 
+Bahaaddini, M. , Hagan, P. , Mitra, R. , Hebblewhite, B.K. , 2013a. Numerical investiga- 
+tion of asperity degradation in the direct shear test of rock joints. Eurock 2013 
+Conference . 
+Bahaaddini, M. , Sharrock, G. , Hebblewhite, B.K. , 2013b. Numerical direct shear tests 
+to model the shear behaviour of rock joints. Comput. Geotech. 51, 101–115 . 
+Bahaaddini, M. , 2014. Numerical Study of the Mechanical Behaviour of Rock Joints 
+and Non-Persistent Jointed Rock Masses PhD thesis. UNSW Australia, Sydney, 
+Australia . 
+Bahaaddini, M. , Hagan, P.C. , Mitra, R. , Khosravi, M.H. , 2016. Experimental and nu- 
+merical study of asperity degradation in the direct shear test. Eng. Geol. 204, 
+41–52 . 
+Bahaaddini, M. , 2017. Effect of boundary condition on the shear behaviour of rock 
+joints in the direct shear test. Rock Mech. Rock Eng. 50, 1141–1155 . 
+Barla, G. , Innaurato, N. , 1973. Indirect tensile testing of anisotropic rocks. Rock Mech. 
+5, 215–230 . 
+Carmona, S. , Aguado, A. , 2012. New model for the indirect determination of the ten- 
+sile stress–strain curve of concrete by means of the Brazilian test. Mater. Struct. 
+45, 1473–1485 . 
+Colback, P.S.B. , 1966. An analysis of brittle fracture initiation and propagation in the 
+Brazilian test. In: First Congress International Society of Rock Mechanics, Lisbon, 
+Portugal, pp. 385–391 . 
+Erarslan, N. , Liang, Z.Z. , Williams, D.J. , 2012. Experimental and numerical studies on 
+determination of indirect tensile strength of rocks. Rock Mech. Rock Eng. 45, 
+739–751 . 
+Erarslan, N. , Williams, D.J. , 2012. Experimental, numerical and analytical studies on 
+tensile strength of rocks. Int. J. Rock Mech. Min. Sci. 49, 21–30 . 
+Fairhurst, C. , 1964. On the validity of the ‘Brazilian’ test for brittle materials. Int. J. 
+Rock Mech. Min. Sci. Geomech. Abstr. 1, 535–546 . 
+García, V.J. , Márquez, C.O. , Zúñiga-Suárez, A.R. , Zuñiga-Torres, B.C. , Villalta–
+Granda, L.J. , 2017. Brazilian test of concrete specimens subjected to different 
+loading geometries: review and new insights. Int. J. Concr. Struct. Mater. 11, 
+343–363 . 
+Goodman, R.E. , 1980. Introduction to Rock Mechanics. Wiley . 
+Hobbs, D.W. , 1964. The tensile strength of rocks. Int. J. Rock Mech. Min. Sci. Ge- 
+omech. Abstr. 1, 385–396 . 
+Hondros, G. , 1959. The evaluation of poisson’s ratio and the modulus of materials 
+of a low tensile resistance by the Brazilian (indirect tensile) test with particular 
+reference to concrete. Aust. J. Appl. Sci. 10, 243–268 . 
+Huang, Y.G. , Wang, L.G. , Lu, Y.L. , Chen, J.R. , Zhang, J.H. , 2015. Semi-analytical and 
+numerical studies on the ﬂattened Brazilian splitting test used for measuring 
+the indirect tensile strength of rocks. Rock Mech. Rock Eng. 48, 1849–1866 . 
+Hudson, J.A. , Brown, E.T. , Rummel, F. ,1 9 7 2 . The controlled failure of rock discs and 
+rings loaded in diametral compression. Int. J. Rock Mech. Min. Sci. Geomech. 
+Abstr. 9, 241–248 . 
+Itasca Consulting Group Inc., 2018. FLAC User’s Manual, Version 8 Minneapolis, Min- 
+nesota . 
+Jonsén, P. , Häggblad, H. ˚A. , 2007. Fracture energy based constitutive models for ten- 
+sile fracture of metal powder compacts. Int. J. Solids Struct. 44, 6398–6411 . 
+Kourkoulis, S.K. , Markides, C.F. , Chatzistergos, P.E. ,2 0 1 2 . The Brazilian disc under 
+parabolically varying load: theoretical and experimental study of the displace- 
+ment ﬁeld. Int. J. Solids Struct. 49, 959–972 . 
+Langford, J.C. , Perras, M.A. , 2014. Obtaining reliable estimates of intact tensile 
+strength. In: 48th US Rock Mechanics / Geomechanics Symposium, Minneapolis, 
+MN, USA. ARMA, pp. 14–7269 . 
+Li, D. , Wong, L.N.Y. , 2013. The Brazilian disc test for rock mechanics applications: 
+review and new insights. Rock Mech. Rock Eng. 46, 269–287 . 
+Ma, C.-C. , Hung, K.-M. , 2008. Exact full-ﬁeld analysis of strain and displacement for 
+circular disks subjected to partially distributed compressions. Int. J. Mech. Sci. 
+50, 275–292 . 
+Markides, C.F. , Kourkoulis, S.K. , 2012. The stress ﬁeld in a standardized Brazilian 
+disc: the inﬂuence of the loading type acting on the actual contact length. Rock 
+Mech. Rock Eng. 45, 145–158 . 
+Markides, C.F. , Kourkoulis, S.K. , 2016. The inﬂuence of jaw’s curvature on the results 
+of the Brazilian disc test. J. Rock Mech. Geotech. Eng. 8, 127–146 . 
+Masoumi, H. , 2013. Investigation into the Mechanical Behaviour of Intact Rock at 
+Different Sizes PhD thesis. UNSW Australia, Sydney . 
+Masoumi, H. , Bahaaddini, M. , Kim, G. , Hagan, P. , 2014. Experimental investigation 
+into the mechanical behavior of Gosford sandstone at different sizes. 48th US 
+Rock Mechanics/Geomechanics Symposium. American Rock Mechanics Associa- 
+tion . 
+Masoumi, H. , Douglas, K.J. , Russell, A.R. , 2016. A bounding surface plasticity model 
+for intact rock exhibiting size-dependent behaviour. Rock Mech. Rock Eng. 49, 
+47–62 . 
+Masoumi, H. , Horne, J. , Timms, W. , 2017a. Establishing empirical relationships for 
+the effects of water content on the mechanical behavior of Gosford sandstone. 
+Rock Mech. Rock Eng. 50, 2235–2242 . 
+Masoumi, H. , Serati, M. , Williams, D.J. , Alehossein, H. , 2017b. Size dependency of 
+intact rocks with high brittleness: a potential solution to eliminate secondary 
+fractures in Brazilian test. In: 51st US Rock Mechanics/Geomechanics Sympo- 
+sium, San Francisco, California, USA, p. 0843 . 
+Meng, J.J. , Cao, P. , Zhang, K. , Tan, P. , 2013. Brazil split test of ﬂattened disk and rock 
+tensile strength using particle ﬂow code. J. Cent. South Univ. 44, 2454–2499 . 
+
+
+===== PAGE 12/12 =====
+12 M. Bahaaddini, M. Serati and H. Masoumi et al. / International Journal of Solids and Structures 180–181 (2019) 1–12 
+Potyondy, D.O. , 2012. A ﬂat-jointed bonded-particle material for hard rock. 46th U.S. 
+Rock Mechanics / Geomechanics Symposium . 
+Pros, A. , Díez, P. , Molins, C. , 2011. Numerical modeling of the double punch test for 
+plain concrete. Int. J. Solids Struct. 48, 1229–1238 . 
+Serati, M. , Alehossein, H. , Williams, D.J. , 2014. 3D Elastic solutions for laterally 
+loaded discs: generalised Brazilian and point load tests. Rock Mech. Rock Eng. 
+47, 1087–1101 . 
+Serati, M. , Alehossein, H. , Williams, D.J. , 2015. Estimating the tensile strength of su- 
+per hard brittle materials using truncated spheroidal specimens. J. Mech. Phys. 
+Solids 78, 123–140 . 
+Serati, M. , Alehossein, H. , Erarslan, N. , 2016. The Brazilian disc test under a non-uni- 
+form contact pressure along its thickness. Rock Mech. Rock Eng. 49, 1573–1577 . 
+Serati, M. , Masoumi, H. , Williams, D.J. , Alehossein, H. ,2 0 1 7 a . Modiﬁed Brazilian 
+test for indirect measurement of tensile strength of brittle materials. In: 51st 
+US Rock Mechanics / Geomechanics Symposium, San Francisco, California, USA, 
+pp. 2983–2987 . 
+Serati, M. , Williams, D.J. , Ingunza, M. , Quintero, S. , 2017b. Effect of waste additives 
+on mechanical strength of ﬁred clay bricks. In: 32nd International Conference 
+on Solid Waste Technology and Management, Philadelphia, PA, USA, pp. 89–97 . 
+Sharrock, G.B. , Akram, M.S. , Mitra, R. , 2009. Application of synthetic rock mass mod- 
+eling to estimate the strength of jointed sandstone. 43rd U.S. Rock Mechanics 
+Symposium & 4th U.S. - Canada Rock Mechanics Symposium. American Rock 
+Mechanics Association . 
+Swab, J.J. , Yu, J. , Gamble, R. , Kilczewski, S. , 2011. Analysis of the diametral com- 
+pression method for determining the tensile strength of transparent magnesium 
+aluminate spinel. Int. J. Fract. 172, 187–192 . 
+Ulusay, R. , Hudson, J.A. , 2007. The Complete ISRM Suggested Methods for Rock Char- 
+acterization, Testing and Monitoring: 1974-2006. International Society of Rock 
+Mechanics. Compilation arranged by the ISRM Turkish National Group . 
+Wang, Q.Z. , Jia, X.M. , Kou, S.Q. , Zhang, Z.X. , Lindqvist, P.A. , 2004. The ﬂattened 
+Brazilian disc specimen used for testing elastic modulus, tensile strength and 
+fracture toughness of brittle rocks: analytical and numerical results. Int. J. Rock 
+Mech. Min. Sci. 41, 245–253 . 
+Wei, X.X. , Chau, K.T. , 2013. Three dimensional analytical solution for ﬁnite circular 
+cylinders subjected to indirect tensile test. Int. J. Solids Struct. 50, 2395–2406 . 
+Wijk, G. , 1978. Some new theoretical aspects of indirect measurements of the ten- 
+sile strength of rocks. Int. J. Rock Mech. Min. Sci. Geomech. Abstr. 15, 149–160 . 
+Wright, P.J.F. , 1956. Comments on an indirect tensile test on concrete cylinders. Mag. 
+of Concr. Res. 8, 4 8–4 9 . 
+Yu, Y. , Zhang, J. , Zhang, J. , 2009. A modiﬁed Brazilian disk tension test. Int. J. Rock 
+Mech. Min. Sci. 46, 421–425 . 

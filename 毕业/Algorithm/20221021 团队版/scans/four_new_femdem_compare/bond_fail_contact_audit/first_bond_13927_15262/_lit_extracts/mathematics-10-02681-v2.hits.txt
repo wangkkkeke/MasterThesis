@@ -1,0 +1,120 @@
+Failure Transition and Validity of Brazilian Disc Test under
+1 School of Resources and Safety Engineering, Central South University, Changsha 410083, China;
+Abstract: The Brazilian disc test is a popular tensile strength test method for engineering materials.
+The fracture behavior of specimens in the Brazilian disc test is closely related to the validity of the
+tensile stress value is located within 18 mm (0.7 times the disc radius) of the vertical range of the disc
+center under different loading conﬁgurations. In small diameter rods loading, the invalid tensile
+strength is obtained because the crack initiation and plastic strain is at the end of the disc. The crack
+initiation points of ﬂat platen loading and curved jaws loading are all within the center of the disc,
+and the valid tensile strength can be obtained. The tensile strength test results under different loading
+platen loading and curved jaws loading are both 1%. The curved jaws loading is the most suitable for
+measuring the tensile strength of brittle materials such as rock, followed by ﬂat platen loading. The
+small diameter rods loading is not recommended for the Brazilian test.
+Keywords: Brazilian disc test; numerical simulation; crack evolution; failure mode; indirect
+The tensile strength of brittle materials such as rock is far less than the compressive
+strength. The initiation and development of a tensile crack is an important factor leading to
+or Brazilian test [6–8]. In addition, the macroscopic shear cracks of brittle materials under
+tensile micro-cracks [9–12]. In order to measure the tensile strength of brittle materials, the
+Brazilian test was put forward by Carneiro and Akazawa [13,14]. At present, the Brazilian
+disc test is still a popular tensile strength test method because its specimen preparation and
+test procedures are much more convenient than the uniaxial tensile test [15–19].
+The loading conﬁguration for the Brazilian disc test were originally ﬂat loading platens.
+In the Brazilian tensile test with ﬂat loading platens, Hudson, Swab et al. observed that the
+crack initiation point and the maximum tensile strain of the Brazilian disc are frequently
+away from the center of the disc under ﬂat platen loading [ 20,21]. It may lead to the
+invalid estimation of tensile strength because it does not accord with the assumptions
+of the Brazilian disc test and the Grifﬁth criterion. As a supplement, the Brazilian tests
+with different loading conﬁgurations were proposed in the past. In addition to ﬂat platen
+loading, the other two popular conﬁgurations are a small diameter rod and curved jaw
+splitting failure along the loading direction [22]. The curved jaw loading can reduce the
+shear stress concentration at the end of the disc [23].
+Among the tensile strength test values, the tensile strength obtained by small diameter
+loading rod is the smallest, the tensile strength obtained by ﬂat platen loading is the second,
+and the tensile strength obtained by curved jaw loading is the largest [24,25]. It should be
+noted that the tensile strength of the small diameter loading rod is signiﬁcantly lower than
+that of the other two kinds of loading, and the tensile strength of curved jaw loading is only
+slightly higher than that of ﬂat platen loading. According to the basic assumption of the
+Brazilian disc test recommended by ISRM, the crack initiation point must be at the location
+of maximum tensile stress [26]. That is, the valid tensile strength can be calculated only
+when the tensile failure occurs ﬁrst at the position of maximum tensile stress under the
+peak load. In the Brazilian disc test under different loading conﬁgurations, the analytical
+solution and numerical simulation results show that the maximum tensile stress appears
+et al. observed that the crack originated in the center of the disc under ﬂat platen loading
+through the strain gages as a crack detector [31]. Through numerical simulation and digital
+tensile strain occurs far away from the center of disc under small diameter rod loading and
+ﬂat platen loading, even at the end of the disc, and the maximum tensile strain appears in
+the center of disc under curved jaw loading. There are still some debates about the validity
+of the Brazilian disc test under different loading conﬁgurations.
+The tensile strength of materials is an important parameter for engineering stability
+analysis and is often obtained through Brazilian tests. Considering that the Brazilian tests
+an invalid tensile strength value of brittle materials. In general, the existing studies mainly
+evaluate the validity of the Brazilian test by the maximum tensile stress distribution and
+the crack initiation point. Few studies have considered the development of the damage
+zone or plastic strain in the disc. Some studies have shown that cracks originate in the
+fracture process zone (damage zone), which is an important basis for judging the initiation
+and propagation of cracks [ 33–35]. In this research, a coupled ﬁnite −discrete element
+method (FDEM) is used to study the crack propagation, stress ﬁeld, and damage (plastic)
+zone of Brazilian discs under three loading conﬁgurations. The validity of three loading
+conﬁgurations is evaluated and some new insights into the Brazilian disc test are presented.
+effective tensile strength value of brittle materials.
+fracturing and crushing process [36]. A hybrid code ELFEN has been increasingly used to
+the code used in this research. The code can simulate the fracture initiation, propagation,
+model (initially expressed as ﬁnite element domain) is satisﬁed, cracks will occur, and the
+The ELFEN formula assumes that the new crack in the quasi −brittle material model
+is related to tensile deformation. The model under compressive load will expand in the
+orthogonal direction of the loading direction due to the Poisson effect, and the crack orig-
+formation of typical shear bands observed in  compression tests is actually a secondary
+process of interaction polymerization of extension cracks [12].
+Figure 1. The crack insertion procedure: (a) failure plane, (b) intra−element fracture, (c) inter−ele-
+The Mohr–Coulomb with Rankine tensile yiel d criterion is used to judge the failure
+of Brazilian discs under different loading configurations. The model includes five material
+parameters: cohesion (c), friction angle (𝜑), expansion angle (𝜓), tensile strength (𝜎
+fied criterion can better describe the shear and tensile failure of the material, as shown in
+Figure 2. Mohr–Coulomb with Rankine tensile yield surface.
+Figure 1. The crack insertion procedure: ( a) failure plane, ( b) intra−element fracture, ( c) inter−
+The ELFEN formula assumes that the new crack in the quasi−brittle material model
+orthogonal direction of the loading direction due to the Poisson effect, and the crack
+the formation of typical shear bands observed in compression tests is actually a secondary
+The Mohr–Coulomb with Rankine tensile yield criterion is used to judge the failure of
+Brazilian discs under different loading conﬁgurations. The model includes ﬁve material
+parameters: cohesion (c), friction angle (ϕ), expansion angle (ψ), tensile strength (σt), and
+criterion can better describe the shear and tensile failure of the material, as shown in
+The Mohr–Coulomb with Rankine tensile yield criterion combines the Mohr–Coulomb
+yield criterion and the Rankine tensile yield criterion. The Mohr–Coulomb yield criterion
+is used to judge shear failure and is described by:
+where τ is the shear stress, c is the cohesion, σn is the normal pressure, and ϕ is the friction
+angle. The Rankine tensile yield criterion is used to judge tensile failure and isdescribed by:
+where σi is the principal stress and σt is the tensile strength. The cohesion of model
+decreases after plastic strain occurs, and the tensile strength is softened by the decrease in
+cohesion, as shown in Equation (3). This ensures that there is always normal stress on the
+The stress−strain relationship of the discrete crack model is shown in Figure 3, which
+includes an elastic part and a softening (plastic) part [44], and damage begins after peak
+intensity. The cracks can be introduced in a direction perpendicular to the principal strain
+The Mohr–Coulomb with Rankine tensile yield criterion combines the Mohr–Cou-
+lomb yield criterion and the Rankine tensile yield criterion. The Mohr–Coulomb yield cri-
+terion is used to judge shear failure and is described by:
+Where 𝜏 is the shear stress, 𝑐 is the cohesion, 𝜎௡ is the normal pressure, and 𝜑 is the
+friction angle. The Rankine tensile yield criterion is used to judge tensile failure and is
+where 𝜎௜ is the principal stress and 𝜎௧ is the tensile strength. The cohesion of model de-
+Figure 3. The stress−strain curve of discrete crack model.
+In the post−peak region, the rotational crack formulation shows the anisotropic dam-
+damage evolution of the linear strain softening curve is defined by:
+In the post−peak region, the rotational crack formulation shows the anisotropic
+damage evolution of the linear strain softening curve is deﬁned by:
+where Et is the tangential softening modulus. The fracture energy Gf is an important
+cracks per unit area, which is deﬁned as:
+where σ is the tensile stress and u is the tensile displacement. The fracture energy is related
+The localized bandwidth lc of the linear slope softening model is integrated to obtain:
+The three loading conﬁgurations commonly used in Brazilian testing are small diame-
+ter rod, ﬂat plate, and curved jaw. As shown in Figure 4, three Brazilian disc models with
+platens (Type II), and curved loading jaws (Type III). The diameter of Brazilian discs is
+Figure 4. Three Brazilian disc models and meshes under different loading configurations. (a) small
+diameter loading rods (Type I), (b) flat loading platens (Type II), and (c) curved loading jaws (Type
+used to record the load–displacement data.
+Table 1. Material properties adopted in Brazilian test.
+The load and displacement are recorded th rough the loading plate. The horizontal
+displacement curve for the Type I Brazilian disc testing. The peak load and peak displace-
+ment are 20.7 kN and 0.189 mm, respectively. The load–displacement curve before the
+Figure 4. Three Brazilian disc models and meshes under different loading conﬁgurations. (a) small
+diameter loading rods (Type I), (b) ﬂat loading platens (Type II), and (c) curved loading jaws (Type
+The mechanical parameters of a granite are selected as the parameters of the Brazilian

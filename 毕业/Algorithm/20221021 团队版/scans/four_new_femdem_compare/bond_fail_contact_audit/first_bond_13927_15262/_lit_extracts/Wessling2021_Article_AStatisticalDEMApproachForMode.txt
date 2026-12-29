@@ -1,0 +1,1118 @@
+
+
+===== PAGE 1/17 =====
+Computational Particle Mechanics
+https://doi.org/10.1007/s40571-021-00434-w
+A statistical DEM approach for modelling heterogeneous brittle
+materials
+Albin Wessling 1 · Simon Larsson 1 · Pär Jonsén 1 · Jörgen Kajberg 1
+Received: 28 May 2021 / Revised: 17 August 2021 / Accepted: 19 August 2021
+© The Author(s) 2021
+Abstract
+By utilizing numerical models and simulation, insights about the fracture process of brittle heterogeneous materials can be
+gained without the need for expensive, difﬁcult, or even impossible, experiments. Brittle and heterogeneous materials like rocks
+usually exhibit a large spread of experimental data and there is a need for a stochastic model that can mimic this behaviour. In
+this work, a new numerical approach, based on the Bonded Discrete Element Method, for modelling of heterogeneous brittle
+materials is proposed and evaluated. The material properties are introduced into the model via two main inputs. Firstly, the
+grains are constructed as ellipsoidal subsets of spherical discrete elements. The sizes and shapes of these ellipsoidal subsets
+are randomized, which introduces a grain shape heterogeneity Secondly, the micromechanical parameters of the constituent
+particles of the grains are given by the Weibull distribution. The model was applied to the Brazilian Disc Test, where the
+crack initiation, propagation, coalescence and branching could be investigated for different sets of grain cement strengths and
+sample heterogeneities. The crack initiation and propagation was found to be highly dependent on the level of heterogeneity
+and cement strength. Speciﬁcally, the amount of cracks initiating from the loading contact was found to be more prevalent
+for cases with higher cement strength and lower heterogeneity, while a more severe zigzag shaped crack pattern was found
+for the cases with lower cement strength and higher heterogeneity. Generally, the proposed model was found to be able to
+capture typical phenomena associated with brittle heterogeneous materials, e.g. the unpredictability of the strength in tension
+and crack properties.
+Keywords Bonded DEM · Heterogeneous brittle materials · Fracture · Brazilian disc · Weibull
+1 Introduction
+The fracture process of brittle heterogeneous materials is of
+vital importance for several industries. While the mechanical
+response of these materials is dependent on the mechanical
+properties of its constituent minerals or materials, disconti-
+nuities within the material signiﬁcantly affects the response
+as well. For example, on a micromechanical scale these dis-
+continuities may consist of microcracks, pores and grain
+boundaries cementing the different minerals together. Fur-
+ther, the grains can exhibit geometrical heterogeneities due
+to grain size, shape and orientation, but also mechanical
+heterogeneity due to varying strengths and elastic proper-
+ties. Apart from the effect on the mechanical response, the
+B Albin Wessling
+albin.wessling@ltu.se
+1 Division of Mechanics of Solid Materials, Luleå University of
+Technology, 97187 Luleå, Sweden
+micromechanical discontinuities also inﬂuences the initia-
+tion, propagation and coalescence of cracks, which are well
+known to be key aspects of the fracture process. By utilizing
+numerical models and simulation, these phenomena can be
+studied in a controlled environment and give valuable insight
+into aspects of the fracture process that would otherwise
+be expensive, difﬁcult or even impossible to obtain exper-
+imentally. These insights based on numerical simulations
+can increase the knowledge and understanding of processes
+involving the fracture of brittle heterogeneous materials,
+which in turn can aid for optimizing e.g. rock drilling in
+geothermal applications or the comminution process in min-
+ing industries.
+Within the framework of the traditional Finite Element
+Method (FEM), several recent publications with emphasis on
+modelling of heterogeneous brittle materials can be found.
+Saadati et. al. investigated the fracture of granite by combin-
+ing a plasticity model of compression and a damage model
+for tension [ 42]. Here, the closure of pores due to compres-
+123
+
+
+===== PAGE 2/17 =====
+Computational Particle Mechanics
+sion was represented by an irreversible volumetric strain,
+affecting the bulk modulus of the material and making the
+material more compact. Further, by employing a weakest
+link approach based on the Weibull distribution [51], defects
+with different orientations and dimensions were distributed
+within the model, and a cohesive model was employed to
+capture the residual strength at the crack. Using the edge-
+on impact test, the authors found that the model was in
+agreement with experimental results with regards to crack
+density and fracture pattern. This model approach has later
+been applied to investigate the effects of preexisting cracks
+on tensile strength of granite subjected to high strain rates
+[41] and the contact-induced damage from cyclic and mono-
+tonic indentation of granite [34]. A micromechanical fracture
+model of a heterogeneous ceramic composite was developed
+by Zhai and Zhou [ 56]. Here, the arbitrary microstructure
+was explicitly accounted for and the authors were able to
+analyse the crack propagation and branching. Saksala et. al.
+investigated the applicability of polygonal ﬁnite elements
+for 2D for rock mechanics where the mesostructure of the
+rock was represented by assigning material properties of con-
+stituent minerals to different elements [43]. Although lacking
+of predictability, the authors concluded that the model is suit-
+able for rock mechanics. A statistical approach for modelling
+heterogeneous concrete, where the different phases were rep-
+resented by a statistical distribution of constituent phases,
+has previously been developed within the framework of FEM
+[36]. For heterogeneous material a combined FEM and a non-
+linear cohesive model to simulate compacted metal powder
+was presented and validated in [ 21]. Furthermore, a devel-
+oped version of the model including a nonlinear elastic model
+was reported in [ 22].
+Even though some insight can be gained by using a
+continuum method, this approach is inherently limited for
+describing the fracture process of a discontinuous material,
+such as rock [ 38]. In contrast to the continuum methods,
+the damage onset of direct methods are modelled directly
+by tracking the formation and propagation of each microc-
+rack. One such direct method is the Discrete Element Method
+(DEM), originally formulated by Cundall and Strack [ 7,8]
+for modelling of granular assemblies. Here, the assembly is
+represented by a set of rigid spheres that interact through con-
+tact laws at their contact interface. This method has found
+a widespread application for simulations of industrial pro-
+cesses involving granular media, such as for wet stirred mills
+[26,27], tumbling mills [ 20,23], and other large-scale indus-
+trial processes [ 5]. An extension to the conventional DEM
+is the Bonded-Particle Model (BPM) [ 38], where, in paral-
+lel with the DEM contact, a set of linear elastic springs, or
+parallel-bonds, are distributed between the particles. These
+bonds can transmit force and moment between two con-
+tacting particles and if the corresponding stress exceeds the
+pre-described strength, the bond breaks. Spontaneous crack
+initiation occurs on a micromechanical scale with a broken
+bond, propagates through the media through more broken
+bonds and coalesce with other cracks to form larger fracture
+planes. In this way, the BPM is able to naturally describe
+the initiation, propagation and coalescence of cracks within
+brittle heterogeneous materials.
+Ever since its formulation, the BPM has been a widely
+popular tool for investigating problems involving brittle frac-
+ture. Examples where the BPM has been applied to industrial
+processes can be found for rock indentation [ 15,58], drilling
+of soil [48] and rock [45] and rock cutting [16,39]. The BPM
+has also been proven to be a suitable framework for virtually
+reproduce the fracture process of brittle materials for com-
+mon experimental methods, such as the uniaxial compression
+test of concrete [49] and granite [55] as well as the Brazilian
+disc test of transversely isotropic rock [ 53]. The calibration
+process is often conducted by trial-and-error; however, more
+intelligent methods have been utilized, e.g. using a local
+constitutive model [ 33], employing a dimensional analysis
+of the micromechanical parameters [ 40] or using calibra-
+tion schemes based on uniaxial and triaxial tests [ 50]. Some
+simulations based on the BPM have been found to exhibit
+unrealistically low compression to tension ratios, making
+it impossible to match both the compressive and tensile
+strength for some cases. As the authors stated in the orig-
+inal formulation of the BPM [ 38], this mismatch is probably
+due to the use of spherical grains and could be reduced by uti-
+lizing more complex-shaped and highly interlocked grains.
+This has been explored by other authors, such as increas-
+ing the interlocking of particles by increasing the interaction
+range [44] and utilizing clumped particles to represent irreg-
+ular grains [ 4]. It has also been shown that employing a
+displacement-softening contact law [ 31] reduces this issue.
+Another solution to this issue is the Grain-Based Model
+(GBM) [ 37], where the irregular grains are represented by
+polygonal elements, ﬁlled with parallel-bonds, that are con-
+nected to each other through smooth-joint interfaces [ 18].
+This approach has been used to evaluate phenomena con-
+nected to damage evolution and microcracking of granite
+[14] and the effect of pre-existing cracks [ 57] and grain size
+heterogeneity effect [35] of crystalline rocks.
+In the original formulation of the BPM, the heterogeneity
+of the rock material is introduced by the particle size distri-
+bution. Other approaches for introducing heterogeneity with
+the BPM is the use of irregular grain shapes and statistical
+distributions of the micromechanical parameters of the BPM,
+both of which have been used before in the literature, see e.g.
+the grain-based approaches in [14,29]. However, no study can
+be found regarding the repeatability of results, such as crack
+properties and macromechanical strength, when using these
+approaches. To this end, the present study uses the BPM to
+evaluate the effects that variations of grain properties have
+on the macroscopic repeatability. A new approach for rep-
+123
+
+
+===== PAGE 3/17 =====
+Computational Particle Mechanics
+Fig. 1 A schematic view of the Brazilian disc test
+resenting the heterogeneous brittle materials is presented,
+where the grains are randomly assigned to the rock model
+as irregular ellipsoids throughout the body. Compared to the
+aforementioned grain-based methods, the current model does
+not consider speciﬁc constituent minerals. Instead, a more
+holistic approach is used, where each grain obtains its mean
+micromechanical parameters from the Weibull distribution.
+The model is applied to the Brazilian disc test, where the
+initiation, propagation and coalescence of cracks as well as
+macroscopic tensile strength are evaluated for different het-
+erogeneities and intergranular cementing strengths.
+2 Materials and methods
+This section covers the methodology used in this study.
+This includes a description of the Brazilian Disc Test (BDT)
+and fundamental theory about the Discrete Element Method
+(DEM) and Bonded-Particle Method (BPM). The proposed
+model is also described in this section, i.e. the grain genera-
+tion process and grain cementing. Lastly, the numerical cases
+investigated in this study are described.
+2.1 Brazilian disc test
+The diametral compression test, or Brazilian Disc Test
+(BDT), is an experimental method for measuring the indi-
+rect tensile strength of brittle materials, such as concretes [3]
+and rocks [ 6,28], but also for compact powders [ 21]. In this
+test, a circular disc is compressed diametrically over a ﬁnite
+arc of length 2α, see Fig. 1, which induces tensile stresses to
+a zone close to the vertical centre line of the specimen. For a
+distributed compressive load F, applied to a disc of diameter
+D and thickness t, Hondros showed that the induced tensile
+stress at the centre of the disc is given by [ 2,13]
+σt = 2F
+π Dt (1)
+It is important to note that the indirect tensile strength
+obtained from Eq. ( 1) is only an estimation of the tensile
+strength as obtained from direct testing methods. Further,
+the splitting crack has to initiate at the centre of the disc in
+order for the test to be accurate. This is seldom the case,
+however, as the initiation point is known to deviate from the
+centre [10] and even initiating from the loading plates [ 46].
+Cracks initiating from loading plates are more prevalent for
+versions of the test that uses ﬂat loading plates, such as the
+version suggested by ASTM [1], due to the stress concentra-
+tion associated with the point load. The curved loading jaws
+reduces the stress concentrations at the loading point [ 32]
+and is the ISRM recommended method. The suggested jaw
+radius is 1.5 times the radius of the sample, i.e. R
+P = 1.5RS ,
+which results in a contact arc of approximately 2 α = 10◦,
+see Fig. 1.
+Even though the BDT has inherent challenges, it is still
+the preferred method for measuring the tensile strength of
+heterogeneous brittle materials due to its simplicity com-
+pared to direct methods. The crack initiation and propagation
+of the BDT, as well as the validity and applicability of the
+method, is still researched today [28]. In the present work, the
+quasi-static BDT was simulated in order to evaluate the capa-
+bilities of the suggested numerical model. Further, in order
+to increase the knowledge about the test itself, the crack ini-
+tiation, propagation and coalescence of cracks as well as the
+predicted tensile strength were evaluated.
+2.2 Discrete element method
+In the Discrete Element Method (DEM), the granular mate-
+rial is modelled using a set of rigid discrete spheres [ 7,8].
+A key feature about the DEM is the individual treatment of
+each element—the motion of each sphere is resolved through
+the integration of Newton’s second law,
+mi
+dvi
+dt = Fi (2)
+where mi andvi are the mass and velocity of particlei, respec-
+tively. The total force acting on particle i m a yb ee x p r e s s e d
+as
+Fi = Fext
+i +
+n j∑
+j=1
+Fij (3)
+123
+
+
+===== PAGE 4/17 =====
+Computational Particle Mechanics
+where Fext
+i are the external forces, such as gravity, n j is
+the number of neighbouring particles and Fij are the con-
+tact forces between particles i and j. The angular motion is
+governed by
+Ii
+dωi
+dt =
+∑
+j
+Mij (4)
+where Ii and ωi is the moment of inertia and angular velocity
+of particle i, respectively, and Mij is the applied torque from
+particle j.
+In the present study, the contact forces between particles
+are represented by a linear spring-dashpot model for both the
+normal and tangential direction [ 24,30]. In total, there are
+ﬁve governing parameters for particle-particle interaction,
+namely normal and shear spring constants, k
+n and ks , normal
+and tangential damping coefﬁcients, cn and ct ,a sw e l la s
+the sliding friction μ. In order to obtain the velocities from
+Eqs. (2) and (4), an explicit time integration scheme was used
+in the present study.
+In order to model a solid body of rock material, the DEM
+was extended to the BPM by Potyondy and Cundall [ 38].
+Here, the rock is described as an assembly of cemented par-
+ticles. This cementing, or bonding, of the particles work in
+parallel with the standard DEM formulation. These bonds
+can break and the failure criteria are expressed as
+¯σ
+max = − ¯Fn
+A +
+⏐⏐ ¯Ms⏐⏐ ¯R
+I ≥ σc (5)
+¯τmax =
+⏐⏐ ¯Fs⏐⏐
+A +
+⏐⏐ ¯Mn⏐⏐ ¯R
+J ≥ τc (6)
+where A is the bond area and I and J are the moment and
+polar moment of inertia of the bond. The radius of the bond
+between two particles A and B is given as the minimum
+of the bonding particles radii, i.e. ¯R = ¯λ min(R A, R B).I n
+this study, a homogeneous particle radius was used and the
+radius multiplier ¯λ was set to unity. The tensile and shear
+bond strengths are represented by σc and τc, respectively,
+and the bond breaks permanently and instantaneously once
+either the tensile stress or shear stress exceeds its limit value.
+The bond forces ( ¯F
+n and ¯Fs ) and moments ( ¯Mn and ¯Ms )a r e
+calculated incrementally each time step according to
+⎧
+⎪⎪⎪⎪
+⎨
+⎪⎪
+⎪⎪⎩
+/Delta1¯F
+n = ¯kn A/Delta1U n
+/Delta1¯Fs =− ¯ks A/Delta1U s
+/Delta1¯Mn =− ¯ks J/Delta1θn
+/Delta1¯Ms =− ¯kn I/Delta1θs
+(7)
+where ¯kn and ¯ks is the normal and shear bond stiffness,
+respectively. The relative displacement and rotation in Eq. (7)
+Fig. 2 A two-dimensional representation of the interaction range ¯β
+are represented by/Delta1U n/s and /Delta1θn/s .I nE q s .(5–7) the upper
+index n and s denotes the normal and shear direction, respec-
+tively. The BPM also utilize a local non-viscous damping ¯α
+in order to account for the energy dissipation from e.g. inter-
+nal friction. The damping force applied to each particle is
+given by [38]
+Fd
+i =− α|Fi| sign(vi) (8)
+Lastly, the amount of particle interlocking is controlled via
+the interlocking range ¯β. In other words, ¯β is the perimeter
+to perimeter distance that allow for bonding between two
+discrete element spheres, see Fig. 2.
+To conclude, apart from the particle radius, the BPM has a
+total of 11 input parameters, whereof ﬁve of them are related
+to the original DEM formulation, kn , ks ,cn , cs and μ, and
+ﬁve of them are related to the bonds between the particles,
+¯kn , ¯ks , ¯σc, ¯τc, ¯β and ¯α. The parameter values used in this
+study are presented and motivated in Sect. 2.5.
+2.3 Grain generation process
+In the proposed numerical model for brittle heterogeneous
+materials, the heterogeneity properties was introduced into
+the BPM in two ways. Firstly, the grains are constructed
+as ellipsoidal subsets of spherical discrete elements. The
+sizes and shapes of these ellipsoidal subsets are random-
+ized, which introduces a grain shape heterogeneity, see
+Fig. 3. Secondly, the intragranular structure was constructed
+using parallel bonds with mean micromechanical param-
+eters chosen according to the Weibull distribution. Four
+123
+
+
+===== PAGE 5/17 =====
+Computational Particle Mechanics
+Fig. 3 The grain generation process of samples for the Brazilian disc
+test, where the grains are represented by ellipsoidal subsets of discrete
+element spheres. The different greyscale colouring represents the mean
+micromechanical strength of the grains, where a darker colour cor-
+responds to weaker grains. The yellow particles corresponds to grain
+boundaries. Initial node distribution ( a), an example of a sample with
+equal grain radii distributions for x, y and z (b), an example of an
+anisotropic sample with a preferred grain direction, i.e. the radii distribu-
+tion of the x-direction is larger than for the other directions (c), example
+of a regular ellipsoidal subset of discrete spheres ( d) and examples of
+irregular ellipsoidal subset of discrete spheres ( e–f)
+micromechanical parameters were governed by the Weibull
+distribution: the normal and shear stiffness and the tensile
+and shear strengths. The probability density function for a
+micromechanical parameter η is given by [ 51]
+f (η, η
+0, m) = m
+η0
+( η
+η0
+) m− 1
+e−(η/η0)m
+(9)
+where η0 is the scale parameter and m is the shape parameter
+(or heterogeneity index). A larger variation is obtained for
+a smaller shape parameter, i.e. a smaller value of the shape
+parameter corresponds to a more heterogeneous distribution
+of the microparameter. For the case of a very large value of
+the shape parameter, above 10
+6, the distribution is practically
+constant. The cumulative Weibull distribution function for
+different shape parameters is shown in Fig. 4.
+For a given sample geometry discretized with rigid spheres
+of uniform size, such as the one in Fig. 3a, the grains were
+distributed throughout the body by performing the following
+steps:
+1. A parent discrete element sphere was randomly selected
+within the domain and the mean grain micromechanical
+properties were obtained from the Weibull distribution.
+2. A randomized ellipsoid was created around the parent
+discrete element sphere by generating the radii uniformly,
+i.e.
+0.4 0.6 0.8 1 1.2 1.4 1.6
+X
+0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1
+P( X)
+m = 5
+m = 15
+m = 30
+m = 106
+Fig. 4 The cumulative Weibull distribution for different shape param-
+eters m
+Rx, Ry, Rz ∼ U(Rmin, Rmax) (10)
+where U(Rmin, Rmax) is the uniform distribution between
+Rmin and Rmax.
+3. All particles within the ellipsoid were bound together
+within ±10 % of the mean grain values and then excluded
+from future grain bonding.
+4. Steps (1)–(3) were repeated until no particles were left.
+123
+
+
+===== PAGE 6/17 =====
+Computational Particle Mechanics
+An example of a generated sample for the Brazilian disc test
+can be seen in Fig. 3b. Here, a particle radius of 0.1 mm and
+(Rmin, Rmax)x,y,z = (0.9, 2.9) mm were used, resulting in a
+grain size distribution of 0.5–4 mm. This sample conﬁgura-
+tion was used for the main part of the study. A few samples
+with anisotropic grains were also evaluated. These samples
+were created by allowing the grains to be slightly elongated
+within the x direction, (R
+min, Rmax)x = (0.9, 5) mm, and
+slightly shorter along the y and z direction, (Rmin, Rmax)y,z
+= (0.9, 1.55) mm.
+The ﬁrst few grains generated were likely to be ellipsoidal,
+as seen in Fig. 3d. As more particles were excluded from
+bonding, more irregular grain shapes were obtained, such as
+the ones seen in Fig. 3e, f. It should be noted that, due to
+limitations of the software used in this study, no possibility
+for continuous Weibull distribution of the grain microparam-
+eters was possible. Instead, 1500 values of each parameter
+were considered sufﬁcient and were distributed to the grains.
+Further, the normal and shear bond strengths were coupled,
+with the consequence that a lower normal strength is followed
+by a lower shear strength, and vice versa. For the generated
+samples in Fig. 3, and throughout this work, the greyscale
+colouring denotes the average strengths of the grains, with
+black denoting the weakest grains.
+2.3.1 Grain cementing model
+In order to obtain a statistical variation for the intergranu-
+lar binding, a cementing model with properties based on the
+grains being bound was used. Given a rock body with dis-
+tributed subsets of discrete spheres (or grains), the cementing
+process is as follows. First, one of the subsets in the rock body
+is selected at random. Let this random subset be denoted by
+G
+i . The neighbouring subsets G j are then identiﬁed as the
+subsets that have discrete spheres within interaction range ¯β
+of the discrete spheres of subset Gi . In other words, G j is a
+neighbour of Gi if, for all sets of distances dij between con-
+stituent discrete spheres of the two subsets, any dij ≤ ¯β.
+The particles of G j within interlocking range of Gi are
+then cemented together using parallel bonds with normal and
+shear strengths according to
+{
+¯σij
+c = C f ·¯σi
+c
+¯τij
+c = C f ·¯τi
+c
+(11)
+where ¯σij
+c and ¯τij
+c are the normal and shear bond strength of
+the cement, ¯σi
+c and ¯τi
+c are the mean normal and shear bond
+strengths of grain Gi and C f is the cement scaling param-
+eter. The process is repeated until all grain pairs have been
+identiﬁed and cemented together. Within this work, the grain
+boundaries are highlighted by yellow discrete spheres, e.g.
+Fig. 5 The sample and loading jaw conﬁguration used for the simula-
+tions of the Brazilian disc test. The samples have a diameter of 25 mm
+and a thickness of 5 mm. The jaws have radius 18.75 mm
+as in Fig. 3; however, only half of the boundary nodes (the
+ones associated with the grain Gi , see above) are visible for
+clarity. It should be noted that, using this cementing proce-
+dure, some of the discrete spheres represents pure cement
+between two grains instead of the grain itself.
+2.4 Numerical setups
+For the numerical setup of the BDT, the standard proce-
+dures established by ISRM [ 2] were employed. However,
+the standard suggests a sample diameter of at least 10 times
+the largest grain size. The largest grain size of the samples
+generated within this study is roughly 4 mm, which would
+require a sample diameter of at least 40 mm. For the sake of
+computational efﬁciency, a sample diameter of 25 mm was
+used instead. The thickness of all the samples was 5 mm,
+which is the smallest allowed thickness for a diameter of 25
+mm.
+The radius of the loading jaws was set to 1.5 times the
+sample radius (18.75 mm), which should keep the contact
+arc between 5
+◦ and 10◦ (depending on the deformability of
+the jaws and sample) [28]. The numerical setup can be seen in
+Fig. 5. The compressive loading was applied via a prescribed
+velocity of the upper jaw. In order to select an appropriate
+loading jaw velocity, with regards to computational time and
+the explicit time integration scheme, the effects that the veloc-
+ity had on the mechanical response and predicted strength
+was evaluated, see Fig. 6. As can be seen from this test, apart
+from the oscillations, there was almost no impact from load-
+ing jaw velocity due to the high amount of damping present in
+the model (see Sect.2.5). A velocity of 0.3 mm/s gave a stable
+123
+
+
+===== PAGE 7/17 =====
+Computational Particle Mechanics
+Fig. 6 The loading jaw velocity effect on the mechanical response of
+the numerical setup of the Brazilian disc test. The black curves are
+examples of Brazilian disc tests of granite [ 52]
+loading and was used for all simulations. The BDT samples
+were discretized with particles of uniform radii R = 0.1 mm,
+resulting in roughly 313,000 particles. For each loading jaw,
+a linear elastic FEM representation of approximately 3,000
+solid hexagonal elements were used with elastic modulus 210
+GPa and Poisson’s ratio 0.3.
+In order to evaluate the proposed model, a large set of sam-
+ples was generated and simulated. Two key parameters of the
+model were varied simultaneously—the cement scale factor
+C
+f and the Weibull shape parameter m—and 10 samples
+were simulated for each pair of parameters. Three cement
+scale factors, C
+f = 0.25, C f = 0.50 and C f = 0.75, were eval-
+uated for three different shape parameters, m = 5, m = 15
+and m = 30. Further, 10 anisotropic samples, withC f =0 . 2 5
+and m = 15, were generated and simulated twice (loaded
+once along the z-direction and once along the x-direction).
+In total, 100 samples were generated and 110 simulations
+were conducted. A summary of the different cases can be
+seen in Table 1. With regards to the BDT, the predicted ten-
+sile strength and crack properties were evaluated in detail. It
+should be noted that this study does not concern a speciﬁc
+material. Instead, the results focus on the versatility of the
+model and the complexity of the BDT.
+2.5 Calibration
+A challenge with the BPM is the extensive calibration pro-
+cedure required to determine the set of microparameters that
+describes the macroscopic behaviour of the target material.
+This section describes the simpliﬁed calibration procedure
+used to determine the 11 parameters of the DEM and BPM,
+as described in Sect. 2.2. A common approach for deter-
+mining the parameters is to simulate the BDT and Uniaxial
+Table 1 The cement scaling factors of Eq. ( 13) and shape parameters
+of Eq. (9) used for the different cases
+Case Cement scale factor C f Shape parameter m
+10 . 2 5 5
+20 . 2 5 1 5
+30 . 2 5 3 0
+40 . 5 0 5
+50 . 5 0 1 5
+60 . 5 0 3 0
+70 . 7 5 5
+80 . 7 5 1 5
+90 . 7 5 3 0
+10
+∗ 0.50 15
+∗The anisotropic sample conﬁguration was used
+Compression Test (UCT). Then, by trial-and-error, the set of
+parameters that yields the correct macroscopic behaviour in
+terms of compressive and tensile strength, elastic modulus
+as well as failure mode are chosen. As this topic has been
+explored extensively by other authors, see e.g. the local con-
+stitutive model approach in [33] or the calibration scheme in
+[50], the process of calibration was not in focus of this study.
+Instead, a simpliﬁed calibration approach was used. Since the
+study is not focusing on a speciﬁc material, properties con-
+sistent with a coarse grained granite [ 12] has been used. The
+elastic modulus and the Poisson’s ratio were set to 60 GPa
+and 0.2, respectively, and a tensile strength between 10 and
+14 MPa was used. Since the bond stiffnesses and strengths
+were governed by the Weibull distribution, the calibration
+consisted of ﬁnding the corresponding scale parameters. A
+zero subscript denotes these scale parameters, e.g. the scale
+parameter for the bond normal strength is denoted ¯σ
+c,0.
+In an effort to minimize the amount of trial-and-error cal-
+ibration, the set of unknown parameters was decreased by
+utilizing analytical expressions and values from literature.
+For the normal stiffness of the DEM, Potyondy and Cundall
+[38] suggested
+k
+n = 4RE c (12)
+where R is the particle radius Ec is the particle stiffness. In
+this work, the particle stiffness was set equal to the macro-
+scopic elastic modulus, i.e. E
+c = 60 GPa. Using elastic
+theory for the bulk and shear modulus [25], the ratio between
+the shear and normal stiffness for both the DEM and BPM
+was obtained as
+k
+s
+kn
+=
+¯ks
+¯kn
+= 1
+2(1 + ν) (13)
+where ν is the Poisson’s ratio.
+123
+
+
+===== PAGE 8/17 =====
+Computational Particle Mechanics
+In the original BPM [38], two particles are bound together
+only if they are in direct contact. By increasing the interlock-
+ing range, however, the brittleness, i.e. tensile to compressive
+strength ratio, can be increased. As pointed out by Scholtés
+et. al [ 44], the interlocking range should be chosen with
+care to minimize the amount of particles embedded between
+interacting pairs of particles. In this study, using a uniform
+particle size throughout the body, the particles were allowed
+to be bounded with neighbouring particles within one parti-
+cle diameter, i.e. by setting the interlocking range ¯β = 2R.
+This ensured that, for a given direction, the parent particle did
+not bound with more than one particle. Although some semi-
+embedding was obtained, this interaction range resulted in an
+almost perfectly brittle fracture and was used for all simula-
+tions. In order to obtain quasi-static conditions, the damping
+coefﬁcients c
+n and cs of the DEM were both set to 0.99.
+In accordance with the work conducted by Potyondy and
+Cundall, a value of ¯α = 0.7 was used for the BPM damp-
+ing, which is considered to be representative of quasi-static
+conditions for Lac du Bonnet granite [ 38]. For the particle-
+particle contact, a frictional parameter of μ
+pp = 0.50 was
+used, whileμ pj = 0.20 was used for the particle-jaw contact.
+With the above determined parameters, the mean normal
+stiffness ¯kn,0 was obtained by trial-and-error from the UCT.
+The sample was generated using the approach described in
+Sect. 2.3 with shape parameter m = 15. For each cement
+strength ratio, a shape parameter m = 15 was used to cali-
+brate the strength values¯σ
+c,0 and ¯σc,0 for each cement scaling
+case. Following the approach used in [ 31], the mean bond
+shear strength was selected slightly above the limit for which
+shear failure at the loading jaws occurred. For the mean nor-
+mal bond strength, several sets of 10 samples were simulated
+until an average predicted tensile strength of roughly 12 MPa
+was obtained.
+The ﬁnal input parameters common for all three cement
+scaling factors are presented in Table 2. The mean normal
+bond strengths ¯σ
+c,0 were set to 8.21, 6.26 and 5.31 MPa and
+the mean shear bond strengths were set to 114, 87.0 and
+73.8 MPa for C f = 0.25, C f = 0.50 and C f = 0.75,
+respectively. In Fig. 6, two examples of BDT measurements
+of a granite with elastic modulus 63 GPa [ 52]a r es h o w n .
+Thus, the stiffness response of the current model, calibrated
+towards an elastic modulus of 60 GPa, is comparable to what
+can be seen for granitic rocks.
+3 Results and discussion
+In this section, the results from the numerical simula-
+tions of the generated samples are presented and discussed.
+The results originates from 10 samples per deﬁned case, see
+Table 1. The performance of the proposed rock model is
+discussed and the crack initiation, propagation, coalescence
+Table 2 Micromechanical parameters common for all simulations
+Parameter Units V alue
+kn [kN/mm] 24 .0
+ks/kn [kN/mm] 0 .417
+¯kn,0 [GPa] 7 .01
+¯ks,0/¯kn,0 [GPa] 0 .417
+cn [–] 0 .99
+cs [–] 0 .99
+¯α [–] 0 .70
+μ pp [–] 0 .50
+μ pj [–] 0 .20
+¯β [mm] 0 .20
+and branching as well as predicted tensile strength of the
+BDT is evaluated. The simulations were conducted using
+the LS-DYNA software, version R12. A total of 110 simula-
+tions were conducted of the 100 samples, with the anisotropic
+samples being simulated twice (once per load direction). The
+simulations were conducted using two Xeon Gold 6248R 3
+GHz (96 total cores), resulting in a computational time of
+roughly 7 h per sample.
+3.1 Predicted tensile strength
+The tensile stress at the centre of the disc, as predicted by
+Eq. (1), versus loading jaw displacement is shown in Fig. 7.
+As can be deduced from Fig. 7a–c, a larger spread of pre-
+dicted tensile strength was obtained for smaller values of
+the shape parameter. From the relative tensile strength stan-
+dard deviation (σ/μ) presented in Table 3, it is also evident
+that, for a given shape parameter, weaker grain cementing
+tended to result in larger variations with regards to predicted
+tensile strength. In fact, this is true for all cases except for
+case 5 ( C
+f = 0.50) which has a smaller spread than case 8
+(C f = 0.75).
+Also evident for all the cases in Fig. 7 is the high level
+of brittleness obtained, which is consistent with the choice
+of a rather large interlocking range ¯β [44]. Further, some of
+the samples continued to carry load after the main fracture
+point due to the post-fracture loading of the two remaining
+semi-discs. Also, some of the samples exhibited a pre-failure
+load drop. This is most evident for case 3 in Fig. 7c, where
+one sample showed a signiﬁcant load drop. By observing the
+damage patterns of these samples, it was concluded that these
+load drops were due to shear failure close to the loading jaws.
+The predicted tensile strength and stiffness response, eval-
+uated as k = σ
+t/d f , where d f is the displacement at failure,
+was found to increase with the shape parameter. This is rea-
+sonable since an increase in the shape parameter not only
+123
+
+
+===== PAGE 9/17 =====
+Computational Particle Mechanics
+Table 3 Mean tensile strengths and relative standard deviation, mean failure displacement and stiffness for each of the nine cases
+C a s e 123456789
+Mean tensile strength μ
+[MPa]
+9.38 12 .23 13 .29 9 .43 12 .19 12 .88 .89 12 .56 13 .12
+Relative tensile strength
+standard deviation SD
+[%]
+14.48 6 .82 4 .90 11 .17 3 .72 4 .35 8 .85 3 .93 2 .73
+Mean failure
+displacement d
+f [μm]
+47.77 54 .47 57 .03 48 .24 54 .31 54 .79 45 .32 55 .34 55 .59
+Stiffness k [kN/μm] 196 .15 224 .37 232 .85 195 .04 224 .38 234 .04 195 .93 227 .00 236 .05
+(a) Case 1: Cf =0 .25, m =5 . (b) Case 2: Cf =0 .25, m =1 5 . (c) Case 3: Cf =0 .25, m =3 0 .
+(d) Case 4: Cf =0 .50, m =5 . (e) Case 5: Cf =0 .50, m =1 5 . (f) Case 6: Cf =0 .50, m =3 0 .
+(g) Case 7: Cf =0 .75, m =5 . (h) Case 8: Cf =0 .75, m =1 5 . (i) Case 9: Cf =0 .75, m =3 0 .
+Fig. 7 The tensile stress at the centre of the disc, as predicted from Eq. ( 1), versus loading jaw displacement for the nine combinations of cement
+scale factors C f = 0.25, 0.50, 0.75 and shape parameters m = 5, 15, 30
+123
+
+
+===== PAGE 10/17 =====
+Computational Particle Mechanics
+(a) Cf =0.25. (b) Cf =0.50. (c) Cf =0.75.
+Fig. 8 Crack initiation points for the three cement scale factors C f and heterogeneity indices m. Markers enclosed by a circle denotes initiation
+from damage originating from loading jaws
+decreases the heterogeneity, but also increases the mean value
+of the normal and shear stiffnesses.
+3.2 Crack initiation and propagation
+In this subsection, results regarding the effects that the shape
+parameter and cement strength have on the initiation and
+propagation of cracks of the BDT are presented and dis-
+cussed. In the ﬁrst subsection, the initiation point and the
+consequent validity of the BDT is evaluated and discussed. In
+the second subsection, the crack propagation of the radial and
+through-thickness directions is presented for a few selected
+samples.
+3.2.1 Initiation
+In Fig. 8, the initiation points for the three cement factors
+are shown. These points were deﬁned as the point at which
+the rapid propagation of the splitting crack started. Further,
+the samples where the main crack initiated from damage,
+originating from the loading jaws were identiﬁed. Although
+these cracks originate from the loading jaws, the initiation
+points were placed at the point at which rapid propagation
+initiated.
+As evident from Fig.8 and Table4, there exists a clear pos-
+itive correlation between the cement strength and the amount
+of cracks initiating from the loading jaws. For the cement
+strength C
+f = 0.25, 16.7 % of the cracks initiated from
+the loading jaws. The same is true for 30 % and 63 % of
+the samples for C
+f = 0.50 and C f = 0.75, respectively.
+By visual inspection of the damage onset, these cracks were
+found to initiate from a crushed zone directly underneath the
+loading jaws, which is consistent with experimental obser-
+vations [17]. For the stronger cement strengths, this crushed
+zone tended to be more severe and prevalent, which could
+explain the positive correlation between cement strength and
+the amount of loading jaw cracks. Representative examples
+of the accumulated damage right before failure for the three
+cement strengths are shown in Fig. 9a–c. As observed from
+these ﬁgures, the crushed zones are more severe for stronger
+cement strengths where multiple cracks can be observed radi-
+ating from these zones. For the weaker cement strengths,
+cracks initiating from grain boundaries tended to be spread
+out around the vertical centre line of the disc.
+In order for the BDT to be a valid method for measur-
+ing the tensile strength, the crack should initiate close to the
+central part of the disc, meaning that samples should be dis-
+regarded if the crack initiated from the loading jaws [ 6,28].
+Table 4 Proportion of jaw
+cracks and normalized mean
+distance of initiation point from
+centre
+Case Jaw cracks mean( |x|)/D [–] mean( |z|)/D [–] (
+√
+x2 + z2)/D [–]
+1 2/10 0.030 0.095 0.104
+2 3/10 0.034 0.105 0.116
+3 0/10 0.034 0.075 0.094
+4 4/10 0.043 0.112 0.122
+5 3/10 0.041 0.107 0.119
+6 2/10 0.031 0.120 0.128
+7 5/10 0.049 0.140 0.152
+8 6/10 0.022 0.144 0.146
+9 8/10 0.042 0.093 0.102
+123
+
+
+===== PAGE 11/17 =====
+Computational Particle Mechanics
+(a) Before failure Cf =0 .25, m =5 .
+ (b) Before failure Cf =0 .50, m =5 .
+ (c) Before failure Cf =0 .75, m = 30.
+(d) After failure Cf =0 .25, m =5 .
+ (e) After failure Cf =0 .50, m =5 .
+ (f) After failure Cf =0 .75, m = 30.
+Fig. 9 Examples of accumulated damage right before failure for dif-
+ferent heterogeneity indices and cement scale factors C f = 0.25 ( a),
+C f = 0.25 (b)a n d C f = 0.25 (c), and the corresponding ﬁnal crack
+paths (d–f). Particle colour represents the loss of bonds, i.e. a red par-
+ticle has loss all of its bonds while the bonds of a blue particle remains
+intact
+Further, the distance from the centre where the crack initiates
+should not be too large. Although no clear distinctions are
+available regarding the allowed deviation from the centre,
+the distance speaks to the validity of the test. To this end,
+the mean distance from the centre at which the crack initi-
+ated were evaluated for each case (with tests where cracks
+initiated from loading jaws being disregarded), see Table 4.
+Note that the distances in Table 4 are normalized with sam-
+ple diameter D. If case 9 is disregarded (due to only having
+2 valid tests), the normalized initiation distance increases
+slightly with increased cement strength. This suggests that
+the BDT is more appropriate, i.e. Eq. (1) yields a more accu-
+rate prediction of the tensile strength, for samples with lower
+cement strengths.
+3.2.2 Propagation
+As mentioned in the previous section, damage accumulates
+around the vertical centre line of the sample for the lower
+cement strength,. This is further shown in Fig. 10, where a
+few stages of the crack propagation for C
+f = 0.25 (case
+2) are shown. The main crack initiates from this accumu-
+lated damage on the sample surface (Fig. 10a, b), and tends
+to propagate along the direction giving the shortest dis-
+tance to a free surface [ 54]. As there are two free surfaces,
+i.e. the sample perimeter and the opposite ﬂat sample sur-
+face, one would expect the crack to propagate along these
+directions. This hypothesis is supported by the propagation
+p a t hi nF i g .10b–d, where the crack propagates along the
+vertical direction towards both the loading jaws and along
+the through-thickness direction. Further, the zigzag pattern
+observed for this case was typical for the cases with low
+cement strength as the crack tended to branch and propa-
+gate through the weak grain boundaries. Another case of
+C
+f = 0.25 (case 1), with a lower shape parameter m = 5, is
+shown in Fig. 9d. As can be seen from this case, which can be
+considered heavily heterogeneous, the amount of zigzag and
+branching of the crack path is more severe. This is a trend that
+123
+
+
+===== PAGE 12/17 =====
+Computational Particle Mechanics
+Fig. 10 Crack propagation of the vertical and through-thickness direc-
+tion at four selected stages of jaw displacements from a sample from case
+2 (cement scaling factor C
+f = 0.25 and heterogeneity index m = 15).
+The crack initiates slightly above and to the right of the centre of the
+disc ( a), rapid crack propagation through-thickness and towards both
+loading jaws (b, c) and the fully propagated primary crack ( d)
+Fig. 11 Crack propagation of the vertical and through-thickness direc-
+tion at four selected stages of jaw displacements from a sample from case
+5 (cement scaling factor C
+f = 0.50 and heterogeneity index m = 15).
+The crack initiates slightly below and to the left of the centre of the
+disc ( a), rapid crack propagation through-thickness and towards both
+loading jaws (b, c) and the fully propagated primary crack ( d)
+123
+
+
+===== PAGE 16/17 =====
+Computational Particle Mechanics
+Open Access This article is licensed under a Creative Commons
+Attribution 4.0 International License, which permits use, sharing, adap-
+tation, distribution and reproduction in any medium or format, as
+long as you give appropriate credit to the original author(s) and the
+source, provide a link to the Creative Commons licence, and indi-
+cate if changes were made. The images or other third party material
+in this article are included in the article’s Creative Commons licence,
+unless indicated otherwise in a credit line to the material. If material
+is not included in the article’s Creative Commons licence and your
+intended use is not permitted by statutory regulation or exceeds the
+permitted use, you will need to obtain permission directly from the copy-
+right holder. To view a copy of this licence, visit http://creativecomm
+ons.org/licenses/by/4.0/.
+References
+1. ASTM (2016) Standard test method for splitting tensile strength of
+intact rock core specimens. https://doi.org/10.1520/D3967-16
+2. Bieniawski ZT, Hawkes I (1978) Suggested methods for deter-
+mining tensile strength of rock materials. Int J Rock Mech Min
+Sci Geomech Abstr 15(3):99–103. https://doi.org/10.1016/0148-
+9062(78)90003-7
+3. Carneiro (1943) A new method to determine the tensile strength of
+concrete. In: Presented at the proceedings of the 5th meeting of the
+Brazilian Association for technical rules
+4. Cho N, Martin D, Sego DA (2007) Clumped particle model for
+rock. Int J Rock Mech Min Sci 44:997–1010. https://doi.org/10.
+1016/j.ijrmms.2007.02.002
+5. Cleary P (2004) Large scale industrial DEM modeling. Eng Com-
+put 21:169–204. https://doi.org/10.1108/02644400410519730
+6. Colback P (1966) An analysis of brittle fracture initiation and prop-
+agation in the Brazilian test. In: 1st ISRM congress
+7. Cundall PA (1971) A computer model for simulating progressive,
+large-scale movements in blocky rock systems
+8. Cundall PA, Strack ODL (1979) A discrete numerical model for
+granular assemblies. Géotechnique 29(1):47–65. https://doi.org/
+10.1680/geot.1979.29.1.47
+9. Fahad M (1996) Stresses and failure in the diametral compression
+test. J Mater Sci 31:3723–3729. https://doi.org/10.1016/S0266-
+352X(03)00015-6
+10. Fairhurst C (1964) On the validity of the ‘Brazilian’ test for brittle
+materials. Int J Rock Mech Min Sci Geomech Abstr 1(4):535–546.
+https://doi.org/10.1016/0148-9062(64)90060-9
+11. Hamdi P , Stead D, Elmo D (2014) Damage characterization
+during laboratory strength testing: a 3d-ﬁnite-discrete element
+approach. Comput Geotech 60:33–46. https://doi.org/10.1016/j.
+compgeo.2014.03.011
+12. Hokka M, Black J, Tkalich D, Fourmeau M, Kane A, Hoang H, Li
+C, Chen W, Kuokkala VT (2016) Effects of strain rate and conﬁning
+pressure on the compressive behavior of kuru granite. Int J Impact
+Eng. https://doi.org/10.1016/j.ijimpeng.2016.01.010
+13. Hondros G (1959) The evaluation of Poisson’s ratio and the modu-
+lus of materials of low tensile resistance by the Brazilian (indirect
+tensile) test with particular reference to concrete. Aust J Appl Sci
+10(3):243–268
+14. Hu X, Xie N, Zhu Q, Chen L, Li P (2020) Modeling dam-
+age evolution in heterogeneous granite using digital image-based
+grain-based model. Rock Mech Rock Eng.https://doi.org/10.1007/
+s00603-020-02191-3
+15. Huang H, Detournay E (2013) Discrete element modeling of tool-
+rock interaction ii: rock indentation. Int J Numer Anal Meth
+Geomech. https://doi.org/10.1002/nag.2114
+16. Huang H, Lecampion B, Detournay E (2013) Discrete element
+modeling of tool-rock interaction i: rock cutting. Int J Numer Anal
+Meth Geomech 37:1913–1929. https://doi.org/10.1002/nag.2113
+17. Hudson J, Brown E, Rummel F (1972) The controlled failure of
+rock discs and rings loaded in diametral compression. Int J Rock
+Mech Min Sci Geomech Abstr 9(2):241–248. https://doi.org/10.
+1016/0148-9062(72)90025-3
+18. Ivars DM, Potyondy DO, Group IC (2015) The smooth-joint con-
+tact model. In: 8th world congress on computational mechanics
+(WCCM8), pp 29–31
+19. Jiang H, Meng D (2018) 3d numerical modelling of rock fracture
+with a hybrid ﬁnite and cohesive element method. Eng Fract Mech.
+https://doi.org/10.1016/j.engfracmech.2018.05.037
+20. Jonsén P , Hammarberg S, Pålsson B, Lindkvist G (2019) Pre-
+liminary validation of a new way to model physical interactions
+between pulp, charge and mill structure in tumbling mills. Miner
+Eng 130:76–84. https://doi.org/10.1016/j.mineng.2018.10.013
+21. Jonsén P , Häggblad H, Sommer K (2007) Tensile strength and frac-
+ture energy of pressed metal powder by diametral compression
+test. Powder Technol 176(2):148–155. https://doi.org/10.1016/j.
+powtec.2007.02.030
+22. Jonsén P , Åke Häggblad H, Gustafsson G (2015) Modelling the
+non-linear elastic behaviour and fracture of metal powder com-
+pacts. Powder Technol 284:496–503. https://doi.org/10.1016/j.
+powtec.2015.07.031
+23. Jonsén P , Pålsson B, Stener J, Häggblad HK (2014) A novel method
+for modelling of interactions between pulp, charge and mill struc-
+ture in tumbling mills. Miner Eng 63:65–72. https://doi.org/10.
+1016/j.mineng.2013.12.005
+24. Karajan N, Han Z, Teng H, Wang J (2014) On the parameter esti-
+mation for the discrete-element method in LS-DYNA ®. In: 13th
+international LS-DYNA users conference, pp 1–9
+25. Kudryavtsev O, Sapozhnikov S (2016) Numerical simulations
+of ceramic target subjected to ballistic impact using combined
+dem/fem approach. Int J Mech Sci 114:60–70. https://doi.org/10.
+1016/j.ijmecsci.2016.04.019
+26. Larsson S, Pålsson BI, Parian M, Jonsén P (2020) A novel approach
+for modelling of physical interactions between slurry, grinding
+media and mill structure in wet stirred media mills. Miner Eng
+148:106180. https://doi.org/10.1016/j.mineng.2019.106180
+27. Larsson S, Rodríguez Prieto J, Heiskari H, Jonsén P (2021) A novel
+particle-based approach for modeling a wet vertical stirred media
+mill. Minerals 11:55. https://doi.org/10.3390/min11010055
+28. Li D, Wong L (2012) The Brazilian disc test for rock mechan-
+ics applications: review and new insights. Rock Mech Rock Eng.
+https://doi.org/10.1007/s00603-012-0257-7
+29. Li X, Zhang Q, Li H, Zhao J (2018) Grain-based discrete element
+method (GB-DEM) modelling of multi-scale fracturing in rocks
+under dynamic loading. Rock Mech Rock Eng. https://doi.org/10.
+1007/s00603-018-1566-2
+30. LSTC (2020) LS-Dyna keyword user’s manual volume 1 (R12).
+Livermore Software Technology Corporation I
+31. Ma Y , Huang H (2018) Dem analysis of failure mechanisms in
+the intact Brazilian test. Int J Rock Mech Min Sci 102:109–119.
+https://doi.org/10.1016/j.ijrmms.2017.11.010
+32. Mellor M, Hawkes I (1971) Measurement of tensile strength by
+diametral compression of discs and annuli. Eng Geol 5(3):173–
+225. https://doi.org/10.1016/0013-7952(71)90001-9
+33. Oñate E, Zarate F, Miquel J, Isach MS, Celigueta M, Arrufat F,
+Gandikota R, V aliullin K, Ring L (2015) A local constitutive model
+for the discrete element method. Application to geomaterials and
+concrete. Comput Part Mech.https://doi.org/10.1007/s40571-015-
+0044-9
+34. Olsson E, Jelagin D, Forquin P (2019) Computational framework
+for analysis of contact-induced damage in brittle rocks. Int J Solids
+Struct. https://doi.org/10.1016/j.ijsolstr.2019.03.001
+123
+
+
+===== PAGE 17/17 =====
+Computational Particle Mechanics
+35. Peng J, Wong L, Teh C (2017) Inﬂuence of grain size heterogeneity
+on strength and micro-cracking behavior of crystalline rocks. J
+Geophys Res Solid Earth. https://doi.org/10.1002/2016JB013469
+36. Pitangueira RL, Silva RRE (2002) Numerical characterization of
+concrete heterogeneity. Mater Res 5(3):309–314. https://doi.org/
+10.1590/s1516-14392002000300015
+37. Potyondy D (2010) A grain-based model for rock: approaching the
+true microstructure
+38. Potyondy D, Cundall P (2004) A bonded-particle model for rock.
+Int J Rock Mech Min Sci 41:1329–1364. https://doi.org/10.1016/
+j.ijrmms.2004.09.011
+39. Rojek J (2014) Discrete element thermomechanical modelling of
+rock cutting with valuation of tool wear. Comput Part Mech 1:71–
+84. https://doi.org/10.1007/s40571-014-0008-5
+40. Rojek J, Oñate E, Labra C, Kargl H (2011) Discrete element mod-
+elling of rock cutting. Part Based Methods 25:247–267.https://doi.
+org/10.1007/978-94-007-0735-1_10
+41. Saadati M, Forquin P , Weddfelt K, Larsson P (2016) On the tensile
+strength of granite at high strain rates considering the inﬂuence
+from preexisting cracks. Adv Mater Sci Eng 2016:1–9. https://doi.
+org/10.1155/2016/6279571
+42. Saadati M, Forquin P , Weddfelt K, Larsson P , Hild F (2014) Gran-
+ite rock fragmentation at percussive drilling—experimental and
+numerical investigation. Int J Numer Anal Meth Geomech. https://
+doi.org/10.1002/nag.2235
+43. Saksala T, Jabareen M (2019) Numerical modeling of rock failure
+under dynamic loading with polygonal elements. Int J Numer Anal
+Meth Geomech. https://doi.org/10.1002/nag.2947
+44. Scholtès L, Donze F (2013) A dem model for soft and hard rocks:
+role of grain interlocking on strength. J Mech Phys Solids 61:352–
+369. https://doi.org/10.1016/j.jmps.2012.10.005
+45. Shamy UE, Civil NZ (2012) Discrete element method simula-
+tions of the seismic response of shallow foundations including
+soil-foundation-structure interaction. Int J Numer Anal Methods
+Geomech 36(2013):1303–1329. https://doi.org/10.1002/nag
+46. Swab J, Y u J, Gamble R, Kilczewski S (2011) Analysis of the
+diametral compression method for determining the tensile strength
+of transparent magnesium aluminate spinel. Int J Fract. https://doi.
+org/10.1007/s10704-011-9655-1
+47. Tianshou M, Peng N, Zhu Z, Zhang Q, Y ang C, Zhao J (2018)
+Brazilian tensile strength of anisotropic rocks: review and new
+insights. Energies 11:304. https://doi.org/10.3390/en11020304
+48. Ubach PA, Arrufat F, Ring L, Gandikota R, Zárate F, Oñate E (2016)
+Application of an enhanced discrete element method to oil and gas
+drilling processes. Comput Part Mech 3(1):29–41. https://doi.org/
+10.1007/s40571-015-0080-5
+49. Wang P , Gao N, Ji K, Stewart L, Arson C (2019) Dem analysis
+on the role of aggregates on concrete strength. Comput Geotech
+119:103290. https://doi.org/10.1016/j.compgeo.2019.103290
+50. Wang Y , Tonon F (2009) Modeling lac du bonnet granite using a
+discrete element model. Int J Rock Mech Min Sci 46:1124–1135.
+https://doi.org/10.1016/j.ijrmms.2009.05.008
+51. Weibull W (1951) A statistical distribution function of wide appli-
+cability. J Appl Mech 18:293–297
+52. Wessling A (2021) Towards discrete element modelling of rock
+drilling. Licenciate thesis, pp 11–12. Luleå University of Technol-
+ogy
+53. Xu G, He C, Chen Z, Wu D (2018) Effects of the micro-structure
+and micro-parameters on the mechanical behaviour of transversely
+isotropic rock in Brazilian tests. Acta Geotech 13(4):887–910.
+https://doi.org/10.1007/s11440-018-0636-7
+54. Y anagidani T, Sano O, Terada M, Ito I (1978) The observation of
+cracks propagating in diametrically-compressed rock discs. Int J
+Rock Mech Min Sci Geomech Abstr 15(5):225–235. https://doi.
+org/10.1016/0148-9062(78)90955-5
+55. Y ang SQ, Tian WL, Ranjith PG (2017) Failure mechanical behavior
+of Australian Strathbogie granite at high temperatures: insights
+from particle ﬂow modeling. Energies 10:756. https://doi.org/10.
+3390/en10060756
+56. Zhai J, Zhou M (2000) Finite element analysis of microme-
+chanical failure modes in a heterogeneous ceramic material
+system. Int J Fract 101(1–2):161–180. https://doi.org/10.1023/A:
+1007545105723
+57. Zhang XP , Ji PQ, Peng J, Wu SC, Zhang Q (2020) A grain-based
+model considering pre-existing cracks for modelling mechani-
+cal properties of crystalline rock. Comput Geotech 127:103776.
+https://doi.org/10.1016/j.compgeo.2020.103776
+58. Zhu X, Liu W, He X (2017) The investigation of rock indentation
+simulation based on discrete element method. KSCE J Civ Eng
+21(4):1201–1212. https://doi.org/10.1007/s12205-016-0033-4
+Publisher’s Note Springer Nature remains neutral with regard to juris-
+dictional claims in published maps and institutional afﬁliations.
+123

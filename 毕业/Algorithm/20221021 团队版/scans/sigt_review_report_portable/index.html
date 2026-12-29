@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>巴西 FEM–DEM sig_t 扫描：阶段审查汇报（图版时间线）</title>
+<style>
+  :root {
+    --bg: #f6f3ee;
+    --card: #fffdf9;
+    --ink: #1c1a17;
+    --muted: #5c564c;
+    --line: #d9d0c3;
+    --accent: #6b3f24;
+    --accent2: #2f4a3a;
+    --warn: #8a4b1f;
+    --stage: #3d4f5f;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Source Han Sans SC", "Noto Sans SC", "Segoe UI", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #efe6d8 0%, transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, #e7efe8 0%, transparent 50%),
+      var(--bg);
+    line-height: 1.55;
+  }
+  header.hero {
+    padding: 2.2rem 1.5rem 1.4rem;
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255,253,249,0.92), rgba(246,243,238,0.4));
+  }
+  header.hero h1 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+  }
+  header.hero p { margin: 0.25rem 0; color: var(--muted); max-width: 70rem; }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.2rem 3rem; }
+  nav.toc {
+    margin: 1.2rem 0 1.8rem;
+    padding: 1rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  nav.toc h2 { margin: 0 0 0.6rem; font-size: 1rem; color: var(--stage); }
+  nav.toc ol { margin: 0; padding-left: 1.2rem; }
+  nav.toc a { color: var(--accent2); text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section.stage {
+    margin: 2rem 0;
+    padding-top: 0.4rem;
+  }
+  section.stage > h2 {
+    margin: 0 0 0.6rem;
+    font-size: 1.25rem;
+    color: var(--stage);
+    border-left: 4px solid var(--accent);
+    padding-left: 0.65rem;
+  }
+  section.stage > .lead {
+    color: var(--muted);
+    margin: 0 0 1rem;
+    max-width: 68rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    margin: 1.1rem 0 1.5rem;
+    overflow: hidden;
+  }
+  .card .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 0.9rem;
+    padding: 0.7rem 0.9rem 0.2rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .card .meta .tag {
+    border: 1px solid var(--line);
+    padding: 0.08rem 0.45rem;
+    background: #f3eee6;
+  }
+  .card h3 {
+    margin: 0.2rem 0.9rem 0.45rem;
+    font-size: 1.05rem;
+  }
+  .card figure { margin: 0; }
+  .card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #ece7df;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  .card .cap {
+    padding: 0.85rem 0.95rem 1.05rem;
+    font-size: 0.95rem;
+  }
+  .card .cap p { margin: 0.35rem 0; }
+  .card .cap .label {
+    font-weight: 700;
+    color: var(--accent);
+    margin-right: 0.25rem;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  @media (min-width: 960px) {
+    .grid2 { grid-template-columns: 1fr 1fr; }
+  }
+  .callout {
+    border: 1px solid var(--line);
+    background: #f8f1e7;
+    padding: 0.85rem 1rem;
+    margin: 0.8rem 0 1.2rem;
+  }
+  .callout strong { color: var(--warn); }
+  table.cmp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  table.cmp th, table.cmp td {
+    border: 1px solid var(--line);
+    padding: 0.45rem 0.55rem;
+    vertical-align: top;
+  }
+  table.cmp th { background: #efe8dc; text-align: left; }
+  footer {
+    margin-top: 2rem;
+    padding: 1rem 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>巴西 FEM–DEM（sig_t 扫描）阶段审查汇报</h1>
+    <p>以图片为时间线：对比 5 / 10 / 15 MPa 三种算例的载荷—断键—损伤表现，并记录查因、排除与下一步几何对照准备。</p>
+    <p>原则：不把廊道断键净变化当成新增断键；不把 Damage=0.999 直接当成完全失效；不把空间邻近直接当成耦合故障；几何覆盖通过不等于已证明运行时只接触 DEM。</p>
+  </div>
+</header>
+
+<div class="wrap">
+<nav class="toc">
+  <h2>目录（审查时间线）</h2>
+  <ol>
+    <li><a href="#s0">三种算例总览对照</a></li>
+    <li><a href="#s1">阶段一：曲线与关键帧断键形态</a></li>
+    <li><a href="#s2">阶段二：定向审查与峰后窗口</a></li>
+    <li><a href="#s3">阶段三：故障定位（首断与全域）</a></li>
+    <li><a href="#s4">阶段四：15 MPa FEM Damage 与 DEM 叠加</a></li>
+    <li><a href="#s5">阶段五：参考构形交界分带</a></li>
+    <li><a href="#s6">阶段六：上限掩盖与分域演化</a></li>
+    <li><a href="#s7">阶段七：中带/交界连通性</a></li>
+    <li><a href="#s8">阶段八：加载几何与加宽 DEM 候选</a></li>
+    <li><a href="#s9">排除清单与当前判断</a></li>
+  </ol>
+</nav>
+
+<section class="stage" id="s0">
+  <h2>0. 三种算例总览对照</h2>
+  <p class="lead">同一巴西共生几何（中央 DEM 条带 + 左右 FEM 圆弧），仅 MaterialParticle 抗拉强度 <code>sig_t</code> 取 5 / 10 / 15 MPa；其它材料、接触、压板速度与时间步保持一致。观察重点是：峰值形态、平台/回升、断键是否中心贯通、峰后能量与断键是否同步。</p>
+  <table class="cmp">
+    <thead>
+      <tr><th>项目</th><th>5 MPa</th><th>10 MPa</th><th>15 MPa</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>载荷曲线印象</td><td>较早峰值后软化</td><td>峰值后平台再跌落</td><td>回升至更高峰，再跌落</td></tr>
+      <tr><td>主峰量级（约）</td><td>~340 万步附近</td><td>~420 万步附近</td><td>~760 万步附近</td></tr>
+      <tr><td>断键形态印象</td><td>端部/条带损伤后软化</td><td>平台期损伤扩展，跌落期断键增加</td><td>端部与条带损伤显著，中心贯通未证实</td></tr>
+      <tr><td>是否已证实中心张拉贯通</td><td>否</td><td>否</td><td>否</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="stage" id="s1">
+  <h2>阶段一：曲线同步与关键帧断键图</h2>
+  <p class="lead">先把 Fy–Uy–步数放在同一坐标上，再用关键帧 DEM 断键图对齐“峰 / 平台 / 软化”。这一阶段回答的是：三种算例是不是同一种破坏时间线。</p>
+
+  <article class="card">
+    <div class="meta"><span class="tag">三例曲线</span><span class="tag">观察</span></div>
+    <h3>Fy / Uy 叠加：5 / 10 / 15 MPa</h3>
+    <figure>
+      <img src="images/00_Fy_Uy_step_overlay.png" alt="三种算例 Fy Uy 叠加" />
+      <div class="cap">
+        <p><span class="label">图说：</span>三条算例的压板反力 Fy 与位移 Uy 对全局步数。5 MPa 最早达峰并进入软化；10 MPa 在峰后出现较长时间平台；15 MPa 在中后期仍可回升，全局峰值显著更晚、更高。</p>
+        <p><span class="label">审查含义：</span>提高 <code>sig_t</code> 并未简单“推迟同一条中心劈裂曲线”，而是改变了多阶段承载结构。因此后续不能只用峰值高低评判材料标定是否成功。</p>
+        <p><span class="label">排除：</span>排除“三种算例只是同一机制的时间平移”这一简化假设。</p>
+      </div>
+    </figure>
+  </article>
+
+  <div class="grid2">
+    <article class="card">
+      <div class="meta"><span class="tag">5 MPa</span><span class="tag">峰值帧</span></div>
+      <h3>5 MPa 全局峰附近断键</h3>
+      <figure>
+        <img src="images/01_5MPa_global_peak_3400000.png" alt="5MPa 峰值断键" />
+        <div class="cap">
+          <p><span class="label">图说：</span>约 340 万步峰值附近，红色断键已在加载端与 DEM 条带内出现明显聚集，尚未表现为单一、干净的直径贯通主裂纹。</p>
+          <p><span class="label">对照点：</span>与 10/15 MPa 相比，5 MPa 更早进入软化，断键“来得早”，但形态仍偏端部—条带损伤。</p>
+        </div>
+      </figure>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="tag">5 MPa</span><span class="tag">软化后</span></div>
+      <h3>5 MPa 软化段断键</h3>
+      <figure>
+        <img src="images/02_5MPa_soft_5700000.png" alt="5MPa 软化断键" />
+        <div class="cap">
+          <p><span class="label">图说：</span>软化后断键进一步增多，条带内损伤更密。仍需谨慎：断键线段密集不等于已验证的贯通裂纹面。</p>
+        </div>
+      </figure>
+    </article>
+  </div>
+
+  <div class="grid2">
+    <article class="card">
+      <div class="meta"><span class="tag">10 MPa</span><span class="tag">峰值</span></div>
+      <h3>10 MPa 全局峰</h3>
+      <figure>
+        <img src="images/03_10MPa_global_peak_4200000.png" alt="10MPa 峰值" />
+        <div class="cap">
+          <p><span class="label">图说：</span>约 420 万步峰值。端部与条带边界附近已有显著断键，中心狭窄主裂纹并不突出。</p>
+        </div>
+      </figure>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="tag">10 MPa</span><span class="tag">平台末</span></div>
+      <h3>10 MPa 平台期末</h3>
+      <figure>
+        <img src="images/04_10MPa_plateau_end_6650000.png" alt="10MPa 平台末" />
+        <div class="cap">
+          <p><span class="label">图说：</span>平台期末（约 665 万步）断键继续扩展。平台意味着试样仍保有残余承载，不能把平台解释为“已经劈开但仍在加载”。</p>
+        </div>
+      </figure>
+    </article>
+  </div>
+
+  <div class="grid2">
+    <article class="card">
+      <div class="meta"><span class="tag">15 MPa</span><span class="tag">峰值</span></div>
+      <h3>15 MPa 全局峰（约 760 万）</h3>
+      <figure>
+        <img src="images/05_15MPa_global_peak_7600000.png" alt="15MPa 峰值" />
+        <div class="cap">
+          <p><span class="label">图说：</span>15 MPa 主峰附近：上下加载端密集断键，DEM 条带两侧也有纵向损伤带。圆盘中心没有已验证的连续贯通主裂纹。</p>
+          <p><span class="label">审查判断：</span>更接近端部局部损伤 + 条带扩展，而不是典型中心张拉劈裂主导。</p>
+        </div>
+      </figure>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="tag">15 MPa</span><span class="tag">峰后</span></div>
+      <h3>15 MPa 峰后（约 825 万）</h3>
+      <figure>
+        <img src="images/06_15MPa_postpeak_8250000.png" alt="15MPa 峰后" />
+        <div class="cap">
+          <p><span class="label">图说：</span>峰后断键继续加密，Fy 下降伴随动能上升。破坏仍呈多区扩展，而非单一中心面瞬间贯通。</p>
+        </div>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="stage" id="s2">
+  <h2>阶段二：定向审查——能量、断键增量与跌落窗</h2>
+  <p class="lead">把 Fy、Ek 与断键变化放在同一步轴上，检查“跌落是否对应贯通”。此阶段特别强调：廊道占用净变化不等于新增断键。</p>
+
+  <div class="grid2">
+    <article class="card">
+      <div class="meta"><span class="tag">5 MPa</span></div>
+      <h3>Fy / Ek / dN</h3>
+      <figure>
+        <img src="images/07_5MPa_Fy_Ek_dN.png" alt="5MPa Fy Ek dN" />
+        <div class="cap">
+          <p><span class="label">图说：</span>5 MPa 在峰值后 Fy 下降时 Ek 与断键相关量上升，显示软化伴随动能释放与损伤扩展，但仍不能由此断言中心贯通是唯一原因。</p>
+        </div>
+      </figure>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="tag">10 MPa</span></div>
+      <h3>Fy / Ek / dN</h3>
+      <figure>
+        <img src="images/08_10MPa_Fy_Ek_dN.png" alt="10MPa Fy Ek dN" />
+        <div class="cap">
+          <p><span class="label">图说：</span>10 MPa 平台期与随后跌落在能量—断键图上可分离：平台期并非“无损伤”，跌落期损伤加速更明显。</p>
+        </div>
+      </figure>
+    </article>
+  </div>
+
+  <article class="card">
+    <div class="meta"><span class="tag">15 MPa</span></div>
+    <h3>15 MPa：Fy / Ek / dN</h3>
+    <figure>
+      <img src="images/09_15MPa_Fy_Ek_dN.png" alt="15MPa Fy Ek dN" />
+      <div class="cap">
+        <p><span class="label">图说：</span>15 MPa 主峰前后 Ek 与断键变化同步增强。峰后窗口是查“是否贯通导致跌落”的关键证据段。</p>
+      </div>
+    </figure>
+  </article>
+
+  <div class="grid2">
+    <article class="card">
+      <div class="meta"><span class="tag">10 MPa 跌落窗</span></div>
+      <h3>10 MPa drop window</h3>
+      <figure>
+        <img src="images/10_10MPa_drop_window.png" alt="10MPa drop" />
+        <div class="cap">
+          <p><span class="label">图说：</span>跌落窗内断键与能量变化被放大显示。审查要求把“廊道净变化”和“全域新增断键”分列，避免误判。</p>
+        </div>
+      </figure>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="tag">15 MPa 跌落窗</span></div>
+      <h3>15 MPa drop window</h3>
+      <figure>
+        <img src="images/11_15MPa_drop_window.png" alt="15MPa drop" />
+        <div class="cap">
+          <p><span class="label">图说：</span>15 MPa 峰后窗（约 760–865 万）断键持续增加。敏感性连通检查在多组阈值下未稳健给出“贯通检出”，因此排除“跌落=已证实直径贯通”的直接归因。</p>
+        </div>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="stage" id="s3">
+  <h2>阶段三：故障定位——首断与全域断键分布</h2>
+  <p class="lead">把时间推到更早的首断窗口，并给出全域断键图，回答：损伤从哪里开始？是不是中心先裂？</p>
+
+  <div class="grid2">
+    <article class="card">
+      <div class="meta"><span class="tag">5 MPa</span><span class="tag">首断附近</span></div>
+      <h3>5 MPa ~15–25 万步</h3>
+      <figure>
+        <img src="images/12_5MPa_full_200000.png" alt="5MPa 20万" />
+        <div class="cap">
+          <p><span class="label">图说：</span>早期断键更靠近交界/端部邻域，而不是圆盘正中心率先形成主裂纹。</p>
+        </div>
+      </figure>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="tag">10 MPa</span><span class="tag">首断附近</span></div>
+      <h3>10 MPa ~20 万步</h3>
+      <figure>
+        <img src="images/13_10MPa_full_200000.png" alt="10MPa 20万" />
+        <div class="cap">
+          <p><span class="label">图说：</span>同样未见“中心先行、两端后通”的经典劈裂序列。</p>
+        </div>
+      </figure>
+    </article>
+  </div>
+
+  <div class="grid2">
+    <article class="card">
+      <div class="meta"><span class="tag">15 MPa</span><span class="tag">首断</span></div>
+      <h3>15 MPa ~15 / 20 万步</h3>
+      <figure>
+        <img src="images/14_15MPa_full_150000.png" alt="15MPa 15万" />
+        <div class="cap">
+          <p><span class="label">图说：</span>15 MPa 在约 15 万步仍几乎无宏观断键网络；稍晚在交界/端部邻域出现首批断键（与审计中“首断落在交界区、法向力近零”的记录一致）。</p>
+        </div>
+      </figure>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="tag">15 MPa</span><span class="tag">20 万</span></div>
+      <h3>15 MPa ~20 万步</h3>
+      <figure>
+        <img src="images/15_15MPa_full_200000.png" alt="15MPa 20万" />
+        <div class="cap">
+          <p><span class="label">图说：</span>首断阶段已偏离“中心张拉起裂”叙事。后续查因因此转向：端部接触几何、FEM–DEM 交界、条带内分散损伤。</p>
+        </div>
+      </figure>
+    </article>
+  </div>
+
+  <div class="grid2">
+    <article class="card">
+      <div class="meta"><span class="tag">15 MPa</span><span class="tag">峰时全域</span></div>
+      <h3>15 MPa 760 万全域</h3>
+      <figure>
+        <img src="images/16_15MPa_full_7600000.png" alt="15MPa 760万全域" />
+        <div class="cap">
+          <p><span class="label">图说：</span>峰时全域断键：中心区、中带、交界内侧、加载端均有份额。分区统计显示中带与中心占比高，但“高占比”不等于贯通主裂纹。</p>
+        </div>
+      </figure>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="tag">15 MPa</span><span class="tag">峰后对齐</span></div>
+      <h3>15 MPa 跌落对齐图</h3>
+      <figure>
+        <img src="images/17_15MPa_drop_align.png" alt="15MPa drop align" />
+        <div class="cap">
+          <p><span class="label">图说：</span>将跌落窗内 Fy、Ek 与断键增量对齐。用于排除“仅凭单帧断键图主观认定贯通”。</p>
+        </div>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="stage" id="s4">
+  <h2>阶段四：15 MPa —— FEM Damage 与 DEM 断键空间叠加</h2>
+  <p class="lead">在确认无法从检查点安全重启加密输出后，改为只读解析原结果 BINARY FEM 场。重点看两域损伤是否同一路径。</p>
+
+  <article class="card">
+    <div class="meta"><span class="tag">Damage 时序</span></div>
+    <h3>原算例 FEM Damage 均值序列</h3>
+    <figure>
+      <img src="images/18_orig_FEM_Damage_series.png" alt="Damage series" />
+      <div class="cap">
+        <p><span class="label">图说：</span>首断段（15–20 万）FEM Damage 仍为 0；之后逐步升高，760 万均值约 0.56，825 万约 0.59，输出上限可见为 0.999。</p>
+        <p><span class="label">排除：</span>排除“早期 DEM 断键由 FEM Damage 先行驱动”的简单因果（至少在输出 Damage 意义上早期为 0）。</p>
+      </div>
+    </figure>
+  </article>
+
+  <article class="card">
+    <div class="meta"><span class="tag">五关键帧</span><span class="tag">统一色标</span></div>
+    <h3>FEM Damage + DEM 断键面板（200/350/450/760/825 万）</h3>
+    <figure>
+      <img src="images/19_overlay_Damage_broken_panel_5steps.png" alt="Damage broken panel" />
+      <div class="cap">
+        <p><span class="label">图说：</span>统一视角与 Damage 色标。FEM 高损伤主要在两侧条带（黄），DEM 断键（红）主要在中央廊道。两域主体空间错位。</p>
+        <p><span class="label">演化：</span>200 万时 FEM 损伤尚局部；450 万起两侧大面积升高；760–825 万 FEM 近饱和，DEM 廊道断键继续加密。</p>
+      </div>
+    </figure>
+  </article>
+
+  <div class="grid2">
+    <article class="card">
+      <div class="meta"><span class="tag">760 万</span></div>
+      <h3>峰时叠加单帧</h3>
+      <figure>
+        <img src="images/20_overlay_Damage_broken_step_7600000.png" alt="760 overlay" />
+        <div class="cap">
+          <p><span class="label">图说：</span>峰时：FEM 翼部大面积近上限；DEM 断键在条带与端部。2 mm 邻域重叠率低，说明并非同一裂纹面的两侧投影。</p>
+        </div>
+      </figure>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="tag">曲线对齐</span></div>
+      <h3>Fy / Damage / 断键 / Ek</h3>
+      <figure>
+        <img src="images/21_curve_Damage_Fy_broken_Ek.png" alt="curve sync" />
+        <div class="cap">
+          <p><span class="label">图说：</span>关键帧上 Fy、Damage、断键数、Ek 对照。峰后 Fy 降、Ek 升、断键续增；FEM Damage 均值增量变缓（受上限影响，见后文）。</p>
+        </div>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="stage" id="s5">
+  <h2>阶段五：固定参考构形——交界分带定量</h2>
+  <p class="lead">核实 <code>POINTS≡Coor</code>（当前），参考坐标 <code>Coor−U</code>；DEM 同理 <code>POINTS−displacement</code>。用固定参考坐标重新分区，避免把材料搬家误当成盘外新损伤。</p>
+
+  <article class="card">
+    <div class="meta"><span class="tag">掩膜问题</span></div>
+    <h3>同一 Damage 场：REF 分区 vs CUR 分区（825 万）</h3>
+    <figure>
+      <img src="images/22_iface_zone_ref_vs_cur_825.png" alt="ref vs cur zones" />
+      <div class="cap">
+        <p><span class="label">图说：</span>左为参考构形分区，右为当前构形分区。此前“outside_disk 增量”在当前坐标下很大，在参考坐标下接近 0。</p>
+        <p><span class="label">结论：</span>该增量主要是空间掩膜重分类（材料区域相对圆盘阈值移动），不是盘外材料新损伤主导。</p>
+        <p><span class="label">排除：</span>排除把 outside_disk 体积增量直接解释为“试样外侧新破坏带扩张”。</p>
+      </div>
+    </figure>
+  </article>
+
+  <div class="grid2">
+    <article class="card">
+      <div class="meta"><span class="tag">交界带</span></div>
+      <h3>FEM 损伤增量 vs DEM 新增断键（分带）</h3>
+      <figure>
+        <img src="images/23_iface_band_quant_760_825.png" alt="iface band quant" />
+        <div class="cap">
+          <p><span class="label">图说：</span>760→825：交界外侧 FEM 各带 Damage 增量≈0（已高位/近饱和）；DEM 内侧仍有新增断键，0–1 mm 归一化新增率略高。</p>
+          <p><span class="label">判断：</span>固定参考坐标下，FEM 与 DEM 并未在同带宽同步集中增长。</p>
+        </div>
+      </figure>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="tag">对照</span></div>
+      <h3>交界带 FEM 体积损伤 vs DEM 新增</h3>
+      <figure>
+        <img src="images/24_iface_band_FEM_vs_DEM_newbreaks.png" alt="iface band fem dem" />
+        <div class="cap">
+          <p><span class="label">图说：</span>左右侧 0–1 / 1–2 / 2–4 mm 分带对照。用于回答“要不要优先查交界耦合”。审查结论：证据不足以降交界机制定为第一优先，转为两域各自演化。</p>
+        </div>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="stage" id="s6">
+  <h2>阶段六：Damage 上限掩盖与 DEM 分域路径</h2>
+  <p class="lead">审查意见强调：不能因 Damage 均值增量≈0 就排除交界损伤——因为存在 0.999 输出上限。</p>
+
+  <article class="card">
+    <div class="meta"><span class="tag">760→825</span></div>
+    <h3>FEM 近上限：持续 vs 新进；DEM 分区新增率</h3>
+    <figure>
+      <img src="images/25_domain_evol_FEM_cap_DEM_zones_760_825.png" alt="domain evol" />
+      <div class="cap">
+        <p><span class="label">图说（左）：</span>交界 0–4 mm 带内大量单元持续近上限，新进近上限很少；均值被“顶死”。全域仍有新进近上限单元（约 659），说明上限掩盖的是已饱和单元的进一步劣化，不是全部损伤过程。</p>
+        <p><span class="label">图说（右）：</span>DEM 新增断键（集合差 1583）按区：中带绝对最多，交界内侧 new/n0 最高，中心与加载端次之。</p>
+        <p><span class="label">路径判断：</span>更接近中带—交界内侧扩展，不是单一加载轴中心贯通。</p>
+      </div>
+    </figure>
+  </article>
+</section>
+
+<section class="stage" id="s7">
+  <h2>阶段七：中带 / 交界内侧连通性与分支</h2>
+  <p class="lead">对 760 累计、760→825 新增、825 累计三套网络，用端点颗粒图与中点几何近邻图（Lmed/Lref×fac 敏感）检查是否形成主导连通簇。</p>
+
+  <article class="card">
+    <div class="meta"><span class="tag">新增 1583</span><span class="tag">已确认</span></div>
+    <h3>新增断键：中带 vs 交界内侧（端点簇着色）</h3>
+    <figure>
+      <img src="images/26_dem_conn_new_mid_iface_clusters.png" alt="connectivity clusters" />
+      <div class="cap">
+        <p><span class="label">图说：</span>左中带、右交界内侧。颜色表示端点连通簇排名。中带新增 764，最大端点簇仅约占 6%，组分极多；交界内侧新增率最高，但最大端点簇约 18%，Y 跨度有限。</p>
+        <p><span class="label">回答审查三问：</span></p>
+        <p>1）中带未形成明显主导连通簇；2）交界内侧高新增率未形成稳健连续分支；3）更支持分散损伤（多局部簇），不支持中心劈裂，也不足以支持单一斜向主导带。</p>
+        <p><span class="label">注意：</span>单一连通指标不作真实裂纹贯通认定；NN 图会显示更高局部聚集，仍属几何邻域意义。</p>
+      </div>
+    </figure>
+  </article>
+
+  <article class="card">
+    <div class="meta"><span class="tag">归一化</span></div>
+    <h3>簇优势 vs 新增率</h3>
+    <figure>
+      <img src="images/27_dem_conn_zone_cluster_vs_rate.png" alt="cluster vs rate" />
+      <div class="cap">
+        <p><span class="label">图说：</span>交界内侧 new/n0 最高，但最大簇占比并不相应成为“一条连续主裂纹”。中带绝对新增高，却更碎。这把“数量多”和“连通成核”区分开。</p>
+      </div>
+    </figure>
+  </article>
+</section>
+
+<section class="stage" id="s8">
+  <h2>阶段八：加载几何核对与加宽 DEM 候选（未计算）</h2>
+  <p class="lead">查因指向：压板半宽 12 mm，旧 XIN=9.75 mm，峰时接触弦可铺满压板，FEM 可能进入压板投影。于是准备 XIN=13.5 mm 候选输入（只准备文件，不启动 FemDem）。</p>
+
+  <div class="callout">
+    <strong>关键限制：</strong>当前没有接触双方与接触力导出，因此几何覆盖检查只能排除“板上直接压在 FEM 分区上”的几何可能性，不能证明运行时接触对象一定只有 DEM。
+  </div>
+
+  <article class="card">
+    <div class="meta"><span class="tag">候选几何</span><span class="tag">未跑算</span></div>
+    <h3>旧 DEM + 翼区补粒 + 新 FEM（XIN=13.5 mm）</h3>
+    <figure>
+      <img src="images/28_xin135_overlay_old_wing_fem.png" alt="xin135 overlay" />
+      <div class="cap">
+        <p><span class="label">图说：</span>灰点为保留的原中央 DEM；橙点为扩展区新增；蓝点为新 FEM 节点。竖线给出旧/新 XIN 与压板半宽。设计裕量：分界在板缘外 1.5 mm。</p>
+        <p><span class="label">审计要求：</span>旧颗粒坐标顺序保留；旧—旧接触对代理应保持一致；新键/新粒单独计数。</p>
+      </div>
+    </figure>
+  </article>
+
+  <div class="grid2">
+    <article class="card">
+      <div class="meta"><span class="tag">FEM 分区</span></div>
+      <h3>新 FEM 左右分区 vs 压板宽</h3>
+      <figure>
+        <img src="images/29_xin135_fem_partitions.png" alt="fem partitions" />
+        <div class="cap">
+          <p><span class="label">图说：</span>新 FEM 应整体落在 |x|≥13.5 mm，从而离开压板横向投影（|x|≤12 mm）。用于对照“板是否还能直接压到 FEM”。</p>
+        </div>
+      </figure>
+    </article>
+    <article class="card">
+      <div class="meta"><span class="tag">覆盖</span></div>
+      <h3>不同 y 处 DEM 表面半宽</h3>
+      <figure>
+        <img src="images/30_xin135_coverage_vs_y.png" alt="coverage vs y" />
+        <div class="cap">
+          <p><span class="label">图说：</span>沿高度检查 DEM 表面覆盖是否盖住压板半宽，并与圆盘可用半宽、新 XIN 比较。极点附近圆盘本身变窄，板外侧悬空不接触试样。</p>
+        </div>
+      </figure>
+    </article>
+  </div>
+</section>
+
+<section class="stage" id="s9">
+  <h2>排除清单与当前判断</h2>
+  <table class="cmp">
+    <thead>
+      <tr><th>曾怀疑的解释</th><th>证据</th><th>结论</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>三种算例只是同一中心劈裂的时间平移</td>
+        <td>Fy/Uy 叠加；10 有平台、15 有回升</td>
+        <td>排除</td>
+      </tr>
+      <tr>
+        <td>峰后跌落 = 已证实直径贯通</td>
+        <td>多准则连通敏感；无稳健 through</td>
+        <td>排除（至少“已证实”不成立）</td>
+      </tr>
+      <tr>
+        <td>廊道断键净变化 = 新增断键</td>
+        <td>审计定义修正；改用键代理集合差</td>
+        <td>排除该等价</td>
+      </tr>
+      <tr>
+        <td>outside_disk 增量 = 盘外新破坏</td>
+        <td>REF/CUR 对照，REF 增量≈0</td>
+        <td>排除为主因；属掩膜重分类</td>
+      </tr>
+      <tr>
+        <td>交界 Damage 均值不变 = 交界无演化</td>
+        <td>大量单元已近 0.999 上限</td>
+        <td>不能这样排除；但带内新进上限少</td>
+      </tr>
+      <tr>
+        <td>交界内侧高新增率 = 连续分支/耦合主因</td>
+        <td>端点连通簇弱、跨度有限</td>
+        <td>不支持作为已证实连续分支</td>
+      </tr>
+      <tr>
+        <td>问题只是 sig_t 不够大</td>
+        <td>15 MPa 仍非中心劈裂主导；起裂偏端部/交界</td>
+        <td>暂不支持继续盲目抬 sig_t</td>
+      </tr>
+      <tr>
+        <td>压板接触可能跨入 FEM 分区</td>
+        <td>XIN=9.75&lt;板半宽12；峰时压入超过初始竖向间隙</td>
+        <td>几何上很可能；已准备 XIN=13.5 对照（未跑）</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <p><strong>当前综合判断：</strong>现有 15 MPa（以及同族 5/10）更像加载端局部损伤 + DEM 条带内分散扩展，而不是典型中心张拉劈裂贯通。最优先的受控对照是：在不改材料参数前提下，用加宽 DEM（XIN=13.5 mm）候选算例检验“压板横向覆盖跨原 FEM 分区”是否显著改变破坏模式。正式计算需另批。</p>
+    <p><strong>对照时禁止：</strong>只看峰值载荷升高就宣布几何改善；必须以加载端 FEM 损伤、DEM 断键分布、中心连通性、峰后载荷—能量四条一起看。</p>
+  </div>
+</section>
+
+<footer>
+  <p>便携包：复制整个 <code>sigt_review_report_portable</code> 文件夹；打开其中 <code>index.html</code>。图片来源：<code>figures/brazil_sigt_*</code>、<code>figures/brazil_fault_locate</code>、<code>scans/sigt_diag_15MPa/figures</code>、<code>scans/xin135_prep/figures</code>。</p>
+  <p>本页为审查阶段汇报，不替代原始 CSV 审计表；也不构成对求解器接触算法的运行时证明。</p>
+</footer>
+</div>
+</body>
+</html>
