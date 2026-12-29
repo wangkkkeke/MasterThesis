@@ -1,0 +1,17 @@
+benchmark=Benchmark-1
+test_id=1
+verify_case=0
+nsph=0
+meta_sphere=(6.000000e-02,0.000000e+00,1.000000e-01)
+meta_particle_du_n=1.000000e-03
+meta_anchor_ux=0.000000e+00
+Bond Active=Yes
+nibond=1
+provider=Benchmark1_meta (nsph=0 synthetic particle)
+Distance=1.000000e-02
+Delta_u_n=1.000000e-03
+Fn=1.000000e+05
+FEM Force=(-1.000000e+05,-0.000000e+00,-0.000000e+00)
+Particle Force=(1.000000e+05,0.000000e+00,0.000000e+00)
+SigmaF=(0.000000e+00,0.000000e+00,0.000000e+00)
+status=PARTIAL_meta_only_need_real_DEM

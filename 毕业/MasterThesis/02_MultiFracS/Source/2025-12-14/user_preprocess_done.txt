@@ -1,0 +1,4 @@
+preprocess_cpuuser: benchmark2_test2.user
+source_file: benchmark2_test2.inp
+InterfaceBond_parsed: 1
+ibond_rcut=2.000000e-02

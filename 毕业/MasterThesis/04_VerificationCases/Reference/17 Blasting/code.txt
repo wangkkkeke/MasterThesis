@@ -1,0 +1,35 @@
+------FGM------
+void FGM_ela(int ie, double x, double y, double z, double* ela)
+{
+	*ela *= pow((-log(1.0 - (rand() / (RAND_MAX + 1.0)))), (1.0 / 5));
+}
+
+------InSitu------
+void InitPorePre(int itype, double x, double y, double z, double* p)
+{
+	if (itype == 2)	*p = (y < 0.75) ? (10000 * (0.75 - y)) : 0;
+}
+
+------VBoundary------
+void User_node_velocity_boundary(int itype, int nstep, double dtm, double* x, double* y, double* z,  double* vx, double* vy, double* vz, int *ifix, int *ifiy, int* ifiz)
+{
+	if (itype == 10)
+	{
+		*ifix = 1;	*vx = sin(10 * nstep * dtm);	*x += *vx * dtm;
+		*ifiy = 1;	*vy = 0;				*y += *vy * dtm;
+	}
+}
+
+------SBoundary------
+void User_surface_fore_boundary(int itype, int nstep, double dtm, double Ela, double vp, double ro,  double x, double y, double z, double vn, double vs, double* pre, double* tao)
+{
+	double t = nstep * dtm;
+	if (itype == 6)
+	{
+		double cp = sqrt(Ela * (1 - vp) / (ro * (1 - 2 * vp) * (1 + vp)));	*pre = -1 * (ro * cp) * vn; 	
+		double cs = sqrt(Ela / (2 * ro * (1 + vp)));				*tao = -1 * (ro * cs) * vs;
+	}
+	else if (itype == 10)
+		*pre = 500e6 * (exp(-81093.02 * t) - exp(-121639.53 * t)) / (exp(-81093.02 * 10e-6) - exp(-121639.53 * 10e-6));	//b/a=1.5,t0=10us
+}
+

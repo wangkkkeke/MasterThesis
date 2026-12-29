@@ -1,0 +1,45 @@
+00_MinimalFEMDEM — InterfaceBond Level-0 最小验证算例
+
+状态：Level-0 已完成（Case A/B/C/D 全部通过，2026-07-07）
+平台：主开发 2025-12-14 / 6.4.80
+
+几何
+  FEM 区：x=[0,0.05] m，y=[0,0.10] m，平面应力，网格 0.01 m
+  右侧面 NSET=fem_interface（InterfaceBond 界面）
+
+文件
+  Geometry/minimal_coupling.geo     Gmsh 几何（可选）
+  Scripts/build_minimal_inp.py      生成完整可算 inp
+  Input/minimal_coupling.inp        运行文件（由脚本生成）
+
+运行步骤
+  1. python Scripts/build_minimal_inp.py
+  2. 复制 Input/minimal_coupling.inp 到 02_MultiFracS/Source/2025-12-14/
+  3. 编译 User_solver.dll 并复制到同目录
+  4. MultiFracS.exe minimal_coupling.inp
+  5. 检查 user_preprocess_done.txt、ibond_identify_status.txt
+
+回归测试（改代码后必跑，约 1 分钟）
+  在运行目录写 ibond_verify_case.txt：
+    1 → Case A（球 +1mm，预期 |Fn|=1e5 N）
+    2 → Case B（节点 +1mm，预期 |Fn|=1e5 N）
+    3 → Case C（超出 rcut，预期 nibond=0）
+    0 → 正常模式（Case D 几何，使用 FEM 实际位移）
+
+验证报告
+  03_Development/Verification/InterfaceBond_Level0_Verification.md
+
+Level-0 实测（6.4.80）
+  nfn=66  ndn=300  nsph=0
+  Case D：nibond=1，锚点节点 36，dist=0.01 m
+  Case A/B：|Fn|=1e5 N（Kn=1e8，Δu=1mm）
+  Case C：nibond=0，dist=0.95 m > rcut=0.02 m
+
+说明
+  ndn-nfn=234 为节理扩展节点，不是 DEM 球体
+  CalulationType=2/3/5 不调用 User_solver（仅 type=1 调用）
+  真实 DEM 耦合（Level-3）需团队 FEM-DEM 共生 inp，非 Level-0 阻塞项
+
+下一步
+  实施 Benchmark-1 inp（见 04_VerificationCases/Benchmark01/README.md）
+  M0–M5 继续用 00_MinimalFEMDEM + verify_case 回归

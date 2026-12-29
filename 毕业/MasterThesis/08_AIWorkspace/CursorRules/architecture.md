@@ -1,6 +1,10 @@
 # architecture.md — 软件架构规范
 
-> 来源：`02_MultiFracS/Architecture.md` + `DeveloperGuide.md` + `CallGraph.md` + `DataStructure.md`
+> **D010（2026-07-13）：** 当前实现 = `03_Development/Prototype/`。  
+> 下文保留 MultiFracS 结构说明，仅作 Reference；编码勿依赖 CPUCORE / User_solver。  
+> 现行冻结：`Design/Architecture_Freeze_v1.md` + `Prototype/Design/01_Architecture.md`。
+
+> 来源（历史）：`02_MultiFracS/Architecture.md` + `DeveloperGuide.md` + …
 
 ---
 

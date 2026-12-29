@@ -1,0 +1,60 @@
+   __        __                           _____                       ___       
+  |   \    /   | _    _  _       _     _ | ____| _ ___ ___ _   ___  / .__|     
+  | |\ \  / /| || |  | || |    _| |_  [_]| |___ | .__//   . |/ ___| \ \     
+  | | \ \/ / | || |  | || |   |_   _| | || |___|| |  | |  | || |    _ \ \   
+  | |        | || |__| || |____ | |__ | || |    | |  | __ | || |__ | |_| |      
+  |_|        |_||____:_||______|\____||_||_|    |_|  \___ ._|\____|\___./ 6.4.80 
+   A multiphysics finite-discrete element software for fracturing simulation    
+                 Copyright (C) 2011-2025, Prof. Chengzeng Yan                   
+
+ 请输入 *.inp 文件名:
+ >>probe_ct2.inp
+CPU内核总数: 12; MultiFracS使用的核数: 12
+插入节理单元耗时 0.000000 s
+处理完毕!
+cpu Memory usage: 21.87 MB
+
+ctype:               2  input: probe_ct2.inp
+step:                1  2026/07/01 20:38:52     time:  0.0070s
+avV:  6.48957468e-16  avSigma:  1.14633343e-07
+
+ctype:               2  input: probe_ct2.inp
+step:              100  2026/07/01 20:38:52     time:  0.4360s
+avV:  1.65509047e-14  avSigma:  5.07639599e-09
+
+ctype:               2  input: probe_ct2.inp
+step:              200  2026/07/01 20:38:52     time:  0.0160s
+avV:  1.75694832e-14  avSigma:  4.22687496e-10
+
+ctype:               2  input: probe_ct2.inp
+step:              300  2026/07/01 20:38:52     time:  0.0090s
+avV:  1.76546052e-14  avSigma:  3.53964323e-11
+
+ctype:               2  input: probe_ct2.inp
+step:              400  2026/07/01 20:38:52     time:  0.0130s
+avV:  1.76617336e-14  avSigma:  2.96424398e-12
+
+ctype:               2  input: probe_ct2.inp
+step:              500  2026/07/01 20:38:52     time:  0.0130s
+avV:  1.76623306e-14  avSigma:  2.48238127e-13
+
+ctype:               2  input: probe_ct2.inp
+step:              600  2026/07/01 20:38:52     time:  0.0250s
+avV:  1.76623806e-14  avSigma:  2.07884939e-14
+
+ctype:               2  input: probe_ct2.inp
+step:              700  2026/07/01 20:38:52     time:  0.0250s
+avV:  1.76623847e-14  avSigma:  1.74091500e-15
+
+ctype:               2  input: probe_ct2.inp
+step:              800  2026/07/01 20:38:52     time:  0.0300s
+avV:  1.76623851e-14  avSigma:  1.45791440e-16
+
+ctype:               2  input: probe_ct2.inp
+step:              900  2026/07/01 20:38:52     time:  0.0470s
+avV:  1.76623851e-14  avSigma:  1.22092020e-17
+
+ctype:               2  input: probe_ct2.inp
+step:             1000  2026/07/01 20:38:52     time:  0.0250s
+avV:  1.76623851e-14  avSigma:  1.02244897e-18
+

@@ -1,6 +1,11 @@
+> **[历史已替代]** 本文件为旧版求解器开发规则，不作为现行论文写作规范，仅作历史保留。
+
 # solver.md — 求解器开发规范
 
-> 来源：`02_MultiFracS/inp数据格式文件5.8.md` + `User_solver/` 源码 + `DevelopmentHistory.md` 踩坑记录 + `TheoryGuide.md`
+> **D010：** 现行编码目标为 Prototype，非 MultiFracS inp / User_solver。  
+> 下文 SI 单位、显式稳定性等通用约束仍有效；平台专用 inp 规则仅作参考。
+
+> 来源（历史）：`02_MultiFracS/...` + `TheoryGuide.md`
 
 ---
 

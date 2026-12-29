@@ -1,0 +1,56 @@
+   __        __                           _____                       ___       
+  |   \    /   | _    _  _       _     _ | ____| _ ___ ___ _   ___  / .__|     
+  | |\ \  / /| || |  | || |    _| |_  [_]| |___ | .__//   . |/ ___| \ \     
+  | | \ \/ / | || |  | || |   |_   _| | || |___|| |  | |  | || |    _ \ \   
+  | |        | || |__| || |____ | |__ | || |    | |  | __ | || |__ | |_| |      
+  |_|        |_||____:_||______|\____||_||_|    |_|  \___ ._|\____|\___./ 6.4.80 
+   A multiphysics finite-discrete element software for fracturing simulation    
+                 Copyright (C) 2011-2025, Prof. Chengzeng Yan                   
+
+ 请输入 *.inp 文件名:
+ >>probe_ct5.inp
+CPU内核总数: 12; MultiFracS使用的核数: 12
+插入节理单元耗时 0.000000 s
+处理完毕!
+cpu Memory usage: 21.96 MB
+
+ctype:               5  input: probe_ct5.inp
+step:                1  2026/07/01 20:38:52     time:  0.0020s
+avV:  3.49438637e-16  avSigma:  1.20410993e-07
+
+ctype:               5  input: probe_ct5.inp
+step:              100  2026/07/01 20:38:52     time:  0.5370s
+avV:  1.86586809e-14  avSigma:  1.17461862e-07
+
+ctype:               5  input: probe_ct5.inp
+step:              200  2026/07/01 20:38:52     time:  0.0360s
+avV:  2.70950175e-14  avSigma:  1.15800988e-07
+
+ctype:               5  input: probe_ct5.inp
+step:              300  2026/07/01 20:38:52     time:  0.0570s
+avV:  3.29680607e-14  avSigma:  1.13435610e-07
+
+ctype:               5  input: probe_ct5.inp
+step:              400  2026/07/01 20:38:52     time:  0.0280s
+avV:  3.73356371e-14  avSigma:  1.11065014e-07
+
+ctype:               5  input: probe_ct5.inp
+step:              500  2026/07/01 20:38:52     time:  0.0240s
+avV:  4.10628573e-14  avSigma:  1.08874770e-07
+
+ctype:               5  input: probe_ct5.inp
+step:              600  2026/07/01 20:38:52     time:  0.0210s
+avV:  4.42670873e-14  avSigma:  1.06765783e-07
+
+ctype:               5  input: probe_ct5.inp
+step:              700  2026/07/01 20:38:52     time:  0.0180s
+avV:  4.71188691e-14  avSigma:  1.04798813e-07
+
+ctype:               5  input: probe_ct5.inp
+step:              800  2026/07/01 20:38:52     time:  0.0100s
+avV:  5.00584204e-14  avSigma:  1.11379948e-07
+
+ctype:               5  input: probe_ct5.inp
+step:              900  2026/07/01 20:38:52     time:  0.0130s
+avV:  5.20370540e-14  avSigma:  1.11912928e-07
+

@@ -1,0 +1,7 @@
+representation=R2_FaceCentroid
+nibond=0
+elem_id=1
+centroid_x=5.000000e-02
+centroid_y=1.666667e-02
+dist=9.500000e-01
+rcut=2.000000e-02

@@ -1,0 +1,5 @@
+provider=CpuCore
+verify_case=20 (Case L: read only)
+nfn=66 ndn=300 nsph=0 ndim=2 ndem_hint=234
+nparticle=0
+status=BLOCKED_need_FEM_DEM_inp

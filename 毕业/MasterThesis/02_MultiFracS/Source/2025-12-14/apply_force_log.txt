@@ -1,0 +1,5 @@
+provider=CpuCore
+verify_case=23 (Case O: full apply)
+nfn=66 ndn=300 nsph=0
+nibond=0
+status=BLOCKED_need_FEM_DEM_inp

@@ -1,9 +1,11 @@
 # ADR001 — Proxy Particle 架构决策
 
+**状态：** **Superseded by D010（2026-07-13）** — 全域真实颗粒场；CONSTRAINED / FREE 均为真实 Particle。本文仅保留历史记录，不得再作为实现依据。
+
 **类型：** Architecture Decision Record（架构决策记录）
-**状态：** Working Assumption — 源码阅读已提供间接证据，倾向方案A（2026-06-30）
+**原状态：** Working Assumption — 源码阅读已提供间接证据，倾向方案A（2026-06-30）
 **创建时间：** 2026-06-30
-**预计确认时间：** ~2026-07-02（向导师确认最终方案）
+**关闭时间：** 2026-07-13（D010）
 
 ---
 

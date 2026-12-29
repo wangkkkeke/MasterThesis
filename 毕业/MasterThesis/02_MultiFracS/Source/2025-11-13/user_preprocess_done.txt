@@ -1,0 +1,2 @@
+preprocess_cpuuser: minimal_coupling.user
+ibond_rcut=0.000000e+00

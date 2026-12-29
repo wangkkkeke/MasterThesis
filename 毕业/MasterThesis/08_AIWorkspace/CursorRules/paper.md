@@ -1,3 +1,5 @@
+> **[已废弃 — 历史保留]** 本文件为旧版 AI 规则（基于 v1 框架），将由 `MasterThesis/AGENTS.md` 与 `.agents/skills/` 替代，仅作历史保留。
+
 # paper.md — 论文写作规范
 
 > 来源：`00_Project/开题工作/论文总体框架_v1.md` + `KnowledgeSummary.md` + `FormulaIndex.md` + `TheoryGuide.md`

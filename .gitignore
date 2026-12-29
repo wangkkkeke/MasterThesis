@@ -34,3 +34,40 @@ out-*/
 
 # Literature PDFs (long paths + large binaries)
 毕业/MasterThesis/01_KnowledgeBase/Literature/文献全文/
+开题/文献全文/
+开题/硕士开题报告文献库.Data/
+毕业/算例文献/
+毕业/Algorithm/巴西劈裂/*.pdf
+毕业/Algorithm/滚刀破岩/*.pdf
+毕业/Algorithm/三点弯曲/*.pdf
+毕业/Algorithm/悬臂梁/*.pdf
+毕业/thesis_audit_report_2026-10-27/**/*.pdf
+
+# Office lock files & editor history
+~$*
+.history/
+.workbuddy/
+
+# Thesis intermediate build outputs (keep Final/ deliverables)
+毕业/MasterThesis/07_Thesis/_build/
+
+# Large simulation inputs, meshes, archives, logs, media & compiled objects
+*.zip
+*.7z
+*.rar
+*.tar.gz
+*.sav
+*.log
+*.err
+*.out
+*.msh
+*.inp
+*.inp.bak
+*.pvd
+*.mp4
+*.o
+*.a
+*.lib
+*.pdb
+*.ilk
+cpucore_dump_*.txt
