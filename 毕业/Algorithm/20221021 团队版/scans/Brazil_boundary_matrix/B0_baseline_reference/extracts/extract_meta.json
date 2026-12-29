@@ -1,0 +1,22 @@
+{
+  "n_particle_lines": 26747,
+  "pe_md5": "2cd4ea25c4225a23011dcc282e5b8680",
+  "n_plate_top_nodes": 650,
+  "n_plate_bot_nodes": 651,
+  "n_plate_top_el": 2298,
+  "n_plate_bot_el": 2330,
+  "controls_keys": [
+    "*Contact",
+    "*Damp",
+    "*FixBoundary",
+    "*GravitAcc",
+    "*Material",
+    "*MaterialParticle",
+    "*Monitor",
+    "*ParticleElement",
+    "*Step",
+    "*TimeStep",
+    "bc_velocity_hits",
+    "plate_material_bc"
+  ]
+}

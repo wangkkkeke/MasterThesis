@@ -1,0 +1,178 @@
+{
+  "mother": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\sigt_scan_from12\\sigt_05MPa\\12brazil_vstrip_arc_lscirc_r050_sigt_05MPa.inp",
+  "xin_from_mother": 0.00975,
+  "r_from_mother": 0.0004964202676,
+  "packing": {
+    "N": 26767,
+    "r": 0.0004964202676,
+    "phi_domain": 0.6068045493660468,
+    "porosity": 0.3931954506339532,
+    "coord_mean_all": 4.852392871819778,
+    "coord_mean_interior": 5.195771339075959,
+    "coord_mean_boundary": 4.161772977837777,
+    "rattler_frac": 0.002017409496768409,
+    "max_overlap": 4.869630835407143e-07,
+    "max_overlap_rel_2r": 0.0004904746193129789,
+    "n_overlap_pairs": 54746,
+    "n_near_pairs": 64942,
+    "n_touch_pairs": 54899,
+    "nn_min": 0.0009923535721164593,
+    "nn_min_over_2r": 0.999509525380687,
+    "x_center_max": 0.0092535797324,
+    "x_lock": 0.0092535797324,
+    "rho_center_max": 0.025003579732400003,
+    "rad_lim": 0.0250035797324,
+    "y_surface_max": 0.025499993602315755,
+    "y_surface_min": -0.025499915118546608,
+    "z_center_min": 0.0004964202676,
+    "z_center_max": 0.0255035797324,
+    "zlo": 0.0004964202676,
+    "zhi": 0.0255035797324,
+    "n_out_x": 0,
+    "n_out_disk": 0,
+    "n_out_z": 0,
+    "pole_top_min_dist": 1.7886587605751652e-05,
+    "pole_bot_min_dist": 6.515121161692742e-05,
+    "n_near_north_pole": 244,
+    "n_near_south_pole": 234,
+    "candidate_bond_pairs_near": 64942,
+    "bond_note": "DEM-DEM bonds are solver-initialized (MaterialParticle v + FullContact). candidate pairs here use d<=2r*1.005; identical PE across Bi => same init input, not a guarantee of dumped bond CSV without a run."
+  },
+  "domain": {
+    "xin": 0.00975,
+    "r": 0.0004964202676,
+    "Rd": 0.0255,
+    "t": 0.026,
+    "rad_lim": 0.0250035797324,
+    "x_lock": 0.0092535797324,
+    "y_lock": 0.0250035797324,
+    "zlo": 0.0004964202676,
+    "zhi": 0.0255035797324,
+    "Vdom": 2.2604140242973165e-05,
+    "Vs": 5.124330382166194e-10,
+    "PHI_TARGET": 0.6068,
+    "N": 26767,
+    "seed": 20261102,
+    "note": "FEM-DEM interface: geometric tangency |x|=xin-r for centers; no extra gap"
+  },
+  "stop_flags": [],
+  "cases": [
+    {
+      "id": "B0",
+      "inp": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B0_baseline_reference\\B0_fulldisk_matrix.inp",
+      "msh": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B0_baseline_reference\\B0_fulldisk.msh",
+      "geo": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B0_baseline_reference\\B0_fulldisk_flat_pw12.geo",
+      "elsets": {
+        "fem_right": 4895,
+        "fem_left": 4927,
+        "plate_bot": 2341,
+        "plate_top": 2279
+      },
+      "pe_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+      "gap": {
+        "case": "B0",
+        "kind": "flat",
+        "particle_y_surf_max": 0.025499993602315755,
+        "plate_contact_y_min": 0.0255,
+        "plate_contact_x_span": [
+          -0.012,
+          0.012
+        ],
+        "gap_particle_to_plate": 6.397684243486523e-09,
+        "penetrate": false
+      },
+      "cushion_extra_fem_bond_risk": false
+    },
+    {
+      "id": "B1",
+      "inp": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B1_flat_DEM_only\\B1_fulldisk_matrix.inp",
+      "msh": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B1_flat_DEM_only\\B1_fulldisk.msh",
+      "geo": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B1_flat_DEM_only\\B1_fulldisk_flat_pw975.geo",
+      "elsets": {
+        "fem_right": 4895,
+        "fem_left": 4927,
+        "plate_bot": 1872,
+        "plate_top": 1904
+      },
+      "pe_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+      "gap": {
+        "case": "B1",
+        "kind": "flat",
+        "particle_y_surf_max": 0.025499993602315755,
+        "plate_contact_y_min": 0.0255,
+        "plate_contact_x_span": [
+          -0.00975,
+          0.00975
+        ],
+        "gap_particle_to_plate": 6.397684243486523e-09,
+        "penetrate": false
+      },
+      "cushion_extra_fem_bond_risk": false
+    },
+    {
+      "id": "B2",
+      "inp": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B2_flat_cushion\\B2_fulldisk_matrix.inp",
+      "msh": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B2_flat_cushion\\B2_fulldisk.msh",
+      "geo": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B2_flat_cushion\\B2_fulldisk_flat_cushion.geo",
+      "elsets": {
+        "fem_right": 4886,
+        "fem_left": 4927,
+        "plate_bot": 2293,
+        "plate_top": 2252,
+        "cushion_bot": 830,
+        "cushion_top": 823
+      },
+      "pe_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+      "gap": {
+        "case": "B2",
+        "kind": "cushion",
+        "particle_y_surf_max": 0.025499993602315755,
+        "cushion_y_min": 0.0255,
+        "plate_y_min": 0.026,
+        "gap_particle_to_cushion": 6.397684243486523e-09,
+        "penetrate_cushion": false,
+        "penetrate_plate": false
+      },
+      "cushion_extra_fem_bond_risk": true
+    },
+    {
+      "id": "B3",
+      "inp": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B3_curved_jaw\\B3_fulldisk_matrix.inp",
+      "msh": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B3_curved_jaw\\B3_fulldisk.msh",
+      "geo": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B3_curved_jaw\\B3_fulldisk_curved_jaw_pw12.geo",
+      "elsets": {
+        "fem_right": 4886,
+        "fem_left": 4927,
+        "plate_bot": 2790,
+        "plate_top": 2800
+      },
+      "pe_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+      "gap": {
+        "case": "B3",
+        "kind": "curved",
+        "particle_y_surf_max": 0.025499993602315755,
+        "plate_contact_y_at_pole": 0.0255,
+        "plate_contact_x_span": [
+          -0.01670588235294117,
+          0.01670588235294117
+        ],
+        "gap_particle_to_jaw_min": 1.2454670281214497e-10,
+        "gap_particle_to_jaw_mean": 0.0117082654646696,
+        "radial_clearance_min": -3.469446951953614e-18,
+        "penetrate": false
+      },
+      "cushion_extra_fem_bond_risk": false
+    }
+  ],
+  "bond": {
+    "pe_md5_unique": [
+      "0b9f5e5b6c48aece44906639f0e0d225"
+    ],
+    "pe_identical_across_Bi": true,
+    "dem_dem_candidate_pairs": 64942,
+    "dem_dem_note": "DEM-DEM bonds are solver-initialized (MaterialParticle v + FullContact). candidate pairs here use d<=2r*1.005; identical PE across Bi => same init input, not a guarantee of dumped bond CSV without a run.",
+    "fem_dem_note": "FEM\u2013DEM interface bonds: particles near |x|~xin against fem_left/right; same PE + same FEM partition for all Bi.",
+    "b2_cushion_note": "FullContact=1 => particle\u2013cushion FEM bonds expected for B2; plate may lose direct particle bonds. No solver dump this round."
+  },
+  "pe_md5": "0b9f5e5b6c48aece44906639f0e0d225"
+}

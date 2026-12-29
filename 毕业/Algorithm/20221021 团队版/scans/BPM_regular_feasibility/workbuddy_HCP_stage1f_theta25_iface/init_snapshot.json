@@ -1,0 +1,7 @@
+{
+  "dem": 185038,
+  "face": 109,
+  "kn": "kn=5e+07 kt=5e+07 mu=0.4 zeta=0.8",
+  "pid": 2352,
+  "left_right_note": "L/R face split is geometry-proxy only; confirmed bilateral at Stage1-E for th=25."
+}

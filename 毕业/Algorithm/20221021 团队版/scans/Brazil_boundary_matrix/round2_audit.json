@@ -1,0 +1,333 @@
+{
+  "dem_kernel_pe_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+  "dem_positions_npy_md5": "eaf268f7adc01026a5c58fe8215ed4bf",
+  "pe_md5_each": {
+    "B0": "0b9f5e5b6c48aece44906639f0e0d225",
+    "B1": "0b9f5e5b6c48aece44906639f0e0d225",
+    "B2": "0b9f5e5b6c48aece44906639f0e0d225",
+    "B3": "0b9f5e5b6c48aece44906639f0e0d225"
+  },
+  "task1": {
+    "N": 26767,
+    "r": 0.0004964202676,
+    "candidate_pair_tol": "d <= 2r * 1.005",
+    "n_candidate_pairs": 64942,
+    "n_touch_pairs_exact_2r": 54746,
+    "candidate_cn_mean_from_array": 4.852392871819778,
+    "candidate_cn_mean_from_2pairs_over_N": 4.852392871819778,
+    "means_match": true,
+    "max_overlap_m": 4.869630835407143e-07,
+    "max_overlap_rel_2r": 0.0004904746193129789,
+    "setAccuracy": 1e-15,
+    "continuum_mat_eps_cols": 1e-12,
+    "overlap_vs_setAccuracy": "overlap >> setAccuracy (geometric packing residual, not solver setAccuracy)",
+    "overlap_vs_1e12": true,
+    "note_overlap": "max_overlap=4.870e-07 m exceeds *setAccuracy=1e-15 and continuum 1e-12 placeholders; no separate DEM overlap-tolerance keyword found in inp. Capture distance for FEM face-bond ~0.25\u20130.30 mm (empirical, see \u5df4\u897f\u5288\u88c2\u73b0\u72b6\u8bb0\u5f55) >> overlap.",
+    "regions": [
+      {
+        "label": "loading_ends_|y|>=Rd-6r",
+        "n": 2637,
+        "candidate_cn_mean": 4.670458854759196,
+        "candidate_cn_hist": {
+          "0": 5,
+          "1": 32,
+          "2": 111,
+          "3": 319,
+          "4": 660,
+          "5": 806,
+          "6": 515,
+          "7": 170,
+          "8": 16,
+          "9": 3
+        },
+        "rattler_frac": 0.0018960940462646946
+      },
+      {
+        "label": "interior_not_boundary_not_loadend",
+        "n": 17361,
+        "candidate_cn_mean": 5.197108461494153,
+        "candidate_cn_hist": {
+          "0": 19,
+          "1": 119,
+          "2": 405,
+          "3": 1301,
+          "4": 3310,
+          "5": 4918,
+          "6": 4301,
+          "7": 2256,
+          "8": 628,
+          "9": 97,
+          "10": 7
+        },
+        "rattler_frac": 0.001094407004204827
+      },
+      {
+        "label": "boundary_skin_3r",
+        "n": 8889,
+        "candidate_cn_mean": 4.161772977837777,
+        "candidate_cn_hist": {
+          "0": 34,
+          "1": 251,
+          "2": 833,
+          "3": 1711,
+          "4": 2379,
+          "5": 2124,
+          "6": 1145,
+          "7": 362,
+          "8": 46,
+          "9": 4
+        },
+        "rattler_frac": 0.003824952188097649
+      },
+      {
+        "label": "all",
+        "n": 26767,
+        "candidate_cn_mean": 4.852392871819778,
+        "candidate_cn_hist": {
+          "0": 54,
+          "1": 372,
+          "2": 1248,
+          "3": 3048,
+          "4": 5780,
+          "5": 7220,
+          "6": 5577,
+          "7": 2671,
+          "8": 687,
+          "9": 103,
+          "10": 7
+        },
+        "rattler_frac": 0.002017409496768409
+      }
+    ]
+  },
+  "bond_init": {
+    "source_docs": [
+      "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\FemDem_\u5173\u952e\u8bcd\u8f93\u5165\u683c\u5f0f.md",
+      "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\\u5df4\u897f\u5288\u88c2\u73b0\u72b6\u4e0ev1002\u6392\u67e5\u8bb0\u5f55.md"
+    ],
+    "MaterialParticle_v": 2.2,
+    "v_band": "1.5 < v <= 2.5 => DEM\u2013DEM bonded + particle\u2013FEM face bond (bond_fem), normal=displacement spring",
+    "FullContact": 1,
+    "ContactDetectionAlgorithm": 24,
+    "DectionContactForce": 1,
+    "inp_has_explicit_bond_table": false,
+    "dem_dem": "solver initializes particle\u2013particle bonds at startup from proximity; no *Bond list in inp",
+    "dem_fem": "v=2.2 enables automatic FEM face parallel bonds on nearby continuum faces at init; empirical capture distance ~0.25\u20130.30 mm (not a keyword). After break, documented to degrade to penalty contact.",
+    "fullcontact_note": "*FullContact 1 enables full contact detection; used together with face-bond path"
+  },
+  "task2": {
+    "B0": {
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B0_baseline_reference\\B0_fulldisk_matrix.inp",
+      "pe_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+      "specimen_fem_hash": "99629daef450ab11f58806177f837ce6",
+      "specimen_counts": {
+        "fem_left": 4927,
+        "fem_right": 4895
+      },
+      "plate_cushion_counts": {
+        "plate_bot": 2341,
+        "plate_top": 2279
+      },
+      "n_nodes_total": 5097
+    },
+    "B1": {
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B1_flat_DEM_only\\B1_fulldisk_matrix.inp",
+      "pe_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+      "specimen_fem_hash": "f10101849d7fd36fce6c74cfb6c6fde2",
+      "specimen_counts": {
+        "fem_left": 4927,
+        "fem_right": 4895
+      },
+      "plate_cushion_counts": {
+        "plate_bot": 1872,
+        "plate_top": 1904
+      },
+      "n_nodes_total": 4882,
+      "specimen_fem_same_as_B0": false,
+      "fem_right_delta_vs_B0": 0,
+      "fem_left_delta_vs_B0": 0
+    },
+    "B2": {
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B2_flat_cushion\\B2_fulldisk_matrix.inp",
+      "pe_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+      "specimen_fem_hash": "732be657c78f4665cd9ac7d4b348c215",
+      "specimen_counts": {
+        "fem_left": 4927,
+        "fem_right": 4886
+      },
+      "plate_cushion_counts": {
+        "plate_bot": 2293,
+        "plate_top": 2252,
+        "cushion_bot": 830,
+        "cushion_top": 823
+      },
+      "n_nodes_total": 5405,
+      "specimen_fem_same_as_B0": false,
+      "fem_right_delta_vs_B0": -9,
+      "fem_left_delta_vs_B0": 0
+    },
+    "B3": {
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B3_curved_jaw\\B3_fulldisk_matrix.inp",
+      "pe_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+      "specimen_fem_hash": "8ac7839d0066ad4f30a48c238391ebe6",
+      "specimen_counts": {
+        "fem_left": 4927,
+        "fem_right": 4886
+      },
+      "plate_cushion_counts": {
+        "plate_bot": 2790,
+        "plate_top": 2800
+      },
+      "n_nodes_total": 5321,
+      "specimen_fem_same_as_B0": false,
+      "fem_right_delta_vs_B0": -9,
+      "fem_left_delta_vs_B0": 0
+    },
+    "interpretation": "Each Bi was Gmsh-meshed independently from a full geo (specimen+plates). Specimen CAD is the same, but tet discretization of fem_left/right can differ when global mesh context changes (plates/cushion/jaw). B2/B3 fem_right count drop of 9 vs B0 is a remesh artifact, not an intentional partition change. Specimen FEM mesh is NOT byte-identical across Bi \u2014 unexpected for a strict matrix; fix by freezing a specimen-only mesh (recommended next), not by changing xin/partition."
+  },
+  "task3": {
+    "thickness_m": 0.0005000000000000004,
+    "thickness_note": "from cushion_top node y span (should be hc=0.0005)",
+    "material_cushion_top": {
+      "itype": "11",
+      "rho": 1200.0,
+      "E": 400000000.0,
+      "nu": 0.35
+    },
+    "material_line": "11,1200,0.4e+09,0.35,0.3e+09,0.3e+09,0,-7,1e-12,1e-12,1e-12,0,0,0,-14,1.0,0.2,1.0,0,-19,3.0,3.0,3.0,0,0,0,-26,800,5e-6,1000,-30,3,3,3,0,0,0,-37,0.6e-6,-39,-40,-41,-42,-43,-44,",
+    "n_elements_top": 823,
+    "n_elements_bot": 830,
+    "volume_top_m3": 3.120000000000003e-07,
+    "volume_bot_m3": 3.120000000000003e-07,
+    "mass_top_kg": 0.00037440000000000037,
+    "mass_bot_kg": 0.00037440000000000037,
+    "v_MaterialParticle": 2.2,
+    "FullContact": 1,
+    "connection_behavior": "NOT ordinary contact-only. With v=2.2, solver auto-creates particle\u2013FEM face bonds (bond_fem) on continuum faces within capture distance at initialization; FullContact=1 enables contact detection. After bond break \u2192 penalty contact (per docs).",
+    "particle_cushion_gap_m": 6.397684243486523e-09,
+    "particle_plate_gap_m": 0.0005000063976842439,
+    "n_particles_within_0p30mm_of_cushion_plane": 229,
+    "n_particles_within_0p30mm_of_plate_plane": 0,
+    "plate_direct_bond_likely": "UNLIKELY for polar particles: plate_ymin - y_surf \u2248 hc=0.5mm > capture~0.25\u20130.30mm; cushion intervenes. Do NOT assume interface network equals B0. Actual bond endpoints require a solver init dump.",
+    "cannot_assume_same_interface_network": true
+  },
+  "task4": {
+    "contact_half_width_designed_pw": 0.012,
+    "contact_nodes_x_span": [
+      -0.012,
+      0.012
+    ],
+    "all_plate_nodes_x_span": [
+      -0.0167058823529,
+      0.0167058823529
+    ],
+    "outer_half_width_formula": "pw*(Rd+plate_h)/Rd",
+    "outer_half_width_m": 0.016705882352941175,
+    "explanation_16p7mm": "\u00b116.7059 mm is OUTER face half-width after radial thickness offset, NOT the contact projection. Contact arc ends remain at x=\u00b1pw=\u00b112 mm.",
+    "local_gaps_under_projection_pm12": {
+      "n_particles": 13397,
+      "gap_min": 1.2454670281214497e-10,
+      "gap_max": 0.02497564424500342,
+      "gap_mean": 0.0117082654646696,
+      "gap_p50": 0.011513145813062464,
+      "frac_gap_lt_0p05mm": 0.04023288795999104
+    },
+    "gap_by_x_bin": [
+      {
+        "x_lo": -0.012,
+        "x_hi": -0.008,
+        "n": 987,
+        "gap_min": 2.6980337549574462e-05,
+        "gap_max": 0.023584619161785163,
+        "gap_mean": 0.010702716732016476
+      },
+      {
+        "x_lo": -0.008,
+        "x_hi": -0.004,
+        "n": 2810,
+        "gap_min": 6.569959804334641e-06,
+        "gap_max": 0.024664308116450127,
+        "gap_mean": 0.011750896906457236
+      },
+      {
+        "x_lo": -0.004,
+        "x_hi": 0.0,
+        "n": 2936,
+        "gap_min": 1.2454670281214497e-10,
+        "gap_max": 0.024900462647507955,
+        "gap_mean": 0.012080139181410073
+      },
+      {
+        "x_lo": 0.0,
+        "x_hi": 0.004,
+        "n": 2915,
+        "gap_min": 5.790748280193325e-09,
+        "gap_max": 0.02497564424500342,
+        "gap_mean": 0.01200656254758114
+      },
+      {
+        "x_lo": 0.004,
+        "x_hi": 0.008,
+        "n": 2758,
+        "gap_min": 6.469389213094312e-06,
+        "gap_max": 0.02457440143156478,
+        "gap_mean": 0.01170585500312372
+      },
+      {
+        "x_lo": 0.008,
+        "x_hi": 0.012,
+        "n": 991,
+        "gap_min": 2.6971961337465128e-05,
+        "gap_max": 0.02367392745940861,
+        "gap_mean": 0.01061641185378336
+      }
+    ],
+    "Rj_equals_Rd_conformal": "Rj=Rd concentric => geometric jaw coincides with specimen circle under the span; local gaps mostly near 0 at rim particles (min=1.2454670281214497e-10). This is wide conformal contact by design, not a narrow platen patch.",
+    "contact_skin_gaps_under_pm12": {
+      "n": 980,
+      "gap_min": 1.2454670281214497e-10,
+      "gap_max": 0.0011015165234579578,
+      "gap_mean": 0.00040995218758552285,
+      "gap_p50": 3.0099568883230898e-05,
+      "frac_lt_0p05mm": 0.55,
+      "def_near_surface": "|x|<=pw and (Rd-rho)<=3r"
+    }
+  },
+  "task4_candidate_B3b": {
+    "geo": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B3b_curved_jaw_pw12_vertical\\B3b_curved_pw12_vertical.geo",
+    "msh": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B3b_curved_jaw_pw12_vertical\\B3b_fulldisk.msh",
+    "inp": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B3b_curved_jaw_pw12_vertical\\B3b_fulldisk_matrix.inp",
+    "elsets": {
+      "fem_right": 4886,
+      "fem_left": 4927,
+      "plate_bot": 2451,
+      "plate_top": 2390
+    },
+    "plate_top_x_span": [
+      -0.012,
+      0.012
+    ],
+    "pe_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+    "note": "vertical sides keep |x|<=12 for entire plate solid footprint"
+  },
+  "changed_fields": {
+    "B1": [
+      "plate half-width pw 12\u21929.75; plate mesh"
+    ],
+    "B2": [
+      "cushion_top/bot entities+Material; plate y shifted by hc; plate/cushion mesh; FEM remesh drift"
+    ],
+    "B3": [
+      "plate shape curved concentric; plate mesh; FEM remesh drift; outer x\u00b116.7 (radial walls)"
+    ],
+    "B3b_candidate": [
+      "new: vertical side walls; footprint |x|<=12; does not replace B3"
+    ],
+    "forbidden_unchanged": [
+      "ParticleElement coords/radii",
+      "xin",
+      "MaterialParticle / FEM rock / plate materials (except B2 cushion add)",
+      "timestep/damping/velocity/FullContact"
+    ]
+  }
+}

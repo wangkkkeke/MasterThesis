@@ -1,0 +1,65 @@
+{
+  "purpose": "same HCP packing; only coupling topology (+necessary v band)",
+  "lattice": {
+    "r": 0.0004964202676,
+    "twist_deg": 25.0,
+    "frac_shift": [
+      0.5,
+      0.5,
+      0.0
+    ],
+    "Rd": 0.025,
+    "t": 0.025,
+    "xin": 0.00975
+  },
+  "N_full": 65503,
+  "N_strip": 30836,
+  "N_lobes_LR": 34667,
+  "B_PE_match_strip": true,
+  "B_PE_only": 0,
+  "strip_only": 0,
+  "aligned": {
+    "kn": 9600000.0,
+    "kt": 3840000.0,
+    "sig_t": 2550000.0,
+    "tau_s": 7650000.0,
+    "mu": 0.5773502692,
+    "zeta": 0.3,
+    "rho": 2300.0,
+    "vy": -0.01,
+    "dt": 1.2e-08,
+    "IFlagTestBD": "R=t=0.025",
+    "DampNode": "2,0,0.35",
+    "ctype": 11
+  },
+  "deliberate_diff": {
+    "partitioned": {
+      "topology": "plates+full DEM",
+      "v": 1.0,
+      "mesh": "d50 plates-only"
+    },
+    "symbiotic": {
+      "topology": "fem_left/right+DEM strip",
+      "v": 2.2,
+      "mesh": "B D50T25 symbiotic"
+    }
+  },
+  "residual_confounders": [
+    "continuum mesh identity differs (d50 plates vs B symbiotic mesh); plate outer geom aligned",
+    "v must change with topology (face-bond path)",
+    "DEM domain volume differs by construction; lattice identical in overlap",
+    "LS-DYNA is macro reference only, not in this single-factor pair"
+  ],
+  "files": {
+    "partitioned": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\BPM_regular_feasibility\\workbuddy_HCP_topology_only_compare\\C_partitioned_HCP_fulldisk_ctype11.inp",
+    "symbiotic": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\BPM_regular_feasibility\\workbuddy_HCP_topology_only_compare\\C_symbiotic_HCP_strip_ctype11.inp",
+    "pe_full": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\BPM_regular_feasibility\\workbuddy_HCP_topology_only_compare\\PE_HCP_full_disk.txt",
+    "pe_strip": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\BPM_regular_feasibility\\workbuddy_HCP_topology_only_compare\\PE_HCP_strip_xin.txt"
+  },
+  "sha256": {
+    "partitioned": "a7e4f51ca8aa6c7642a32f2cbdca2f66604ee6ecd578ba9bd62d1a9f71d920b5",
+    "symbiotic": "3d65ee12671e89797d0ba6cc910cd75dd99914bf9c3fff9474662229bc447935"
+  },
+  "status": "INPs generated; NOT submitted; NOT started",
+  "fix_note": "partitioned rebuilt: MaterialParticle keyword cut was matching comment; mesh restored"
+}

@@ -1,0 +1,12 @@
+{
+  "stage": "1F",
+  "theta_deg": 25.0,
+  "fx": 0.417,
+  "fy": 0.3333333333333333,
+  "fz": 0.0,
+  "c_axis": "Y",
+  "ctype": 1,
+  "step": 100000,
+  "source_inp": "workbuddy_HCP_stage1e_theta_scan/case_th25deg/HCP_stage1e_th25deg.inp",
+  "note": "Short iface transmission check; not full Brazil; do not use plate Fy as iface force."
+}

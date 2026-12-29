@@ -1,0 +1,232 @@
+{
+  "mother": {
+    "mother": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\xin135_run_sigt05\\12brazil_vstrip_arc_lscirc_r050_xin135_reweld_v3_sigt05.inp",
+    "copied_to": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\xin135_05\\B0_baseline_reference\\12brazil_vstrip_arc_lscirc_r050_xin135_reweld_v3_sigt05.inp"
+  },
+  "tag": "xin135_05",
+  "xin": 0.0135,
+  "Rs": 0.0255,
+  "mother_platen_half": 0.012,
+  "gaps": {
+    "spec_ymax": 0.02475,
+    "spec_ymin": -0.02475,
+    "g0_top": 0.0007499999999999972,
+    "g0_bot": 0.0007499999999999972
+  },
+  "g0_circle_for_B2": 0.0007499999999999972,
+  "Rj_B2": 0.026249999999999996,
+  "B0_plate_top": {
+    "label": "plate_top",
+    "n_nodes": 649,
+    "x_min": -0.012,
+    "x_max": 0.012,
+    "y_min": 0.0255,
+    "y_max": 0.0355,
+    "z_min": 0.0,
+    "z_max": 0.026
+  },
+  "B0_plate_bot": {
+    "label": "plate_bot",
+    "n_nodes": 643,
+    "x_min": -0.012,
+    "x_max": 0.012,
+    "y_min": -0.0355,
+    "y_max": -0.0255,
+    "z_min": 0.0,
+    "z_max": 0.026
+  },
+  "B0_pen_top": {
+    "n_contact_nodes": 157,
+    "min_radial_gap": 0.0,
+    "max_radial_gap": 0.0026824413420839036,
+    "mean_radial_gap": 0.0010763927201236257,
+    "y_contact_min": 0.0255,
+    "y_contact_max": 0.0255,
+    "x_span": [
+      -0.012,
+      0.012
+    ]
+  },
+  "B0_pen_bot": {
+    "n_contact_nodes": 157,
+    "min_radial_gap": 0.0,
+    "max_radial_gap": 0.0026824413420839036,
+    "mean_radial_gap": 0.0010763927201236257,
+    "y_contact_min": -0.0255,
+    "y_contact_max": -0.0255,
+    "x_span": [
+      -0.012,
+      0.012
+    ]
+  },
+  "B0_n_el_top": 2292,
+  "B0_n_el_bot": 2262,
+  "variants": [
+    {
+      "id": "B1_flat_DEM_only",
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\xin135_05\\B1_flat_DEM_only\\xin135_05_B1_flat_DEM_only.inp",
+      "half_width": 0.0135,
+      "kind": "flat",
+      "plate_top": {
+        "label": "plate_top",
+        "n_nodes": 649,
+        "x_min": -0.0135,
+        "x_max": 0.0135,
+        "y_min": 0.0255,
+        "y_max": 0.0355,
+        "z_min": 0.0,
+        "z_max": 0.026
+      },
+      "plate_bot": {
+        "label": "plate_bot",
+        "n_nodes": 643,
+        "x_min": -0.0135,
+        "x_max": 0.0135,
+        "y_min": -0.0355,
+        "y_max": -0.0255,
+        "z_min": 0.0,
+        "z_max": 0.026
+      },
+      "pen_top": {
+        "n_contact_nodes": 157,
+        "min_radial_gap": 0.0,
+        "max_radial_gap": 0.003353076092507016,
+        "mean_radial_gap": 0.0013502862564037028,
+        "y_contact_min": 0.0255,
+        "y_contact_max": 0.0255,
+        "x_span": [
+          -0.0135,
+          0.0135
+        ]
+      },
+      "pen_bot": {
+        "n_contact_nodes": 157,
+        "min_radial_gap": 0.0,
+        "max_radial_gap": 0.003353076092507016,
+        "mean_radial_gap": 0.0013502862564037028,
+        "y_contact_min": -0.0255,
+        "y_contact_max": -0.0255,
+        "x_span": [
+          -0.0135,
+          0.0135
+        ]
+      },
+      "n_el_top": 2292,
+      "n_el_bot": 2262
+    },
+    {
+      "id": "B2_curved_same_span",
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\xin135_05\\B2_curved_same_span\\xin135_05_B2_curved_same_span.inp",
+      "half_width": 0.012,
+      "kind": "curved",
+      "Rj": 0.026249999999999996,
+      "g0_circle": 0.0007499999999999972,
+      "alpha_deg": 28.07248693585296,
+      "plate_top": {
+        "label": "plate_top",
+        "n_nodes": 649,
+        "x_min": -0.012,
+        "x_max": 0.012,
+        "y_min": 0.025499999999999995,
+        "y_max": 0.038403426375589925,
+        "z_min": 0.0,
+        "z_max": 0.026
+      },
+      "plate_bot": {
+        "label": "plate_bot",
+        "n_nodes": 643,
+        "x_min": -0.012,
+        "x_max": 0.012,
+        "y_min": -0.038403426375589925,
+        "y_max": -0.025499999999999995,
+        "z_min": 0.0,
+        "z_max": 0.026
+      },
+      "pen_top": {
+        "n_contact_nodes": 21,
+        "min_radial_gap": -3.469446951953614e-18,
+        "max_radial_gap": 8.219188254657978e-05,
+        "mean_radial_gap": 3.61801778935457e-05,
+        "y_contact_min": 0.025499999999999995,
+        "y_contact_max": 0.025540565618506587,
+        "x_span": [
+          -0.00145878353507,
+          0.00141148570518
+        ]
+      },
+      "pen_bot": {
+        "n_contact_nodes": 21,
+        "min_radial_gap": -3.469446951953614e-18,
+        "max_radial_gap": 8.219188254657978e-05,
+        "mean_radial_gap": 3.61801778935457e-05,
+        "y_contact_min": -0.025540565618506587,
+        "y_contact_max": -0.025499999999999995,
+        "x_span": [
+          -0.00141148570518,
+          0.00145878353507
+        ]
+      },
+      "n_el_top": 2292,
+      "n_el_bot": 2262
+    },
+    {
+      "id": "B3_flat_full_width",
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\xin135_05\\B3_flat_full_width\\xin135_05_B3_flat_full_width.inp",
+      "half_width": 0.0255,
+      "kind": "flat",
+      "plate_top": {
+        "label": "plate_top",
+        "n_nodes": 649,
+        "x_min": -0.025500000000000002,
+        "x_max": 0.025500000000000002,
+        "y_min": 0.0255,
+        "y_max": 0.0355,
+        "z_min": 0.0,
+        "z_max": 0.026
+      },
+      "plate_bot": {
+        "label": "plate_bot",
+        "n_nodes": 643,
+        "x_min": -0.025500000000000002,
+        "x_max": 0.025500000000000002,
+        "y_min": -0.0355,
+        "y_max": -0.0255,
+        "z_min": 0.0,
+        "z_max": 0.026
+      },
+      "pen_top": {
+        "n_contact_nodes": 157,
+        "min_radial_gap": 0.0,
+        "max_radial_gap": 0.010562445840513923,
+        "mean_radial_gap": 0.004397773638017653,
+        "y_contact_min": 0.0255,
+        "y_contact_max": 0.0255,
+        "x_span": [
+          -0.025500000000000002,
+          0.025500000000000002
+        ]
+      },
+      "pen_bot": {
+        "n_contact_nodes": 157,
+        "min_radial_gap": 0.0,
+        "max_radial_gap": 0.010562445840513923,
+        "mean_radial_gap": 0.004397773638017653,
+        "y_contact_min": -0.0255,
+        "y_contact_max": -0.0255,
+        "x_span": [
+          -0.025500000000000002,
+          0.025500000000000002
+        ]
+      },
+      "n_el_top": 2292,
+      "n_el_bot": 2262
+    }
+  ],
+  "locked": [
+    "ParticleElement block untouched",
+    "MaterialParticle / FEM / plate materials untouched",
+    "contact cards untouched",
+    "FixBoundary / monitors / timestep / steps untouched",
+    "only plate node coordinates changed"
+  ]
+}

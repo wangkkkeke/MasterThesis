@@ -1,0 +1,83 @@
+{
+  "r_m": 0.0004964202676,
+  "r_mm": 0.4964202676,
+  "Rd_m": 0.0255,
+  "t_m": 0.026,
+  "xin_m": 0.00975,
+  "lattice": {
+    "a_m": 0.0009928405352,
+    "c_m": 0.0016213018047945072,
+    "c_over_a": 1.632993161855452,
+    "phi_ideal": 0.7404804896930609,
+    "nn_ideal_m": 0.0009928405352,
+    "c_hat": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "twist_deg": 0.0,
+    "frac_shift": [
+      0.6666666666666666,
+      0.3333333333333333,
+      0.0
+    ],
+    "n": 32289
+  },
+  "N": 32289,
+  "r_min": 0.0004964202676,
+  "r_max": 0.0004964202676,
+  "cn_mean": 11.307875747158475,
+  "cn_interior": 12.0,
+  "cn_boundary": 8.775180375180375,
+  "frac_interior_cn12": 1.0,
+  "n_interior": 25359,
+  "n_boundary": 6930,
+  "rattler_frac": 0.0,
+  "connectivity": {
+    "n_components": 1,
+    "largest": 32289,
+    "largest_frac": 1.0,
+    "n_isolated": 0
+  },
+  "fabric": {
+    "F": [
+      [
+        0.33190184049682087,
+        4.229669428098335e-20,
+        -4.956315560393491e-20
+      ],
+      [
+        4.229669428098335e-20,
+        0.33394683026622585,
+        -1.0399218734164207e-19
+      ],
+      [
+        -4.956315560393491e-20,
+        -1.0399218734164207e-19,
+        0.33415132923695323
+      ]
+    ],
+    "eigvals": [
+      0.33415132923695323,
+      0.33394683026622574,
+      0.33190184049682087
+    ],
+    "anisotropy": 0.0022494887401323664
+  },
+  "nn_min_m": 0.0009928405345381013,
+  "n_overlap_pairs": 0,
+  "iface_window_m": 0.0009928405352,
+  "n_iface_window": 3362,
+  "n_iface_L": 1681,
+  "n_iface_R": 1681,
+  "n_top": 2988,
+  "n_bot": 2988,
+  "gap_min_m": 0.000318014915399999,
+  "n_within_0p30mm_NOT_bonds": 0,
+  "xyz": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\workbuddy_HCP_symbiotic_stage1\\HCP_particles.xyz",
+  "particle_element": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\workbuddy_HCP_symbiotic_stage1\\HCP_ParticleElement.txt",
+  "selected_score": 0.00022494887401323666,
+  "material_particle_verbatim": "3,2500,2.2,-3,0.001,5e+07,-6,5e+07,0.4,-9,0.8,5e6,0.2,5e6,-14,-15,-16,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,",
+  "short_inp": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\workbuddy_HCP_symbiotic_stage1\\HCP_stage1_short.inp",
+  "n_orientations_scored": 243
+}

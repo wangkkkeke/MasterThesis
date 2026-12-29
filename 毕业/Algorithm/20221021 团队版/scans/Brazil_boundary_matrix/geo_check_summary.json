@@ -1,0 +1,58 @@
+{
+  "specimen": {
+    "Rd": 0.0255,
+    "diameter": 0.051,
+    "thickness": 0.026,
+    "xin": 0.00975,
+    "ytop_at_xin": 0.02356241710860751,
+    "old_ypl_removed": 0.02475,
+    "dem": "disk \u2229 |x|<=xin (full circular caps)",
+    "fem": "left/right circular sectors",
+    "partition_ok": "DEM+FEM_left+FEM_right = full disk; no unilateral partition change"
+  },
+  "particles": {
+    "n": 26746,
+    "x_min": -0.00925,
+    "x_max": 0.00925,
+    "y_min": -0.02499979729,
+    "y_max": 0.02499970802,
+    "z_min": 0.0005,
+    "z_max": 0.0255,
+    "r_mean": 0.0004964202676000001,
+    "y_surface_max": 0.0254961282876,
+    "y_surface_min": -0.0254962175576,
+    "n_y_above_old_ypl": 197,
+    "n_y_below_old_ypl": 203,
+    "n_outside_disk_center": 0,
+    "note": "strip_05 packing already targets circular DEM strip; centers reach ~25.0 mm"
+  },
+  "cases": [
+    {
+      "id": "B0",
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B0_baseline_reference\\B0_fulldisk_flat_pw12.geo",
+      "kind": "flat",
+      "pw": 0.012
+    },
+    {
+      "id": "B1",
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B1_flat_DEM_only\\B1_fulldisk_flat_pw975.geo",
+      "kind": "flat",
+      "pw": 0.00975
+    },
+    {
+      "id": "B2",
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B2_flat_cushion\\B2_fulldisk_flat_cushion.geo",
+      "kind": "cushion",
+      "pw": 0.012,
+      "hcushion": 0.0005
+    },
+    {
+      "id": "B3",
+      "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B3_curved_jaw\\B3_fulldisk_curved_jaw_pw12.geo",
+      "kind": "curved_jaw",
+      "pw": 0.012,
+      "Rj": 0.0255
+    }
+  ],
+  "only_allowed_diff": "loading boundary entities (plates / cushion / jaw); specimen identical"
+}

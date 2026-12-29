@@ -1,0 +1,3119 @@
+{
+  "zone_300000": {
+    "n": 73,
+    "left": 73,
+    "right": 0,
+    "near_xin": 69,
+    "upper": 73,
+    "lower": 0,
+    "at_partition_end": 69,
+    "left_upper_xin": 69,
+    "right_upper_xin": 0,
+    "left_lower_xin": 0,
+    "right_lower_xin": 0,
+    "owner": {
+      "fem_left": 73,
+      "fem_right": 0,
+      "other": 0
+    }
+  },
+  "damaged_cells_300000": [
+    {
+      "id": 6108,
+      "owner": "fem_left",
+      "cens": [
+        -0.011859876458402141,
+        0.021092008450068533,
+        0.008390502833890423
+      ],
+      "damage": 0.4167199730873108,
+      "vol": 2.561440376515176e-09,
+      "min_edge": 0.002307606431634698,
+      "max_edge": 0.004273124987860695,
+      "aspect": 1.8517564040734766,
+      "quality_rho": 0.587634497611646,
+      "maxprinst": 583280.0,
+      "minprinst": -2519009.0,
+      "maxshearst": 1551144.5,
+      "near_xin": false,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": false
+    },
+    {
+      "id": 6447,
+      "owner": "fem_left",
+      "cens": [
+        -0.011790003505666391,
+        0.021328998140234035,
+        0.018029851204989455
+      ],
+      "damage": 0.5284057855606079,
+      "vol": 1.390391430296203e-09,
+      "min_edge": 0.002205853850158369,
+      "max_edge": 0.0038260828762520316,
+      "aspect": 1.7345133160011208,
+      "quality_rho": 0.4758000302374404,
+      "maxprinst": 471594.1875,
+      "minprinst": -1751414.75,
+      "maxshearst": 1111504.5,
+      "near_xin": false,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": false
+    },
+    {
+      "id": 6578,
+      "owner": "fem_left",
+      "cens": [
+        -0.011122432519186987,
+        0.021928480215137824,
+        0.018517190971085284
+      ],
+      "damage": 0.20521996915340424,
+      "vol": 1.3970040860856224e-09,
+      "min_edge": 0.0019832521553483475,
+      "max_edge": 0.0038260828762520316,
+      "aspect": 1.9291963787529585,
+      "quality_rho": 0.5712023256991857,
+      "maxprinst": 794986.6875,
+      "minprinst": -264080.5625,
+      "maxshearst": 529533.625,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 6718,
+      "owner": "fem_left",
+      "cens": [
+        -0.01158412074073567,
+        0.022227235247555654,
+        0.019105297787739894
+      ],
+      "damage": 0.3682142496109009,
+      "vol": 1.3650398855290026e-09,
+      "min_edge": 0.0021008355808587427,
+      "max_edge": 0.003715073989243429,
+      "aspect": 1.7683792216261143,
+      "quality_rho": 0.6327761886213921,
+      "maxprinst": 631785.75,
+      "minprinst": -730755.125,
+      "maxshearst": 681270.4375,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 6743,
+      "owner": "fem_left",
+      "cens": [
+        -0.011602833141296287,
+        0.02220801988733001,
+        0.006931950812912646
+      ],
+      "damage": 0.8398810029029846,
+      "vol": 1.3979159618255368e-09,
+      "min_edge": 0.0021218874043727356,
+      "max_edge": 0.0037636871648265013,
+      "aspect": 1.773744995644153,
+      "quality_rho": 0.6324577011280393,
+      "maxprinst": 160195.59375,
+      "minprinst": -652388.0,
+      "maxshearst": 406291.78125,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 7333,
+      "owner": "fem_left",
+      "cens": [
+        -0.011721305671017035,
+        0.02135514240944758,
+        0.00977159976156372
+      ],
+      "damage": 0.34208935499191284,
+      "vol": 3.0020658305138793e-09,
+      "min_edge": 0.0023724313317346098,
+      "max_edge": 0.0038666025492768213,
+      "aspect": 1.6298058862887062,
+      "quality_rho": 0.8733363730775923,
+      "maxprinst": 658015.5625,
+      "minprinst": -1381403.125,
+      "maxshearst": 1019709.375,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 7336,
+      "owner": "fem_left",
+      "cens": [
+        -0.011607751905103214,
+        0.022106233933300246,
+        0.009209985908029239
+      ],
+      "damage": 0.5745231509208679,
+      "vol": 1.7092859081505118e-09,
+      "min_edge": 0.002307606431634698,
+      "max_edge": 0.0038666025492768213,
+      "aspect": 1.6755901250187355,
+      "quality_rho": 0.6844074238205736,
+      "maxprinst": 425559.875,
+      "minprinst": 268734.40625,
+      "maxshearst": 78412.7421875,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 7613,
+      "owner": "fem_left",
+      "cens": [
+        -0.010214946514679468,
+        0.021065810062282253,
+        0.016441851277804176
+      ],
+      "damage": 0.6469634175300598,
+      "vol": 9.238578536703504e-10,
+      "min_edge": 0.0017004598619531817,
+      "max_edge": 0.0038346633889488765,
+      "aspect": 2.2550743329773786,
+      "quality_rho": 0.39997456008464427,
+      "maxprinst": 353128.5625,
+      "minprinst": -1341052.375,
+      "maxshearst": 847090.5,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 7862,
+      "owner": "fem_left",
+      "cens": [
+        -0.010801249258292955,
+        0.02099671716132434,
+        0.01003699504789779
+      ],
+      "damage": 0.40346744656562805,
+      "vol": 2.533455449235447e-09,
+      "min_edge": 0.002397990073852581,
+      "max_edge": 0.00359388398671243,
+      "aspect": 1.4987067819419873,
+      "quality_rho": 0.8715267328830054,
+      "maxprinst": 596636.0,
+      "minprinst": 81538.75,
+      "maxshearst": 257548.625,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 8081,
+      "owner": "fem_left",
+      "cens": [
+        -0.010801249283758807,
+        0.02060160329710925,
+        0.011042301083506345
+      ],
+      "damage": 0.5657685399055481,
+      "vol": 2.069538473670971e-09,
+      "min_edge": 0.0018766698929109664,
+      "max_edge": 0.0038779208864332055,
+      "aspect": 2.066384131317858,
+      "quality_rho": 0.7412480595077019,
+      "maxprinst": 434311.65625,
+      "minprinst": 68501.3828125,
+      "maxshearst": 182905.140625,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 8376,
+      "owner": "fem_left",
+      "cens": [
+        -0.010652729819412343,
+        0.021239431145659182,
+        0.0013295705440441452
+      ],
+      "damage": 0.7644115686416626,
+      "vol": 1.6116805167978939e-09,
+      "min_edge": 0.0018021804561850255,
+      "max_edge": 0.0033351898844159785,
+      "aspect": 1.8506414676564236,
+      "quality_rho": 0.7158518891093989,
+      "maxprinst": 235588.4375,
+      "minprinst": -1496344.25,
+      "maxshearst": 865966.375,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 8604,
+      "owner": "fem_left",
+      "cens": [
+        -0.011584087005758192,
+        0.021978305456286762,
+        0.004769498744479961
+      ],
+      "damage": 0.22745992243289948,
+      "vol": 2.0204665594262023e-09,
+      "min_edge": 0.0022793473080251,
+      "max_edge": 0.003762889931929826,
+      "aspect": 1.6508629109225637,
+      "quality_rho": 0.7906801393818904,
+      "maxprinst": 772540.125,
+      "minprinst": -980954.0,
+      "maxshearst": 876747.0625,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 8617,
+      "owner": "fem_left",
+      "cens": [
+        -0.01072674859642575,
+        0.02110407222789945,
+        0.002584830712009989
+      ],
+      "damage": 0.3388898968696594,
+      "vol": 1.756956115247753e-09,
+      "min_edge": 0.001919020157797289,
+      "max_edge": 0.0036811651161206167,
+      "aspect": 1.9182524483463335,
+      "quality_rho": 0.6920881844295866,
+      "maxprinst": 661110.125,
+      "minprinst": -4725969.5,
+      "maxshearst": 2693540.0,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 8643,
+      "owner": "fem_left",
+      "cens": [
+        -0.010217999437372782,
+        0.021105146734043956,
+        0.011627982706926332
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.1643615301844905e-09,
+      "min_edge": 0.0018766698929109664,
+      "max_edge": 0.0038779208864332055,
+      "aspect": 2.066384131317858,
+      "quality_rho": 0.469521733925294,
+      "maxprinst": 1001.7368774414062,
+      "minprinst": -5023500.5,
+      "maxshearst": 2512251.0,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 8691,
+      "owner": "fem_left",
+      "cens": [
+        -0.01157531533317524,
+        0.0211126415306353,
+        0.0024211402551372885
+      ],
+      "damage": 0.0724441334605217,
+      "vol": 1.0477113226983903e-09,
+      "min_edge": 0.002135634905930456,
+      "max_edge": 0.003853335447616231,
+      "aspect": 1.8043043953420517,
+      "quality_rho": 0.34272127352476806,
+      "maxprinst": 927555.875,
+      "minprinst": -561989.5,
+      "maxshearst": 744772.6875,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 8738,
+      "owner": "fem_left",
+      "cens": [
+        -0.010214946318228613,
+        0.021606699920084793,
+        0.015980111824191567
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.3847799505280155e-09,
+      "min_edge": 0.0019123645403598842,
+      "max_edge": 0.003223403047788759,
+      "aspect": 1.6855588878374377,
+      "quality_rho": 0.7546518279352596,
+      "maxprinst": 1001.7212524414062,
+      "minprinst": -6445585.5,
+      "maxshearst": 3223293.5,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 8749,
+      "owner": "fem_left",
+      "cens": [
+        -0.010217999397355015,
+        0.021689243243599776,
+        0.011188746765100177
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.31732990977967e-09,
+      "min_edge": 0.0018705244947941702,
+      "max_edge": 0.003088143687632023,
+      "aspect": 1.6509506805318996,
+      "quality_rho": 0.7783841483492263,
+      "maxprinst": 999.94677734375,
+      "minprinst": -3690286.5,
+      "maxshearst": 1845643.25,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 8879,
+      "owner": "fem_left",
+      "cens": [
+        -0.010217999386441079,
+        0.02160242096579168,
+        0.010061388844093244
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.3064212732413416e-09,
+      "min_edge": 0.0018705244947941702,
+      "max_edge": 0.003247130602545986,
+      "aspect": 1.7359465816048005,
+      "quality_rho": 0.741551681179578,
+      "maxprinst": 1000.0197143554688,
+      "minprinst": -6789571.5,
+      "maxshearst": 3395285.75,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 8990,
+      "owner": "fem_left",
+      "cens": [
+        -0.010142744447875884,
+        0.02168313872971339,
+        0.0020506756521854186
+      ],
+      "damage": 0.7978655099868774,
+      "vol": 7.412213472068513e-10,
+      "min_edge": 0.0015125046940893908,
+      "max_edge": 0.003260891486186127,
+      "aspect": 2.1559546221106833,
+      "quality_rho": 0.6158315311826128,
+      "maxprinst": 202134.484375,
+      "minprinst": -1206455.0,
+      "maxshearst": 704294.75,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9044,
+      "owner": "fem_left",
+      "cens": [
+        -0.011175976047525182,
+        0.021878281666431576,
+        0.0007818196454536519
+      ],
+      "damage": 0.6790253520011902,
+      "vol": 1.2228340261557285e-09,
+      "min_edge": 0.0018021804561850255,
+      "max_edge": 0.0033351898844159785,
+      "aspect": 1.8506414676564236,
+      "quality_rho": 0.6633776577339328,
+      "maxprinst": 320974.65625,
+      "minprinst": -310893.875,
+      "maxshearst": 315934.28125,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9200,
+      "owner": "fem_left",
+      "cens": [
+        -0.010791012675326783,
+        0.02126304894045461,
+        0.003673349600205711
+      ],
+      "damage": 0.7615671157836914,
+      "vol": 1.818311060532373e-09,
+      "min_edge": 0.0020000122425805882,
+      "max_edge": 0.0032022235735226093,
+      "aspect": 1.601101985951258,
+      "quality_rho": 0.8730443645263355,
+      "maxprinst": 238546.515625,
+      "minprinst": -515286.09375,
+      "maxshearst": 376916.3125,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9318,
+      "owner": "fem_left",
+      "cens": [
+        -0.010681060559363686,
+        0.022756646176276263,
+        0.01448347805566641
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.1047658530939111e-09,
+      "min_edge": 0.001912361740834623,
+      "max_edge": 0.003070208718494807,
+      "aspect": 1.6054539541012038,
+      "quality_rho": 0.7327708797240634,
+      "maxprinst": 1002.3414306640625,
+      "minprinst": -1144909.625,
+      "maxshearst": 572956.0,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9321,
+      "owner": "fem_left",
+      "cens": [
+        -0.010664094801541069,
+        0.02245459863479482,
+        0.021288101559911732
+      ],
+      "damage": 0.9762675762176514,
+      "vol": 1.9133975600960836e-09,
+      "min_edge": 0.0022729981411722536,
+      "max_edge": 0.002971516525489841,
+      "aspect": 1.3073114630693627,
+      "quality_rho": 1.0299700227477535,
+      "maxprinst": 23732.462890625,
+      "minprinst": -1765622.5,
+      "maxshearst": 894677.5,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9335,
+      "owner": "fem_left",
+      "cens": [
+        -0.01067285129101947,
+        0.02244428131962195,
+        0.004743059542704486
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.940258008517342e-09,
+      "min_edge": 0.002268090309793471,
+      "max_edge": 0.0029938733620083857,
+      "aspect": 1.3199974220960378,
+      "quality_rho": 1.0262912306418628,
+      "maxprinst": 1002.8741455078125,
+      "minprinst": -737960.8125,
+      "maxshearst": 369481.84375,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9368,
+      "owner": "fem_left",
+      "cens": [
+        -0.010211688397248508,
+        0.022219031838176306,
+        0.020619262727461896
+      ],
+      "damage": 0.9661624431610107,
+      "vol": 1.4237792347084623e-09,
+      "min_edge": 0.0019934398484012295,
+      "max_edge": 0.002971516525489841,
+      "aspect": 1.4906477001917287,
+      "quality_rho": 0.8898056282711112,
+      "maxprinst": 33837.5390625,
+      "minprinst": -2001346.75,
+      "maxshearst": 1017592.1875,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9369,
+      "owner": "fem_left",
+      "cens": [
+        -0.010676108640836901,
+        0.02269122221332509,
+        0.01910382582985276
+      ],
+      "damage": 0.9968107342720032,
+      "vol": 1.2852841318233907e-09,
+      "min_edge": 0.0019401954784265623,
+      "max_edge": 0.0028502068409238302,
+      "aspect": 1.4690307613927946,
+      "quality_rho": 0.90105828854219,
+      "maxprinst": 3189.29931640625,
+      "minprinst": -2045055.0,
+      "maxshearst": 1024122.1875,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9371,
+      "owner": "fem_left",
+      "cens": [
+        -0.010215842516117846,
+        0.02220239915914135,
+        0.00540250757268268
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.4399890152154344e-09,
+      "min_edge": 0.001967403688111633,
+      "max_edge": 0.0029938733620083857,
+      "aspect": 1.521738207618176,
+      "quality_rho": 0.8821324118364428,
+      "maxprinst": 999.9893188476562,
+      "minprinst": -3505269.0,
+      "maxshearst": 1753134.5,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9409,
+      "owner": "fem_left",
+      "cens": [
+        -0.010685538651159732,
+        0.022677740278595593,
+        0.006915940498487316
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.3159461807871256e-09,
+      "min_edge": 0.0019674036543975136,
+      "max_edge": 0.0028823413531903494,
+      "aspect": 1.4650482867345396,
+      "quality_rho": 0.8998104557681138,
+      "maxprinst": 1003.050537109375,
+      "minprinst": -3378838.0,
+      "maxshearst": 1689920.5,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9415,
+      "owner": "fem_left",
+      "cens": [
+        -0.010216114109425689,
+        0.022506666857225355,
+        0.013859370086549916
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.2900215568424938e-09,
+      "min_edge": 0.001912361740834623,
+      "max_edge": 0.003070208718494807,
+      "aspect": 1.6054539541012038,
+      "quality_rho": 0.8265811113022188,
+      "maxprinst": 1002.5236206054688,
+      "minprinst": -791853.5625,
+      "maxshearst": 396428.03125,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9431,
+      "owner": "fem_left",
+      "cens": [
+        -0.010214420419288217,
+        0.02239246718090726,
+        0.01851571901319815
+      ],
+      "damage": 0.9972729086875916,
+      "vol": 1.145668850994897e-09,
+      "min_edge": 0.0019401954784265623,
+      "max_edge": 0.0028502068409238302,
+      "aspect": 1.4690307613927946,
+      "quality_rho": 0.8410607484076387,
+      "maxprinst": 2727.100341796875,
+      "minprinst": -1873255.125,
+      "maxshearst": 937991.125,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9440,
+      "owner": "fem_left",
+      "cens": [
+        -0.010202406618191162,
+        0.022230964234040584,
+        0.022050388182211833
+      ],
+      "damage": 0.9560754895210266,
+      "vol": 1.4530961843330653e-09,
+      "min_edge": 0.001968806678435179,
+      "max_edge": 0.0027943529909515968,
+      "aspect": 1.4193130394968831,
+      "quality_rho": 0.96306672350002,
+      "maxprinst": 43924.55078125,
+      "minprinst": -3960682.5,
+      "maxshearst": 2002303.5,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9442,
+      "owner": "fem_left",
+      "cens": [
+        -0.010214420393822365,
+        0.022836291558633093,
+        0.017729125501450227
+      ],
+      "damage": 0.9989531636238098,
+      "vol": 1.4979998965508839e-09,
+      "min_edge": 0.002205853850158369,
+      "max_edge": 0.002366560626664568,
+      "aspect": 1.0728546800571857,
+      "quality_rho": 1.2059892883399113,
+      "maxprinst": 1046.81982421875,
+      "minprinst": -4146790.75,
+      "maxshearst": 2073918.75,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9444,
+      "owner": "fem_left",
+      "cens": [
+        -0.010207008523138938,
+        0.022223037332878448,
+        0.003973948487328016
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.4886023628980322e-09,
+      "min_edge": 0.0020000122425805882,
+      "max_edge": 0.0028112779338965153,
+      "aspect": 1.4056303626767614,
+      "quality_rho": 0.9688463659570429,
+      "maxprinst": 1002.615234375,
+      "minprinst": -4073649.5,
+      "maxshearst": 2037326.0,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9457,
+      "owner": "fem_left",
+      "cens": [
+        -0.010273246214637766,
+        0.02231658710661577,
+        0.00034706418762198155
+      ],
+      "damage": 0.9938117861747742,
+      "vol": 1.2011052326427162e-09,
+      "min_edge": 0.001685905828919518,
+      "max_edge": 0.0025755041240884055,
+      "aspect": 1.5276678447330734,
+      "quality_rho": 0.9729512267681711,
+      "maxprinst": 6188.2314453125,
+      "minprinst": -1207607.125,
+      "maxshearst": 606897.6875,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9465,
+      "owner": "fem_left",
+      "cens": [
+        -0.01021969588509819,
+        0.02234139697975479,
+        0.007518745237831581
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.2588104595622022e-09,
+      "min_edge": 0.0019674036543975136,
+      "max_edge": 0.0028823413531903494,
+      "aspect": 1.4650482867345396,
+      "quality_rho": 0.8502868708001117,
+      "maxprinst": 1003.1514282226562,
+      "minprinst": -3443279.25,
+      "maxshearst": 1722141.25,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9475,
+      "owner": "fem_left",
+      "cens": [
+        -0.010211688439085265,
+        0.022905605408595875,
+        0.01998833638323999
+      ],
+      "damage": 0.9926652908325195,
+      "vol": 1.2915441890368089e-09,
+      "min_edge": 0.0019401954784265623,
+      "max_edge": 0.0023771661006913806,
+      "aspect": 1.225219895172206,
+      "quality_rho": 1.1298381931826964,
+      "maxprinst": 7334.724609375,
+      "minprinst": -3403863.25,
+      "maxshearst": 1705599.0,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9480,
+      "owner": "fem_left",
+      "cens": [
+        -0.010219695860541833,
+        0.022793879470555112,
+        0.008302467835761718
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.6325839505576554e-09,
+      "min_edge": 0.002307606431634698,
+      "max_edge": 0.0025508881683096248,
+      "aspect": 1.1054260091061487,
+      "quality_rho": 1.1501338394462481,
+      "maxprinst": 999.9384765625,
+      "minprinst": -4046615.0,
+      "maxshearst": 2023807.5,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9481,
+      "owner": "fem_left",
+      "cens": [
+        -0.010214946340056485,
+        0.022971896039962303,
+        0.015367214197198109
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.101509577084583e-09,
+      "min_edge": 0.001912361740834623,
+      "max_edge": 0.0023720739905807794,
+      "aspect": 1.2403897965170134,
+      "quality_rho": 1.0668162043674079,
+      "maxprinst": 1002.5899047851562,
+      "minprinst": -5690446.5,
+      "maxshearst": 2845724.75,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9483,
+      "owner": "fem_left",
+      "cens": [
+        -0.010217999340966344,
+        0.02298373111989349,
+        0.010642641534644781
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.0692241798305067e-09,
+      "min_edge": 0.001870524660227358,
+      "max_edge": 0.002389359857119372,
+      "aspect": 1.2773741549223687,
+      "quality_rho": 1.04338478223174,
+      "maxprinst": 1002.6902465820312,
+      "minprinst": -4397977.0,
+      "maxshearst": 2199489.75,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9485,
+      "owner": "fem_left",
+      "cens": [
+        -0.010665990816050908,
+        0.022758343977329787,
+        0.0007818196454536519
+      ],
+      "damage": 0.9938578605651855,
+      "vol": 9.349044910122839e-10,
+      "min_edge": 0.0018021804561850255,
+      "max_edge": 0.0025698477098965848,
+      "aspect": 1.4259658077397022,
+      "quality_rho": 0.845600988837634,
+      "maxprinst": 6142.10986328125,
+      "minprinst": -970364.9375,
+      "maxshearst": 488253.53125,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9488,
+      "owner": "fem_left",
+      "cens": [
+        -0.010207008659563144,
+        0.022915462133823894,
+        0.003414298014376982
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.256937100251217e-09,
+      "min_edge": 0.001821456049244768,
+      "max_edge": 0.002538225804173611,
+      "aspect": 1.393514713257033,
+      "quality_rho": 1.027746113001967,
+      "maxprinst": 999.9974365234375,
+      "minprinst": -4020144.75,
+      "maxshearst": 2010572.375,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9489,
+      "owner": "fem_left",
+      "cens": [
+        -0.010215842621619231,
+        0.022894823894603178,
+        0.006024675286141701
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.328588084844148e-09,
+      "min_edge": 0.0019674036543975136,
+      "max_edge": 0.0024107107329120804,
+      "aspect": 1.225325940370037,
+      "quality_rho": 1.1259398185576193,
+      "maxprinst": 999.9537353515625,
+      "minprinst": -2003318.625,
+      "maxshearst": 1002159.25,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9493,
+      "owner": "fem_left",
+      "cens": [
+        -0.01014274461340392,
+        0.023003188267466612,
+        0.001372728749174712
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 9.429649030139706e-10,
+      "min_edge": 0.0018021804561850255,
+      "max_edge": 0.0024496659444469757,
+      "aspect": 1.3592789423721696,
+      "quality_rho": 0.9778371142864619,
+      "maxprinst": 1004.5324096679688,
+      "minprinst": -1719770.625,
+      "maxshearst": 860387.625,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9494,
+      "owner": "fem_left",
+      "cens": [
+        -0.010216114172180824,
+        0.022882535587996244,
+        0.012973006363608874
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.3650568820799121e-09,
+      "min_edge": 0.002118467238969104,
+      "max_edge": 0.002374693334753336,
+      "aspect": 1.1209488119858384,
+      "quality_rho": 1.16226954196353,
+      "maxprinst": 1002.3970336914062,
+      "minprinst": -4347499.5,
+      "maxshearst": 2174251.0,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9502,
+      "owner": "fem_left",
+      "cens": [
+        -0.010202406607277226,
+        0.02291753778263228,
+        0.022601279986485423
+      ],
+      "damage": 0.9381406903266907,
+      "vol": 1.2450404052021107e-09,
+      "min_edge": 0.0018187331769646297,
+      "max_edge": 0.0025486059658981603,
+      "aspect": 1.4013083382311473,
+      "quality_rho": 1.0217917083926924,
+      "maxprinst": 61859.33984375,
+      "minprinst": -4451396.5,
+      "maxshearst": 2256627.75,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9507,
+      "owner": "fem_left",
+      "cens": [
+        -0.010599753260976286,
+        0.022737155202776194,
+        0.002667235337639795
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 9.328906672631982e-10,
+      "min_edge": 0.001821456049244768,
+      "max_edge": 0.0024060488482711634,
+      "aspect": 1.320948067491821,
+      "quality_rho": 0.9682541740824847,
+      "maxprinst": 1000.00341796875,
+      "minprinst": -1485684.125,
+      "maxshearst": 743342.0625,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9509,
+      "owner": "fem_left",
+      "cens": [
+        -0.010142744638869772,
+        0.023000148416031152,
+        0.024628976330177466
+      ],
+      "damage": 0.11040446907281876,
+      "vol": 9.504904407274427e-10,
+      "min_edge": 0.0018090176118423242,
+      "max_edge": 0.002449665396076349,
+      "aspect": 1.3541412643194677,
+      "quality_rho": 0.9808733045240836,
+      "maxprinst": 889595.5,
+      "minprinst": -2266389.25,
+      "maxshearst": 1577992.375,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9512,
+      "owner": "fem_left",
+      "cens": [
+        -0.01059515117049159,
+        0.022739231040759478,
+        0.02334834274587294
+      ],
+      "damage": 0.5407919883728027,
+      "vol": 9.078652963187889e-10,
+      "min_edge": 0.0018187331769646297,
+      "max_edge": 0.002362096646136991,
+      "aspect": 1.2987593100815404,
+      "quality_rho": 0.978920723824769,
+      "maxprinst": 459208.0,
+      "minprinst": -906188.25,
+      "maxshearst": 682698.125,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9513,
+      "owner": "fem_left",
+      "cens": [
+        -0.010142744473341736,
+        0.02256683354062261,
+        0.0020938338573159854
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 6.535159168406181e-10,
+      "min_edge": 0.0015125046940893908,
+      "max_edge": 0.0022012110450535115,
+      "aspect": 1.455341628793264,
+      "quality_rho": 0.948643690109255,
+      "maxprinst": 1000.0217895507812,
+      "minprinst": -1142233.625,
+      "maxshearst": 571616.8125,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9514,
+      "owner": "fem_left",
+      "cens": [
+        -0.010142744746190147,
+        0.022563526530575473,
+        0.0239111879566849
+      ],
+      "damage": 0.3632802963256836,
+      "vol": 6.532315545517429e-10,
+      "min_edge": 0.0015045371350736957,
+      "max_edge": 0.0021948396559218,
+      "aspect": 1.458813880199967,
+      "quality_rho": 0.9503797070272846,
+      "maxprinst": 636719.75,
+      "minprinst": -1511597.5,
+      "maxshearst": 1074158.625,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9613,
+      "owner": "fem_left",
+      "cens": [
+        -0.011133137055367115,
+        0.021732678687840234,
+        0.006009427042670268
+      ],
+      "damage": 0.8624597191810608,
+      "vol": 1.493534875178741e-09,
+      "min_edge": 0.001967403688111633,
+      "max_edge": 0.004557714857925734,
+      "aspect": 2.3166139646207284,
+      "quality_rho": 0.5218811178691894,
+      "maxprinst": 137617.046875,
+      "minprinst": -3574851.25,
+      "maxshearst": 1856234.25,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9614,
+      "owner": "fem_left",
+      "cens": [
+        -0.010667294402082916,
+        0.02096423852344742,
+        0.006161863994293526
+      ],
+      "damage": 0.6580644249916077,
+      "vol": 2.3783149383939485e-09,
+      "min_edge": 0.001967403688111633,
+      "max_edge": 0.004557714857925734,
+      "aspect": 2.3166139646207284,
+      "quality_rho": 0.651372164067444,
+      "maxprinst": 342050.3125,
+      "minprinst": -2891241.75,
+      "maxshearst": 1616646.0,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9615,
+      "owner": "fem_left",
+      "cens": [
+        -0.012044372753734933,
+        0.02171918521344196,
+        0.005637770681090615
+      ],
+      "damage": 0.45944079756736755,
+      "vol": 2.0544027631748513e-09,
+      "min_edge": 0.0023220958575455074,
+      "max_edge": 0.004557714857925734,
+      "aspect": 1.9627591355092946,
+      "quality_rho": 0.601658373570669,
+      "maxprinst": 540733.9375,
+      "minprinst": -493935.59375,
+      "maxshearst": 517334.75,
+      "near_xin": false,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": false
+    },
+    {
+      "id": 9619,
+      "owner": "fem_left",
+      "cens": [
+        -0.010658012337444234,
+        0.020975998035282828,
+        0.01981561462229564
+      ],
+      "damage": 0.020209329202771187,
+      "vol": 2.5866440092851017e-09,
+      "min_edge": 0.0019934398484012295,
+      "max_edge": 0.004508203492452211,
+      "aspect": 2.2615197022713587,
+      "quality_rho": 0.6806041627699956,
+      "maxprinst": 979790.625,
+      "minprinst": -3232725.25,
+      "maxshearst": 2106258.0,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9620,
+      "owner": "fem_left",
+      "cens": [
+        -0.011119700531708077,
+        0.021755044916062616,
+        0.020029825521715006
+      ],
+      "damage": 0.2832390367984772,
+      "vol": 1.4764722991586495e-09,
+      "min_edge": 0.0019934398484012295,
+      "max_edge": 0.004508203492452211,
+      "aspect": 2.2615197022713587,
+      "quality_rho": 0.5268068175025129,
+      "maxprinst": 716761.0,
+      "minprinst": -2330946.75,
+      "maxshearst": 1523853.875,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9658,
+      "owner": "fem_left",
+      "cens": [
+        -0.011326960231599514,
+        0.020625773875508457,
+        0.01731202996911918
+      ],
+      "damage": 0.20227086544036865,
+      "vol": 1.560097053083133e-09,
+      "min_edge": 0.0017004598619531817,
+      "max_edge": 0.00411251238614512,
+      "aspect": 2.4184707196919115,
+      "quality_rho": 0.4885238775799189,
+      "maxprinst": 797729.125,
+      "minprinst": -767138.625,
+      "maxshearst": 782433.875,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9659,
+      "owner": "fem_left",
+      "cens": [
+        -0.011791380355134606,
+        0.021328149072360247,
+        0.017443052585452534
+      ],
+      "damage": 0.16471432149410248,
+      "vol": 1.3973436876216663e-09,
+      "min_edge": 0.002205853850158369,
+      "max_edge": 0.0038224896486023173,
+      "aspect": 1.7328843650851493,
+      "quality_rho": 0.4786952341587176,
+      "maxprinst": 835285.6875,
+      "minprinst": -3727253.5,
+      "maxshearst": 2281269.5,
+      "near_xin": false,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": false
+    },
+    {
+      "id": 9660,
+      "owner": "fem_left",
+      "cens": [
+        -0.01112433550406422,
+        0.021454427813296206,
+        0.016720899355775032
+      ],
+      "damage": 0.3877373933792114,
+      "vol": 2.0674006400384276e-09,
+      "min_edge": 0.0017004598619531817,
+      "max_edge": 0.00411251238614512,
+      "aspect": 2.4184707196919115,
+      "quality_rho": 0.637038284095464,
+      "maxprinst": 612366.375,
+      "minprinst": -3023457.5,
+      "maxshearst": 1817912.0,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9661,
+      "owner": "fem_left",
+      "cens": [
+        -0.011588755627599312,
+        0.022156803010147996,
+        0.016851921972108386
+      ],
+      "damage": 0.3815251588821411,
+      "vol": 1.5616783462630884e-09,
+      "min_edge": 0.002205853850158369,
+      "max_edge": 0.0038224896486023173,
+      "aspect": 1.7328843650851493,
+      "quality_rho": 0.6585415550956769,
+      "maxprinst": 618474.8125,
+      "minprinst": 421272.5,
+      "maxshearst": 98601.15625,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9665,
+      "owner": "fem_left",
+      "cens": [
+        -0.010939820012936252,
+        0.020579888274369296,
+        0.007654643095150959
+      ],
+      "damage": 0.46149325370788574,
+      "vol": 2.2199466479212378e-09,
+      "min_edge": 0.002307606431634698,
+      "max_edge": 0.004273124987860695,
+      "aspect": 1.8517564040734766,
+      "quality_rho": 0.5434408437660686,
+      "maxprinst": 538506.75,
+      "minprinst": -1882696.5,
+      "maxshearst": 1210601.625,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9666,
+      "owner": "fem_left",
+      "cens": [
+        -0.011136990488012088,
+        0.021439579722937196,
+        0.007084387764535904
+      ],
+      "damage": 0.6547801494598389,
+      "vol": 2.156926136240018e-09,
+      "min_edge": 0.002139046295388673,
+      "max_edge": 0.004246017448107919,
+      "aspect": 1.9850049329280184,
+      "quality_rho": 0.6094938156082762,
+      "maxprinst": 345219.71875,
+      "minprinst": -6752470.5,
+      "maxshearst": 3548845.25,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9667,
+      "owner": "fem_left",
+      "cens": [
+        -0.01021969588691718,
+        0.021357846213504672,
+        0.007388671062841468
+      ],
+      "damage": 0.8407384753227234,
+      "vol": 1.3341154892621221e-09,
+      "min_edge": 0.0020902607674339385,
+      "max_edge": 0.003986690882094516,
+      "aspect": 1.9072696307593655,
+      "quality_rho": 0.5919845880107416,
+      "maxprinst": 159334.09375,
+      "minprinst": -1252909.5,
+      "maxshearst": 706121.75,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9759,
+      "owner": "fem_left",
+      "cens": [
+        -0.010684113687602803,
+        0.021719752920034807,
+        0.012236702085857587
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.4062641787492157e-09,
+      "min_edge": 0.001988603963457752,
+      "max_edge": 0.0038779208864332055,
+      "aspect": 1.9500719890401605,
+      "quality_rho": 0.5706058556683086,
+      "maxprinst": 1000.0617065429688,
+      "minprinst": -6447287.0,
+      "maxshearst": 3224143.5,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9776,
+      "owner": "fem_left",
+      "cens": [
+        -0.011183757333128597,
+        0.02177716682490427,
+        0.002957545481365287
+      ],
+      "damage": 0.7292522192001343,
+      "vol": 1.8414401057068624e-09,
+      "min_edge": 0.0019640250563163716,
+      "max_edge": 0.0036811651161206167,
+      "aspect": 1.8742964119942687,
+      "quality_rho": 0.7753897824324808,
+      "maxprinst": 270874.59375,
+      "minprinst": 182564.921875,
+      "maxshearst": 44154.83203125,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9785,
+      "owner": "fem_left",
+      "cens": [
+        -0.010216114091235795,
+        0.02165321324719116,
+        0.014176813384523257
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.483153274164017e-09,
+      "min_edge": 0.0019123645403598842,
+      "max_edge": 0.003993989216345953,
+      "aspect": 2.0885083006163314,
+      "quality_rho": 0.6081784907692033,
+      "maxprinst": 1000.0184936523438,
+      "minprinst": -2520021.75,
+      "maxshearst": 1260510.875,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9786,
+      "owner": "fem_left",
+      "cens": [
+        -0.010681060541173792,
+        0.02190319256624207,
+        0.014800921353639751
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.4019789689064086e-09,
+      "min_edge": 0.0019123645403598842,
+      "max_edge": 0.003993989216345953,
+      "aspect": 2.0885083006163314,
+      "quality_rho": 0.5906946417304327,
+      "maxprinst": 999.9091796875,
+      "minprinst": -5854964.5,
+      "maxshearst": 2927982.25,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9797,
+      "owner": "fem_left",
+      "cens": [
+        -0.010679366718250094,
+        0.022621639174758457,
+        0.016846339674021493
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.4945205816615625e-09,
+      "min_edge": 0.002205853850158369,
+      "max_edge": 0.003223403047788759,
+      "aspect": 1.4612949301048823,
+      "quality_rho": 0.8263596045615851,
+      "maxprinst": 1002.6322021484375,
+      "minprinst": -3673353.25,
+      "maxshearst": 1837177.875,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9798,
+      "owner": "fem_left",
+      "cens": [
+        -0.010214946398264146,
+        0.022460153835709207,
+        0.01625357760407553
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.3006035523851794e-09,
+      "min_edge": 0.0019123625091937424,
+      "max_edge": 0.003223403047788759,
+      "aspect": 1.6855606781100072,
+      "quality_rho": 0.8001920585316683,
+      "maxprinst": 1002.7838134765625,
+      "minprinst": -3604154.25,
+      "maxshearst": 1802578.5,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9799,
+      "owner": "fem_left",
+      "cens": [
+        -0.010217999294582114,
+        0.02243227698636474,
+        0.00978111699973283
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.3030111129966963e-09,
+      "min_edge": 0.001870525158540215,
+      "max_edge": 0.003247130602545986,
+      "aspect": 1.735945965613258,
+      "quality_rho": 0.7916388376035307,
+      "maxprinst": 1002.886962890625,
+      "minprinst": -5318142.0,
+      "maxshearst": 2659572.5,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9800,
+      "owner": "fem_left",
+      "cens": [
+        -0.01068769540052017,
+        0.022577664705750067,
+        0.009195109350002895
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.6333729566867854e-09,
+      "min_edge": 0.002307606431634698,
+      "max_edge": 0.003247130602545986,
+      "aspect": 1.407142291697347,
+      "quality_rho": 0.858567564722823,
+      "maxprinst": 1002.3015747070312,
+      "minprinst": -4290059.5,
+      "maxshearst": 2145531.0,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9805,
+      "owner": "fem_left",
+      "cens": [
+        -0.010217999298220093,
+        0.02251909931510454,
+        0.011499384062659601
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.166302888815396e-09,
+      "min_edge": 0.001870524660227358,
+      "max_edge": 0.003069255858175147,
+      "aspect": 1.6408529240144238,
+      "quality_rho": 0.8132378283285998,
+      "maxprinst": 1002.3529663085938,
+      "minprinst": -1306314.125,
+      "maxshearst": 653658.25,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9806,
+      "owner": "fem_left",
+      "cens": [
+        -0.010684113708521181,
+        0.02266632091777865,
+        0.012092920585160982
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.3595345561626765e-09,
+      "min_edge": 0.002118467238969104,
+      "max_edge": 0.003069255858175147,
+      "aspect": 1.448809687360905,
+      "quality_rho": 0.837109539667948,
+      "maxprinst": 1002.4169921875,
+      "minprinst": -950581.0625,
+      "maxshearst": 475791.71875,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    },
+    {
+      "id": 9821,
+      "owner": "fem_left",
+      "cens": [
+        -0.010216114133072551,
+        0.02108251398021821,
+        0.01343423116227882
+      ],
+      "damage": 0.9990000128746033,
+      "vol": 1.775508654132215e-09,
+      "min_edge": 0.001988603963457752,
+      "max_edge": 0.003993989216345953,
+      "aspect": 2.008438728745803,
+      "quality_rho": 0.6128381889009802,
+      "maxprinst": 999.9725952148438,
+      "minprinst": -6241337.5,
+      "maxshearst": 3121168.75,
+      "near_xin": true,
+      "near_upper": true,
+      "near_lower": false,
+      "mid_height": false,
+      "side": "left",
+      "y_top": 0.02356241710860751,
+      "at_partition_end": true
+    }
+  ],
+  "mesh_inventory": {
+    "fem_left": {
+      "n": 4927,
+      "vol_mean": 2.8273009526565917e-09,
+      "vol_std": 1.01334930294343e-09,
+      "min_edge_mean": 0.002452466581109908,
+      "aspect_mean": 1.6002735664312213,
+      "aspect_p95": 1.9564793111117915,
+      "quality_mean": 0.8163481940050722,
+      "x_mean": -0.016369043275508793,
+      "y_mean": -6.617014254354034e-05,
+      "n_upper_shoulder_xin": 147,
+      "ush_aspect_mean": 1.6948918941944107,
+      "ush_min_edge_mean": 0.00211275476300727
+    },
+    "fem_right": {
+      "n": 4895,
+      "vol_mean": 2.845783815982256e-09,
+      "vol_std": 1.0401737316580265e-09,
+      "min_edge_mean": 0.0024536668384337293,
+      "aspect_mean": 1.6005454400317025,
+      "aspect_p95": 1.974598630859275,
+      "quality_mean": 0.8190454763710143,
+      "x_mean": 0.01638889904121564,
+      "y_mean": 0.0001027424966891017,
+      "n_upper_shoulder_xin": 149,
+      "ush_aspect_mean": 1.6623780907601533,
+      "ush_min_edge_mean": 0.002171293173676569
+    }
+  },
+  "geometry": {
+    "Rd": 0.0255,
+    "xin": 0.00975,
+    "pw_B1": 0.00975,
+    "y_top_partition": 0.02356241710860751,
+    "note": "B1 geo: pw=xin=0.00975; plate contact at y=±Rd"
+  },
+  "focus_mirrors": {
+    "self": {
+      "id": 9513,
+      "dist": 5.4452964515203084e-05,
+      "cens": [
+        -0.010142744473341736,
+        0.02256683354062261,
+        0.0020938338573159854
+      ],
+      "owner": "fem_left",
+      "damage": 0.9990000128746033,
+      "maxprinst": 1000.0217895507812,
+      "minprinst": -1142233.625,
+      "aspect": 1.455341628793264,
+      "min_edge": 0.0015125046940893908,
+      "vol": 6.535159168406181e-10,
+      "quality_rho": 0.948643690109255
+    },
+    "x_mirror": {
+      "id": 4579,
+      "dist": 0.0005587301245497966,
+      "cens": [
+        0.01059516144960071,
+        0.02271733270754339,
+        0.0023851210565339898
+      ],
+      "owner": "fem_right",
+      "target": [
+        0.010142744473341736,
+        0.02256683354062261,
+        0.0020938338573159854
+      ],
+      "damage": 0.0,
+      "maxprinst": 1000000.0,
+      "minprinst": -927350.5,
+      "aspect": 1.5041661887125166,
+      "min_edge": 0.001834886781457208,
+      "vol": 9.5664885246932e-10,
+      "quality_rho": 0.8498677503768299
+    },
+    "y_mirror": {
+      "id": 9491,
+      "dist": 0.0005587302394915998,
+      "cens": [
+        -0.010595161802484654,
+        -0.022717332030879334,
+        0.002385121078532393
+      ],
+      "owner": "fem_left",
+      "target": [
+        -0.010142744473341736,
+        -0.02256683354062261,
+        0.0020938338573159854
+      ],
+      "damage": 0.0,
+      "maxprinst": 986609.5,
+      "minprinst": -441061.6875,
+      "aspect": 1.504165831780316,
+      "min_edge": 0.001834887015871068,
+      "vol": 9.566485800106476e-10,
+      "quality_rho": 0.8498677385990454
+    },
+    "xy_mirror": {
+      "id": 4600,
+      "dist": 1.1926898274561712e-05,
+      "cens": [
+        0.010142744749828125,
+        -0.022555362433195114,
+        0.0020970995267362014
+      ],
+      "owner": "fem_right",
+      "target": [
+        0.010142744473341736,
+        -0.02256683354062261,
+        0.0020938338573159854
+      ],
+      "damage": 0.0,
+      "maxprinst": 821534.625,
+      "minprinst": -106127.4609375,
+      "aspect": 1.4600538871148077,
+      "min_edge": 0.001524183124003503,
+      "vol": 6.668619435775188e-10,
+      "quality_rho": 0.9443798682403157
+    }
+  },
+  "mirrors": {
+    "300000": {
+      "zone": {
+        "n": 73,
+        "left": 73,
+        "right": 0,
+        "near_xin": 69,
+        "upper": 73,
+        "lower": 0,
+        "at_partition_end": 69,
+        "left_upper_xin": 69,
+        "right_upper_xin": 0,
+        "left_lower_xin": 0,
+        "right_lower_xin": 0,
+        "owner": {
+          "fem_left": 73,
+          "fem_right": 0,
+          "other": 0
+        }
+      },
+      "x_mirror": {
+        "n_pairs": 4227,
+        "pair_rate": 0.8607208307880269,
+        "n_unpaired": 1368,
+        "dmg_absdiff_mean": 0.011645084893873376,
+        "dmg_absdiff_max": 0.9990000128746033,
+        "n_pairs_damage_asymmetric": 65,
+        "n_pairs_both_damaged": 0,
+        "aspect_rel_diff_mean": 0.10730360634725096,
+        "min_edge_rel_diff_mean": 0.06702820105176037,
+        "aspect_rel_diff_p95": 0.2687421431234782
+      },
+      "y_mirror": {
+        "n_pairs": 4283,
+        "pair_rate": 0.8721238037059662,
+        "n_unpaired": 1256,
+        "dmg_absdiff_mean": 0.011723697979195414,
+        "dmg_absdiff_max": 0.9990000128746033,
+        "n_pairs_damage_asymmetric": 66,
+        "n_pairs_both_damaged": 0,
+        "aspect_rel_diff_mean": 0.10682046175591754,
+        "min_edge_rel_diff_mean": 0.0665945994464627,
+        "aspect_rel_diff_p95": 0.2629059993773039
+      },
+      "x_asym_samples": [
+        {
+          "a": 583,
+          "b": 7862,
+          "dist": 0.0009983323008593622,
+          "dmg_a": 0.0,
+          "dmg_b": 0.40346744656562805,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011323001937853405,
+            0.020333540793217253,
+            0.009503479697514194
+          ],
+          "cens_b": [
+            -0.010801249258292955,
+            0.02099671716132434,
+            0.01003699504789779
+          ],
+          "aspect_a": 1.8632964937919376,
+          "aspect_b": 1.4987067819419873,
+          "min_edge_a": 0.002550441557969882,
+          "min_edge_b": 0.002397990073852581,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 596636.0
+        },
+        {
+          "a": 825,
+          "b": 7333,
+          "dist": 0.0008686176988882201,
+          "dmg_a": 0.0,
+          "dmg_b": 0.34208935499191284,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011323001825076062,
+            0.02062698450026801,
+            0.010027796585177384
+          ],
+          "cens_b": [
+            -0.011721305671017035,
+            0.02135514240944758,
+            0.00977159976156372
+          ],
+          "aspect_a": 1.663797521772747,
+          "aspect_b": 1.6298058862887062,
+          "min_edge_a": 0.0026318533078456686,
+          "min_edge_b": 0.0023724313317346098,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 658015.5625
+        },
+        {
+          "a": 1883,
+          "b": 9613,
+          "dist": 0.000825799962927882,
+          "dmg_a": 0.0,
+          "dmg_b": 0.8624597191810608,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.01111625277553685,
+            0.021372607676312327,
+            0.005266453714398267
+          ],
+          "cens_b": [
+            -0.011133137055367115,
+            0.021732678687840234,
+            0.006009427042670268
+          ],
+          "aspect_a": 1.8773705655454385,
+          "aspect_b": 2.3166139646207284,
+          "min_edge_a": 0.002347285938239603,
+          "min_edge_b": 0.001967403688111633,
+          "maxpr_a": 999454.875,
+          "maxpr_b": 137617.046875
+        },
+        {
+          "a": 1994,
+          "b": 9615,
+          "dist": 0.0009258857264941759,
+          "dmg_a": 0.0,
+          "dmg_b": 0.45944079756736755,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.012746472246362828,
+            0.021210030594374985,
+            0.005961934613168296
+          ],
+          "cens_b": [
+            -0.012044372753734933,
+            0.02171918521344196,
+            0.005637770681090615
+          ],
+          "aspect_a": 1.829908909120342,
+          "aspect_b": 1.9627591355092946,
+          "min_edge_a": 0.0022954106293201636,
+          "min_edge_b": 0.0023220958575455074,
+          "maxpr_a": 939655.125,
+          "maxpr_b": 540733.9375
+        },
+        {
+          "a": 2053,
+          "b": 9619,
+          "dist": 0.0007998468089827044,
+          "dmg_a": 0.0,
+          "dmg_b": 0.020209329202771187,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.010151039001357276,
+            0.021429510896268766,
+            0.02023639846140668
+          ],
+          "cens_b": [
+            -0.010658012337444234,
+            0.020975998035282828,
+            0.01981561462229564
+          ],
+          "aspect_a": 1.8957113719236027,
+          "aspect_b": 2.2615197022713587,
+          "min_edge_a": 0.0019050171085049025,
+          "min_edge_b": 0.0019934398484012295,
+          "maxpr_a": 834338.875,
+          "maxpr_b": 979790.625
+        },
+        {
+          "a": 2133,
+          "b": 9620,
+          "dist": 0.00038797730915275365,
+          "dmg_a": 0.0,
+          "dmg_b": 0.2832390367984772,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011014557050657459,
+            0.02141005425801268,
+            0.02017283841158246
+          ],
+          "cens_b": [
+            -0.011119700531708077,
+            0.021755044916062616,
+            0.020029825521715006
+          ],
+          "aspect_a": 1.910579266196302,
+          "aspect_b": 2.2615197022713587,
+          "min_edge_a": 0.002215008097434969,
+          "min_edge_b": 0.0019934398484012295,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 716761.0
+        },
+        {
+          "a": 2171,
+          "b": 8879,
+          "dist": 0.0009404830325125293,
+          "dmg_a": 0.0,
+          "dmg_b": 0.9990000128746033,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011131211762403836,
+            0.021477645677805413,
+            0.00987435243496293
+          ],
+          "cens_b": [
+            -0.010217999386441079,
+            0.02160242096579168,
+            0.010061388844093244
+          ],
+          "aspect_a": 1.7343144319575705,
+          "aspect_b": 1.7359465816048005,
+          "min_edge_a": 0.0023983010369690192,
+          "min_edge_b": 0.0018705244947941702,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 1000.0197143554688
+        },
+        {
+          "a": 2437,
+          "b": 9786,
+          "dist": 0.0005483353152423532,
+          "dmg_a": 0.0,
+          "dmg_b": 0.9990000128746033,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011057695559429703,
+            0.02151071629486978,
+            0.014731783394637432
+          ],
+          "cens_b": [
+            -0.010681060541173792,
+            0.02190319256624207,
+            0.014800921353639751
+          ],
+          "aspect_a": 1.8593939081444675,
+          "aspect_b": 2.0885083006163314,
+          "min_edge_a": 0.0021458679615629786,
+          "min_edge_b": 0.0019123645403598842,
+          "maxpr_a": 889793.0,
+          "maxpr_b": 999.9091796875
+        },
+        {
+          "a": 2475,
+          "b": 9667,
+          "dist": 0.00012332213899740802,
+          "dmg_a": 0.0,
+          "dmg_b": 0.8407384753227234,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.010213928911980474,
+            0.02145778372505447,
+            0.007316646166088958
+          ],
+          "cens_b": [
+            -0.01021969588691718,
+            0.021357846213504672,
+            0.007388671062841468
+          ],
+          "aspect_a": 1.8910756240076982,
+          "aspect_b": 1.9072696307593655,
+          "min_edge_a": 0.0020762133083679457,
+          "min_edge_b": 0.0020902607674339385,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 159334.09375
+        },
+        {
+          "a": 2539,
+          "b": 9371,
+          "dist": 0.000820266505993144,
+          "dmg_a": 0.0,
+          "dmg_b": 0.9990000128746033,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.010211811990302522,
+            0.021411220666777808,
+            0.005618973479784017
+          ],
+          "cens_b": [
+            -0.010215842516117846,
+            0.02220239915914135,
+            0.00540250757268268
+          ],
+          "aspect_a": 1.6999316298407152,
+          "aspect_b": 1.521738207618176,
+          "min_edge_a": 0.002042822011763041,
+          "min_edge_b": 0.001967403688111633,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 999.9893188476562
+        },
+        {
+          "a": 2678,
+          "b": 7336,
+          "dist": 6.777876655014485e-05,
+          "dmg_a": 0.0,
+          "dmg_b": 0.5745231509208679,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011595140662393533,
+            0.022134863589599263,
+            0.00927011294464819
+          ],
+          "cens_b": [
+            -0.011607751905103214,
+            0.022106233933300246,
+            0.009209985908029239
+          ],
+          "aspect_a": 1.7462994195190291,
+          "aspect_b": 1.6755901250187355,
+          "min_edge_a": 0.0022476350085843446,
+          "min_edge_b": 0.002307606431634698,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 425559.875
+        },
+        {
+          "a": 2704,
+          "b": 8081,
+          "dist": 0.0007556291006069508,
+          "dmg_a": 0.0,
+          "dmg_b": 0.5657685399055481,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011200717472092947,
+            0.02069140985258855,
+            0.011677387917558235
+          ],
+          "cens_b": [
+            -0.010801249283758807,
+            0.02060160329710925,
+            0.011042301083506345
+          ],
+          "aspect_a": 1.4714745431855794,
+          "aspect_b": 2.066384131317858,
+          "min_edge_a": 0.002639249863944956,
+          "min_edge_b": 0.0018766698929109664,
+          "maxpr_a": 999703.875,
+          "maxpr_b": 434311.65625
+        }
+      ]
+    },
+    "350000": {
+      "zone": {
+        "n": 451,
+        "left": 318,
+        "right": 133,
+        "near_xin": 380,
+        "upper": 302,
+        "lower": 136,
+        "at_partition_end": 370,
+        "left_upper_xin": 146,
+        "right_upper_xin": 100,
+        "left_lower_xin": 101,
+        "right_lower_xin": 23,
+        "owner": {
+          "fem_left": 318,
+          "fem_right": 133,
+          "other": 0
+        }
+      },
+      "x_mirror": {
+        "n_pairs": 4227,
+        "pair_rate": 0.8607208307880269,
+        "n_unpaired": 1368,
+        "dmg_absdiff_mean": 0.03373939018306127,
+        "dmg_absdiff_max": 0.9990000128746033,
+        "n_pairs_damage_asymmetric": 171,
+        "n_pairs_both_damaged": 119,
+        "aspect_rel_diff_mean": 0.10730361041193871,
+        "min_edge_rel_diff_mean": 0.06702820586681126,
+        "aspect_rel_diff_p95": 0.2687421548795061
+      },
+      "y_mirror": {
+        "n_pairs": 4283,
+        "pair_rate": 0.8721238037059662,
+        "n_unpaired": 1256,
+        "dmg_absdiff_mean": 0.03455337471318456,
+        "dmg_absdiff_max": 0.9990000128746033,
+        "n_pairs_damage_asymmetric": 167,
+        "n_pairs_both_damaged": 124,
+        "aspect_rel_diff_mean": 0.1068204646556074,
+        "min_edge_rel_diff_mean": 0.06659459374136731,
+        "aspect_rel_diff_p95": 0.26290622860389096
+      },
+      "x_asym_samples": [
+        {
+          "a": 1,
+          "b": 6116,
+          "dist": 0.0005545455265191032,
+          "dmg_a": 0.0,
+          "dmg_b": 0.9328476786613464,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.012019718236842891,
+            0.01953526678698836,
+            0.021455979836153105
+          ],
+          "cens_b": [
+            -0.012144759384682402,
+            0.019909613678464666,
+            0.021845530676444014
+          ],
+          "aspect_a": 1.577797844479929,
+          "aspect_b": 1.5716547071252565,
+          "min_edge_a": 0.0029983371387425706,
+          "min_edge_b": 0.0027069751357531604,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 67152.3046875
+        },
+        {
+          "a": 51,
+          "b": 8065,
+          "dist": 0.0009797151946102564,
+          "dmg_a": 0.0,
+          "dmg_b": 0.6677927374839783,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.012054510199959623,
+            0.018443230917910114,
+            0.02156484431147021
+          ],
+          "cens_b": [
+            -0.011858519574161619,
+            0.017793633494875394,
+            0.022271564004938682
+          ],
+          "aspect_a": 1.8358330648915844,
+          "aspect_b": 1.3645517940923708,
+          "min_edge_a": 0.0025769063456821018,
+          "min_edge_b": 0.0027069751357531604,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 332293.375
+        },
+        {
+          "a": 85,
+          "b": 6151,
+          "dist": 0.0006068213846651833,
+          "dmg_a": 0.0,
+          "dmg_b": 0.9471151828765869,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.012389253919536714,
+            0.020079793728655204,
+            0.008595552676467832
+          ],
+          "cens_b": [
+            -0.011973430366197135,
+            0.02034091664245352,
+            0.008952116540683619
+          ],
+          "aspect_a": 1.856869811699944,
+          "aspect_b": 1.5633013927433925,
+          "min_edge_a": 0.002580222841887272,
+          "min_edge_b": 0.0026102089127644887,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 52911.578125
+        },
+        {
+          "a": 192,
+          "b": 5035,
+          "dist": 0.000293640989031658,
+          "dmg_a": 0.0,
+          "dmg_b": 0.9012763500213623,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.012244015862961533,
+            0.020391540383570828,
+            0.01988562836371166
+          ],
+          "cens_b": [
+            -0.012385191839712206,
+            0.020289841420890298,
+            0.02012216947011325
+          ],
+          "aspect_a": 2.0434295625489463,
+          "aspect_b": 1.9906780218309834,
+          "min_edge_a": 0.002328446372789037,
+          "min_edge_b": 0.002340807437058164,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 98723.6328125
+        },
+        {
+          "a": 197,
+          "b": 8883,
+          "dist": 0.0006171082424687247,
+          "dmg_a": 0.0,
+          "dmg_b": 0.09646595269441605,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011416034918511286,
+            -0.01780846482142806,
+            0.013563075969614147
+          ],
+          "cens_b": [
+            -0.011011137103196234,
+            -0.01786835665552644,
+            0.014024912856712035
+          ],
+          "aspect_a": 2.0699205653133608,
+          "aspect_b": 1.4680787251422975,
+          "min_edge_a": 0.0022197333683032926,
+          "min_edge_b": 0.002425786658582199,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 903692.75
+        },
+        {
+          "a": 212,
+          "b": 5304,
+          "dist": 0.0003126930042172573,
+          "dmg_a": 0.0,
+          "dmg_b": 0.8565043807029724,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.01172299465360993,
+            -0.0209968457420473,
+            0.008666885363936672
+          ],
+          "cens_b": [
+            -0.011837628419016255,
+            -0.02110134338727221,
+            0.00839537798492529
+          ],
+          "aspect_a": 1.8989234658415084,
+          "aspect_b": 2.0381251317969307,
+          "min_edge_a": 0.0023495435779798683,
+          "min_edge_b": 0.0022488383690463694,
+          "maxpr_a": 1000183.375,
+          "maxpr_b": 143543.6875
+        },
+        {
+          "a": 288,
+          "b": 5538,
+          "dist": 0.0006232626975399165,
+          "dmg_a": 0.0,
+          "dmg_b": 0.9421671032905579,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011380497719073901,
+            0.019584114495955873,
+            0.020369937455589238
+          ],
+          "cens_b": [
+            -0.011477179676148808,
+            0.020067254656169098,
+            0.02075162394331187
+          ],
+          "aspect_a": 1.8844077137296127,
+          "aspect_b": 1.8453022882444732,
+          "min_edge_a": 0.002524939862164932,
+          "min_edge_b": 0.002525219823318645,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 57832.8671875
+        },
+        {
+          "a": 341,
+          "b": 7329,
+          "dist": 0.0011094061224188757,
+          "dmg_a": 0.0,
+          "dmg_b": 0.6419187188148499,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.012143581450800411,
+            0.01947368381661363,
+            0.009636387519805112
+          ],
+          "cens_b": [
+            -0.012016883567412151,
+            0.018478150363080204,
+            0.009163478719187879
+          ],
+          "aspect_a": 1.7303844013460863,
+          "aspect_b": 1.4145708254698954,
+          "min_edge_a": 0.002746342794361812,
+          "min_edge_b": 0.0029990096380634744,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 358081.28125
+        },
+        {
+          "a": 371,
+          "b": 5418,
+          "dist": 0.0008498922847034381,
+          "dmg_a": 0.0,
+          "dmg_b": 0.5486079454421997,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011136990340673947,
+            -0.021036349491623696,
+            0.00786651178395914
+          ],
+          "cens_b": [
+            -0.011329238983307732,
+            -0.020296698210586328,
+            0.007494660553675203
+          ],
+          "aspect_a": 1.9685567076886394,
+          "aspect_b": 1.8783773249589248,
+          "min_edge_a": 0.0022664337871585805,
+          "min_edge_b": 0.0025518220606631503,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 451392.03125
+        },
+        {
+          "a": 466,
+          "b": 7074,
+          "dist": 0.0001677058347398721,
+          "dmg_a": 0.0,
+          "dmg_b": 0.6973446011543274,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.01212608945206739,
+            0.017635416152188554,
+            0.01735463878566179
+          ],
+          "cens_b": [
+            -0.011987783658696571,
+            0.017680767734418623,
+            0.017271332192194677
+          ],
+          "aspect_a": 1.6557464513300015,
+          "aspect_b": 1.5622198582481934,
+          "min_edge_a": 0.0025545870911852335,
+          "min_edge_b": 0.002686158115198209,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 302655.40625
+        },
+        {
+          "a": 490,
+          "b": 8756,
+          "dist": 0.0009016989550464475,
+          "dmg_a": 0.0,
+          "dmg_b": 0.3940489888191223,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.01196342239563819,
+            0.01670091687265085,
+            0.023710260363770885
+          ],
+          "cens_b": [
+            -0.011571006296435371,
+            0.017423335317289457,
+            0.024080641520775714
+          ],
+          "aspect_a": 1.4150867398387603,
+          "aspect_b": 1.2322321002947576,
+          "min_edge_a": 0.0031898668407754154,
+          "min_edge_b": 0.0028573620120165835,
+          "maxpr_a": 541652.0625,
+          "maxpr_b": 605951.0
+        },
+        {
+          "a": 550,
+          "b": 8847,
+          "dist": 0.000998801794541166,
+          "dmg_a": 0.0,
+          "dmg_b": 0.4091376066207886,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.012282916868571192,
+            -0.020617075671907514,
+            0.022342783658132248
+          ],
+          "cens_b": [
+            -0.01163620754959993,
+            -0.021373038325691596,
+            0.022431623669490364
+          ],
+          "aspect_a": 1.710959507198328,
+          "aspect_b": 1.7155736157079826,
+          "min_edge_a": 0.0025641742698647896,
+          "min_edge_b": 0.0020580729692096125,
+          "maxpr_a": 987588.6875,
+          "maxpr_b": 591007.5
+        }
+      ]
+    },
+    "400000": {
+      "zone": {
+        "n": 867,
+        "left": 507,
+        "right": 360,
+        "near_xin": 654,
+        "upper": 398,
+        "lower": 373,
+        "at_partition_end": 580,
+        "left_upper_xin": 147,
+        "right_upper_xin": 145,
+        "left_lower_xin": 153,
+        "right_lower_xin": 135,
+        "owner": {
+          "fem_left": 507,
+          "fem_right": 360,
+          "other": 0
+        }
+      },
+      "x_mirror": {
+        "n_pairs": 4227,
+        "pair_rate": 0.8607208307880269,
+        "n_unpaired": 1368,
+        "dmg_absdiff_mean": 0.027711609188920697,
+        "dmg_absdiff_max": 0.9985752701759338,
+        "n_pairs_damage_asymmetric": 128,
+        "n_pairs_both_damaged": 324,
+        "aspect_rel_diff_mean": 0.10730360273027088,
+        "min_edge_rel_diff_mean": 0.06702817988395324,
+        "aspect_rel_diff_p95": 0.2687419579806223
+      },
+      "y_mirror": {
+        "n_pairs": 4283,
+        "pair_rate": 0.8721238037059662,
+        "n_unpaired": 1256,
+        "dmg_absdiff_mean": 0.01616238597016142,
+        "dmg_absdiff_max": 0.995622456073761,
+        "n_pairs_damage_asymmetric": 82,
+        "n_pairs_both_damaged": 356,
+        "aspect_rel_diff_mean": 0.10682046608664887,
+        "min_edge_rel_diff_mean": 0.06659458733054663,
+        "aspect_rel_diff_p95": 0.2629058906300356
+      },
+      "x_asym_samples": [
+        {
+          "a": 79,
+          "b": 6218,
+          "dist": 0.001063492041217774,
+          "dmg_a": 0.0,
+          "dmg_b": 0.8358831405639648,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011230036972847302,
+            -0.01699977864336688,
+            0.017308619429741157
+          ],
+          "cens_b": [
+            -0.011161182901560096,
+            -0.016769278023275547,
+            0.018344546021126007
+          ],
+          "aspect_a": 1.9413503841802908,
+          "aspect_b": 1.7643319875972272,
+          "min_edge_a": 0.0024296627147624905,
+          "min_edge_b": 0.002437425804915476,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 164116.875
+        },
+        {
+          "a": 94,
+          "b": 6395,
+          "dist": 0.0003800429829851138,
+          "dmg_a": 0.0,
+          "dmg_b": 0.1877739131450653,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.012156594355474226,
+            -0.01675745730608469,
+            0.008477147926896578
+          ],
+          "cens_b": [
+            -0.012164092033344787,
+            -0.016782678983872756,
+            0.008856278934217698
+          ],
+          "aspect_a": 1.5668712192540217,
+          "aspect_b": 1.3969769283617242,
+          "min_edge_a": 0.0029202293685072025,
+          "min_edge_b": 0.002937628651403744,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 812312.25
+        },
+        {
+          "a": 123,
+          "b": 7873,
+          "dist": 0.0008764885345796647,
+          "dmg_a": 0.0,
+          "dmg_b": 0.29567933082580566,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.01168724094168283,
+            -0.01578049609088339,
+            0.0031090181853414833
+          ],
+          "cens_b": [
+            -0.011223773504752899,
+            -0.01652355467376765,
+            0.003144990793771285
+          ],
+          "aspect_a": 1.9529563988877374,
+          "aspect_b": 1.518772241838229,
+          "min_edge_a": 0.0025391098304307427,
+          "min_edge_b": 0.0024627451112546528,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 704395.125
+        },
+        {
+          "a": 127,
+          "b": 6137,
+          "dist": 0.0005467838759087095,
+          "dmg_a": 0.0,
+          "dmg_b": 0.5948885083198547,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.01156141468527494,
+            -0.01686694705131231,
+            0.006101795572476476
+          ],
+          "cens_b": [
+            -0.012060420584020903,
+            -0.017084857892768923,
+            0.006151601045530697
+          ],
+          "aspect_a": 1.9451797066452008,
+          "aspect_b": 1.44204533933169,
+          "min_edge_a": 0.0024212423585457813,
+          "min_edge_b": 0.002906702105490868,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 405193.25
+        },
+        {
+          "a": 129,
+          "b": 7337,
+          "dist": 0.0013187025587052148,
+          "dmg_a": 0.0,
+          "dmg_b": 0.6564681529998779,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.012323471673880704,
+            -0.017464687247411348,
+            0.018532798966361952
+          ],
+          "cens_b": [
+            -0.011734283791156486,
+            -0.016508988534042146,
+            0.01922451715063289
+          ],
+          "aspect_a": 1.5705007310467582,
+          "aspect_b": 1.4267366211338153,
+          "min_edge_a": 0.0030033902891524705,
+          "min_edge_b": 0.0025661799857672053,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 343596.40625
+        },
+        {
+          "a": 135,
+          "b": 7152,
+          "dist": 0.0009641413710859,
+          "dmg_a": 0.0,
+          "dmg_b": 0.803828775882721,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.012239260264323093,
+            -0.01776885723666055,
+            0.014299111203854409
+          ],
+          "cens_b": [
+            -0.011968154562055133,
+            -0.017734907909471076,
+            0.013374493593801162
+          ],
+          "aspect_a": 1.6437304838002387,
+          "aspect_b": 1.6351880125518925,
+          "min_edge_a": 0.0027952708656801667,
+          "min_edge_b": 0.0025880540573259975,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 196171.203125
+        },
+        {
+          "a": 155,
+          "b": 5817,
+          "dist": 0.0006225997318506575,
+          "dmg_a": 0.0,
+          "dmg_b": 0.9474033117294312,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011295713135041296,
+            -0.017930136615177616,
+            0.01806961814281749
+          ],
+          "cens_b": [
+            -0.011142673542053672,
+            -0.018073507722874638,
+            0.01748339801815746
+          ],
+          "aspect_a": 1.9413503841802908,
+          "aspect_b": 1.9839877288368766,
+          "min_edge_a": 0.0024296627147624905,
+          "min_edge_b": 0.0021675680008003085,
+          "maxpr_a": 999999.9375,
+          "maxpr_b": 52596.6953125
+        },
+        {
+          "a": 283,
+          "b": 6348,
+          "dist": 0.0008129390915640078,
+          "dmg_a": 0.0,
+          "dmg_b": 0.37106895446777344,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011177051768754609,
+            -0.016635130465147085,
+            0.00778568291616466
+          ],
+          "cens_b": [
+            -0.01071022617907147,
+            -0.016374316342989914,
+            0.00717337594323908
+          ],
+          "aspect_a": 1.8981086121307273,
+          "aspect_b": 1.7647161675344172,
+          "min_edge_a": 0.0024106225122691493,
+          "min_edge_b": 0.0024620142551859993,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 629095.3125
+        },
+        {
+          "a": 362,
+          "b": 5682,
+          "dist": 0.00011402500106164168,
+          "dmg_a": 0.0,
+          "dmg_b": 0.8108317255973816,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011468017099105055,
+            -0.01755480120482389,
+            0.008447200390946819
+          ],
+          "cens_b": [
+            -0.011444392028352013,
+            -0.0176161893614335,
+            0.008540340345462027
+          ],
+          "aspect_a": 2.0348035696098123,
+          "aspect_b": 1.7446610926400388,
+          "min_edge_a": 0.002248680619334519,
+          "min_edge_b": 0.002628459407246574,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 189168.234375
+        },
+        {
+          "a": 378,
+          "b": 8624,
+          "dist": 0.0006343752560941458,
+          "dmg_a": 0.0,
+          "dmg_b": 0.274915486574173,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.01139862316995277,
+            -0.016020511437091045,
+            0.013728278459666399
+          ],
+          "cens_b": [
+            -0.011028894878108986,
+            -0.015505756477068644,
+            0.013755851759924553
+          ],
+          "aspect_a": 1.8738505389997584,
+          "aspect_b": 1.3771148316371873,
+          "min_edge_a": 0.0024519948826066777,
+          "min_edge_b": 0.0025115042792155694,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 725207.25
+        },
+        {
+          "a": 390,
+          "b": 9354,
+          "dist": 0.000763849314732996,
+          "dmg_a": 0.0,
+          "dmg_b": 0.9865233898162842,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.010617015785101103,
+            -0.019171438572811894,
+            0.0036962150434192154
+          ],
+          "cens_b": [
+            -0.010329324031772558,
+            -0.019818898792436812,
+            0.0034107426372429472
+          ],
+          "aspect_a": 1.993306086076754,
+          "aspect_b": 1.1661782076045117,
+          "min_edge_a": 0.002523673749864094,
+          "min_edge_b": 0.0024567105936257843,
+          "maxpr_a": 1000185.1875,
+          "maxpr_b": 13485.216796875
+        },
+        {
+          "a": 438,
+          "b": 6351,
+          "dist": 0.000579632190296234,
+          "dmg_a": 0.0,
+          "dmg_b": 0.25768429040908813,
+          "owner_a": "fem_right",
+          "owner_b": "fem_left",
+          "cens_a": [
+            0.011448903955169953,
+            -0.015636463547707535,
+            0.005899326316693987
+          ],
+          "cens_b": [
+            -0.011370715008524712,
+            -0.01604668950312771,
+            0.00630128978536959
+          ],
+          "aspect_a": 1.9451797066452008,
+          "aspect_b": 1.6957537401054712,
+          "min_edge_a": 0.0024212423585457813,
+          "min_edge_b": 0.002562138745780804,
+          "maxpr_a": 1000000.0,
+          "maxpr_b": 742315.6875
+        }
+      ]
+    }
+  },
+  "inp_diff": [
+    {
+      "item": "md5",
+      "B0": "1bd30aa27bad6c70a46cca57b0e2ecc5",
+      "B1": "9f8da2a8606f7cb963b7b6d2e4b1fc6e",
+      "same": false
+    },
+    {
+      "item": "n_nodes",
+      "B0": 5097,
+      "B1": 4882,
+      "same": false
+    },
+    {
+      "item": "n_elems",
+      "B0": 14442,
+      "B1": 13598,
+      "same": false
+    },
+    {
+      "item": "elset_counts",
+      "B0": {
+        "fem_right": 4895,
+        "fem_left": 4927,
+        "plate_bot": 2341,
+        "plate_top": 2279
+      },
+      "B1": {
+        "fem_right": 4895,
+        "fem_left": 4927,
+        "plate_bot": 1872,
+        "plate_top": 1904
+      },
+      "same": false
+    },
+    {
+      "item": "fem_elem_overlap",
+      "B0": 9822,
+      "B1": 9822,
+      "common": 9822,
+      "same_connectivity": 0,
+      "same": false
+    },
+    {
+      "item": "common_node_coord",
+      "n_common": 4882,
+      "max_diff": 0.07659309095387316,
+      "mean_diff": 0.02006523157258848,
+      "n_diff_gt_1um": 4594,
+      "same": false
+    },
+    {
+      "item": "Material=fem_left",
+      "same": true,
+      "B0_lines": 3,
+      "B1_lines": 3
+    },
+    {
+      "item": "Material=fem_right",
+      "same": true,
+      "B0_lines": 3,
+      "B1_lines": 3
+    },
+    {
+      "item": "Material=plate_bot",
+      "same": true,
+      "B0_lines": 3,
+      "B1_lines": 3
+    },
+    {
+      "item": "Material=plate_top",
+      "same": true,
+      "B0_lines": 3,
+      "B1_lines": 3
+    },
+    {
+      "item": "MaterialParticle",
+      "same": true,
+      "B0": "3,2500,2.2,-3,0.001,5e+07,-6,5e+07,0.4,-9,0.8,5e6,0.2,5e6,-14,-15,-16,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,",
+      "B1": "3,2500,2.2,-3,0.001,5e+07,-6,5e+07,0.4,-9,0.8,5e6,0.2,5e6,-14,-15,-16,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,"
+    },
+    {
+      "item": "ParticleElement",
+      "B0_n": 26767,
+      "B1_n": 26767,
+      "B0_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+      "B1_md5": "0b9f5e5b6c48aece44906639f0e0d225",
+      "same": true
+    },
+    {
+      "item": "Contact_cards",
+      "same": true,
+      "B0": "*ContactDetectionAlgorithm\n24\n*FullContact\n1",
+      "B1": "*ContactDetectionAlgorithm\n24\n*FullContact\n1"
+    },
+    {
+      "item": "geo_pw_xin",
+      "B0": {
+        "pw": 12.0,
+        "xin": 0.00975
+      },
+      "B1": {
+        "pw": 0.00975,
+        "xin": 9.75
+      },
+      "same": false
+    }
+  ],
+  "overlay_png": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\Brazil_boundary_matrix\\B1_initiation_overlay_300000.png",
+  "csv": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\Brazil_boundary_matrix\\B1_damaged_cells_300000.csv"
+}

@@ -1,0 +1,77 @@
+[
+  {
+    "file": "01_HCP_gpu_smoke_ctype11.inp",
+    "role": "HCP GPU smoke",
+    "ctype": 11,
+    "step": 5000,
+    "sig_t": "5e6",
+    "note": "CUDA\u5192\u70df"
+  },
+  {
+    "file": "02_BCC_init_smoke_ctype11.inp",
+    "role": "BCC init smoke",
+    "ctype": 11,
+    "step": 5000,
+    "N_particles": 30888,
+    "note": "BCC\u77edinit/\u9762\u7c98\u7ed3"
+  },
+  {
+    "file": "03_HCP_P2_sigt_1e6.inp",
+    "role": "HCP-P2 strength sweep",
+    "ctype": 11,
+    "step": 5000000,
+    "sig_t": 1000000.0
+  },
+  {
+    "file": "03_HCP_P2_sigt_2e6.inp",
+    "role": "HCP-P2 strength sweep",
+    "ctype": 11,
+    "step": 5000000,
+    "sig_t": 2000000.0
+  },
+  {
+    "file": "03_HCP_P2_sigt_5e6.inp",
+    "role": "HCP-P2 strength sweep",
+    "ctype": 11,
+    "step": 5000000,
+    "sig_t": 5000000.0
+  },
+  {
+    "file": "03_HCP_P2_sigt_1e7.inp",
+    "role": "HCP-P2 strength sweep",
+    "ctype": 11,
+    "step": 5000000,
+    "sig_t": 10000000.0
+  },
+  {
+    "file": "03_HCP_P2_sigt_2e7.inp",
+    "role": "HCP-P2 strength sweep",
+    "ctype": 11,
+    "step": 5000000,
+    "sig_t": 20000000.0
+  },
+  {
+    "file": "04_HCP_P3_failure_mode_TEMPLATE_sigt5e6.inp",
+    "role": "HCP-P3 template",
+    "ctype": 11,
+    "step": 8000000,
+    "sig_t": 5000000.0,
+    "note": "P2\u540e\u6539sig"
+  },
+  {
+    "file": "05_BCC_layer1_same_micro_long_ctype11.inp",
+    "role": "BCC layer-1 long",
+    "ctype": 11,
+    "step": 8000000,
+    "sig_t": 5000000.0,
+    "N_particles": 30888
+  },
+  {
+    "file": "06_BCC_layer2_recalib_TEMPLATE_sigt5e6.inp",
+    "role": "BCC layer-2 template",
+    "ctype": 11,
+    "step": 8000000,
+    "sig_t": 5000000.0,
+    "note": "\u6539sig\u5bf9\u9f50\u5b8f\u89c2\u5f3a\u5ea6"
+  }
+]

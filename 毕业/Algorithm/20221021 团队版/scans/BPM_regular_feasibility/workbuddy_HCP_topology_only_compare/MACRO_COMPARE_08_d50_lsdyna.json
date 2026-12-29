@@ -1,0 +1,88 @@
+{
+  "scope": "macro Uy-Fy/sigma compare only; NOT single-factor topology proof",
+  "sources": {
+    "symbiotic": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\brazil共生-离散元-lsdyna对比\\共生\\out-08_B_HCP_D50T25_symbiotic_run_ctype11\\z-BD-08_B_HCP_D50T25_symbiotic_run_ctype11.csv",
+    "partitioned": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\brazil共生-离散元-lsdyna对比\\z-BD-d50_fin_b255.csv",
+    "lsdyna": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\brazil共生-离散元-lsdyna对比\\bd_e569_cdpm4_curve.csv"
+  },
+  "confounders": [
+    "packing: HCP symbiotic strip vs cyl_pack irregular full DEM",
+    "v: symbiotic run is 08/v=2.2 family; brazil_sym.inp in folder is v=1.0 (do not conflate)",
+    "topology + continuum presence differ",
+    "dt/damping may differ",
+    "particle size/count differ"
+  ],
+  "cases": [
+    {
+      "name": "symbiotic_08_HCP",
+      "n": 2494,
+      "peak_step": 3558000.0,
+      "Uy_mm": 0.42696,
+      "Fy_N": 9740.473,
+      "Fy_abs_N": 9740.473,
+      "sigma_Pa": 4960782.0,
+      "sigma_MPa": 4.960782,
+      "Ek_at_peak": 1.020155e-06,
+      "last_step": 4986000.0,
+      "last_Uy_mm": 0.59832,
+      "last_Fy_N": 29.30603,
+      "asc_near_zero_frac": 0.8505617977528089,
+      "postpeak_force_drop_frac_to_end": 0.9969913134608556,
+      "clear_postpeak_end_lt_0p2P": true,
+      "formula_2F_piDt_MPa": 4.960782163210058,
+      "avSphV_max": 0.358619994,
+      "avSphV_end": 0.024603765,
+      "avSphV_near_peak": [
+        3558000,
+        0.0112783561
+      ],
+      "console_last_step": 4986000,
+      "rel_sigma_vs_LSDYNA": 4.227146954507808,
+      "rel_sigma_vs_d50": 3.903794998324471,
+      "rel_Fy_vs_LSDYNA": 4.227146030996436
+    },
+    {
+      "name": "partitioned_d50",
+      "n": 121,
+      "peak_step": 126000.0,
+      "Uy_mm": 0.252,
+      "Fy_N": 1986.314,
+      "Fy_abs_N": 1986.314,
+      "sigma_Pa": 1011621.0,
+      "sigma_MPa": 1.011621,
+      "Ek_at_peak": 1.0179e-06,
+      "last_step": 240000.0,
+      "last_Uy_mm": 0.48000000000000004,
+      "last_Fy_N": 549.7063,
+      "asc_near_zero_frac": 0.015625,
+      "postpeak_force_drop_frac_to_end": 0.7232530707632328,
+      "clear_postpeak_end_lt_0p2P": false,
+      "formula_2F_piDt_MPa": 1.0116214132244319,
+      "rel_sigma_vs_LSDYNA": 0.06593912598177958,
+      "rel_sigma_vs_d50": 0.0,
+      "rel_Fy_vs_LSDYNA": 0.06593933799854035
+    },
+    {
+      "name": "LS-DYNA_CDPM4",
+      "n": 33,
+      "peak_step": 45999.0,
+      "Uy_mm": 0.091999,
+      "Fy_N": 1863.44,
+      "Fy_abs_N": 1863.44,
+      "sigma_Pa": 949042.0,
+      "sigma_MPa": 0.949042,
+      "Ek_at_peak": null,
+      "last_step": 64000.0,
+      "last_Uy_mm": 0.127999,
+      "last_Fy_N": 41.8538,
+      "asc_near_zero_frac": null,
+      "postpeak_force_drop_frac_to_end": 0.9775394968445456,
+      "clear_postpeak_end_lt_0p2P": true,
+      "formula_2F_piDt_MPa": 0.9490421988965165,
+      "Fy_bot_at_peak": 1860.33,
+      "rel_sigma_vs_LSDYNA": 0.0,
+      "rel_sigma_vs_d50": -0.06186012350475133,
+      "rel_Fy_vs_LSDYNA": 0.0
+    }
+  ]
+}

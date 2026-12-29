@@ -1,0 +1,22 @@
+{
+  "bcc_freeze": {
+    "twist_deg": 20.0,
+    "fx": 0.0,
+    "fy": 0.25,
+    "fz": 0.8,
+    "N": 30062,
+    "dem_bonds_init": 113069,
+    "fem_face_bonds_init": 203,
+    "gL_mm": 0.0201,
+    "gR_mm": 0.0205
+  },
+  "files": [
+    "05_BCC_tw20_layer1_same_micro_long_ctype11.inp",
+    "05b_BCC_tw20_P1_loading_probe_ctype11.inp",
+    "06_BCC_tw20_layer2_recalib_TEMPLATE_sigt5e6.inp"
+  ],
+  "supersedes": [
+    "05_BCC_layer1_same_micro_long_ctype11.inp",
+    "06_BCC_layer2_recalib_TEMPLATE_sigt5e6.inp"
+  ]
+}

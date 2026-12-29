@@ -1,0 +1,91 @@
+{
+  "freeze": {
+    "stage": "1F",
+    "theta_deg": 25.0,
+    "fx": 0.417,
+    "fy": 0.3333333333333333,
+    "fz": 0.0,
+    "c_axis": "Y",
+    "ctype": 1,
+    "step": 100000,
+    "source_inp": "workbuddy_HCP_stage1e_theta_scan/case_th25deg/HCP_stage1e_th25deg.inp",
+    "note": "Short iface transmission check; not full Brazil; do not use plate Fy as iface force."
+  },
+  "init_console": {
+    "dem": 185038,
+    "face": 109,
+    "kn": "kn=5e+07 kt=5e+07 mu=0.4 zeta=0.8",
+    "pid": 2352,
+    "left_right_note": "L/R face split is geometry-proxy only; confirmed bilateral at Stage1-E for th=25."
+  },
+  "end_step": 100000,
+  "geometry_near_0p05mm": {
+    "nL": 86,
+    "nR": 57,
+    "gL0_min_mm": 0.012697922399999145,
+    "gR0_min_mm": 0.01357564239999956,
+    "gL_end_min_mm": 0.012697922399999145,
+    "gR_end_min_mm": 0.01357564239999956
+  },
+  "iface_kinematics": {
+    "threshold_mm": 0.05,
+    "left": {
+      "n": 86,
+      "dgap_mean_mm": -6.2790697221807325e-09,
+      "dgap_std_mm": 4.833630125815348e-09,
+      "ux_mean_mm": -2.202874167593023e-09,
+      "uy_mean_mm": 1.164469121327906e-10,
+      "ux_toward_iface_mean_mm": 2.202874167593023e-09
+    },
+    "right": {
+      "n": 57,
+      "dgap_mean_mm": -5.087718836626785e-09,
+      "dgap_std_mm": 4.999230019664326e-09,
+      "ux_mean_mm": 1.9082193789473684e-09,
+      "uy_mean_mm": -4.311091345964912e-10,
+      "ux_toward_iface_mean_mm": 1.9082193789473684e-09
+    },
+    "asym_abs_dgap_mean_mm": 1.1913508855539473e-09,
+    "asym_abs_uy_mean_mm": 5.475560467292818e-10,
+    "ratio_abs_uy": 3.7021946456156307,
+    "ratio_n_near": 1.5087719298245614
+  },
+  "DEM_DEM_bonds_vtk": {
+    "step1": {
+      "n": 185038,
+      "broken": 0,
+      "intact": 185038
+    },
+    "step100000": {
+      "n": 185038,
+      "broken": 0,
+      "intact": 185038
+    }
+  },
+  "particle_speed": {
+    "step1_max": 7.55162243e-07,
+    "end_max": 8.34506704e-08,
+    "end_p95": 2.3208932599999998e-08
+  },
+  "plate_monitor_NOT_iface_force": {
+    "note": "Recorded for run health only; NOT used as interface transmission criterion.",
+    "Uy_end_mm": -0.060000000000000005,
+    "Fy_end_N": 1.691318e-27,
+    "Fy_max_abs_N": 2.543288e-27
+  },
+  "energy": {
+    "Ek_start": 4.94325e-05,
+    "Ek_end": 4.94325e-05,
+    "Ek_max": 4.94325e-05,
+    "Es_end": 1.108405e-19,
+    "E_end": 4.94325e-05
+  },
+  "verdict_flags": {
+    "init_face_gt0": true,
+    "both_sides_have_near_particles": true,
+    "uy_same_sign": false,
+    "uy_ratio_within_3": false,
+    "n_near_ratio_within_3": true,
+    "no_blowup_speed": true
+  }
+}

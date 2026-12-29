@@ -1,0 +1,2 @@
+*ContactDetectionAlgorithm
+24

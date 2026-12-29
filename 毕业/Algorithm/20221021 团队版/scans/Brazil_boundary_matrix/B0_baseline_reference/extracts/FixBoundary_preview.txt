@@ -1,0 +1,17 @@
+*FixBoundary=plate_bot
+1,0,-1,-2,-3,-4,-5,
+
+*FixBoundary=plate_bot
+2,0,-1,-2,-3,-4,-5,
+
+*FixBoundary=plate_bot
+3,0,-1,-2,-3,-4,-5,
+
+*FixBoundary=plate_top
+1,0,-1,-2,-3,-4,-5,
+
+*FixBoundary=plate_top
+2,-0.05,-1,-2,-3,-4,-5,
+
+*FixBoundary=plate_top
+3,0,-1,-2,-3,-4,-5,

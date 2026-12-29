@@ -1,0 +1,11 @@
+MACRO COMPARE 08 symbiotic vs d50 partitioned vs LS-DYNA
+NOTE: multi-factor; not topology-only proof
+
+symbiotic_08_HCP: peak Fy=9740.5 N, sigma=4.9608 MPa, Uy=0.4270 mm
+partitioned_d50: peak Fy=1986.3 N, sigma=1.0116 MPa, Uy=0.2520 mm
+LS-DYNA_CDPM4: peak Fy=1863.4 N, sigma=0.9490 MPa, Uy=0.0920 mm
+
+symbiotic / LS-DYNA sigma ratio = 5.227
+symbiotic / d50 sigma ratio = 4.904
+d50 / LS-DYNA sigma ratio = 1.066
+plot=True

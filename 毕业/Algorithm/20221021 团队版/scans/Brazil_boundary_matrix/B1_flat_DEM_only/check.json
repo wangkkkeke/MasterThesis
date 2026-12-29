@@ -1,0 +1,278 @@
+{
+  "id": "B1_flat_DEM_only",
+  "path": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\Brazil_boundary_matrix\\B1_flat_DEM_only\\strip05_B1_flat_DEM_only.inp",
+  "kind": "flat",
+  "half_width": 0.00975,
+  "Rj": null,
+  "g0": null,
+  "pe_md5_match": true,
+  "changed": {
+    "n_changed_nodes": 1301,
+    "dx_min": -0.0022500000000000003,
+    "dx_max": 0.0022500000000000003,
+    "dy_min": 0.0,
+    "dy_max": 0.0,
+    "dz_min": 0.0,
+    "dz_max": 0.0,
+    "sample": [
+      {
+        "nid": 21,
+        "old": [
+          -0.012,
+          0.0255,
+          0.0
+        ],
+        "new": [
+          -0.00975,
+          0.0255,
+          0.0
+        ],
+        "d": [
+          0.0022500000000000003,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "nid": 22,
+        "old": [
+          0.012,
+          0.0255,
+          0.0
+        ],
+        "new": [
+          0.00975,
+          0.0255,
+          0.0
+        ],
+        "d": [
+          -0.0022500000000000003,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "nid": 23,
+        "old": [
+          0.012,
+          0.0355,
+          0.0
+        ],
+        "new": [
+          0.00975,
+          0.0355,
+          0.0
+        ],
+        "d": [
+          -0.0022500000000000003,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "nid": 24,
+        "old": [
+          -0.012,
+          0.0355,
+          0.0
+        ],
+        "new": [
+          -0.00975,
+          0.0355,
+          0.0
+        ],
+        "d": [
+          0.0022500000000000003,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "nid": 25,
+        "old": [
+          -0.012,
+          0.0255,
+          0.026
+        ],
+        "new": [
+          -0.00975,
+          0.0255,
+          0.026
+        ],
+        "d": [
+          0.0022500000000000003,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "nid": 26,
+        "old": [
+          0.012,
+          0.0255,
+          0.026
+        ],
+        "new": [
+          0.00975,
+          0.0255,
+          0.026
+        ],
+        "d": [
+          -0.0022500000000000003,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "nid": 27,
+        "old": [
+          0.012,
+          0.0355,
+          0.026
+        ],
+        "new": [
+          0.00975,
+          0.0355,
+          0.026
+        ],
+        "d": [
+          -0.0022500000000000003,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "nid": 28,
+        "old": [
+          -0.012,
+          0.0355,
+          0.026
+        ],
+        "new": [
+          -0.00975,
+          0.0355,
+          0.026
+        ],
+        "d": [
+          0.0022500000000000003,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "nonplate_nodes_changed": 0,
+  "qc": {
+    "id": "B1_flat_DEM_only",
+    "gaps_continuum": {
+      "spec_ymax": 0.02475,
+      "spec_ymin": -0.02475,
+      "g0_top": 0.0007499999999999972,
+      "g0_bot": 0.0007499999999999972
+    },
+    "plate_top": {
+      "stats": {
+        "label": "plate_top",
+        "n_nodes": 650,
+        "x_min": -0.00975,
+        "x_max": 0.00975,
+        "y_min": 0.0255,
+        "y_max": 0.0355,
+        "z_min": 0.0,
+        "z_max": 0.026,
+        "x_span": 0.0195,
+        "y_span": 0.009999999999999998,
+        "z_span": 0.026
+      },
+      "n_contact_nodes": 157,
+      "contact_x_span": [
+        -0.00975,
+        0.00975
+      ],
+      "contact_y_span": [
+        0.0255,
+        0.0255
+      ],
+      "y_gap_to_specimen_circle": {
+        "min_gap": 0.0,
+        "max_gap": 0.0019375828913924878,
+        "mean_gap": 0.0007567497975390901,
+        "n": 157,
+        "n_penetrating": 0
+      },
+      "radial_gap": {
+        "min_radial_gap": 0.0,
+        "max_radial_gap": 0.0018004120848019445,
+        "mean_radial_gap": 0.0007189948726199834,
+        "n_penetrating": 0
+      },
+      "mass": {
+        "volume_m3": 5.070000000000006e-06,
+        "mass_kg": 0.039546000000000046,
+        "density": 7800.0,
+        "n_elements": 2298,
+        "n_bad": 0
+      },
+      "n_elements": 2298,
+      "initial_penetration": false
+    },
+    "plate_bot": {
+      "stats": {
+        "label": "plate_bot",
+        "n_nodes": 651,
+        "x_min": -0.00975,
+        "x_max": 0.00975,
+        "y_min": -0.0355,
+        "y_max": -0.0255,
+        "z_min": 0.0,
+        "z_max": 0.026,
+        "x_span": 0.0195,
+        "y_span": 0.009999999999999998,
+        "z_span": 0.026
+      },
+      "n_contact_nodes": 157,
+      "contact_x_span": [
+        -0.00975,
+        0.00975
+      ],
+      "contact_y_span": [
+        -0.0255,
+        -0.0255
+      ],
+      "y_gap_to_specimen_circle": {
+        "min_gap": 0.0,
+        "max_gap": 0.0019375828913924878,
+        "mean_gap": 0.0007567979699986705,
+        "n": 157,
+        "n_penetrating": 0
+      },
+      "radial_gap": {
+        "min_radial_gap": 0.0,
+        "max_radial_gap": 0.0018004120848019445,
+        "mean_radial_gap": 0.0007190418489945756,
+        "n_penetrating": 0
+      },
+      "mass": {
+        "volume_m3": 5.070000000000005e-06,
+        "mass_kg": 0.03954600000000004,
+        "density": 7800.0,
+        "n_elements": 2330,
+        "n_bad": 0
+      },
+      "n_elements": 2330,
+      "initial_penetration": false
+    },
+    "symmetry": {
+      "n_top": 650,
+      "n_bot": 651,
+      "aabb_x_asym": 0.0,
+      "aabb_z_asym": 0.052,
+      "contact_y_sum": 0.0,
+      "contact_y_extrema_sum": 0.0,
+      "contact_x_span_top": 0.0195,
+      "contact_x_span_bot": 0.0195,
+      "x_span_diff": 0.0,
+      "note": "top/bot FEM meshes are independently generated; check AABB and contact-face y mirror"
+    }
+  }
+}

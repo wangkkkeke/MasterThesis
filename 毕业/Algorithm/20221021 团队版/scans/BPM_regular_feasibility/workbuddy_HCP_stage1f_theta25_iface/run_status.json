@@ -1,0 +1,13 @@
+{
+  "init": {
+    "dem": 185038,
+    "face": 109,
+    "kn": "kn=5e+07 kt=5e+07 mu=0.4 zeta=0.8",
+    "pid": 2352,
+    "left_right_note": "L/R face split is geometry-proxy only; confirmed bilateral at Stage1-E for th=25."
+  },
+  "last_particle_step": 100000,
+  "elapsed_s": 4780.459422826767,
+  "proc_exit": 0,
+  "out_dir": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\workbuddy_HCP_stage1f_theta25_iface\\out-HCP_stage1f_th25"
+}

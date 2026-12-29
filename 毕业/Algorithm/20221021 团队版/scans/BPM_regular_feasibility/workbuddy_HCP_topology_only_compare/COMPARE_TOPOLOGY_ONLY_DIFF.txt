@@ -1,0 +1,8 @@
+TOPOLOGY-ONLY HCP compare (proposed; not run)
+N_full=65503 N_strip=30836 lobes_LR=34667
+strip_subset_of_full=YES B_PE_identical_to_strip=True
+ALIGNED: kn/kt/sig_t/tau/mu/zeta/rho vy=-0.01 dt=1.2e-8 BD R=t=0.025 DampNode=0.35 ctype=11
+DIFF: partitioned=plates+fullDEM v=1.0 | symbiotic=fem_L/R+strip v=2.2
+LS-DYNA: macro reference only
+sha_part=a7e4f51ca8aa6c7642a32f2cbdca2f66604ee6ecd578ba9bd62d1a9f71d920b5
+sha_sym=3d65ee12671e89797d0ba6cc910cd75dd99914bf9c3fff9474662229bc447935
