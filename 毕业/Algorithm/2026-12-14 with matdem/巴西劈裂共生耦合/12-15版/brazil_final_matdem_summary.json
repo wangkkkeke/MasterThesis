@@ -1,0 +1,39 @@
+{
+  "case": "巴西劈裂有限元-离散元共生耦合 (2.6.2-2 / 清单 #40)",
+  "solver": "MatDEM-MultiFracS 2026-12-15 (GPU CalculationType=11, DetectionContactForce=1)",
+  "inp_file": "D_trial_WP3A_xin16_E2p15G_sigt1p90_orf20k_stop240k_ctype11.inp",
+  "steps_completed": 240000,
+  "runtime_s": 625.971,
+  "particles": 10780,
+  "initial_bonds": 33871,
+  "peak_step": 194000,
+  "peak_Uy_mm": 0.388,
+  "peak_Fy_N": 1850.463,
+  "peak_sigma_MPa": 0.942433,
+  "postpeak_204k_sigma_MPa": 0.135994,
+  "ref_pure_DEM_sigma_MPa": 1.011621,
+  "ref_LSDYNA_sigma_MPa": 0.949042,
+  "err_vs_pure_DEM_pct": -6.84,
+  "err_vs_LSDYNA_pct": -0.7,
+  "prepeak_slope_N_per_mm": 5168.0,
+  "broken_bonds_180k_prepeak": 2441,
+  "broken_bonds_200k_postpeak": 4781,
+  "broken_bonds_240k_end": 4861,
+  "central_crack_200k_abs_x_lt_5mm_pct": 90.57,
+  "central_crack_200k_abs_x_lt_8mm_pct": 99.75,
+  "interface_200k_abs_x_gt_14p5mm_pct": 0.0,
+  "mid_core_200k_abs_y_lt_10mm_broken_bonds": 1108,
+  "central_crack_240k_abs_x_lt_5mm_pct": 90.08,
+  "interface_240k_abs_x_gt_14p5mm_pct": 0.0,
+  "lateral_opening_Ux_um": {
+    "200k": {
+      "left": -83.3,
+      "right": 86.03
+    },
+    "240k": {
+      "left": -145.99,
+      "right": 150.46
+    }
+  },
+  "pass_acceptance": true
+}

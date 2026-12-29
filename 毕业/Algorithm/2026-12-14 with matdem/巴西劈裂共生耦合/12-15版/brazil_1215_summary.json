@@ -1,0 +1,16 @@
+{
+  "version": "2026-12-15 with matdem (aKN=2*kn, aKS=2*kt)",
+  "steps_completed": 240000,
+  "runtime_s": 979.626,
+  "prepeak_slope_N_per_mm": 6518.4,
+  "max_Fy_240k_N": 2885.949,
+  "max_sigma_240k_MPa": 1.469802,
+  "max_step": 240000,
+  "err_vs_old_pure_DEM_pct": 45.29,
+  "err_vs_LSDYNA_pct": 54.87,
+  "broken_bonds_240k": 2390,
+  "central_5mm_pct": 89.46,
+  "central_8mm_pct": 99.83,
+  "interface_gt_14p5mm_pct": 0.0,
+  "mid_core_abs_y_lt_10mm_broken": 97
+}
