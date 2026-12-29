@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../毕业"
+		}
+	],
+	"settings": {
+		"specstory.cloudSync.enabled": "always"
+	}
+}
