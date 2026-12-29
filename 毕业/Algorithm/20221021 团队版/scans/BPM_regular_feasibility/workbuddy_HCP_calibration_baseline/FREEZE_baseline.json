@@ -1,0 +1,30 @@
+{
+  "stage": "P0_calibration_baseline",
+  "geometry_freeze": {
+    "lattice": "HCP",
+    "c_axis": "Y",
+    "theta_deg": 25.0,
+    "fx": 0.417,
+    "fy": 0.3333333333333333,
+    "fz": 0.0
+  },
+  "init_reference": {
+    "N": 32605,
+    "dem_bonds": 185038,
+    "fem_face_bonds": 109,
+    "ctype": 1
+  },
+  "unchanged": [
+    "MaterialParticle",
+    "radius",
+    "capture",
+    "damp",
+    "dt",
+    "ctype"
+  ],
+  "inp": "HCP_calib_baseline_th25.inp",
+  "sha256": "662f2ec7ffa95ab1bc330bca76b72d473c6ccaf847639e10c1501114d6aa705f",
+  "stage1_freeze_doc": "../workbuddy_HCP_stage1_FREEZE.md",
+  "bilateral_dynamic_symmetry": "NOT_VERIFIED_deferred_to_P1",
+  "near_face_proxy_note": "L/R 86/57 are geometry proxies at gap<=0.05mm, not measured face-bond counts"
+}

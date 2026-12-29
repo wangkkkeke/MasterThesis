@@ -1,0 +1,91 @@
+{
+  "baseline_inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\BPM_regular_feasibility\\workbuddy_HCP_A_combo_kn9p6e6\\A_HCP_combo_kn9p6e6_kt3p84e6_sigt5e6_taus15e6.inp",
+  "baseline_bytes": 3234439,
+  "baseline_sha256": "1b64dcad779bdbb4f2be21babb45606e4557a16b2eee6e8eab57720a4ef040d8",
+  "proposed_inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\BPM_regular_feasibility\\workbuddy_HCP_A_combo_kn9p6e6\\A_HCP_combo_kn9p6e6_kt3p84e6_sigt5e6_taus15e6_v1p0.inp",
+  "proposed_bytes": 3234439,
+  "proposed_sha256": "6de1f44d2ff5101d4c11a0bb0dbc1a127c9eace7c7599a8a73a5908268f96a0b",
+  "byte_diff_count": 2,
+  "byte_diff_span": [
+    774134,
+    774136
+  ],
+  "MaterialParticle_baseline": "3,2500,2.2,-3,0.001,9.6e+06,-6,3.84e+06,0.4,-9,0.8,5e+06,0.2,1.5e+07,-14,-15,-16,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,",
+  "MaterialParticle_proposed": "3,2500,1.0,-3,0.001,9.6e+06,-6,3.84e+06,0.4,-9,0.8,5e+06,0.2,1.5e+07,-14,-15,-16,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,",
+  "params": {
+    "v_base": "2.2",
+    "v_prop": "1.0",
+    "kn": "9.6e+06",
+    "kt": "3.84e+06",
+    "sig_t": "5e+06",
+    "tau_s": "1.5e+07",
+    "dx": "0.001",
+    "mu": "0.4",
+    "zeta": "0.8",
+    "cfl": "0.2",
+    "rho0": "2500",
+    "TimeStepSize_dtdem": "1.20e-08",
+    "IFlagTestBD": "1,0,0,0.0255,0.0255,...",
+    "DampNode": "2,0,0.35,",
+    "UpdateMonitorDataFrequency": "200",
+    "ParticleElement_count": 32605,
+    "FixBoundary": [
+      [
+        "plate_bot",
+        "1,0,-1,-2,-3,-4,-5,"
+      ],
+      [
+        "plate_bot",
+        "2,0,-1,-2,-3,-4,-5,"
+      ],
+      [
+        "plate_bot",
+        "3,0,-1,-2,-3,-4,-5,"
+      ],
+      [
+        "plate_top",
+        "1,0,-1,-2,-3,-4,-5,"
+      ],
+      [
+        "plate_top",
+        "2,-0.05,-1,-2,-3,-4,-5,"
+      ],
+      [
+        "plate_top",
+        "3,0,-1,-2,-3,-4,-5,"
+      ]
+    ],
+    "step": 5000000,
+    "plate_top_vy": -0.05
+  },
+  "doc_v": {
+    "v2.2": "1.5<v<=2.5: PP + FEM face bonds (disp spring) [FemDem_关键词输入格式.md §1.3/§3.1]",
+    "v1.0": "0.5<v<=1.5: PP bonds only; no FEM face bond init",
+    "expected_changed": "FEM面粘结 init count",
+    "expected_unchanged_doc": "PP bonding on; kn/kt/...; case A; contact search not solely gated by this band",
+    "label_if_PP_count_also_changes": "v-path ablation (not pure face-bond)"
+  },
+  "baseline_out_init_bonds": {
+    "found": false,
+    "init_line": null,
+    "bond_lines_sample": []
+  },
+  "outputs_to_keep": [
+    "z-BD-*.csv",
+    "zMonitor-Node-plate_top/bot.csv",
+    "zConsolePrint (MUST retain init 颗粒粘结/FEM面粘结 lines — redirect/full log on V100)",
+    "avSphV/avV",
+    "Ek",
+    "*-dem-bonds-*.vtk",
+    "*-dem-particles-*.vtk",
+    "z-time-step.dat"
+  ],
+  "status": "proposed INP ready; NOT submitted; NOT started",
+  "homologous_init_ref": {
+    "note": "same PE N=32605 / th25 HCP family; not A-combo itself",
+    "stage1f_th25": "颗粒粘结 185038, FEM面粘结 109",
+    "calib_P1": "颗粒粘结 185038, FEM面粘结 109",
+    "A_out_console": "init lines lost (ring buffer) — v1.0 run must redirect full console"
+  },
+  "diff_verification": "byte_diff_count=2 only (2.2->1.0); sizes equal; formal A untouched"
+}

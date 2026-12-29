@@ -1,0 +1,23 @@
+{
+  "pid": 9716,
+  "uy_contact_m": 0.0001840526604,
+  "init": {
+    "dem": 174880,
+    "face": 171,
+    "kn": "kn=9.6e+06 kt=3.84e+06 mu=0.577 zeta=0.3"
+  },
+  "stages_seen": [
+    "pre_contact"
+  ],
+  "last": {
+    "t_s": 180.2259452342987,
+    "alive": true,
+    "vtk_step": 1,
+    "stage": "pre_contact",
+    "uy_mm": 0.00023999999999999998,
+    "uy_eff_mm": -0.18381266039999997,
+    "Fy": 2.348094e-30,
+    "sigma": 1.195874e-27,
+    "Ek": 8.775e-07
+  }
+}

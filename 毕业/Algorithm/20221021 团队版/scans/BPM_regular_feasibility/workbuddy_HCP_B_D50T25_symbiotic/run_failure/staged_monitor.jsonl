@@ -1,0 +1,5 @@
+{"t_s": 60.0209276676178, "alive": true, "vtk_step": 1, "stage": "pre_contact", "uy_mm": 1.2000239999999999e-07, "uy_eff_mm": -0.1840525403976, "Fy": 0.0, "sigma": 0.0, "Ek": 8.775e-07}
+{"t_s": 90.18923330307007, "alive": true, "vtk_step": 1, "stage": "pre_contact", "uy_mm": 1.2000239999999999e-07, "uy_eff_mm": -0.1840525403976, "Fy": 0.0, "sigma": 0.0, "Ek": 8.775e-07}
+{"t_s": 120.19434309005737, "alive": true, "vtk_step": 1, "stage": "pre_contact", "uy_mm": 1.2000239999999999e-07, "uy_eff_mm": -0.1840525403976, "Fy": 0.0, "sigma": 0.0, "Ek": 8.775e-07}
+{"t_s": 150.20327377319336, "alive": true, "vtk_step": 1, "stage": "pre_contact", "uy_mm": 0.00023999999999999998, "uy_eff_mm": -0.18381266039999997, "Fy": 2.348094e-30, "sigma": 1.195874e-27, "Ek": 8.775e-07}
+{"t_s": 180.2259452342987, "alive": true, "vtk_step": 1, "stage": "pre_contact", "uy_mm": 0.00023999999999999998, "uy_eff_mm": -0.18381266039999997, "Fy": 2.348094e-30, "sigma": 1.195874e-27, "Ek": 8.775e-07}

@@ -1,0 +1,8 @@
+Scheme D: d50 packing symbiotic (proposed; not run)
+N_full=14488 N_strip=6626
+gap_top_m=3.540670e-08 gap_bot_m=3.603567e-07
+ALIGNED to d50: kn/kt/sig_t/tau/mu/zeta/rho dx vy=-0.01 dt=2e-7 no DampNode BD
+DIFF vs d50: topology symbiotic + v=2.2 + fem_left/right mesh
+DIFF vs 08/C: packing=d50 irregular strip; dt/damp follow d50 not HCP
+INP=D_d50pack_symbiotic_v2p2_ctype11.inp
+sha256=2d2a7272e5151d031338a7fbbcd6ba3bcb93e48560997493d0b1b1fc48fed0ed

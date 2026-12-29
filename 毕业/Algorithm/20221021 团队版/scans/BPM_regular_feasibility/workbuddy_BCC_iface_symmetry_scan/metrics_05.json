@@ -1,0 +1,117 @@
+{
+  "tag": "05",
+  "stem": "05_BCC_tw20_layer1_same_micro_long_ctype11",
+  "dir": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\out-05_BCC_tw20_layer1_same_micro_long_ctype11",
+  "steps_vtk": [
+    1,
+    200000,
+    400000,
+    600000,
+    800000,
+    1000000,
+    1200000,
+    1400000,
+    1600000,
+    1800000,
+    2000000,
+    2200000,
+    2400000,
+    2600000,
+    2800000,
+    3000000,
+    3200000,
+    3400000,
+    3600000,
+    3800000,
+    4000000,
+    4200000,
+    4400000,
+    4600000,
+    4800000,
+    5000000,
+    5200000,
+    5400000,
+    5600000,
+    5800000,
+    6000000,
+    6200000,
+    6400000,
+    6600000,
+    6800000,
+    7000000,
+    7200000,
+    7400000,
+    7600000,
+    7800000,
+    8000000
+  ],
+  "end_step": 8000000,
+  "expected_end_step": 8000000,
+  "reached_expected_end": true,
+  "console": {
+    "cuda_ok": true,
+    "raw_has_init": false
+  },
+  "geometry_near_0p05": {
+    "nL": 82,
+    "nR": 82,
+    "gL0_mm": 0.020128932400000424,
+    "gR0_mm": 0.020534952400000014,
+    "gL_end_mm": -41.5494174676,
+    "gR_end_mm": -41.9760325676
+  },
+  "iface_kinematics": {
+    "left": {
+      "n": 82,
+      "dgap_mean_mm": -0.05680151219512192,
+      "ux_mean_mm": -0.05680151106097559,
+      "uy_mean_mm": -2.4039372530000005,
+      "uy_abs_max_mm": 9.08003688
+    },
+    "right": {
+      "n": 82,
+      "dgap_mean_mm": -9.230341366951219,
+      "ux_mean_mm": 9.23034136317073,
+      "uy_mean_mm": -3.373964400670732,
+      "uy_abs_max_mm": 5.74172613
+    },
+    "ratio_abs_uy_mean": 1.4035160012850516,
+    "uy_above_noise": true
+  },
+  "DEM_bonds": {
+    "step1": {
+      "n": 113069,
+      "broken": 0,
+      "intact": 113069
+    },
+    "step8000000": {
+      "n": 113069,
+      "broken": 9482,
+      "intact": 103587
+    }
+  },
+  "speed": {
+    "step0_max": 5.84497678e-07,
+    "end_max": 1.32423114,
+    "end_p95": 0.20818203989999998
+  },
+  "plate": {
+    "Uy_end_mm": -4.8,
+    "Uy_end_abs_mm": 4.8,
+    "Fy_end_N": 1.268236e-25,
+    "Fy_max_abs_N": 1559.659,
+    "force_onset_thr_N": 0.001,
+    "force_onset_step": 114600.0,
+    "force_onset_Uy_mm": -0.06876,
+    "geo_contact_Uy_mm": 0.6840526604,
+    "geo_contact_step_est": 1140200.0,
+    "n_monitor": 40001
+  },
+  "energy": {
+    "Ek_start": 4.94325e-05,
+    "Ek_end": 0.0002663704,
+    "Ek_max": 0.0004009264,
+    "Es_end": 3.043404e-06,
+    "E_end": 0.0002694138
+  }
+}

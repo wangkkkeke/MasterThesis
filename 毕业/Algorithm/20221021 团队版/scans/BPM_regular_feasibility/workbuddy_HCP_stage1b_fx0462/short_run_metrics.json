@@ -1,0 +1,77 @@
+{
+  "init_console": {
+    "n_particle": 33089,
+    "n_DEM_DEM_bonds": 187310,
+    "n_FEM_face_bonds": 805,
+    "contact": "kn=5e7 kt=5e7 mu=0.4 zeta=0.8 cfl=0.2 bonded=1",
+    "cfl_auto_dt_s": 6.4e-08,
+    "requested_dt_s": 1.2e-08
+  },
+  "geometry_inference_face_bonds": {
+    "left_gap_min_mm": 0.024796,
+    "right_gap_min_mm": 0.114814,
+    "n_particles_gap_le_0p03mm_L": 798,
+    "n_particles_gap_le_0p12mm_R": 855,
+    "note": "No face-bond VTK. 805 nearly equals left layer 798; right min gap 0.115 mm likely outside capture.",
+    "inferred_L_approx": 798,
+    "inferred_R_approx": 0,
+    "unassigned": 7
+  },
+  "DEM_DEM_bonds_vtk": {
+    "step1": {
+      "n": 187310,
+      "broken": 0,
+      "intact": 187310
+    },
+    "step100000": {
+      "n": 187310,
+      "broken": 0,
+      "intact": 187310
+    }
+  },
+  "particle_speed": {
+    "step1_max": 7.1160869e-07,
+    "step1_p95": 6.81122782e-07,
+    "step100000_max": 1.05177772e-07,
+    "step100000_p95": 5.8804912179999995e-08,
+    "step100000_argmax_xyz_m": [
+      0.00814592565,
+      0.0235088762,
+      0.000573216744
+    ],
+    "step100000_argmax_disp_m": [
+      3.36027386e-12,
+      4.24816779e-12,
+      -5.95697417e-12
+    ]
+  },
+  "iface_relative": {
+    "left_n": 798,
+    "left_dgap_mean_mm": 0.0,
+    "left_dgap_min_mm": 0.0,
+    "left_dgap_max_mm": 0.0,
+    "left_ux_mean_mm": 1.3456500082449236e-09,
+    "left_uy_mean_mm": -5.806024252162759e-13,
+    "right_n": 855,
+    "right_dgap_mean_mm": -5.7894731589201354e-09,
+    "right_dgap_min_mm": -9.999999092680234e-09,
+    "right_dgap_max_mm": 0.0
+  },
+  "monitor_top": {
+    "n": 501,
+    "Uy_end_mm": -0.060000000000000005,
+    "Fy_end_N": 2.170945e-27,
+    "Fy_max_abs_N": 2.795723e-27,
+    "Uy_at_Fy_max_mm": -0.051239999999999994,
+    "step_at_Fy_max": 85400.0
+  },
+  "energy": {
+    "Ek_start": 4.94325e-05,
+    "Ek_end": 4.94325e-05,
+    "Ek_max": 4.94325e-05,
+    "Es_end": 1.72836e-18,
+    "E_end": 4.94325e-05
+  },
+  "actual_dt_from_monitor": 1.2e-08,
+  "final_penetration_mm": 0.060000000000000005
+}

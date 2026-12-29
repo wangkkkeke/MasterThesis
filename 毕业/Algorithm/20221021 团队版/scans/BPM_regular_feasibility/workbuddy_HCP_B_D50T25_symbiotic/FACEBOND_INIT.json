@@ -1,0 +1,19 @@
+{
+  "elapsed_s": 42.375308990478516,
+  "dem": 174880,
+  "face": 171,
+  "kn": "kn=9.6e+06 kt=3.84e+06 mu=0.577 zeta=0.3",
+  "geometry_proxy_mm": {
+    "gL": 0.004372470399999543,
+    "gR": 0.0045576973999997055,
+    "n_iface_L": 1595,
+    "n_iface_R": 1649
+  },
+  "face_LR_proxy": {
+    "left_approx": 84,
+    "right_approx": 87
+  },
+  "bilateral_geom": true,
+  "face_nonzero": true,
+  "note": "Init-only AttachConsole; killed after init. Not a failure run."
+}

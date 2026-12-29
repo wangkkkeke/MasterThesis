@@ -1,0 +1,29 @@
+[
+  {
+    "fx": 0.417,
+    "tag": "fx0p41700",
+    "N": 33089,
+    "gapL": 0.06947383539999963,
+    "gapR": 0.07013572839999899,
+    "inp": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\workbuddy_HCP_stage1c_fx_scan\\case_fx0p41700\\HCP_stage1c_fx0p41700.inp",
+    "case": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\workbuddy_HCP_stage1c_fx_scan\\case_fx0p41700"
+  },
+  {
+    "fx": 0.409,
+    "tag": "fx0p40900",
+    "N": 33089,
+    "gapL": 0.07741655939999884,
+    "gapR": 0.06219300439999978,
+    "inp": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\workbuddy_HCP_stage1c_fx_scan\\case_fx0p40900\\HCP_stage1c_fx0p40900.inp",
+    "case": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\workbuddy_HCP_stage1c_fx_scan\\case_fx0p40900"
+  },
+  {
+    "fx": 0.425,
+    "tag": "fx0p42500",
+    "N": 33089,
+    "gapL": 0.06153111039999999,
+    "gapR": 0.07807845340000036,
+    "inp": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\workbuddy_HCP_stage1c_fx_scan\\case_fx0p42500\\HCP_stage1c_fx0p42500.inp",
+    "case": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\workbuddy_HCP_stage1c_fx_scan\\case_fx0p42500"
+  }
+]

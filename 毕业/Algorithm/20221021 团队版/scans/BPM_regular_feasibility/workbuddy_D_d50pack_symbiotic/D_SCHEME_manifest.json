@@ -1,0 +1,57 @@
+{
+  "scheme": "D_d50pack_symbiotic",
+  "status": "proposed INP ready; NOT submitted; NOT started",
+  "packing": {
+    "source": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\brazil共生-离散元-lsdyna对比\\d50_fin_b255.inp",
+    "N_full": 14488,
+    "N_strip": 6626,
+    "r": 0.0007621092732999998,
+    "clip": "|x| <= xin - r",
+    "xin": 0.00975
+  },
+  "topology": {
+    "mesh": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\BPM_regular_feasibility\\workbuddy_HCP_B_D50T25_symbiotic\\B_D50T25_continuum_mesh.inp",
+    "fem_left_right": true,
+    "plates": true
+  },
+  "material": {
+    "aligned_to": "d50_fin_b255",
+    "v": 2.2,
+    "kn": 9600000.0,
+    "kt": 3840000.0,
+    "sig_t": 2550000.0,
+    "tau_s": 7650000.0,
+    "mu": 0.5773502692,
+    "zeta": 0.3,
+    "rho": 2300.0,
+    "dx": 0.0015242185
+  },
+  "controls": {
+    "vy": -0.01,
+    "dt": 2e-07,
+    "DampNode": false,
+    "IFlagTestBD": "R=t=0.025",
+    "ctype": 11,
+    "step": 20000000
+  },
+  "plate_gap_from_particles_m": {
+    "top": 3.540669999899104e-08,
+    "bot": 3.6035670000073017e-07
+  },
+  "deliberate_vs_d50": [
+    "topology fem_L/R+strip",
+    "v 1.0->2.2",
+    "continuum rock sides present"
+  ],
+  "deliberate_vs_08_HCP": [
+    "packing irregular d50 not HCP",
+    "dt 2e-7 not 1.2e-8",
+    "no DampNode"
+  ],
+  "files": {
+    "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\BPM_regular_feasibility\\workbuddy_D_d50pack_symbiotic\\D_d50pack_symbiotic_v2p2_ctype11.inp",
+    "pe_strip": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\scans\\BPM_regular_feasibility\\workbuddy_D_d50pack_symbiotic\\PE_d50_strip_xin.txt"
+  },
+  "sha256_inp": "2d2a7272e5151d031338a7fbbcd6ba3bcb93e48560997493d0b1b1fc48fed0ed",
+  "sha256_d50": "27fedffdecfcfbc84c42ab991a8fff819540e03c4cba3e55391c13e5a8ab3911"
+}

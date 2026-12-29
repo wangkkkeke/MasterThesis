@@ -1,0 +1,93 @@
+{
+  "tag": "05b",
+  "stem": "05b_BCC_tw20_P1_loading_probe_ctype11",
+  "dir": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\out-05b_BCC_tw20_P1_loading_probe_ctype11",
+  "steps_vtk": [
+    1,
+    100000,
+    200000,
+    300000,
+    400000,
+    500000,
+    600000,
+    700000,
+    800000,
+    900000,
+    1000000,
+    1100000,
+    1200000,
+    1300000,
+    1400000,
+    1500000,
+    1600000
+  ],
+  "end_step": 1600000,
+  "expected_end_step": 1600000,
+  "reached_expected_end": true,
+  "console": {
+    "cuda_ok": true,
+    "raw_has_init": false
+  },
+  "geometry_near_0p05": {
+    "nL": 82,
+    "nR": 82,
+    "gL0_mm": 0.020128932400000424,
+    "gR0_mm": 0.020534952400000014,
+    "gL_end_mm": -2.5630924675999998,
+    "gR_end_mm": -1.905413767600001
+  },
+  "iface_kinematics": {
+    "left": {
+      "n": 82,
+      "dgap_mean_mm": -0.1867428902439025,
+      "ux_mean_mm": -0.18674288917439025,
+      "uy_mean_mm": -0.6852751163109757,
+      "uy_abs_max_mm": 1.58275397
+    },
+    "right": {
+      "n": 82,
+      "dgap_mean_mm": -0.9810823281707318,
+      "ux_mean_mm": 0.9810823245817073,
+      "uy_mean_mm": -0.5649582502439023,
+      "uy_abs_max_mm": 0.659651055
+    },
+    "ratio_abs_uy_mean": 1.2129659422003845,
+    "uy_above_noise": true
+  },
+  "DEM_bonds": {
+    "step1": {
+      "n": 113069,
+      "broken": 0,
+      "intact": 113069
+    },
+    "step1600000": {
+      "n": 113069,
+      "broken": 9041,
+      "intact": 104028
+    }
+  },
+  "speed": {
+    "step0_max": 5.84497678e-07,
+    "end_max": 1.32423114,
+    "end_p95": 0.1785696628999999
+  },
+  "plate": {
+    "Uy_end_mm": -0.9600000000000001,
+    "Uy_end_abs_mm": 0.9600000000000001,
+    "Fy_end_N": 2.584939e-26,
+    "Fy_max_abs_N": 1559.659,
+    "force_onset_thr_N": 0.001,
+    "force_onset_step": 114600.0,
+    "force_onset_Uy_mm": -0.06876,
+    "geo_contact_Uy_mm": 0.6840526604,
+    "geo_contact_step_est": 1140200.0,
+    "n_monitor": 8001
+  },
+  "energy": {
+    "Ek_start": 4.94325e-05,
+    "Ek_end": 0.0002050885,
+    "Ek_max": 0.0003460501,
+    "Es_end": 3.043404e-06,
+    "E_end": 0.0002081319
+  }
+}

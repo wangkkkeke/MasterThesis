@@ -1,0 +1,12 @@
+{
+  "init": {
+    "dem": 185038,
+    "face": 109,
+    "kn": "kn=5e+07 kt=5e+07 mu=0.4 zeta=0.8",
+    "pid": 13168
+  },
+  "last_particle_step": 1200000,
+  "contact_force_seen": true,
+  "elapsed_s": 74634.54096579552,
+  "proc_exit": 3221225786
+}

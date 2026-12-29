@@ -1,0 +1,95 @@
+{
+  "results": [
+    {
+      "label": "P1_V100_07",
+      "dir": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\out-07_HCP_P1_loading_probe_th25_ctype11",
+      "end_step": 1600000,
+      "target": 1600000,
+      "reached": true,
+      "init_face": null,
+      "init_dem": null,
+      "plate": {
+        "Uy_end_mm": -0.9600000000000001,
+        "Uy_abs_end_mm": 0.9600000000000001,
+        "Fy_end_N": 2.584939e-26,
+        "Fy_max_abs_N": 540.2793,
+        "peak_step": 1140600.0,
+        "peak_Uy_mm": -0.68436,
+        "peak_Fy_N": 540.2793,
+        "onset_step": 1140200.0,
+        "onset_Uy_mm": -0.68412,
+        "geo_contact_step": 1140200.0,
+        "geo_contact_Fy_N": 382.4121
+      },
+      "bonds": {
+        "n0": 185038,
+        "broken0": 0,
+        "n1": 185038,
+        "broken1": 129
+      },
+      "iface": {
+        "nL": 86,
+        "nR": 57,
+        "gL0": 0.012697922399999145,
+        "gR0": 0.01357564239999956,
+        "uyL": -0.38521793489534883,
+        "uyR": -0.33193323696491234,
+        "uxL": 0.008536312498017442,
+        "uxR": -0.0030103436666666663,
+        "dgapL": 0.008536309883721135,
+        "dgapR": 0.003010341578947651,
+        "uy_ratio": 1.160528359310005,
+        "uy_above_noise": true
+      },
+      "speed_end_max": 0.147048101,
+      "Ek_end": 5.083613e-05,
+      "Es_end": 6.804843e-18
+    },
+    {
+      "label": "P1_local_ctype1",
+      "dir": "D:\\WK\\\u6bd5\u4e1a\\Algorithm\\20221021 \u56e2\u961f\u7248\\scans\\BPM_regular_feasibility\\workbuddy_HCP_calib_P1_loading_probe\\out-HCP_calib_P1_th25",
+      "end_step": 1100000,
+      "target": 1600000,
+      "reached": false,
+      "init_face": null,
+      "init_dem": null,
+      "plate": {
+        "Uy_end_mm": -0.6956399999999999,
+        "Uy_abs_end_mm": 0.6956399999999999,
+        "Fy_end_N": 16.01151,
+        "Fy_max_abs_N": 245.4355,
+        "peak_step": 1140400.0,
+        "peak_Uy_mm": -0.6842400000000001,
+        "peak_Fy_N": 245.4355,
+        "onset_step": 1140200.0,
+        "onset_Uy_mm": -0.68412,
+        "geo_contact_step": 1140200.0,
+        "geo_contact_Fy_N": 240.782
+      },
+      "bonds": {
+        "n0": 185038,
+        "broken0": 0,
+        "n1": 185038,
+        "broken1": 0
+      },
+      "iface": {
+        "nL": 86,
+        "nR": 57,
+        "gL0": 0.012697922399999145,
+        "gR0": 0.01357564239999956,
+        "uyL": 1.3034224105697683e-10,
+        "uyR": -4.102539993e-10,
+        "uxL": -2.4821232561627908e-09,
+        "uxR": 1.5118615420350879e-09,
+        "dgapL": -6.627906960345979e-09,
+        "dgapR": -4.561403094906773e-09,
+        "uy_ratio": 3.1475137758346863,
+        "uy_above_noise": false
+      },
+      "speed_end_max": 1.28023392e-08,
+      "Ek_end": 7.898026e-05,
+      "Es_end": 5.745925e-07
+    }
+  ],
+  "primary": "P1_V100_07"
+}
