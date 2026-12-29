@@ -1,0 +1,268 @@
+{
+  "run_A_gate200": {
+    "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\gate_200\\P0_A_gate200.inp",
+    "exit_code": 0,
+    "elapsed_s": 51.145,
+    "parsed_dem_console": {
+      "fem_tets": 43200,
+      "explicit_particles": 0,
+      "dem_bonds": 0,
+      "face_bonds": 0,
+      "kn_line": "[DEM3D] 接触参数: kn=1e+06 kt=5e+05 mu=0 zeta=0.1 cfl=0.2 (mat0 bonded=1)",
+      "substep_line": null
+    },
+    "z_damp_dat": "------------系统阻尼信息值供参考--------------\n*DampStrainRate\nmin=2.318620e+04,av=2.318620e+04,max=2.318620e+04\n---------------------------------------------\n*DampNode\n2,0,0.000000e+00,-3,-4,-5,-6,\n*DampStrainRate\n0,0.000000e+00,-2,-3,-4,-5,-6,\n*DampContact\n0,0.000000e+00,0.000000e+00,-3,-4,-5,-6,",
+    "z_time_step_dat": "*TimeStepSize\n0,0.00e+00,0.00e+00,-3,0.00e+00,0.00e+00,-6,3.00e-09,-8,0.00e+00,-10,0.00e+00,-12,0.00e+00,0.00e+00,1.00e+15,3.00e-09,-17,",
+    "console_done": true,
+    "load_row_count": 200,
+    "load_first_row": {
+      "nhcstep": 1,
+      "ncmstep": 2,
+      "t": 3e-09,
+      "ux": 0.0,
+      "uy": -3e-11,
+      "uz": 0.0,
+      "vx": 0.0,
+      "vy": -0.01,
+      "vz": 0.0,
+      "fy": 0.0,
+      "wy": 0.0
+    },
+    "load_last_row": {
+      "nhcstep": 200,
+      "ncmstep": 201,
+      "t": 6e-07,
+      "ux": 0.0,
+      "uy": -6e-09,
+      "uz": 0.0,
+      "vx": 8.85063e-21,
+      "vy": -0.01,
+      "vz": 8.85063e-21,
+      "fy": 11.54787,
+      "wy": 0.0
+    },
+    "mvtk_last_step": 200,
+    "mvtk_end": {
+      "n_pts": 9913,
+      "n_cells": 43253,
+      "vmax_m_s": 0.01041890858433728,
+      "damage_max": 0.0
+    },
+    "dem_step1": {
+      "present": false
+    },
+    "dem_end": {
+      "present": false
+    }
+  },
+  "run_B_match_gate200": {
+    "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\gate_200\\P0_B_match_gate200.inp",
+    "exit_code": 0,
+    "elapsed_s": 23.595,
+    "parsed_dem_console": {
+      "fem_tets": 12960,
+      "explicit_particles": 20932,
+      "dem_bonds": 108566,
+      "face_bonds": 172,
+      "kn_line": "[DEM3D] 接触参数: kn=1.3e+07 kt=5.2e+06 mu=0.4 zeta=0 cfl=0.2 (mat0 bonded=1)",
+      "substep_line": "[DEM3D] 子步长: dtdem=3e-09 s (inp/自动估算) < 内部CFL 2.85e-07 s, 采用 dtdem"
+    },
+    "z_damp_dat": "------------系统阻尼信息值供参考--------------\n*DampStrainRate\nmin=2.318620e+04,av=2.318620e+04,max=2.318620e+04\n---------------------------------------------\n*DampNode\n2,0,0.000000e+00,-3,-4,-5,-6,\n*DampStrainRate\n0,0.000000e+00,-2,-3,-4,-5,-6,\n*DampContact\n0,0.000000e+00,0.000000e+00,-3,-4,-5,-6,",
+    "z_time_step_dat": "*TimeStepSize\n0,0.00e+00,0.00e+00,-3,0.00e+00,0.00e+00,-6,3.00e-09,-8,0.00e+00,-10,0.00e+00,-12,0.00e+00,0.00e+00,1.00e+15,3.00e-09,-17,",
+    "console_done": true,
+    "load_row_count": 200,
+    "load_first_row": {
+      "nhcstep": 1,
+      "ncmstep": 2,
+      "t": 3e-09,
+      "ux": 0.0,
+      "uy": -3e-11,
+      "uz": 0.0,
+      "vx": 0.0,
+      "vy": -0.01,
+      "vz": 0.0,
+      "fy": 0.0,
+      "wy": 0.0
+    },
+    "load_last_row": {
+      "nhcstep": 200,
+      "ncmstep": 201,
+      "t": 6e-07,
+      "ux": 0.0,
+      "uy": -6e-09,
+      "uz": 0.0,
+      "vx": 8.85063e-21,
+      "vy": -0.01,
+      "vz": -8.85063e-21,
+      "fy": 11.54787,
+      "wy": 0.0
+    },
+    "mvtk_last_step": 200,
+    "mvtk_end": {
+      "n_pts": 3053,
+      "n_cells": 13013,
+      "vmax_m_s": 0.01041890858433728,
+      "damage_max": 0.0
+    },
+    "dem_step1": {
+      "present": true,
+      "n_particles": 20932,
+      "mass_single_kg": 6.58536586e-06,
+      "mass_total_kg": 0.13784487818152,
+      "vmax_particle_m_s": 1.0064318477431076e-08,
+      "Ps_total_N_s": -7.681785158048879e-19,
+      "n_pp_bonds": 108566,
+      "broken_bonds": 0
+    },
+    "dem_end": {
+      "present": true,
+      "n_particles": 20932,
+      "mass_single_kg": 6.58536586e-06,
+      "mass_total_kg": 0.13784487818152,
+      "vmax_particle_m_s": 8.096848155125224e-07,
+      "Ps_total_N_s": 3.240496807828841e-11,
+      "n_pp_bonds": 108566,
+      "broken_bonds": 0
+    }
+  },
+  "run_B_raw_gate200": {
+    "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\gate_200\\P0_B_raw_gate200.inp",
+    "exit_code": 0,
+    "elapsed_s": 24.536,
+    "parsed_dem_console": {
+      "fem_tets": 12960,
+      "explicit_particles": 20932,
+      "dem_bonds": 108566,
+      "face_bonds": 172,
+      "kn_line": "[DEM3D] 接触参数: kn=3.28e+07 kt=1.31e+07 mu=0.4 zeta=0 cfl=0.2 (mat0 bonded=1)",
+      "substep_line": "[DEM3D] 子步长: dtdem=3e-09 s (inp/自动估算) < 内部CFL 1.43e-07 s, 采用 dtdem"
+    },
+    "z_damp_dat": "------------系统阻尼信息值供参考--------------\n*DampStrainRate\nmin=2.318620e+04,av=2.318620e+04,max=2.318620e+04\n---------------------------------------------\n*DampNode\n2,0,0.000000e+00,-3,-4,-5,-6,\n*DampStrainRate\n0,0.000000e+00,-2,-3,-4,-5,-6,\n*DampContact\n0,0.000000e+00,0.000000e+00,-3,-4,-5,-6,",
+    "z_time_step_dat": "*TimeStepSize\n0,0.00e+00,0.00e+00,-3,0.00e+00,0.00e+00,-6,3.00e-09,-8,0.00e+00,-10,0.00e+00,-12,0.00e+00,0.00e+00,1.00e+15,3.00e-09,-17,",
+    "console_done": true,
+    "load_row_count": 200,
+    "load_first_row": {
+      "nhcstep": 1,
+      "ncmstep": 2,
+      "t": 3e-09,
+      "ux": 0.0,
+      "uy": -3e-11,
+      "uz": 0.0,
+      "vx": 0.0,
+      "vy": -0.01,
+      "vz": 0.0,
+      "fy": 0.0,
+      "wy": 0.0
+    },
+    "load_last_row": {
+      "nhcstep": 200,
+      "ncmstep": 201,
+      "t": 6e-07,
+      "ux": 0.0,
+      "uy": -6e-09,
+      "uz": 0.0,
+      "vx": 8.85063e-21,
+      "vy": -0.01,
+      "vz": -8.85063e-21,
+      "fy": 11.54787,
+      "wy": 0.0
+    },
+    "mvtk_last_step": 200,
+    "mvtk_end": {
+      "n_pts": 3053,
+      "n_cells": 13013,
+      "vmax_m_s": 0.01041890858433728,
+      "damage_max": 0.0
+    },
+    "dem_step1": {
+      "present": true,
+      "n_particles": 20932,
+      "mass_single_kg": 4.18702154e-06,
+      "mass_total_kg": 0.08764273487527999,
+      "vmax_particle_m_s": 4.0022597570971835e-08,
+      "Ps_total_N_s": -1.9329661244971503e-18,
+      "n_pp_bonds": 108566,
+      "broken_bonds": 0
+    },
+    "dem_end": {
+      "present": true,
+      "n_particles": 20932,
+      "mass_single_kg": 4.18702154e-06,
+      "mass_total_kg": 0.08764273487527999,
+      "vmax_particle_m_s": 1.5454095889215912e-06,
+      "Ps_total_N_s": 7.699251855475866e-11,
+      "n_pp_bonds": 108566,
+      "broken_bonds": 0
+    }
+  },
+  "run_C_raw_gate200": {
+    "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\gate_200\\P0_C_raw_gate200.inp",
+    "exit_code": 0,
+    "elapsed_s": 14.423,
+    "parsed_dem_console": {
+      "fem_tets": 21600,
+      "explicit_particles": 10436,
+      "dem_bonds": 54036,
+      "face_bonds": 172,
+      "kn_line": "[DEM3D] 接触参数: kn=3.28e+07 kt=1.31e+07 mu=0.4 zeta=0 cfl=0.2 (mat0 bonded=1)",
+      "substep_line": "[DEM3D] 子步长: dtdem=3e-09 s (inp/自动估算) < 内部CFL 1.43e-07 s, 采用 dtdem"
+    },
+    "z_damp_dat": "------------系统阻尼信息值供参考--------------\n*DampStrainRate\nmin=2.318620e+04,av=2.318620e+04,max=2.318620e+04\n---------------------------------------------\n*DampNode\n2,0,0.000000e+00,-3,-4,-5,-6,\n*DampStrainRate\n0,0.000000e+00,-2,-3,-4,-5,-6,\n*DampContact\n0,0.000000e+00,0.000000e+00,-3,-4,-5,-6,",
+    "z_time_step_dat": "*TimeStepSize\n0,0.00e+00,0.00e+00,-3,0.00e+00,0.00e+00,-6,3.00e-09,-8,0.00e+00,-10,0.00e+00,-12,0.00e+00,0.00e+00,1.00e+15,3.00e-09,-17,",
+    "console_done": true,
+    "load_row_count": 200,
+    "load_first_row": {
+      "nhcstep": 1,
+      "ncmstep": 2,
+      "t": 3e-09,
+      "ux": 0.0,
+      "uy": -3e-11,
+      "uz": 0.0,
+      "vx": 0.0,
+      "vy": -0.01,
+      "vz": 0.0,
+      "fy": 0.0,
+      "wy": 0.0
+    },
+    "load_last_row": {
+      "nhcstep": 200,
+      "ncmstep": 201,
+      "t": 6e-07,
+      "ux": 0.0,
+      "uy": -6e-09,
+      "uz": 0.0,
+      "vx": 8.85063e-21,
+      "vy": -0.01,
+      "vz": 8.85063e-21,
+      "fy": 11.54787,
+      "wy": 0.0
+    },
+    "mvtk_last_step": 200,
+    "mvtk_end": {
+      "n_pts": 5013,
+      "n_cells": 21653,
+      "vmax_m_s": 0.01041890858433728,
+      "damage_max": 0.0
+    },
+    "dem_step1": {
+      "present": true,
+      "n_particles": 10436,
+      "mass_single_kg": 4.18702154e-06,
+      "mass_total_kg": 0.04369575679144,
+      "vmax_particle_m_s": 4.0022597570971835e-08,
+      "Ps_total_N_s": -1.7794496089026504e-17,
+      "n_pp_bonds": 54036,
+      "broken_bonds": 0
+    },
+    "dem_end": {
+      "present": true,
+      "n_particles": 10436,
+      "mass_single_kg": 4.18702154e-06,
+      "mass_total_kg": 0.04369575679144,
+      "vmax_particle_m_s": 1.5454095889215912e-06,
+      "Ps_total_N_s": 7.70202696457747e-11,
+      "n_pp_bonds": 54036,
+      "broken_bonds": 0
+    }
+  }
+}

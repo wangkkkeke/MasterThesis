@@ -1,0 +1,63 @@
+P0 Stress Wave Benchmark — Task T3-C (Model B-match) V100 运行打包说明
+======================================================================
+打包目录: D:\WK\毕业\Algorithm\20221021 团队版\P0_stress_wave_benchmark\pack_v100_T3_B_match\
+用途: 在 V100 服务器完成 T3-C (Model B-match, 46,000 步) 纯 DEM 介质标定验证计算
+说明: 严格遵守 T3 授权边界，本包仅含 B-match，不含未授权运行的 C-raw / C-match
+
+一、文件清单与 SHA256 校验
+--------------------------
+1. P0_B_match_dem.inp  【推荐首选，CalulationType = 1 (CPU 多核)】
+   - SHA256: ddc12b73dc6e240f570924f26dfd3a2fe9b5769bffcbf4cc478b64f1ed46947a
+   - 大小: 1.982 MB
+   - 说明: 与本机已完成的 Model A、Model B-raw 100% 同构（同 CPU 路径、零跨设备实现差异），
+           强烈建议在 V100 服务器上直接跑此版本。
+
+2. P0_B_match_dem_ct11.inp  【备用，CalulationType = 11 (GPU 加速)】
+   - SHA256: ff003ed7954cec078538fa6dcfa365024682f2db10f35444d3929d2e303c3b45
+   - 大小: 1.982 MB
+   - 说明: 仅将 *CalulationType 由 1 改为 11，其余逐字节一致。
+   - 注意: 若启用 ct11，跑完后须额外核验前 10,000 步脉冲位移平台 (Uy = -2.999700e-07 m)
+           及 108,566 PP 键 / 172 面粘结计数是否与 CPU 版一致。
+
+3. run_B_match_v100.bat
+   - 一键启动脚本（无 stdout 重定向，避免求解器空转）。
+
+二、远端求解器版本强制要求（极其重要！）
+----------------------------------------
+必须使用 **Build 8.7.97 / 2026-11-16** 同版本求解器目录（`团队版-2026-11-16`），
+严禁放到旧版 `2026-11-02 (8.6.02)` 目录中运行！
+
+关键二进制指纹核对：
+- FemDem.exe      : 4aa98837fd6c79916d1908c33b0943ed3e7f342812da495f018902339ae9bd9b
+- VBoundary.dll   : 388fc9e26b55428e12b4dd9084ad91018b9a737e6f8082f3cd38eb9975f4f769 (原装 itype=101)
+- User_solver.dll : ddef14f76eb3368309af66da8c25fc5dd98b65af7c1429754385d4f813eea7c9
+
+三、核心模型参数摘要
+--------------------
+- 总步数 / 时间步长: 46,000 步 / 固定 dt = 3.00e-9 s (总时长 138.0 us)
+- 脉冲加载: *FixBoundary=load, itype=101 (前 9,999 步 vy = -0.01 m/s，第 10,000 步关断)
+- 系统阻尼: 全零 (*DampNode=0.0, *DampStrainRate=0, DEM zeta=0.0, damp_local=0.0)
+- HCP 晶格: 20,932 球, 108,566 球键, 172 面粘结 (FEM 12,960 四面体)
+- 标定参数: rho0_match = 3,774.73053286 kg/m^3, kn_match = 1.2990729e7 N/m, kt_match = 5.1962916e6 N/m
+- 输出频率: Monitor 每 5 步; VTK 每 50 步 (共 ~921 帧，预计磁盘占用 ~12 GB，请确保剩余空间 > 20 GB)
+
+四、V100 运行步骤
+-----------------
+1. 将本文件夹内的 `P0_B_match_dem.inp`（及 `run_B_match_v100.bat`）拷贝至 V100 服务器上的
+   `团队版-2026-11-16` 目录（与 FemDem.exe、VBoundary.dll 同目录）。
+2. 在该目录直接执行（不要使用 > log.txt 重定向 stdout）：
+      FemDem.exe P0_B_match_dem.inp
+   或直接双击 `run_B_match_v100.bat`。
+3. 确认控制台头部显示 `8.7.97 / Build: 2026-11-16`，且初始化行显示：
+      颗粒粘结: 108566, FEM面粘结: 172, kn=1.3e+07 kt=5.2e+06 zeta=0
+4. 等待跑完 46,000 步（显示 `all-完成!`）。
+
+五、回传要求
+------------
+算完后请将整个输出目录：
+   out-P0_B_match_dem\   （或若跑 ct11 则为 out-P0_B_match_dem_ct11\）
+完整回传至本机目录：
+   D:\WK\毕业\Algorithm\20221021 团队版\P0_stress_wave_benchmark\formal_46000\
+
+回传后告知我，我将立即执行 `process_t3_case.py` 完成 50 步无损 .npz 提取、150 步归档、
+B-match 标定验收报告及全部 8 份 T3 正式交付物！

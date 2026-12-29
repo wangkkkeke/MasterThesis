@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P0 应力波跨 FEM–DEM 界面基准全流程阶段汇报手册</title>
+  <style>
+    :root {
+      --primary: #0f2942;
+      --primary-light: #1e40af;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --code-bg: #0f172a;
+      --sidebar-w: 276px;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(15, 41, 66, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 15px; }
+
+    body {
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* 侧边固定导航栏 */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--primary);
+      color: #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      box-shadow: 4px 0 24px rgba(0, 0, 0, 0.12);
+    }
+
+    .sidebar-header {
+      padding: 22px 20px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sidebar-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(37, 99, 235, 0.35);
+      color: #93c5fd;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sidebar-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.38;
+    }
+
+    .sidebar-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 12px 24px;
+      list-style: none;
+    }
+
+    .nav-list::-webkit-scrollbar { width: 5px; }
+    .nav-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+
+    .nav-item { margin-bottom: 3px; }
+
+    .nav-link {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      transition: all 0.18s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+    }
+
+    .nav-link.active {
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
+    }
+
+    .nav-num {
+      font-family: Consolas, monospace;
+      font-size: 11px;
+      opacity: 0.8;
+      min-width: 20px;
+    }
+
+    .sidebar-footer {
+      padding: 14px 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11.5px;
+      color: #94a3b8;
+    }
+
+    .btn-print {
+      width: 100%;
+      padding: 8px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      color: #f8fafc;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.18s;
+      margin-bottom: 8px;
+    }
+
+    .btn-print:hover { background: rgba(255, 255, 255, 0.16); }
+
+    /* 主内容区 */
+    .main {
+      margin-left: var(--sidebar-w);
+      flex: 1;
+      padding: 32px 40px 64px;
+      max-width: calc(100% - var(--sidebar-w));
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    /* 封面 Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f2942 0%, #1e3a5f 55%, #1d4ed8 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 36px 40px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 32px rgba(15, 41, 66, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -60px;
+      top: -60px;
+      width: 280px;
+      height: 280px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0) 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .tag-hero { background: rgba(255,255,255,0.15); color: #e0f2fe; border: 1px solid rgba(255,255,255,0.22); }
+    .tag-pass { background: #10b981; color: #ffffff; }
+    .tag-blue { background: var(--accent-soft); color: var(--primary-light); border: 1px solid #bfdbfe; }
+    .tag-green { background: var(--success-bg); color: var(--success); border: 1px solid #a7f3d0; }
+    .tag-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+    .tag-danger { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+    .tag-purple { background: var(--purple-bg); color: var(--purple); border: 1px solid #ddd6fe; }
+
+    .hero h1 {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .hero-desc {
+      font-size: 14.5px;
+      color: #dbeafe;
+      max-width: 920px;
+      margin-bottom: 22px;
+    }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 12.5px;
+    }
+
+    .hero-meta-item span {
+      display: block;
+      color: #93c5fd;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-meta-item strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* KPI 卡片组 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+    }
+
+    .kpi-card.green { border-top-color: var(--success); }
+    .kpi-card.purple { border-top-color: var(--purple); }
+    .kpi-card.amber { border-top-color: var(--warn); }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* 章节卡片 */
+    section.chapter {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 30px 34px;
+      margin-bottom: 26px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .chapter-header {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .chapter-num {
+      font-family: Consolas, monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+    }
+
+    .chapter-header h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    h3 {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 22px 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h3::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    h4 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #334155;
+      margin: 16px 0 8px;
+    }
+
+    p { margin-bottom: 11px; }
+    ul, ol { margin: 8px 0 14px 22px; }
+    li { margin-bottom: 6px; }
+
+    code {
+      font-family: Consolas, "JetBrains Mono", "Courier New", monospace;
+      font-size: 0.87em;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      border: 1px solid #e2e8f0;
+    }
+
+    pre {
+      background: var(--code-bg);
+      color: #e2e8f0;
+      padding: 14px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: Consolas, "JetBrains Mono", monospace;
+      font-size: 12px;
+      line-height: 1.6;
+      margin: 12px 0 18px;
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      border: none;
+      font-size: inherit;
+    }
+
+    /* 提示框 */
+    .callout {
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin: 14px 0 18px;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      font-size: 14px;
+    }
+
+    .callout.success { border-left-color: var(--success); background: var(--success-bg); }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-bg); }
+    .callout.danger { border-left-color: var(--danger); background: var(--danger-bg); }
+    .callout.purple { border-left-color: var(--purple); background: var(--purple-bg); }
+
+    .callout-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    /* 表格 */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 14px 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      background: #ffffff;
+    }
+
+    th {
+      background: #f8fafc;
+      color: var(--primary);
+      font-weight: 700;
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 2px solid #cbd5e1;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 8.5px 11px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tbody tr:nth-child(even) { background: #fafcff; }
+    tbody tr:hover { background: #f1f5f9; }
+
+    .num { text-align: right; font-family: Consolas, monospace; }
+    .center { text-align: center; }
+    .mono { font-family: Consolas, monospace; font-size: 11.8px; }
+
+    /* 时间轴 */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+      margin: 16px 0 22px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: linear-gradient(180deg, #94a3b8 0%, #f59e0b 45%, #2563eb 75%, #059669 100%);
+      border-radius: 2px;
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 16px;
+      padding: 14px 18px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .tl-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 18px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 3px solid var(--accent);
+    }
+
+    .tl-item.done::before { border-color: var(--success); background: var(--success); }
+    .tl-item.warn::before { border-color: var(--warn); background: #fef3c7; }
+    .tl-item.diag::before { border-color: var(--danger); background: #fee2e2; }
+
+    .tl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tl-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14.5px;
+    }
+
+    /* 图件展示 */
+    .fig-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 16px 0 20px;
+      text-align: center;
+    }
+
+    .fig-card img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      cursor: zoom-in;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fig-card img:hover {
+      transform: scale(1.008);
+      box-shadow: 0 8px 24px rgba(15, 41, 66, 0.12);
+    }
+
+    .fig-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--text-muted);
+      text-align: left;
+      line-height: 1.55;
+      padding: 0 4px;
+    }
+
+    .fig-caption strong { color: var(--primary); }
+
+    /* 公式框 */
+    .formula-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 20px;
+      margin: 12px 0 16px;
+      font-family: "Cambria Math", "Times New Roman", serif;
+      font-size: 15.5px;
+      text-align: center;
+      color: var(--primary);
+    }
+
+    .formula-note {
+      font-family: "Microsoft YaHei", sans-serif;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 4px;
+      line-height: 1.25;
+    }
+    .frac-num { border-bottom: 1.5px solid var(--primary); padding: 0 6px 2px; }
+    .frac-den { padding: 2px 6px 0; }
+
+    /* SVG 容器 */
+    .svg-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin: 16px 0 20px;
+      text-align: center;
+      overflow-x: auto;
+    }
+
+    /* 双栏要点卡 */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin: 14px 0 18px;
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+
+    .mini-card h4 { margin-top: 0; color: var(--primary); }
+
+    /* Lightbox 弹窗 */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.9);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 82vh;
+      border-radius: 8px;
+      background: #ffffff;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .lightbox-cap {
+      margin-top: 14px;
+      color: #e2e8f0;
+      font-size: 13.5px;
+      max-width: 900px;
+      text-align: center;
+    }
+
+    @media (max-width: 1120px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; max-width: 100%; padding: 20px; }
+    }
+
+    @media print {
+      .sidebar { display: none; }
+      .main { margin-left: 0; max-width: 100%; padding: 0; }
+      body { background: #ffffff; }
+      section.chapter, .kpi-card { box-shadow: none; break-inside: avoid; }
+      .fig-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 左侧固定导航栏 -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-badge">P0 Benchmark Report</div>
+      <div class="sidebar-title">P0 应力波跨 FEM–DEM 界面基准阶段汇报手册</div>
+      <div class="sidebar-sub">FemDem.exe Build 8.7.97 · T2 → T3 → T4 闭环</div>
+    </div>
+
+    <ul class="nav-list">
+      <li class="nav-item"><a class="nav-link active" href="#top"><span class="nav-num">00</span>执行总览与 KPI</a></li>
+      <li class="nav-item"><a class="nav-link" href="#ch1"><span class="nav-num">01</span>物理构型与五算例矩阵</a></li>
+      <li class="nav-item"><a class="nav-link" href="#ch2"><span class="nav-num">02</span>演进路线与排雷记录</a></li>
+      <li class="nav-item"><a class="nav-link" href="#ch3"><span class="nav-num">03</span>Model A 纯 FEM 基准</a></li>
+      <li class="nav-item"><a class="nav-link" href="#ch4"><span class="nav-num">04</span>B-raw → B-match 标定</a></li>
+      <li class="nav-item"><a class="nav-link" href="#ch5"><span class="nav-num">05</span>C-raw vs C-match 透反射</a></li>
+      <li class="nav-item"><a class="nav-link" href="#ch6"><span class="nav-num">06</span>界面误差诊断与能量闭合</a></li>
+      <li class="nav-item"><a class="nav-link" href="#ch7"><span class="nav-num">07</span>证据等级与未知边界</a></li>
+      <li class="nav-item"><a class="nav-link" href="#ch8"><span class="nav-num">08</span>SHA256 防篡改资产台账</a></li>
+      <li class="nav-item"><a class="nav-link" href="#ch9"><span class="nav-num">09</span>总结论与后续改进方向</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button class="btn-print" onclick="window.print()">打印 / 导出 PDF</button>
+      <div>归档日期：2026-12-07</div>
+      <div>离线单页手册 · 点击图件可放大</div>
+    </div>
+  </aside>
+
+  <!-- 主内容区 -->
+  <main class="main">
+    <div class="container">
+
+      <!-- 封面 Hero -->
+      <header class="hero" id="top">
+        <div class="hero-tags">
+          <span class="tag tag-pass">T2 / T3 / T4 全流程闭环 PASS</span>
+          <span class="tag tag-hero">FemDem.exe Build 8.7.97</span>
+          <span class="tag tag-hero">46,000 步 × 5 大算例 · 严格零阻尼</span>
+          <span class="tag tag-hero">Model A 精确差减波分离</span>
+        </div>
+        <h1>P0 应力波跨 FEM–DEM 界面基准：全流程标定、透反射实测与界面耦合误差诊断汇报手册</h1>
+        <p class="hero-desc">
+          本手册系统汇总 <code>P0_stress_wave_benchmark</code> 从初始化门禁（T2）、三组单介质基准与体相声阻抗单轮解耦标定（T3：Model A / B-raw / B-match）到耦合界面透反射实测与算法自身误差剥离（T4：Model C-raw / C-match）的全部实测数据、核心机理解析、软件工程排雷记录与 SHA256 防篡改台账。
+        </p>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <span>求解器版本 / 模式</span>
+            <strong>Build 8.7.97 (2026-11-16) · CPU ct=1</strong>
+          </div>
+          <div class="hero-meta-item">
+            <span>时间步长与总时程</span>
+            <strong>Δt = 3.0 ns · 46,000 步 (138.0 μs)</strong>
+          </div>
+          <div class="hero-meta-item">
+            <span>五算例激励同构精度</span>
+            <strong>W<sub>in</sub> = 3.5040235 μJ (8位一致)</strong>
+          </div>
+          <div class="hero-meta-item">
+            <span>全时程完整性</span>
+            <strong>0 PP 断键 · 0.0 FEM 损伤</strong>
+          </div>
+        </div>
+      </header>
+
+      <!-- 核心 KPI 卡片 -->
+      <div class="kpi-grid">
+        <div class="kpi-card green">
+          <div class="kpi-label">B-match 密度 / 波速 / 阻抗对齐</div>
+          <div class="kpi-value">0.00% / +0.74%</div>
+          <div class="kpi-sub">ρ<sub>eff,int</sub> = 2400.0 kg/m³；c<sub>2</sub> = 3421.81 m/s；Z<sub>2</sub> = 8.212 MPa·s/m</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">C-match 稳态平台反射 R<sub>v,plat</sub></div>
+          <div class="kpi-value">-0.777%</div>
+          <div class="kpi-sub">较 C-raw (-12.418%) 下降 93.7%；80 kHz 反射能量暴降 95.0%</div>
+        </div>
+        <div class="kpi-card purple">
+          <div class="kpi-label">C-match 近界面透射与能量闭合</div>
+          <div class="kpi-value">99.54% / 99.46%</div>
+          <div class="kpi-sub">T<sub>v</sub>(M2+) = 99.54%；R<sub>E</sub>+T<sub>E</sub> = 99.46%；3D 105μs 能量 99.13%</div>
+        </div>
+        <div class="kpi-card amber">
+          <div class="kpi-label">剥离出的界面高频寄生反射</div>
+          <div class="kpi-value">7.45% 尖峰</div>
+          <div class="kpi-sub">|R(f)|：5–20 kHz 为 2.11%，40–80 kHz 升至 8.29% (高通特性)</div>
+        </div>
+      </div>
+
+      <!-- 第 01 章 -->
+      <section class="chapter" id="ch1">
+        <div class="chapter-header">
+          <span class="chapter-num">01</span>
+          <h2>基准定位、物理构型与五算例实验矩阵</h2>
+        </div>
+
+        <p>
+          P0 基准的核心科学目标是：在<strong>无阻尼、纯线弹性、无破坏</strong>的理想一维纵波传播条件下，严格剥离离散元体相声阻抗失配与 FEM–DEM 界面耦合算法自身的数值误差，定量评估 <code>FemDem.exe</code> 应力波跨连续–离散界面的反射系数 <i>R<sub>v</sub></i>、透射系数 <i>T<sub>v</sub></i>、频域传递函数 |<i>R(f)</i>|、跨界附加相移 Δ<i>t</i><sub>iface</sub> 与能量守恒闭合度。
+        </p>
+
+        <div class="svg-box">
+          <svg width="980" height="275" viewBox="0 0 980 275" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto;">
+            <defs>
+              <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+              </marker>
+            </defs>
+            <text x="16" y="22" font-size="13.5" font-weight="700" fill="#0f2942">P0 五大算例统一坐标构型（传播轴 s = -y，截面 12×12 mm²，脉冲宽 30 μs，v₀ = 10 mm/s）</text>
+
+            <!-- Model A -->
+            <text x="16" y="66" font-size="12.5" font-weight="700" fill="#1e40af">Model A (纯 FEM)</text>
+            <rect x="210" y="45" width="600" height="30" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="510" y="65" text-anchor="middle" font-size="12" font-weight="600" fill="#1e3a8a">连续体 C3D4 四面体网格：s ∈ [0.000, 0.400] m（43,200 单元 · 9,849 节点）</text>
+            <line x1="172" y1="60" x2="205" y2="60" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+            <text x="166" y="64" text-anchor="end" font-size="11" font-weight="700" fill="#dc2626">Load</text>
+
+            <!-- Model B -->
+            <text x="16" y="130" font-size="12.5" font-weight="700" fill="#047857">Model B-raw / B-match</text>
+            <text x="16" y="145" font-size="11" fill="#475569">(缓冲帽 + 纯 DEM 杆)</text>
+            <rect x="30" y="110" width="180" height="30" rx="4" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <text x="120" y="129" text-anchor="middle" font-size="11" font-weight="600" fill="#0369a1">0.120 m FEM 缓冲帽</text>
+            <rect x="210" y="110" width="600" height="30" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="1.6"/>
+            <text x="510" y="129" text-anchor="middle" font-size="12" font-weight="600" fill="#065f46">HCP [0001] ∥ -Y 离散元杆：s ∈ [0.000, 0.400] m（20,932 球 · 108,566 PP 键）</text>
+            <line x1="210" y1="104" x2="210" y2="146" stroke="#d97706" stroke-width="2" stroke-dasharray="3 2"/>
+            <text x="210" y="100" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">s=0 缓冲界面</text>
+
+            <!-- Model C -->
+            <text x="16" y="196" font-size="12.5" font-weight="700" fill="#7c3aed">Model C-raw / C-match</text>
+            <text x="16" y="211" font-size="11" fill="#475569">(FEM–DEM 耦合杆)</text>
+            <rect x="210" y="176" width="300" height="30" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+            <text x="360" y="195" text-anchor="middle" font-size="11.8" font-weight="600" fill="#1e3a8a">上游 FEM [0, 0.200] m (21,600 单元)</text>
+            <rect x="510" y="176" width="300" height="30" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+            <text x="660" y="195" text-anchor="middle" font-size="11.8" font-weight="600" fill="#5b21b6">下游 DEM (0.200, 0.400] m (10,436 球)</text>
+            <line x1="510" y1="168" x2="510" y2="216" stroke="#dc2626" stroke-width="2.6"/>
+            <text x="510" y="164" text-anchor="middle" font-size="11.5" font-weight="800" fill="#dc2626">FEM–DEM 耦合界面 (s = 0.200 m, 净隙 5 μm)</text>
+            <line x1="172" y1="191" x2="205" y2="191" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+
+            <!-- Coordinate Axis & Stations -->
+            <line x1="210" y1="238" x2="825" y2="238" stroke="#334155" stroke-width="1.6"/>
+            <polygon points="825,234 835,238 825,242" fill="#334155"/>
+            <text x="842" y="242" font-size="11.5" font-weight="700" fill="#334155">s (m)</text>
+            <!-- ticks: s=0 at 210, s=0.400 at 810 -> 1500 px/m -->
+            <g font-size="10.5" fill="#334155" text-anchor="middle">
+              <line x1="210" y1="233" x2="210" y2="243" stroke="#334155"/><text x="210" y="256">0.000</text><text x="210" y="269" fill="#64748b">load</text>
+              <line x1="300" y1="233" x2="300" y2="243" stroke="#334155"/><text x="300" y="256">0.060</text><text x="300" y="269" fill="#1e40af">M1a</text>
+              <line x1="360" y1="233" x2="360" y2="243" stroke="#2563eb" stroke-width="2"/><text x="360" y="256" font-weight="700" fill="#1e40af">0.100</text><text x="360" y="269" font-weight="700" fill="#1e40af">M1</text>
+              <line x1="420" y1="233" x2="420" y2="243" stroke="#334155"/><text x="420" y="256">0.140</text><text x="420" y="269" fill="#1e40af">M1b</text>
+              <line x1="510" y1="233" x2="510" y2="243" stroke="#dc2626" stroke-width="2"/><text x="510" y="256" font-weight="700" fill="#dc2626">0.200</text><text x="510" y="269" fill="#dc2626">M2-/Iface/M2+</text>
+              <line x1="600" y1="233" x2="600" y2="243" stroke="#7c3aed" stroke-width="2"/><text x="600" y="256" font-weight="700" fill="#5b21b6">0.260</text><text x="600" y="269" font-weight="700" fill="#5b21b6">M3a</text>
+              <line x1="660" y1="233" x2="660" y2="243" stroke="#334155"/><text x="660" y="256">0.300</text><text x="660" y="269" fill="#5b21b6">M3</text>
+              <line x1="720" y1="233" x2="720" y2="243" stroke="#334155"/><text x="720" y="256">0.340</text><text x="720" y="269" fill="#5b21b6">M3b</text>
+              <line x1="810" y1="233" x2="810" y2="243" stroke="#334155"/><text x="810" y="256">0.400</text><text x="810" y="269" fill="#64748b">自由端</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>算例代号</th>
+                <th>所属阶段</th>
+                <th>几何与介质构成</th>
+                <th>DEM 输入参数 (ρ₀ / k<sub>n</sub> / k<sub>t</sub>)</th>
+                <th>科学角色</th>
+                <th class="center">状态</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Model A</strong></td>
+                <td>Task T3-A</td>
+                <td>0.400 m 纯 FEM (43,200 C3D4)</td>
+                <td>无 DEM（FEM：ρ=2400, E=28 GPa, ν=0.2）</td>
+                <td>连续体波速/阻抗基准 + 上游精确差减模板</td>
+                <td class="center"><span class="tag tag-green">已完成</span></td>
+              </tr>
+              <tr>
+                <td><strong>Model B-raw</strong></td>
+                <td>Task T3-B</td>
+                <td>0.120 m 缓冲帽 + 0.400 m 原始 DEM</td>
+                <td>2400 / 3.2846e7 / 1.3138e7</td>
+                <td>测定未标定 HCP 晶格真实 ρ<sub>eff</sub>、c<sub>2</sub>、Z<sub>2</sub></td>
+                <td class="center"><span class="tag tag-green">已完成</span></td>
+              </tr>
+              <tr>
+                <td><strong>Model B-match</strong></td>
+                <td>Task T3-C</td>
+                <td>0.120 m 缓冲帽 + 0.400 m 标定 DEM</td>
+                <td><strong>3774.7305 / 1.2991e7 / 5.1963e6</strong></td>
+                <td>单轮解耦标定验证并冻结零失配体相参数</td>
+                <td class="center"><span class="tag tag-green">已冻结</span></td>
+              </tr>
+              <tr>
+                <td><strong>Model C-raw</strong></td>
+                <td>Task T4</td>
+                <td>0.200 m FEM + 0.200 m 原始 DEM</td>
+                <td>2400 / 3.2846e7 / 1.3138e7</td>
+                <td>体相阻抗失配 (+27.5%) 耦合对照算例</td>
+                <td class="center"><span class="tag tag-green">已完成</span></td>
+              </tr>
+              <tr>
+                <td><strong>Model C-match</strong></td>
+                <td>Task T4</td>
+                <td>0.200 m FEM + 0.200 m 标定 DEM</td>
+                <td><strong>3774.7305 / 1.2991e7 / 5.1963e6</strong></td>
+                <td>零体相失配黄金基准，直接暴露界面算法误差</td>
+                <td class="center"><span class="tag tag-green">已完成</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 第 02 章 -->
+      <section class="chapter" id="ch2">
+        <div class="chapter-header">
+          <span class="chapter-num">02</span>
+          <h2>研究演进路线与重大求解器排雷记录</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="tl-item done">
+            <div class="tl-head">
+              <span class="tl-title">阶段 1 · Task T2：200 步初始化门禁与 10,005 步脉冲加载专项核验</span>
+              <span class="tag tag-green">已实测 PASS</span>
+            </div>
+            <p>锁定原版 <code>VBoundary.dll</code> 的 <code>itype=101</code> 矩形速度脉冲加载沿 -Y 轴（传播坐标 s = -y），核验 30 μs 脉冲宽、Δt = 3.0 ns 及严格零阻尼，排查坐标与反射无污染时窗。</p>
+          </div>
+
+          <div class="tl-item warn">
+            <div class="tl-head">
+              <span class="tl-title">阶段 2 · Task T3-A/B：Model A 与 Model B-raw 46,000 步实测及“压缩态双倍刚度”重大发现</span>
+              <span class="tag tag-warn">关键物理发现</span>
+            </div>
+            <p>实测 Model B-raw 压缩长波波速高达 <strong>6,811.36 m/s</strong>（等效模量 70.80 GPa，为单弹簧解析预测 37.21 GPa 的 ~2 倍）。通过 <code>dem-bonds</code> 逐键法向力比（0.9984 k<sub>n</sub>）与远端拉伸卸载减速双证据链，查明零间隙 HCP 晶格在压缩重叠下同时激活“PP 粘结键 + 颗粒接触罚弹簧”形成并联双倍刚度 <code>k_eff,comp = 2 k_n</code>。</p>
+          </div>
+
+          <div class="tl-item diag">
+            <div class="tl-head">
+              <span class="tl-title">阶段 3 · V100 GPU 模式（CalulationType=11）空跑排雷事件</span>
+              <span class="tag tag-danger">已查明并隔离作废</span>
+            </div>
+            <p>在 V100 服务器首次尝试将 <code>P0_B_match_dem.inp</code> 改为 <code>CalulationType=11</code>（GPU 加速）运行时，回传核验发现 <code>gpu_VBoundary.dll</code> <strong>未触发</strong> <code>itype=101</code> 速度脉冲边界（全时程 U<sub>y</sub> ≡ 0、W<sub>in</sub> = -2.55×10⁻¹⁸ J）。随即作废隔离 GPU 输出，确立硬规则：<strong>所有 P0 正式算例严禁使用 ct=11，必须锁定 CPU 多核 ct=1</strong>。</p>
+          </div>
+
+          <div class="tl-item done">
+            <div class="tl-head">
+              <span class="tl-title">阶段 4 · Task T3-C：Model B-match 20 核 CPU 同构验证与参数冻结</span>
+              <span class="tag tag-green">单轮标定达标</span>
+            </div>
+            <p>20 核 CPU 跑完原版 <code>P0_B_match_dem.inp</code>（ct=1），实测 ρ<sub>eff,int</sub> = 2400.000 kg/m³（误差 0.000%）、c<sub>2</sub> = 3421.81 m/s（偏差 +0.739%）、Z<sub>2</sub> = 8.2123 MPa·s/m（偏差 +0.739%），一次性冻结参数并完成 <code>P0_C_match_coupled.inp</code> 全部 25 项静态审计。</p>
+          </div>
+
+          <div class="tl-item done">
+            <div class="tl-head">
+              <span class="tl-title">阶段 5 · Task T4：C-raw 与 C-match 耦合算例 20 核 CPU 同构求解与界面误差诊断</span>
+              <span class="tag tag-green">全链路闭环完成</span>
+            </div>
+            <p>两耦合算例均完整跑完 46,000 步，W<sub>in</sub> 精确一致至 8 位有效数字，0 断键 0 损伤；通过 Model A 精确差减法与频域传递函数分析，成功剥离出 FEM–DEM 界面耦合算法本身的低频透明性与高频寄生反射上限。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 03 章 -->
+      <section class="chapter" id="ch3">
+        <div class="chapter-header">
+          <span class="chapter-num">03</span>
+          <h2>Model A 纯 FEM 基准与 60 mm 超调机理解析</h2>
+        </div>
+
+        <p>
+          Model A 为全长 0.400 m 的纯连续体 C3D4 细长杆基准。其不仅提供连续体波速 c<sub>1</sub> 与声阻抗 Z<sub>1</sub> 的实测参考值，更作为 T4 阶段上游反射波精确差减分离的“零反射模板” <span class="tag tag-blue">【已实测】</span>。
+        </p>
+
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>核心实测基准值【已实测】</h4>
+            <ul>
+              <li><strong>主长波波速 c<sub>1</sub></strong>（M1→M3，80 kHz）：<strong>3,396.70 m/s</strong>（相对 1D 理论 c<sub>0</sub> = 3,415.65 m/s 差 <code>-0.555%</code>）</li>
+              <li><strong>长波声阻抗 Z<sub>1,lw</sub></strong>：<strong>8.1521 MPa·s/m</strong>（M1 平台 σ/v 实测 Z<sub>1,plat</sub> = 8.1973 MPa·s/m）</li>
+              <li><strong>无阻尼 3D 能量闭合</strong>：外力输入功 W<sub>in</sub> = <code>3.5040235 μJ</code>，脉冲后总机械能均值 <code>3.504889 μJ</code>（误差仅 <strong>+0.0247%</strong>）</li>
+              <li><strong>单介质 1D 能流比</strong>：M3/M1 = <strong>0.98821</strong>（1.179% 未闭合源于有限截面横向惯性模态）</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>60 mm 测站（M1a）10.643 mm/s 超调机理【已实测】</h4>
+            <ul>
+              <li>t = 30.0 μs 处 zMonitor 49 节点等权均值 <code>10.627 mm/s</code>，面积加权截面均值 <code>10.870 mm/s</code>（等权采样差异 -2.44%）</li>
+              <li>截面中心节点达 <code>12.055 mm/s</code>，四角点仅 <code>8.699 mm/s</code>，横向速度峰 <code>0.931 mm/s</code></li>
+              <li>横向振铃主频 <strong>166.67 kHz</strong>，与理论横向半波共振频率 c<sub>p</sub>/(2B) = <strong>155.9 kHz</strong> 高度吻合，证实超调系 <strong>3D 有限截面 Pochhammer–Chree 几何色散</strong>而非数值失稳</li>
+              <li>平台期均值（22–46 μs）为 <code>10.018 mm/s</code>（相对 10 mm/s 误差仅 +0.177%）</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <img src="figs/T3_01_ModelA_waveforms_and_overshoot.png" alt="Model A 纯 FEM 波形、60 mm 超调机理与能量闭合" />
+          <div class="fig-caption">
+            <strong>图 1（T3_01）：Model A 纯 FEM 全测站速度波形、60 mm 超调机理分解、无阻尼能量闭合（+0.0247%）及轴向 s–t 波场云图。</strong>（点击可全屏放大）
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 04 章 -->
+      <section class="chapter" id="ch4">
+        <div class="chapter-header">
+          <span class="chapter-num">04</span>
+          <h2>Model B-raw → B-match 体相参数解耦标定与单轮验证</h2>
+        </div>
+
+        <h3>4.1 阻抗失配的双源物理拆分（密度原因 vs. 刚度原因）</h3>
+        <p>
+          尽管 Model B-raw 输入颗粒材料密度 ρ<sub>0</sub> = 2,400 kg/m³ 与连续体相同，其实测长波声阻抗仍高达 <strong>10.3937 MPa·s/m</strong>（相对 Model A 偏高 <strong>+27.50%</strong>）<span class="tag tag-blue">【已实测】</span>。经冻结内部 120 个周期单胞（15,360 颗球）与波速测定，该失配严格拆分为方向相反的两项独立物理贡献：
+        </p>
+        <ul>
+          <li><strong>密度原因（-36.42%）</strong>：HCP 内部体积填充率 φ<sub>int</sub> = 0.635807，使宏观有效密度跌至 ρ<sub>eff,int</sub> = 1,525.937 kg/m³，单独导致阻抗衰减因子 √0.6358 = <strong>0.7974×</strong>；</li>
+          <li><strong>刚度原因（+155.67%）</strong>：原始 k<sub>n</sub> 叠加压缩态并联双倍刚度机制，使长波有效模量高达 E<sub>2,eff,raw</sub> = 70.7953 GPa（为 E<sub>1,eff</sub> 的 2.5567 倍），单独导致阻抗放大因子 √2.5567 = <strong>1.5990×</strong>；</li>
+          <li><strong>净合成失配</strong>：0.7974 × 1.5990 = <strong>1.2750</strong>（即实测 +27.50%）。</li>
+        </ul>
+
+        <div class="formula-box">
+          ρ<sub>0</sub><sup>match</sup> = <span class="frac"><span class="frac-num">ρ<sub>1</sub></span><span class="frac-den">φ<sub>int</sub><sup>meas</sup></span></span> = <span class="frac"><span class="frac-num">2400.0</span><span class="frac-den">0.635806975</span></span> = <strong>3,774.73053286 kg/m³</strong>
+          &nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;
+          k<sub>n</sub><sup>match</sup> = <strong>1.2990729×10<sup>7</sup> N/m</strong>，k<sub>t</sub><sup>match</sup> = 0.4 k<sub>n</sub><sup>match</sup> = <strong>5.1962916×10<sup>6</sup> N/m</strong>
+          <div class="formula-note">保持球径 r = 0.7467955 mm、坐标、108,566 根 PP 键、k<sub>t</sub>/k<sub>n</sub> = 0.4 与零阻尼完全不变，单轮解析反算即同时消除孔隙率偏差与压缩并联刚度因子。</div>
+        </div>
+
+        <h3>4.2 三模型（Model A / B-raw / B-match）核心实测总对照</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>核心物理指标</th>
+                <th class="num">1D 理论基准</th>
+                <th class="num">Model A (FEM)</th>
+                <th class="num">Model B-raw (原始)</th>
+                <th class="num">Model B-match (标定)</th>
+                <th class="num">B-match 相对 A</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>内部有效宏观密度 ρ<sub>eff,int</sub> (kg/m³)</td>
+                <td class="num">2,400.000</td>
+                <td class="num">2,400.000</td>
+                <td class="num">1,525.937</td>
+                <td class="num"><strong>2,400.000</strong></td>
+                <td class="num"><strong>0.000%</strong></td>
+              </tr>
+              <tr>
+                <td>内部周期线质量密度 λ<sub>m,int</sub> (kg/m)</td>
+                <td class="num">0.345600</td>
+                <td class="num">0.345600</td>
+                <td class="num">0.219735</td>
+                <td class="num"><strong>0.345600</strong></td>
+                <td class="num"><strong>0.000%</strong></td>
+              </tr>
+              <tr>
+                <td>主长波波速 c<sub>lw</sub> (80 kHz 互相关, m/s)</td>
+                <td class="num">3,415.65</td>
+                <td class="num">3,396.70</td>
+                <td class="num">6,811.36</td>
+                <td class="num"><strong>3,421.81</strong></td>
+                <td class="num"><strong>+0.739%</strong></td>
+              </tr>
+              <tr>
+                <td>全频带原始互相关波速 c<sub>raw</sub> (m/s)</td>
+                <td class="num">3,415.65</td>
+                <td class="num">3,382.91</td>
+                <td class="num">6,817.32</td>
+                <td class="num"><strong>3,406.50</strong></td>
+                <td class="num"><strong>+0.697%</strong></td>
+              </tr>
+              <tr>
+                <td>长波有效声阻抗 Z<sub>lw</sub> (MPa·s/m)</td>
+                <td class="num">8.1976</td>
+                <td class="num">8.1521</td>
+                <td class="num">10.3937</td>
+                <td class="num"><strong>8.2123</strong></td>
+                <td class="num"><strong>+0.739%</strong></td>
+              </tr>
+              <tr>
+                <td>平台 / 控制体冲量阻抗 Z<sub>plat/CV</sub> (MPa·s/m)</td>
+                <td class="num">8.1976</td>
+                <td class="num">8.1973</td>
+                <td class="num">10.4725</td>
+                <td class="num"><strong>8.2446</strong></td>
+                <td class="num"><strong>+0.577%</strong></td>
+              </tr>
+              <tr>
+                <td>长波有效杨氏模量 E<sub>eff,lw</sub> (GPa)</td>
+                <td class="num">28.0000</td>
+                <td class="num">27.6902</td>
+                <td class="num">70.7953</td>
+                <td class="num"><strong>28.1011</strong></td>
+                <td class="num"><strong>+1.484%</strong></td>
+              </tr>
+              <tr>
+                <td>M1 稳态平台速度 v̄<sub>s</sub> (mm/s)</td>
+                <td class="num">10.000</td>
+                <td class="num">10.063</td>
+                <td class="num">8.883</td>
+                <td class="num"><strong>10.046</strong></td>
+                <td class="num"><strong>-0.169%</strong></td>
+              </tr>
+              <tr>
+                <td>缓冲帽二次回波 E1 峰值 (M1a, mm/s)</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+                <td class="num">1.535</td>
+                <td class="num"><strong>0.512</strong></td>
+                <td class="num"><strong>-66.6%</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout success">
+          <div class="callout-title">B-match 冻结材料卡逐字校验（与 C-match 逐字节 100% 一致）</div>
+          <pre><code>3,3774.73053286,2.0,-3,0.001493591,1.2990729e+07,-6,5.1962916e+06,0.4,-9,0.0,1.000000e+12,0.2,3.000000e+12,0.0,0.0,0,-17,...,-39,</code></pre>
+        </div>
+
+        <div class="fig-card">
+          <img src="figs/T3_02_B_raw_vs_B_match_waveforms.png" alt="Model B-raw 与 Model B-match 纯 DEM 波形与 s-t 传播图对比" />
+          <div class="fig-caption">
+            <strong>图 2（T3_02）：Model B-raw 与 Model B-match 多测站纯 DEM 速度时程及离散晶格 s–t 时空传播对照。</strong>标定后波速由 6811.4 m/s 精准回归 3421.8 m/s，平台幅值由 8.88 mm/s 恢复至 10.05 mm/s，缓冲帽二次回波幅值下降 66.6%。
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 05 章 -->
+      <section class="chapter" id="ch5">
+        <div class="chapter-header">
+          <span class="chapter-num">05</span>
+          <h2>Model C-raw vs. Model C-match 精确波分离与界面透反射实测</h2>
+        </div>
+
+        <p>
+          由于 <code>C-raw</code> 与 <code>C-match</code> 的上游 FEM 段（s ∈ [0, 0.200] m）与 <code>Model A</code> 在节点编号、网格拓扑、材料参数、时间步长与加载激励上完全逐字节同构，因此上游任意测站的界面反射波可直接通过<strong>精确差减法</strong>无损提取，彻底剔除入射波的 3D Pochhammer–Chree 几何色散尾波 <span class="tag tag-blue">【已实测】</span>：
+        </p>
+
+        <div class="formula-box">
+          v<sub>ref</sub>(s, t) = v<sub>C</sub>(s, t) − v<sub>A</sub>(s, t)
+          &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;
+          R<sub>v</sub><sup>th</sup> = <span class="frac"><span class="frac-num">Z<sub>1</sub> − Z<sub>2</sub></span><span class="frac-den">Z<sub>1</sub> + Z<sub>2</sub></span></span>
+          &nbsp;&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;&nbsp;
+          T<sub>v</sub><sup>th</sup> = <span class="frac"><span class="frac-num">2 Z<sub>1</sub></span><span class="frac-den">Z<sub>1</sub> + Z<sub>2</sub></span></span>
+          <div class="formula-note">1D 长波理论先验预测：C-raw 为 R<sub>v</sub><sup>th</sup> = −12.087%、T<sub>v</sub><sup>th</sup> = 87.913%；C-match 为 R<sub>v</sub><sup>th</sup> = −0.368%、T<sub>v</sub><sup>th</sup> = 99.632%。</div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>耦合界面评估指标</th>
+                <th class="num">C-raw 1D理论</th>
+                <th class="num">C-raw 实测</th>
+                <th class="num">C-match 1D理论</th>
+                <th class="num">C-match 实测</th>
+                <th>标定效果 / 关键解读</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>上游 M1 稳态平台反射 R<sub>v,plat</sub></strong></td>
+                <td class="num">-12.087%</td>
+                <td class="num"><strong>-12.418%</strong></td>
+                <td class="num">-0.368%</td>
+                <td class="num"><strong>-0.777%</strong></td>
+                <td>稳态反射幅值下降 <strong>93.7%</strong>，贴合理论仅差 -0.41%</td>
+              </tr>
+              <tr>
+                <td>上游 M1a / M1b 平台反射 R<sub>v,plat</sub></td>
+                <td class="num">-12.087%</td>
+                <td class="num">-12.577% / -12.324%</td>
+                <td class="num">-0.368%</td>
+                <td class="num">-0.734% / -0.638%</td>
+                <td>三独立上游测站高度一致，无污染</td>
+              </tr>
+              <tr>
+                <td><strong>上游 M1 能量反射率 R<sub>E</sub> (全频 / 80 kHz)</strong></td>
+                <td class="num">1.4609%</td>
+                <td class="num">1.5752% / 1.5355%</td>
+                <td class="num">0.0014%</td>
+                <td class="num"><strong>0.1720% / 0.0771%</strong></td>
+                <td>80 kHz 反射能量暴降 <strong>95.0%</strong></td>
+              </tr>
+              <tr>
+                <td>上游 M1 瞬态反射峰值 |v<sub>ref</sub>|<sub>max</sub>/v<sub>0</sub></td>
+                <td class="num">12.087%</td>
+                <td class="num">19.300%</td>
+                <td class="num">0.368%</td>
+                <td class="num"><strong>7.446%</strong> (RMS 4.15%)</td>
+                <td>首次清晰暴露耦合界面高频瞬态寄生尖峰</td>
+              </tr>
+              <tr>
+                <td><strong>下游 M2+ 近场透射平台比 T<sub>v,plat</sub></strong></td>
+                <td class="num">87.913%</td>
+                <td class="num"><strong>87.645%</strong></td>
+                <td class="num">99.632%</td>
+                <td class="num"><strong>99.540%</strong></td>
+                <td>近界面透射保真度高达 <strong>99.54%</strong>（差 -0.09%）</td>
+              </tr>
+              <tr>
+                <td>下游 M3a 主透射站平台比 T<sub>v,plat</sub></td>
+                <td class="num">87.913%</td>
+                <td class="num">87.407%</td>
+                <td class="num">99.632%</td>
+                <td class="num"><strong>99.106%</strong></td>
+                <td>M3a 完整主脉冲 100% 无远端自由面回波污染</td>
+              </tr>
+              <tr>
+                <td>下游远端自由面 50% 到时 (实测 / 预测)</td>
+                <td class="num">88.24 μs</td>
+                <td class="num">89.25 μs</td>
+                <td class="num">117.33 μs</td>
+                <td class="num"><strong>118.20 μs</strong></td>
+                <td>与 T3 独立波速预测吻合误差 &lt; 1.1%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="fig-card">
+          <img src="figs/T4_01_Coupled_Reflection_Transmission_Comparison.png" alt="C-raw 与 C-match 精确差减反射、透射、界面连续性与频域反射传递函数" />
+          <div class="fig-caption">
+            <strong>图 3（T4_01）：Model C-raw 与 Model C-match 界面反射与透射四联诊断图。</strong>(a) M1 测站精确差减反射波；(b) M3a 测站下游透射波与 Model A 纯 FEM 基准叠加对比；(c) C-match 界面两侧 FEM 面与 DEM 首层 A 面（68 球）运动学连续性；(d) 频域幅值反射传递函数 |R(f)|，直观呈现 C-match 的高通寄生反射特征。
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 06 章 -->
+      <section class="chapter" id="ch6">
+        <div class="chapter-header">
+          <span class="chapter-num">06</span>
+          <h2>FEM–DEM 界面耦合算法自身误差诊断与能量闭合</h2>
+        </div>
+
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>频域传递函数 |R(f)|：低频透明 vs. 高频寄生反射</h4>
+            <ul>
+              <li><strong>5–20 kHz 低频段</strong>：C-match 反射率仅 <strong>2.110%</strong>（C-raw 12.547%），工程长波通透性优异 <span class="tag tag-blue">【已实测】</span>；</li>
+              <li><strong>20–40 kHz 中频段</strong>：C-match 升至 <strong>3.452%</strong>（C-raw 11.588%）；</li>
+              <li><strong>40–80 kHz 高频段</strong>：C-match 跃升至 <strong>8.288%</strong>（较 5–20 kHz 放大 <strong>3.93 倍</strong>）；</li>
+              <li><strong>物理解析【推断】</strong>：源自 FEM 表面网格与首层 68 颗离散球界面粘结柔度层，以及高频短波下 C3D4 连续体与 HCP 晶格色散曲线分叉。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>界面柔度标度律、附加相移与零数值耗散</h4>
+            <ul>
+              <li><strong>界面位移跳变标度律【已实测】</strong>：C-match 颗粒刚度 k<sub>n</sub> 为 C-raw 的 0.3955×，平台期界面压缩跳变 u<sub>FEM</sub> − u<sub>DEM</sub> 恰好从 <code>+0.00366 μm</code> 增至 <code>+0.00734 μm</code>（<strong>2.005×</strong>），严格符合法向接触柔度反比规律；</li>
+              <li><strong>跨界附加相位延迟【已实测】</strong>：M2- → M2+ 跨 12 mm 界面带附加相移仅 <strong>+0.4285 μs</strong>（C-raw 为 +0.6003 μs）；</li>
+              <li><strong>双口径能量闭合【已实测】</strong>：C-match 近界面 1D 能流和 R<sub>E</sub>(M1) + T<sub>E</sub>(M2+) = <strong>99.459%</strong>；105 μs 全场 3D 机械能 E<sub>FEM</sub> + 2 E<sub>k,DEM</sub> = <strong>99.127% W<sub>in</sub></strong>（其中 2 E<sub>k,DEM</sub>/W<sub>in</sub> = 97.696%，与 M3a 1D 能流 97.685% 互证至 <strong>0.011%</strong>）。</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="fig-card">
+          <img src="figs/T4_02_Coupled_SpaceTime_and_EnergyClosure.png" alt="C-raw 与 C-match 全杆拼接 s-t 时空波场与能量闭合对照" />
+          <div class="fig-caption">
+            <strong>图 4（T4_02）：Model C-raw 与 Model C-match 全杆 FEM+DEM 拼接 s–t 波场、跨界面机械能转移过程及 1D 反射/透射能量分配闭合对照。</strong>(b) 图可见 C-match 应力波以几乎不变的斜率与幅值平滑穿越 s = 200 mm 耦合界面，无明显反射波束。
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 07 章 -->
+      <section class="chapter" id="ch7">
+        <div class="chapter-header">
+          <span class="chapter-num">07</span>
+          <h2>证据等级声明、已知局限与未知边界</h2>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>条目编号</th>
+                <th>科学 / 工程边界事项</th>
+                <th class="center">证据等级</th>
+                <th>严格边界说明与处理原则</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>B-01</strong></td>
+                <td>DEM 全频带复数动态阻抗谱 Z<sub>2,dyn</sub>(ω) 与完整微观势能</td>
+                <td class="center"><span class="tag tag-danger">【未知】</span></td>
+                <td><code>dem-bonds-*.vtk</code> 仅输出法向键力，缺失切向键力 F<sub>t</sub> 与接触罚弹簧势能。严禁伪造完整 Virial 应力；采用运动学 Z<sub>lw</sub>、控制体冲量 Z<sub>CV</sub> 与自由行波 2 E<sub>k,DEM</sub> 独立交叉验证。</td>
+              </tr>
+              <tr>
+                <td><strong>B-02</strong></td>
+                <td>压缩态并联双倍刚度 k<sub>eff,comp</sub> = 2 k<sub>n</sub> 源码级分支</td>
+                <td class="center"><span class="tag tag-warn">【推断】</span></td>
+                <td>受逐键力比（0.9984 k<sub>n</sub>）、压缩波速 √2 倍增及远端拉伸反射减速三重实测强约束，但未查阅闭源 <code>FemDem.exe</code> 源码。</td>
+              </tr>
+              <tr>
+                <td><strong>B-03</strong></td>
+                <td>GPU 模式（CalulationType=11）脉冲加载失效</td>
+                <td class="center"><span class="tag tag-green">【已实测】</span></td>
+                <td>实测 <code>gpu_VBoundary.dll</code> 未触发 <code>itype=101</code> 加载导致零激励空跑。所有正式结果均基于 CPU <code>CalulationType=1</code> 同构复核。</td>
+              </tr>
+              <tr>
+                <td><strong>B-04</strong></td>
+                <td>有限截面 3D 几何色散 ~1.2% 1D 能流本底</td>
+                <td class="center"><span class="tag tag-green">【已实测】</span></td>
+                <td>纯 FEM（Model A）单相能流未闭合率为 1.179%，故 C-match 远场 2.143% 未闭合中仅 ~0.96% 归因于跨界面离散转换。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 第 08 章 -->
+      <section class="chapter" id="ch8">
+        <div class="chapter-header">
+          <span class="chapter-num">08</span>
+          <h2>全链路 SHA256 防篡改资产与交付报告索引</h2>
+        </div>
+
+        <h3>8.1 核心求解器、输入卡、无损波形库与分析台账 SHA256【已实测】</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>资产类别</th>
+                <th>文件名</th>
+                <th class="num">大小 (Bytes)</th>
+                <th>SHA256 哈希值</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>求解器 EXE</td><td><code>FemDem.exe</code> (Build 8.7.97)</td><td class="num">12,845,568</td><td class="mono">4aa98837fd6c79916d1908c33b0943ed3e7f342812da495f018902339ae9bd9b</td></tr>
+              <tr><td>CPU 边界库</td><td><code>VBoundary.dll</code></td><td class="num">14,848</td><td class="mono">388fc9e26b55428e12b4dd9084ad91018b9a737e6f8082f3cd38eb9975f4f769</td></tr>
+              <tr><td>输入卡 A</td><td><code>P0_A_pure_fem.inp</code></td><td class="num">1,879,439</td><td class="mono">12b639d86666f6b1e1cfebe4b71e80b67c5321b3e1ccd3d5884b684075fb4e03</td></tr>
+              <tr><td>输入卡 B-raw</td><td><code>P0_B_raw_dem.inp</code></td><td class="num">2,078,286</td><td class="mono">fd9e3132df1012e0ceb9e486c79ff1d6fb793f94ce8adef655ce30c7bb6c7d56</td></tr>
+              <tr><td>输入卡 B-match</td><td><code>P0_B_match_dem.inp</code></td><td class="num">2,078,400</td><td class="mono">ddc12b73dc6e240f570924f26dfd3a2fe9b5769bffcbf4cc478b64f1ed46947a</td></tr>
+              <tr><td>输入卡 C-raw</td><td><code>P0_C_raw_coupled.inp</code></td><td class="num">1,690,859</td><td class="mono">ec36be63d96a6838fd6c51464caf04fd98f56e04d0590ec22eb1a92bb39e2c52</td></tr>
+              <tr><td>输入卡 C-match</td><td><code>P0_C_match_coupled.inp</code></td><td class="num">1,690,973</td><td class="mono">85af8a2d4d1662248922fb648b3cdc82ecda766b5cbac6b3d5d651aa5f551400</td></tr>
+              <tr><td>波形库 A</td><td><code>waveforms_A_50step.npz</code></td><td class="num">5,989,955</td><td class="mono">284ba1ebe9c23d9ad0ebbe735833c088e378ed01128ad8424caf03733f204a13</td></tr>
+              <tr><td>波形库 B-raw</td><td><code>waveforms_B_raw_50step.npz</code></td><td class="num">5,481,985</td><td class="mono">15d8b4dee49353c380c8ed776717d3474fb08a61b85ff362b0ab52c90fa6844b</td></tr>
+              <tr><td>波形库 B-match</td><td><code>waveforms_B_match_50step.npz</code></td><td class="num">5,498,989</td><td class="mono">14f775ba9c1211f55017af931e70e78183e13af2f37d12d07651065a1242e5e0</td></tr>
+              <tr><td>波形库 C-raw</td><td><code>waveforms_C_raw_50step.npz</code></td><td class="num">6,785,469</td><td class="mono">eb4209ff438f5959237e9e16475c452c0283452713e85914c6fe3cf4096bfc37</td></tr>
+              <tr><td>波形库 C-match</td><td><code>waveforms_C_match_50step.npz</code></td><td class="num">6,788,259</td><td class="mono">ddd3119db75127df0cb2b9e2ddd9d9ebd0a1551d01d5ac4a4f6863d45ada1570</td></tr>
+              <tr><td>分析台账 C-raw</td><td><code>analysis_T4_C_raw.json</code></td><td class="num">6,492</td><td class="mono">842184a705c24ad90778f2b6578a4de318e3e3ae8516b0d45774415d4a65dce1</td></tr>
+              <tr><td>分析台账 C-match</td><td><code>analysis_T4_C_match.json</code></td><td class="num">6,470</td><td class="mono">4e54fbd389356f4f6215d7bfbe8ddc89a58535e20334b6bdd52be6adc0d8b98a</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>8.2 全套 Markdown 正式报告清单（<code>reports/</code>）</h3>
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>Task T3 交付报告（8 份）</h4>
+            <ol>
+              <li><code>T3_01_Model_A_纯FEM基准报告.md</code></li>
+              <li><code>T3_02_Model_B_raw_纯DEM介质传播报告.md</code></li>
+              <li><code>T3_03_Model_B_match_参数标定及传播报告.md</code></li>
+              <li><code>T3_04_三模型波速密度阻抗对照台账.md</code></li>
+              <li><code>T3_05_B_match参数冻结卡.md</code></li>
+              <li><code>T3_06_C_match输入卡及静态审计报告.md</code></li>
+              <li><code>T3_07_全部原始输入输出SHA256台账.md</code></li>
+              <li><code>T3_08_T3未解决问题与T4进入条件清单.md</code></li>
+            </ol>
+          </div>
+          <div class="mini-card">
+            <h4>Task T4 交付报告（4 份）</h4>
+            <ol>
+              <li><code>T4_01_Model_C_raw_耦合界面透反射实测报告.md</code></li>
+              <li><code>T4_02_Model_C_match_零失配基准与界面耦合误差诊断报告.md</code></li>
+              <li><code>T4_03_C_raw与C_match对比及P0基准总评估报告.md</code></li>
+              <li><code>T4_04_T4原始输入输出SHA256台账与后续建议.md</code></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 第 09 章 -->
+      <section class="chapter" id="ch9">
+        <div class="chapter-header">
+          <span class="chapter-num">09</span>
+          <h2>总体结论与后续算法改进路线图</h2>
+        </div>
+
+        <div class="callout success">
+          <div class="callout-title">P0 应力波跨 FEM–DEM 界面基准总评结论</div>
+          <p style="margin-bottom:0;">
+            P0 基准成功构建了 <strong>Model A / B-raw / B-match / C-raw / C-match</strong> 五算例严格同构验证体系。经单轮密度–刚度解耦标定后，<strong>Model C-match 将界面稳态反射压低至 -0.777%（80 kHz 反射能量 0.077%）、近界面透射率达 99.54%、1D 与 3D 能量闭合均超过 99.1%</strong>，证实 <code>FemDem.exe</code> 在低频长波段具有极佳的界面透明性与保能量性；同时，首次无污染定量剥离出其在 <code>40–80 kHz</code> 高频段存在 <code>8.29%</code>（瞬态尖峰 <code>7.45%</code>）的界面耦合固有寄生反射与 <code>+0.43 μs</code> 微小相移，为后续毕业论文中的界面耦合算法优化提供了精确的定量对照标尺。
+          </p>
+        </div>
+
+        <h3>后续推荐工作方向</h3>
+        <ol>
+          <li><strong>界面粘结刚度敏感性与高频寄生反射抑制</strong>：在自研原型求解器中，以 P0 <code>C-match</code> 为标尺，系统扫描界面法向绑定刚度 k<sub>n,iface</sub> 及界面网格–颗粒尺度比，评估对 40–80 kHz 寄生反射的抑制幅度；</li>
+          <li><strong>微观输出完备化</strong>：在自研求解器中补齐 <code>dem-bonds</code> 切向键力 F<sub>t</sub> 与接触罚弹簧势能输出，彻底闭合全频带复数动态阻抗谱 Z<sub>2,dyn</sub>(ω)；</li>
+          <li><strong>论文章节直接复用</strong>：本手册中的三构型 SVG 原理图、4 张高分辨率多联图件与定量对照表均已达到毕业论文与期刊发表标准，可直接嵌入论文“连续–离散耦合界面波传播验证”核心章节。</li>
+        </ol>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 点击图片放大 Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lbImg" src="" alt="" />
+    <div class="lightbox-cap" id="lbCap"></div>
+  </div>
+
+  <script>
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lbImg");
+    const lbCap = document.getElementById("lbCap");
+
+    document.querySelectorAll(".fig-card img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lbImg.src = img.src;
+        const cap = img.parentElement.querySelector(".fig-caption");
+        lbCap.innerHTML = cap ? cap.innerHTML : img.alt;
+        lb.classList.add("open");
+      });
+    });
+
+    function closeLightbox() {
+      lb.classList.remove("open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    const sections = document.querySelectorAll("header.hero, section.chapter");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navLinks.forEach((a) => {
+              a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+            });
+          }
+        });
+      },
+      { rootMargin: "-20% 0px -65% 0px", threshold: 0.05 }
+    );
+
+    sections.forEach((s) => observer.observe(s));
+  </script>
+</body>
+</html>

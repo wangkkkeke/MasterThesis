@@ -1,0 +1,483 @@
+{
+  "hcp_master_meta": {
+    "n_cells_per_200mm": 82,
+    "c_hcp_m": 0.0024390243902439024,
+    "dy_layer_m": 0.0012195121951219512,
+    "r_m": 0.0007467956532875543,
+    "d_m": 0.0014935913065751087,
+    "n_A_layer": 68,
+    "n_B_layer": 60,
+    "n_layers_B": 327,
+    "n_layers_C": 163,
+    "Np_B": 20932,
+    "Np_C": 10436,
+    "mp_raw_kg": 4.187021543309288e-06,
+    "lambda_m_int_kg_per_m": 0.21973489059287143,
+    "rho_eff_int_kg_m3": 1525.9367402282737,
+    "phi_int": 0.6358069750951141
+  },
+  "tiers": {
+    "formal_46000": {
+      "A": {
+        "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\formal_46000\\P0_A_pure_fem.inp",
+        "sha256": "12b639d86666f6b1e1cfebe4b71e80b67c5321b3e1ccd3d5884b684075fb4e03",
+        "size_MB": 1.792,
+        "n_nodes": 9849,
+        "n_elems": 43200,
+        "orphan_nodes": 0,
+        "tet_components": 1,
+        "tet_vol_min": 1.3333333333332942e-09,
+        "tet_vol_max": 1.333333333333337e-09,
+        "exterior_faces": 9744,
+        "interior_shared_faces": 81528,
+        "watertight_conforming": true,
+        "load_nset_count": 49,
+        "load_y_m": 0.0,
+        "fix_boundary": [
+          [
+            "load",
+            "101,0,-1,-2,-3,-4,-5,"
+          ]
+        ],
+        "monitors": [
+          "load",
+          "M1a",
+          "M1",
+          "M1b",
+          "M2m",
+          "M3a",
+          "M3",
+          "M3b"
+        ],
+        "step": 46000,
+        "dt_s": 3e-09,
+        "mon_freq": 5,
+        "vtk_freq": 50,
+        "out_stress_vtk_freq": 100000000,
+        "damp_node": "2,0,0.0,",
+        "damp_strain_rate": "0,0,-2,-3,-4,-5,-6,",
+        "dem": null
+      },
+      "B_raw": {
+        "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\formal_46000\\P0_B_raw_dem.inp",
+        "sha256": "fd9e3132df1012e0ceb9e486c79ff1d6fb793f94ce8adef655ce30c7bb6c7d56",
+        "size_MB": 1.982,
+        "n_nodes": 2989,
+        "n_elems": 12960,
+        "orphan_nodes": 0,
+        "tet_components": 1,
+        "tet_vol_min": 1.3333333333333227e-09,
+        "tet_vol_max": 1.333333333333337e-09,
+        "exterior_faces": 3024,
+        "interior_shared_faces": 24408,
+        "watertight_conforming": true,
+        "load_nset_count": 49,
+        "load_y_m": 0.12,
+        "fix_boundary": [
+          [
+            "load",
+            "101,0,-1,-2,-3,-4,-5,"
+          ]
+        ],
+        "monitors": [
+          "load",
+          "CapMid",
+          "CapIface"
+        ],
+        "step": 46000,
+        "dt_s": 3e-09,
+        "mon_freq": 5,
+        "vtk_freq": 50,
+        "out_stress_vtk_freq": 100000000,
+        "damp_node": "2,0,0.0,",
+        "damp_strain_rate": "0,0,-2,-3,-4,-5,-6,",
+        "dem": {
+          "N_particles": 20932,
+          "N_pp_bonds": 108566,
+          "n_overlap": 0,
+          "nn_dist_min_over_2r": 0.999999999564739,
+          "nn_dist_max_over_2r": 1.000000000807145,
+          "dem_components": 1,
+          "interface_y_m": 0.0,
+          "interface_min_gap_um": 4.999999699999971,
+          "n_interface_A_layer_spheres": 68,
+          "mp_mg": 4.1870215435186235,
+          "total_dem_mass_g": 87.64273494893183,
+          "lambda_m_int_kg_m": 0.21973489060385737,
+          "lambda_m_box_kg_m": 0.21910683737232958,
+          "phi_int": 0.6358069751269021,
+          "phi_box": 0.633989691470861,
+          "zeta": 0.0,
+          "damp_local": 0.0,
+          "v_mode": 2.0
+        }
+      },
+      "C_raw": {
+        "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\formal_46000\\P0_C_raw_coupled.inp",
+        "sha256": "ec36be63d96a6838fd6c51464caf04fd98f56e04d0590ec22eb1a92bb39e2c52",
+        "size_MB": 1.613,
+        "n_nodes": 4949,
+        "n_elems": 21600,
+        "orphan_nodes": 0,
+        "tet_components": 1,
+        "tet_vol_min": 1.3333333333333132e-09,
+        "tet_vol_max": 1.333333333333337e-09,
+        "exterior_faces": 4944,
+        "interior_shared_faces": 40728,
+        "watertight_conforming": true,
+        "load_nset_count": 49,
+        "load_y_m": 0.0,
+        "fix_boundary": [
+          [
+            "load",
+            "101,0,-1,-2,-3,-4,-5,"
+          ]
+        ],
+        "monitors": [
+          "load",
+          "M1a",
+          "M1",
+          "M1b",
+          "M2m",
+          "IfaceFEM"
+        ],
+        "step": 46000,
+        "dt_s": 3e-09,
+        "mon_freq": 5,
+        "vtk_freq": 50,
+        "out_stress_vtk_freq": 100000000,
+        "damp_node": "2,0,0.0,",
+        "damp_strain_rate": "0,0,-2,-3,-4,-5,-6,",
+        "dem": {
+          "N_particles": 10436,
+          "N_pp_bonds": 54036,
+          "n_overlap": 0,
+          "nn_dist_min_over_2r": 0.999999999564739,
+          "nn_dist_max_over_2r": 1.000000000807145,
+          "dem_components": 1,
+          "interface_y_m": -0.2,
+          "interface_min_gap_um": 4.999999699994984,
+          "n_interface_A_layer_spheres": 68,
+          "mp_mg": 4.1870215435186235,
+          "total_dem_mass_g": 43.695756828160356,
+          "lambda_m_int_kg_m": 0.21973489060385737,
+          "lambda_m_box_kg_m": 0.21847878414080177,
+          "phi_int": 0.6358069751269021,
+          "phi_box": 0.6321724078148199,
+          "zeta": 0.0,
+          "damp_local": 0.0,
+          "v_mode": 2.0
+        }
+      },
+      "cross_deck_B_vs_C_max_coord_diff_m": 0.0
+    },
+    "gate_200": {
+      "A": {
+        "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\gate_200\\P0_A_gate200.inp",
+        "sha256": "b3823690cac237dfa4c85d1eb48342cfa5143def4f8441a6c85f3335affd5b3e",
+        "size_MB": 1.792,
+        "n_nodes": 9849,
+        "n_elems": 43200,
+        "orphan_nodes": 0,
+        "tet_components": 1,
+        "tet_vol_min": 1.3333333333332942e-09,
+        "tet_vol_max": 1.333333333333337e-09,
+        "exterior_faces": 9744,
+        "interior_shared_faces": 81528,
+        "watertight_conforming": true,
+        "load_nset_count": 49,
+        "load_y_m": 0.0,
+        "fix_boundary": [
+          [
+            "load",
+            "101,0,-1,-2,-3,-4,-5,"
+          ]
+        ],
+        "monitors": [
+          "load",
+          "M1a",
+          "M1",
+          "M1b",
+          "M2m",
+          "M3a",
+          "M3",
+          "M3b"
+        ],
+        "step": 200,
+        "dt_s": 3e-09,
+        "mon_freq": 1,
+        "vtk_freq": 100,
+        "out_stress_vtk_freq": 100000000,
+        "damp_node": "2,0,0.0,",
+        "damp_strain_rate": "0,0,-2,-3,-4,-5,-6,",
+        "dem": null
+      },
+      "B_raw": {
+        "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\gate_200\\P0_B_raw_gate200.inp",
+        "sha256": "549310cdb0ddf66355f716a299723061182733fb3bfd46f6cfd090d1625eb987",
+        "size_MB": 1.982,
+        "n_nodes": 2989,
+        "n_elems": 12960,
+        "orphan_nodes": 0,
+        "tet_components": 1,
+        "tet_vol_min": 1.3333333333333227e-09,
+        "tet_vol_max": 1.333333333333337e-09,
+        "exterior_faces": 3024,
+        "interior_shared_faces": 24408,
+        "watertight_conforming": true,
+        "load_nset_count": 49,
+        "load_y_m": 0.12,
+        "fix_boundary": [
+          [
+            "load",
+            "101,0,-1,-2,-3,-4,-5,"
+          ]
+        ],
+        "monitors": [
+          "load",
+          "CapMid",
+          "CapIface"
+        ],
+        "step": 200,
+        "dt_s": 3e-09,
+        "mon_freq": 1,
+        "vtk_freq": 100,
+        "out_stress_vtk_freq": 100000000,
+        "damp_node": "2,0,0.0,",
+        "damp_strain_rate": "0,0,-2,-3,-4,-5,-6,",
+        "dem": {
+          "N_particles": 20932,
+          "N_pp_bonds": 108566,
+          "n_overlap": 0,
+          "nn_dist_min_over_2r": 0.999999999564739,
+          "nn_dist_max_over_2r": 1.000000000807145,
+          "dem_components": 1,
+          "interface_y_m": 0.0,
+          "interface_min_gap_um": 4.999999699999971,
+          "n_interface_A_layer_spheres": 68,
+          "mp_mg": 4.1870215435186235,
+          "total_dem_mass_g": 87.64273494893183,
+          "lambda_m_int_kg_m": 0.21973489060385737,
+          "lambda_m_box_kg_m": 0.21910683737232958,
+          "phi_int": 0.6358069751269021,
+          "phi_box": 0.633989691470861,
+          "zeta": 0.0,
+          "damp_local": 0.0,
+          "v_mode": 2.0
+        }
+      },
+      "C_raw": {
+        "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\gate_200\\P0_C_raw_gate200.inp",
+        "sha256": "97fd6e6e11e72ddc24b6516465067a0d2efcfe98f037e5538039c3a30e03df3c",
+        "size_MB": 1.613,
+        "n_nodes": 4949,
+        "n_elems": 21600,
+        "orphan_nodes": 0,
+        "tet_components": 1,
+        "tet_vol_min": 1.3333333333333132e-09,
+        "tet_vol_max": 1.333333333333337e-09,
+        "exterior_faces": 4944,
+        "interior_shared_faces": 40728,
+        "watertight_conforming": true,
+        "load_nset_count": 49,
+        "load_y_m": 0.0,
+        "fix_boundary": [
+          [
+            "load",
+            "101,0,-1,-2,-3,-4,-5,"
+          ]
+        ],
+        "monitors": [
+          "load",
+          "M1a",
+          "M1",
+          "M1b",
+          "M2m",
+          "IfaceFEM"
+        ],
+        "step": 200,
+        "dt_s": 3e-09,
+        "mon_freq": 1,
+        "vtk_freq": 100,
+        "out_stress_vtk_freq": 100000000,
+        "damp_node": "2,0,0.0,",
+        "damp_strain_rate": "0,0,-2,-3,-4,-5,-6,",
+        "dem": {
+          "N_particles": 10436,
+          "N_pp_bonds": 54036,
+          "n_overlap": 0,
+          "nn_dist_min_over_2r": 0.999999999564739,
+          "nn_dist_max_over_2r": 1.000000000807145,
+          "dem_components": 1,
+          "interface_y_m": -0.2,
+          "interface_min_gap_um": 4.999999699994984,
+          "n_interface_A_layer_spheres": 68,
+          "mp_mg": 4.1870215435186235,
+          "total_dem_mass_g": 43.695756828160356,
+          "lambda_m_int_kg_m": 0.21973489060385737,
+          "lambda_m_box_kg_m": 0.21847878414080177,
+          "phi_int": 0.6358069751269021,
+          "phi_box": 0.6321724078148199,
+          "zeta": 0.0,
+          "damp_local": 0.0,
+          "v_mode": 2.0
+        }
+      },
+      "cross_deck_B_vs_C_max_coord_diff_m": 0.0
+    },
+    "gate_10005": {
+      "A": {
+        "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\gate_10005\\P0_A_pulse10005.inp",
+        "sha256": "123b1c56029cc64d08cf4bf3bda246cc4acc398d3ed7e9a03303f7224500225e",
+        "size_MB": 1.792,
+        "n_nodes": 9849,
+        "n_elems": 43200,
+        "orphan_nodes": 0,
+        "tet_components": 1,
+        "tet_vol_min": 1.3333333333332942e-09,
+        "tet_vol_max": 1.333333333333337e-09,
+        "exterior_faces": 9744,
+        "interior_shared_faces": 81528,
+        "watertight_conforming": true,
+        "load_nset_count": 49,
+        "load_y_m": 0.0,
+        "fix_boundary": [
+          [
+            "load",
+            "101,0,-1,-2,-3,-4,-5,"
+          ]
+        ],
+        "monitors": [
+          "load",
+          "M1a",
+          "M1",
+          "M1b",
+          "M2m",
+          "M3a",
+          "M3",
+          "M3b"
+        ],
+        "step": 10005,
+        "dt_s": 3e-09,
+        "mon_freq": 1,
+        "vtk_freq": 2500,
+        "out_stress_vtk_freq": 100000000,
+        "damp_node": "2,0,0.0,",
+        "damp_strain_rate": "0,0,-2,-3,-4,-5,-6,",
+        "dem": null
+      },
+      "B_raw": {
+        "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\gate_10005\\P0_B_raw_pulse10005.inp",
+        "sha256": "80bf228df6c170d45507597b7bdc19687ae5b2c0fc0b940337068a1492d0a65b",
+        "size_MB": 1.982,
+        "n_nodes": 2989,
+        "n_elems": 12960,
+        "orphan_nodes": 0,
+        "tet_components": 1,
+        "tet_vol_min": 1.3333333333333227e-09,
+        "tet_vol_max": 1.333333333333337e-09,
+        "exterior_faces": 3024,
+        "interior_shared_faces": 24408,
+        "watertight_conforming": true,
+        "load_nset_count": 49,
+        "load_y_m": 0.12,
+        "fix_boundary": [
+          [
+            "load",
+            "101,0,-1,-2,-3,-4,-5,"
+          ]
+        ],
+        "monitors": [
+          "load",
+          "CapMid",
+          "CapIface"
+        ],
+        "step": 10005,
+        "dt_s": 3e-09,
+        "mon_freq": 1,
+        "vtk_freq": 2500,
+        "out_stress_vtk_freq": 100000000,
+        "damp_node": "2,0,0.0,",
+        "damp_strain_rate": "0,0,-2,-3,-4,-5,-6,",
+        "dem": {
+          "N_particles": 20932,
+          "N_pp_bonds": 108566,
+          "n_overlap": 0,
+          "nn_dist_min_over_2r": 0.999999999564739,
+          "nn_dist_max_over_2r": 1.000000000807145,
+          "dem_components": 1,
+          "interface_y_m": 0.0,
+          "interface_min_gap_um": 4.999999699999971,
+          "n_interface_A_layer_spheres": 68,
+          "mp_mg": 4.1870215435186235,
+          "total_dem_mass_g": 87.64273494893183,
+          "lambda_m_int_kg_m": 0.21973489060385737,
+          "lambda_m_box_kg_m": 0.21910683737232958,
+          "phi_int": 0.6358069751269021,
+          "phi_box": 0.633989691470861,
+          "zeta": 0.0,
+          "damp_local": 0.0,
+          "v_mode": 2.0
+        }
+      },
+      "C_raw": {
+        "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\gate_10005\\P0_C_raw_pulse10005.inp",
+        "sha256": "21b4897dda03148bfd01d719e538f3684f3abc1832567f7a46177a939505dc83",
+        "size_MB": 1.613,
+        "n_nodes": 4949,
+        "n_elems": 21600,
+        "orphan_nodes": 0,
+        "tet_components": 1,
+        "tet_vol_min": 1.3333333333333132e-09,
+        "tet_vol_max": 1.333333333333337e-09,
+        "exterior_faces": 4944,
+        "interior_shared_faces": 40728,
+        "watertight_conforming": true,
+        "load_nset_count": 49,
+        "load_y_m": 0.0,
+        "fix_boundary": [
+          [
+            "load",
+            "101,0,-1,-2,-3,-4,-5,"
+          ]
+        ],
+        "monitors": [
+          "load",
+          "M1a",
+          "M1",
+          "M1b",
+          "M2m",
+          "IfaceFEM"
+        ],
+        "step": 10005,
+        "dt_s": 3e-09,
+        "mon_freq": 1,
+        "vtk_freq": 2500,
+        "out_stress_vtk_freq": 100000000,
+        "damp_node": "2,0,0.0,",
+        "damp_strain_rate": "0,0,-2,-3,-4,-5,-6,",
+        "dem": {
+          "N_particles": 10436,
+          "N_pp_bonds": 54036,
+          "n_overlap": 0,
+          "nn_dist_min_over_2r": 0.999999999564739,
+          "nn_dist_max_over_2r": 1.000000000807145,
+          "dem_components": 1,
+          "interface_y_m": -0.2,
+          "interface_min_gap_um": 4.999999699994984,
+          "n_interface_A_layer_spheres": 68,
+          "mp_mg": 4.1870215435186235,
+          "total_dem_mass_g": 43.695756828160356,
+          "lambda_m_int_kg_m": 0.21973489060385737,
+          "lambda_m_box_kg_m": 0.21847878414080177,
+          "phi_int": 0.6358069751269021,
+          "phi_box": 0.6321724078148199,
+          "zeta": 0.0,
+          "damp_local": 0.0,
+          "v_mode": 2.0
+        }
+      },
+      "cross_deck_B_vs_C_max_coord_diff_m": 0.0
+    }
+  }
+}

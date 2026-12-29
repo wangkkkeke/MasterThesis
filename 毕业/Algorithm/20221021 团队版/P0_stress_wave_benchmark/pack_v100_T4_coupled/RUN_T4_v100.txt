@@ -1,0 +1,24 @@
+====================================================================
+P0 应力波基准 Task T4 — V100 服务器 20 核 CPU 运行指南
+====================================================================
+
+1. 本目录已打包的两个冻结输入卡（均已锁定 CalulationType=1 CPU 模式，严禁修改为 11）：
+   - P0_C_raw_coupled.inp
+     SHA256: ec36be63d96a6838fd6c51464caf04fd98f56e04d0590ec22eb1a92bb39e2c52
+   - P0_C_match_coupled.inp
+     SHA256: 85af8a2d4d1662248922fb648b3cdc82ecda766b5cbac6b3d5d651aa5f551400
+
+2. 运行步骤：
+   - 将本目录内的 2 个 .inp 文件和 .bat 脚本拷贝到 V100 服务器已有的
+     `团队版-2026-11-16`（Build 8.7.97，含 FemDem.exe 与原版 VBoundary.dll）目录下；
+   - 双击 `run_T4_coupled_all_cpu.bat` 一键串行跑完 C-raw 与 C-match（各自 46,000 步）；
+   - （可选）若想手动分跑，也可分别双击 `run_T4_C_raw_cpu.bat` 与 `run_T4_C_match_cpu.bat`。
+   - 两个算例颗粒数均为 10,436（仅为 B-match 的一半），20 核 CPU 预计两算例合计 ~10-20 分钟。
+
+3. 跑完后回传目录：
+   将 V100 服务器生成的以下两个完整输出目录拷回至本机：
+   - `out-P0_C_raw_coupled`
+   - `out-P0_C_match_coupled`
+   放回路径：`D:\WK\毕业\Algorithm\20221021 团队版\P0_stress_wave_benchmark\pack_v100_T4_coupled\`
+   然后回复“已拷贝”，本机将立即执行同构性核验（W_in、921帧、0断键）、全套波形提取、
+   FEM-DEM 界面透反射系数与能量闭合定量分析及 T4 全部正式报告生成！
