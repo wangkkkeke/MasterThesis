@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D 巴西圆盘劈裂三方法正式对比与定版验收（共生 D_v3 vs. 全盘纯 DEM vs. LS-DYNA） — 阶段汇报手册</title>
+<style>
+:root {
+  --primary: #1a4b84;
+  --primary-light: #e8f0fa;
+  --accent: #c62828;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dde3ee;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.72;
+}
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px; background: #102a43; color: #e2e8f0; padding: 24px 18px;
+  position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 6px; color: #fff; letter-spacing: 0.4px; }
+.sidebar .sub { font-size: 12px; color: #9fb3c8; margin-bottom: 18px; }
+.sidebar a {
+  display: block; color: #d9e2ec; text-decoration: none; padding: 8px 11px;
+  border-radius: 6px; font-size: 13.5px; margin-bottom: 4px; transition: background 0.18s;
+}
+.sidebar a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.sidebar a.back { background: #1a4b84; color: #fff; font-weight: 600; margin-bottom: 16px; text-align: center; }
+.main { margin-left: 260px; flex: 1; padding: 32px 44px 64px; max-width: 1240px; }
+.hero {
+  background: linear-gradient(135deg, #102a43 0%, #1a4b84 100%);
+  color: #fff; padding: 28px 32px; border-radius: 12px; margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(16,42,67,0.14);
+}
+.hero .badge {
+  display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 10px;
+  border-radius: 999px; font-size: 12px; margin-bottom: 8px;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 24px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #dce8f5; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .val { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+.kpi .note { font-size: 11.5px; color: #4b5563; margin-top: 2px; }
+section.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+section.card h2 {
+  margin: 0 0 14px; font-size: 18px; color: var(--primary);
+  border-left: 4px solid var(--primary); padding-left: 11px;
+}
+section.card h3 { margin: 16px 0 8px; font-size: 15px; color: #243b53; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--primary-light); color: #102a43; font-weight: 600; }
+tr:nth-child(even) td { background: #fafcff; }
+.path-box {
+  background: #f1f5f9; border-left: 3px solid #3b82f6; padding: 9px 14px;
+  font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
+  border-radius: 4px; margin: 8px 0; word-break: break-all;
+}
+.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-top: 12px; }
+figure {
+  margin: 0; background: #fcfdff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+figure img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+figcaption { font-size: 12.5px; color: #4b5563; margin-top: 8px; line-height: 1.5; }
+.gif-box {
+  border: 2px solid #1a4b84; background: #f8fbff; border-radius: 10px; padding: 14px;
+  text-align: center; margin-top: 16px;
+}
+.gif-box .gif-tag {
+  display: inline-block; background: #c62828; color: #fff; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-weight: 600;
+}
+.gif-box img { max-width: 86%; border-radius: 6px; cursor: zoom-in; }
+ul.steps { padding-left: 20px; margin: 8px 0; }
+ul.steps li { margin-bottom: 6px; }
+.highlight { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 11px 15px; border-radius: 6px; margin: 12px 0; font-size: 13.8px; }
+/* Lightbox */
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+  z-index: 9999; align-items: center; justify-content: center; padding: 24px;
+}
+#lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; background: #fff; }
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 12px; max-width: 100%; }
+  section.card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="back" href="index.html">← 返回全论文算例总览</a>
+    <h2>第五章 §5.1（原 §5.2a）</h2>
+    <div class="sub">巴西劈裂三方法正式对比定版（D_v3）</div>
+    <a href="#s1">1. 前期文献与基准对标</a>
+    <a href="#s2">2. 算法实现与工程路径</a>
+    <a href="#s3">3. 几何建模与网格离散</a>
+    <a href="#s4">4. 材料参数配置</a>
+    <a href="#s5">5. 计算参数与求解设置</a>
+    <a href="#s6">6. 边界条件与加载方案</a>
+    <a href="#s7">7. 后处理与 ParaView/Origin</a>
+    <a href="#s8">8. 可视化静帧与 GIF 演示</a>
+    <a href="#s9">9. 理论/文献对标与结论</a>
+  </nav>
+  <main class="main">
+    <div class="hero">
+      <div class="badge">第五章 §5.1（原 §5.2a） · FEM–DEM 局部共生阶段汇报手册</div>
+      <h1>3D 巴西圆盘劈裂三方法正式对比与定版验收（共生 D_v3 vs. 全盘纯 DEM vs. LS-DYNA）</h1>
+      <p>基于 V100（ctype=11）定版归档 D_v3（WP3-A，x=±16 mm 平壁堆积，N=10,780），完成与全盘纯 DEM（d50_fin_b255）及 LS-DYNA（CDPM4）的三方法峰值承载力、破坏形态、两翼零损伤与单因素演进链完整验收。</p>
+    </div>
+
+    <div class="kpi-grid"><div class="kpi"><div class="label">共生定版峰值 σ_t</div><div class="val">1.0021 MPa</div><div class="note">Fy = 1,967.6 N @ 134k (Uy=0.268 mm)</div></div><div class="kpi"><div class="label">相对全盘纯 DEM 偏差</div><div class="val">-0.94%</div><div class="note">d50_fin_b255 = 1.0116 MPa (通过 ≤4.5%)</div></div><div class="kpi"><div class="label">相对 LS-DYNA 偏差</div><div class="val">+5.60%</div><div class="note">LS-DYNA CDPM4 = 0.9490 MPa</div></div><div class="kpi"><div class="label">中央直裂纹集中度</div><div class="val">92.8%</div><div class="note">140k |x|<5 mm 断键占比，两翼零损伤</div></div></div>
+
+    <section class="card" id="s1">
+      <h2>1. 前期文献调研与基准对标</h2>
+      <ul class="steps"><li><strong>理论基准</strong>：ISRM 三维巴西圆盘间接抗拉强度解析式 σ_t = 2F_y / (π·D·t)（D = 50 mm, t = 25 mm），中心沿加载直径率先拉断并形成贯通竖向直裂纹。</li><li><strong>三方法对标体系</strong>：① <strong>全盘纯 DEM 参照</strong>（d50_fin_b255，N=14,488 球，峰值 1.0116 MPa / 1,986.3 N）；② <strong>商业显式有限元参照</strong>（LS-DYNA 连续体 CDPM4，峰值 0.9490 MPa / 1,863 N）；③ <strong>局部 FEM–DEM 共生定版 D_v3</strong>（WP3-A，两翼 FEM + 中央平壁堆积 DEM，峰值 1.0021 MPa / 1,967.6 N）。</li><li><strong>验收口径</strong>：同时满足工程验收 30% 门槛与严格 4.5% 强度一致性标准（实测相对纯 DEM 仅 -0.94%），且在相同 V100 平台（ctype=11）完整闭环。</li></ul>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. 算法实现路径与关键工程排雷</h2>
+      <ul class="steps"><li><strong>完整单因素演进链（WP1 → WP2-A → WP2-B → WP3-B → D_v3/WP3-A）</strong>：旧正式基准 D（x=±9.75 mm, E=8 GPa, 切条堆积）因界面处于压头高剪弯区且刚度失配，40k 步即界面早脱导致峰值偏低至 0.7848 MPa（-22.42%）。</li><li>① <strong>WP1</strong> 改为平壁堆积（0 重叠、0 FEM 穿透）；② <strong>WP2-B</strong> 将耦合界面外移至 <strong>x = ±16.0 mm</strong>（避开压头边缘 ±15 mm）并将两翼 E 降至 2.15 GPa 与 DEM 对齐，彻底根治早脱并恢复 88.4% 对称劈裂（峰值升至 0.8344 MPa）；③ <strong>D_v3 (WP3-A)</strong> 保持无早脱构型将 DEM 粘结 sig_t 提升 15%（2.55 → 2.9325 MPa，1:3 保持 sig_c=8.7975 MPa），直接命中 0.949–1.012 MPa 目标带（1.0021 MPa，较旧基准提升 +27.69%）。</li></ul>
+      <div class="path-box"><strong>原始仿真数据目录：</strong>D:\WK\毕业\Algorithm\20221021 团队版\brazil共生-离散元-lsdyna对比\定版归档_v3_WP3A (V100 原始输出: out-D_trial_WP3A_xin16_E2p15G_sigt2p9325_orf20k_stop240k_ctype11)</div>
+      <div class="path-box"><strong>建模 / 后处理脚本：</strong>D:\WK\毕业\Algorithm\20221021 团队版\brazil共生-离散元-lsdyna对比\reports_D峰邻诊断输出准备_20261130\diag_V100_pack\wallpack_strip_prep\_finalize_v3.py</div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. 几何建模步骤与网格 / 颗粒离散</h2>
+      <ul class="steps"><li><strong>整体尺寸</strong>：直径 D = 50.0 mm、厚度 t = 25.0 mm 三维标准巴西圆盘，上下刚性钢压板宽度覆盖 |x| ≤ 15 mm。</li><li><strong>共生分区优化</strong>：耦合界面外移至 x = ±16.0 mm（安全避开压头边缘应力奇异区）；中央采用平壁密排堆积 N = 10,780 颗 DEM 颗粒、33,871 根粘结键（0 重叠、0 FEM 穿透），相对全盘纯 DEM（14,488 颗）直接削减 25.6% 远场颗粒。</li><li><strong>两翼连续体 FEM</strong>：左右圆弧两翼采用 C3D4 连续体网格，经平壁界面面粘结与中央 DEM 核协同传力与对称张开。</li></ul>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/03_Ch5_2_BrazilSplit/combo_brazil_geometry.png" alt="图 5-1a 巴西圆盘局部 FEM–DEM 共生分区与界面位置示意图"><figcaption>图 5-1a 巴西圆盘局部 FEM–DEM 共生分区与界面位置示意图</figcaption></figure><figure><img src="../../Thesis_Figures_Archive/03_Ch5_2_BrazilSplit/Brazil_v3_3way_PPT_overview.png" alt="图 5-1b PPT 定版总览：分区全盘 DEM (d50) / 共生定版 D_v3 (WP3-A) / LS-DYNA (CDPM4) 三方法形态与指标同框对比"><figcaption>图 5-1b PPT 定版总览：分区全盘 DEM (d50) / 共生定版 D_v3 (WP3-A) / LS-DYNA (CDPM4) 三方法形态与指标同框对比</figcaption></figure></div>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. 材料参数配置（连续体 FEM + 离散元 DEM + 界面面键）</h2>
+      <table><thead><tr><th>子域 / 方案</th><th>核心参数</th><th>定版取值（D_v3 / WP3-A）</th><th>相对旧基准 D 的改进机理</th></tr></thead><tbody><tr><td>两翼 FEM 连续体</td><td>E / ν / K / G</td><td>2.15 GPa / 0.25 / 1.4333 GPa / 0.86 GPa</td><td>与中央 DEM 等效模量对齐，消除 8 GPa 刚度失配与角部假损伤</td></tr><tr><td>两翼 FEM 接触与强度</td><td>pn, ps / ft, c</td><td>2.0 GPa / 10.0 MPa</td><td>全程 Damage_max = 0.000，两翼零损伤弹性张开</td></tr><tr><td>中央 DEM 核（平壁堆积）</td><td>N / 键数 / kn / kt</td><td>10,780 球 / 33,871 键 / 9.6e6 / 3.84e6 N/m</td><td>平壁零间隙贴合界面，彻底根除 40k 步界面早脱</td></tr><tr><td>中央 DEM 强度</td><td>sig_t / sig_c</td><td>2.9325 MPa / 8.7975 MPa (1:3)</td><td>sig_t +15% 精准标定峰值至 1.0021 MPa（误差 -0.94%）</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. 计算参数与求解器设置</h2>
+      <table><thead><tr><th>计算参数</th><th>定版配置（V100）</th><th>对标说明</th></tr></thead><tbody><tr><td>求解器与硬件</td><td>MultiFracS 8.7.97 (2026-11-16), Tesla V100-32GB, ctype=11</td><td>与全盘纯 DEM d50_fin_b255 同平台闭环</td></tr><tr><td>时间步长与总步数</td><td>dt = 2.0×10⁻⁷ s，总步数 240,000 步（Uy = 0.480 mm）</td><td>与纯 DEM 240k 步严格对齐</td></tr><tr><td>加载速率与输出</td><td>上压板 v_top = -0.01 m/s，orf = 20,000 步/帧（共 13 帧）</td><td>原始未平滑曲线验收，确保峰位与跌落真实可信</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. 边界条件与加载方案</h2>
+      <ul class="steps"><li>下压板全固定约束，上压板以准静态恒速 v_top = -0.01 m/s 竖直向下加载至 0.480 mm。</li><li>监测上/下压板反力、左右两翼 FEM 节点位移（验证峰前 <0.7 μm 竖向对称与峰后对称水平张开）以及两翼弹性应变能 Es / 动能 Ek。</li></ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. 后处理数据提取、Origin 曲线与 ParaView 实操</h2>
+      <ul class="steps"><li>原始未平滑曲线直接按 σ = 2Fy/(πDt) 与全盘纯 DEM (d50_fin_b255)、LS-DYNA (CDPM4) 及旧基准 D 同轴对比（见 fig1_sigma_Uy_final_3way.png）。</li><li>统计两翼耦合能量（峰值 Es = 312.3 μJ, maxEk = 26.2 μJ）、左右翼对称张开位移（140k: Ux_L=-63.6 μm, Ux_R=+54.9 μm; 240k: -184.7/+167.7 μm）与中央 |x|<5 mm 断键占比（92.75%）。</li></ul>
+      <div class="path-box"><strong>Origin 三行头数据包：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Thesis_Origin_Data\Origin_Ch5_2_BrazilSplit.xlsx</div>
+      <div class="highlight"><strong>ParaView 复现要点：</strong>打开 out-D_trial_WP3A_xin16_E2p15G_sigt2p9325_orf20k_stop240k_ctype11\，支持两种 PPT 高颜值模式：①【蓝绿对称张开图】FEM 与 DEM(Glyph 2×r) 均按横向位移 Ux 着色（Blue→Cyan→Green, [-120,+120] μm），叠加亮红断键；②【深蓝猩红断键图】FEM 与完好键网设深海军蓝，断裂键 Threshold (broken>0.5) 设亮猩红。</div>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. 结果可视化展示（3D VTK 静帧 + 定量曲线 + 循环 GIF）</h2>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/03_Ch5_2_BrazilSplit/combo_brazil_v3_PPTstyle_Ux.png" alt="图 5-1c PPT 同款美学风格：D_v3 峰前 (120k) → 过峰贯通 (140k) → 两翼对称张开 (200k) 横向位移 Ux 与直裂纹演化"><figcaption>图 5-1c PPT 同款美学风格：D_v3 峰前 (120k) → 过峰贯通 (140k) → 两翼对称张开 (200k) 横向位移 Ux 与直裂纹演化</figcaption></figure><figure><img src="../../Thesis_Figures_Archive/03_Ch5_2_BrazilSplit/Brazil_v3_fig1_3way_sigma_Uy.png" alt="图 5-1d 三方法正式对比：共生定版 D_v3 vs. 全盘纯 DEM (d50_fin_b255) vs. LS-DYNA (CDPM4) 及旧基准 D 应力-位移曲线"><figcaption>图 5-1d 三方法正式对比：共生定版 D_v3 vs. 全盘纯 DEM (d50_fin_b255) vs. LS-DYNA (CDPM4) 及旧基准 D 应力-位移曲线</figcaption></figure><figure><img src="../../Thesis_Figures_Archive/03_Ch5_2_BrazilSplit/Brazil_v3_fig2_wings_coupling.png" alt="图 5-1e 两翼耦合应变能/动能闭合、左右翼对称张开位移与 140k 中央贯通断键分布（|x|<5mm 占 92.8%）"><figcaption>图 5-1e 两翼耦合应变能/动能闭合、左右翼对称张开位移与 140k 中央贯通断键分布（|x|<5mm 占 92.8%）</figcaption></figure></div>
+      
+        <div class="gif-box">
+          <div class="gif-tag">LIVE ANIMATION · 循环 GIF 动态演示（点击放大）</div><br>
+          <img src="../gifs/04b_Ch5_2a_BrazilSplit_Ux_PPTstyle.gif" alt="动画 5-1a【PPT 蓝绿对称张开风】D_v3 (WP3-A) 13 帧全过程横向位移 Ux 与中央直裂纹演化循环 GIF（另见同目录深蓝猩红断键版 04_Ch5_2a_BrazilSplit.gif）">
+          <figcaption>动画 5-1a【PPT 蓝绿对称张开风】D_v3 (WP3-A) 13 帧全过程横向位移 Ux 与中央直裂纹演化循环 GIF（另见同目录深蓝猩红断键版 04_Ch5_2a_BrazilSplit.gif）</figcaption>
+        </div>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. 与论文理论解 / 实验文献定量对比验证与阶段结论</h2>
+      <table><thead><tr><th>对比方案</th><th>峰值 σ (MPa)</th><th>峰值 Fy (N)</th><th>峰位 Uy (mm)</th><th>相对旧基准 D</th><th>相对 LS-DYNA</th><th>相对纯 DEM</th><th>两翼损伤 / 裂纹集中度</th></tr></thead><tbody><tr><td>旧正式基准 D (±9.75, E=8G)</td><td>0.7848</td><td>1,541.0</td><td>0.252 (126k)</td><td>0.00%</td><td>-17.30%</td><td>-22.42%</td><td>0（但 40k 界面早脱）</td></tr><tr><td>过程基线 WP2-B (±16, sig_t=2.55)</td><td>0.8344</td><td>1,638.4</td><td>0.244 (122k)</td><td>+6.32%</td><td>-12.07%</td><td>-17.52%</td><td>0 / 中央断键 88.4%</td></tr><tr><td><strong>共生定版 D_v3 (WP3-A)</strong></td><td><strong>1.0021</strong></td><td><strong>1,967.6</strong></td><td><strong>0.268 (134k)</strong></td><td><strong>+27.69%</strong></td><td><strong>+5.60%</strong></td><td><strong>-0.94%</strong></td><td><strong>0 / 中央断键 92.8%</strong></td></tr><tr><td>全盘纯 DEM d50_fin_b255</td><td>1.0116</td><td>1,986.3</td><td>0.252 (126k)</td><td>+28.90%</td><td>+6.60%</td><td>0.00%</td><td>全盘参照基准</td></tr><tr><td>LS-DYNA (CDPM4)</td><td>0.9490</td><td>1,863.0</td><td>0.092</td><td>+20.92%</td><td>0.00%</td><td>-6.19%</td><td>连续体宏观参照</td></tr></tbody></table>
+      <div class="highlight"><strong>阶段验收核心结论：</strong>巴西劈裂共生定版 D_v3 (WP3-A) 已实现论文级全面闭环验收：峰值抗拉强度 1.0021 MPa 相对全盘纯 DEM（1.0116 MPa）仅差 -0.94%、相对 LS-DYNA（0.9490 MPa）仅 +5.60%，全程两翼零损伤、无界面早脱、中央 |x|<5 mm 直裂纹占比高达 92.8% 且两翼完美对称张开。</div>
+    </section>
+  </main>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src=""></div>
+<script>
+document.querySelectorAll('figure img, .gif-box img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  });
+});
+</script>
+
+</body>
+</html>

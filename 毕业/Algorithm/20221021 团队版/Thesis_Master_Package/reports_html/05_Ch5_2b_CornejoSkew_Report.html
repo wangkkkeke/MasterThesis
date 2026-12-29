@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cornejo 斜界面三点弯梁三维 I+III 空间螺旋断裂验证（§5.2b） — 阶段汇报手册</title>
+<style>
+:root {
+  --primary: #1a4b84;
+  --primary-light: #e8f0fa;
+  --accent: #c62828;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dde3ee;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.72;
+}
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px; background: #102a43; color: #e2e8f0; padding: 24px 18px;
+  position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 6px; color: #fff; letter-spacing: 0.4px; }
+.sidebar .sub { font-size: 12px; color: #9fb3c8; margin-bottom: 18px; }
+.sidebar a {
+  display: block; color: #d9e2ec; text-decoration: none; padding: 8px 11px;
+  border-radius: 6px; font-size: 13.5px; margin-bottom: 4px; transition: background 0.18s;
+}
+.sidebar a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.sidebar a.back { background: #1a4b84; color: #fff; font-weight: 600; margin-bottom: 16px; text-align: center; }
+.main { margin-left: 260px; flex: 1; padding: 32px 44px 64px; max-width: 1240px; }
+.hero {
+  background: linear-gradient(135deg, #102a43 0%, #1a4b84 100%);
+  color: #fff; padding: 28px 32px; border-radius: 12px; margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(16,42,67,0.14);
+}
+.hero .badge {
+  display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 10px;
+  border-radius: 999px; font-size: 12px; margin-bottom: 8px;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 24px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #dce8f5; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .val { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+.kpi .note { font-size: 11.5px; color: #4b5563; margin-top: 2px; }
+section.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+section.card h2 {
+  margin: 0 0 14px; font-size: 18px; color: var(--primary);
+  border-left: 4px solid var(--primary); padding-left: 11px;
+}
+section.card h3 { margin: 16px 0 8px; font-size: 15px; color: #243b53; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--primary-light); color: #102a43; font-weight: 600; }
+tr:nth-child(even) td { background: #fafcff; }
+.path-box {
+  background: #f1f5f9; border-left: 3px solid #3b82f6; padding: 9px 14px;
+  font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
+  border-radius: 4px; margin: 8px 0; word-break: break-all;
+}
+.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-top: 12px; }
+figure {
+  margin: 0; background: #fcfdff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+figure img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+figcaption { font-size: 12.5px; color: #4b5563; margin-top: 8px; line-height: 1.5; }
+.gif-box {
+  border: 2px solid #1a4b84; background: #f8fbff; border-radius: 10px; padding: 14px;
+  text-align: center; margin-top: 16px;
+}
+.gif-box .gif-tag {
+  display: inline-block; background: #c62828; color: #fff; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-weight: 600;
+}
+.gif-box img { max-width: 86%; border-radius: 6px; cursor: zoom-in; }
+ul.steps { padding-left: 20px; margin: 8px 0; }
+ul.steps li { margin-bottom: 6px; }
+.highlight { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 11px 15px; border-radius: 6px; margin: 12px 0; font-size: 13.8px; }
+/* Lightbox */
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+  z-index: 9999; align-items: center; justify-content: center; padding: 24px;
+}
+#lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; background: #fff; }
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 12px; max-width: 100%; }
+  section.card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="back" href="index.html">← 返回全论文算例总览</a>
+    <h2>第五章 §5.2b</h2>
+    <div class="sub">Cornejo 斜界面三维 I+III 断裂</div>
+    <a href="#s1">1. 前期文献与基准对标</a>
+    <a href="#s2">2. 算法实现与工程路径</a>
+    <a href="#s3">3. 几何建模与网格离散</a>
+    <a href="#s4">4. 材料参数配置</a>
+    <a href="#s5">5. 计算参数与求解设置</a>
+    <a href="#s6">6. 边界条件与加载方案</a>
+    <a href="#s7">7. 后处理与 ParaView/Origin</a>
+    <a href="#s8">8. 可视化静帧与 GIF 演示</a>
+    <a href="#s9">9. 理论/文献对标与结论</a>
+  </nav>
+  <main class="main">
+    <div class="hero">
+      <div class="badge">第五章 §5.2b · FEM–DEM 局部共生阶段汇报手册</div>
+      <h1>Cornejo 斜界面三点弯梁三维 I+III 空间螺旋断裂验证（§5.2b）</h1>
+      <p>对标 Cornejo 经典三维斜切口三点弯梁（246 × 60 × 10 mm），在存在斜向耦合界面的严苛构型下验证三维空间螺旋扭转裂纹扩展能力。</p>
+    </div>
+
+    <div class="kpi-grid"><div class="kpi"><div class="label">梁体几何尺寸</div><div class="val">246 × 60 × 10 mm</div><div class="note">薄壁三维斜切口三点弯梁</div></div><div class="kpi"><div class="label">断裂模式</div><div class="val">三维 I+III 复合</div><div class="note">清晰空间螺旋扭转裂纹面</div></div><div class="kpi"><div class="label">斜界面考验</div><div class="val">斜向 FEM–DEM 界面</div><div class="note">全程无界面虚裂与脱粘</div></div><div class="kpi"><div class="label">可视化存档</div><div class="val">双视角 3D VTK + GIF</div><div class="note">半透明颗粒清晰透视裂纹面</div></div></div>
+
+    <section class="card" id="s1">
+      <h2>1. 前期文献调研与基准对标</h2>
+      <ul class="steps"><li><strong>对标基准</strong>：Cornejo 等经典的斜切口/斜界面三点弯梁三维复合断裂基准（尺寸 246 × 60 × 10 mm），用于检验数值方法在纯 I 型之外捕捉三维空间扭转裂纹面的能力。</li><li><strong>核心验证目标</strong>：检验当 FEM–DEM 耦合界面呈倾斜布置（非正交于主应力方向）时，界面传递复合弯剪应力的稳定性以及裂纹在 DEM 域内自由偏转扩展的保真度。</li></ul>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. 算法实现路径与关键工程排雷</h2>
+      <ul class="steps"><li>建立 246 × 60 × 10 mm 三维斜界面三点弯梁模型，中央含斜切口区域布置显式 DEM 颗粒域，两侧梁臂为连续体 FEM 网格。</li><li>执行显式动态/准静态三点弯加载（算例 Cornejo_skew_v01_stage3b_fracture_ct11），完整捕捉起裂、三维偏转与贯通断裂。</li></ul>
+      <div class="path-box"><strong>原始仿真数据目录：</strong>D:\WK\毕业\Algorithm\20221021 团队版\out-Cornejo_skew_v01_stage3b_fracture_ct11</div>
+      <div class="path-box"><strong>建模 / 后处理脚本：</strong>D:\WK\毕业\Algorithm\20221021 团队版\build_all_thesis_geom_and_vtk.py (build_04_cornejo)</div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. 几何建模步骤与网格 / 颗粒离散</h2>
+      <ul class="steps"><li>总长 246 mm、高 60 mm、厚 10 mm；跨中底部设置斜切口。</li><li>斜向划分中央 DEM 断裂区与两侧 FEM 连续体臂，消除斜界面颗粒-四面体干涉并自动建立面粘结。</li></ul>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/04_Ch5_2b_CornejoSkew/combo_cornejo_geometry.png" alt="图 5-2b1 Cornejo 斜界面三点弯梁几何构型与斜耦合界面示意图"><figcaption>图 5-2b1 Cornejo 斜界面三点弯梁几何构型与斜耦合界面示意图</figcaption></figure></div>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. 材料参数配置（连续体 FEM + 离散元 DEM + 界面面键）</h2>
+      <table><thead><tr><th>子域</th><th>本构说明</th><th>核心作用</th></tr></thead><tbody><tr><td>两侧 FEM 梁臂</td><td>三维线弹性 C3D4</td><td>承担三点弯远场弯矩与支座反力</td></tr><tr><td>中央 DEM 断裂区</td><td>平行粘结模型</td><td>自由捕捉三维 I+III 空间螺旋裂纹面</td></tr><tr><td>斜向耦合界面</td><td>FEM–DEM 面粘结</td><td>承受法向与切向复合传力，零虚裂</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. 计算参数与求解器设置</h2>
+      <table><thead><tr><th>计算参数</th><th>配置说明</th></tr></thead><tbody><tr><td>求解器</td><td>FemDem.exe Build 8.7.97（12 核 CPU 并行）</td></tr><tr><td>加载方式</td><td>顶部跨中三点弯向下位移控制，底部双支座简支约束</td></tr><tr><td>输出文件</td><td>全时程 M / dem-particles / dem-bonds VTK 与支座/压头监控 CSV</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. 边界条件与加载方案</h2>
+      <ul class="steps"><li>梁底左右对称简支约束，允许梁端自由转动。</li><li>梁顶跨中施加准静态竖向向下加载，使斜切口尖端同时处于张开（Mode I）与反平面撕裂（Mode III）复合应力场。</li></ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. 后处理数据提取、Origin 曲线与 ParaView 实操</h2>
+      <ul class="steps"><li>提取跨中荷载-挠度曲线汇总至 Origin_Ch5_2b_CornejoSkew.xlsx。</li><li>在 PyVista / ParaView 中将 DEM 颗粒设为半透明（Opacity=0.45）并以亮红管线高亮断裂粘结键，直观展示三维空间扭转裂纹面。</li></ul>
+      <div class="path-box"><strong>Origin 三行头数据包：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Thesis_Origin_Data\Origin_Ch5_2b_CornejoSkew.xlsx</div>
+      <div class="highlight"><strong>ParaView 复现要点：</strong>打开 out-Cornejo_skew_v01_stage3b_fracture_ct11\；FEM 与 DEM 均设为半透明（Opacity 0.45~0.55），断键 Threshold (broken>0.5) 亮红 Line Width=4.0，采用斜 35° 三维轴测视角清晰透视空间螺旋裂纹面。</div>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. 结果可视化展示（3D VTK 静帧 + 定量曲线 + 循环 GIF）</h2>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/04_Ch5_2b_CornejoSkew/combo_cornejo_vtk_evolution.png" alt="图 5-2b2 Cornejo 斜界面三点弯梁三维空间断裂 3D VTK 实景效果图"><figcaption>图 5-2b2 Cornejo 斜界面三点弯梁三维空间断裂 3D VTK 实景效果图</figcaption></figure><figure><img src="assets/curve_Cornejo_FD.png" alt="图 5-2b3 Cornejo 斜界面三点弯荷载-位移响应曲线"><figcaption>图 5-2b3 Cornejo 斜界面三点弯荷载-位移响应曲线</figcaption></figure></div>
+      
+        <div class="gif-box">
+          <div class="gif-tag">LIVE ANIMATION · 循环 GIF 动态演示（点击放大）</div><br>
+          <img src="../gifs/05_Ch5_2b_Cornejo_SkewFracture.gif" alt="动画 5-2b Cornejo 斜界面三点弯三维 I+III 空间裂纹演化循环 GIF">
+          <figcaption>动画 5-2b Cornejo 斜界面三点弯三维 I+III 空间裂纹演化循环 GIF</figcaption>
+        </div>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. 与论文理论解 / 实验文献定量对比验证与阶段结论</h2>
+      <table><thead><tr><th>验证内容</th><th>实测结果</th><th>结论</th></tr></thead><tbody><tr><td>三维裂纹路径</td><td>自斜切口尖端起裂并发生空间螺旋偏折直至顶部压头下方</td><td>与经典三维复合断裂规律一致</td></tr><tr><td>斜耦合界面稳定性</td><td>斜向 FEM–DEM 界面全程承受复合弯剪载荷且零虚裂</td><td>界面算法鲁棒性达标</td></tr></tbody></table>
+      <div class="highlight"><strong>阶段验收核心结论：</strong>Cornejo 斜界面算例证明了局部共生方法在非正交斜界面与三维 I+III 复合断裂耦合场景下依然保持高度的数值稳定与裂纹形态保真度。</div>
+    </section>
+  </main>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src=""></div>
+<script>
+document.querySelectorAll('figure img, .gif-box img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  });
+});
+</script>
+
+</body>
+</html>

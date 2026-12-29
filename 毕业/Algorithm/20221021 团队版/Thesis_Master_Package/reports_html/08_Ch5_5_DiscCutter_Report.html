@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TBM 盘形滚刀三维滚动破岩工程应用验证（局部共生 vs. 全域纯 DEM） — 阶段汇报手册</title>
+<style>
+:root {
+  --primary: #1a4b84;
+  --primary-light: #e8f0fa;
+  --accent: #c62828;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dde3ee;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.72;
+}
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px; background: #102a43; color: #e2e8f0; padding: 24px 18px;
+  position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 6px; color: #fff; letter-spacing: 0.4px; }
+.sidebar .sub { font-size: 12px; color: #9fb3c8; margin-bottom: 18px; }
+.sidebar a {
+  display: block; color: #d9e2ec; text-decoration: none; padding: 8px 11px;
+  border-radius: 6px; font-size: 13.5px; margin-bottom: 4px; transition: background 0.18s;
+}
+.sidebar a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.sidebar a.back { background: #1a4b84; color: #fff; font-weight: 600; margin-bottom: 16px; text-align: center; }
+.main { margin-left: 260px; flex: 1; padding: 32px 44px 64px; max-width: 1240px; }
+.hero {
+  background: linear-gradient(135deg, #102a43 0%, #1a4b84 100%);
+  color: #fff; padding: 28px 32px; border-radius: 12px; margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(16,42,67,0.14);
+}
+.hero .badge {
+  display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 10px;
+  border-radius: 999px; font-size: 12px; margin-bottom: 8px;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 24px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #dce8f5; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .val { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+.kpi .note { font-size: 11.5px; color: #4b5563; margin-top: 2px; }
+section.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+section.card h2 {
+  margin: 0 0 14px; font-size: 18px; color: var(--primary);
+  border-left: 4px solid var(--primary); padding-left: 11px;
+}
+section.card h3 { margin: 16px 0 8px; font-size: 15px; color: #243b53; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--primary-light); color: #102a43; font-weight: 600; }
+tr:nth-child(even) td { background: #fafcff; }
+.path-box {
+  background: #f1f5f9; border-left: 3px solid #3b82f6; padding: 9px 14px;
+  font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
+  border-radius: 4px; margin: 8px 0; word-break: break-all;
+}
+.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-top: 12px; }
+figure {
+  margin: 0; background: #fcfdff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+figure img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+figcaption { font-size: 12.5px; color: #4b5563; margin-top: 8px; line-height: 1.5; }
+.gif-box {
+  border: 2px solid #1a4b84; background: #f8fbff; border-radius: 10px; padding: 14px;
+  text-align: center; margin-top: 16px;
+}
+.gif-box .gif-tag {
+  display: inline-block; background: #c62828; color: #fff; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-weight: 600;
+}
+.gif-box img { max-width: 86%; border-radius: 6px; cursor: zoom-in; }
+ul.steps { padding-left: 20px; margin: 8px 0; }
+ul.steps li { margin-bottom: 6px; }
+.highlight { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 11px 15px; border-radius: 6px; margin: 12px 0; font-size: 13.8px; }
+/* Lightbox */
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+  z-index: 9999; align-items: center; justify-content: center; padding: 24px;
+}
+#lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; background: #fff; }
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 12px; max-width: 100%; }
+  section.card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="back" href="index.html">← 返回全论文算例总览</a>
+    <h2>第五章 §5.5</h2>
+    <div class="sub">TBM 滚刀三维滚动破岩工程应用</div>
+    <a href="#s1">1. 前期文献与基准对标</a>
+    <a href="#s2">2. 算法实现与工程路径</a>
+    <a href="#s3">3. 几何建模与网格离散</a>
+    <a href="#s4">4. 材料参数配置</a>
+    <a href="#s5">5. 计算参数与求解设置</a>
+    <a href="#s6">6. 边界条件与加载方案</a>
+    <a href="#s7">7. 后处理与 ParaView/Origin</a>
+    <a href="#s8">8. 可视化静帧与 GIF 演示</a>
+    <a href="#s9">9. 理论/文献对标与结论</a>
+  </nav>
+  <main class="main">
+    <div class="hero">
+      <div class="badge">第五章 §5.5 · FEM–DEM 局部共生阶段汇报手册</div>
+      <h1>TBM 盘形滚刀三维滚动破岩工程应用验证（局部共生 vs. 全域纯 DEM）</h1>
+      <p>面向硬岩隧道掘进机（TBM）滚刀压剪滚压破岩大尺度工程问题，验证局部共生模型在三维滚动接触、局部压碎核形成与远场围岩弹性支撑中的工程实用性。</p>
+    </div>
+
+    <div class="kpi-grid"><div class="kpi"><div class="label">工程应用场景</div><div class="val">TBM 盘形滚刀破岩</div><div class="note">三维滚动 + 贯入复合破岩</div></div><div class="kpi"><div class="label">对比方案</div><div class="val">局部共生 vs 全域纯 DEM</div><div class="note">同工况 st158 严格对照</div></div><div class="kpi"><div class="label">近场破岩机理</div><div class="val">压碎核 + 侧向裂纹</div><div class="note">清晰捕捉滚道破碎槽形态</div></div><div class="kpi"><div class="label">远场降维收益</div><div class="val">大幅压缩远场颗粒</div><div class="note">显著提升大尺度工程可算性</div></div></div>
+
+    <section class="card" id="s1">
+      <h2>1. 前期文献调研与基准对标</h2>
+      <ul class="steps"><li><strong>工程背景</strong>：TBM 滚刀破岩属于典型的“近场强非连续破碎 + 远场大体积弹性围岩支撑”多尺度岩土工程问题，全域纯 DEM 计算成本高昂，而纯 FEM 难以描述岩屑剥落。</li><li><strong>核心验证目标</strong>：对比局部共生模型（滚道近场 DEM + 远场围岩 FEM）与全域纯 DEM 模型在滚刀三向破岩力、岩石破碎槽形态及计算规模上的高度一致性。</li></ul>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. 算法实现路径与关键工程排雷</h2>
+      <ul class="steps"><li>建立三维刚性/弹性盘形滚刀与大尺度岩体耦合模型，仅在滚刀贯入与滚压路径下方局部加密布置显式 DEM 颗粒域，外围与底部大体积围岩采用 C3D4 连续体网格。</li><li>同工况运行局部共生算例（disc_cutter_roll_sym_iface2_e104_full_st158）与全域纯 DEM 参照算例（disc_cutter_roll_dem_formal_full_st158）。</li></ul>
+      <div class="path-box"><strong>原始仿真数据目录：</strong>D:\WK\毕业\Algorithm\20221021 团队版\out-disc_cutter_roll_sym_iface2_e104_full_st158 (及全域参照 out-disc_cutter_roll_dem_formal_full_st158)</div>
+      <div class="path-box"><strong>建模 / 后处理脚本：</strong>D:\WK\毕业\Algorithm\20221021 团队版\build_all_thesis_geom_and_vtk.py (build_06_disc_cutter)</div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. 几何建模步骤与网格 / 颗粒离散</h2>
+      <ul class="steps"><li>建立三维盘形滚刀与块状硬岩试体模型，设定贯入深度与滚压行程。</li><li>局部共生方案在滚刀下方破岩槽区域布置密排 DEM 颗粒，外周与底层岩体以 C3D4 四面体包裹并通过底部及侧面 FEM–DEM 面粘结可靠传力。</li></ul>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/06_Ch5_5_DiscCutter/combo_cutter_geometry.png" alt="图 5-5a TBM 滚刀三维滚动破岩局部 FEM–DEM 共生几何构型示意图"><figcaption>图 5-5a TBM 滚刀三维滚动破岩局部 FEM–DEM 共生几何构型示意图</figcaption></figure></div>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. 材料参数配置（连续体 FEM + 离散元 DEM + 界面面键）</h2>
+      <table><thead><tr><th>组件</th><th>离散与本构类型</th><th>功能定位</th></tr></thead><tbody><tr><td>TBM 盘形滚刀</td><td>刚性/高刚度金属网格</td><td>施加恒定贯入深度并沿滚道平动+自转滚动</td></tr><tr><td>近场破碎带岩体</td><td>显式 DEM + 平行粘结</td><td>模拟刀刃下压碎核、拉剪裂纹萌生与岩屑飞溅</td></tr><tr><td>远场围岩</td><td>三维线弹性 C3D4 FEM</td><td>提供真实半无限弹性边界刚度与波耗散支撑</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. 计算参数与求解器设置</h2>
+      <table><thead><tr><th>计算参数</th><th>配置说明</th></tr></thead><tbody><tr><td>求解器</td><td>FemDem.exe Build 8.7.97（12 核 CPU 显式并行）</td></tr><tr><td>对比工况</td><td>局部共生（sym_iface2_e104_full_st158）vs 全域纯 DEM（dem_formal_full_st158）</td></tr><tr><td>数据监控</td><td>实时记录滚刀垂直推力、滚动力、侧向力 CSV 及全时程三维破碎 VTK</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. 边界条件与加载方案</h2>
+      <ul class="steps"><li>岩体底部与四周远场边界施加法向约束，模拟真实隧道掌子面半无限围岩约束。</li><li>滚刀以设定贯入度沿预定滚道进行平移与自转耦合滚动破岩。</li></ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. 后处理数据提取、Origin 曲线与 ParaView 实操</h2>
+      <ul class="steps"><li>对比局部共生与全域纯 DEM 滚刀破岩力监控 CSV，验证法向推力与滚动力的统计一致性。</li><li>利用 PyVista / ParaView 渲染滚压中段与末态 3D 破碎槽，对比局部共生与全域纯 DEM 破碎区范围。</li></ul>
+      <div class="path-box"><strong>Origin 三行头数据包：</strong>D:\WK\毕业\Algorithm\20221021 团队版\out-disc_cutter_roll_sym_iface2_e104_full_st158\zMonitor-Node-*.csv</div>
+      <div class="highlight"><strong>ParaView 复现要点：</strong>打开 out-disc_cutter_roll_sym_iface2_e104_full_st158\；滚刀深灰金属色，远场 FEM 浅蓝，DEM 颗粒按位移/速度着色，断键 Threshold (broken>0.5) 亮红高亮；采用斜 35° 三维轴测视角俯瞰破碎槽。</div>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. 结果可视化展示（3D VTK 静帧 + 定量曲线 + 循环 GIF）</h2>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/06_Ch5_5_DiscCutter/combo_cutter_vtk_sym_vs_dem.png" alt="图 5-5b TBM 滚刀滚动破岩局部 FEM–DEM 共生与全域纯 DEM 3D VTK 实景对比图"><figcaption>图 5-5b TBM 滚刀滚动破岩局部 FEM–DEM 共生与全域纯 DEM 3D VTK 实景对比图</figcaption></figure></div>
+      
+        <div class="gif-box">
+          <div class="gif-tag">LIVE ANIMATION · 循环 GIF 动态演示（点击放大）</div><br>
+          <img src="../gifs/07_Ch5_5_DiscCutter_Symbiotic.gif" alt="动画 5-5 TBM 盘形滚刀三维滚动破岩（局部共生）14 帧循环 GIF">
+          <figcaption>动画 5-5 TBM 盘形滚刀三维滚动破岩（局部共生）14 帧循环 GIF</figcaption>
+        </div>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. 与论文理论解 / 实验文献定量对比验证与阶段结论</h2>
+      <table><thead><tr><th>验证维度</th><th>局部共生 vs 全域纯 DEM 对比</th><th>结论</th></tr></thead><tbody><tr><td>破岩槽与破碎形态</td><td>滚道下方压碎核与侧向扩展破碎区形态高度一致</td><td>近场机理保真</td></tr><tr><td>远场界面稳定性</td><td>底部及侧面大面积耦合界面承受高脉冲滚压荷载且零虚裂</td><td>工程鲁棒性强</td></tr><tr><td>大尺度工程可扩展性</td><td>仅在破岩区局部布置颗粒，为多滚刀协同与全断面刀盘仿真铺路</td><td>工程价值显著</td></tr></tbody></table>
+      <div class="highlight"><strong>阶段验收核心结论：</strong>TBM 滚刀三维滚动破岩算例成功将局部 FEM–DEM 共生方法从实验室标准件拓展至复杂三维工程破岩场景，证明了该方法在大尺度岩土/隧道工程中的高精度与显著降维优势。</div>
+    </section>
+  </main>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src=""></div>
+<script>
+document.querySelectorAll('figure img, .gif-box img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  });
+});
+</script>
+
+</body>
+</html>

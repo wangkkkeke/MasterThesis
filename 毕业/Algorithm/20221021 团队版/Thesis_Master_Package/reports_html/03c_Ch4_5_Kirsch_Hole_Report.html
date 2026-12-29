@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirsch（1898）圆孔应力集中跨共生界面验证 — 阶段汇报手册</title>
+<style>
+:root {
+  --primary: #1a4b84;
+  --primary-light: #e8f0fa;
+  --accent: #c62828;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dde3ee;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.72;
+}
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px; background: #102a43; color: #e2e8f0; padding: 24px 18px;
+  position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 6px; color: #fff; letter-spacing: 0.4px; }
+.sidebar .sub { font-size: 12px; color: #9fb3c8; margin-bottom: 18px; }
+.sidebar a {
+  display: block; color: #d9e2ec; text-decoration: none; padding: 8px 11px;
+  border-radius: 6px; font-size: 13.5px; margin-bottom: 4px; transition: background 0.18s;
+}
+.sidebar a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.sidebar a.back { background: #1a4b84; color: #fff; font-weight: 600; margin-bottom: 16px; text-align: center; }
+.main { margin-left: 260px; flex: 1; padding: 32px 44px 64px; max-width: 1240px; }
+.hero {
+  background: linear-gradient(135deg, #102a43 0%, #1a4b84 100%);
+  color: #fff; padding: 28px 32px; border-radius: 12px; margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(16,42,67,0.14);
+}
+.hero .badge {
+  display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 10px;
+  border-radius: 999px; font-size: 12px; margin-bottom: 8px;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 24px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #dce8f5; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .val { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+.kpi .note { font-size: 11.5px; color: #4b5563; margin-top: 2px; }
+section.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+section.card h2 {
+  margin: 0 0 14px; font-size: 18px; color: var(--primary);
+  border-left: 4px solid var(--primary); padding-left: 11px;
+}
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--primary-light); color: #102a43; font-weight: 600; }
+tr:nth-child(even) td { background: #fafcff; }
+.path-box {
+  background: #f1f5f9; border-left: 3px solid #3b82f6; padding: 9px 14px;
+  font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
+  border-radius: 4px; margin: 8px 0; word-break: break-all;
+}
+.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-top: 12px; }
+figure {
+  margin: 0; background: #fcfdff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+figure img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+figcaption { font-size: 12.5px; color: #4b5563; margin-top: 8px; line-height: 1.5; }
+.gif-box {
+  border: 2px solid #1a4b84; background: #f8fbff; border-radius: 10px; padding: 14px;
+  text-align: center; margin-top: 16px;
+}
+.gif-box .gif-tag {
+  display: inline-block; background: #c62828; color: #fff; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-weight: 600;
+}
+.gif-box img { max-width: 86%; border-radius: 6px; cursor: zoom-in; }
+ul.steps { padding-left: 20px; margin: 8px 0; }
+ul.steps li { margin-bottom: 6px; }
+.highlight { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 11px 15px; border-radius: 6px; margin: 12px 0; font-size: 13.8px; }
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+  z-index: 9999; align-items: center; justify-content: center; padding: 24px;
+}
+#lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; background: #fff; }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="back" href="index.html">← 返回全论文算例总览</a>
+    <h2>第四章 §4.5</h2>
+    <div class="sub">Kirsch 圆孔应力集中跨界面验证</div>
+    <a href="#s1">1. 前期文献与基准对标</a>
+    <a href="#s2">2. 算法实现与工程排雷</a>
+    <a href="#s3">3. 几何建模与网格离散</a>
+    <a href="#s4">4. 材料参数配置</a>
+    <a href="#s5">5. 计算参数与求解设置</a>
+    <a href="#s6">6. 边界条件与加载方案</a>
+    <a href="#s7">7. 后处理与 ParaView/Origin</a>
+    <a href="#s8">8. 可视化静帧与 GIF 演示</a>
+    <a href="#s9">9. 理论对标与阶段结论</a>
+  </nav>
+  <main class="main">
+    <div class="hero">
+      <div class="badge">第四章 §4.5 · FEM–DEM 局部共生阶段汇报手册</div>
+      <h1>Kirsch（1898）经典圆孔应力集中跨共生界面验证（K0 / K1 / K2）</h1>
+      <p>对标 Kirsch (1898) / Timoshenko & Goodier (1970) 双向不等压（K0 = 0.5）含圆孔弹性板解析解，检验“近孔局部 HCP DEM 核 + 远场 C3D4 FEM 围岩”在 5:1 环向应力集中、面内剪应力与四面封闭竖直共生界面下的位移连续与应力保真度。</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="label">远场反力 Fy（相对纯 FEM）</div><div class="val">48.150 kN (-2.35%)</div><div class="note">K2 零调参继承 P1 压缩标定</div></div>
+      <div class="kpi"><div class="label">拱顶孔边径向收敛 u_r</div><div class="val">-24.99 μm (-0.44%)</div><div class="note">vs K0 纯 FEM -25.10 μm</div></div>
+      <div class="kpi"><div class="label">双向静力平衡闭合误差</div><div class="val">0.000% / 0.000%</div><div class="note">等效侧压比 K0_eff = 0.4938</div></div>
+      <div class="kpi"><div class="label">四面耦合界面与粘结状态</div><div class="val">0 / 25,702 断键</div><div class="note">四壁 25.0 μm 对称粘结零脱粘</div></div>
+    </div>
+
+    <section class="card" id="s1">
+      <h2>1. 前期文献调研与经典基准对标</h2>
+      <ul class="steps">
+        <li><strong>经典理论出处</strong>：Kirsch (1898) 含圆孔无限大弹性板应力集中解析解；Timoshenko &amp; Goodier (1970)《Theory of Elasticity》；Brady &amp; Brown (2004)《Rock Mechanics for Underground Mining》。</li>
+        <li><strong>双向不等压 K0 = 0.5 工况设计</strong>：竖向远场压应力 σ_y∞ = -20.0 MPa、侧向 σ_x∞ = -10.0 MPa，孔边起拱线（θ=0°）环向压应力集中至 -50.0 MPa（SCF = 2.5），拱顶（θ=90°）为 -10.0 MPa（5:1 环向梯度 + 完整面内剪应力 τ_rθ），且全域严格受压以规避零间隙 HCP 拉压双线性混杂干扰。</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. 算法实现路径与关键工程排雷</h2>
+      <ul class="steps">
+        <li><strong>四壁净隙硬对齐排雷</strong>：初版固定内腔 ±40.000 mm 时 HCP 晶格余数在 +X/+Y 两壁留下 ~1.68 mm 空隙导致单侧未粘结；修订后将内腔精确对齐至对称 HCP 外包络（DX = 40.025 mm, DY = 40.246 mm），实测四壁净隙严格为 <strong>-X = 25.0 μm, +X = 25.0 μm, -Y = 24.9 μm, +Y = 24.9 μm</strong>，四面 100% 牢靠粘结。</li>
+        <li><strong>面内各向同性取向冻结</strong>：HCP [0001] 轴沿板厚 Z 向堆叠 5 层，使 X–Y 平面为弹性各向同性 (0001) 基面，消除 θ=0° 与 θ=90° 方向性刚度偏差。</li>
+      </ul>
+      <div class="path-box"><strong>原始仿真数据目录：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Ch4_5_Kirsch_Hole_V100_Bundle\ (out-K0_PureFEM_ct11, out-K1_Sym_Raw_ct11, out-K2_Sym_Match_ct11)</div>
+      <div class="path-box"><strong>建模与验收脚本：</strong>build_kirsch_benchmark.py &amp; Thesis_Master_Package\scripts\analyze_ch4_5_kirsch_hole.py</div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. 几何建模步骤与网格 / 颗粒离散</h2>
+      <ul class="steps">
+        <li><strong>整体尺寸</strong>：240 × 240 × 10.695 mm³，中心圆孔半径 a = 15.0 mm（L/a = 8.0）。</li>
+        <li><strong>纯 FEM 参照（K0）</strong>：水密共节点四象限 O-grid 圆孔网格 + 外围渐变网格，共 1,512 节点、4,520 个 C3D4 单元。</li>
+        <li><strong>局部共生模型（K1 / K2）</strong>：外围 2,600 个 C3D4 单元 + 近孔方形区域 5,016 颗零重叠 HCP 球体（r = 1.25 mm，φ = 0.6689，25,702 根平行粘结键）。</li>
+      </ul>
+      <div class="fig-grid">
+        <figure><img src="../../Thesis_Figures_Archive/09_Ch4_5_Kirsch_Hole/combo_kirsch_geometry.png" alt="图 4-5a Kirsch 圆孔局部共生模型几何构型与孔边环向压应力分布示意图"><figcaption>图 4-5a Kirsch 圆孔局部共生模型几何构型与孔边环向压应力分布示意图</figcaption></figure>
+        <figure><img src="../../Thesis_Figures_Archive/09_Ch4_5_Kirsch_Hole/combo_kirsch_vtk_field.png" alt="图 4-5b K0 纯 FEM 与 K2 标定共生末态位移幅值 |U| 无水印 3D VTK 同色标对比图"><figcaption>图 4-5b K0 纯 FEM 与 K2 标定共生末态位移幅值 |U| 无水印 3D VTK 同色标对比图</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. 材料参数配置（连续体 FEM + 离散元 DEM）</h2>
+      <table>
+        <thead><tr><th>子域 / 工况</th><th>核心参数</th><th>取值</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>远场 FEM 围岩</td><td>E / ν / ρ</td><td>28.0 GPa / 0.25 / 2,400 kg/m³</td><td>与 §4.1 / §4.4 统一弹性参数标尺</td></tr>
+          <tr><td>近孔 DEM（K1_Sym_Raw）</td><td>r / k_n / k_t</td><td>1.25 mm / 5.498e7 / 2.199e7 N/m</td><td>未标定原始估算刚度（偏刚 +8.44%，21 虚假断键）</td></tr>
+          <tr><td>近孔 DEM（K2_Sym_Match）</td><td>r / k_n / k_t</td><td>1.25 mm / 2.174e7 / 8.698e6 N/m</td><td>零调参直接继承 §4.1 P1 压缩标定（-2.35%，0 断键）</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. 计算参数与求解器设置</h2>
+      <table>
+        <thead><tr><th>计算参数</th><th>V100 定版配置</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>求解器与硬件</td><td>FemDem.exe Build 8.7.97, Tesla V100-32GB</td><td>CalulationType = 11（GPU 显式并行）</td></tr>
+          <tr><td>时间步长与步数</td><td>Δt = 1.0×10⁻⁷ s，25,000 步（2.5 ms）</td><td>每 2,500 步输出 VTK，四外边监控反力 CSV</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. 边界条件与加载方案</h2>
+      <ul class="steps">
+        <li>四条外边界施加对应平面应力远场应变（ε_y∞ = -625.0 με, ε_x∞ = -178.6 με）的对称内缩速度控制位移（u_y = ±75.0 μm, u_x = ±21.43 μm），切向自由滑动避免角部锁定。</li>
+        <li>仅在外周中面 z = T/2 约束 u_z = 0 消除刚体平动，保持严格平面应力状态（实测远场 σ_zz ≈ 0.001 MPa）。</li>
+      </ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. 后处理数据提取与 Origin / ParaView 实操</h2>
+      <div class="path-box"><strong>Origin 三行头数据包：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Thesis_Origin_Data\Origin_Ch4_5_Kirsch_Hole.xlsx（含 Springline_ur / Crown_ur / Reaction_History）</div>
+      <div class="highlight"><strong>ParaView 复现要点：</strong>打开 out-K2_Sym_Match_ct11\ 中 M 与 dem-particles 序列；FEM 过滤 VTK_TETRA（CellType=10）剔除水印，DEM 球加 Glyph (Sphere, Scale=2r)，按 |U| 统一色标 [0, 80] μm 渲染，可见四面耦合界面等值带镜像对称无缝衔接。</div>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. 结果可视化展示（四联定量对标图 + 循环 GIF）</h2>
+      <div class="fig-grid">
+        <figure style="grid-column: 1 / -1;"><img src="assets/curve_Kirsch_summary.png" alt="图 4-5c Kirsch (1898) 起拱线/拱顶径向位移、环向应力集中与远场反力四联定量对标图"><figcaption>图 4-5c Kirsch (1898) 起拱线/拱顶径向位移、环向应力集中与远场反力四联定量对标图</figcaption></figure>
+      </div>
+      <div class="gif-box">
+        <div class="gif-tag">LIVE ANIMATION · 循环 GIF 动态演示（点击放大）</div><br>
+        <img src="../gifs/10_Ch4_5_Kirsch_Hole.gif" alt="动画 4-5 Kirsch 圆孔应力集中 K2 标定共生 10 帧加载演化循环 GIF">
+        <figcaption>动画 4-5 Kirsch 圆孔应力集中 K2 标定共生 10 帧加载演化循环 GIF</figcaption>
+      </div>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. 与经典解析解定量对比验证与阶段结论</h2>
+      <table>
+        <thead><tr><th>工况代号</th><th>竖向反力 Fy (kN)</th><th>相对 K0 偏差</th><th>侧向反力 Fx (kN)</th><th>等效侧压比 K0</th><th>起拱线孔边 u_r (μm)</th><th>拱顶孔边 u_r (μm)</th><th>断键数</th></tr></thead>
+        <tbody>
+          <tr><td>Kirsch (1898) 解析解</td><td>51.336（无限板）</td><td>—</td><td>25.668</td><td>0.5000</td><td>-4.85</td><td>-26.67</td><td>—</td></tr>
+          <tr><td>K0_PureFEM_ct11</td><td>49.310</td><td>基准</td><td>24.719</td><td>0.5013</td><td>-4.99</td><td>-25.10</td><td>0 / 0</td></tr>
+          <tr><td>K1_Sym_Raw_ct11</td><td>53.471</td><td>+8.44%</td><td>26.335</td><td>0.4925</td><td>-2.77</td><td>-14.90</td><td>21 / 25,702</td></tr>
+          <tr><td><strong>K2_Sym_Match_ct11</strong></td><td><strong>48.150</strong></td><td><strong>-2.35%</strong></td><td><strong>23.775</strong></td><td><strong>0.4938</strong></td><td><strong>-4.47</strong></td><td><strong>-24.99 (-0.44%)</strong></td><td><strong>0 / 25,702</strong></td></tr>
+        </tbody>
+      </table>
+      <div class="highlight"><strong>阶段验收核心结论：</strong>经四壁 25 μm 对称粘结与 P1 压缩标定零调参继承，K2_Sym_Match 精确复现了 Kirsch (1898) 圆孔双向不等压高梯度位移场与远场环向应力分布（反力偏差 -2.35%、拱顶孔边收敛误差 -0.44%、静力闭合 0.000%、全程 0 断键），圆满完成第 4 章五维基础验证压轴基准。</div>
+    </section>
+  </main>
+</div>
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src=""></div>
+<script>
+document.querySelectorAll('figure img, .gif-box img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  });
+});
+</script>
+</body>
+</html>

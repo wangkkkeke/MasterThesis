@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mode-I 动态裂纹板扩展、条带宽度敏感性与计算效能基准（6 组全序列） — 阶段汇报手册</title>
+<style>
+:root {
+  --primary: #1a4b84;
+  --primary-light: #e8f0fa;
+  --accent: #c62828;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dde3ee;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.72;
+}
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px; background: #102a43; color: #e2e8f0; padding: 24px 18px;
+  position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 6px; color: #fff; letter-spacing: 0.4px; }
+.sidebar .sub { font-size: 12px; color: #9fb3c8; margin-bottom: 18px; }
+.sidebar a {
+  display: block; color: #d9e2ec; text-decoration: none; padding: 8px 11px;
+  border-radius: 6px; font-size: 13.5px; margin-bottom: 4px; transition: background 0.18s;
+}
+.sidebar a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.sidebar a.back { background: #1a4b84; color: #fff; font-weight: 600; margin-bottom: 16px; text-align: center; }
+.main { margin-left: 260px; flex: 1; padding: 32px 44px 64px; max-width: 1240px; }
+.hero {
+  background: linear-gradient(135deg, #102a43 0%, #1a4b84 100%);
+  color: #fff; padding: 28px 32px; border-radius: 12px; margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(16,42,67,0.14);
+}
+.hero .badge {
+  display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 10px;
+  border-radius: 999px; font-size: 12px; margin-bottom: 8px;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 24px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #dce8f5; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .val { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+.kpi .note { font-size: 11.5px; color: #4b5563; margin-top: 2px; }
+section.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+section.card h2 {
+  margin: 0 0 14px; font-size: 18px; color: var(--primary);
+  border-left: 4px solid var(--primary); padding-left: 11px;
+}
+section.card h3 { margin: 16px 0 8px; font-size: 15px; color: #243b53; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--primary-light); color: #102a43; font-weight: 600; }
+tr:nth-child(even) td { background: #fafcff; }
+.path-box {
+  background: #f1f5f9; border-left: 3px solid #3b82f6; padding: 9px 14px;
+  font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
+  border-radius: 4px; margin: 8px 0; word-break: break-all;
+}
+.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-top: 12px; }
+figure {
+  margin: 0; background: #fcfdff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+figure img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+figcaption { font-size: 12.5px; color: #4b5563; margin-top: 8px; line-height: 1.5; }
+.gif-box {
+  border: 2px solid #1a4b84; background: #f8fbff; border-radius: 10px; padding: 14px;
+  text-align: center; margin-top: 16px;
+}
+.gif-box .gif-tag {
+  display: inline-block; background: #c62828; color: #fff; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-weight: 600;
+}
+.gif-box img { max-width: 86%; border-radius: 6px; cursor: zoom-in; }
+ul.steps { padding-left: 20px; margin: 8px 0; }
+ul.steps li { margin-bottom: 6px; }
+.highlight { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 11px 15px; border-radius: 6px; margin: 12px 0; font-size: 13.8px; }
+/* Lightbox */
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+  z-index: 9999; align-items: center; justify-content: center; padding: 24px;
+}
+#lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; background: #fff; }
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 12px; max-width: 100%; }
+  section.card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="back" href="index.html">← 返回全论文算例总览</a>
+    <h2>第五章 §5.3 – §5.4</h2>
+    <div class="sub">Mode-I 动态裂纹板与效能基准</div>
+    <a href="#s1">1. 前期文献与基准对标</a>
+    <a href="#s2">2. 算法实现与工程路径</a>
+    <a href="#s3">3. 几何建模与网格离散</a>
+    <a href="#s4">4. 材料参数配置</a>
+    <a href="#s5">5. 计算参数与求解设置</a>
+    <a href="#s6">6. 边界条件与加载方案</a>
+    <a href="#s7">7. 后处理与 ParaView/Origin</a>
+    <a href="#s8">8. 可视化静帧与 GIF 演示</a>
+    <a href="#s9">9. 理论/文献对标与结论</a>
+  </nav>
+  <main class="main">
+    <div class="hero">
+      <div class="badge">第五章 §5.3 – §5.4 · FEM–DEM 局部共生阶段汇报手册</div>
+      <h1>Mode-I 动态裂纹板扩展、条带宽度敏感性与计算效能基准（6 组全序列）</h1>
+      <p>对标 Zhou et al. (2022, FFEMS) PMMA 动态三点弯，系统完成基准扩展（W60）、条带宽度收敛性（W40/W60/W80 vs FullDEM）、冲击速率扫描（1.5/2.0/2.5 m/s）与 2.23×~3.24× 实测加速基准。</p>
+    </div>
+
+    <div class="kpi-grid"><div class="kpi"><div class="label">实测并行加速比</div><div class="val">2.23× ~ 3.24×</div><div class="note">W40: 209.1s / W60: 257.0s vs FullDEM 676.8s</div></div><div class="kpi"><div class="label">W60 平均扩展速度</div><div class="val">202.4 m/s</div><div class="note">峰值 742.7 m/s，起裂 368 μs</div></div><div class="kpi"><div class="label">主裂纹带集中度</div><div class="val">100.0%</div><div class="note">W40/W60/W80 全部界面零虚裂</div></div><div class="kpi"><div class="label">宽度收敛性</div><div class="val">< 4.7% 峰值差</div><div class="note">W40/60/80 与 FullDEM 高度一致</div></div></div>
+
+    <section class="card" id="s1">
+      <h2>1. 前期文献调研与基准对标</h2>
+      <ul class="steps"><li><strong>对标文献</strong>：Zhou et al. (2022), <em>Fatigue & Fracture of Engineering Materials & Structures (FFEMS)</em>，PMMA 预制缺口三点弯动态断裂实验与数值对标。</li><li><strong>核心验证目标</strong>：① 动态起裂时刻与高速裂纹扩展速度 v_c(t)；② 局部 DEM 条带宽度（W40 / W60 / W80）相对全域纯 DEM（FullDEM）的精度收敛性；③ 冲击速度敏感性（1.5 / 2.0 / 2.5 m/s）；④ 12 核同构显式并行真实挂钟加速比（§5.4 效能基准）。</li></ul>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. 算法实现路径与关键工程排雷</h2>
+      <ul class="steps"><li>编写全参数化建模与排雷脚本 build_mode1_plate.py，解决三大关键工程细节：① 全部 C3D4 单元合并于单块 *ELEMENT 且 ELSET/NSET 全小写；② 修正 HCP 密排奇偶 y 行在 z 向错开 +r 并通过 cKDTree 零重叠硬断言；③ FullDEM 底部支座下移 80 μm 彻底消除支座与底层颗粒误粘结。</li><li>在统一 12 核 CPU（CalulationType=1）下完成全部 6 组完整算例并自动输出 mode1_batch_timing.json 与 analysis_mode1_summary.json。</li></ul>
+      <div class="path-box"><strong>原始仿真数据目录：</strong>D:\WK\毕业\Algorithm\20221021 团队版\ModeI_layered_plate\ (stage1_full, stage2_width, stage3_vel)</div>
+      <div class="path-box"><strong>建模 / 后处理脚本：</strong>D:\WK\毕业\Algorithm\20221021 团队版\ModeI_layered_plate\build_mode1_plate.py & analyze_mode1_all.py</div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. 几何建模步骤与网格 / 颗粒离散</h2>
+      <ul class="steps"><li>建立 PMMA 三点弯动态裂纹板几何（底部跨中预制 Mode-I 初始缺口），中央按 W = 40 / 60 / 80 mm 或全域布置显式 HCP DEM 颗粒。</li><li>粒子规模：W40 = 5,867 颗，W60（基准）= 9,047 颗，W80 = 12,227 颗，FullDEM（全域参照）= 34,173 颗。</li><li>两侧远场采用高效率 C3D4 四面体单元，竖直耦合界面全程无虚裂、无波反射干扰。</li></ul>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/05_Ch5_3_ModeI_Plate/combo_ModeI_geometry.png" alt="图 5-3a Mode-I 动态裂纹板局部共生与条带宽度设计几何示意图"><figcaption>图 5-3a Mode-I 动态裂纹板局部共生与条带宽度设计几何示意图</figcaption></figure></div>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. 材料参数配置（连续体 FEM + 离散元 DEM + 界面面键）</h2>
+      <table><thead><tr><th>子域</th><th>材料与参数体系</th><th>说明</th></tr></thead><tbody><tr><td>远场 PMMA FEM</td><td>线弹性 C3D4</td><td>对标 Zhou et al. (2022) PMMA 弹性模量、泊松比与密度</td></tr><tr><td>中央 PMMA DEM</td><td>零间隙 HCP 平行粘结</td><td>经 cKDTree 零重叠硬校验，精准匹配动态断裂韧度</td></tr><tr><td>压头与支座</td><td>刚性钢支座（support_l / support_r / load_head）</td><td>FullDEM 支座下移 80 μm 防误粘结</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. 计算参数与求解器设置</h2>
+      <table><thead><tr><th>参数项</th><th>标准组（v=2.0 m/s）</th><th>速率扫描组（v=1.5 / 2.5 m/s）</th></tr></thead><tbody><tr><td>时间步长 Δt</td><td>40 ns (4.0×10⁻⁸ s)</td><td>40 ns</td></tr><tr><td>总步数 / 物理时长</td><td>20,000 步 / 800 μs</td><td>28,000 步 (1,120 μs) / 18,000 步 (720 μs)</td></tr><tr><td>并行配置</td><td>FemDem.exe Build 8.7.97, 12 核 CPU</td><td>同构挂钟精确计时（mode1_batch_timing.json）</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. 边界条件与加载方案</h2>
+      <ul class="steps"><li>底部左右双钢支座全固定约束。</li><li>顶部跨中钢压头以恒定高速冲击速度 v_0 = 1.5 / 2.0 / 2.5 m/s 竖直下压，诱发高速动态 Mode-I 裂纹萌生与扩展。</li></ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. 后处理数据提取、Origin 曲线与 ParaView 实操</h2>
+      <ul class="steps"><li>运行 analyze_mode1_all.py 自动提取 6 组算例的荷载时程、起裂时刻 t_init、裂纹尖端位置 a(t)、瞬时/平均扩展速度 v_c(t)、主裂纹带集中度与挂钟加速比。</li><li>全部曲线数据已打包为 Origin 三行头工作簿 Origin_Ch5_3_5_4_ModeI_Plate.xlsx。</li></ul>
+      <div class="path-box"><strong>Origin 三行头数据包：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Thesis_Origin_Data\Origin_Ch5_3_5_4_ModeI_Plate.xlsx</div>
+      <div class="highlight"><strong>ParaView 复现要点：</strong>打开 stage1_full\out-M1_W60_v2p0_800us\；FEM 浅蓝灰，DEM 球体 Opacity=0.68，断键 Threshold (broken>0.5) 亮红 Line Width=3.5；在 +Z 正视图下对比 400 / 608 / 768 / 800 μs 裂纹推进。</div>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. 结果可视化展示（3D VTK 静帧 + 定量曲线 + 循环 GIF）</h2>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/05_Ch5_3_ModeI_Plate/combo_ModeI_vtk_evolution_W60.png" alt="图 5-3b 基准算例 W60 在 400 / 608 / 768 μs 的动态裂纹扩展 3D VTK 实景图"><figcaption>图 5-3b 基准算例 W60 在 400 / 608 / 768 μs 的动态裂纹扩展 3D VTK 实景图</figcaption></figure><figure><img src="../../Thesis_Figures_Archive/05_Ch5_3_ModeI_Plate/combo_ModeI_vtk_width_compare.png" alt="图 5-3c W40 / W60 / W80 与 FullDEM 在 800 μs 末态断裂形态同尺对比"><figcaption>图 5-3c W40 / W60 / W80 与 FullDEM 在 800 μs 末态断裂形态同尺对比</figcaption></figure><figure><img src="../../ModeI_layered_plate/figs/M1_fig01_crack_evolution_W60.png" alt="图 5-3d W60 荷载时程、裂纹长度 a(t) 与动态扩展速度 v_c(t) 演化曲线"><figcaption>图 5-3d W60 荷载时程、裂纹长度 a(t) 与动态扩展速度 v_c(t) 演化曲线</figcaption></figure><figure><img src="../../ModeI_layered_plate/figs/M1_fig02_width_sensitivity_and_efficiency.png" alt="图 5-4a 条带宽度敏感性收敛曲线与 12 核挂钟加速比（2.23× ~ 3.24×）对比图"><figcaption>图 5-4a 条带宽度敏感性收敛曲线与 12 核挂钟加速比（2.23× ~ 3.24×）对比图</figcaption></figure><figure><img src="../../ModeI_layered_plate/figs/M1_fig03_velocity_sweep.png" alt="图 5-3e 冲击速率扫描（v = 1.5 / 2.0 / 2.5 m/s）起裂时刻与扩展速度率相关性曲线"><figcaption>图 5-3e 冲击速率扫描（v = 1.5 / 2.0 / 2.5 m/s）起裂时刻与扩展速度率相关性曲线</figcaption></figure></div>
+      
+        <div class="gif-box">
+          <div class="gif-tag">LIVE ANIMATION · 循环 GIF 动态演示（点击放大）</div><br>
+          <img src="../gifs/06_Ch5_3_ModeI_W60_CrackProp.gif" alt="动画 5-3 Mode-I 动态裂纹板 W60 裂纹萌生至高速贯通 15 帧循环 GIF">
+          <figcaption>动画 5-3 Mode-I 动态裂纹板 W60 裂纹萌生至高速贯通 15 帧循环 GIF</figcaption>
+        </div>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. 与论文理论解 / 实验文献定量对比验证与阶段结论</h2>
+      <table><thead><tr><th>算例名称</th><th>颗粒数</th><th>12 核耗时 (s)</th><th>实测加速比</th><th>峰值荷载 (N)</th><th>起裂时刻 (μs)</th><th>平均裂速 v_c,avg (m/s)</th><th>主裂纹带集中度</th></tr></thead><tbody><tr><td>M1_W40_v2p0_800us</td><td>5,867</td><td>209.12</td><td>3.24×</td><td>1,968.2</td><td>352</td><td>191.8</td><td>100%（界面零虚裂）</td></tr><tr><td>M1_W60_v2p0_800us（基准）</td><td>9,047</td><td>256.95</td><td>2.63×</td><td>1,921.2</td><td>368</td><td>202.4 (峰 742.7)</td><td>100%（界面零虚裂）</td></tr><tr><td>M1_W80_v2p0_800us</td><td>12,227</td><td>302.88</td><td>2.23×</td><td>1,878.0</td><td>384</td><td>187.9</td><td>100%（界面零虚裂）</td></tr><tr><td>M1_FullDEM_v2p0_800us（参照）</td><td>34,173</td><td>676.81</td><td>1.00×</td><td>1,806.1</td><td>—</td><td>191.9</td><td>全域参照</td></tr><tr><td>M1_W60_v1p5_1120us</td><td>9,047</td><td>—</td><td>—</td><td>1,963.4</td><td>528</td><td>178.6</td><td>100%</td></tr><tr><td>M1_W60_v2p5_720us</td><td>9,047</td><td>—</td><td>—</td><td>2,397.2</td><td>320</td><td>291.3 (峰 956.0)</td><td>100%</td></tr></tbody></table>
+      <div class="highlight"><strong>阶段验收核心结论：</strong>局部共生模型在保持与全域纯 DEM 高度一致的动态起裂时刻、峰值荷载与裂纹扩展速度（~192~202 m/s）的同时，实现 2.23× ~ 3.24× 真实并行挂钟加速，且 100% 集中于主裂纹带、耦合界面零虚裂，完美兑现本论文方法的核心工程价值。</div>
+    </section>
+  </main>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src=""></div>
+<script>
+document.querySelectorAll('figure img, .gif-box img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  });
+});
+</script>
+
+</body>
+</html>

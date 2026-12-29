@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三维跨双界面剪切传力验证（v2 上界面落座） — 阶段汇报手册</title>
+<style>
+:root {
+  --primary: #1a4b84;
+  --primary-light: #e8f0fa;
+  --accent: #c62828;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dde3ee;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.72;
+}
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px; background: #102a43; color: #e2e8f0; padding: 24px 18px;
+  position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 6px; color: #fff; letter-spacing: 0.4px; }
+.sidebar .sub { font-size: 12px; color: #9fb3c8; margin-bottom: 18px; }
+.sidebar a {
+  display: block; color: #d9e2ec; text-decoration: none; padding: 8px 11px;
+  border-radius: 6px; font-size: 13.5px; margin-bottom: 4px; transition: background 0.18s;
+}
+.sidebar a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.sidebar a.back { background: #1a4b84; color: #fff; font-weight: 600; margin-bottom: 16px; text-align: center; }
+.main { margin-left: 260px; flex: 1; padding: 32px 44px 64px; max-width: 1240px; }
+.hero {
+  background: linear-gradient(135deg, #102a43 0%, #1a4b84 100%);
+  color: #fff; padding: 28px 32px; border-radius: 12px; margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(16,42,67,0.14);
+}
+.hero .badge {
+  display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 10px;
+  border-radius: 999px; font-size: 12px; margin-bottom: 8px;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 24px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #dce8f5; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .val { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+.kpi .note { font-size: 11.5px; color: #4b5563; margin-top: 2px; }
+section.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+section.card h2 {
+  margin: 0 0 14px; font-size: 18px; color: var(--primary);
+  border-left: 4px solid var(--primary); padding-left: 11px;
+}
+section.card h3 { margin: 16px 0 8px; font-size: 15px; color: #243b53; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--primary-light); color: #102a43; font-weight: 600; }
+tr:nth-child(even) td { background: #fafcff; }
+.path-box {
+  background: #f1f5f9; border-left: 3px solid #3b82f6; padding: 9px 14px;
+  font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
+  border-radius: 4px; margin: 8px 0; word-break: break-all;
+}
+.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-top: 12px; }
+figure {
+  margin: 0; background: #fcfdff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+figure img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+figcaption { font-size: 12.5px; color: #4b5563; margin-top: 8px; line-height: 1.5; }
+.gif-box {
+  border: 2px solid #1a4b84; background: #f8fbff; border-radius: 10px; padding: 14px;
+  text-align: center; margin-top: 16px;
+}
+.gif-box .gif-tag {
+  display: inline-block; background: #c62828; color: #fff; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-weight: 600;
+}
+.gif-box img { max-width: 86%; border-radius: 6px; cursor: zoom-in; }
+ul.steps { padding-left: 20px; margin: 8px 0; }
+ul.steps li { margin-bottom: 6px; }
+.highlight { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 11px 15px; border-radius: 6px; margin: 12px 0; font-size: 13.8px; }
+/* Lightbox */
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+  z-index: 9999; align-items: center; justify-content: center; padding: 24px;
+}
+#lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; background: #fff; }
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 12px; max-width: 100%; }
+  section.card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="back" href="index.html">← 返回全论文算例总览</a>
+    <h2>历史归档（不占 §4.5）</h2>
+    <div class="sub">三维跨双界面剪切传力验证</div>
+    <a href="#s1">1. 前期文献与基准对标</a>
+    <a href="#s2">2. 算法实现与工程路径</a>
+    <a href="#s3">3. 几何建模与网格离散</a>
+    <a href="#s4">4. 材料参数配置</a>
+    <a href="#s5">5. 计算参数与求解设置</a>
+    <a href="#s6">6. 边界条件与加载方案</a>
+    <a href="#s7">7. 后处理与 ParaView/Origin</a>
+    <a href="#s8">8. 可视化静帧与 GIF 演示</a>
+    <a href="#s9">9. 理论/文献对标与结论</a>
+  </nav>
+  <main class="main">
+    <div class="hero">
+      <div class="badge">历史归档（已被 §4.5 Kirsch 替代） · FEM–DEM 局部共生阶段汇报手册</div>
+      <h1>三维跨双界面剪切传力验证（v2 上界面落座）</h1>
+      <p>自行设计的三层剪切传力检验。验收对照是同尺寸纯 FEM：SH1 顶面剪力相对 SH0 为 +2.33%，上下闭合 0.13%。名义 GAγ = 12.902 kN 只作参照线。</p>
+    </div>
+
+    <div class="kpi-grid"><div class="kpi"><div class="label">SH1 相对纯 FEM</div><div class="val">+2.33%</div><div class="note">顶面剪力 -7.708 kN vs -7.533 kN</div></div><div class="kpi"><div class="label">SH1 上下闭合</div><div class="val">0.13%</div><div class="note">底面反力 +7.718 kN</div></div><div class="kpi"><div class="label">SH2 相对纯 FEM</div><div class="val">-11.34%</div><div class="note">降低 kn/kt 后偏软，不记为标定命中</div></div><div class="kpi"><div class="label">SH1 断键</div><div class="val">81 / 9,574</div><div class="note">顶面法向力 +1.330 kN</div></div></div>
+
+    <section class="card" id="s1">
+      <h2>1. 前期文献调研与基准对标</h2>
+      <ul class="steps"><li><strong>基准性质</strong>：本节是自行设计的切向传力检验，与 §4.1 法向拉压正交。它没有一篇可按给定几何和材料逐项复现的文献出处。</li><li><strong>名义剪力</strong>：理想简单剪切 V = G·A·Δx/H = 12.902 kN（G = 11.2 GPa，Δx = 30 μm，H = 60 mm）。侧面自由，纯 FEM 本身只有该值的 58.4%，因此验收对照是 SH0，不是这条名义线。</li><li><strong>v1 失效记录</strong>：第一版把顶块底面放在 y = 40 mm，顶层球面停在 37.722 mm，球心距 3.778 mm，超出面粘结窗口 1.05r = 1.575 mm，共生算例顶面剪力只有约 3 N。</li></ul>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. 算法实现路径与关键工程排雷</h2>
+      <ul class="steps"><li>v2 将顶部 FEM 底面落到顶层球面上方 25 μm（y = 37.747 mm）。上下界面球心距都是 1.525 mm，各有 270 颗球贴着界面。</li><li>三组同构算例在 V100（ctype=11）上完成：SH0 全域纯 FEM，SH1 未折减颗粒刚度，SH2 将 kn、kt 降到约一半。</li></ul>
+      <div class="path-box"><strong>原始仿真数据目录：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Ch4_5_PureShear_V100_Bundle_v2\out-SH0_PureFEM_ct11、out-SH1_Sym_Raw_ct11、out-SH2_Sym_Match_ct11</div>
+      <div class="path-box"><strong>建模 / 后处理脚本：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Ch4_5_PureShear_V100_Bundle\build_pure_shear_benchmark.py 与 Ch4_5_PureShear_V100_Bundle_v2\postprocess_ch45.py</div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. 几何建模步骤与网格 / 颗粒离散</h2>
+      <ul class="steps"><li><strong>外形</strong>：48 × 48 × 60 mm³。底面固定，顶面 ux = 30 μm，uy = uz = 0，侧面自由。</li><li><strong>分区</strong>：底部 FEM 为 y = 0–20 mm；中部 HCP 为 1,845 球、r = 1.5 mm、9,574 根颗粒键；顶部 FEM 为 y = 37.747–60 mm。</li><li><strong>界面</strong>：表面间隙 25 μm，球心距 1.525 mm，位于面粘结窗口 (1.500, 1.575] mm 内。</li></ul>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/09_Ch4_5_PureShear/single/Ch4_5_01_geometry_schematic.png" alt="图 H-S1a 三层剪切传力几何与两道 25 μm 界面"><figcaption>图 H-S1a 三层剪切传力几何与两道 25 μm 界面</figcaption></figure><figure><img src="../../Thesis_Figures_Archive/09_Ch4_5_PureShear/combo_Ch4_5_geom_and_vtk.png" alt="图 H-S1b 几何与 SH0 / SH1 / SH2 末态水平位移云图"><figcaption>图 H-S1b 几何与 SH0 / SH1 / SH2 末态水平位移云图</figcaption></figure></div>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. 材料参数配置（连续体 FEM + 离散元 DEM + 界面面键）</h2>
+      <table><thead><tr><th>子域</th><th>参数</th><th>取值</th><th>说明</th></tr></thead><tbody><tr><td>FEM</td><td>E / ν / ρ</td><td>28.0 GPa / 0.25 / 2,400 kg/m³</td><td>与 §4.1、§4.3 相同</td></tr><tr><td>SH1 颗粒</td><td>kn / kt</td><td>6.597×10⁷ / 2.639×10⁷ N/m</td><td>未折减，剪力相对 SH0 为 +2.33%</td></tr><tr><td>SH2 颗粒</td><td>kn / kt</td><td>3.314×10⁷ / 1.326×10⁷ N/m</td><td>约减半后剪力相对 SH0 为 -11.34%</td></tr><tr><td>界面</td><td>间隙 / 球心距</td><td>25 μm / 1.525 mm</td><td>上下各 270 颗球</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. 计算参数与求解器设置</h2>
+      <table><thead><tr><th>计算参数</th><th>取值</th><th>说明</th></tr></thead><tbody><tr><td>求解器</td><td>MultiFracS 8.7.97，Tesla V100，ctype=11</td><td>v2 输入包</td></tr><tr><td>时间步与步数</td><td>1.5×10⁻⁷ s，20,000 步</td><td>顶面速度 0.01 m/s，末态位移 30 μm</td></tr><tr><td>输出</td><td>每 2,000 步 VTK，监控每 50 步</td><td>顶面 top_shear，底面 bot_fix</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. 边界条件与加载方案</h2>
+      <ul class="steps"><li>底面 bot_fix：ux = uy = uz = 0。</li><li>顶面 top_shear：水平速度 0.01 m/s，uy = uz = 0，末态 ux = 30 μm。</li><li>四个侧面自由，因此响应不是理想简单剪切。</li></ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. 后处理数据提取、Origin 曲线与 ParaView 实操</h2>
+      <ul class="steps"><li>由 zMonitor-Node-top_shear.csv 与 bot_fix.csv 读取 Fx、Fy 和 Ux。</li><li>末态 ux(y) 由首末两帧 VTK 的水平坐标差按高度分箱。断键数来自末帧 dem-bonds 的 broken 字段。</li></ul>
+      <div class="path-box"><strong>Origin 三行头数据包：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Thesis_Origin_Data\Origin_Ch4_5_PureShear.xlsx</div>
+      <div class="highlight"><strong>ParaView 复现要点：</strong>打开 out-SH1_Sym_Raw_ct11。FEM 与 DEM 都按相对首帧的 X 向位移着色，色带锁在 [0, 30] μm。相机沿 +Z 看向原点，Y 轴向上，能同时看到两道界面和顶面剪切。</div>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. 结果可视化展示（3D VTK 静帧 + 定量曲线 + 循环 GIF）</h2>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/09_Ch4_5_PureShear/Ch4_5_shear_validation_curves.png" alt="图 H-S1c 剪力–位移曲线与末态 ux(y) 剖面"><figcaption>图 H-S1c 剪力–位移曲线与末态 ux(y) 剖面</figcaption></figure><figure><img src="../../Thesis_Figures_Archive/09_Ch4_5_PureShear/single/Ch4_5_03_vtk_SH1.png" alt="图 H-S1d SH1 末态水平位移"><figcaption>图 H-S1d SH1 末态水平位移</figcaption></figure><figure><img src="../../Thesis_Figures_Archive/09_Ch4_5_PureShear/single/Ch4_5_02_vtk_SH0.png" alt="图 H-S1e SH0 纯 FEM 末态水平位移"><figcaption>图 H-S1e SH0 纯 FEM 末态水平位移</figcaption></figure></div>
+      
+        <div class="gif-box">
+          <div class="gif-tag">LIVE ANIMATION · 循环 GIF 动态演示（点击放大）</div><br>
+          <img src="../gifs/11_Ch4_5_PureShear.gif" alt="动画 H-S1 SH1 跨双界面剪切的水平位移演化">
+          <figcaption>动画 H-S1 SH1 跨双界面剪切的水平位移演化</figcaption>
+        </div>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. 与论文理论解 / 实验文献定量对比验证与阶段结论</h2>
+      <table><thead><tr><th>算例</th><th>顶面 Fx (kN)</th><th>底面反力 (kN)</th><th>闭合</th><th>相对 SH0</th><th>顶面 Fy (kN)</th><th>断键</th></tr></thead><tbody><tr><td>SH0 纯 FEM</td><td>-7.533</td><td>+7.583</td><td>0.67%</td><td>—</td><td>-0.002</td><td>—</td></tr><tr><td>SH1 未折减</td><td>-7.708</td><td>+7.718</td><td>0.13%</td><td>+2.33%</td><td>+1.330</td><td>81 / 9,574</td></tr><tr><td>SH2 降低 kn/kt</td><td>-6.678</td><td>+6.676</td><td>0.03%</td><td>-11.34%</td><td>+0.913</td><td>15 / 9,574</td></tr></tbody></table>
+      <div class="highlight"><strong>阶段验收核心结论：</strong>上界面落入粘结窗口后，SH1 的顶面剪力比纯 FEM 高 2.33%，上下闭合 0.13%。SH2 降低颗粒刚度后软 11.34%，不作为剪切模量标定结果。名义 12.902 kN 与纯 FEM 也不重合，因为侧面自由。</div>
+    </section>
+  </main>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src=""></div>
+<script>
+document.querySelectorAll('figure img, .gif-box img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  });
+});
+</script>
+
+</body>
+</html>

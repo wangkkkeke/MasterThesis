@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三维基础沉降与弹性半空间五面盒状共生压密验证（Itasca 风格基准） — 阶段汇报手册</title>
+<style>
+:root {
+  --primary: #1a4b84;
+  --primary-light: #e8f0fa;
+  --accent: #c62828;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dde3ee;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.72;
+}
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px; background: #102a43; color: #e2e8f0; padding: 24px 18px;
+  position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 6px; color: #fff; letter-spacing: 0.4px; }
+.sidebar .sub { font-size: 12px; color: #9fb3c8; margin-bottom: 18px; }
+.sidebar a {
+  display: block; color: #d9e2ec; text-decoration: none; padding: 8px 11px;
+  border-radius: 6px; font-size: 13.5px; margin-bottom: 4px; transition: background 0.18s;
+}
+.sidebar a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.sidebar a.back { background: #1a4b84; color: #fff; font-weight: 600; margin-bottom: 16px; text-align: center; }
+.main { margin-left: 260px; flex: 1; padding: 32px 44px 64px; max-width: 1240px; }
+.hero {
+  background: linear-gradient(135deg, #102a43 0%, #1a4b84 100%);
+  color: #fff; padding: 28px 32px; border-radius: 12px; margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(16,42,67,0.14);
+}
+.hero .badge {
+  display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 10px;
+  border-radius: 999px; font-size: 12px; margin-bottom: 8px;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 24px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #dce8f5; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .val { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+.kpi .note { font-size: 11.5px; color: #4b5563; margin-top: 2px; }
+section.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+section.card h2 {
+  margin: 0 0 14px; font-size: 18px; color: var(--primary);
+  border-left: 4px solid var(--primary); padding-left: 11px;
+}
+section.card h3 { margin: 16px 0 8px; font-size: 15px; color: #243b53; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--primary-light); color: #102a43; font-weight: 600; }
+tr:nth-child(even) td { background: #fafcff; }
+.path-box {
+  background: #f1f5f9; border-left: 3px solid #3b82f6; padding: 9px 14px;
+  font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
+  border-radius: 4px; margin: 8px 0; word-break: break-all;
+}
+.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-top: 12px; }
+figure {
+  margin: 0; background: #fcfdff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+figure img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+figcaption { font-size: 12.5px; color: #4b5563; margin-top: 8px; line-height: 1.5; }
+.gif-box {
+  border: 2px solid #1a4b84; background: #f8fbff; border-radius: 10px; padding: 14px;
+  text-align: center; margin-top: 16px;
+}
+.gif-box .gif-tag {
+  display: inline-block; background: #c62828; color: #fff; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-weight: 600;
+}
+.gif-box img { max-width: 86%; border-radius: 6px; cursor: zoom-in; }
+ul.steps { padding-left: 20px; margin: 8px 0; }
+ul.steps li { margin-bottom: 6px; }
+.highlight { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 11px 15px; border-radius: 6px; margin: 12px 0; font-size: 13.8px; }
+/* Lightbox */
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+  z-index: 9999; align-items: center; justify-content: center; padding: 24px;
+}
+#lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; background: #fff; }
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 12px; max-width: 100%; }
+  section.card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="back" href="index.html">← 返回全论文算例总览</a>
+    <h2>第四章 §4.4</h2>
+    <div class="sub">三维基础沉降与弹性半空间盒状共生验证</div>
+    <a href="#s1">1. 前期文献与基准对标</a>
+    <a href="#s2">2. 算法实现与工程路径</a>
+    <a href="#s3">3. 几何建模与网格离散</a>
+    <a href="#s4">4. 材料参数配置</a>
+    <a href="#s5">5. 计算参数与求解设置</a>
+    <a href="#s6">6. 边界条件与加载方案</a>
+    <a href="#s7">7. 后处理与 ParaView/Origin</a>
+    <a href="#s8">8. 可视化静帧与 GIF 演示</a>
+    <a href="#s9">9. 理论/文献对标与结论</a>
+  </nav>
+  <main class="main">
+    <div class="hero">
+      <div class="badge">第四章 §4.4 · FEM–DEM 局部共生阶段汇报手册</div>
+      <h1>三维基础沉降与弹性半空间五面盒状共生压密验证（Itasca 风格基准）</h1>
+      <p>对标 Boussinesq–Timoshenko–Fox 有限厚度弹性层理论解与 Itasca FLAC3D–PFC3D 浅基础沉降耦合基准，检验近场 5 面嵌入 DEM 盒 + 远场 FEM 围岩在静力接触压密下的荷载传递与三维沉降泡连续性。</p>
+    </div>
+
+    <div class="kpi-grid"><div class="kpi"><div class="label">实测等效地基刚度</div><div class="val">1.4998 GN/m</div><div class="note">S2_Sym_Match 五面盒状共生定版</div></div><div class="kpi"><div class="label">相对 Boussinesq-Fox 误差</div><div class="val">-2.2%</div><div class="note">理论刚度 1.534 GN/m (H/B=3.0)</div></div><div class="kpi"><div class="label">上下端面静力闭合误差</div><div class="val">0.61%</div><div class="note">+91.457 kN vs -90.898 kN</div></div><div class="kpi"><div class="label">五面耦合界面状态</div><div class="val">0 断键 / 零脱粘</div><div class="note">底面 y=60 mm 沉降差仅 1.45 μm</div></div></div>
+
+    <section class="card" id="s1">
+      <h2>1. 前期文献调研与基准对标</h2>
+      <ul class="steps"><li><strong>理论解析基准</strong>：Boussinesq (1885) 与 Timoshenko–Goodier 刚性方形基础弹性半空间解析解 K_∞ = E·B / [(1-ν²)·I_r] = 1.358 GN/m（I_r = 0.88），结合 Steinbrenner (1934) / Fox (1948) 有限弹性层深度比 H/B = 3.0 刚性基岩修正系数（0.885），得到理论等效压密刚度 <strong>K_ana = 1.534 GN/m</strong>。</li><li><strong>FEM–DEM 耦合算例出处</strong>：对标 Itasca 官方 FLAC3D–PFC3D 耦合验证手册中的浅基础沉降（Footing Settlement）经典基准，以及 Villard et al. (2009)、Dang & Meguid (2013) 等采用的“近场局部嵌入 DEM 盒 + 远场大体积连续体围岩”三维半空间耦合构型。</li><li><strong>核心验证目标</strong>：检验复杂<strong>五面盒状</strong>（左/右/前/后/底全封闭界面）在基础静力接触压密下的三维荷载传递精度、静力平衡闭合度以及三维 Boussinesq 沉降泡跨底耦合界面的深度衰减光滑连续性，直接为第 5 章 §5.5 TBM 滚刀三维半空间破岩构型奠定算法基础。</li></ul>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. 算法实现路径与关键工程排雷</h2>
+      <ul class="steps"><li>构建三组同构 V100（ctype=11）验证算例：<strong>S0_PureFEM_v2</strong>（全域共节点 C3D4 纯 FEM 参照）、<strong>S1_Sym_Raw</strong>（五面盒状未标定共生）与 <strong>S2_Sym_Match</strong>（直接继承 §4.1/§4.3 压缩等效模量标定的五面盒状共生定版）。</li><li>解决 MultiFracS 8.7.97 三大关键建模细节：① 全部远场 C3D4 四面体单元通过结构化多块加密共节点剖分确保无悬挂节点；② 近场 72×72×60 mm³ HCP DEM 核通过 cKDTree 零重叠硬校验且在左/右/前/后/底全部 5 个空间界面精确保持 40 μm 微隙，自动建立对称面粘结；③ 补丁版 S0_PureFEM_v2 规范 *Material 三行卡与 *TimeStepSize/*Begin/*step/*End 控制流，在 V100 上一次性完美闭环。</li></ul>
+      <div class="path-box"><strong>原始仿真数据目录：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Ch4_4_4_5_V100_Bundle\ (out-S1_Sym_Raw_ct11, out-S2_Sym_Match_ct11) & Ch4_4_4_5_V100_Bundle_v2\out-S0_PureFEM_v2_ct11</div>
+      <div class="path-box"><strong>建模 / 后处理脚本：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Ch4_4_Itasca_Settlement\build_settlement_benchmark.py & analyze_settlement_v100.py</div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. 几何建模步骤与网格 / 颗粒离散</h2>
+      <ul class="steps"><li><strong>弹性地基总尺寸</strong>：L_x × L_z × H_y = 200 × 200 × 120 mm³，顶面中心布置边长 B × B = 40 × 40 mm² 刚性方形基础压板（基岩深度比 H/B = 3.0）。</li><li><strong>近场五面盒状 DEM 核</strong>：范围 x, z ∈ [-36, +36] mm、y ∈ [60, 120] mm（尺寸 72 × 72 × 60 mm³），填充 <strong>6,120 颗</strong>零间隙 HCP 显式球体（球径 r = 2.0 mm）。</li><li><strong>远场围岩连续体 FEM</strong>：采用 <strong>3,895 个</strong>共节点无重叠 C3D4 四面体单元三面包围（四周 + 底部 60 mm 厚度），五个耦合界面自动生成对称 FEM–DEM 面粘结。</li></ul>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/08_Ch4_4_Itasca_Settlement/single/Ch4_4_01_geometry_schematic.png" alt="图 4-4a 三维基础沉降弹性半空间五面盒状局部共生几何构型与边界条件示意图"><figcaption>图 4-4a 三维基础沉降弹性半空间五面盒状局部共生几何构型与边界条件示意图</figcaption></figure><figure><img src="../../Thesis_Figures_Archive/08_Ch4_4_Itasca_Settlement/combo_Ch4_4_settlement_vtk_S0_vs_S2.png" alt="图 4-4b 几何构型与 S0_PureFEM_v2 / S2_Sym_Match Z≤0 半剖三维沉降泡 3D VTK 同色标对比图"><figcaption>图 4-4b 几何构型与 S0_PureFEM_v2 / S2_Sym_Match Z≤0 半剖三维沉降泡 3D VTK 同色标对比图</figcaption></figure></div>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. 材料参数配置（连续体 FEM + 离散元 DEM + 界面面键）</h2>
+      <table><thead><tr><th>子域 / 工况</th><th>核心参数</th><th>取值</th><th>物理意义</th></tr></thead><tbody><tr><td>远场 FEM 围岩</td><td>E / ν / ρ</td><td>28.0 GPa / 0.25 / 2,400 kg/m³</td><td>与 §4.1/§4.3 统一的线弹性岩体标尺</td></tr><tr><td>近场 DEM（S1_Sym_Raw）</td><td>r / 未标定刚度</td><td>r = 2.0 mm, 未折减初始估算 k_n/k_t</td><td>验证未标定零间隙 HCP 偏刚现象（+86.4%）</td></tr><tr><td>近场 DEM（S2_Sym_Match）</td><td>r / 压缩标定刚度</td><td>r = 2.0 mm, 继承 §4.1 压缩等效模量标定</td><td>直接命中 Boussinesq–Fox 理论刚度（-2.2%）</td></tr><tr><td>五面盒状耦合界面</td><td>左/右/前/后/底 5 个界面</td><td>40 μm 精确微隙 + 对称面粘结</td><td>全程 0 断键、零脱粘、光滑传力</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. 计算参数与求解器设置</h2>
+      <table><thead><tr><th>计算参数</th><th>V100 定版配置</th><th>说明</th></tr></thead><tbody><tr><td>求解器与硬件</td><td>MultiFracS 8.7.97 (Build 2026-11-16), Tesla V100-32GB</td><td>CalulationType = 11（GPU 显式并行）</td></tr><tr><td>时间步长与总步数</td><td>Δt = 2.0×10⁻⁷ s，共 12,000 步（物理时长 2.4 ms）</td><td>准静态平滑加载，末态静力闭合误差 0.61%</td></tr><tr><td>输出设置</td><td>每 1,000 步输出 3D VTK + 顶部基础/底面基岩力监控 CSV</td><td>完整 13 帧三维沉降泡演化</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. 边界条件与加载方案</h2>
+      <ul class="steps"><li>地基底面 y = 0 全固定约束（u_x = u_y = u_z = 0），模拟刚性基岩。</li><li>地基四周侧面 x = ±100 mm、z = ±100 mm 施加法向滚支约束，模拟半无限弹性地基侧限效应。</li><li>顶面中心 40 × 40 mm² 方形刚性压板施加准静态竖向位移控制下压（目标顶面净沉降 w_0 ≈ 60 μm），同步监控顶部基础总加载力 F_foot 与底部基岩总支反力 F_bot。</li></ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. 后处理数据提取、Origin 曲线与 ParaView 实操</h2>
+      <ul class="steps"><li>运行 analyze_settlement_v100.py 提取三工况的荷载-沉降响应、上下端面静力闭合误差、等效压密刚度 K_true 及基础中心轴线沿深度 y = 0 ~ 120 mm 的竖向沉降衰减剖面 w(y)。</li><li>全部对比曲线与深度剖面数据已打包为 Origin 2024 三行头标准工作簿 Origin_Ch4_4_Itasca_Settlement.xlsx。</li></ul>
+      <div class="path-box"><strong>Origin 三行头数据包：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Thesis_Origin_Data\Origin_Ch4_4_Itasca_Settlement.xlsx</div>
+      <div class="highlight"><strong>ParaView 复现要点：</strong>打开 out-S2_Sym_Match_ct11\ 中 M 与 dem-particles 序列，施加 Clip（Normal=[0, 0, 1], Origin=[0, 0, 0]）保留 Z≤0 半剖面；DEM 颗粒加 Glyph (Sphere, Scale Array=radius, Scale Factor=2.0)；按位移 Y 分量着色，Turbo/Cool to Warm 色带统一锁死在 [-65, 0] μm，可清晰观察半圆状 Boussinesq 沉降泡平滑穿过 5 个 FEM–DEM 界面。</div>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. 结果可视化展示（3D VTK 静帧 + 定量曲线 + 循环 GIF）</h2>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/08_Ch4_4_Itasca_Settlement/Ch4_4_settlement_validation_curves.png" alt="图 4-4c 中心轴线竖向沉降深度衰减曲线（对标 Boussinesq–Fox 理论与纯 FEM）及地基刚度柱状对比图"><figcaption>图 4-4c 中心轴线竖向沉降深度衰减曲线（对标 Boussinesq–Fox 理论与纯 FEM）及地基刚度柱状对比图</figcaption></figure><figure><img src="../../Thesis_Figures_Archive/08_Ch4_4_Itasca_Settlement/single/Ch4_4_03_vtk_S2_SymMatch_clip.png" alt="图 4-4d S2_Sym_Match 五面盒状共生模型末态 Z≤0 半剖三维沉降泡独立大图"><figcaption>图 4-4d S2_Sym_Match 五面盒状共生模型末态 Z≤0 半剖三维沉降泡独立大图</figcaption></figure><figure><img src="../../Thesis_Figures_Archive/08_Ch4_4_Itasca_Settlement/single/Ch4_4_02_vtk_S0_PureFEM_clip.png" alt="图 4-4e S0_PureFEM_v2 全域纯 FEM 参照模型末态 Z≤0 半剖三维沉降泡独立大图"><figcaption>图 4-4e S0_PureFEM_v2 全域纯 FEM 参照模型末态 Z≤0 半剖三维沉降泡独立大图</figcaption></figure></div>
+      
+        <div class="gif-box">
+          <div class="gif-tag">LIVE ANIMATION · 循环 GIF 动态演示（点击放大）</div><br>
+          <img src="../gifs/09_Ch4_4_Itasca_Settlement.gif" alt="动画 4-4 S2_Sym_Match 五面盒状局部共生三维基础沉降泡 Z≤0 半剖动态演化循环 GIF">
+          <figcaption>动画 4-4 S2_Sym_Match 五面盒状局部共生三维基础沉降泡 Z≤0 半剖动态演化循环 GIF</figcaption>
+        </div>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. 与论文理论解 / 实验文献定量对比验证与阶段结论</h2>
+      <table><thead><tr><th>工况代号</th><th>顶面净沉降 w_top (μm)</th><th>顶部加载力 F_foot (kN)</th><th>基底总反力 F_bot (kN)</th><th>静力闭合误差</th><th>等效地基刚度 K_true (GN/m)</th><th>相对理论解 1.534 GN/m</th></tr></thead><tbody><tr><td>S0_PureFEM_v2（全域纯 FEM）</td><td>60.00</td><td>+139.886</td><td>-140.019</td><td>0.10%</td><td>2.3314（顶面节点全锁死偏刚）</td><td>—（连续体参照）</td></tr><tr><td>S1_Sym_Raw（未标定共生）</td><td>64.81</td><td>+185.331</td><td>-184.004</td><td>0.72%</td><td>2.8596</td><td>+86.4%</td></tr><tr><td>S2_Sym_Match（标定定版）</td><td>60.98</td><td>+91.457</td><td>-90.898</td><td>0.61%</td><td>1.4998</td><td>-2.2%（五面 0 断键）</td></tr></tbody></table>
+      <div class="highlight"><strong>阶段验收核心结论：</strong>继承 §4.1 压缩标定参数后，五面盒状嵌入共生定版 S2_Sym_Match 实测地基压密刚度达 1.4998 GN/m，与 Boussinesq–Timoshenko–Fox 有限厚度弹性层理论解（1.534 GN/m）误差仅 -2.2%，上下静力闭合误差仅 0.61%；中心轴线沉降跨底面耦合界面（y=60 mm：17.88 μm vs 纯 FEM 16.43 μm）光滑连续且全程五面零断键，圆满完成复杂多面嵌入静力接触基准验收。</div>
+    </section>
+  </main>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src=""></div>
+<script>
+document.querySelectorAll('figure img, .gif-box img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>跨共生界面三维单轴拉伸/拉压变形协调基准（P1 基准） — 阶段汇报手册</title>
+<style>
+:root {
+  --primary: #1a4b84;
+  --primary-light: #e8f0fa;
+  --accent: #c62828;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dde3ee;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.72;
+}
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px; background: #102a43; color: #e2e8f0; padding: 24px 18px;
+  position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 6px; color: #fff; letter-spacing: 0.4px; }
+.sidebar .sub { font-size: 12px; color: #9fb3c8; margin-bottom: 18px; }
+.sidebar a {
+  display: block; color: #d9e2ec; text-decoration: none; padding: 8px 11px;
+  border-radius: 6px; font-size: 13.5px; margin-bottom: 4px; transition: background 0.18s;
+}
+.sidebar a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.sidebar a.back { background: #1a4b84; color: #fff; font-weight: 600; margin-bottom: 16px; text-align: center; }
+.main { margin-left: 260px; flex: 1; padding: 32px 44px 64px; max-width: 1240px; }
+.hero {
+  background: linear-gradient(135deg, #102a43 0%, #1a4b84 100%);
+  color: #fff; padding: 28px 32px; border-radius: 12px; margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(16,42,67,0.14);
+}
+.hero .badge {
+  display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 10px;
+  border-radius: 999px; font-size: 12px; margin-bottom: 8px;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 24px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #dce8f5; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .val { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+.kpi .note { font-size: 11.5px; color: #4b5563; margin-top: 2px; }
+section.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+section.card h2 {
+  margin: 0 0 14px; font-size: 18px; color: var(--primary);
+  border-left: 4px solid var(--primary); padding-left: 11px;
+}
+section.card h3 { margin: 16px 0 8px; font-size: 15px; color: #243b53; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--primary-light); color: #102a43; font-weight: 600; }
+tr:nth-child(even) td { background: #fafcff; }
+.path-box {
+  background: #f1f5f9; border-left: 3px solid #3b82f6; padding: 9px 14px;
+  font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
+  border-radius: 4px; margin: 8px 0; word-break: break-all;
+}
+.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-top: 12px; }
+figure {
+  margin: 0; background: #fcfdff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+figure img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+figcaption { font-size: 12.5px; color: #4b5563; margin-top: 8px; line-height: 1.5; }
+.gif-box {
+  border: 2px solid #1a4b84; background: #f8fbff; border-radius: 10px; padding: 14px;
+  text-align: center; margin-top: 16px;
+}
+.gif-box .gif-tag {
+  display: inline-block; background: #c62828; color: #fff; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-weight: 600;
+}
+.gif-box img { max-width: 86%; border-radius: 6px; cursor: zoom-in; }
+ul.steps { padding-left: 20px; margin: 8px 0; }
+ul.steps li { margin-bottom: 6px; }
+.highlight { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 11px 15px; border-radius: 6px; margin: 12px 0; font-size: 13.8px; }
+/* Lightbox */
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+  z-index: 9999; align-items: center; justify-content: center; padding: 24px;
+}
+#lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; background: #fff; }
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 12px; max-width: 100%; }
+  section.card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="back" href="index.html">← 返回全论文算例总览</a>
+    <h2>第四章 §4.1</h2>
+    <div class="sub">P1 三维单轴拉压变形协调基准</div>
+    <a href="#s1">1. 前期文献与基准对标</a>
+    <a href="#s2">2. 算法实现与工程路径</a>
+    <a href="#s3">3. 几何建模与网格离散</a>
+    <a href="#s4">4. 材料参数配置</a>
+    <a href="#s5">5. 计算参数与求解设置</a>
+    <a href="#s6">6. 边界条件与加载方案</a>
+    <a href="#s7">7. 后处理与 ParaView/Origin</a>
+    <a href="#s8">8. 可视化静帧与 GIF 演示</a>
+    <a href="#s9">9. 理论/文献对标与结论</a>
+  </nav>
+  <main class="main">
+    <div class="hero">
+      <div class="badge">第四章 §4.1 · FEM–DEM 局部共生阶段汇报手册</div>
+      <h1>跨共生界面三维单轴拉伸/拉压变形协调基准（P1 基准）</h1>
+      <p>对标 Yahya et al. (2024) 60 mm 标尺，通过 10 组同构准静态算例定量揭示零间隙 HCP 拉压双线性机理、单轮拉伸标定精度与双界面串联柔度律。</p>
+    </div>
+
+    <div class="kpi-grid"><div class="kpi"><div class="label">纯 FEM 参照精度</div><div class="val">-0.194% / -0.085%</div><div class="note">拉/压轴向力相对解析解</div></div><div class="kpi"><div class="label">拉伸单轮标定模量</div><div class="val">28.0034 GPa</div><div class="note">相对 28 GPa 仅 +0.012%</div></div><div class="kpi"><div class="label">零间隙拉压模量比</div><div class="val">1.928</div><div class="note">三组刚度标尺下高度恒定</div></div><div class="kpi"><div class="label">两端反力不平衡</div><div class="val">0.143%</div><div class="note">半速 U3_slow，动能比 0.0024%</div></div></div>
+
+    <section class="card" id="s1">
+      <h2>1. 前期文献调研与基准对标</h2>
+      <ul class="steps"><li><strong>对标文献</strong>：Yahya et al. (2024) 提出的 FEM–DEM 耦合单轴协调基准（标尺 60 mm，耦合端面反力典型偏差带 1.5% ~ 3.5%）。</li><li><strong>解析理论解</strong>：一维静定均匀杆解析刚度 K_ana = E·A / L_tot = 66.081 MN/m；总轴向变形 |ΔL| = 30.000 μm 对应目标轴向力 |F_ana| = 1,982.44 N，三维横向泊松应变 ε_lat = -ν·ε_0。</li><li><strong>核心验证目标</strong>：检验跨双界面位移连续性、横向三维泊松协调、零间隙 HCP 晶格拉压不对称根源、速率无关性及 v=2.0/3.0 面粘结等价性。</li></ul>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. 算法实现路径与关键工程排雷</h2>
+      <ul class="steps"><li>构建三段式对称串联试件（FEM–DEM–FEM），设计 10 组同构准静态对比矩阵（U0 纯 FEM、U1 未标定、U2 压缩波速标定、U3 单轮拉伸标定及半速验证、U4 增量面键对照）。</li><li>在统一 12 核 CPU 环境下使用 FemDem.exe Build 8.7.97 执行显式准静态位移斜坡加载，全程 0 断键、0.0 损伤，提取端面反力、双界面位移跳变与全杆三维位移/横向应变剖面。</li></ul>
+      <div class="path-box"><strong>原始仿真数据目录：</strong>D:\WK\毕业\Algorithm\20221021 团队版\P1_uniaxial_coordination_benchmark\formal_run</div>
+      <div class="path-box"><strong>建模 / 后处理脚本：</strong>D:\WK\毕业\Algorithm\20221021 团队版\P1_uniaxial_coordination_benchmark\ (分析总表 analysis_all_formal.json & profiles_all_formal.npz)</div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. 几何建模步骤与网格 / 颗粒离散</h2>
+      <ul class="steps"><li><strong>整体尺寸</strong>：横截面 B × B = 12.0 × 12.0 mm²（A = 144 mm²），沿加载轴 Y 总长 L_tot = 61.016 mm。</li><li><strong>上游/下游连续体段</strong>：L1 = L2 = 20.000 mm，各划分 2,160 个 C3D4 四面体单元。</li><li><strong>中部 HCP 离散段</strong>：L_DEM = 21.016 mm，17 层零间隙六方密排（1,092 颗显式球，球径 r = 0.7468 mm，5,491 根 PP 平行粘结键）。</li><li><strong>双耦合界面</strong>：I1 与 I2 初始净隙精确控制在 5.000 μm，对称自动生成 154 + 154 = 308 根 FEM–DEM 面粘结键。</li></ul>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/00_Ch4_1_Uniaxial_P1/single/P1_01_geometry_schematic.png" alt="图 4-1a 三段式跨共生界面单轴拉压基准几何构型与边界条件示意图"><figcaption>图 4-1a 三段式跨共生界面单轴拉压基准几何构型与边界条件示意图</figcaption></figure><figure><img src="../../Thesis_Figures_Archive/00_Ch4_1_Uniaxial_P1/combo_P1_geom_and_vtk.png" alt="图 4-1b 几何构型与 U0_FEM_T / U3_TensMatch_T_slow / U2_P0Match_C 3D VTK 位移云图总览"><figcaption>图 4-1b 几何构型与 U0_FEM_T / U3_TensMatch_T_slow / U2_P0Match_C 3D VTK 位移云图总览</figcaption></figure></div>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. 材料参数配置（连续体 FEM + 离散元 DEM + 界面面键）</h2>
+      <table><thead><tr><th>子域 / 界面</th><th>参数名称</th><th>取值</th><th>物理说明</th></tr></thead><tbody><tr><td>FEM 连续体段</td><td>杨氏模量 E / 泊松比 ν / 密度 ρ</td><td>28.0 GPa / 0.25 / 2,400 kg/m³</td><td>线弹性 C3D4 基准材料</td></tr><tr><td>DEM（U1 未标定）</td><td>k_n / k_t</td><td>3.2846e7 / 1.3138e7 N/m</td><td>初始解析估算刚度</td></tr><tr><td>DEM（U2 压缩波标定）</td><td>k_n / k_t</td><td>1.2991e7 / 5.1963e6 N/m</td><td>继承 §4.3 P0 压缩波阻抗匹配参数</td></tr><tr><td>DEM（U3 拉伸标定）</td><td>k_n / k_t</td><td>2.4516e7 / 9.8064e6 N/m</td><td>单轮比例标定，命中 28.0034 GPa</td></tr><tr><td>FEM–DEM 面粘结</td><td>308 根（I1=154, I2=154）</td><td>v=2.0 全量 / v=3.0 增量对照</td><td>单道界面等效刚度 ~3.36×10⁹ N/m</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. 计算参数与求解器设置</h2>
+      <table><thead><tr><th>计算参数</th><th>标准工况（36k）</th><th>半速准静态检验（U3_slow）</th><th>说明</th></tr></thead><tbody><tr><td>求解器版本</td><td>FemDem.exe Build 8.7.97</td><td>同左（12 核 CPU 并行）</td><td>CalulationType=1</td></tr><tr><td>总步数</td><td>36,000 步</td><td>72,000 步（半速）</td><td>严格验证速率无关性（差 0.219%）</td></tr><tr><td>动能比 Ek/W_ext</td><td>0.015% ~ 0.039%</td><td>0.0024%</td><td>远低于 1% 准静态判据</td></tr><tr><td>断裂统计</td><td>全 10 组均 0 断键</td><td>0 断键 / 0.0 损伤</td><td>纯线弹性变形协调检验</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. 边界条件与加载方案</h2>
+      <ul class="steps"><li>固定端面仅约束轴向位移 u_y = 0，完全释放全部横向平动自由度（X、Z 向自由），避免端面箍筋效应。</li><li>加载端面施加光滑斜坡轴向位移控制（拉伸 +30.0 μm / 压缩 -30.0 μm，名义应变 491.68 με），同样完全释放横向自由度以实测三维自由泊松变形。</li></ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. 后处理数据提取、Origin 曲线与 ParaView 实操</h2>
+      <ul class="steps"><li>读取端面监控 CSV 提取加载端/固定端轴向反力 F_load、F_fix，计算两端不平衡度 η_eq 与割线刚度。</li><li>沿试件轴线 s 抽取全部 FEM 节点与 DEM 球心坐标，线性拟合体相弹性模量 E_DEM、有效泊松比 ν_eff 与两道界面精确位移跳变 Δu_I1 / Δu_I2。</li></ul>
+      <div class="path-box"><strong>Origin 三行头数据包：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Thesis_Origin_Data\Origin_Ch4_1_Uniaxial_P1.xlsx</div>
+      <div class="highlight"><strong>ParaView 复现要点：</strong>打开 out-U3_TensMatch_T_slow\ 中 M 与 dem-particles 组；颗粒加 Glyph (Sphere, Scale Array=radius, Scale Factor=2.0, All Points)；按位移 Y 分量着色，Cool to Warm 色带范围设 [-30, 0] μm。</div>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. 结果可视化展示（3D VTK 静帧 + 定量曲线 + 循环 GIF）</h2>
+      <div class="fig-grid"><figure><img src="../../P1_uniaxial_coordination_benchmark/figs/P1_01_Model_Schematic_and_Quasistatic_Equilibrium.png" alt="图 4-1c 准静态加载力平衡与动能收敛验证曲线"><figcaption>图 4-1c 准静态加载力平衡与动能收敛验证曲线</figcaption></figure><figure><img src="../../P1_uniaxial_coordination_benchmark/figs/P1_02_Bilinear_Tension_Compression_and_Calibration.png" alt="图 4-1d 零间隙 HCP 拉压双线性模量（1.928）与单轮拉伸标定曲线"><figcaption>图 4-1d 零间隙 HCP 拉压双线性模量（1.928）与单轮拉伸标定曲线</figcaption></figure><figure><img src="../../P1_uniaxial_coordination_benchmark/figs/P1_03_Interface_Continuity_Poisson_and_v2_vs_v3.png" alt="图 4-1e 跨双界面轴向位移线性度、圣维南横向泊松过渡带与 v=2.0/3.0 等价性"><figcaption>图 4-1e 跨双界面轴向位移线性度、圣维南横向泊松过渡带与 v=2.0/3.0 等价性</figcaption></figure></div>
+      
+        <div class="gif-box">
+          <div class="gif-tag">LIVE ANIMATION · 循环 GIF 动态演示（点击放大）</div><br>
+          <img src="../gifs/01_Ch4_1_Uniaxial_P1_U3_TensMatch.gif" alt="动画 4-1 U3_TensMatch_T_slow 跨双界面单轴拉伸全时程 3D 位移云图循环演示">
+          <figcaption>动画 4-1 U3_TensMatch_T_slow 跨双界面单轴拉伸全时程 3D 位移云图循环演示</figcaption>
+        </div>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. 与论文理论解 / 实验文献定量对比验证与阶段结论</h2>
+      <table><thead><tr><th>工况代号</th><th>末态平均轴向力 (N)</th><th>相对解析解误差</th><th>DEM 体相模量 (GPa)</th><th>相对 28 GPa 偏差</th><th>等效泊松比 ν_eff</th></tr></thead><tbody><tr><td>U0_FEM_T（纯 FEM 拉）</td><td>+1,978.59</td><td>-0.194%</td><td>—</td><td>—</td><td>0.2499</td></tr><tr><td>U0_FEM_C（纯 FEM 压）</td><td>-1,980.76</td><td>-0.085%</td><td>—</td><td>—</td><td>0.2500</td></tr><tr><td>U2_P0Match_C（压缩波标定受压）</td><td>-1,869.78</td><td>-5.683%</td><td>28.5856</td><td>+2.09%</td><td>0.1770</td></tr><tr><td>U3_TensMatch_T_slow（拉伸半速）</td><td>+1,925.33</td><td>-2.880%</td><td>28.0034</td><td>+0.012%</td><td>0.0554</td></tr><tr><td>U4_TensMatch_T_v3（增量面键）</td><td>+1,920.25</td><td>-3.137%</td><td>27.8622</td><td>-0.49%</td><td>0.0554</td></tr></tbody></table>
+      <div class="highlight"><strong>阶段验收核心结论：</strong>单轮拉伸标定实现体相拉伸模量误差仅 +0.012%，端面偏差 -2.88% 严格落在 Yahya (2024) 1.5%~3.5% 耦合带内并被双界面 5 μm 串联柔度线性标度律（与 P0 动态脉冲吻合至 99.75%）精确解释；同时在微观机制上实证了零间隙 HCP 拉压比 1.928 的双弹簧/单弹簧起源。</div>
+    </section>
+  </main>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src=""></div>
+<script>
+document.querySelectorAll('figure img, .gif-box img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  });
+});
+</script>
+
+</body>
+</html>

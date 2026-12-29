@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一维弹性应力波跨 FEM–DEM 界面传播与阻抗匹配验证（P0 基准） — 阶段汇报手册</title>
+<style>
+:root {
+  --primary: #1a4b84;
+  --primary-light: #e8f0fa;
+  --accent: #c62828;
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #dde3ee;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.72;
+}
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px; background: #102a43; color: #e2e8f0; padding: 24px 18px;
+  position: fixed; top: 0; bottom: 0; left: 0; overflow-y: auto;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 6px; color: #fff; letter-spacing: 0.4px; }
+.sidebar .sub { font-size: 12px; color: #9fb3c8; margin-bottom: 18px; }
+.sidebar a {
+  display: block; color: #d9e2ec; text-decoration: none; padding: 8px 11px;
+  border-radius: 6px; font-size: 13.5px; margin-bottom: 4px; transition: background 0.18s;
+}
+.sidebar a:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.sidebar a.back { background: #1a4b84; color: #fff; font-weight: 600; margin-bottom: 16px; text-align: center; }
+.main { margin-left: 260px; flex: 1; padding: 32px 44px 64px; max-width: 1240px; }
+.hero {
+  background: linear-gradient(135deg, #102a43 0%, #1a4b84 100%);
+  color: #fff; padding: 28px 32px; border-radius: 12px; margin-bottom: 24px;
+  box-shadow: 0 8px 24px rgba(16,42,67,0.14);
+}
+.hero .badge {
+  display: inline-block; background: rgba(255,255,255,0.18); padding: 3px 10px;
+  border-radius: 999px; font-size: 12px; margin-bottom: 8px;
+}
+.hero h1 { margin: 4px 0 8px; font-size: 24px; line-height: 1.35; }
+.hero p { margin: 0; font-size: 14px; color: #dce8f5; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px; margin-bottom: 24px;
+}
+.kpi {
+  background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+.kpi .label { font-size: 12px; color: var(--muted); }
+.kpi .val { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 4px; }
+.kpi .note { font-size: 11.5px; color: #4b5563; margin-top: 2px; }
+section.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+  padding: 24px 28px; margin-bottom: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+}
+section.card h2 {
+  margin: 0 0 14px; font-size: 18px; color: var(--primary);
+  border-left: 4px solid var(--primary); padding-left: 11px;
+}
+section.card h3 { margin: 16px 0 8px; font-size: 15px; color: #243b53; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 8px 11px; text-align: left; vertical-align: top; }
+th { background: var(--primary-light); color: #102a43; font-weight: 600; }
+tr:nth-child(even) td { background: #fafcff; }
+.path-box {
+  background: #f1f5f9; border-left: 3px solid #3b82f6; padding: 9px 14px;
+  font-family: Consolas, "Courier New", monospace; font-size: 12.5px;
+  border-radius: 4px; margin: 8px 0; word-break: break-all;
+}
+.fig-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; margin-top: 12px; }
+figure {
+  margin: 0; background: #fcfdff; border: 1px solid var(--border); border-radius: 10px;
+  padding: 12px; text-align: center;
+}
+figure img {
+  max-width: 100%; height: auto; border-radius: 6px; cursor: zoom-in;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+figcaption { font-size: 12.5px; color: #4b5563; margin-top: 8px; line-height: 1.5; }
+.gif-box {
+  border: 2px solid #1a4b84; background: #f8fbff; border-radius: 10px; padding: 14px;
+  text-align: center; margin-top: 16px;
+}
+.gif-box .gif-tag {
+  display: inline-block; background: #c62828; color: #fff; font-size: 11.5px;
+  padding: 2px 9px; border-radius: 999px; margin-bottom: 8px; font-weight: 600;
+}
+.gif-box img { max-width: 86%; border-radius: 6px; cursor: zoom-in; }
+ul.steps { padding-left: 20px; margin: 8px 0; }
+ul.steps li { margin-bottom: 6px; }
+.highlight { background: #fff8e1; border-left: 4px solid #f59e0b; padding: 11px 15px; border-radius: 6px; margin: 12px 0; font-size: 13.8px; }
+/* Lightbox */
+#lightbox {
+  display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+  z-index: 9999; align-items: center; justify-content: center; padding: 24px;
+}
+#lightbox img { max-width: 94vw; max-height: 90vh; border-radius: 8px; background: #fff; }
+@media print {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 12px; max-width: 100%; }
+  section.card { break-inside: avoid; box-shadow: none; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav class="sidebar">
+    <a class="back" href="index.html">← 返回全论文算例总览</a>
+    <h2>第四章 §4.3</h2>
+    <div class="sub">P0 一维弹性应力波跨界面传播</div>
+    <a href="#s1">1. 前期文献与基准对标</a>
+    <a href="#s2">2. 算法实现与工程路径</a>
+    <a href="#s3">3. 几何建模与网格离散</a>
+    <a href="#s4">4. 材料参数配置</a>
+    <a href="#s5">5. 计算参数与求解设置</a>
+    <a href="#s6">6. 边界条件与加载方案</a>
+    <a href="#s7">7. 后处理与 ParaView/Origin</a>
+    <a href="#s8">8. 可视化静帧与 GIF 演示</a>
+    <a href="#s9">9. 理论/文献对标与结论</a>
+  </nav>
+  <main class="main">
+    <div class="hero">
+      <div class="badge">第四章 §4.3 · FEM–DEM 局部共生阶段汇报手册</div>
+      <h1>一维弹性应力波跨 FEM–DEM 界面传播与阻抗匹配验证（P0 基准）</h1>
+      <p>通过 Model A（纯 FEM）、Model B（纯 DEM 未标定/标定）与 Model C（FEM–DEM 耦合）三构型对比，定量验证波阻抗匹配、高透射率与低虚假反射。</p>
+    </div>
+
+    <div class="kpi-grid"><div class="kpi"><div class="label">模型构型</div><div class="val">Model A / B / C</div><div class="note">纯 FEM / 纯 DEM / 共生耦合</div></div><div class="kpi"><div class="label">物理时长</div><div class="val">115 μs (46,000 步)</div><div class="note">完整覆盖入射-透射-反射</div></div><div class="kpi"><div class="label">粒子波速幅值</div><div class="val">~13.1 mm/s</div><div class="note">微幅弹性脉冲无塑性畸变</div></div><div class="kpi"><div class="label">界面透射表现</div><div class="val">高透射 / 微反射</div><div class="note">阻抗匹配消除虚假波反射</div></div></div>
+
+    <section class="card" id="s1">
+      <h2>1. 前期文献调研与基准对标</h2>
+      <ul class="steps"><li><strong>理论基准</strong>：一维弹性纵波传播方程 c_p = √(E/ρ) 与双介质波阻抗反射/透射系数理论 R = (Z2 - Z1)/(Z2 + Z1)、T = 2Z2/(Z1 + Z2)（其中 Z = ρ·c_p）。</li><li><strong>核心验证目标</strong>：验证动态冲击/爆破/动态断裂场景下，应力波穿过 FEM–DEM 耦合界面时不产生虚假数值反射、相位畸变或能量异常耗散。</li></ul>
+    </section>
+
+    <section class="card" id="s2">
+      <h2>2. 算法实现路径与关键工程排雷</h2>
+      <ul class="steps"><li>设计三类对照杆件：Model A（全连续体 FEM 参照）、Model B（全 HCP 离散元，区分 B-raw 未匹配与 B-match 阻抗匹配）、Model C（FEM–DEM 耦合杆）。</li><li>先在 Model B 上通过纵波波速标定得到匹配波阻抗 Z_DEM = Z_FEM 的细观刚度 k_n/k_t（该参数后续在 §4.1 P1 受压工况 U2_P0Match_C 中获得 +2.09% 跨静/动交叉印证）。</li></ul>
+      <div class="path-box"><strong>原始仿真数据目录：</strong>D:\WK\毕业\Algorithm\20221021 团队版\P0_stress_wave_benchmark\formal_46000</div>
+      <div class="path-box"><strong>建模 / 后处理脚本：</strong>D:\WK\毕业\Algorithm\20221021 团队版\P0_stress_wave_benchmark\render_p0_geom_and_vtk.py</div>
+    </section>
+
+    <section class="card" id="s3">
+      <h2>3. 几何建模步骤与网格 / 颗粒离散</h2>
+      <ul class="steps"><li>构建细长三维方杆（横截面 12 × 12 mm²，全长 400 mm 量级），确保一维弹性压缩波包完整容纳于单段内，避免端面反射混叠。</li><li>Model C 在杆件中段/半段布置零间隙 HCP 球体（球径 r = 0.7468 mm，10,436 颗显式颗粒），与 FEM 连续体段以微隙面粘结紧密耦合。</li></ul>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/02_Ch4_3_StressWave_P0/combo_P0_geometry.png" alt="图 4-3a P0 一维弹性应力波验证三构型（Model A / B / C）几何与测点布局图"><figcaption>图 4-3a P0 一维弹性应力波验证三构型（Model A / B / C）几何与测点布局图</figcaption></figure></div>
+    </section>
+
+    <section class="card" id="s4">
+      <h2>4. 材料参数配置（连续体 FEM + 离散元 DEM + 界面面键）</h2>
+      <table><thead><tr><th>子域</th><th>参数</th><th>标定前 (raw) vs 标定后 (match)</th><th>物理作用</th></tr></thead><tbody><tr><td>FEM 连续体段</td><td>E = 28.0 GPa, ν = 0.25, ρ = 2,400 kg/m³</td><td>基准波速与波阻抗 Z_FEM</td><td>承载入射波与透射波</td></tr><tr><td>DEM 离散段</td><td>r = 0.7468 mm, k_n / k_t</td><td>匹配纵波波速 c_p 与表观密度 ρ_eff</td><td>实现 Z_DEM ≈ Z_FEM 阻抗匹配</td></tr><tr><td>耦合界面</td><td>FEM–DEM 面粘结</td><td>与 §4.1 同一界面刚度体系</td><td>跨 2 个量级线性透射</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s5">
+      <h2>5. 计算参数与求解器设置</h2>
+      <table><thead><tr><th>计算参数</th><th>取值</th><th>说明</th></tr></thead><tbody><tr><td>时间步长 Δt</td><td>2.5 ns (2.5×10⁻⁹ s)</td><td>高精度解析动态应力波阵面</td></tr><tr><td>总步数 / 物理时长</td><td>46,000 步 / 115.0 μs</td><td>完整追踪 30 / 60 / 90 μs 波包</td></tr><tr><td>入射脉冲</td><td>半正弦微幅速度/应力脉冲</td><td>峰值质点速度 ~13.1 mm/s</td></tr></tbody></table>
+    </section>
+
+    <section class="card" id="s6">
+      <h2>6. 边界条件与加载方案</h2>
+      <ul class="steps"><li>入射端面施加光滑半正弦弹性压缩脉冲，避免高频数值振铃（Gibbs 振荡）。</li><li>杆件四周侧面自由边界，沿轴线布设多组 FEM 与 DEM 质点速度/应力监控点，实时记录入射波、反射波与透射波时程。</li></ul>
+    </section>
+
+    <section class="card" id="s7">
+      <h2>7. 后处理数据提取、Origin 曲线与 ParaView 实操</h2>
+      <ul class="steps"><li>从监控点 CSV 提取入射/反射/透射波形，计算波形相关系数、峰值透射率、反射能量占比及全杆能量闭合度。</li><li>全部波形时程与时空云图数据已导出至 Origin 三行头工作簿 Origin_Ch4_3_StressWave_P0.xlsx。</li></ul>
+      <div class="path-box"><strong>Origin 三行头数据包：</strong>D:\WK\毕业\Algorithm\20221021 团队版\Thesis_Origin_Data\Origin_Ch4_3_StressWave_P0.xlsx</div>
+      <div class="highlight"><strong>ParaView 复现要点：</strong>打开 out-P0_C_match_coupled\；FEM 网格按 point_data 中 V 的 Y 分量着色，DEM 颗粒加 Glyph 后按 velocity 的 Y 分量着色，均锁定 Turbo 色带 [-0.014, +0.002] m/s，平放全杆即可清晰看到红色波包丝滑跨界面透射。</div>
+    </section>
+
+    <section class="card" id="s8">
+      <h2>8. 结果可视化展示（3D VTK 静帧 + 定量曲线 + 循环 GIF）</h2>
+      <div class="fig-grid"><figure><img src="../../Thesis_Figures_Archive/02_Ch4_3_StressWave_P0/combo_P0_vtk_wave_3frames.png" alt="图 4-3b Model C-match 30 / 60 / 90 μs 弹性应力波跨界面传播 3D VTK 实景图"><figcaption>图 4-3b Model C-match 30 / 60 / 90 μs 弹性应力波跨界面传播 3D VTK 实景图</figcaption></figure><figure><img src="../../P0_stress_wave_benchmark/figs/T4_01_Coupled_Reflection_Transmission_Comparison.png" alt="图 4-3c 阻抗匹配前后跨界面反射波抑制与透射波保真度定量对比"><figcaption>图 4-3c 阻抗匹配前后跨界面反射波抑制与透射波保真度定量对比</figcaption></figure><figure><img src="../../P0_stress_wave_benchmark/figs/T4_02_Coupled_SpaceTime_and_EnergyClosure.png" alt="图 4-3d 耦合杆时空波传播图（x-t 图）与全时程能量闭合验证"><figcaption>图 4-3d 耦合杆时空波传播图（x-t 图）与全时程能量闭合验证</figcaption></figure></div>
+      
+        <div class="gif-box">
+          <div class="gif-tag">LIVE ANIMATION · 循环 GIF 动态演示（点击放大）</div><br>
+          <img src="../gifs/03_Ch4_3_StressWave_P0_ModelC.gif" alt="动画 4-3 P0 Model C-match 全杆弹性应力波跨 FEM–DEM 界面无畸变传播 24 帧循环 GIF">
+          <figcaption>动画 4-3 P0 Model C-match 全杆弹性应力波跨 FEM–DEM 界面无畸变传播 24 帧循环 GIF</figcaption>
+        </div>
+    </section>
+
+    <section class="card" id="s9">
+      <h2>9. 与论文理论解 / 实验文献定量对比验证与阶段结论</h2>
+      <table><thead><tr><th>对比项</th><th>未匹配 (C-raw)</th><th>波阻抗匹配 (C-match)</th><th>工程意义</th></tr></thead><tbody><tr><td>界面虚假反射</td><td>明显阻抗失配反射波</td><td>大幅抑制至极低水平</td><td>杜绝动态断裂中的伪反射干扰</td></tr><tr><td>透射波形保真度</td><td>存在幅值与相位偏移</td><td>与 Model A 纯 FEM 高度重合</td><td>保证波速与应力幅值精确传递</td></tr><tr><td>静/动跨基准印证</td><td>—</td><td>在 §4.1 受压工况误差仅 +2.09%</td><td>验证标定参数的物理自洽性</td></tr></tbody></table>
+      <div class="highlight"><strong>阶段验收核心结论：</strong>通过波阻抗匹配标定，FEM–DEM 耦合界面在高频弹性应力波入射下实现高保真透射与能量闭合，为第 5 章 Mode-I 动态裂纹扩展及 TBM 滚刀冲击破岩奠定了可靠的动力学基础。</div>
+    </section>
+  </main>
+</div>
+
+<div id="lightbox" onclick="this.style.display='none'"><img id="lb-img" src=""></div>
+<script>
+document.querySelectorAll('figure img, .gif-box img').forEach(img => {
+  img.addEventListener('click', () => {
+    document.getElementById('lb-img').src = img.src;
+    document.getElementById('lightbox').style.display = 'flex';
+  });
+});
+</script>
+
+</body>
+</html>
