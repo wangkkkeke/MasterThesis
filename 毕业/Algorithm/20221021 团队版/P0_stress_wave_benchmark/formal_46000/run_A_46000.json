@@ -1,0 +1,24 @@
+{
+  "status": "DONE",
+  "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\formal_46000\\P0_A_pure_fem.inp",
+  "inp_sha256": "12b639d86666f6b1e1cfebe4b71e80b67c5321b3e1ccd3d5884b684075fb4e03",
+  "exe": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-11-16\\FemDem.exe",
+  "exe_sha256": "4aa98837fd6c79916d1908c33b0943ed3e7f342812da495f018902339ae9bd9b",
+  "vboundary_dll_sha256": "388fc9e26b55428e12b4dd9084ad91018b9a737e6f8082f3cd38eb9975f4f769",
+  "user_solver_dll_sha256": "ddef14f76eb3368309af66da8c25fc5dd98b65af7c1429754385d4f813eea7c9",
+  "pid": 23212,
+  "exit_code": 0,
+  "elapsed_s": 2635.499,
+  "out_dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\formal_46000\\out-P0_A_pure_fem",
+  "out_dir_exists": true,
+  "windows": [],
+  "parsed_dem_console": {
+    "fem_tets": 43200,
+    "explicit_particles": 0,
+    "dem_bonds": 0,
+    "face_bonds": 0,
+    "kn_line": "[DEM3D] 接触参数: kn=1e+06 kt=5e+05 mu=0 zeta=0.1 cfl=0.2 (mat0 bonded=1)",
+    "substep_line": null
+  },
+  "console_snapshot": "step:            42000  2026/12/01 20:59:01     time: 44.2540s\n速度:    9.761829e+05 次/秒  得分:     97.618 万次/秒  单元: 43200\n接触搜索频率:    0.000000e+00 次/秒  本段: 0 次\navV:  3.56875123e-03  avSigma:  1.76236470e+04\nstep:            43000  2026/12/01 20:59:46     time: 44.9180s\n速度:    9.617525e+05 次/秒  得分:     96.175 万次/秒  单元: 43200\n接触搜索频率:    0.000000e+00 次/秒  本段: 0 次\navV:  3.59552515e-03  avSigma:  1.35134161e+04\nstep:            44000  2026/12/01 21:00:27     time: 41.6800s\n速度:    1.036468e+06 次/秒  得分:    103.647 万次/秒  单元: 43200\n接触搜索频率:    0.000000e+00 次/秒  本段: 0 次\navV:  3.60355236e-03  avSigma:  1.00810811e+04\nstep:            45000  2026/12/01 21:01:12     time: 44.0910s\n速度:    9.797918e+05 次/秒  得分:     97.979 万次/秒  单元: 43200\n接触搜索频率:    0.000000e+00 次/秒  本段: 0 次\navV:  3.54635495e-03  avSigma:  1.22128180e+04\nstep:            46000  2026/12/01 21:01:53     time: 41.4160s\n速度:    1.043075e+06 次/秒  得分:    104.308 万次/秒  单元: 43200\n接触搜索频率:    2.414526e-02 次/秒  本段: 1 次\navV:  3.42438558e-03  avSigma:  1.58558526e+04\nstep 46000 计算-完成!\nall-完成!"
+}

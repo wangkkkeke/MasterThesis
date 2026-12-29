@@ -1,0 +1,52 @@
+{
+  "status": "BLOCKED_BY_DIALOG",
+  "inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\formal_46000\\P0_B_match_dem.inp",
+  "inp_sha256": "ddc12b73dc6e240f570924f26dfd3a2fe9b5769bffcbf4cc478b64f1ed46947a",
+  "exe": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\团队版-2026-11-16\\FemDem.exe",
+  "exe_sha256": "4aa98837fd6c79916d1908c33b0943ed3e7f342812da495f018902339ae9bd9b",
+  "vboundary_dll_sha256": "388fc9e26b55428e12b4dd9084ad91018b9a737e6f8082f3cd38eb9975f4f769",
+  "user_solver_dll_sha256": "ddef14f76eb3368309af66da8c25fc5dd98b65af7c1429754385d4f813eea7c9",
+  "pid": 5668,
+  "exit_code": -999,
+  "elapsed_s": 676.535,
+  "out_dir": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\formal_46000\\out-P0_B_match_dem",
+  "out_dir_exists": true,
+  "windows": [
+    {
+      "hwnd": 32707160,
+      "visible": true,
+      "class": "#32770",
+      "title": "Virbox Protector",
+      "children": [
+        "重试",
+        "退出程序",
+        "登录",
+        "[0x1300003E] token获取失败",
+        "输入授权码"
+      ]
+    },
+    {
+      "hwnd": 16978176,
+      "visible": false,
+      "class": "MSCTFIME UI",
+      "title": "MSCTFIME UI",
+      "children": []
+    },
+    {
+      "hwnd": 117313024,
+      "visible": false,
+      "class": "IME",
+      "title": "Default IME",
+      "children": []
+    }
+  ],
+  "parsed_dem_console": {
+    "fem_tets": 12960,
+    "explicit_particles": 20932,
+    "dem_bonds": 108566,
+    "face_bonds": 172,
+    "kn_line": "[DEM3D] 接触参数: kn=1.3e+07 kt=5.2e+06 mu=0.4 zeta=0 cfl=0.2 (mat0 bonded=1)",
+    "substep_line": "[DEM3D] 子步长: dtdem=3e-09 s (inp/自动估算) < 内部CFL 2.85e-07 s, 采用 dtdem"
+  },
+  "console_snapshot": "速度:    4.028527e+05 次/秒  得分:     40.285 万次/秒  单元: 33892\n接触搜索频率:    0.000000e+00 次/秒  本段: 0 次\navV:  3.90366793e-03  avSigma:  3.20329120e+04\navSphV:  5.06797317e-07  avSphRho:  3.77473053e+03  avSphP:  0.00000000e+00\nstep:             5000  2026/12/02 17:13:47     time: 62.1780s\n速度:    5.450803e+05 次/秒  得分:     54.508 万次/秒  单元: 33892\n接触搜索频率:    0.000000e+00 次/秒  本段: 0 次\navV:  4.73585997e-03  avSigma:  3.88294534e+04\navSphV:  4.00182301e-07  avSphRho:  3.77473053e+03  avSphP:  0.00000000e+00\nstep:             6000  2026/12/02 17:14:32     time: 44.6500s\n速度:    7.590594e+05 次/秒  得分:     75.906 万次/秒  单元: 33892\n接触搜索频率:    0.000000e+00 次/秒  本段: 0 次\navV:  5.52048190e-03  avSigma:  4.61018701e+04\navSphV:  2.97307524e-07  avSphRho:  3.77473053e+03  avSphP:  0.00000000e+00\nstep:             7000  2026/12/02 17:15:27     time: 54.6800s\n速度:    6.198244e+05 次/秒  得分:     61.982 万次/秒  单元: 33892\n接触搜索频率:    0.000000e+00 次/秒  本段: 0 次\navV:  6.47696601e-03  avSigma:  5.34955788e+04\navSphV:  3.05509901e-07  avSphRho:  3.77473053e+03  avSphP:  0.00000000e+00\nstep:             8000  2026/12/02 17:16:13     time: 46.7620s\n速度:    7.247765e+05 次/秒  得分:     72.478 万次/秒  单元: 33892\n接触搜索频率:    0.000000e+00 次/秒  本段: 0 次\navV:  7.35213341e-03  avSigma:  6.13139624e+04\navSphV:  3.94513582e-07  avSphRho:  3.77473053e+03  avSphP:  0.00000000e+00"
+}

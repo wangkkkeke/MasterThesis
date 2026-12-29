@@ -1,0 +1,52 @@
+{
+  "notice": "Export completed with explicit settings. This report does not establish visual, accessibility, scientific-integrity, or journal-submission compliance.",
+  "outputs": [
+    {
+      "format": "pdf",
+      "kind": "vector-container",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\handoff_lsdyna_pure_dem_full250k\\02_figures\\dem_forces_time.pdf",
+      "size_bytes": 55741
+    },
+    {
+      "format": "png",
+      "kind": "raster",
+      "path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\handoff_lsdyna_pure_dem_full250k\\02_figures\\dem_forces_time.png",
+      "size_bytes": 695877
+    }
+  ],
+  "provenance": {
+    "missing_data": "monitor every 200 outer steps after step 1",
+    "publisher": "unspecified; 180 mm provisional",
+    "raw_data": [
+      "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\disc_cutter_roll_dem_formal_100k_st158_collect.zip"
+    ],
+    "transformations": [
+      "pure DEM only; forces /1000 to kN",
+      "no smoothing",
+      "gray span is predeclared engaged window"
+    ],
+    "uncertainty": "none"
+  },
+  "schema_version": "1.0",
+  "settings": {
+    "bbox_inches": null,
+    "dpi": 600.0,
+    "facecolor": "white",
+    "figure_size_inches": [
+      7.086614173228347,
+      6.141732283464568
+    ],
+    "font_mode": "truetype",
+    "formats": [
+      "pdf",
+      "png"
+    ],
+    "pad_inches": 0.1,
+    "transparent": false
+  },
+  "versions": {
+    "matplotlib": "3.10.6",
+    "pillow": "12.3.0"
+  },
+  "warnings": []
+}

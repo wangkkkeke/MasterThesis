@@ -1,0 +1,4 @@
+250000 步监测力对机械时间。
+灰带 t = 0.027680–0.080160 s，对应该跑次中 Ux = 0.083–0.240 m 的样本。
+横轴不是重新规定的时间验收窗口。
+导出：[{'path': 'D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\cutter_full250k_forces_time.pdf', 'format': 'pdf', 'kind': 'vector-container', 'size_bytes': 84632}, {'path': 'D:\\WK\\毕业\\Algorithm\\20221021 团队版\\figures\\cutter_full_250k\\cutter_full250k_forces_time.png', 'format': 'png', 'kind': 'raster', 'size_bytes': 1147871}]

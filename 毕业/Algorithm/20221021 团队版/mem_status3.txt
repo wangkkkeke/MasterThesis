@@ -1,0 +1,27 @@
+﻿D_Free_GB=373.16 D_Used_GB=427.62
+C_Free_GB=66.2
+FreeRAM_MB=1111
+CommitLimit_MB=32564 FreeCommit_MB=17880
+--- by name (top 18 WS) ---
+WorkBuddy n=11 WS=2139 PM=3299
+svchost n=91 WS=609 PM=484
+msedgewebview2 n=19 WS=405 PM=612
+node n=5 WS=232 PM=479
+explorer n=1 WS=211 PM=355
+Cursor n=11 WS=209 PM=1342
+DingTalk n=7 WS=199 PM=922
+Memory Compression n=1 WS=118 PM=5
+HipsDaemon n=1 WS=108 PM=343
+conhost n=21 WS=105 PM=32
+powershell n=1 WS=101 PM=66
+wps n=3 WS=90 PM=123
+bash n=9 WS=88 PM=43
+AweSun n=3 WS=72 PM=676
+verge-mihomo n=1 WS=70 PM=113
+FemDem n=1 WS=62 PM=80
+GameViewerServer n=1 WS=61 PM=188
+aTrustAgent n=2 WS=56 PM=86
+SUM_WS_MB=6262
+SUM_PM_MB=11606
+OMP_NUM_THREADS=
+NUMBER_OF_PROCESSORS=12

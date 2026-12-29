@@ -1,0 +1,64 @@
+{
+  "c_match_static_audit": {
+    "file": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\formal_46000\\P0_C_match_coupled.inp",
+    "sha256": "85af8a2d4d1662248922fb648b3cdc82ecda766b5cbac6b3d5d651aa5f551400",
+    "size_MB": 1.613,
+    "n_nodes": 4949,
+    "n_elems": 21600,
+    "orphan_nodes": 0,
+    "tet_components": 1,
+    "tet_vol_min": 1.3333333333333132e-09,
+    "tet_vol_max": 1.333333333333337e-09,
+    "exterior_faces": 4944,
+    "interior_shared_faces": 40728,
+    "watertight_conforming": true,
+    "load_nset_count": 49,
+    "load_y_m": 0.0,
+    "fix_boundary": [
+      [
+        "load",
+        "101,0,-1,-2,-3,-4,-5,"
+      ]
+    ],
+    "monitors": [
+      "load",
+      "M1a",
+      "M1",
+      "M1b",
+      "M2m",
+      "IfaceFEM"
+    ],
+    "step": 46000,
+    "dt_s": 3e-09,
+    "mon_freq": 5,
+    "vtk_freq": 50,
+    "out_stress_vtk_freq": 100000000,
+    "damp_node": "2,0,0.0,",
+    "damp_strain_rate": "0,0,-2,-3,-4,-5,-6,",
+    "dem": {
+      "N_particles": 10436,
+      "N_pp_bonds": 54036,
+      "n_overlap": 0,
+      "nn_dist_min_over_2r": 0.999999999564739,
+      "nn_dist_max_over_2r": 1.000000000807145,
+      "dem_components": 1,
+      "interface_y_m": -0.2,
+      "interface_min_gap_um": 4.999999699994984,
+      "n_interface_A_layer_spheres": 68,
+      "mp_mg": 6.585365859192647,
+      "total_dem_mass_g": 68.72487810653446,
+      "lambda_m_int_kg_m": 0.34560000029043014,
+      "lambda_m_box_kg_m": 0.3436243905326723,
+      "phi_int": 0.6358069751269021,
+      "phi_box": 0.6321724078148198,
+      "zeta": 0.0,
+      "damp_local": 0.0,
+      "v_mode": 2.0
+    }
+  },
+  "material_particle_exact_line": "3,3774.73053286,2.0,-3,0.001493591,1.2990729e+07,-6,5.1962916e+06,0.4,-9,0.0,1.000000e+12,0.2,3.000000e+12,0.0,0.0,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,",
+  "material_particle_identical_to_B_match": true,
+  "downstream_sphere_count": 10436,
+  "max_coord_diff_vs_B_match_downstream_m": 0.0,
+  "max_coord_diff_vs_C_raw_m": 0.0
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>250000 步滚刀共生与纯 DEM 验收对比</title>
+<style>
+body { margin: 24px auto; max-width: 980px; font-family: "Microsoft YaHei", Arial, sans-serif; color: #111; line-height: 1.45; }
+h1 { font-size: 1.35rem; }
+p, li { font-size: 0.95rem; }
+figure { margin: 1.2rem 0; }
+img { width: 100%; height: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+th, td { border: 1px solid #ccc; padding: 0.35rem 0.45rem; text-align: left; vertical-align: top; }
+th { background: #f4f4f4; }
+.pass { font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>250000 步 FEM–DEM 与纯 DEM 对比</h1>
+<p class="pass">刀圈完全在试样上时，平均竖向力相对误差为 4.07%，低于 30%。</p>
+<p>参考是本次同时计算的纯 DEM，不是早先 100000 步的 50.069 kN。相对误差定义为窗口内 |Fy_sym − Fy_dem| / |Fy_dem|。灰带是预先取定的 Ux = 0.083–0.240 m，曲线没有平滑。</p>
+<p>这一对算到第 250000 步就结束。刀刃前缘已到 x = 0.299 m，刀后缘还在 x = 0.216 m，试样右端是 0.24 m，所以还没有完全切出。末步竖向力仍约 7–8 kN。Ux &gt; 0.240 m 的下降段不进入均值。</p>
+<figure>
+<img src="cutter_full250k_forces.png" alt="竖向力、水平约束力和侧向力随刀具位移的曲线。蓝色实线为共生模型，橙色虚线为纯 DEM，灰色区间为 Ux 0.083 到 0.240 米。">
+<figcaption>图 1. 刀具节点监测力随位移。全部 1251 行，外层步间隔 200。</figcaption>
+</figure>
+<figure>
+<img src="cutter_full250k_forces_time.png" alt="竖向力、水平约束力和侧向力随机械时间的曲线。蓝色实线为共生模型，橙色虚线为纯 DEM。灰色区间约 0.028 到 0.080 秒，对应位移 0.083 到 0.240 米。">
+<figcaption>图 2. 同一监测力随机械时间。灰带是 Ux = 0.083–0.240 m 在本次记录中的时间，t = 0.02768–0.08016 s。</figcaption>
+</figure>
+<figure>
+<img src="cutter_full250k_bonds.png" alt="第 250000 步断键颗粒沿深度和沿 x 的计数。蓝色为共生模型，橙色斜线为纯 DEM。">
+<figcaption>图 3. 第 250000 步断键颗粒。深度按各自点阵层中心归类，2.8 mm 以内；x 分箱宽 0.02 m，左闭右开。</figcaption>
+</figure>
+<table>
+<caption>验收对照。主判据只看窗口平均竖向力。</caption>
+<thead><tr><th>项目</th><th>共生 FEM–DEM</th><th>纯 DEM</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>求解器</td><td>8.4.80，Build 2026-10-13，计算类型 11</td><td>相同</td><td>同一版本</td></tr>
+<tr><td>输入文件名</td><td>disc_cutter_roll_sym_iface2_e104_100k_st158.inp</td><td>disc_cutter_roll_dem_formal_100k_st158.inp</td><td>不是 280000 步的 full 文件</td></tr>
+<tr><td>完成步数</td><td>250000</td><td>250000</td><td>all-完成</td></tr>
+<tr><td>结束位移</td><td>Ux = 0.299 m</td><td>相同</td><td>刀后缘 x = 0.216 m，试样右端 0.24 m</td></tr>
+<tr><td>验收窗口</td><td>Ux 0.083–0.240 m</td><td>同一位移样本</td><td>刀圈完全在试样上，前缘到达右端之前</td></tr>
+<tr><td>窗口样本</td><td>657</td><td>657</td><td>监测间隔 200 步</td></tr>
+<tr><td>窗口接触比例</td><td>1</td><td>1</td><td>Fy &gt; 100 N 的样本占比</td></tr>
+<tr><td>平均竖向力</td><td>56.110 kN</td><td>53.913 kN</td><td>相对误差 4.07%</td></tr>
+<tr><td>竖向力范围</td><td>47.535–66.814 kN</td><td>46.544–63.397 kN</td><td>峰值不单独否决均值</td></tr>
+<tr><td>竖向力样本标准差</td><td>3.479 kN</td><td>3.749 kN</td><td>时间序列标准差，不是重复试验标准误</td></tr>
+<tr><td>平均水平约束力</td><td>-2.626 kN</td><td>-2.437 kN</td><td>强制运动反力，不是主判据</td></tr>
+<tr><td>末步断键数</td><td>688 / 14201</td><td>769 / 29531</td><td>颗粒–颗粒键</td></tr>
+<tr><td>末步断键颗粒</td><td>861</td><td>875</td><td>断键端点去重</td></tr>
+<tr><td>均值验收</td><td>以本次纯 DEM 为参考</td><td>53.913 kN</td><td>4.07% ≤ 30%，这一条通过</td></tr>
+</tbody>
+</table>
+<h2>没有纳入这一条通过结论的内容</h2>
+<ul>
+<li>未能归入各自层中心的断键颗粒：共生 13，纯 DEM 11。x &lt; 0 为 17 对 2；x ≥ 0.24 m 为 0 对 1。共生模型没有 y = 5.0 mm 和 10.6 mm 这两层，图上不画成零断键。</li>
+<li>直接的面键传力仍未测到。两边平均力接近不能代替界面作用力与反作用力。</li>
+<li>试样内部没有形成可单独作为通过依据的稳定沟槽。沟槽表里纯 DEM 的低表面行都在 x &lt; 0。</li>
+<li>早先 100000 步那一对的 11.47% 仍以 figures/cutter_e104_8p4p80/monitor_kN.csv 为准，不与本次替换。</li>
+<li>外部文献的力不与 56 kN 或 54 kN 直接判通过或失败。</li>
+</ul>
+<p>数据表：<a href="monitor_kN.csv">monitor_kN.csv</a>，<a href="monitor_time_kN.csv">monitor_time_kN.csv</a>，<a href="broken_particles_step250000.csv">broken_particles_step250000.csv</a>。</p>
+<p>期刊和栏宽未指定。图宽 180 mm 只是暂定尺寸。静态图用 Matplotlib 绘制；本页只负责排版，不另做交互插值。</p>
+</body>
+</html>

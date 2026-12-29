@@ -1,0 +1,6 @@
+C1 lc0040: cantilever_fe_quasistatic_C1_lc0040.inp -> out-cantilever_fe_quasistatic_C1_lc0040
+C3 lc0040: cantilever_fe_static_refined_C3_lc0040.inp -> out-cantilever_fe_static_refined_C3_lc0040
+mesh generator: tools/make_cantilever_c1_lc.py (gmsh lc=0.004, same as make_cantilever_c1_fine.py)
+C3 inp = C1 inp with *SForceBoundary magnitude -14853 -> -79210 only
+solver: 团队版-2026-09-18/FemDem.exe (7.4.37 CPU)
+post: tools/post_C1_lc_convergence.py [C1|C3], tools/pack_lsdyna_lc0040.py

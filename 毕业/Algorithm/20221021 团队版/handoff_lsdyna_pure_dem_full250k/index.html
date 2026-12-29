@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LS-DYNA 对比包：纯 DEM 滚刀</title>
+<style>
+body { max-width: 960px; margin: 24px auto; font-family: "Microsoft YaHei", Arial, sans-serif; line-height: 1.45; color: #111; }
+table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+th, td { border: 1px solid #ccc; padding: 0.35rem 0.5rem; text-align: left; vertical-align: top; }
+th { background: #f4f4f4; }
+img { width: 100%; height: auto; }
+code { font-size: 0.9em; }
+</style>
+</head>
+<body>
+<h1>LS-DYNA 对比包：纯 DEM</h1>
+<p>本包只含 <strong>纯离散元</strong>滚刀算例，用于与 LS-DYNA 对齐验证。不要与共生 FEM–DEM 混用。</p>
+<p><strong>主参考：</strong>窗口 Ux = 0.083–0.240 m 平均竖向力
+<strong>53.913 kN</strong>（FemDem 8.4.80，250000 步）。</p>
+<table>
+<thead><tr><th>项目</th><th>数值</th></tr></thead>
+<tbody>
+<tr><td>求解器 / 硬件</td><td>8.4.80 Build 2026-10-13，type 11，Tesla V100</td></tr>
+<tr><td>实际输入</td><td><code>disc_cutter_roll_dem_formal_100k_st158.inp</code></td></tr>
+<tr><td>完成步 / 结束 Ux / t</td><td>250000 / 0.299094 m / 0.100000 s</td></tr>
+<tr><td>窗口样本 / 接触比例</td><td>657 / 1</td></tr>
+<tr><td>Fy 均值 / 范围 / 样本标准差</td><td>53.913 / 46.544–63.397 / 3.749 kN</td></tr>
+<tr><td>Fx 均值</td><td>-2.437 kN（约束反力）</td></tr>
+<tr><td>相对误差通过线</td><td>≤ 30%（仅窗口平均 Fy）</td></tr>
+</tbody>
+</table>
+<figure>
+<img src="02_figures/dem_forces_Ux.png" alt="纯 DEM 竖向力、水平力和侧向力随刀具位移">
+<figcaption>图 1. 对位移。灰带为验收窗。</figcaption>
+</figure>
+<figure>
+<img src="02_figures/dem_forces_time.png" alt="纯 DEM 力随机械时间">
+<figcaption>图 2. 对机械时间。灰带 t = 0.02768–0.08016 s。</figcaption>
+</figure>
+<h2>请对方回传</h2>
+<ul>
+<li>LS-DYNA 模型说明：单元/颗粒类型、刀约束方式、时间步、接触与粘结参数。</li>
+<li>刀合力时程：至少 Fy 与 Ux 或 t；最好含 Fx、Fz。</li>
+<li>窗口平均 Fy 及相对误差（相对本包 53.913 kN）。</li>
+<li>若参数有改动，单独列表说明。</li>
+</ul>
+<p>详细参数见 <a href="00_readme.txt">00_readme.txt</a>。数据表见 <a href="01_data/dem_monitor_force.csv">dem_monitor_force.csv</a>。</p>
+</body>
+</html>

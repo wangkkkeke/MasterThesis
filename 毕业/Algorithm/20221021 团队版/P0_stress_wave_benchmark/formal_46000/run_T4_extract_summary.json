@@ -1,0 +1,24 @@
+{
+  "C_raw": {
+    "case": "C_raw",
+    "n_frames_extracted": 921,
+    "npz_path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\formal_46000\\waveforms_C_raw_50step.npz",
+    "npz_size_bytes": 6785469,
+    "npz_sha256": "eb4209ff438f5959237e9e16475c452c0283452713e85914c6fe3cf4096bfc37",
+    "pp_broken_max": 0,
+    "fem_damage_max": 0.0,
+    "pruned_intermediate_vtk_count": 3065,
+    "remaining_vtk_count": 1542
+  },
+  "C_match": {
+    "case": "C_match",
+    "n_frames_extracted": 921,
+    "npz_path": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\P0_stress_wave_benchmark\\formal_46000\\waveforms_C_match_50step.npz",
+    "npz_size_bytes": 6788259,
+    "npz_sha256": "ddd3119db75127df0cb2b9e2ddd9d9ebd0a1551d01d5ac4a4f6863d45ada1570",
+    "pp_broken_max": 0,
+    "fem_damage_max": 0.0,
+    "pruned_intermediate_vtk_count": 3065,
+    "remaining_vtk_count": 1542
+  }
+}

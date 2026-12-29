@@ -1,0 +1,209 @@
+{
+  "case": "B-raw",
+  "mass_and_density": {
+    "rho0_input_kg_m3": 2400.0,
+    "mp_single_measured_kg": 4.18702154e-06,
+    "mp_single_measured_mg": 4.187022,
+    "interior_region_layers": "m = 20..259 (120 exact HCP unit cells = 240 layers, 15,360 spheres)",
+    "interior_region_length_m": 0.292682927,
+    "interior_region_mass_g": 64.312651,
+    "lambda_m_int_measured_kg_m": 0.219735,
+    "rho_eff_int_measured_kg_m3": 1525.937,
+    "phi_int_measured": 0.635807,
+    "phi_int_theory": 0.635807,
+    "lambda_m_box_measured_kg_m": 0.219107,
+    "rho_eff_box_measured_kg_m3": 1521.575,
+    "phi_box_measured": 0.63399
+  },
+  "wave_speeds": {
+    "c2_primary_M1a_M1b_std_lp80k_m_s": 6811.36,
+    "c2_M1a_M2p_146mm_lp80k_m_s": 6848.17,
+    "c2_reg_50pct_4stations_m_s": 6879.09,
+    "c2_reg_20pct_4stations_m_s": 6855.49,
+    "multi_window_min_m_s": 6767.76,
+    "multi_window_max_m_s": 6856.2,
+    "multi_window_spread_pct": 1.298,
+    "pairwise_multi_window": {
+      "M1a->M1": {
+        "delta_s_m": 0.04,
+        "windows": {
+          "W_narrow_[-3,+3]us": {
+            "delay_raw_us": 5.8755,
+            "c_raw_m_s": 6807.99,
+            "delay_lp80k_us": 5.8659,
+            "c_lp80k_m_s": 6819.02
+          },
+          "W_standard_[-5,+8]us": {
+            "delay_raw_us": 5.8793,
+            "c_raw_m_s": 6803.56,
+            "delay_lp80k_us": 5.8938,
+            "c_lp80k_m_s": 6786.81
+          },
+          "W_wide_[-6,+15]us": {
+            "delay_raw_us": 5.9547,
+            "c_raw_m_s": 6717.34,
+            "delay_lp80k_us": 5.9104,
+            "c_lp80k_m_s": 6767.76
+          }
+        }
+      },
+      "M1->M1b": {
+        "delta_s_m": 0.04,
+        "windows": {
+          "W_narrow_[-3,+3]us": {
+            "delay_raw_us": 5.8525,
+            "c_raw_m_s": 6834.68,
+            "delay_lp80k_us": 5.8446,
+            "c_lp80k_m_s": 6843.98
+          },
+          "W_standard_[-5,+8]us": {
+            "delay_raw_us": 5.8531,
+            "c_raw_m_s": 6834.0,
+            "delay_lp80k_us": 5.8503,
+            "c_lp80k_m_s": 6837.3
+          },
+          "W_wide_[-6,+15]us": {
+            "delay_raw_us": 5.8847,
+            "c_raw_m_s": 6797.25,
+            "delay_lp80k_us": 5.8552,
+            "c_lp80k_m_s": 6831.5
+          }
+        }
+      },
+      "M1a->M1b": {
+        "delta_s_m": 0.08,
+        "windows": {
+          "W_narrow_[-3,+3]us": {
+            "delay_raw_us": 11.7293,
+            "c_raw_m_s": 6820.54,
+            "delay_lp80k_us": 11.7097,
+            "c_lp80k_m_s": 6831.96
+          },
+          "W_standard_[-5,+8]us": {
+            "delay_raw_us": 11.7348,
+            "c_raw_m_s": 6817.32,
+            "delay_lp80k_us": 11.7451,
+            "c_lp80k_m_s": 6811.36
+          },
+          "W_wide_[-6,+15]us": {
+            "delay_raw_us": 11.7324,
+            "c_raw_m_s": 6818.71,
+            "delay_lp80k_us": 11.7619,
+            "c_lp80k_m_s": 6801.6
+          }
+        }
+      },
+      "M1->M2p": {
+        "delta_s_m": 0.106,
+        "windows": {
+          "W_narrow_[-3,+3]us": {
+            "delay_raw_us": 15.4497,
+            "c_raw_m_s": 6861.0,
+            "delay_lp80k_us": 15.4305,
+            "c_lp80k_m_s": 6869.51
+          },
+          "W_standard_[-5,+8]us": {
+            "delay_raw_us": 15.4504,
+            "c_raw_m_s": 6860.66,
+            "delay_lp80k_us": 15.4234,
+            "c_lp80k_m_s": 6872.67
+          },
+          "W_wide_[-6,+15]us": {
+            "delay_raw_us": 15.4525,
+            "c_raw_m_s": 6859.74,
+            "delay_lp80k_us": 15.4236,
+            "c_lp80k_m_s": 6872.57
+          }
+        }
+      },
+      "M1a->M2p": {
+        "delta_s_m": 0.146,
+        "windows": {
+          "W_narrow_[-3,+3]us": {
+            "delay_raw_us": 21.3266,
+            "c_raw_m_s": 6845.92,
+            "delay_lp80k_us": 21.2946,
+            "c_lp80k_m_s": 6856.2
+          },
+          "W_standard_[-5,+8]us": {
+            "delay_raw_us": 21.3336,
+            "c_raw_m_s": 6843.65,
+            "delay_lp80k_us": 21.3196,
+            "c_lp80k_m_s": 6848.17
+          },
+          "W_wide_[-6,+15]us": {
+            "delay_raw_us": 21.3323,
+            "c_raw_m_s": 6844.07,
+            "delay_lp80k_us": 21.3246,
+            "c_lp80k_m_s": 6846.54
+          }
+        }
+      }
+    }
+  },
+  "impedance_and_modulus": {
+    "kn_input_N_m": 32845788.333413593,
+    "kt_input_N_m": 13138315.333365439,
+    "Z2_lw_Pa_s_m": 10393704.47,
+    "E2_eff_lw_GPa": 70.7953,
+    "Z2_CV_impulse_plateau_M1_Pa_s_m": 10472476.68,
+    "Z2_complex_dynamic_spectrum": "【未知】（dem-bonds 缺失切向键力 Ft，不伪造完整 Virial 应力）"
+  },
+  "integrity_and_distortion": {
+    "pp_broken_max": 0,
+    "fem_damage_max": 0.0,
+    "cap_iface_vs_layer0_rms_diff_m_s": 0.000329,
+    "transmitted_plateau_vs_M1_m_s": 0.008883,
+    "theory_cap_to_DEM_Tv_times_0p01_m_s": 0.008819,
+    "flux_ratio_M2p_over_M1a": 0.9956,
+    "station_waveforms": {
+      "M1a": {
+        "s_m": 0.06,
+        "t20_us": 42.737,
+        "t50_us": 44.82,
+        "peak_vs_m_s": 0.010487,
+        "plateau_mean_vs_m_s": 0.008884,
+        "overshoot_over_plateau_pct": 18.04,
+        "vr_rms_max_m_s": 0.000723
+      },
+      "M1": {
+        "s_m": 0.1,
+        "t20_us": 48.608,
+        "t50_us": 50.664,
+        "peak_vs_m_s": 0.010334,
+        "plateau_mean_vs_m_s": 0.008883,
+        "overshoot_over_plateau_pct": 16.34,
+        "vr_rms_max_m_s": 0.000624
+      },
+      "M1b": {
+        "s_m": 0.14,
+        "t20_us": 54.455,
+        "t50_us": 56.49,
+        "peak_vs_m_s": 0.010239,
+        "plateau_mean_vs_m_s": 0.008884,
+        "overshoot_over_plateau_pct": 15.26,
+        "vr_rms_max_m_s": 0.000529
+      },
+      "M2p": {
+        "s_m": 0.206,
+        "t20_us": 64.038,
+        "t50_us": 66.047,
+        "peak_vs_m_s": 0.010205,
+        "plateau_mean_vs_m_s": 0.008885,
+        "overshoot_over_plateau_pct": 14.85,
+        "vr_rms_max_m_s": 0.000415
+      }
+    }
+  },
+  "boundary_echo_arrivals": {
+    "t_distal_s0p400_predicted_us": 93.86,
+    "t_distal_tip_50pct_observed_us": 94.05,
+    "cap_first_echo_E1_at_M1a_predicted_us": 114.21,
+    "cap_first_echo_E1_at_M1a_peak_time_us": 122.25,
+    "cap_first_echo_E1_at_M1a_peak_amp_m_s": 0.001535,
+    "dem_free_end_echo_E2_at_M3b_predicted_us": 102.67,
+    "dem_free_end_echo_E2_at_M3b_observed_us": 101.74,
+    "dem_free_end_echo_E2_at_M3_predicted_us": 108.54,
+    "dem_free_end_echo_E2_at_M3_observed_us": null
+  }
+}
