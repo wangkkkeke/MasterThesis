@@ -1,0 +1,33 @@
+SENDB beta=0 channel-calibration model
+======================================
+Built: 2026-11-10
+INP:   SENDB_beta0_channel_cal.inp
+
+Static checks passed:
+- Physical volumes: specimen_fem, support_L, support_R, load_head
+- bbox ~ x[-0.09,0.09] y[-0.008,0.098] z[0,0.072] m
+- nodes=4583 tets=18850
+- No ParticleElement (DEM width not frozen)
+- Monitor NSET present for three pads; comments forbid Pcr naming
+
+Hypotheses (not literature exact):
+- notch width tn=0.8 mm
+- flat pads pad_half_x=6 mm, pad_h=8 mm, gap=1e-5 m
+- V_LOAD=0.001 m/s
+
+Rebuild:
+  python build_sendb_beta0.py
+
+Run done (type1, 300k steps, overlap pads): out-SENDB_beta0_channel_cal
+Channel P0+P1 diagnosis: CHANNEL_DIAGNOSTIC_P0.txt + channel_diag_P0/
+  (P1_energy_force_timing.png, P1_dLR_and_Ecn.png, P1_energy_force_stats.txt)
+P1: energy timing smooth across ratio climb; Fy array UNKNOWN (no source);
+    Wy all-zero path still UNKNOWN (A vs C); not usable as external work.
+Verdict: F_load_monitor remains candidate only; NOT calibrated P_star; no Path-A K.
+P0 overlap check: three pads each overlap specimen by 0.2 mm (design+mesh);
+  early |Fy| nearly equal → strong association with ratio~0.5; not root-cause proof.
+  See channel_diag_P0/P0_overlap_geometry.txt
+P1 gap0 control DONE: out-SENDB_beta0_channel_cal_gap0
+  early kN preload gone; ratio~0.5 gone; contact established (BRANCH_A support).
+  See CHANNEL_DIAGNOSTIC_P0.txt P1 section; channel_diag_P0/P1_gap0_vs_overlap.*
+NOT done: Path-A claim; source-level Fy/Wy proof.

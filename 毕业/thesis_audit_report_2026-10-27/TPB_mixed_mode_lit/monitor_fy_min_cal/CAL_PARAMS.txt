@@ -1,0 +1,16 @@
+a=0.05
+H=0.1
+A=0.0025000000000000005
+E=150000000.0
+nu=0.2
+rho=2300.0
+V_LOAD=0.001
+k_axial_EA_over_H=3750000.0000000005
+n_nodes=248
+n_tets=755
+n_bot=31 n_top=31
+n_bot_L=15 n_bot_R=16
+n_top_L=15 n_top_R=16
+F_ref = k_axial * abs(Uy_top)
+NOTE: continuum uniaxial formula; FE discretization error expected.
+NOTE: does not prove SENDB pad-contact Monitor == total contact force.

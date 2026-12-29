@@ -1,0 +1,122 @@
+振动与冲击
+第44卷第21期
+JOURNAL OF VIBRATION AND SHOCK
+Vol.44 No.21 2025
+界面角度对层状复合岩石动态断裂及能量耗散影响的试验研究
+刘健"2，薛勇林2，张华磊3，齐潮3，朱家亮2，黄猛猛12
+（1．安徽理工大学煤矿安全高效开采省部共建教育部重点实验室，安徽淮南232001；
+2．安徽理工大学安全科学与工程学院，安徽淮南232001；3．安徽理工大学矿业工程学院，安徽淮南
+摘要：为了探究不同界面角度下层状复合岩石的动态断裂行为，采用直径为50.0mm的分离式霍普金森压杆装
+置对直切槽半圆盘弯曲（notched semi-circlebend,NSCB）试件开展15°30°45°60°75°和90°界面角度梯度内的动态冲
+击试验。通过高速摄像装置记录NSCB试件破坏形态，并利用数字图像相关技术分析裂纹扩展走势，研究NSCB试件在
+不同界面角度和不同冲击荷载条件下的动态断裂行为和能量耗散规律。结果表明：NSCB试件受冲击荷载作用后裂纹扩
+展速度随界面角度的增大呈现先减小后增大的变化趋势。根据裂纹形态和起裂位置共获得4种裂纹类型，随着界面角度
+的减小,NSCB试件断裂出现的裂纹类型增多,NSCB试件由单一的劈裂拉伸破坏模式（I+IV型）变为复杂的拉伸-剪
+切复合破坏模式（IⅡs+Ⅲ。+IV型）。界面角度增大会导致煤岩交界面对半正弦入射应力波的有效反射面积增大，人射
+波在经过界面后会产生更大的反射波和反射能量，相应的透射波和透射能量会不断减小，裂纹沿界面扩展的偏转作用会
+随界面角度增大而减小，裂纹更多沿岩石基质扩展，从而使NSCB试件断裂的耗散能量比值逐渐增大。
+关键词：煤岩交界面；直切槽半圆盘弯曲（NSCB）；分离式霍普金森压杆；动态断裂；能量耗散
+中图分类号：TD353
+D0I:10.13465/j. cnki. jvs.2025.21.002
+Experimental study on the influence of interface angle on dynamic
+fracture and energy dissipation of layered rock
+LIU Jian'2, XUE Yonglin'2 , ZHANG Hualeil-3, QI Chao'-3, ZHU Jialiang'2, HUANG Mengmengl-2?
+(1. Key Laboratory of Safe and Effective Coal Mining, Ministry of Education, Anhui University of Science and Technology
+Huainan 232001, China; 2. School of Safety Science and Engineering, Anhui University of Science and Technology,
+Huainan 232001, China; 3. School of Mining Engineering, Anhui University of Science and Technology, Huainan 232001, China)
+Abstract: To investigate dynamic fracture behavior of layered composite rock under different interface angles,
+dynamic impact tests were conducted for notched semi-circle bend ( NSCB) specimens using a 50. 0 mm diameter split
+Hopkinson pressure bar device within interface angle gradients of 15°, 30°, 45°, 60°, 75° and 90°. By using a high-
+speed camera device to record failure modes of NSCB specimens and analyzing crack propagation trend using digital image
+correlation technology, dynamic fracture behavior and energy dissipation law of NSCB specimens under different interface
+angles and impact load conditions were studied. The results showed that average crack opening velocities of NSCB
+specimens under impact load exhibit a trend of decreasing firstly and then increasing with increase in interface angle;
+according to crack morphologies and initiation positions, 4 types of cracks are obtained; with decrease in interface angle,
+crack types of NSCB specimens fracture increase, and NSCB specimens change from a single splitting tensile failure mode
+Ir + IVr type to a complex tensile-shear composite failure mode Is + IIs + IVr type; increase in interface angle can
+cause increase in effective reflection area of stress wave at coal-rock interface, incident wave can generate larger reflection
+wave and reflection energy after passing through interface, while corresponding transmitted waves and transmited energy
+can continue to decrease; deflection effect of crack propagation along interface can decrease with increase in interface
+angle, and more cracks can propagate along rock matrix, thus the ratio value of dissipated energy of NSCB specimen
+fracture can gradually increase.
+Key words: coal-rock interface; notched semi-circle bend (NSCB); split Hopkinson pressure bar; dynamic
+基金项目：国家自然科学基金资助项目（52374178）；国家研发计划
+(2021YFC2800903)
+收稿日期：2025-02-18修改稿收到日期：2025-05-12
+232001)
+文献标志码：A
+第一作者刘健男,博士,教授,1975 年生
+通信作者薛勇林男，博士生,1998年生
+E-mail: 1219719668@ qq.com
+第21期
+fracture; energy dissipation
+层状复合岩石作为一种重要的地质构造形式，广
+泛分布于隧道开挖、矿山工程、页岩气开采及核废料地
+质处置等众多工程地质环境中[]。这类岩体通常由不
+同力学性质的岩层通过沉积、变质或构造作用胶结而
+成,其内部存在的层理结构或软弱夹层构成了力学不
+连续面，导致岩体整体呈现出明显的各向异性、非均质
+性及结构相关性。在承受爆破、冲击或地震等动态荷
+载作用时,这些结构界面成为应力集中和破坏萌生的
+薄弱环节,对半正弦人射应力波的传播、能量的分配以
+及岩体的最终断裂模式产生影响，直接关系到工程安
+全与稳定[23]。因此深入探究层状复合岩石的动态断
+裂行为及其内在的能量耗散机制，对于地下工程中爆
+破和冲击钻进的安全性和有效性具有理论价值与现实
+意义。
+针对岩石动态力学，早期研究工作多聚焦于均质
+完整岩石在动态冲击下的响应特征，通过分离式霍普
+金森压杆（splitHopkinson pressure bar,SHPB）等试验，
+揭示了应变率效应对岩石强度、变形及破坏形态的影
+响规律。然而,天然岩体中普遍存在的层理、节理等界
+面,使得其动态响应远比均质岩石复杂[4]。针对界面
+对岩石动态断裂的影响，学者们主要围绕以下两个维
+度展开研究。
+一是界面对动态力学行为的影响机制。通过对不
+同界面倾角（即界面与加载方向的夹角）的层状复合岩
+石进行动态压缩、拉伸或剪切试验，发现其动态强度、
+破坏模式（如沿层面滑移、穿层剪切、层内拉伸断裂等）
+均表现出对界面角度的依赖性[58]。Alam等[9]通过内
+聚力单元和无量纲参数将应力和能量相结合，对界面
+角度对裂纹偏转与贯穿的影响展开研究，发现随着界
+面入射角的增加,裂纹从直线传播转变为弯曲传播，且
+裂纹传播的稳定性和方向性也发生变化。Guo等[10] 利
+用霍普金森压杆试验系统对含预制裂缝的岩基层状试
+件开展了动态冲击试验，研究了不同冲击角度、混凝土
+强度和应变率下裂纹的扩展模式及试件的破坏形态，
+指出界面与加载方向夹角从0°增加到75°耗散能逐渐
+增加，而当角度超过75°时耗散能减少。闻磊等[]借
+助SHPB系统研究了不同界面角度、冲击强度下含预制
+界面裂纹板状试件的宏观力学性质、裂纹扩展规律及
+破坏机制。Wen等[12]利用霍普金森压杆系统研究了
+不同人射角和应变率下层状复合岩石的断裂过程、裂
+纹扩展模式，并通过颗粒流程序（particleflowcode，
+PFC)模拟分析层状复合岩石的动态拉伸力学特性及破
+坏机理。Liu等[13]基于动态冲击试验结果建立了连续-
+离散耦合模型，研究了结构面长度和倾斜角度对花岗
+刘健等：界面角度对层状复合岩石动态断裂及能量耗散影响的试验研究
+转化及耗散机制起着核心作用。
+现有研究已在层状复合岩石动态强度各向异性、
+破坏模式分类、裂纹扩展路径以及能量耗散的某些方
+面取得了显著进展，但针对层状复合岩石界面问题的
+动态断裂试验迄今为止涉及较少。本文以内蒙古鄂尔
+多斯某矿区的弱化断层带项目为背景,利用SHPB系统
+对不同界面角度的层状复合岩石试件进行冲击试验，
+研究不同冲击强度、不同界面角度条件下试件的动态
+断裂行为、裂纹扩展和能量传递规律特征。
+1试验概况
+1.1试件制备
+试验所用煤岩体均取自内蒙古鄂尔多斯某矿区工
+作面断层带,由于断层带煤岩体较为破碎,取出完整的
+13
+岩的破坏和裂纹扩展行为的影响，指出随着结构面倾
+角的增大，试件的破坏模式为拉伸劈裂破坏一混合拉
+伸-剪切破坏一→主要剪切破坏→微损伤破坏。上述研究
+从不同角度论证了界面角度对层状复合岩石的动态力
+学行为具有显著影响。
+二是界面对动态能量耗散特性的影响机制。动态
+加载过程中，人射能在层状复合岩石内的转化与耗散
+直接关系到岩石的损伤程度与最终破坏形态[14-15]。学
+者们通过大量试验和模拟研究了界面角度、界面强度
+等因素对总吸收能、断裂耗散能占比以及能量耗散效
+率的影响规律[16-17]。

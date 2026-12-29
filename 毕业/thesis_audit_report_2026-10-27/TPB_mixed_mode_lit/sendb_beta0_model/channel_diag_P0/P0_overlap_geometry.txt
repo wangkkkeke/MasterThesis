@@ -1,0 +1,42 @@
+SENDB beta=0 P0 initial overlap read-only check
+INP=SENDB_beta0_channel_cal.inp GEO gap design=-0.0002
+geo keys={'L': 0.18, 'W': 0.09, 'B': 0.072, 'a': 0.036, 'd': 0.045, 'tn': 0.0008, 'pad_half_x': 0.006, 'pad_h': 0.008, 'gap': -0.0002}
+DESIGN signed_gap_support_to_specimen_y0 = -2.000000e-04 m (overlap=2.000000e-04 m)
+DESIGN signed_gap_load_to_specimen_yW = -2.000000e-04 m (overlap=2.000000e-04 m)
+BODY specimen_fem: n=3802 x[-9.000000e-02,9.000000e-02] y[0.000000e+00,9.000000e-02] z[0.000000e+00,7.200000e-02]
+BODY support_L: n=260 x[-5.100000e-02,-3.900000e-02] y[-7.800000e-03,2.000000e-04] z[0.000000e+00,7.200000e-02]
+BODY support_R: n=261 x[3.900000e-02,5.100000e-02] y[-7.800000e-03,2.000000e-04] z[0.000000e+00,7.200000e-02]
+BODY load_head: n=260 x[-6.000000e-03,6.000000e-03] y[8.980000e-02,9.780000e-02] z[0.000000e+00,7.200000e-02]
+specimen face bot n=405 y=0.0000000000e+00
+specimen face top n=186 y=9.0000000000e-02
+--- interface load_head ---
+  y_pad_face=8.9800000000e-02 y_spec_face=9.0000000000e-02 signed_gap=-2.000000e-04 overlap=2.000000e-04 open=0.000000e+00
+  n_pad_all=260 n_pad_face=95 n_pad_face_in_spec_xz=95 n_spec_face=186
+  proj_xz_overlap area=8.640000e-04 m2 (dx=1.200000e-02, dz=7.200000e-02)
+  pad_face bbox x[-6.0000e-03,6.0000e-03] z[0.0000e+00,7.2000e-02]
+--- interface support_L ---
+  y_pad_face=2.0000000000e-04 y_spec_face=0.0000000000e+00 signed_gap=-2.000000e-04 overlap=2.000000e-04 open=0.000000e+00
+  n_pad_all=260 n_pad_face=95 n_pad_face_in_spec_xz=95 n_spec_face=405
+  proj_xz_overlap area=8.640000e-04 m2 (dx=1.200000e-02, dz=7.200000e-02)
+  pad_face bbox x[-5.1000e-02,-3.9000e-02] z[0.0000e+00,7.2000e-02]
+--- interface support_R ---
+  y_pad_face=2.0000000000e-04 y_spec_face=0.0000000000e+00 signed_gap=-2.000000e-04 overlap=2.000000e-04 open=0.000000e+00
+  n_pad_all=261 n_pad_face=95 n_pad_face_in_spec_xz=95 n_spec_face=405
+  proj_xz_overlap area=8.640000e-04 m2 (dx=1.200000e-02, dz=7.200000e-02)
+  pad_face bbox x[3.9000e-02,5.1000e-02] z[0.0000e+00,7.2000e-02]
+--- early Monitor Fy (first 50 samples) ---
+  load_head: mean=3.959513e+03 first=4.025574e+03 end50=3.880647e+03 |mean|=3.959513e+03
+  support_L: mean=-3.884918e+03 first=-3.953090e+03 end50=-3.806253e+03 |mean|=3.884918e+03
+  support_R: mean=-3.954787e+03 first=-4.022144e+03 end50=-3.872370e+03 |mean|=3.954787e+03
+  early |load|/|L+R| mean=0.505059
+--- overlap vs |Fy| association ---
+  load_head: overlap=2.000000e-04 m, |Fy|_early_mean=3.959513e+03 N, n_pad_face=95, proj_area=8.640000e-04
+  support_L: overlap=2.000000e-04 m, |Fy|_early_mean=3.884918e+03 N, n_pad_face=95, proj_area=8.640000e-04
+  support_R: overlap=2.000000e-04 m, |Fy|_early_mean=3.954787e+03 N, n_pad_face=95, proj_area=8.640000e-04
+overlap equal? max-min=8.158621e-18 m; all~design_0.2mm=True
+|Fy| early means: load/L/R = 3.9595e+03/3.8849e+03/3.9548e+03; max/min=1.0192
+
+VERDICT_HINTS (not root-cause proof):
+- If three overlaps nearly equal and three |Fy| nearly equal -> compatible with equal initial overlap preload on three constrained pads.
+- Does NOT prove overlap is the sole cause of ratio~0.5; need zero-overlap control (P1).
+- Geometric face gap from mesh nodes; not solver contact-pair list.

@@ -1,0 +1,28 @@
+Phase Field Characterization of Rock Fractures in Brazilian Splitting Test Specimens Containing Voids and Inclusions.pdf
+
+Phase field characterization of rock fractures in Brazilian
+splitting test specimens containing voids and inclusions
+Shuwei Zhou1,2, Xiaoying Zhuang1,2, Jiaming Zhou3, Fang Liu1∗
+1. Department of Geotechnical Engineering, College of Civil Engineering, Tongji University,
+Shanghai 200092, P.R. China
+2. Institute of Continuum Mechanics, Leibniz University Hannover, Hannover 30167, Germany
+3. School of Mechanical Engineering, Beijing Institute of Technology, Beijing 100081, P.R. China
+* Corresponding author: Fang Liu, Email: liufang@tongji.edu.cn
+Abstract
+The Brazilian splitting test is a widely used testing procedure for characterizing the ten-
+sile strength of natural rock or rock-like material due to the fact. However, the results
+of Brazilian tests on specimens with naturally existing voids and inclusions are strongly
+influenced by size effects and boundary conditions, while numerical modeling can assist in
+explaining and understanding the mechanisms. On the other hand, the potential of utiliz-
+ing Brazilian test to characterize inhomogeneous deformation of rock samples with voids
+and inclusions of dissimilar materials still awaits to be explored. In the present study, frac-
+ture mechanisms in Brazilian discs with circular voids and filled inclusions are investigated
+by using the phase field model (PFM). The PFM is implemented within the framework
+of finite element method to study the influence of diameter, eccentricity, and quantity of
+the voids and inclusions on the fracture patterns and stress-strain curves. The phase field
+simulations can reproduce previous experimental phenomena and furthermore it deepens
+the understanding of the influence of inclusion and voids on the fracture pattern, overall
+strength and deformation behavior of inhomogeneous rock. The findings in the study high-
+light the potential of characterizing inhomogeneous rock through combining Brazilian tests
+and numerical modeling.
+Keywords: Phase field, Rock fracture, Brazilian test, Crack propaga

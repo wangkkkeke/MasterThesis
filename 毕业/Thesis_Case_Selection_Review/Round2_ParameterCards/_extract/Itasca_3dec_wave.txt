@@ -1,0 +1,63 @@
+\n===== PAGE 1 =====\nPFC 6.0
+Dynam ic W ave Propagation in a
+Coupled 3DEC-FLAC3D M odel
+Problem  Statem ent
+The following exam ple dem onstrates the coupling schem e between 3DEC
+and FLAC3D for a sim ple 1D dynam ic wave propagation problem .
+A 1x1x25 m  FLAC3D m odel is created and a 1x1x25 m  3DEC block is added
+on top. The 3DEC block is zoned with tetrahedral zones with an edge length
+of 0.5 m . The m odel is shown in Figure 1.
+Figure 1: G eom etry of dynam ic zone block coupling exam ple. History
+locations are shown with cubes.
+The top face of the FLAC3D zone is assigned the group nam e ‘f3d_faces’
+and the bottom  layer of 3DEC vertices are assigned the group nam e
+‘3dec_gps’. The coupling is then set up with the com m and\n\n===== PAGE 2 =====\nPFC 6.0
+zone-block create.
+A shear wave is applied to the bottom  by specifying the x-velocity history
+for the FLAC3D faces on the bottom . y and z velocities are ﬁxed for all
+gridpoints. Figure 2 shows the recorded x-velocity at diﬀerent locations in
+the m odel (as indicated in Figure 1). It is clear that the wave propagated
+through the boundary between the FLAC3D and 3DEC m odel without
+signiﬁcant disruption.
+Figure 2: Histories recorded in the coupled m odel.
+Data Files
+wave.dat
+model newmodel new
+model configuremodel configure dynamic
+; make zones 
+zone createzone create brick size 1 1 25
+zone cmodelzone cmodel assign elastic
+zone propertyzone property density 1000 bulk 2e9 shear 1e9
+zone face applyzone face apply velocity-y 0
+zone face applyzone face apply velocity-z 0\n\n===== PAGE 3 =====\nPFC 6.0
+; make blocks
+block createblock create brick 0 1 0 1 25 50
+block zone generateblock zone generate edgelength 0.5
+block zone cmodelblock zone cmodel assign elastic
+block zone propertyblock zone property density 1000 bulk 2e9 shear 1e9
+block gridpoint applyblock gridpoint apply velocity-y 0 range position-z 25 50
+block gridpoint applyblock gridpoint apply velocity-z 0 range position-z 25 50
+; identify zone face for coupling
+zone face groupzone face group 'f3d_faces' range position-z 25
+; identify 3dec gps for coupling
+block gridpoint groupblock gridpoint group '3dec_gps' range position-z 25
+; set up coupling
+zone-block create zone-face-group 'f3d_faces' block-gp-group '3dec_gps'
+; apply wave
+fish definefish define wave
+  globalglobal freq
+  ifif mech.timemech.time > 1.0/freq
+    wave = 0.0
+  elseelse
+    wave = 0.5 * (1.0-math.cosmath.cos(2.0*math.pimath.pi*freq*mech.timemech.time))
+  endifendif
+endend
+[freq = 40.0]
+zone face applyzone face apply velocity-x 1 fish wave range position-z 0
+zone historyzone history name 'source' velocity-x position 0 0 0
+zone historyzone history name 'f3d' velocity-x position 0 0 20
+block historyblock history name '3dec' velocity-x position 0 0 30
+model historymodel history name 'time' dynamic time-total
+model large-strainmodel large-strain off
+model model solve time 0.06
+Endnotes

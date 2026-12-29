@@ -1,0 +1,68 @@
+===SHEET: 核心文献追踪表===
+ID | 文献名称 | 核心研究内容 | 是否必须下载全文 | 是否必须精读 | 支撑章节 | 支撑作用 | 与本课题关联度 | 原因说明
+A22 | Numerical Meth Engineering... Voisin-Leprince... | FEM-DEM重叠边界与桥接耦合方法 | 是 | 是 | 第二章, 第三章, 第四章 | 界面算法 | 高 | 提出“桥接/共生耦合”核心思想，直接对标您的核心创新点。
+A25 | Voisin-Leprince et al., Two-scale concurrent... | 裂纹扩展的FEM-DEM双尺度并发模拟 | 是 | 是 | 第二章, 第三章, 第四章 | 创新点对比 | 高 | 共生耦合下断裂扩展的处理框架，您的技术路线必参文献。
+A26 | yan-et-al-2022-a-three-dimensional-grouting... | MultiFracS相关3D-FDEM理论 | 是 | 是 | 第一章, 第三章, 第五章 | 理论基础 | 高 | 作者为MultiFracS核心研发者，提供您第五章工作条件的基础理论支撑。
+A30 | 基于重叠边界的有限元与离散元耦合异步长... | FEM-DEM异步长并行计算方法 | 是 | 是 | 第三章, 第四章 | 显式动力学 | 高 | 解决耦合区域时间积分步长不一致的痛点，支撑显式动力学可行性。
+B02 | A novel explicit-implicit time integration... | 显隐式时间积分方法(Versa-δ法) | 是 | 是 | 第三章, 第四章 | 显式动力学 | 高 | 动力学求解极易发散，此文献提供显式时间积分的稳定基准。
+B12 | Mass-lumping technique for fully explicit... | 完全显式时间积分与质量集总算例 | 是 | 是 | 第三章, 第四章 | 显式动力学 | 高 | 质量集总矩阵是显式动力学的提速关键，直接用于第三章方程推导。
+A23 | Enhancing Efficiency in Multiscale Simulation... | 拉格朗日多尺度耦合计算效率优化 | 是 | 是 | 第三章, 第四章 | 显式动力学 | 高 | 针对耦合边界动力学计算的效率优化，拔高第四章创新点。
+A08 | A novel and more generalized updated Lagrangian... | 3D-FDEM广义更新拉格朗日框架 | 是 | 是 | 第一章, 第三章 | 理论基础 | 高 | 构建大变形与动力学框架的底层运动学方程。
+A10 | An updated Lagrangian framework with quadratic... | 基于二次单元的FDEM拉格朗日框架 | 是 | 是 | 第三章 | 理论基础 | 高 | 提升有限元域求解精度的单元构造方法。
+A20 | Generalized eigenvalue stabilization for immersed... | 显式动力学广义特征值稳定方法 | 是 | 是 | 第三章 | 显式动力学 | 高 | 论证显式求解稳定性，回答开题答辩中必然被问及的收敛性问题。
+A02 | A 3D contact interaction algorithm using unified... | 3D-FDEM统一距离势场接触算法 | 是 | 是 | 第三章 | 接触算法 | 高 | 离散元域与耦合边界接触判断的最新算法，提升求解鲁棒性。
+A07 | A novel GPGPU-parallelized contact detection... | 3D-FDEM的GPGPU并行接触检测 | 是 | 是 | 第三章, 第五章 | 接触算法 | 高 | 匹配显式动力学的高效并行检测，体现工作条件的前沿性。
+B05 | Brittle dynamic fracture response and crack... | 脆性动态断裂与裂纹扩展验证 | 是 | 是 | 第三章, 第五章 | 验证方法 | 高 | 完美的动态断裂对标算例，直接用于您第五章的验证方案设计。
+B07 | Dynamic mode I fracture behavior of frozen soil... | 冲击荷载动态I型断裂验证 | 是 | 是 | 第三章, 第五章 | 算例设计 | 高 | 提供霍普金森杆(SHPB)等冲击率相关的动力学参数设置参考。
+B08 | Influence of residual stress on dynamic fracture... | 动态断裂的相场法验证 | 是 | 是 | 第三章, 第五章 | 创新点对比 | 高 | 利用相场法对比证明FDEM共生耦合在断裂模拟中的优势。
+B11 | Investigation of dynamic crack propagation... | 复合界面动态裂纹扩展特性验证 | 是 | 是 | 第三章, 第五章 | 算例设计 | 高 | 异质界面（类FEM-DEM界面）动态裂纹扩展的最佳实验对照组。
+C01 | Concurrent AtC Multiscale Modeling of Material... | 并发多尺度耦合建模综述 | 是 | 是 | 第一章 | 研究现状 | 高 | 宏观定调，论述并发（共生）耦合在多尺度力学中的前沿地位。
+C02 | Data-driven enhanced FDEM for simulating rock... | FDEM模拟岩石力学行为综述 | 是 | 是 | 第一章 | 研究背景 | 高 | 阐述FDEM发展瓶颈，顺理成章引出本课题的研究动机。
+A03 | A Lagrange multiplier-based coupling approach... | 基于拉格朗日乘子的FDEM界面耦合 | 是 | 否 | 第一章, 第三章 | 界面算法 | 中 | 对比文献。用于说明拉格朗日乘子法的局限，衬托本课题方法。
+A12 | CONCURRENT TWO-WAY COUPLING OF GLOBAL... | 全局-局部双向耦合边界算法 | 是 | 否 | 第三章 | 界面算法 | 中 | 提供非匹配网格下的界面力传递思路。
+A15 | Coupling of material point and continuum... | 物质点与CDEM耦合算法 | 是 | 否 | 第一章, 第三章 | 创新点对比 | 中 | 展示其他无网格/离散法耦合的现状。
+A31 | 岩石类材料直接拉伸破坏的FDEM数值模拟 | 岩石直接拉伸的FDEM建模 | 是 | 否 | 第三章, 第五章 | 理论基础 | 中 | 国产文献中基础的FDEM材料本构论述。
+B13 | Mechanical behavior and fracture mechanism... | 巴西劈裂测试的FEM-CZM验证 | 是 | 否 | 第三章, 第五章 | 算例设计 | 中 | 提供经典的巴西圆盘劈裂（BTS）对标数据。
+B15 | New insights into the continuous-discontinuous... | 花岗岩连续-非连续失效验证 | 是 | 否 | 第三章, 第五章 | 验证方法 | 中 | 验证连续到非连续过渡时的能量耗散规律。
+B18 | Phase field fracture in elastoplastic solids... | 弹塑性相场断裂验证 | 是 | 否 | 第一章, 第三章 | 创新点对比 | 中 | 用于说明显式动力学中弹塑性对裂纹的影响。
+B20 | 不同倾斜界面的高强砂浆–花岗岩动态裂纹... | 异质界面动态裂纹扩展验证 | 是 | 否 | 第三章, 第五章 | 算例设计 | 中 | 提供了动力学冲击下的岩石界面断裂参数。
+C03 | 含能材料冲击响应多尺度建模与多场耦合... | 冲击多尺度与多场耦合综述 | 是 | 否 | 第一章 | 研究现状 | 中 | 丰富第一章冲击动力学背景。
+C05 | 颗粒破碎的离散元及有限离散元模拟方法比较 | DEM与FDEM颗粒破碎对比 | 是 | 否 | 第一章 | 研究背景 | 中 | 论证FDEM在破碎模拟中优于传统DEM的立论点。
+A01 | A 2D energy-conserving contact model... | 2D能量守恒接触算法 | 是 | 否 | 第一章, 第三章 | 接触算法 | 中 | 虽是2D，但能量守恒思想是动力学稳定的核心。
+A06 | A multiscale method coupling peridynamic... | PD-BEM耦合多尺度方法 | 是 | 否 | 第一章 | 创新点对比 | 中 | PD与BEM耦合的扩展阅读，用于写综述凑字数。
+A17 | Fatigue Fract Eng Mat Struct - Experiments... | 界面动态裂纹行为验证 | 是 | 否 | 第三章 | 验证方法 | 中 | 界面断裂的实验对照。
+A19 | Interfacing finite elements with deep neural... | 深度神经算子加速多尺度 | 是 | 否 | 第一章 | 研究现状 | 中 | 展现多尺度加速的前沿方向（AI赋能）。
+A33 | 粗粒化强化有限-离散元多尺度耦合方法... | 强化FEM-DEM耦合应用 | 是 | 否 | 第一章, 第三章 | 界面算法 | 中 | 国内学者在FEM-DEM表界面耦合的最新进展。
+B01 | A frictional contact approach for saturated... | 摩擦接触动力学应用 | 是 | 否 | 第五章 | 工程应用 | 中 | 拓展本方法未来在水-固耦合及工程中的应用前景。
+B24 | 晶体相场模拟揭示晶粒取向与裂纹扩展关系 | 微观晶粒与裂纹关系 | 是 | 否 | 第五章 | 算例设计 | 中 | 跨尺度验证时的微观参数参考。
+B26 | 砌体墙在支座不均匀沉降下的有限离散元分析 | 结构力学响应的FDEM验证 | 是 | 否 | 第五章 | 工程应用 | 中 | 结构倒塌/非连续大变形的参考。
+C04 | 固体推进剂断裂与裂纹扩展研究进展 | 推进剂断裂仿真综述 | 否 | 否 | 第一章 | 研究背景 | 低 | 领域较偏。
+A04 | A PD-FEM Coupling Approach... | PD-FEM耦合裂纹算法 | 否 | 否 | 第一章 | 研究现状 | 低 | 属于近场动力学(PD)，非本课题核心。
+A05 | A coarse-grained concurrent multiscale... | 粗粒化并发脆性断裂 | 否 | 否 | 第一章 | 理论基础 | 低 | 粗粒化理论，偏分子动力学。
+A09 | A novel concurrent multiscale method... | FE2-CPFEM并发耦合 | 否 | 否 | 第一章 | 理论基础 | 低 | 微观晶体塑性，偏离岩石与显式动力学。
+A11 | Applying FDEM for Blasting Fragmentation... | 岩体爆破破碎应用 | 否 | 否 | 第一章 | 工程应用 | 低 | 爆破工程应用，可放在研究背景中一笔带过。
+A13 | Concurrent atomistic-continuum coupling via PINN | PINN驱动原子-连续体耦合 | 否 | 否 | 第一章 | 研究现状 | 低 | 纯AI与原子尺度，不具有直接参考价值。
+A14 | Concurrent multiscale analysis of anti-seepage... | 堤坝并发多尺度分析 | 否 | 否 | 第一章 | 工程应用 | 低 | 应用层级偏远。
+A16 | Dynamic analysis of rockfall impact... | 落石冲击的FEM-DEM耦合 | 否 | 否 | 第一章 | 工程应用 | 低 | 传统的接触耦合，非共生边界耦合。
+A18 | GPGPU-Parallelized Data-Driven... | 并行数据驱动3D-FDEM | 否 | 否 | 第一章 | 研究现状 | 低 | 数据驱动为主，非算法推导。
+A21 | Modeling progressive failure in steep rock... | 陡峭岩坡破坏建模 | 否 | 否 | 第一章 | 工程应用 | 低 | 边坡工程应用宏观验证。
+A24 | Two-dimensional DEM-FEM coupling analysis... | 二维抗震失效分析 | 否 | 否 | 第一章 | 工程应用 | 低 | 二维问题，且非MultiFracS体系。
+A27 | 一种块体–颗粒–杆件的耦合方法... | CDEM耦合应用 | 否 | 否 | 第一章 | 研究背景 | 低 | 隧道CDEM应用。
+A28 | 基于FDEM数值模拟的土石混合体... | 土石混合体力学分析 | 否 | 否 | 第一章 | 工程应用 | 低 | 土石混合体宏观力学特征。
+A29 | 基于连续-离散耦合强度折减法... | 边坡强度折减算法 | 否 | 否 | 第一章 | 工程应用 | 低 | 边坡稳定性的传统分析。
+A32 | 嵌岩海上风机海床岩石破碎... | 海床破碎FDEM建模 | 否 | 否 | 第一章 | 工程应用 | 低 | 风电桩基应用。
+B03 | A novel nonlocal damage zone adaptation... | 动态脆性断裂能量限制验证 | 否 | 否 | 第一章 | 研究背景 | 低 | 非局部损伤理论。
+B04 | An anisotropic weighted Voronoi method... | Voronoi裂纹验证 | 否 | 否 | 第一章 | 验证方法 | 低 | Voronoi网格划分策略，偏预处理。
+B06 | Dynamic analysis of cutting RC structure... | 盾构切削RC结构验证 | 否 | 否 | 第五章 | 工程应用 | 低 | 隧道掘进验证。
+B09 | Interfacial force transfer mechanism... | 预制结构力传递机制 | 否 | 否 | 第一章 | 工程应用 | 低 | 无直接动力学破裂。
+B10 | Investigation of dynamic crack propagation... | UHPC复合界面验证 | 否 | 否 | 第五章 | 算例设计 | 低 | B11的同类延展。
+B14 | National-Scale Monitoring... | 城市遥感应用 | 否 | 否 | 第一章 | 研究背景 | 低 | 完全无关领域（遥感）。
+B16 | Num Anal Meth Geomechanics... | 动态断裂多轴数值验证 | 否 | 否 | 第五章 | 算例设计 | 低 | 多轴压缩对标，非本课题首选验证。
+B17 | Phase Field Characterization of Rock... | 包裹体断裂相场验证 | 否 | 否 | 第一章 | 研究背景 | 低 | 相场法表征。
+B19 | Shear property and failure mechanism... | 胶结界面剪切试验验证 | 否 | 否 | 第一章 | 研究背景 | 低 | 准静态剪切。
+B21 | 位移协调的薄壁梁非刚性连接动力学建模 | 显式动力学梁建模 | 否 | 否 | 第一章 | 研究背景 | 低 | 机械薄壁梁，非岩石介质。
+B22 | 基于人工神经网络的金属材料本构模型... | ANN金属本构验证 | 否 | 否 | 第一章 | 研究背景 | 低 | 金属材料。
+B23 | 岩石类材料直接拉伸破坏的FDEM... (副本) | 重复文件 | 否 | 否 | - | - | 低 | B22的副本。
+B25 | 界面角度对层状复合岩石动态断裂... | 层状岩石动态断裂试验 | 否 | 否 | 第五章 | 算例设计 | 低 | 层状介质，略偏离重点。
+B27 | 颗粒破碎的离散元及有限离散元... (副本) | 重复文件 | 否 | 否 | - | - | 低 | C05的副本。
+

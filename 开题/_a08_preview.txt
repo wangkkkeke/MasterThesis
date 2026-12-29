@@ -1,0 +1,56 @@
+Computers and Geotechnics 164 (2023) 105837
+Available online 12 October 2023
+0266-352X/© 2023 Elsevier Ltd. All rights reserved.
+An updated Lagrangian framework with quadratic element formulations 
+for FDEM 
+Yiming Lei a,c, Quansheng Liu a,c, He Liu a,b,c,*, Zhaofei Chu a,c, Ping Liu a,c, Jiangtao Wen d 
+a The Key Laboratory of Safety for Geotechnical and Structural Engineering of Hubei Province, School of Civil Engineering, Wuhan University, Wuhan 430072, China 
+b School of Resource Environment and Safety Engineering, University of South China, Hengyang 421001, China 
+c State Key Laboratory of Water Resources and Hydropower Engineering Science, Wuhan University, Wuhan 430072, China 
+d China Construction Third Bureau First Engineering Co., Ltd, Wuhan 430040, China   
+A R T I C L E  I N F O   
+Keywords: 
+3D FDEM 
+Updated Lagrangian framework 
+Quadratic element formulations 
+Fracturing prediction 
+A B S T R A C T   
+In this study, quadratic element formulations (i.e., ten-node tetrahedral elements and twelve-node cohesive el­
+ements) are proposed to improve the computational accuracy of the three-dimensional combined finite-discrete 
+element method (3D FDEM). The ten-node tetrahedral element formulation is developed based on the iso­
+parametric transformation. As for the twelve-node cohesive element formulation, the opening displacement is 
+described by quadratic interpolation within the element, which is fully compatible and connected with the 
+adjacent ten-node tetrahedral elements. To integrate quadratic element formulations into FDEM, a novel and 
+more generalized updated Lagrangian framework (UL-FDEM) is developed to replace the non-Cartesian frame­
+work in the original FDEM. The equilibrium equation of UL-FDEM is established based on the principle of virtual 
+work. Subsequently, the governing equation of UL-FDEM is derived by employing the isoparametric dis­
+cretization techniques. Several numerical examples are provided to illustrate the effectiveness of the proposed 
+approach. The results demonstrate that this approach is well-suited for the geometrically nonlinear analysis and 
+achieves higher accuracy in stress and fracturing predictions than the original FDEM under the same mesh size. 
+The proposed approach can use fewer elements to perform fracturing analysis, thus improving computational 
+efficiency.   
+1. Introduction 
+Predicting the fracturing of materials is an essential issue in 
+computational mechanics. Classical continuum mechanical theories are 
+weak in dealing with discontinuities, while discontinuous methods (e.g., 
+DEM) are generally limited by computational efficiency (Fukuda et al., 
+2020). The combined finite-discrete element method (FDEM) (Munjiza 
+et al., 1995, 1998, 1999; Munjiza and Andrews, 1998, 2000) has 
+recently attracted attention due to its potential to simulate material 
+fracturing from continuum to discontinuum. FDEM has been widely 
+applied in various geotechnical engineering simulations. Yang et al. 
+(2017, 2020) proposed the gas–solid interaction model within FDEM to 
+simulate blast-induced fractures. Xu et al. (2022a, 2022b, 2023) studied 
+the dynamic stability of rock slopes and artificial boundary problems 
+with FDEM. Lisjak et al. (2014, 2015) and Deng et al. (2020, 2022) 
+investigated the stability of underground excavations in rock. Han et al. 
+(2021) implemented the FDEM approach to investigate fracture 
+initiation and propagation, as well as fragment expulsion and ejection in 
+rockbursts. FDEM has also been applied in multi-physics modeling for 
+simulating the deformation and fracturing analysis of rock materials 
+under the effect of thermal–hydraulic-mechanical coupling (Lisjak et al., 
+2017; Munjiza et al., 2020a, 2020b; Sun et al., 2020; Wu et al., 2022; 
+Yan et al., 2016, 2019a, 2021a, 2021b, 2021c). 
+To improve computational efficiency, several parallel implementa­
+tions of FDEM using Message Passing Interface (MPI) (Elmo and Stead, 
+2010; Hamdi et al., 2014; Lei et al., 201

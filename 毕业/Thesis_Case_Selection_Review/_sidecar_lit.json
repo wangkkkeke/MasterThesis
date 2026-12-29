@@ -1,0 +1,992 @@
+[
+ {
+  "M_ID": "M001",
+  "G": [
+   "LIT-01"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2024,
+  "title": "Coupling PFC and FLAC3D & Wall-Zone / Ball-Zone Coupling Schemes (FLAC3D 7.0 / PFC 7.0 Documentation)",
+  "doi": "",
+  "method": "B",
+  "pdf": "是",
+  "fulltext": "已获取官方手册全文",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M002",
+  "G": [
+   "LIT-02"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2024,
+  "title": "Wave Propagation in a Coupled PFC-FLAC3D model",
+  "doi": "",
+  "method": "B",
+  "pdf": "是",
+  "fulltext": "手册正文已核实（脚本常数待本地读取）",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M003",
+  "G": [
+   "LIT-03"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2024,
+  "title": "Gravity Settlement in a Coupled PFC-FLAC3D model",
+  "doi": "",
+  "method": "B",
+  "pdf": "是",
+  "fulltext": "手册正文已核实（脚本常数待本地读取）",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M004",
+  "G": [
+   "LIT-04"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2024,
+  "title": "Punch Indentation of a Bonded Material",
+  "doi": "",
+  "method": "A",
+  "pdf": "是",
+  "fulltext": "手册正文与图6-10已核实",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M005",
+  "G": [
+   "LIT-05"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2024,
+  "title": "Sleeved Triaxial Test of a Bonded Material",
+  "doi": "",
+  "method": "G",
+  "pdf": "是",
+  "fulltext": "手册正文与峰值应力表已核实",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M006",
+  "G": [
+   "LIT-06"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2025,
+  "title": "Coupling 3DEC and FLAC3D & Dynamic Wave Propagation in a Coupled 3DEC-FLAC3D Model",
+  "doi": "",
+  "method": "A",
+  "pdf": "是",
+  "fulltext": "已获取官方手册全文",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M007",
+  "G": [
+   "LIT-07"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2024,
+  "title": "Itasca Hertz Contact Model & FLAC3D Cantilever Verification Documentation",
+  "doi": "",
+  "method": "G",
+  "pdf": "是",
+  "fulltext": "已获取官方手册全文",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M008",
+  "G": [
+   "LIT-08"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2013,
+  "title": "Open source FEM-DEM coupling",
+  "doi": "",
+  "method": "B",
+  "pdf": "是",
+  "fulltext": "已获取正文与图8-11（附录脚本待查）",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M009",
+  "G": [
+   "LIT-09"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2016,
+  "title": "Abaqus Analysis User's Guide - Section 15.1.1 Discrete element method (PD3D)",
+  "doi": "",
+  "method": "G",
+  "pdf": "是",
+  "fulltext": "已获取官方手册全文",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M010",
+  "G": [
+   "LIT-10"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 1995,
+  "title": "A combined finite-discrete element method in transient dynamics of fracturing solids",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "经典原始文献（已通过施引文献核实）",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M011",
+  "G": [
+   "LIT-11"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2004,
+  "title": "The Combined Finite-Discrete Element Method",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "专著核心公式与算例已在多篇开源文献中完整复现",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M012",
+  "G": [
+   "LIT-12"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2012,
+  "title": "Y-Geo: New Combined Finite-Discrete Element Numerical Code for Geomechanical Applications",
+  "doi": "10.1061/%28ASCE%29GM.1943-5622.0000216",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取长摘要与核心理论章节",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M013",
+  "G": [
+   "LIT-13"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2004,
+  "title": "Combination of discrete element and finite element methods for dynamic analysis of geomechanics problems",
+  "doi": "",
+  "method": "A",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文与全部参数表",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M014",
+  "G": [
+   "LIT-14"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2016,
+  "title": "Particle-Based Numerical Manifold Method to Model Dynamic Fracture of Rocks",
+  "doi": "10.1061/%28ASCE%29GM.1943-5622.0000748",
+  "method": "G",
+  "pdf": "是",
+  "fulltext": "已获取爆炸波算例完整几何与荷载参数",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=MEDIUM"
+ },
+ {
+  "M_ID": "M015",
+  "G": [
+   "LIT-15"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2022,
+  "title": "Application of the FDEM Based on the CZM in Simulating Three-Point Bending Tests of Frozen Soil",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取开放获取全文",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=MEDIUM"
+ },
+ {
+  "M_ID": "M016",
+  "G": [
+   "LIT-16"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2022,
+  "title": "Hybrid Finite-Discrete Element Modelling of Various Rock Fracture Modes during Three Conventional Bending Tests",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文与全部参数表",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M017",
+  "G": [
+   "LIT-17"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2023,
+  "title": "PFC–FLAC coupling-based numerical simulation of triaxial test on soybean granular material",
+  "doi": "10.1080/02726351.2023.2267492",
+  "method": "A",
+  "pdf": "是",
+  "fulltext": "已获取核心参数与结论",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=MEDIUM"
+ },
+ {
+  "M_ID": "M018",
+  "G": [
+   "LIT-18"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2025,
+  "title": "Study on Vertical Uplift Resistance Characteristics of Pre-Drilled Planted Piles in Boulder Strata",
+  "doi": "",
+  "method": "A",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文与Table 1-4全部参数",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M019",
+  "G": [
+   "LIT-19"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2025,
+  "title": "Development of a Finite-Difference–Discrete-Element Coupled Model for Rubble Base Piling (RBB Piles)",
+  "doi": "10.1061/IJGNAI.GMENG-10393",
+  "method": "A",
+  "pdf": "是",
+  "fulltext": "已获取模型分层尺寸与孔隙率演化数据",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=MEDIUM"
+ },
+ {
+  "M_ID": "M020",
+  "G": [
+   "LIT-20"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2026,
+  "title": "A CFD-DEM-FEM framework for sediment-laden free-surface flow and structure-particle interaction",
+  "doi": "10.1080/19942060.2026.2706856",
+  "method": "G",
+  "pdf": "是",
+  "fulltext": "已获取基准算例完整几何、材料参数与解析公式",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M021",
+  "G": [
+   "LIT-21"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2019,
+  "title": "Slope Failure of Noncohesive Media Modelled with the Combined Finite–Discrete Element Method",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文与Table 1-4全部参数",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M022",
+  "G": [
+   "LIT-22"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2017,
+  "title": "Three-Dimensional Hydromechanical Model of Hydraulic Fracturing with Arbitrarily Discrete Fracture Networks using Finite-Discrete Element Method",
+  "doi": "10.1061/%28ASCE%29GM.1943-5622.0000819",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取核心理论与算例验证详情（部分实验表待查）",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M023",
+  "G": [
+   "LIT-23"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2022,
+  "title": "Heat Conduction and Cracking of Functionally Graded Materials Using an FDEM-Based Thermo-Mechanical Coupling Model",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文与全部参数表",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M024",
+  "G": [
+   "LIT-24"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2023,
+  "title": "A 2D adaptive finite-discrete element method for simulating fracture and fragmentation in geomaterials",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已核实摘要与算法框架（详细参数表待校园网核对）",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M025",
+  "G": [
+   "LIT-25"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2022,
+  "title": "A Three-Dimensional Grouting Model Considering Hydromechanical Coupling Based on the Combined Finite-Discrete Element Method",
+  "doi": "10.1061/%28ASCE%29GM.1943-5622.0002448",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取模型几何、网格数与方法细节",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M026",
+  "G": [
+   "LIT-26"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2024,
+  "title": "Application of FDEM in the study of large deformation mechanisms in deep-buried soft rock tunnels: A case study",
+  "doi": "10.3389/feart.2024.1517816/full",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文与Table 1全部参数",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M027",
+  "G": [
+   "LIT-27"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2023,
+  "title": "FDEM numerical study of the influence law of geostress on state and pressure of tunnel surrounding rock",
+  "doi": "10.3389/fevo.2023.1237250/full",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文与Table 1-5全部参数",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M028",
+  "G": [
+   "LIT-28"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2021,
+  "title": "Impact Fracture and Fragmentation of Glass via the 3D Combined Finite-Discrete Element Method",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文与Table 1全部参数",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M029",
+  "G": [
+   "LIT-29"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2018,
+  "title": "3D Adaptive Combined DE/FE Algorithm for Analyzing Impact Fracture of Laminated Glass",
+  "doi": "10.1142/S0219876218501013",
+  "method": "G",
+  "pdf": "是",
+  "fulltext": "已核实核心方法（部分细观参数待查）",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M030",
+  "G": [
+   "LIT-30"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2015,
+  "title": "A calibration procedure for two-dimensional laboratory-scale hybrid finite-discrete element simulations",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "标定准则已在Oliveira (2020/2021)中100%完整复现",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M031",
+  "G": [
+   "LIT-31"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2020,
+  "title": "FEM-DEM simulation of Uniaxial Compressive Strength (UCS) laboratory tests",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文与Table 1-4全部实验及模拟数据",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M032",
+  "G": [
+   "LIT-32"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2021,
+  "title": "FEM-DEM simulation of Brazilian Tensile Strength (BTS) laboratory tests",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文与全部参数表",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M033",
+  "G": [
+   "LIT-33"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2009,
+  "title": "On the validation of DEM and FEM/DEM models in 2D and 3D",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取核心公式（Eq. 11-14）与验证结论",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M034",
+  "G": [
+   "LIT-34"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2020,
+  "title": "Combination of an adaptive remeshing technique with a coupled FEM-DEM approach for analysis of crack propagation problems",
+  "doi": "",
+  "method": "D",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文、算法伪代码与3个算例参数",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M035",
+  "G": [
+   "LIT-35"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2020,
+  "title": "Three-Dimensional Combined Finite-Discrete Element Modeling of Shear Fracture Process in Direct Shearing of Rough Concrete–Rock Joints",
+  "doi": "",
+  "method": "E",
+  "pdf": "是",
+  "fulltext": "已获取100%完整全文与Table 1-3全部参数",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M036",
+  "G": [
+   "LIT-36"
+  ],
+  "C": [],
+  "src": [
+   "Gemini"
+  ],
+  "year": 2017,
+  "title": "Development of Viscoelastic Multi-Body Simulation and Impact Response Analysis of a Ballasted Railway Track under Cyclic Loading",
+  "doi": "",
+  "method": "G",
+  "pdf": "是",
+  "fulltext": "已获取悬臂梁算例完整几何、网格与材料参数",
+  "mismatch": "否",
+  "notes": "Gemini参考价值=HIGH"
+ },
+ {
+  "M_ID": "M037",
+  "G": [],
+  "C": [
+   "L01"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2023,
+  "title": "A Lagrange multiplier-based coupling approach for the combined finite-discrete element method applicable to mechanical investigation of composite materials",
+  "doi": "10.1007/s40571-023-00668-w",
+  "method": "B",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M038",
+  "G": [],
+  "C": [
+   "L02"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2008,
+  "title": "Multiscale analysis using a coupled discrete/finite element model",
+  "doi": "10.12989/imm.2008.1.1.001",
+  "method": "B",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "是",
+  "notes": "文件名错误：标An2021实为Rojek2008"
+ },
+ {
+  "M_ID": "M039",
+  "G": [],
+  "C": [
+   "L03"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2022,
+  "title": "The State of the Art and New Insight into Combined Finite–Discrete Element Modelling of the Entire Rock Slope Failure Process",
+  "doi": "10.3390/su14094896",
+  "method": "E",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M040",
+  "G": [],
+  "C": [
+   "L04"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2024,
+  "title": "A Hybrid Discrete-Finite Element method for continuous and discontinuous beam-like members including nonlinear geometric and material effects",
+  "doi": "10.1016/j.ijsolstr.2024.112770",
+  "method": "G",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M041",
+  "G": [],
+  "C": [
+   "L05"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2023,
+  "title": "Concurrent multi-scale modeling of granular materials: Role of coarse-graining in FEM-DEM coupling",
+  "doi": "10.1016/j.cma.2022.115651",
+  "method": "G",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "年份文件名2022/卷期2023"
+ },
+ {
+  "M_ID": "M042",
+  "G": [],
+  "C": [
+   "L06"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2019,
+  "title": "From discrete to continuum modelling of boundary value problems in geomechanics: An integrated FEM-DEM approach",
+  "doi": "10.1002/nag.2914",
+  "method": "F",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M043",
+  "G": [],
+  "C": [
+   "L07"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2014,
+  "title": "A coupled FEM/DEM approach for hierarchical multiscale modelling of granular media",
+  "doi": "10.1002/nme.4702",
+  "method": "F",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M044",
+  "G": [],
+  "C": [
+   "L08"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2021,
+  "title": "Combined Finite-Discrete Element Modelling of Dynamic Rock Fracture and Fragmentation during Mining Production Process by Blast",
+  "doi": "10.1155/2021/6622926",
+  "method": "E",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "是",
+  "notes": "大文件误名为Huang2024；另有正确An副本"
+ },
+ {
+  "M_ID": "M045",
+  "G": [],
+  "C": [
+   "L09"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2020,
+  "title": "HOSS: an implementation of the combined finite-discrete element method",
+  "doi": "10.1007/s40571-020-00349-y",
+  "method": "E",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M046",
+  "G": [],
+  "C": [
+   "L10"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2012,
+  "title": "Advances in the development of the discrete element method for excavation processes",
+  "doi": "10.5821/dissertation-2117-94984",
+  "method": "B",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "与TCAL1de1重复"
+ },
+ {
+  "M_ID": "M047",
+  "G": [],
+  "C": [
+   "L11"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2015,
+  "title": "A multiscale coupling approach between discrete element method and finite difference method for dynamic analysis",
+  "doi": "10.1002/nme.4771",
+  "method": "B",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M048",
+  "G": [],
+  "C": [
+   "L12"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2013,
+  "title": "Hybrid finite–discrete element modeling of geomaterials fracture and fragment muck-piling",
+  "doi": "10.1179/1939787913Y.0000000035",
+  "method": "E",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M049",
+  "G": [],
+  "C": [
+   "L13"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2021,
+  "title": "Coupled finite-discrete element modeling and potential applications in civil engineering",
+  "doi": "10.31814/stce.huce(nuce)2021-15(4)-10",
+  "method": "F",
+  "pdf": "有",
+  "fulltext": "排版重复",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M050",
+  "G": [],
+  "C": [
+   "L14"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2024,
+  "title": "Continuous–discontinuous element method for simulating three-dimensional reinforced concrete structures",
+  "doi": "10.1002/suco.202300531",
+  "method": "E",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M051",
+  "G": [],
+  "C": [
+   "L15"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2017,
+  "title": "DEM–FEM analysis of soil failure process via the separate edge coupling method",
+  "doi": "10.1002/nag.2666",
+  "method": "B",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M052",
+  "G": [],
+  "C": [
+   "L16"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2024,
+  "title": "Two-scale concurrent simulations for crack propagation using FEM–DEM bridging coupling",
+  "doi": "10.1007/s40571-024-00788-x",
+  "method": "B",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M053",
+  "G": [],
+  "C": [
+   "L17"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2024,
+  "title": "A FEM/DEM adaptive remeshing strategy for brittle elastic failure initiation and propagation",
+  "doi": "10.1002/nme.7503",
+  "method": "B",
+  "pdf": "有",
+  "fulltext": "完整",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M054",
+  "G": [],
+  "C": [
+   "L18"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2021,
+  "title": "On the efficiency of coupled discrete-continuum modelling analyses of cemented materials",
+  "doi": "10.20933/100001236",
+  "method": "G",
+  "pdf": "有",
+  "fulltext": "短会议稿",
+  "mismatch": "否",
+  "notes": "一致"
+ },
+ {
+  "M_ID": "M055",
+  "G": [],
+  "C": [
+   "L19"
+  ],
+  "src": [
+   "Cursor"
+  ],
+  "year": 2021,
+  "title": "An improved continuum-based finite–discrete element method with intra-element fracturing algorithm",
+  "doi": "10.1016/j.cma.2021.113978",
+  "method": "E",
+  "pdf": "有",
+  "fulltext": "错误全文",
+  "mismatch": "是",
+  "notes": "文件内容错误：非Wang2021"
+ }
+]

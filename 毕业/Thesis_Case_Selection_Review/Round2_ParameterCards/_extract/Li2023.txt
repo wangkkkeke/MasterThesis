@@ -1,0 +1,1695 @@
+\n===== PAGE 1 =====\nComputational Particle Mechanics (2024) 11:989–1005
+https://doi.org/10.1007/s40571-023-00668-w
+A Lagrange multiplier-based coupling approach for the combined
+ﬁnite-discrete element method applicable to mechanical investigation
+of composite materials
+Xiaofu Li 1 · Zhi Zhang 1 · Chuanpeng Ji 1 · Hu Chen 2
+Received: 26 June 2023 / Revised: 2 September 2023 / Accepted: 22 September 2023 / Published online: 10 November 2023
+© The Author(s) under exclusive licence to OWZ 2023
+Abstract
+The discrete element (DE) method is advantageous in modelling fracture behaviour because of its particle characteristics,
+but it is computationally costly. The ﬁnite element (FE) method is efﬁcient in computation, but it might encounter some
+issues in modelling large deformation problems and fracture. The motivation of this work is to combine the both methods
+that uses DE particles in the region of particular interest and FE meshes in the remaining regions to save computation time.
+The key to this combined ﬁnite-discrete element method is the employment of an effective coupling approach. In this work,
+an approach based on Lagrange multiplier method is proposed to couple a FE domain with a DE domain at the interface. The
+different number of the degree of freedoms between each FE node and each DE particle is naturally taken into account by
+the governing equations and this incompatibility issue is addressed by incorporating rotational effect into the displacement
+compatibility condition. The displacement compatibility condition is enforced by the Lagrange multiplier method, and no
+material overlapping is allowed between different subdomains. A number of numerical examples are employed for validation
+and good agreement with the results from other numerical methods is observed. Numerical results conﬁrm the effectiveness
+of the Lagrange multiplier-based coupling approach for both similar and dissimilar materials.
+Keywords Coupling approach · Lagrange multiplier method · Finite element · Discrete element · Composite materials
+1 Introduction
+When modelling fracture of composite materials, the ﬁnite
+element method (FEM), which is based on continuum
+mechanics, may encounter some difﬁculties. To tackle this
+problem, some special treatments have to be employed, such
+as the extended ﬁnite element method [ 1, 2] and cohesive
+zone methods [3–7]. In contrast, the discrete element method
+(DEM) is able to capture the material separation, but it is
+computationally intensive. To take the advantages of both
+methods, the combined ﬁnite-discrete element method is
+proposed [8, 9]. Two major groups of the combined ﬁnite-
+discrete element method are often encountered. One group
+is that the FEM and DEM are coupled in a way that the
+FEM handles material deformation while the DEM takes care
+B Hu Chen
+huchen_aion@outlook.com
+1 CIMC V ehicle (Group) Co., Ltd., Shenzhen 518067, China
+2 GAC Aion New Energy Automobile Co., Ltd., Guangzhou
+511434, China
+of contact, fracture and fragmentation [ 8–14]. By contrast,
+another group is that the FEM couples the DEM through
+domain decomposition, which means that different domains
+are simulated using different methods [15–19]. The com-
+bined ﬁnite-discrete element method is extensively applied
+to the modelling of geo-materials [12, 13] and laminated
+composite materials [20, 21].
+In essence, the combination of the FEs and DEs can
+be realised by interaction of either contacting or coupling.
+The contacting interaction is more suitable for the contact
+occurring among different pieces from one object when frag-
+mentations take place [10, 22], and between two or more
+different media [15,23–25]. The coupling interaction is more
+suitable for connection between different subdomains of an
+entire domain, which is decomposed for efﬁcient compu-
+tation and better characterisation of interest zone via the
+so-called multiscale modelling.
+The coupling approaches used in association with the
+combined ﬁnite-discrete element method are generally clas-
+siﬁed into overlapping coupling method [ 26–29] and inter-
+face coupling method [16–19]. For the former, compatibility
+123\n\n===== PAGE 2 =====\n990 Computational Particle Mechanics (2024) 11:989–1005
+condition is required to be satisﬁed in a bridging domain
+[30], where the total energy is a linear mixture of energies
+from both FEs and DEs; while for the latter, only at the inter-
+face the compatibility condition needs to be satisﬁed. The
+bridging domain approach is more accurate for the wave
+propagation problems, but for the problems with insigniﬁ-
+cant dynamic effect, the great simplicity makes the interface
+coupling approach more favourable. With regard to problems
+of interface interaction, the penalty function and Lagrange
+multiplier methods are commonly used to handle the con-
+straints between different subdomains. The penalty function
+method has been applied to DE/FE interaction [18, 31] and
+DE/IGA (iso-geometric analysis) coupling [32]; however,
+this method satisﬁes the constraint condition in an approxi-
+mation sense and the associated penalty stiffness is artiﬁcial
+and hard to determine its appropriate value. On the contrary,
+the Lagrange multiplier method can exactly satisfy the con-
+straint condition despite it introduces some extra degree of
+freedoms (DoF) into the computational system. To achieve
+DE/FE coupling without physical overlaps, the Lagrange
+multiplier method is used to handle constraint problems in
+the present work.
+It should be mentioned that the coupling of FEs with DEs
+at their interface has been a critical issue for the application
+of the combined ﬁnite-discrete element method; therefore,
+an effective coupling approach is indispensable. Our previ-
+ous work of the ghost particle-based coupling approach [17]
+belongs to an interface coupling method. It only fulﬁls the
+displacement compatibility condition in an approximation
+manner since it is based on a traction based boundary condi-
+tion. The traction at the coupling interface is dependent on the
+particle interaction between ghost particles in the continuum
+subdomain and physical particles in the discontinuum subdo-
+main. The interaction mechanism is exactly the same as that
+for the DEM. The ghost particle-based coupling approach
+works well for problems with a single material; however,
+when applying this approach to couple components with dis-
+similar materials, it comes out with a fundamental issue on
+the stiffness deﬁnition of coupling springs since the spring
+stiffness used in the coupling zone is only dependent on the
+material properties of DE subdomain. This also indicates
+that the ghost particle-based coupling approach is limited
+to the application where subdomains are with a single mate-
+rial. Note that the application to couple dissimilar materials
+is not unusual as laminated composite materials generally
+perform much better than monolithic materials, for example
+the laminated glass [20, 21]. Therefore, the study of an effec-
+tive approach to couple different components with dissimilar
+materials is the objective of this work.
+In this research, an interface coupling approach is pro-
+posed for the combined ﬁnite-discrete element method by
+means of the Lagrange multiplier method. This Lagrange
+multiplier-based coupling approach is aimed at exactly
+Fig. 1 Schematic of domain decomposition
+satisfying the displacement compatibility condition at the
+interface between the FE domain and the DE domain. The
+coupling interaction mechanism is independent of mate-
+rial properties and is able to couple different domains with
+either a single material or dissimilar materials. Moreover, the
+incompatibility of the DoF between FE nodes (three transla-
+tional DoFs) and DE particles (three translational DoFs plus
+three rotational ones) can be taken into account and effec-
+tively handled. The implementation of the coupling approach
+is in a form of predictor and corrector, and the correction
+process is carried out by the Gauss–Seidel iteration to solve
+linear equations of the coupling system.
+The ultimate goal of this coupling approach is to be applied
+to the modelling of fracture problems, but before doing so,
+an important and indispensable step is to demonstrate its
+effectiveness in modelling a problem prior to the initiation of
+fracture. This work is therefore conﬁned to the development
+and validation of a coupling approach, without exploration
+and investigation into fracture mechanics. The remainder
+of the paper is organised as follows. Firstly, the governing
+equations for the FEM and DEM will be formulated in next
+Section. Afterwards, the development and implementation
+of the proposed coupling approach are detailed in Sect. 3,
+followed by numerical validations in Sect. 4. Lastly, some
+conclusions are drawn in Sect. 5.
+2 Governing equations
+An entire domain is decomposed into two subdomains, a
+continuum domain /Omega1c and a discrete domain /Omega1d as shown in
+Fig. 1. The surface is deﬁned by/Gamma1i /equal1∂/Omega1i(i ∈ c or d), which
+consists of the Dirichlet boundary /Gamma1u
+i with prescribed dis-
+placement, the Neumann boundary /Gamma1σ
+i with external traction
+and the coupling interface between the continuum domain
+123\n\n===== PAGE 3 =====\nComputational Particle Mechanics (2024) 11:989–1005 991
+and the discrete domain, i.e., /Gamma1I /equal1/Gamma1c ∩ /Gamma1d . V arious bound-
+aries are also required to fulﬁl the following conditions:
+/Gamma1u
+i ∪/Gamma1σ
+i ∪/Gamma1I /equal1/Gamma1i and /Gamma1u
+i ∩/Gamma1σ
+i /equal1/Gamma1u
+i ∩/Gamma1I /equal1/Gamma1σ
+i ∩/Gamma1I /equal1∅.
+2.1 Finite element discretisation in the continuum
+domain
+In the continuum domain, the dynamic equilibrium equation,
+the traction boundary condition and the displacement bound-
+ary condition are given in indicial forms as
+∂σ
+ji
+∂x j
++ ρbi /equal1ρ˙vi in /Omega1c (1a)
+σij n j /equal1ti on /Gamma1σ
+c (1b)
+ui /equal1ui on /Gamma1u
+c (1c)
+where σij denotes Cauchy stress; x j denotes spatial coor-
+dinate; ρ denotes material density; bi denotes body force;
+vi denotes velocity and
+(˜■
+)
+denotes derivative with respect
+to time; n j denotes unit normal at the boundary; ti denotes
+traction; ui denotes material displacement and ui denotes
+prescribed boundary at the boundary; i and j are index and
+they can be 1, 2 and 3 to indicate three spatial directions in
+present three dimensional problems.
+In the updated Lagrangian formulation, the weak form for
+the equilibrium equation and the traction boundary condition
+can be expressed in terms of the principle of virtual work,
+given by [33]
+(2)
+∫
+/Omega1c
+δuiρ˙vi d/Omega1+
+∫
+/Omega1c
+∂δui
+∂x j
+σji d/Omega1
+−
+∫
+/Omega1c
+δuiρbi d/Omega1−
+∫
+/Gamma1σc
+δui ti d/Gamma1/equal10
+where δui is the test function. It is deﬁned in the space of
+kinematically admissible displacements and required to van-
+ish on displacement boundaries /Gamma1
+u
+c .
+Tri-linear hexahedron elements are employed for ﬁnite
+element spatial discretisation. Thus the entire continuum sub-
+domain is divided into elements, and kinematic variables can
+be interpolated from element nodes (indicated by subscript
+I ) and their associated shape functions N
+I . Based on Eq. (2),
+the semi-discretised weak form can be expressed as below
+(3)
+δuiI
+⎛
+⎜⎝ ˙viJ
+∫
+/Omega1c
+NI ρNJ d/Omega1+
+∫
+/Omega1c
+∂NI
+∂x j
+σji d/Omega1
+−
+∫
+/Omega1c
+NI ρbi d/Omega1−
+∫
+/Gamma1σc
+NI ti d/Gamma1
+⎞
+⎟⎠ /equal10
+in which kinetic nodal force, internal force and external force
+are deﬁned as
+f kin
+iI /equal1˙viJ
+∫
+/Omega1c
+NI ρNJ d/Omega1 (4a)
+f int
+iI /equal1∫
+/Omega1c
+∂NI
+∂x j
+σji d/Omega1 (4b)
+f ext
+iI /equal1
+∫
+/Omega1c
+NI ρbi d/Omega1+
+∫
+/Gamma1σc
+NI ti d/Gamma1 (4c)
+With lumped mass matrix taken into account, the equation
+of motion for each node I at the coupling interface can be
+concisely written as
+m I ¨x I + f int
+I /equal1f ext
+I + f oth
+I + f cou
+I (5)
+where m I , xI , fint
+I , fext
+I , foth
+I and fcou
+I are nodal mass, position
+vector, internal force (resulting from material stress in ele-
+ments), external force, other forces (including damping force
+and body force) and coupling force, respectively.
+The coupling force takes the interaction between the con-
+tinuum domain and discrete domain into effect, and it is a
+form of external force. It is explicitly formulated in the right-
+hand side of the above equation as it is the main concern
+of the present work. Note that the term of coupling force
+disappears for nodes not located at the coupling interface.
+2.2 Discrete element discretisation in discrete
+domain
+In the discrete domain, spherical rigid particles are used for
+spatial discretisation of the solid domain (Fig. 2a), and these
+particles are arranged in a lattice structure as shown in Fig.2b.
+This particular model employs microscopic particle interac-
+tion to represent macroscopic solid behaviour. Such a lattice
+DE model is represented by the DE connective model when
+the body of materials is intact.
+The DE connective method is favourable for modelling
+brittle materials, such as glass [21, 34], as it can be conve-
+niently switched to the DE contact model [ 35]. As the DE
+connective model is capable of modelling the response of
+123\n\n===== PAGE 4 =====\n992 Computational Particle Mechanics (2024) 11:989–1005
+Fig. 2 Discrete representation of
+an elastic isotropic solid: a solids
+represented by the discrete
+element model; b the connective
+model of discrete elements and
+the unit cell of 27 spherical
+particles located in a cubic
+structure; c three types of linking
+relation between particles;
+d virtual springs connecting
+adjacent particles
+c
+1
+1
+1
+1
+1
+1
+2
+2
+2
+2
+2
+2
+2
+2
+32
+2
+2
+2 3
+3
+3
+3
+3
+3
+3
+(a)
+(b) (c)
+(d)
+j
+i
+kn
+ks1
+ks2
+fn
+fs2
+fs1
+n
+s1
+s2
+c
+materials that are initially continuous but eventually disin-
+tegrated [ 36, 37], this model is employed to represent the
+elastic continuum used in the domain of particular interest.
+It is worth noting that in most DE connective models, all DE
+particles have the same geometrical shape and size for easy
+characterisations of material properties.
+A number of DE connective models have been reported,
+of which the unit cell is either in hexagonal structure [21,
+36–39] or in cubic structure [17, 38, 40–43]. The model
+with cubic structure is employed in this work because of
+its computational accuracy and simplicity in structure. Such
+a particular structure can result in ﬂat boundaries on the DE
+model, which is practically very desirable for domain decom-
+position of coupling models as the burden of pre-processing
+can be effectively relieved.
+The unit cell structure of this model is shown in Fig. 2b.
+This model is composed of 27 spherical particles of the same
+size (radius r ), which are arranged in a cubic structure. The
+central particle of this model is connected to 26 neighbour-
+ing particles by virtual springs, and these particles can be
+categorized into three groups according to their distances to
+the reference one (central particle) as depicted by different
+numbers as shown in Fig.2c. Particles in each group are sym-
+metric in space and are of the same spring stiffness. Inside
+each particle pair, there are one normal (k
+n ) and two shear (ks1
+and ks2) linear springs invisibly connecting them as shown
+in Fig. 2d. Note that two shear springs are assumed to be of
+the same stiffness at a microscale, i.e., ks1 /equal1ks2 /equal1ks .
+In local coordinates as shown in Fig. 2d, the local inter-
+nal force ˆf int
+d (with a notation of the subscript d indicating
+discrete domain) between any two adjacent particles is calcu-
+lated based on their local relative displacement ˆd and spring
+stiffness K as follows
+ˆf int
+d /equal1Kˆd (6)
+where force ˆf int
+d
+/equal1
+[ ˆfn , ˆfs1, ˆfs2
+]T,ˆd /equal1
+[ˆdn , ˆds1, ˆds2
+]T and
+K is given as follows
+K /equal1
+⎡
+⎢⎣
+kn 00
+0 ks1 0
+00 ks2
+⎤
+⎥⎦ (7a)
+in which, spring stiffness is related to material’s Y oung’s
+modulus E and Poisson’s ratio ν and particle’s radius r as
+123\n\n===== PAGE 5 =====\nComputational Particle Mechanics (2024) 11:989–1005 993
+follows [41]
+k1
+n /equal1k2
+n /equal12Er
+5(1−2ν)
+k1
+s1 /equal1k1
+s2 /equal1k2
+s1 /equal1k2
+s2 /equal12Er (1−4ν)
+5(1−2ν)(1+ν)
+k3
+n /equal1k3
+s1 /equal1k3
+s2 /equal10
+(7b)
+Therefore, the internal force f int
+d in the global coordinate
+system can be obtained as
+f int
+d
+/equal1φT ˆf int
+d (8)
+and the moment mint
+d is calculated as
+mint
+d /equal1r × f int
+d
+(9)
+where φ is a transformation matrix from the global frame to
+the local frame, r denotes the effective radius vector, origi-
+nating from the particle’s centre to the middle point between
+the two particles of a pair.
+Therefore, the equation of translational and rotational
+motions for each DE particle at the coupling interface can
+be expressed as below
+m
+d ¨xd + f int
+d /equal1f ext
+d
++ f oth
+d
++ f cou
+d
+(10)
+Id ˙ωd /equal1md +
+Ni∑
+i/equal11
+ri × f cou, i
+d (11)
+where md , Id xd , ω, r, f int
+d , fext
+d , foth
+d and fcou
+d are particle
+mass, inertia of moment, position vector, rotational veloc-
+ity, link vector (a vector from the centre point of a particle
+to the point of action, r /equal1|r|), internal force (resulting
+from interaction in interconnected springs), external force,
+other forces (including damping force and body force), and
+coupling force, respectively. In Eq. ( 11), the ﬁrst term, m
+d ,
+denotes a collective sum of moments contributed by the inter-
+nal force, external force and the other force as mentioned in
+Eq. (10), and the second term on the right hand side denotes
+the moment produced by the coupling force, and N
+i denotes
+the number of link vectors that particle owns.
+To consider the coupling interaction between two different
+subdomains, the coupling force is crucial. Note that the term
+of coupling force disappears for DE particles not located at
+the coupling interface.
+3 A coupling approach based on Lagrange
+multiplier method
+3.1 Statement of the coupling problem
+Continuum subdomain and discrete subdomain are supposed
+to be coupled at all time. Given a boundary DE particle, x
+d ,
+in the discrete domain (see Fig. 1), and its corresponding
+counterpart, xc, in the continuum domain, the displacement
+compatibility condition has to be fulﬁlled through the fol-
+lowing constraint equation
+g /equal1xc − xd + r n /equal10( 12)
+In the spatially-discretised model as illustrated in Fig. 3a,
+the tying points denote the counterparts on the continuum
+surface for DE boundary particles (see Fig.3b). Furthermore,
+it is at those tying points where DE particles couple with FEs.
+It should mention that a coupling pair is comprised of a DE
+particle and a FE face, and all coupling pairs constitute the
+coupling system.
+As shown in Eq. (5), it is apparent that each FE node
+is of three translational DoFs, while in addition to the three
+translational DoFs, each DE particle has three extra rotational
+DoFs (see Eqs. 10 and 11). The incompatibility of DoFs
+has been an issue and was ignored in previous studies [ 26,
+29], and the signiﬁcance to keep DoFs compatible has been
+stated in [17]. Nonetheless, this incompatibility will not be
+an issue for the proposed approach as the rotational effect
+is explicitly taken into account in Eq. (11). The coupling
+forces, f
+cou
+I and fcou
+d in Eq. (5) and Eq. ( 10) respectively
+are of particular interest, and they will be determined by
+the Lagrange multiplier method along with the displacement
+compatibility condition of Eq. (12).
+For general coupling problems concerned here, the DE
+particle’s radius is much smaller than the size of their corre-
+sponding FE meshes. This is because DEs are meant to be
+used to characterise fracture mechanism in a certain area of
+particular interest, while larger size FEs are adopted to save
+computation time. Nonetheless, the determination of tying
+points does not imply any restriction on the size of DE par-
+ticles and FE meshes.
+Note that, for a given DE particle, the determination of its
+tying point on the continuum is not straightforward. Actu-
+ally it requires projecting the particle to the FE surface and
+determining its natural coordinates associated with the cor-
+responding FE surface. The details of these calculations are
+shown next.
+3.2 Determining the tying point of coupling pairs
+In each coupling pair, the tying point represents the closest
+point projection of the DE particle’s centre to the FE mesh
+123\n\n===== PAGE 6 =====\n994 Computational Particle Mechanics (2024) 11:989–1005
+○
+○
+○
+○
+●
+●
+●●
+●
+●●
+●
+●
+FE region Ω c DE region Ω dInterface ΓI
+● ● ●
+● ● ●
+●●●
+○○○○
+○○○ ○
+○ ○ ○○
+○ ○○○
+(a) (b)
+○ Tying point
+● FE node
+Fig. 3 The coupling scheme shown in two dimensions. a A domain decomposed into a FE-domain and a DE-domain, and b coupling via tying
+points
+xd
+xc
+ξ
+η
+1 2
+34
+ν
+Fig. 4 Schematic of the closest point projection of a particle onto a ﬁnite
+element face
+surface. A schematic of the closest point projection is shown
+in Fig. 4, where a DE particle with the position vector xd
+is projected to xc(ξ, η) on a FE face, where (ξ, η) denotes
+convective coordinates on the interface/Gamma1I . The projection is
+a minimisation problem and the function D to be minimised
+is expressed as
+D(ξ, η) /equal1minxc∈/Gamma1I
+1
+2(xd − xc(ξ, η))
+2
+(13)
+The necessary condition for this minimisation problem is
+given as
+∂D
+∂ξ /equal1−(xd − xc)∂xc
+∂ξ /equal10
+∂D
+∂η /equal1−(xd − xc)∂xc
+∂η /equal10 (14)
+Since isoparametric tri-linear hexahedron elements are
+adopted in this work, each FE face is parameterised by
+ξ /equal1(ξI , ηI ). Then the projection point xc can be inter-
+polated by nodal position vectors, xI , associated with their
+Table 1 Natural coordinates for each node, ξI /equal1(ξI , ηI )
+ξ1 /equal1(−1, −1) ξ2 /equal1(+1, −1)
+ξ3 /equal1(+1, +1) ξ4 /equal1(−1, +1)
+shape functions, NI , as expressed by
+xc /equal1
+Ns∑
+I/equal11
+NI (ξ, η)x I (15)
+where Ns /equal14 for FE faces. The bi-linear shape functions
+are given in a collective form as
+NI (ξ, η) /equal11
+4(1+ξ I ξ)(1+η I η) (16)
+where the natural coordinate for each node is given in Table
+1, with ξI /equal1(ξI , ηI ) denoting parent coordinates vector.
+Substituting Eq. ( 15) into Eq. ( 14), and deﬁning two
+functions, F(ξ, η) and G(ξ, η), for the two components of
+Eq. (14) with dropping out the negative sign, Eq. (14) appears
+to be
+F(ξ, η) :/equal1
+(
+xd − ∑Ns
+I/equal11NI x I
+) ∑Ns
+I/equal11
+∂NI
+∂ξ x I /equal10
+G(ξ, η) :/equal1
+(
+xd − ∑Ns
+I/equal11NI x I
+) ∑Ns
+I/equal11
+∂NI
+∂η x I /equal10
+(17)
+Expanding both functions aroundξ0 /equal1(ξ0, η0), the Tayler
+series for the linear approximations with two variables are
+derived in a matrix form as
+(18)
+[
+0
+0
+]
+/equal1
+[
+F (ξ, η)
+G (ξ, η)
+]
+≈
+[
+F (ξ0, η0)
+G (ξ0, η0)
+]
++
+[ ∂F(ξ0, η0)
+∂ξ
+∂F(ξ0, η0)
+∂η
+∂G(ξ0,η0)
+∂ξ
+∂G(ξ0,η0)
+∂η
+][
+ξ− ξ0
+η− η0
+]
+123\n\n===== PAGE 7 =====\nComputational Particle Mechanics (2024) 11:989–1005 995
+Rearranging Eq. (18), an iterative form can be expressed
+as
+[
+ξk+1
+ηk+1
+]
+≈
+[
+ξk
+ηk
+]
+−
+[ ∂F(ξk ,ηk)
+∂ξ
+∂F(ξk ,ηk)
+∂η
+∂G(ξk ,ηk)
+∂ξ
+∂G(ξk ,ηk)
+∂η
+] −1 [
+F (ξk , ηk)
+G (ξk , ηk)
+]
+(19)
+The iteration ends with the L2 error norm in parent coor-
+dinates less than a user-speciﬁed toleranceε(e.g., 10−7 ), that
+is
+L2 /equal1∥ξk+1 − ξk∥2 <ε (20)
+The iteration converges rapidly, usually in less than ten.
+Furthermore, this iteration is only needed to be performed
+once in the initialisation stage of the program, thus the com-
+putational cost can be neglected.
+It is worth noting that the parent coordinates are deter-
+mined at initial conﬁguration, at which the spatial coordinates
+x are equal to the material coordinates X, that is x(X,
+0) /equal1X. This indicates that the parent coordinates are in
+fact determined by material coordinates. Therefore, the shape
+functions that are dependent on parent coordinates keep con-
+stant in the evolution of spatial deformation, which is also
+implied by Xiao and Belytschko [30] and Li et al. [27]a s
+shape functions used in their works only relate to material
+coordinates and are time-invariant. Note also that the solving
+strategy for determining tying point in coupling problems is
+also often used in determining contact point in contact prob-
+lems [24].
+With parent coordinates determined by the iteration, the
+projection point can thus be obtained by Eq. (15), and then the
+displacement compatibility condition Eq. (12) can be rewrit-
+ten in a semi-discrete form as
+g /equal1
+Ns∑
+I/equal11
+NI (ξ, η)x I − xd + r n /equal10 (21)
+3.3 Implementation of the coupling approach
+In general, a DE particle is possible to be in multiple coupling
+pairs and so is a FE face. Different scenarios are illustrated
+in Fig. 5, where the DE particle 1 is in coupling with the FE
+faces 1 and 2, and in contrast, the FE face 5 is in coupling
+with the DE particles 6 and 7. Different coupling pairs inter-
+act with each other. This is because that adjacent FE faces
+share common nodes and adjacent DE particles are in con-
+nection by virtual springs, hence the coupling force origin
+from the current coupling pair has an impact on the kinemat-
+ics of common nodes of neighbouring FE faces and adjacent
+DE particles. For instance as shown in Fig. 5, the current
+Current FE face
+1
+2 3
+4
+5 6
+1 2 3
+4
+5
+6 7
+Common node
+Neighbouring FE faces
+Fig. 5 Illustration of coupling pairs in different scenarios
+coupling pair (between the FE face 5 and the DE particle
+6) share two common nodes with the neighbouring coupling
+pair (between the FE face 4 and the DE particle 5), in addition
+to the connection between the DE particles 5 and 6.
+For each coupling pair, the particle and the FE face are
+connected via a link vector r, which orientates from the par-
+ticle’s centre to the projection point as shown in Fig.6a. Only
+the coupling pairs will be concerned in the implementation
+while the bulk elements are implemented in a conventional
+way.
+The coupling constraint is enforced by the Lagrange mul-
+tiplier method along with the use of explicit time integration.
+The discrete equations of the coupling system are ﬁrstly pre-
+dicted without considering coupling interaction, and then the
+predicted results are corrected by means of the Lagrange mul-
+tiplier method aiming to fulﬁl the displacement compatibility
+condition. This treatment involving predictor and corrector
+procedures is essentially an operator-splitting approach.
+Each coupling pair is required to fulﬁl the displacement
+compatibility condition Eq. (21) at all time. For any two con-
+secutive conﬁgurations as shown in Fig. 6, assuming that the
+coupling pair satisﬁes the displacement compatibility condi-
+tion at t
+(n), the nodal position and velocity at time t(n+1) and
+t(n+1/2) are respectively predicted as
+(22a)
+˜x I (n+1) /equal1x I (n) + ˙x I (n−1/2) /Delta1t
++
+(
+f ext
+I (n) − f int
+I (n) + f oth
+I (n)
+)
+/Delta1t2/m I
+˜˙x I (n+1/2) /equal1˙x I (n−1/2 ) +
+(
+f ext
+I (n) − f int
+I (n) + f oth
+I (n)
+)
+/Delta1t/m I
+(22b)
+123\n\n===== PAGE 8 =====\n996 Computational Particle Mechanics (2024) 11:989–1005
+Fig. 6 Schematic of the coupling
+approach via a coupling pair at
+two consecutive conﬁgurations in
+two dimensions. a ϕ(t
+n) and b ϕ
+(tn+1)
+xd
+●
+1
+2
+3
+4
+r
+X
+Y
+X'
+Y'
+xc
+ωd
+(a) (b)
+●
+Y'
+X'
+1
+2
+3
+4
+ωd
+r
+xc
+xd
+n
+n
+and the predicted position, translational and rotational
+velocities of the particle at time tn+1 and t(n+1/2) are
+(23a)
+˜xd(n+1) /equal1xd(n) + ˙xd(n−1/2 )/Delta1t
++
+(
+f ext
+d(n) − f int
+d(n)
++ f oth
+d(n)
+)
+/Delta1t2/md
+˜˙xd(n+1/2) /equal1˙xd(n−1/2 ) +
+(
+f ext
+d(n)
+− f int
+d(n)
++ f oth
+d(n)
+)
+/Delta1t/md
+(23b)
+and
+˜ωd(n+1/2) /equal1ωd(n−1/2) + md(n)/Delta1t/Id (24)
+respectively, where
+(˜■
+)
+denotes a predicted value at the next
+time step.
+In the corrector procedure, the coupling force fcou is used.
+It consists of two parts, the ‘driving force’ λcur, which is
+contributed by the current coupling pair, and the ‘neighbour-
+ing force’ λnbr, contributing from all neighbouring coupling
+pairs. The division of the coupling force is because a cou-
+pling pair might be in a situation sharing a particle or nodes
+with its neighbouring coupling pairs.
+Therefore the nodal position and velocity can be corrected
+as
+x I (n+1) /equal1˜x I (n+1) + /Delta1x I (n+1) (25a)
+˙x I (n+1/2) /equal1˜˙x I (n+1/2) + /Delta1˙x I (n+1/2) (25b)
+with
+/Delta1x I (n+1) /equal1
+(
+λcur
+I(n) + λnbr
+I(n)
+)
+/Delta1t2/m I (26a)
+/Delta1˙x I (n+1/2) /equal1
+(
+λcur
+I(n) + λnbr
+I(n)
+)
+/Delta1t/m I (26b)
+Similarly, the corrected position and translational velocity
+of the particle are respectively
+xd(n+1) /equal1˜xd(n+1) + /Delta1xd(n+1) (27a)
+˙xd(n+1/2) /equal1˜˙xd(n+1/2) + /Delta1˙xd(n+1/2) (27b)
+with
+/Delta1xd(n+1) /equal1
+(
+λcur
+d(n) + λnbr
+d(n)
+)
+/Delta1t2/md (28a)
+/Delta1˙xd(n+1/2) /equal1
+(
+λcur
+d(n)
++ λnbr
+d(n)
+)
+/Delta1t/md (28b)
+The rotational velocity of the particle has to be corrected
+as well, and is given as
+ωd(n+1/2) /equal1˜ωd(n+1/2) + /Delta1ωd(n+1/2) (29)
+with
+/Delta1ωd(n+1/2) /equal1
+(
+mnbr
+d(n) + r(n) × λcur
+d(n)
+)
+/Delta1t/Id (30)
+where mnbr is the moment contributed from neighbouring
+coupling pairs. A collective moment is used to denote all
+neighbouring contribution because the link vector associ-
+ated with a neighbouring coupling pair is different from each
+other. The link vector changes its orientation with the parti-
+cle’s rotation (see Fig. 6), as expressed by
+r
+(n+1) /equal1r(n) + ωd(n+1/2) × r(n)/Delta1t (31)
+The displacement compatibility condition given by
+Eq. (21) should be fulﬁlled at all time, and then its discrete
+form is expressed as
+g(n+1) /equal1
+Ns∑
+I/equal11
+NI (ξ, η)x I (n+1) − xd(n+1) − r(n+1) /equal10( 3 2 )
+123\n\n===== PAGE 9 =====\nComputational Particle Mechanics (2024) 11:989–1005 997
+From Eq. ( 31), it is obvious that the rotational effect ω is
+explicitly included into the link vector r, and from Eq. (32),
+the link vector plays a signiﬁcant role in the displacement
+compatibility condition. Therefore, the effect from three rota-
+tional DoFs of DE particles can be taken into account by the
+proposed approach.
+Note that for a coupling pair, we have
+λ
+cur
+I /equal1−/Lambda1I λcur
+d (33)
+where /Lambda1is the shape function of Lagrange multipliers in
+Lagrangian space. The selection of Lagrangian space is not
+trivial and here we simply apply the shape function of FE
+mesh, N ,t o/Lambda1, i.e.,/Lambda1I /equal1NI (ξ(Xd)). The reason to make
+such a selection is that the size of FE meshes is much bigger
+than that of DE particles in general as we mentioned before.
+Actually, the selection of Lagrangian space resorting to the
+FE space is often adopted as seen in [44–46].
+The role of the ‘driving force’ λ
+cur and the ‘neighbouring
+force’ λnbr are interchangeable. This is because the ‘driving
+force’ in the current coupling pair is a portion of the ‘neigh-
+bouring force’ of the neighbouring coupling pairs. Therefore,
+only λ
+cur needs to be solved and λnbr can be collected. The
+determination of λcur is to let one coupling pair fulﬁl the dis-
+placement compatibility condition with the assumption that
+λ
+nbr is known. The details of the calculation are shown in the
+Appendix, and only the expression for the ‘driving force’ is
+shown below.
+λcur
+d /equal1(ac − bn)
+a
+(
+n2 − a
+) (34)
+where n /equal1r/|r|, the unit vector of the link vector r, and the
+scalars a, b and the vector c are speciﬁcally determined in
+the Appendix.
+It is obvious that the newly-solved λcur of the current
+coupling pair would deﬁnitely have an impact on the driv-
+ing forces of the neighbouring coupling pairs. This mutual
+effect has to resort to an iterative strategy for correct solution.
+Importantly, the solution of the coupling system then takes
+a form of solving linear equations mathematically. To solve
+these linear equations, the Gauss–Seidel iteration strategy is
+adopted in the corrector procedure.
+The iteration ends when the L
+2 error norm is less than a
+user-speciﬁed numberε,e . g .1 0−7 . This error norm is deﬁned
+along with Eq. ( 21)a s
+L2 /equal1
+Nc∑
+i/equal11
+∥gi∥2 <ε (35)
+where Nc is the total number of coupling pairs in the system.
+The implementation of the Gauss–Seidel iterative solution
+is shown in Table 2.
+Table 2 Gauss–Seidel iterative solution
+Initial: λnbr /equal10, L2 >ε, j indicates the iterative index
+1: Predict ˜xd(n+1), ˜ωd(n+1/2) and ˜x I (n+1) via Eqs. (23a), (24) and
+(22a)
+Do while (L2 >ε)
+2: Compute λcur, j
+d(n) via Eq. (34) and update λnbr, j
+d(n)
+3: Compute /Delta1x j
+d(n+1) and x j+1
+d(n+1) via Eqs. (28a)a n d( 27a),
+respectively
+4: Compute /Delta1ω j
+d(n+1/2) and ω j+1
+d(n+1/2) via Eqs. (30)a n d( 29),
+respectively
+5: Compute r j+1
+(n+1) via Eq. (31)
+6: Compute λcur, j
+I (n) via Eq. (33) and update λnbr, j
+I (n)
+7: Compute /Delta1x j
+I (n+1) and x j+1
+I (n+1) via Eqs. (26a)a n d( 25a),
+respectively
+8: Compute L2 error norm via Eq. (35)
+End do
+It is worth noting that the rotational velocity of the particle
+is used in the update of link vector r(Eq. 31), which is used
+in the displacement compatibility condition Eq. (21), thereby
+indicating that the rotational effect of DE particles can be
+taken into account and therefore the DoF’s incompatibility
+issue is able to be tackled.
+4 Numerical examples
+The proposed approach is implemented in an explicit code
+of the combined ﬁnite-discrete element method [16, 47] with
+the central difference method for temporal discretisation.
+Three numerical examples are adopted to investigate the per-
+formance of the approach. The ﬁrst numerical model is a
+cantilever beam, which is comprised of either a single mate-
+rial or bi-materials. The second one is a ball-plate impact
+model, and a single material is used for the different sub-
+domains of the plate. The last one is a laminated beam of
+dissimilar materials, and the ghost particle-based coupling
+approach [17] and the Lagrange multiplier-based coupling
+approach are adopted simultaneously for coupling single
+similar material and dissimilar materials, respectively.
+4.1 A cantilever beam subject to an end loading
+The cantilever beam model is employed to demonstrate the
+accuracy of the proposed coupling approach and the com-
+puted end deﬂection is compared with the analytical solution.
+As shown in Fig. 7a, a cantilever beam has one end ﬁxed and
+123\n\n===== PAGE 10 =====\n998 Computational Particle Mechanics (2024) 11:989–1005
+Fig. 7 The cantiliver beam
+model. a Geometry and loading
+condition. b Final deformation in
+quasi-static modelling
+P
+FE region
+DE region
+FE region
+10 mm 6 mm 4 mm
+ρc, Ec, νc
+ρd, Ed, νd
+(a)
+(b)
+the other subjected to a loading as deﬁne by
+P /equal1
+{
+P0t/t0(t < t0)
+P0(t ≥ t0) (36)
+within a certain rise time t0 /equal11ms, where P0 /equal11N. The
+beam is of a rectangular section and the dimensions of the
+beam are: length L /equal120mm, breadth B /equal12mm and height
+H /equal12mm. As shown in Fig. 7, a range of the 6mm region
+of the beam is discretised by DEs and the other regions by
+FEs. The radius of the DEs is r /equal10.1mm and mesh size of
+F E si s0.25mm. The displacement compatibility between two
+subdomains is enforced by the proposed coupling approach.
+Firstly, the beam is assumed to be elastic and a single
+material is adopted for the entire beam. The material prop-
+erties are: density ρ
+c /equal1ρd /equal11.0 × 10−3 g/mm3, Y oung’s
+modulus Ec /equal1Ed /equal11.0 × 103MPa and Poisson’s ratio
+νc /equal1νd /equal10.20. With the enforcement of the global damp-
+ing, the end deﬂection of the beam is computed and its
+ﬁnal deformation is shown in Fig. 7b. The analytical solu-
+tion can be determined by δ
+ana /equal1PL 3/3EI, where the area
+moment of inertia is calculated as I /equal1BH 3/12. The deﬂec-
+tion computed by the present coupling model is 2 .011mm,
+which is pretty close to the analytical solution of 2 .0mm
+with an error of 0 .55%. When damping effect is removed,
+the dynamic results of the displacement and velocity of a
+selected end node can be computed and the results are plotted
+in Fig. 8 and 9, respectively. Both results are compared with
+those obtained from the FEM and the ghost particle-based
+coupling approach [ 17], and very good agreement between
+these results is obtained. This agreement conﬁrms that the
+proposed approach is effective for coupling different sub-
+domains with a single material. Note that in the ﬁgures GP
+denotes the ghost particle-based coupling approach and LM
+denotes the present coupling approach since it uses Lagrange
+multipliers.
+Time (ms)
+02468 1 0
+Displacement (mm)
+-2.5
+-2.0
+-1.5
+-1.0
+-0.5
+0.0
+GP coupling
+FE model
+LM coupling
+Fig. 8 Comparison on displacement histories from different computa-
+tional mdoels on a single-material beam
+Time (ms)
+02468 1 0
+Velocity (m/s)
+-5
+-4
+-3
+-2
+-1
+0
+1
+2
+GP coupling
+FE model
+LM coupling
+Fig. 9 Comparison on velocity histories from different computational
+models on a single-mateiral beam
+123\n\n===== PAGE 11 =====\nComputational Particle Mechanics (2024) 11:989–1005 999
+Time (ms)
+02468 1 0
+Displacement (mm)
+-2.5
+-2.0
+-1.5
+-1.0
+-0.5
+0.0
+LM coupling
+FE model
+Fig. 10 Comparison on displacement histories from different computa-
+tional mdoels on a bi-materials beam
+Time (ms)
+02468 1 0
+Velocity (m/s)
+-4
+-2
+0
+2
+4
+LM coupling
+FE model
+Fig. 11 Comparison on velocity histories from different computational
+mdoels on a bi-materials beam
+Next the beam is assumed to be comprised of bi-materials.
+The material properties of the FE subdomain are ρc /equal1
+1.0 × 10−3 g/mm3, Ec /equal11.0 × 103MPa and νc /equal10.10, and
+in the DE subdomain, material properties are ρd /equal12.0 ×
+10−3 g/mm3, Ed /equal15.0 × 103MPa and νd /equal10.20. The static
+results of the end deﬂection computed by the present cou-
+pling model and the FE model are 1.814mm and 1.810mm,
+respectively, which are in very good agreement. Dynamic
+kinematic histories are compared only between the present
+coupling approach and the FEM since the approach based on
+ghost particles is not appropriate to couple different mate-
+rials. As observed from Fig. 10 and 11, the displacement-
+and velocity-histories from the proposed coupling approach
+match the results from the FEM, and this conﬁrms the effec-
+tiveness of the Lagrange multiplier-based coupling approach
+for the modelling of dissimilar materials.
+4.2 Ball-plate impact
+To validate the effectiveness of the proposed coupling
+approach under different loading conditions, a ball-plate
+impact model as shown in Fig. 12 is investigated. As shown
+in the ﬁgure, the central region of the plate is discretised by
+DEs since this region may be damaged, and the remaining
+region is discretised by FEs for efﬁcient computation. The
+model geometry, loading condition and single-material prop-
+erties are also shown in Fig. 12. In addition, the plate is ﬁxed
+at the boundary.
+The proposed coupling approach is employed to study
+the elastic behaviour of the plate when subjecting to ballistic
+impact. The elastic plate is assumed not to be damaged herein.
+For comparison, the ghost particle-based coupling approach
+is also employed for this coupling model. Furthermore, a pure
+FE plate model and a pure DE plate model are adopted as well
+and computed by the FEM and the DEM, respectively. For
+these four models, the contact scenarios between the ball and
+the plate are either in FE–FE contact or in FE-DE contact,
+and corresponding contact algorithms have been developed
+and presented in [ 48] and [ 23], respectively.
+The contact force as seen in Fig. 13 shows very good
+agreement among different computational models. This good
+agreement is decided by both the contact treatments (FE–FE
+contact and FE-DE contact) and the coupling treatments (the
+ghost particle-based coupling approach and the Lagrange
+multiplier-based coupling approach). The nodal/particle dis-
+placement–time relationship as shown in Fig. 14 obtained
+from the four numerical methods are in good agreement as
+well. The slight difference might be due to the selection of
+a penalty factor which is required to be associated with the
+penalty contact algorithm [23]. The displacement contours
+at 0.942ms and 2.022ms from the four models are shown in
+Fig. 15 and good agreement can be observed. The reason to
+select these moments is that the plate reaches either the bot-
+tom or the top deﬂections. Note that the node is selected at the
+middle and the bottom of the plate. Good agreement on the
+contact force, displacement history and plate displacement
+distribution show the effectiveness of the proposed coupling
+approach.
+4.3 A laminated beam subject to an end-loading
+Laminated materials, such as the laminated glass, are often
+used to increase the resistance of the substrate. Before
+damage initiates, laminated materials behave like an entity.
+Therefore, the deformation between different components of
+the laminated materials should be consistent and the coupling
+interaction in-between should be taken into account. This
+example is used to demonstrate that the proposed approach
+is effective to couple different components of a laminated
+beam, where each component adopts a different material.
+123\n\n===== PAGE 12 =====\n1000 Computational Particle Mechanics (2024) 11:989–1005
+Fig. 12 Geometry and loading
+condition of the ball-plate impact
+model
+4 m/s
+20 mm
+20 mm
+10 mm
+10 mm
+1 mm
+Radius of impactor: 1.5 mm
+Radius of DE particles: 0.125 mm
+Mesh size of FEs at plane: 0.125 mm
+Mass density: 0.1 g/mm
+3
+Young’s modulus: 1000 MPa
+Poisson’s ratio: 0.0
+DE region
+FE region
+Time (ms)
+0.0 0.1 0.2 0.3 0.4 0.5 0.6
+Contact force (N)
+0
+10
+20
+30
+40
+50
+60
+GP coupling
+DE model
+FE model
+LM coupling
+Fig. 13 Comparison on contact forces from different models
+Time (ms)
+0.0 0.5 1.0 1.5 2.0 2.5 3.0 3.5 4.0
+Displacement (mm)
+-0.6
+-0.4
+-0.2
+0.0
+0.2
+0.4
+0.6
+GP coupling
+DE model
+FE model
+LM coupling
+Fig. 14 Comparison on the nodal/particle displacements from different
+models
+The model geometry and loading condition of a laminated
+beam is shown in Fig.16a. The beam has a rectangular section
+with breadth B /equal12mm and height H /equal12mm. The end
+load is expressed by Eq. (36) with P0 /equal15N and a rise time
+t0 /equal11ms. The top part and the bottom part of the beam are
+made of different materials, and the top part is discretised
+by FEs but the bottom part by DEs in the central area and
+FEs in the remaining area. The material properties for the top
+part are density ρ
+c /equal12.0 × 10−3 g/mm3, Y oung’s modulus
+Ec /equal11.0 × 103MPa and Poisson’s ratio νc /equal10.15, while
+for the bottom part, material properties are density ρd /equal1
+5.0×10−3 g/mm3, Y oung’s modulusEd /equal11.0×104MPa and
+Poisson’s ratioνd /equal10.20. For this model, the ghost particle-
+based coupling approach [ 17] is applied to couple different
+subdomains of a single material in the bottom, while the
+Lagrange multiplier-based coupling approach is applied to
+couple the top part and the bottom part because of dissimilar
+materials used in them.
+Firstly, the quasi-static condition is investigated with the
+enforcement of global damping, and the ﬁnal deformed con-
+ﬁguration is shown in Fig. 16b. The analytical solution
+of the end-node deﬂection can be calculated by δ
+ana /equal1
+PL 3/3Eeff I /equal13.651mm, with the effective Y oung’s modu-
+lus, Eeff, of the laminated beam determined by [49, 50]
+Eeff /equal1
+E2
+c
+(
+hc
+H
+) 4
++ E2
+d
+(
+hd
+H
+) 4
++2 Ec Ed hc hd
+H 2
+(
+2
+(
+hc
+H
+) 2
++2
+(
+hd
+H
+) 2
++3 hc hd
+H 2
+)
+Ec hc
+H + Ed hd
+H
+(37)
+where hc and hd are heights of top and bottom parts respec-
+tively, and they are in relation hc /equal1hd /equal11mm. In contrast
+to the analytical result, the computed deﬂection by the pro-
+posed coupling approach is 3.717mm, which is very close to
+the analytical one since the error is less than 1 .8%.
+Then the dynamic condition is concerned in the absence
+of damping. For comparison, a FE laminated beam model is
+employed with two similar materials on the top and bottom
+components to keep the model consistent with the coupling
+model as mentioned above. In the FE model, the top and
+the bottom components are tied since nodes of hexahedron
+elements are only of three translational DoFs so that both
+components are compatible in terms of DoFs. The com-
+putational results of displacement and velocity histories as
+shown in Figs. 17 and 18, respectively, are in good agree-
+ment, although a slight discrepancy exists as the vibration
+evolves. The agreements in both quasi-static and dynamic
+loading cases validate the proposed approach in coupling
+components of dissimilar materials.
+123\n\n===== PAGE 13 =====\nComputational Particle Mechanics (2024) 11:989–1005 1001
+Fig. 15 Comparison of
+displacement contours (from top
+view) at a 0.942 ms and
+b 2.022 ms
+123\n\n===== PAGE 14 =====\n1002 Computational Particle Mechanics (2024) 11:989–1005
+Fig. 16 The laminated beam
+model. a Geometry, loading
+condition and coupling
+interfaces. b Final deformation of
+the model in quasi-static
+condition
+P
+FE region
+DE regionFE region
+4 mm 12 mm 4 mm
+ρc, Ec, νc
+FE regionρd, Ed, νd
+LM-coupling
+GP-coupling
+(a)
+(b)
+hc
+hd
+Time (ms)
+02468 1 0
+Displacement (mm)
+-5
+-4
+-3
+-2
+-1
+0
+LM coupling
+FE model
+Fig. 17 Comparison on displacement histories between the Lagrange
+multiplier-based coupling approach and the FEM
+5 Conclusions
+An interface coupling approach is developed for the com-
+bined ﬁnite-discrete element method by means of the
+Lagrange multiplier method. This Lagrange multiplier-based
+coupling approach can exactly satisfy the displacement com-
+patibility condition at the interface between the FE domain
+and the DE domain. It is therefore that the coupling inter-
+action mechanism is independent of material properties and
+is able to couple different domains being of either a sin-
+gle material or dissimilar materials. More importantly, the
+incompatibility of the DoF between FE nodes (three trans-
+lational DoFs) and DE particles (three translational DoFs
+plus three rotational ones) is accounted for and effectively
+Time (ms)
+02468 1 0
+Velocity (m/s)
+-10
+-5
+0
+5
+10
+LM coupling
+FE model
+Fig. 18 Comparison on velocity histories between the Lagrange
+multiplier-based coupling approach and the FEM
+handled. The tying point of coupling pairs is determined by
+the closest point projection of DE particle to FE surface.
+The implementation of the coupling approach is realised by
+predictor and corrector procedures. In the predicted proce-
+dure, all kinematic variables are updated in the absence of
+coupling force, and in the corrected procedure, the coupling
+force is obtained by means of the Lagrange multiplier method
+in association with the Gauss–Seidel iteration to solve linear
+equations of the coupling system.
+A number of numerical examples are employed to validate
+the proposed Lagrange multiplier-based coupling approach.
+The ﬁrst numerical example of cantilever beam with both
+single material and bi-materials subjected to end load-
+ing demonstrates the accuracy of the proposed coupling
+123\n\n===== PAGE 15 =====\nComputational Particle Mechanics (2024) 11:989–1005 1003
+approach in both static and dynamic conditions. By the use of
+the second example of an impact-dynamic problem, the pro-
+posed coupling approach is compared with a number of other
+numerical examples in terms of the accuracy. The last numer-
+ical example applies both the proposed coupling approach
+and the ghost-particle based coupling approach [ 17]i n t o
+the model of a laminated composite beam. In this numeri-
+cal example, the effectiveness of the coupling approach is
+conﬁrmed by the comparison of numerical nodal responses
+with that obtained from the FEM. V arious numerical exam-
+ples demonstrate that the Lagrange multiplier-based coupling
+approach is effective in coupling not only different subdo-
+mains of a single material but also different components
+of dissimilar materials. The effectiveness of the combined
+ﬁnite-discrete element method indicates that it is applicable
+to investigate the mechanical behaviour of composite mate-
+rials, such as laminated composite materials.
+Appendix A. Determination of ‘driving
+force’.
+At any iteration, the ‘driving force’ λcur for a coupling
+element is determined from the use of the intermediate
+‘neighbouring force’ λnbr. The solution of λcur is to ful-
+ﬁl the displacement compatibility condition Eq. ( 21). The
+determination process is in element level.
+For a coupling pair at an iterative process (from j to j +1),
+given the predicted positions (at tn+1) of nodes and a particle,
+the corrected nodal positions are
+x j+1
+I (n+1) /equal1˜x I (n+1) +
+(
+λcur, j
+I (n) + λnbr, j−1
+I (n)
+)
+/Delta1t2/m I (A.1)
+So the projection point can be interpolated from FE face
+as
+x j+1
+c(n+1) /equal1
+Ns∑
+I/equal11
+NI (ξ, η)x j+1
+I (n+1) (A.2)
+Similarly, the corrected particle position and rotational
+velocity are respectively
+x j+1
+d(n+1) /equal1˜xd(n+1) +
+(
+λcur, j
+d(n) + λnbr, j−1
+d(n)
+)
+/Delta1t2/md (A.3)
+and
+ω j+1
+d(n+1/2) /equal1˜ωd(n+1/2) +
+(
+r(n) × λcur, j
+d(n) + mnbr, j−1
+d(n)
+)
+/Delta1t/Id
+(A.4)
+The predicted link vector is through the prediction of its
+unit vector n (/equal1r/|r|)a s
+n j+1
+d(n+1) /equal1nd(n) + ω j+1
+d(n+1/2) × nd(n)/Delta1t (A.5)
+In addition, the Lagrange multipliers satisfy the following
+equation
+λcur, j
+I (n) /equal1−/Lambda1I λcur, j
+d(n) (A.6)
+Considering the displacement compatibility condition
+g j+1
+(n+1) /equal1x j+1
+c(n+1) − x j+1
+d(n+1) − r n j+1
+d(n+1) /equal10( A . 7 )
+and associating the above-mentioned equations Eq. (A.6)
+yields
+nd(n) × λcur, j
+d(n) × nd(n) /equal1aλcur, j
+d(n) + c (A.8)
+where
+a /equal1−Id
+r 2
+( Ns∑
+I/equal11
+NI /Lambda1I
+m I
++ 1
+md
+)
+(A.9)
+b /equal1nd(n) •c (A.10)
+and
+c /equal1Id
+r 2/Delta1t2
+( Ns∑
+I/equal11
+NI˜x I (n+1) − ˜xd(n+1)
+)
+− Id
+r/Delta1t2
+(
+nd(n) + /Delta1t˜ωd(n+1/2) × nd(n)
+)
++ Id
+r 2
+( Ns∑
+I/equal11
+NI λnbr, j−1
+I (n)
+m I
+−
+λnbr, j−1
+d(n)
+md
+)
+−
+mnbr, j−1
+d(n) × nd(n)
+r
+(A.11)
+The solution strategy to Eq. (A.8) is to resort to vector
+components for explicit expression and then the Eq. (A.8)
+constitutes three linear equations. The details of calculation
+are omitted and only the ﬁnal solution is given in a vector
+form as
+λ
+cur, j
+d(n) /equal1
+(
+ac − bnd(n)
+)
+a
+(
+n2
+d(n) − a
+) (A.12)
+References
+1. Moës N, Dolbow J, Belytschko T (1999) A ﬁnite element method
+for crack growth without remeshing. Int J Numer Meth Eng
+46:131–150
+123\n\n===== PAGE 16 =====\n1004 Computational Particle Mechanics (2024) 11:989–1005
+2. Belytschko T, Black T (1999) Elastic crack growth in ﬁnite ele-
+ments with minimal remeshing. Int J Numer Meth Eng 45:601–620
+3. Xu XP , Needleman A (1994) Numerical simulations of fast crack
+growth in brittle solids. J Mech Phys Solids 42:1397–1434
+4. Camacho GT, Ortiz M (1996) Computational modelling of impact
+damage in brittle materials. Int J Solids Struct 33:2899–2938
+5. Chen S, Zang M, Xu W (2015) A three-dimensional computational
+framework for impact fracture analysis of automotive laminated
+glass. Comput Methods Appl Mech Eng 294:72–99
+6. Chen S, Zang M, Wang D et al (2016) Finite element modelling
+of impact damage in polyvinyl butyral laminated glass. Compos
+Struct 138:1–11
+7. Gao W, Wang R, Chen S et al (2019) An intrinsic cohesive zone
+approach for impact failure of windshield laminated glass subjected
+to a pedestrian headform. Int J Impact Eng 126:147–159
+8. Munjiza A (2004) The combined ﬁnite-discrete element method.
+John Wiley & Sons, West Sussex
+9. Munjiza A, Knight E, Rougier E (2011) Computational mechanics
+of discontinua. John Wiley & Sons, West Sussex
+10. Munjiza A, Owen D, Bicanic N (1995) A combined ﬁnite-discrete
+element method in transient dynamics of fracturing solids. Eng
+Comput 12:145–174
+11. Munjiza A, Rougier E, Knight EE (2015) Large strain ﬁnite element
+method: a practical course. John Wiley & Sons, New Yrok
+12. Rougier E, Knight EE, Lei Z et al (10’5Recent development in the
+combined ﬁnite-discrete element method. In: 1st Pan-American
+Congress on Computational Mechanics, International Center for
+Numerical Methods in Engineering (CIMNE), Buenos Aires, pp
+101–111
+13. Lei Z, Rougier E, Knight EE et al (2015) A generalized anisotropic
+deformation formulation for geomaterials. Comput Part Mech.
+https://doi.org/10.1007/s40571-015-0079-y
+14. Knight EE, Rougier E, Lei Z et al (2020) HOSS: an implementation
+of the combined ﬁnite-discrete element method. Comput Part Mech
+7:765–787
+15. Onate E, Rojek J (2004) Combination of discrete element and ﬁnite
+element methods for dynamic analysis of geomechanics problems.
+Comput Methods Appl Mech Eng 193:3087–3128
+16. Lei Z, Zang M (2010) An approach to combining 3D discrete and
+ﬁnite element methods based on penalty function method. Comput
+Mech 46:609–619
+17. Chen H, Zang M, Zhang YX (2016) A ghost particle-based cou-
+pling approach for the combined ﬁnite-discrete element method.
+Finite Elem Anal Des 114:68–77
+18. Gao W, Zang M, Xu W (2014) An approach to freely combining
+3D discrete and ﬁnite element methods. Int J Comput Methods
+11:1350051
+19. Xu W, Zang M (2014) Four-point combined DE/FE algorithm
+for brittle fracture analysis of laminated glass. Int J Solids Struct
+51:1890–1900
+20. Lei Z, Rougier E, Knight EE et al (2021) Impact fracture and frag-
+mentation of glass via the 3D combined ﬁnite-discrete element
+method. Appl Sci 11:2484
+21. Zang MY , Lei Z, Wang SF (2007) Investigation of impact fracture
+behavior of automobile laminated glass by 3D discrete element
+method. Comput Mech 41:73–83
+22. Lei Z, Rougier E, Euser B et al (2020) A smooth contact algorithm
+for the combined ﬁnite discrete element method. Comput Part Mech
+7:807–821
+23. Chen H, Zhang YX, Zang MY et al (2015) An accurate and
+robust contact detection algorithm for particle-solid interaction in
+combined ﬁnite-discrete element analysis. Int J Numer Meth Eng
+103:598–624
+24. Zang M, Gao W, Lei Z (2011) A contact algorithm for 3D dis-
+crete and ﬁnite element contact problems based on penalty function
+method. Comput Mech 48:541–550
+25. Gao W, Feng YT (2020) A coupled 3D discrete ele-
+ments/isogeometric method for particle/structure interaction prob-
+lems. Comput Part Mech 7:869–880
+26. Wellmann C, Wriggers P (2012) A two-scale model of granular
+materials. Comput Methods Appl Mech Eng 205–208:46–58
+27. Li MG, Y u HT, Wang JH et al (2015) A multiscale coupling
+approach between discrete element method and ﬁnite difference
+method for dynamic analysis. Int J Numer Meth Eng 102:1–21
+28. Jebahi M, Charles JL, Dau F et al (2013) 3D coupling approach
+between discrete and continuum models for dynamic simulations
+(DEM-CNEM). Comput Methods Appl Mech Eng 255:196–209
+29. Tu F, Ling D, Bu L et al (2014) Generalized bridging domain
+method for coupling ﬁnite elements with discrete elements. Com-
+put Methods Appl Mech Eng 276:509–533
+30. Xiao SP , Belytschko T (2004) A bridging domain method for cou-
+pling continua with molecular dynamics. Comput Methods Appl
+Mech Eng 193:1645–1669
+31. Gao W, Zang M (2014) The simulation of laminated glass beam
+impact problem by developing fracture model of spherical DEM.
+Eng Anal Bound Elem 42:2–7
+32. Gao W, Wang J, Yin S et al (2019) A coupled 3D isogeometric
+and discrete element approach for modeling interactions between
+structures and granular matters. Comput Methods Appl Mech Eng
+354:441–463
+33. Belytschko T, Liu WK, Moran B (2013) Nonlinear ﬁnite elements
+for continua and structures. John Wiley, New Y ork
+34. Tokunaga H, Kaizu K, Ikeda K et al (2007) Impact fracture anal-
+ysis of thermally tempered glass by the extended distinct element
+method. J Solid Mech Mater Eng 1:986–997
+35. Chen H, Zhang YX, Zhu L et al (2020) A particle-based cohesive
+crack model for brittle fracture problems. Materials 13:3573
+36. Grifﬁths D, Mustoe GGW (2001) Modelling of elastic continua
+using a grillage of structural elements based on discrete element
+concepts. Int J Numer Meth Eng 50:1759–1775
+37. Tavarez FA, Plesha ME (2007) Discrete element method for mod-
+elling solid and particulate materials. Int J Numer Meth Eng
+70:379–404
+38. Liu K, Liu W (2006) Application of discrete element method for
+continuum dynamic problems. Arch Appl Mech 76:229–243
+39. Lin E, Chen H, Liu Y (2015) Finite element implementation of a
+non-local particle method for elasticity and fracture analysis. Finite
+Elem Anal Des 93:1–11
+40. Shan L, Cheng M, Liu K et al (2009) New discrete element models
+for three-dimensional impact problems. Chin Phys Lett 26:120202
+41. Y u J (2011) Analysis and application of the algorithm by combining
+discrete and ﬁnite element method in plane. Dissertation, South
+China University of Technology, Guangzhou, China
+42. Zhao GF, Fang J, Zhao J (2011) A 3D distinct lattice spring model
+for elasticity and dynamic failure. Int J Numer Anal Meth Geomech
+35:859–885
+43. Chen HL, Liu YM (2016) A non-local 3D lattice particle framework
+for elastic solids. Int J Solids Struct 81:411–420
+44. Guidault PA, Belytschko T (2007) On the L2 and the H1 couplings
+for an overlapping domain decomposition method using Lagrange
+multipliers. Int J Numer Meth Eng 70:322–350
+45. Zhang S, Khare R, Lu Q et al (2007) A bridging domain and strain
+computation method for coupled atomistic–continuum modelling
+of solids. Int J Numer Meth Eng 70:913–933
+123\n\n===== PAGE 17 =====\nComputational Particle Mechanics (2024) 11:989–1005 1005
+46. Xu M, Gracie R, Belytschko T (2010) A continuum-to-atomistic
+bridging domain method for composite lattices. Int J Numer Meth
+Eng 81:1635–1658
+47. Lei Z (2011) Combined ﬁnite-discrete element methods and its
+application on impact fracture mechanism of automobile glass.
+Dissertation, South China University of Technology, Guangzhou,
+China
+48. Chen H, Lei Z, Zang M (2014) LC-Grid: a linear global con-
+tact search algorithm for ﬁnite element analysis. Comput Mech
+54:1285–1301
+49. Hsueh C-H (2002) Modeling of elastic deformation of multilay-
+ers due to residual stresses and external bending. J Appl Phys
+91:9652–9656
+50. Ramos D, Mertens J, Calleja M et al (2007) Study of the origin of
+bending induced by bimetallic effect on microcantilever. Sensors
+(Basel, Switzerland) 7:1757–1765
+Publisher’s Note Springer Nature remains neutral with regard to juris-
+dictional claims in published maps and institutional afﬁliations.
+Springer Nature or its licensor (e.g. a society or other partner) holds
+exclusive rights to this article under a publishing agreement with the
+author(s) or other rightsholder(s); author self-archiving of the accepted
+manuscript version of this article is solely governed by the terms of such
+publishing agreement and applicable law.
+123

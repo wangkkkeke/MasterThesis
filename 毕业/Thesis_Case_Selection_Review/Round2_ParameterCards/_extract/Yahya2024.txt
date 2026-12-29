@@ -1,0 +1,1219 @@
+\n===== PAGE 1 =====\nReceived: 20 November 2023 Revised: 20 March 2024 Accepted: 26 March 2024
+DOI:10.1002/nme.7503
+RESEARCH ARTICLE
+AFEM/DEMadaptiveremeshingstrategyforbrittleelastic
+failureinitiationandpropagation
+FaroukYahya1 CédricHubert1,2 NicolasLeconte1,3 LaurentDubar1
+1UPHF,CNRS,UMR8201-LAMIH,
+Valenciennes,France
+2INSAHauts-de-France,Valenciennes,
+France
+3ONERA/DMAS,Lille,France
+Correspondence
+CédricHubert,UniversitéPolytechnique
+Hauts-de-France,CampusMontHouy,
+59313,ValenciennesCedex9,France.
+Email:cedric.hubert@uphf.fr
+Presentaddress
+CedricHubert,UniversitéPolytechnique
+Hauts-de-France,Valenciennes,France
+Fundinginformation
+CentreNationaldelaRecherche
+Scientifique
+Abstract
+Thisarticlepresentsanadaptiveremeshingstrategybetweenthefiniteelement
+method(FEM)andthediscreteelementmethod(DEM).Toachievethisstrategy,
+anedge-to-edgecouplingmethodbasedonLagrangemultipliershasbeenset-up
+to ensure the continuity of velocities at the interface. To switch from a com-
+putationinitiallypurelyFEMtoaFEM-DEMone,afieldtransfermethodwas
+required. In particular, a displacement field transfer method has been set-up.
+The switching from a FEM subdomain to a DEM one is activated by a transi-
+tion criterion. Each time a FEM subdomain is substituted by a DEM one, the
+DEM subdomain microscopic properties are set-up with respect to the subdo-
+main geometry and desired particle refinement. This is performed thanks to
+thelinkingtotheso-called“Cooker,”atooldistributedalongwiththeGranOO
+Workbench.Twosubdomainremeshingcasesweredealtwith:thatofaninitially
+FEMsubdomainthatisconvertedtoDEM,andthatofDEMsubdomainswhich
+coalesce. A numerical test case shows that the dynamic remeshing method
+behavesasexpected:FEMsubdomainsaresubstitutedbyDEMoneswhenthe
+transitioncriterionismet,andDEMsubdomainscoalescewhenrequired.The
+final numerical test case shows a good agreement with a crack propagation
+experiment of the literature, while a speedup of about 20 was observed when
+comparedtopureDEMcomputation.
+KEYWORDS
+couplingmethod,discreteelementmethod,fieldtransfermethod,finiteelementmethod,
+remeshing
+1 INTRODUCTION
+The phenomenology of brittle fracture is frequently observed in structural systems, whether they originate from fields
+suchasaerospace,automotive,orcivilengineering.Thishistoricalobservationhasstimulatedthedevelopmentofthe-
+oreticalandexperimentalmethodologiesaimedatanticipatingtheemergenceandpropagationofdamagewithinthese
+structures. Among these methodologies, the Kalthoff experiment,1 for instance, allows the observation of dynamic
+crack propagation in mixed mode. Furthermore, the compact compression specimen (CCS)2 is another experiment
+that offers the opportunity to study mixed crack mode with a complex geometry. In the same context, one can also
+IntJNumerMethodsEng .2024;125:e7503. wileyonlinelibrary.com/journal/nme ©2024JohnWiley&SonsLtd. 1of23
+https://doi.org/10.1002/nme.7503
+\n\n===== PAGE 2 =====\n2of23 YAHYAetal.
+mention the John-Shah3 experiment and various variants of the Kalthoff experiment, such as those developed by
+Zhou-Rosakis-Ravichandran.4
+Thenumericalsimulationrepresentstheleastcostlysolutionwhencomparedtoexperimentalstudiesforpredicting
+crackpropagationanditsinfluenceonstructures.However,theuseofthefiniteelementmethod(FEM)reachesitslimits
+duetothediscontinuitiescausedbycracking,whichcontradictsthecontinuityassumptiononwhichthismethodrelies,
+renderingitsapplicationimpossible.
+AdvancedmethodsbasedontheFEM,moreprecisely,continuummechanics,havebeendeveloped(CohesiveZone
+Model,5 XFEM,6 PhaseField7)toaccountforcrackinginmaterials.Eachmethodpossessesitsownlimitations.Thecohe-
+sivezonemodelrequirestheknowledgeofthelocationofdiscontinuitiesinthedisplacementfieldduringthebuilding
+ofthefiniteelement(FE)mesh,leadingtoastrongdependencebetweencrackpathsandthetopologyoftheFEmesh.
+8
+TheXFEMmethodisnotwell-suitedformodelingdynamicfracturethatinvolvesthecreation,expansion,andmerging
+of a large number of cracks.
+9 The limitations of PhaseField models become apparent when an initial crack formation
+needstobeperformedinanundamagedmaterial.Insuchsituations,thesemodelstendtopredictasignificantdecrease
+instiffnessbeforethecrackactuallyforms. 10
+Thediscreteelementmethod(DEM)findsitsmainapplicationinmodelingdiscontinuousmediasuchaspowdersor
+granularmaterials.11 SomespecificsubcategoriesofDEM,knownaslatticeelementmethods, 12–15allowthemodelingof
+continuousmediabyintroducinginteractionlawsbetweenparticles.Theselawsenablesimulatingtheapparentbehavior
+ofthematerialbycalibratinglocalparametersappropriately.TheDEMiswidelyrecognizedforitsabilitytoaccurately
+model discontinuities. Among these discontinuities, material fractures are included, which are simulated by breaking
+the links between discrete elements (DE). This distinctive feature gives the DEM remarkable reliability in simulating
+crack propagation in brittle materials.
+16 Thanks to this approach, it is possible to analyze in detail and realistically the
+behaviorofthesematerialswhensubjectedtosignificantstressesortooptimizetheirdesigntoenhancetheirresistance
+torupture.
+However, it is important to note that the use of the DEM requires significant computational capabilities due to the
+highcomputationalcostsassociatedwiththismethod.
+SomeauthorshavesoughttotakeadvantageofthebenefitsofbothFEMandDEMbydevelopingcouplingapproaches,
+with overlap such as the bridging domain method,17,18 the separate domain coupling method19 and the separate edge
+couplingmethod,20 orwithoutoverlapsuchastheedge-to-edgecouplingmethod. 21–24Theseapproachesallowmodeling
+aspecificregionusingDEtoaccountforcracking,whileotherdistantregionswhosecontributiontotheoverallbehavior
+mustbeconsidered,aremodeledwiththeFEM.However,thesecouplingmethodsmayencountercertainissues,includ-
+ingwavereflectionsattheFEM/DEMcouplinginterface. 25,26 Someauthors19,20 haveshownthattheuseofoverlaphelps
+reducethephenomenonofwavereflection,buttheuseofoverlappedlayerssignificantlyincreasesthecomputationtime
+comparedtomethodswithoutoverlap. 25,26
+It should be highlighted that a difficulty relies in the fact that the use of a coupling requires prior knowledge
+on the subdomains that would be likely to exhibit crack initiation and propagation. In fact, such information are
+generally unknown for industrial applications involving complex geometries or multi-directional loads and bound-
+ary conditions. To avoid the need for prior knowledge on where cracks would be likely to initiate and propagate, it
+wouldbeinterestingtosubstituteaninitiallyFEM-meshedregionwithaDEMregiononlyatthetimeandthelocation
+needed.
+Furthermore, since DEM is very costly, using it in some regions from the beginning of the computation, not
+just when necessary, makes the initial FEM-DEM coupling expensive. An adaptive remeshing strategy would thus
+be really interesting. However, to the knowledge of the authors, such a strategy has not been proposed yet. This is
+the motivation of the work presented here. It aims at developing a FEM-DEM remeshing method that allows sub-
+stituting a FEM region with a DEM region at the instant of the computation and in the area of the computational
+domain required, to benefit from FEM efficiency as long as possible, and then benefit from the precision of DEM
+for crack modeling. To achieve this, it seems appropriate to explore coupling methods, field transfer, and dynamic
+remeshing.
+The article is organized as follows. Section2 presents the features of the time and space discretizations employed
+in the computational domain. Section3 proposes the specifications of the dynamic remeshing strategy. The cou-
+pling and field transfer methods employed are respectively presented in Sections4 and 5. The methodology proposed
+is evaluated in Section6. Finally, some specific points are discussed in Section7 and some conclusions are drawn
+inSection 8.
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 3 =====\nYAHYAetal. 3of23
+2 DISCRETIZATIONS
+Inthissection,twotypesofdiscretizationshavebeencovered:timediscretization,whichincludesthecentraldifference
+(CD)integrationscheme,andspatialdiscretization,whichencompassesFEMandDEM.
+2.1 Timediscretization
+Forthestructuraldomain,thetemporalintegrationiscarriedoutusingtheCDscheme.Theobjectiveofthissectionis
+toincorporatethecouplingmethod(developedinSection 4)intothisnumericalscheme.Letusconsideravariabletime
+incrementΔt,where Δtn representsthetimestepthatledtothecurrentconfiguration xn+1,and Δtn+1 representsthenext
+timestep:
+Δtn ≡tn+1 −tn, (1)
+Δtn+1 ≡tn+2 −tn+1. (2)
+It is assumed that the solution is complete, meaning that all discrete quantities are known at timetn, and we want
+to find the solution attn+1. First, an intermediate velocity at the half step is introduced, sometimes referred to as
+the “velocity precursor” because it depends only on the quantities attn, especially on the accelerationan, and it is
+calculated:
+vn+1∕2 =vn +(Δtn∕2)an. (3)
+Thisistheconstantvelocitythattransformstheconfigurationfrom nton+1overthetimeinterval Δtn.Therefore,the
+new(thatis,current)displacementsaregivenby:
+un+1 =un +Δtnvn+1∕2. (4)
+Thepositionsarethencalculatedfromthedisplacementsasfollows:
+xn+1 =xn +Δtnvn+1∕2 =x0 +un+1. (5)
+Next,theaccelerations an+1 arecalculatedusingtheequilibriumequations:
+an+1= ℳ−1(fext −fint)n+1. (6)
+Finally,thevelocities vn+1 areobtained:
+vn+1 =vn+1∕2 +(Δtn∕2)an+1, (7)
+wherefext andfint aretheexternalandinternalforces,definedovertheglobaldomain.
+2.2 Spatialdiscretization
+2.2.1 Finiteelementmethod
+Therearenumerousmethodsforcontinuousspatialsimulationthatspanawiderangeofdomainsandareincreasingly
+prevalentincommercialcodes.Inthissection,wespecificallyfocusontheclassicalFEM. 27
+The FEM is based on the theory of continuum mechanics and allows to find an approximate solution of a set of
+partialdifferentialequationsonacontinuouscompactdomain.Withintheelement,thevalueofadisplacementfunction
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 4 =====\n4of23 YAHYAetal.
+X 1 X 2
+Y2Y1
+Z 1
+Z 2
+O2O1
+Cohesive beam median line
+Discrete Element 1 Discrete Element 2
+(A)
+X 1
+X 2 Z 2
+O2
+O1
+Non deformed median line
+θ1
+θ2
+(B)
+FIGURE 1 Configurationsofacohesivebeam. 12 (A)Relaxationstate.(B)Loadingstate.
+u is determined using a polynomial interpolation of the values of displacements at the nodesui and elements shape
+functionsNi:
+u(x,y,z)≃
+n∑
+i=1
+Ni(x,y,z)ui, (8)
+where n is the number of nodes. The nodal internal forces are determined from the stress tensor𝝈and the
+strain-displacementmatrix Binthefollowingform:
+fint =
+∑
+e ∫Ve
+BT𝝈dV, (9)
+were the summation symbol represents the ordinary assembly operator over all elementse of the mesh, andVe is the
+elementvolumeinthecurrentconfiguration.
+2.2.2 Discreteelementmethod
+TheDEMusedinthisarticleisahybridmethodcombiningthedistinctelementmethod 11 andthelatticemethod 15 devel-
+oped by André et al.12 The medium is discretized by an assembly of particles of various sizes distributed randomly in
+thedomain.Thedisorderlyarrangementisessentialtorepresenttheheterogeneousnaturethatisthesourceofcracking
+but also to ensure the isotropy of the structure. The particles are interconnected with their nearest neighbors through
+cohesivebondsoftheEuler–Bernoullitype. 12 Thesebondshaveacylindricalshapethatcanbedescribedbytwoparam-
+eters: the lengthl𝜇and the radiusr𝜇. There are also two associated mechanical parameters: the Young’s modulusE𝜇
+andthePoisson’sratio 𝜈𝜇.Themicroscopicproperties,denotedbytheindex 𝜇,whichgenerallydifferfromthemacro-
+scopicproperties,mustbecalibratedsothatthedefinedmicroscopicpropertiesallowobtainingthetargetedmacroscopic
+behavior.
+The configuration shown in Figure 1 allows for a better understanding of the kinematics of discrete ele-
+ments.12,28 The cohesive beam is represented by its centerline and is fixed to the centers of the DEO1 and
+O2 located at the ends. The coordinate systems F1(O1,X1,Y1,Z1) and F2(O2,X2,Y2,Z2) are arranged such that
+axes X1 and X2 are perpendicular to the ends of the cross-section of the beam. Initially, the beams are in a
+relaxed state (Figure1A). However, as the DE move and rotate, the cohesive beam undergoes a load, as shown
+inFigure 1B.
+Inthelocalcoordinatesystem F(O,X,Y,Z),thearrowsat O1andO2arezero.Thebendingrotationsofthecross-section
+at O1 and O2 are defined as𝜃1 =(X,X1) and 𝜃2 =− (X,X2), respectively (Figure1B). By applying the principles of the
+strengthofmaterialstoEuler–Bernoullibeams, 12,28 itispossibletocalculatethereactionforcesandreactionmoments
+actingonDE1and2,accordingtothefollowingsystemofequations:
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 5 =====\nYAHYAetal. 5of23
+−−−−−→FB∕DE1 =+E𝜇S𝜇
+Δl𝜇
+l𝜇
+⃗X −6E𝜇I𝜇
+l2
+𝜇
+(
+(𝜃2z +𝜃1z)⃗Y +(𝜃2y +𝜃1y
+)⃗Z
+)
+,
+−−−−−→FB∕DE2 =−E𝜇S𝜇
+Δl𝜇
+l𝜇
+⃗X + 6E𝜇I𝜇
+l2
+𝜇
+(
+(𝜃2z +𝜃1z)⃗Y −(𝜃2y +𝜃1y
+)⃗Z
+)
+,
+−−−−−→TB∕DE1 =+ G𝜇Io𝜇
+l𝜇
+(𝜃2x −𝜃1x)⃗X −2E𝜇I𝜇
+l𝜇
+((𝜃2y +2𝜃1y
+)⃗Y −(𝜃2z +2𝜃1z)⃗Z
+)
+,
+−−−−−→TB∕DE2 =−G𝜇Io𝜇
+l𝜇
+(𝜃2x −𝜃1x)⃗X −2E𝜇I𝜇
+l𝜇
+((2𝜃2y +𝜃1y
+)⃗Y −(2𝜃2z +𝜃1z)⃗Z
+)
+,
+(10)
+with:
+• −−−−−→FB∕DE1 thereactionforceofthebeamonDE1,
+• −−−−−→FB∕DE2 thereactionforceofthebeamonDE2,
+• −−−−−→TB∕DE1 thereactionmomentofthebeamonDE1,
+• −−−−−→TB∕DE2 thereactionmomentofthebeamonDE2,
+• l𝜇theinitiallengthofthebeam,
+• Δl𝜇theelongationofthebeam,
+• −→𝜃1(𝜃1x,𝜃1y,𝜃1z)therotationofthecross-sectionatpoint O1,
+• −→𝜃2(𝜃2x,𝜃2y,𝜃2z)therotationofthecross-sectionatpoint O2,
+• S𝜇thecross-sectionalareaofthebeam,
+• Io𝜇thepolarmomentofinertiaofthebeam’scross-section,
+• I𝜇themomentofinertiaofthebeam’scross-sectionaboutthe −→Y and−→Z axes.
+ThemainobjectiveofthedynamicremeshingmethodistoenhancecomputationalefficiencybyutilizingtheFEM
+asextensivelyaspossible,bothspatiallyandtemporally,duetoitscostefficiencycomparedtotheDEM.Itinvolvesusing
+theDEM,whichismorecomputationallyexpensivethanFEM,onlywhennecessary,basedonauser-definedcriterion:
+thesubdomainsubstitutioncriterion.
+3 DYNAMICREMESHINGSTRATEGY
+ThedifferentstepsleadingtotheuseoftheFEM-DEMdynamicremeshinginaninitiallypurelyFEMcomputationare
+outlinedbelow.
+Thefirststep involvesperformingaconventionalcomputationusingonlyFE,asillustratedinFigure 2A,B.ThisFEM
+computationgoesonuntiltheiterationprecedingtheremeshing,thatis,untilthesubstitutioncriterionismet.
+The second stepbegins when the predefined substitution criterion for transitioning from the FEM to the DEM is
+reached.The choiceof the typeandnumericalvalue associatedwill be up to the useraccordingto hisknow-how, and
+is expected to be potentially problem dependent. It could for example be based on criteria such as constraints, strains,
+energiesandsoforth.TheFEthatmeetthissubstitutioncriterionwillformoneormoresubdomainsofFEtobereplaced.
+Atthecurrenttimestep,thegeometryoftheseelementsdefinestheboundariesoftheDEsubdomaintobegenerated.
+OncetheDEMsubdomaingenerated,theFEtobereplacedareremoved,andthenewDEsubdomaintakesitsplace,as
+presentedinFigure 2C.
+BeforeremovingtheFE,thecouplinginterfacesaredeterminedbyidentifyingthecommonsurfaceswithneighbor-
+ing elements. These surfaces are then used to define the necessary couplings after the substitution of domains. To fill
+theidentifiedenvelopwithDE,itischosentoemployanapplicationdedicatedtoandvalidatedforthistask(insteadof
+developinganewtool).Tothisend,the“Cooker”tool,distributedalongwiththeGranOOWorkbench
+28 isemployed.It
+requiresclosedshellenvelopstodiscretizeaconsideredsubdomainwithDE.Infact,thecouplingsurfacesdetermined
+previouslycorrespondtotherequirementsoftheapplication,andarethusprovidedtoit.However,thisleadstoaninsuf-
+ficientalignmentissuebetweenthenodesofDEandthecouplinginterfaces,asthepositionofthesenodesdependson
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 6 =====\n6of23 YAHYAetal.
+FIGURE 2 Dynamicremeshingstrategy.(A)Initialproblem.(B)Beforeremeshing.(C)Remeshing.(D)Crackpropagation.
+FIGURE 3 Shiftednodesconfiguration.
+theradiusofassociatedparticles.Instead,thisapplicationfavorsamoreregularoutersurface.Indeed,asshowninthe
+Figure3,theDEMsubdomainisgeneratedbasedontheexternalboundary.
+ThisconfigurationresultsinamisalignmentbetweenthecouplinginterfaceontheFEsideandtheDEsidebecause
+theDEinterfaceisdefinedbythenodesmodeledbythecentersoftheDEexistingattheinterface(centersoftheDEin
+lightgray,aspresentedintheFigure 3).Thisrequirestheuseofaprojectiontechniquetoachieveacommoncoupling
+surface.
+Duringthesubstitutionphase,thedynamicremeshinginvolvesaphaseoftransitioningfromtheFEMtotheDEM.
+Atthistransitionpoint,thefieldswithintheFEMdomainareknown.However,theDEMsubdomainisa“raw”domain
+importedatthisstage.Infact,twocasesareenvisagedduringthecomputationwhensubstitutingaFEsubdomain:either
+the FE subdomain is isolated, or it is neighboring an existing DE subdomain. In the first case an operation to transfer
+thefieldsfromtheFEMdomaintotheDEMmustbecarriedout.Inthissecondcaseatransferconfigurationinvolves
+transitioningfromasubdomainthatcombinesdiscrete/finiteelementstoasubdomainconsistingsolelyofDE,asillus-
+tratedinFigure 4.Inthesecondcase,thereweretwopossibleoptionsforcarryingoutthesubstitution:eithersubstituting
+eachDEMsubdomainindividuallyormergingadjacentDEMsubdomains.SubstitutingDEMsubdomainsindividually
+may create preferential planes at the junction of DEM subdomains. To address this, it was decided to always redefine
+neighboringDEMdomainsintoone.
+DuetothegeometriccomplexityofthegeneratedDEMsubdomains,aswellasthesignificantcomputationtimenor-
+mallyrequiredforcalibratingDEMsubdomainsforeachsubstitutionoperation,areferencecalibrationprocessisinitially
+performed independently of the main computation. This calibration is carried out, once for all, on a simple geometric
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 7 =====\nYAHYAetal. 7of23
+FIGURE 4 TransitionfromacombinedFEM/DEMsubdomaintoapurelyDEMsubdomain.
+Before running the computation Computation runtime
+Build a reference
+DE domain
+Perform a
+reference calibration
+Obtain                   .
+for use at runtime
+E μ ,r μ , ρμ
+Substitution criterion OK
+FE subdomain to be 
+replaced
+Generation of DE 
+subdomain
+New DE subdomain
+Field transfer FEM/DEM coupling
+Computation of beams 
+internal forces
+FIGURE 5 Dynamicremeshingflowchart.
+reference shape to determine the microscopic parameters of the DE within the subdomain .12 In order to preserve the
+microscopicbehaviorofthereferencedomain,thesameaverageradiusoftheDEisusedinboththereferencecalibration
+andthemaincomputation.Anorganizationalchartillustratingthevariousstagesofthedynamicremeshingstrategyand
+theconnectionsbetweenthemisshownintheFigure 5.
+The third stepbegins after performing the substitution of subdomains. The new configuration is characterized by
+two distinct subdomains: one domain consisting of FE located outside the area of interest, and one or more DE sub-
+domains in the areas of interest (for example regions of high gradients, where the substitution criterion was met) that
+happens to be the most loaded region. For a generic subdomain consisting of DE, it is essential to define a crack
+criterion, which can be based on parameters such as strain, stress, energy and so forth. This criterion determines
+the threshold at which beams must be broken to allow crack propagation. Consequently, the crack pattern is devel-
+oped by grouping all beams that satisfy the chosen crack criterion, as shown in Figure2D. The crack propagation
+pattern is expected to influence the transition from FE to DE of some subdomains in the forthcoming steps of the
+computation.
+Tosuccessfullyimplementthisstrategy,itisnecessarytoset-uptwonumericalmethods.Thefirstoneinvolvescreating
+a coupling method between the DE and FE subdomains. The second numerical method entails transferring the fields
+fromtheexistingsubdomaintobereplacedtothenewreplacementsubdomain.
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 8 =====\n8of23 YAHYAetal.
+4 COUPLINGMETHOD
+Duringthedynamicremeshingprocess,couplingisanessentialphasetoensurecohesionbetweentheFEsubdomains
+andDEsubdomainsaftertransitioningfromtheFEMsubdomaintoacombinedFEM/DEMsubdomain.
+The coupling method used29 is a non-overlapping method based on the principle of cohesion between the two
+FEM/DEMsubdomains.Thecouplingforcesaresoughtateachcomputationincrement,andacompatibilitycondition
+of velocities at the coupling interfaces is ensured through the use of the Lagrange multipliers method. This condition
+mustbesatisfiedateachcomputationstepbycalculatingnewmultipliers.Inthecontextoffastdynamicsexplicitcom-
+putations,velocitycouplingmaybemoreappropriatethandisplacementcoupling.Indeed,velocitycouplingallowsfora
+betterconsiderationofthedynamicresponseofthesystem,especiallyinertiaeffects.
+The formulation of dynamic equilibrium for both finite and discrete subdomains is modified by the inclusion of a
+couplingforceterm f
+c,whichleadstotheexpressionofthefollowingequationofmotion:
+ℳa =fext −fint +fc. (11)
+Thisequationcanberewritteninawaytoseparateeachsubdomain:
+mam =fext
+m −fint
+m +fc
+m (DEsubdomain),
+MaM =fext
+M −fint
+M +fc
+M (FEsubdomain).
+(12)
+4.1 Treatmentofessentialboundaryconditions
+Foracoupleddomain,theforce fc actsonallcomponentsoftheinterfaceandiscalculatedbyimposingthatallcompo-
+nentsofthevelocitiesofthesubdomainsoneithersideofthecouplinginterfaceareequal,inordertopreventdetachment,
+sliding,orinterpenetration.Let vM(X)andvm(X)betherespectivevelocitiesattheinterfaces ΓM and Γm,definedatthe
+samepoint X (Figure6),thecompatibilitycondition(kinematic,onvelocities)iswrittenas:
+vM(X)
+⎛
+⎜
+⎜
+⎜⎝
+v
+Mx
+vMy
+vMz
+⎞
+⎟
+⎟
+⎟⎠
+=v
+m(X)
+⎛
+⎜
+⎜
+⎜⎝
+v
+mx
+vmy
+vmz
+⎞
+⎟
+⎟
+⎟⎠
+. (13)
+TheconditionpresentedinEquation( 13)canbewritteninageneralizedformtoaccountforalltranslationaldegrees
+of freedom existing within the coupling interface, based on a links matrixC and a velocity vectorb that equals a null
+vectorinthecasewhere ∀X ∈Γ,v
+M(X)= vm(X).AccordingtotheCDtimeintegrationschemedetailedinSection 2.1,
+thevelocitiesarecomputedatmidtimesteps.Thenewgeneralizedmatrixsystemcanbewrittenasfollows:
+Cn+1vn+3∕2 =bn+1, (14)
+Ω M Ω m
+X
+Γ
+X X
+ΓM Γm
+Ω M Ω m
+FIGURE 6 Domaindecomposition.
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 9 =====\nYAHYAetal. 9of23
+wherevandCarecompositequantities,whichcanbeexpressedinthefollowingform:
+v =
+(
+vM
+vm
+)
+,C =
+(
+CM Cm
+)
+. (15)
+Equation(14)canthenbedecomposedasfollows:
+Cn+1
+(
+vM
+vm
+) n+3∕2
+=
+(
+Cn+1
+M Cn+1
+m
+)(
+vM
+vm
+) n+3∕2
+=Cn+1
+M vn+3∕2
+M +Cn+1
+m vn+3∕2
+m =bn+1. (16)
+Inordertointroducetheconstraints(Equation 14)intotheequilibriumequation(Equation 11),Lagrangemultipliersare
+employed.Theunknowncouplingforces,whichcanalsobeinterpretedascohesionforces,canbeexpressedasfollows:
+fc =CTΛ, (17)
+whereΛisthevectorofLagrangemultipliers.BycombiningEquations( 11)and( 17),thenewformofthemotionequation
+atincrement n+1iswrittenasfollows:
+ℳn+1an+1 =fext(n+1)
+−fint(n+1)
++Cn+1T
+Λn+1. (18)
+Here, the matricesℳ and C are initially defined matrices, which means that for alln ∈N, ℳn = ℳ and Cn =C.B y
+multiplyingbothsidesofEquation( 18)by Cℳ−1:
+Can+1 =Cℳ−1(fext(n+1)
+−fint(n+1)
+)+ Cℳ−1CTΛn+1. (19)
+Finally,accordingtoEquation( 19),theLagrangemultipliersvectorcanbeexpressedinthefollowingform:
+Λn+1 =L−1.Wn+1, (20)
+whereitcanbeidentified,bycomparingEquations( 19)and( 20),thattheexpressionsof LandWhavebeensimplyposed
+suchthat:
+L =Cℳ−1CT, (21)
+Wn+1 =Can+1 −Cℳ−1(fext(n+1)
+−fint(n+1)
+). (22)
+LisknownfromEquation( 21),anditsimplyremainstoobtainexplicitlytheexpressionof Wsothattheexpressionof
+Lagrangemultipliers(Equation 20)isalsoexplicitlyknown.Todoso,itshouldbenotedfromthecombineduseofthe
+CDscheme(Equations 3to7)andoftheconstraintequation(Equation 14)thatthefollowingstatementcanbewritten:
+Cvn+3∕2 =Cvn+1∕2 + Δtn +Δtn+1
+2 Can+1 =b. (23)
+Thefollowingexpressionof Wcanthusbeobtained,wereallquantitiesareknownatthecurrenttimestep:
+Wn+1 = 2
+Δtn +Δtn+1
+(bn+1 −Cvn+1∕2)−Cℳ−1(fext(n+1)
+−fint(n+1)
+). (24)
+4.2 Projectiontechnique
+Aprojectiontechniquewasusedtodeterminethecouplingmatrix.Thistechniqueisbasedontheprincipleofprojecting
+anodefromthediscreteinterface Γm ontothecorrespondingfacet(representedbya2Delement)oftheFEassociated
+withΓM,asshowninFigure 7.
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 10 =====\n10of23 YAHYAetal.
+P
+N 1
+N 2
+N 3
+N 4
+Q4 element facet
+H8 element
+I1
+I2
+I3
+I4
+FIGURE 7 Projectionofanodefromthediscreteinterface.
+Forexample,foran H8FE (afirst-order3Dhexahedral elementwith8nodes),usingthe shapefunctions Ni of the
+associatedQ4element(afour-nodefirst-orderquadrilateralelement)withnodes Ii andpoint P,thelinksmatrixinthe
+caseofFigure 7canbewrittenasfollows:
+C =
+⎛
+⎜
+⎜
+⎜⎝
+N
+Q4
+1 𝜒3
+1NQ4
+2 𝜒3
+1 NQ4
+3 𝜒3
+1NQ4
+4 𝜒3
+1 −𝜒3
+1
+NQ4
+1 𝜒3
+2NQ4
+2 𝜒3
+2 NQ4
+3 𝜒3
+2NQ4
+4 𝜒3
+2 −𝜒3
+2
+NQ4
+1 𝜒3
+3NQ4
+2 𝜒3
+3 NQ4
+3 𝜒3
+3NQ4
+4 𝜒3
+3 −𝜒3
+3
+⎞
+⎟
+⎟
+⎟⎠
+, (25)
+withthevector 𝜒
+n
+p beingavectorofdimension (1,n)consistingentirelyofzerosexceptforthecomponentatposition P,
+whichisequalto1. NQ4 isamatrixofshapefunctionsdefinedasfollows:
+NQ4 =
+(
+NQ4
+1 (𝜉,𝜂) NQ4
+2 (𝜉,𝜂) NQ4
+3 (𝜉,𝜂) NQ4
+4 (𝜉,𝜂)
+)
+. (26)
+5 FIELDTRANSFERMETHOD
+Dynamicremeshinginvolvestwotypesofinformationtransfers.Thefirsttypeconsistsofexchangingspatialinformation
+betweenexistingsubdomains,suchasinthecouplingpresentedintheprevioussection.Thesecondtypeoftransferis
+temporal,anditinvolvestheprocedurefortransportingdatafromtheinitialmeshtothenewmeshduringthetransition
+fromonesubdomaintoanother.Thisdatacanincludephysicalquantitiessuchastemperature,pressure,velocityandso
+forthwhichhavebeencomputedbasedontheinitialmesh.Theprimaryobjectiveistopreserverelevantinformationas
+muchaspossiblewhileadaptingittothenewmeshconfiguration.
+5.1 TransitionfromapurelyFEMsubdomaintoapurelyDEMsubdomain
+ThekinematicvariablesofDEparticlesatthetimeoftransfer(attime tnt)areobtainedthroughinterpolationofnodal
+FEvalues.ThedisplacementsandvelocitiesarecalculatedusinginterpolationthatutilizestheshapefunctionsofFEand
+the displacements of nodes attnt andtnt−1. The displacements and velocities of a DE particle are calculated as follows
+(Figure8):
+Utnt
+d =N(Xd)Utnt
+F , (27)
+V
+tnt−1
+2
+d =N(Xd)
+(Utnt
+F −Utnt−1
+F )
+(tnt −tnt−1) , (28)
+withUd andVd beingthedisplacementandvelocityofparticle d,UF andVF beingthedisplacementandvelocityofthe
+FEthatencompasses d,and N beingthematrixofshapefunctionsoftheFE.
+DEhavethreeadditionaldegreesoffreedomforrotationcomparedtosolidFE.Thetransferoftheserotationsisbased
+ontheinfinitesimaldeformationsofthe“container”FE.Forexample,therotationofapoint Ainthe (x,y)planearound
+z-axis,asshowninFigure 9,isdeterminedusingadecompositionofthedisplacementsalongthetwoaxes x(ux)and y
+(uy)inafirst-orderTaylorseries(Equation 29).
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 11 =====\nYAHYAetal. 11of23
+Finite element
+Discrete element d
+FIGURE 8 Displacementtransfer.
+FIGURE 9 Displacementdecomposition.
+ux =u0
+x + 𝜕ux
+𝜕x dx+ 𝜕ux
+𝜕y dy,
+uy =u0
+y + 𝜕uy
+𝜕x dx+ 𝜕uy
+𝜕y dy.
+(29)
+Theanglevariationscanbecalculatedasfollows:
+tanΨ1 =
+𝜕ux
+𝜕y ⋅dy
+𝜕y = 𝜕ux
+𝜕y ,
+tanΨ2 =
+𝜕uy
+𝜕x ⋅dx
+𝜕x = 𝜕uy
+𝜕x .
+(30)
+Inthecontextofthesmallperturbationassumption,orinotherwords,forsmallvaluesof Ψ1 andΨ2,thevariationscan
+berewrittenasfollows:
+tanΨ1 =Ψ1
+tanΨ2 =Ψ2
+(31)
+Therotation 𝜃z ofpoint A,asillustratedinFigure 10,canbedeterminedasafunctionof Ψ1 andΨ2:
+𝜃z =Ψ1 +Ψ2 = 𝜕uy
+𝜕x −𝜕ux
+𝜕y . (32)
+Thedeformationcanalsobedecomposedintoasymmetricpartandanantisymmetricpart:
+∇u = 1
+2
+(∇u+∇uT)
+⏟⏞⏞⏞⏞⏞⏞⏟⏞⏞⏞⏞⏞⏞⏟
+𝜀
++ 1
+2
+(∇u−∇uT)
+⏟⏞⏞⏞⏞⏞⏞⏟⏞⏞⏞⏞⏞⏞⏟
+𝜔
+. (33)
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 12 =====\n12of23 YAHYAetal.
+FIGURE 10 Rotationofpoint A.
+Inthe2Dcase,thestraintensor 𝜀andtheinfinitesimalrotationtensor 𝜔arewrittenas:
+𝜀= 1
+2
+||
+|
+|
+|
+|
+𝜕ux
+𝜕x + 𝜕ux
+𝜕x
+𝜕uy
+𝜕x + 𝜕ux
+𝜕y
+𝜕uy
+𝜕x + 𝜕ux
+𝜕y
+𝜕u
+𝜕y + 𝜕u
+𝜕y
+||
+|
+|
+|
+|
+, (34)
+𝜔= 1
+2
+||
+|
+|
+|
+|
+0
+𝜕uy
+𝜕x −𝜕ux
+𝜕y
+−
+𝜕uy
+𝜕x + 𝜕ux
+𝜕y 0
+||
+|
+|
+|
+|
+. (35)
+Therotation 𝜃
+z canberewrittenasafunctionof 𝜔:
+𝜃z =Ψ1 +Ψ2 =2𝜔xy =−2𝜔yx. (36)
+Thismethodologyforcalculatingrotationscanbeextendedtothegeneral3Dcase.Theinfinitesimalrotationtensor(3D)
+iswrittenas:
+𝜔=
+⎡
+⎢
+⎢
+⎢⎣
+0 𝜔xy 𝜔xz
+𝜔yx 0 𝜔yz
+𝜔zx 𝜔zy 0
+⎤
+⎥
+⎥
+⎥⎦
+=
+⎡
+⎢
+⎢
+⎢
+⎢⎣
+0
+1
+2
+(𝜕uy
+𝜕x −𝜕ux
+𝜕y
+)
+1
+2
+(𝜕uz
+𝜕x −𝜕ux
+𝜕z
+)
+1
+2
+(
+−
+𝜕uy
+𝜕x + 𝜕ux
+𝜕y
+)
+0 1
+2
+(𝜕uz
+𝜕y −
+𝜕uy
+𝜕z
+)
+1
+2
+(
+−
+𝜕uz
+𝜕x + 𝜕ux
+𝜕z
+)
+1
+2
+(
+−
+𝜕uz
+𝜕y +
+𝜕uy
+𝜕z
+)
+0
+⎤
+⎥
+⎥
+⎥
+⎥⎦
+. (37)
+Finally,therotations 𝜃
+x,𝜃y,and 𝜃z aroundthe x-,y-,and z-axes,respectively,areobtainedas:
+⎡
+⎢
+⎢
+⎢⎣
+𝜃x
+𝜃y
+𝜃z
+⎤
+⎥
+⎥
+⎥⎦
+=
+⎡
+⎢
+⎢
+⎢⎣
+2𝜔yz
+2𝜔xz
+2𝜔xy
+⎤
+⎥
+⎥
+⎥⎦
+. (38)
+5.2 TransitionfromacombinedFEM/DEMsubdomaintoapurelyDEMsubdomain
+TheinterpolationtechniquesmentionedearlierarenotsuitableforthediscontinuousnatureoftheDEsubdomain.To
+adapttheinterpolationmethodtoaDEsubdomain,itmaybewisetointroduceanintermediatestepthatallowsforthe
+creation of a FE mesh from the nodes of the DE. In this perspective, one possible approach is to use the least squares
+techniquetodeterminealldisplacementsfromtheoldDEsubdomainstothenewone.However,thismethodhasseveral
+disadvantages, such as the high computational time cost associated with matrices inversions, as well as choosing the
+interpolation order. Indeed, with a large number of transfers, the order of displacement interpolation in the FE is no
+longerpreservedintheDEsubdomain,whichcanalsoleadtodiscontinuityissueswithneighboringFE.
+On the other hand, the piecewise interpolation approach could be the solution to these problems. It allows for
+maintainingafixedinterpolationorderusingreduced-sizeorevenprecomputedinterpolationmatrices.
+Toperformthispiecewiseinterpolation,theDelaunaytriangulationtechnique
+30,31 (ortetrahedralizationin3D)was
+employedtocreateatetrahedralmesh.Theverticesofthismeshareconstructedfromthepositionsoftheparticles,as
+illustratedinFigure 11fora2Dcase.
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 13 =====\nYAHYAetal. 13of23
+FIGURE 11 Triangularmeshgeneration(forfieldinterpolation). 32
+Point X (x ,y ,z )
+ Point 
+ X (x, y, z )
+××
+(A) (B)
+FIGURE 12 Geometricpositionconfigurations.(A)Realgeometricposition.(B)Positionconsideredbythecoupling.
+Once the connections and facets of the linear tetrahedra identified, the next step is to apply a tetrahedral FE (T4)
+to eachgeometricshape.CreatingaFEmeshallows ustoutilizethe interpolationmethoddescribedearlier,usingthe
+specificshapefunctionsofthegeneratedT4elements.
+OncethefieldsknownontheT4FEmesh,thetransitionfromaFEMsubdomaintoaDEMoneisappliedinafinal
+step,aspresentedinSection 5.1.
+5.3 Compatibilitybetweencouplingmethodandfieldtransfermethod
+Thelocalstudyofvelocitycontinuityatthecouplinginterfaces,usingthefieldtransfertechniquepresented,revealsthat
+velocitiesarenotcontinuousthroughouttheinterface.
+The objective of this section is to propose a method to adjust the displacement fields to ensure velocity continuity.
+Thisalsoinvolvesadjustingthevelocityfieldsaccordingly.
+The challenge is to adapt the transferred displacements to the geometric position considered by the coupling
+(Figure 12B), while preserving the overall behavior of the real geometric positions (Figure12A). In other words, the
+modificationstothedisplacementfieldsshouldnotalterinternalforcesinthebeamstomaintainthesamemechanical
+behaviorbetweenthereplacedsubdomainandthereplacingsubdomain.
+Duetomismatchingpositions,theinterfacefieldswerereconstructed(Figure 13A).Theglobalstiffnessmatrix K∗is
+definedastheresultofthedomainmismatchcorrection.Theterms F∗andU∗represent,respectively,thedisplacements
+andinternalforcesassociatedwiththisconfiguration,suchas:
+F∗=K∗U∗. (39)
+Fortherealconfiguration(Figure 13B),theglobalstiffnessmatrix Kissimilarlydefined. Ut representsthedisplacements
+transferredtotheactualgeometricposition,while Ft representstheassociatedinternalforces,suchas:
+Ft =KUt. (40)
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 14 =====\n14of23 YAHYAetal.
+FIGURE 13 VirtualandrealDEsubdomainconfigurations.(A)VirtualDEsubdomainconfiguration.(B)RealDEsubdomain
+configuration.
+Thevector Uc representsthedisplacementsoftheparticlespresentatthecouplinginterface.Thesedisplacementsare
+calculatedusingtheprojectiontechniquepresented,whichessentiallyinvolvesinterpolatingthedisplacementsattheFE
+nodesusingtheshapefunctionsofthe2Delementconstructedbythefacetthatcoincideswiththecouplinginterface.
+Thisvectordoesnotdependonthetypeofconfiguration,whetheritisrealorvirtual.
+Thevectorcanbedividedintotwoparts:thedisplacementoftheparticlesattheinterface,representedby Uc,andthe
+restofthedisplacements,representedby U∗
+r :
+U∗=
+[
+U∗
+r
+Uc
+]
+. (41)
+Therequirementforhavingidenticalinternalforcesforbothconfigurationscanbeformulatedasfollows:
+Ft =F∗=KUt =K∗U∗. (42)
+Thecurrentobjectiveistodeterminethedisplacements U∗appearinginEquation( 42),whileensuringequalityofinternal
+forces.Thesedisplacementsarecorrectedtoensuredisplacementcontinuityand,consequently,velocitycontinuityatthe
+interface.Sincetheforces Ft areknown,theexpressionfor U∗canbesimplifiedasfollows:
+Ft =K∗U∗. (43)
+Inordertomakethissysteminvertible,anadditionalconditionneedstobeimposedduringtheresolution.Thiscondition
+canbeenforcedbyusingtheknowndisplacements Uc.
+Let Ft
+r represent the forces associated with the degree of freedomU∗
+r . The stiffness matrix can be decomposed as
+follows:
+K∗=
+[
+K∗
+r1 K∗
+c1
+K∗
+r2 K∗
+c2
+]
+. (44)
+Thenewsystemisexpressedasfollows:
+[
+K∗
+r1 K∗
+c1
+]
+.
+[
+U∗
+r
+Uc
+]
+=Ft
+r. (45)
+Developingsystem( 45):
+K∗
+r1.U∗
+r =Ft
+r −K∗
+c1.Uc. (46)
+Finally,thedisplacementsareobtainedasfollows:
+U∗
+r =(K∗
+r1)−1.(Ft
+r −K∗
+c1.Uc). (47)
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 15 =====\nYAHYAetal. 15of23
+6 NUMERICALEXAMPLES
+The developments of the previous sections, as well as the FEM and DEM frameworks, have been implemented in an
+in-house program written in Matlab .33 This program has been chosen for simplicity of development purposes, and
+explains the (high) computation times obtained for each numerical example, compared to what could be obtained
+usingcompiledcode.Therelativecomparisonsbetweenthecomputationshoweverallowtoassessthebenefitsfromthe
+approachproposed.
+Threetestcasesaresimulatedinthissection.Thefirstexampleisasimpletensiletestcasethatallowsustoevaluate
+thecouplingonly.Thesecondoneallowsustoobservemeshevolution,crackpropagation,andtoevaluatetheconsis-
+tency between the two. The third example involves the application of dynamic remeshing in a Kalthoff and Winkler’s
+experimentmodelingforfinalvalidation.
+6.1 Couplingevaluationtestcase
+Asimpletestcaseisfirstperformedtoevaluatethecouplingmethodonly,thatis,themeshesdefinedremainidenticalto
+theirinitialdefinitionduringthewholecomputation.Thespecimenis0.06mlongandfeaturesasquarecrosssectionwith
+0.01msides.Itremainselasticduringthewholecomputation.Thismodelisdividedintotwosubdomains(DEandFE),
+ofequallength(0.03m).Thecouplingisdefinedattheinterface z =0.03m(seeFigure 14)usingtheLagrangemultipliers
+couplingdescribedinSection 4.
+A calibration of the discrete subdomain was carried out to determine the microscopic parameters to be applied to
+thediscreteelementsbasedonmacroscopicmaterialproperties.Thediscretesubdomainiscomprisedof4007elements
+assembledby11,571beams.ThegeometricalandmaterialpropertiesofbothsubdomainsarepresentedinTables 1and2
+below:
+(A)
+ (B)
+(C)
+FIGURE 14 Modelsusedfortheevaluationofthecouplingmethod.(A)PureDEMmodel.(B)PureFEMmodel.(C)Coupled
+FEM-DEMmodel.
+TABLE 1 Meshcharacteristics.
+Elements DEaverageradius(m) Beams Beamsradius(m)
+DEM 4007 4 .8359×10−4 11,571 1 .6×10−4
+FEM 2800 – – –
+TABLE 2 DEMmicroscopicandFEMmacroscopicmaterialproperties.
+Young’smodulus(Pa) Poisson’sratio Density(kgm −3)
+DEM 5 .16×1012 0.3 1 .25×104
+FEM 2.00×1011 0.3 8000
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 16 =====\n16of23 YAHYAetal.
+Theresultsobtainedarecomparedtothatoftworeferencemodels,madeexclusivelyofeitherDEorFE(Figure 14A,B).
+Notethatthediscretizationstepsarecommontointhethreemodels,whichleadsto7966discreteelementsand23,203
+beamsfortheDEMmodel,and5600elementsfortheFEMmodel.
+Boththeglobalbehaviorandthelocalbehavior(atthecouplinginterfacelevel)areevaluated.Attheglobalscale,the
+reactionforcetimehistoriesareevaluated.Atthelocalscale,thedisplacementfieldsatthecouplinginterface Γonthe
+FEM sideΓM and on the DEM sideΓm were respectively compared to verify if kinematic continuity was appropriately
+maintained. Two displacements,u∗
+m andu∗
+M, are associated with the virtual nodesX∗
+m andX∗
+M, respectively. These two
+nodesaredefinedbytheintersectionof Γm andΓM withthecenterlineofthespecimen,asillustratedinFigure 15.
+Theboundaryconditionsappliedcorrespondtothatofasimpletensiletestcase.Thespecimenisclampedattheleft
+end (Figure16A), while at the right end, it is subjected to a boundary condition of sinusoidal displacement type that
+evolvesovertime,asshowninFigure 16B.
+Figure17showsthatthecoupledmodelproducesareactionforceovertimethatliesbetweenthatoftheFEMand
+DEMreferencemodels.Thisisareassuringandsomehowintuitiveresult.
+Quantitatively,thecoupledFEM-DEMmodelexhibitsasmalldeviationfrombothreferencemodels,withamaximum
+differenceoftheorderof1 .5%withtheFEMmodeland3 .5%withtheDEMmodel.ThedifferencebetweentheFEMand
+DEMreferencesolutionscanbeexplainedbyimperfectcalibrationbetweenmicroscopicandmacroscopicproperties,as
+X ∗
+M X ∗
+m
+FIGURE 15 Descriptionoflocalpost-treatment.
+U
+(A)
+U = f(t)
+Displacement U [m]
+0
+5 10 6
+10 10 6
+Time t [s]
+05 10 5 10 10 5
+(B)
+FIGURE 16 Descriptionofthesimpletensiletest.(A)Simpletensiletestboundaryconditions.(B)Applieddisplacementboundary
+condition.
+DEM
+FEM
+FEM/DEM coupling
+Reaction force [N]
+0
+1000
+2000
+3000
+Time [s]
+05 10 5 10 10 5
+FIGURE 17 ReactionforcetimehistoriesforDEM,FEM,andcoupledFEM/DEMmodels.
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 17 =====\nYAHYAetal. 17of23
+wellasanon-uniformdistributionofmassesinDEM,leadingtovaryinglevelsofinertiaeffectsacrossdifferentpartsof
+thestructure.
+Toquantifythevectorquantities u∗
+m andu∗
+M,thetimehistoriesof u∗
+m andu∗
+M arepresentedinFigure 18.Itshowsthat
+thedisplacementsonbothsidesofthecouplinginterface(FEMsideandDEMside)arenearlyidentical,withaverylow
+relativeerror,oftheorderof0 .0039%.Thisconfirmsthekinematiccontinuityatthecouplinginterface.
+6.2 Dynamicremeshingevaluationtestcase
+6.2.1 Testcasedefinition
+Thistestwasconductedonaspecimensubjectedtouniaxialtensionbyapplyingadisplacement.Thegeometryofthespec-
+imenpromotescrackpropagationatthecenter(Figure 19),andinthiscontext,thecrackpatternmustbeperpendicular
+totheloadingdirection.ThemicroscopicparametersoftheDEsubdomainandthemacroscopicmechanicalproperties
+oftheFEarepresentedinTable 3.Thetestswereconductedona3mlong,1mwide,and0.1mthick.
+Thefailurecriterionusedinthebeamsisbasedonthemaximumaxialstrainandcanbewritteninthefollowingform:
+l−l0
+l0
+>0.01, (48)
+u*
+m
+u*
+M
+Displacement [m]
+0
+1 10 6
+2 10 6
+3 10 6
+4 10 6
+5 10 6
+Time [s]
+05 10 5 10 10 5
+FIGURE 18 Displacementtimehistoryforthetwopost-treatmentnodes.
+(A) (B)
+FIGURE 19 Descriptionofthenotchedtensiletest.(A)Notchedspecimengeometry.(B)Applieddisplacementboundarycondition.
+TABLE 3 Macroscopicparameters(FEM)andmicroscopicparameters(DEM).
+Young’smodulus(Pa) Poisson’sratio Density(kgm −3)B e a m r a d i u s ( m )
+Micro 9 .92×1012 0.3 Automatic 0.0026
+Macro 2.00×1011 0.3 8000 –
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 18 =====\n18of23 YAHYAetal.
+withlandl0 representingthecurrentandinitiallengthsofthebeaminquestion.TheFEsubstitutioncriterionisbased
+onthemaximumstrainandcanbewritteninthefollowingform:
+max(𝜀) >0.008. (49)
+6.2.2 Numericalresults
+Theresultsofthemeshevolutionandcrackpropagationatthreetimeinstants, t =0.0047s, t =0.005s,and t =0.0064s,
+arepresentedinFigure 20.ThemodelwasinitiallyapurelyFEone(Figure 20A).Attime t =0.0047s,afirstremeshing
+operation was performed. After this remeshing, crack initiation appeared, as illustrated in Figure20B.T h i sc r a c k i n g
+propagatedinthecentralpartofthespecimenuntilitreachedtheFEarea,whichrequiredasecondremeshingoperation
+att =0.005s (Figure20C). The cracks then propagated in two directions, extending within the new subdomain of DE
+untiltheyjoined(Figure 20D).Theinitialconfigurationwasbuiltwith182FE,andattheendofthesimulation,thefinal
+configurationconsistedof157FEand3115DE.TheFEMcomputationtimewas51min,whilethecoupledFEM-DEM
+onewas6h28min.
+TheasymmetricdistributionofDEwithinthesubdomainsresultsinanasymmetryinthecrackpropagationpattern,
+leading to an asymmetry in the substitution of subdomains. This feature of DE offers a significant advantage for this
+method, as it allows for the creation of weak zones in the structure, similar to the presence of real imperfections in
+materials. These weak zones provide a favorable site for crack initiation, eliminating the need for pre-cracking, unlike
+cracksimulationwithcontinuousmethods.
+Acomparisonofcomputationtimeswasconductedusingthesamemodelingfortwoscenarios:thefirstemploying
+theFEM-DEMremeshingmethod,whilethesecondonlyusedtheDEM.Thisanalysisrevealedasignificantdifference
+betweenthetwoapproaches,withremeshingcomputationsestimatedtobe26.7timesfaster,therebydemonstratingthe
+efficiencyandcost-effectivenessofusingtheFEM-DEMremeshingmethod.
+6.3 KalthoffandWinkler’sexperiment
+ThestudyconductedbyKalthoffandWinkler 1,34 involved subjectingarectangularspecimenwithtwoidenticalinitial
+notchesparalleltotheimpactofacylindricalprojectile(Figure 21).Dependingontheappliedloadvelocity,thematerial
+type, or temperature, various modes of fracture occur. At relatively low velocities, the experimental results indicate a
+fracturemodeorientedasModeII,characterizedbyanaveragepropagationangleofabout70degreesrelativetotheinitial
+notchdirection.
+Thegoalhereistocomparetheresultsofthisexperimentwiththoseobtainedusingthedevelopedremeshingmethod.
+ThemodelingwascarriedoutusingthegeometryofthespecimenpresentedinFigure 22A.Onlyhalfofthespecimenis
+(A)
+ (B)
+(C)
+ (D)
+FIGURE 20 Meshevolutionandcrackpropagation.(A) t =0s.(B) t =0.0047s.(C) t =0.005s.(D) t =0.0064s.
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 19 =====\nYAHYAetal. 19of23
+FIGURE 21 Kalthoffexperiment.1,34
+(A) (B)
+FIGURE 22 ModelingtheKalthoffexperiment.(A)Specimengeometry. 35 (B)FEmodeling.
+TABLE 4 Geometryandinitialcondition.
+Parameter lh t a V 0
+Value 100mm 200mm 9mm 50mm 10ms −1
+modeledduetothesymmetryoftheproblem.Theimpactissimulatedbyimposingavelocity V0 ontheleftsideofthe
+specimen,whichcontainsapre-crack,asillustratedinFigure 22B.
+ThegeometricpropertiesofthemodelandinitialconditionsaregiveninTable 4.
+The material represents high-strength brittle martensitic steel 18Ni1900, which is the material used in the experi-
+ments.Thematerialpropertiesareasfollows: E =190Gpa, 𝜈=0.3,𝜌=8000 kg m−3.Tomodelcrackinitiation,acritical
+strain𝜖f hasbeenused,with 𝜖f =4×10−3.Thefailurecriterionusedinthebeamsisbasedonthemaximumaxialstrain
+andcanbewritteninthefollowingform:
+l−l0
+l0
+>4×10−3, (50)
+withlandl0 representingthecurrentandinitiallengthsofthebeaminquestion.TheFEsubstitutioncriterionisbased
+onthemaximumstrainandcanbewritteninthefollowingform:
+max(𝜀) >3×10−3. (51)
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 20 =====\n20of23 YAHYAetal.
+FIGURE 23 Crackpathangle.
+(A) (B)
+FIGURE 24 Comparisonbetweentheexperimentandthesimulation.(A)Simulationresult.(B)Experimentalresult. 1,34
+Thesimulationresultsshowanangleof66 ◦(Figure23)betweenthepre-crackandthecrackpropagationpath,which
+isconsistentwithexperimentalobservations,asillustratedinFigure 24.Theinitialconfigurationwasbuiltwith174FE,
+andattheendofthesimulation,thefinalconfigurationconsistedof164FEand4220DE.TheFEMcomputationtime
+was1h7minwhiletheDEMonewas20h4min.
+7 DISCUSSION
+7.1 Spuriouswavesatthecouplinginterface
+Spuriouswavereflectionsarelikelytooccuratthecouplinginterfacebetweensub-domains.Thiskindofphenomenon
+occursnotonlywhencouplingFEMandDEMdiscretizedsub-domains, 19,25,26 butquitegenerallywhencouplingdifferent
+discretizationsforwhichthesub-domaindiscretizationstepsalsovary.Indeed,suchspuriousreflectionswereforexample
+observedwhenperformingatomic-to-continuum, 36 FEMtoperidynamic, 37 DEMtonatural elementmethod(NEM), 38
+DEMtoboundaryelementmethod(BEM) 39 couplings,tociteonlyafewexamples.
+Toavoidspuriouswavereflections,afirstpossibilitywouldbetheuseofdampedtime-integrationschemesinorder
+to filter out spurious high-frequency components of the response. A quite exhaustive review of such time-integration
+schemeswasproposedbyFung. 40 Someauthorsalsoproposedtheuseoftimeorspatialfiltering. 41 Toavoidanyadditional
+filteringordamping,manyauthorsemployoverlappingmethodssuchasArlequin. 42 However,inoverlappingmethods,it
+appearsthatnomorethanhalfthespuriouswavemagnitudeismitigated. 19 Toenhancethemitigationofspuriouswaves,
+the diagonalization of the Lagrange multipliers, the relaxation of the Lagrange multipliers coupling condition, or the
+increaseoftheoverlappingsubdomaindimensionswereproposed. 17,43 Evendampingconditionswerealsointroduced
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 21 =====\nYAHYAetal. 21of23
+in the overlapping sub-domain.44 Finally, the approaches proposed hardly succeeded in totally canceling the spurious
+waves,atleastwithoutsacrificingtheshockenergyconservationorthecomputationalefficiency.
+Note that the treatment of spurious waves is voluntarily not addressed in this article, and a dedicated innovative
+mathematicalspuriouswavemitigationmethodwillbeproposedinaforthcomingpaper.
+7.2 DEsubdomainfillingandboundaries
+Notethattheuseofthe“Cooker”programisadevelopmentchoice,andthatseveralchoicescouldbemadehavingtheir
+ownadvantagesanddrawbacks.Theadvantageofthe“Cooker”programisthatitcanbeusedasis.TheDEfillingisbased
+onanexternalenvelop,whichisinthecaseconsideredinthemanuscriptbuiltfromFEboundaries.Asaconsequence,
+thestepexposedinSection 5.3isrequired.
+Another approach would be to build a dedicated tool that would generate discrete subdomains with DE centers
+lying on the FE boundaries. This should remove the velocity compatibility issue. However, the building of such a tool
+wouldhowevernotbeastraightforwardtask,sincecontactmanagementbetweentheDEparticlesandthesubdomain
+boundariesisrequired.Moreover,amassmismatchproblemneedstobehandledduetopartialoverlappingbetweenthe
+boundaryDEparticlesandtheFEsubdomains,andshouldrequireaspecifictreatmenttomaintainenergyconsistency.
+8 CONCLUSIONANDPROSPECTS
+The article presented a dynamic remeshing strategy between the FEM and the DEM. This method is based on two
+approachesaimingatensuringthespatialandtemporalcontinuityofphysicalquantitiesintheproblem.Spatialconti-
+nuityisguaranteedthroughcoupling,whichensuresvelocitycompatibilityatinterfacesusingtheLagrangemultipliers
+method.Temporalcontinuityisensuredthroughafieldtransfermethod,whereduringthereplacementofsubdomains,
+thedisplacementsattheFEnodesareinterpolatedusingFEshapefunctionstotheDEnodes.Toautomatethecoupling
+methodandsubdomainsubstitutionmanagement,asubstitutionstrategywasdeveloped.
+Numerical examples using the FEM-DEM dynamic remeshing were presented. The first example dealt with a sim-
+pletensilespecimencrackingproblem.Thiscasedemonstratedrealisticcrackpropagationresultsandgoodconsistency
+betweensubdomainsubstitutionsandcrackpathpropagation.Additionally,acomputationtimecomparisonwasmade
+betweenFEM-DEMremeshingandpurelyDEMcomputations,highlightingtheefficiencyofthedevelopedmethod.The
+second test case involved comparing crack patterns with the Kalthoff experiment, showing that the numerical results
+closelymatchedthoseobtainedinexperimentsconductedbyKalthoff.
+The dynamic remeshing strategy could be adapted to overlapping couplings if required (coupling enhancement),
+if/whencomputationtimesareaffordable,andtheprospectsalsoconcernthepropermathematicaltreatmentofspurious
+wavesreflection.Theapplicationofthismethodisnotintendedtobelimitedtobrittlematerials.Thenextstepwillalso
+concernitsapplicationtoproblemsinvolvingvariousnon-linearities.
+ACKNOWLEDGMENTS
+ThepresentresearchworkhasbeensupportedbyourindustrialpartnerMG-VALDUNES,theHauts-de-FranceRegion,
+CNRS, CARNOT ARTS Institute, and LAMIH UMR CNRS 8201 Laboratory. The authors gratefully acknowledge the
+supportoftheseinstitutions.
+DATAAVAILABILITYSTATEMENT
+Datasharingnotapplicabletothisarticleasnodatasetsweregeneratedoranalyzedduringthecurrentstudy.
+REFERENCES
+1. KalthoffJF.Shadowopticalanalysisofdynamicshearfracture. OptEng.1988;27(10):835-840.
+2. BuiHD,MaigreH,RittelD.Anewapproachtotheexperimentaldeterminationofthedynamicstressintensityfactor. IntJSolidsStruct .
+1992;29(23):2881-2895.doi:10.1016/0020-7683(92)90146-K
+3. John R, Shah SP. Mixed-mode fracture of concrete subjected to impact loading. JS t r u c tE n g. 1990;116(3):585-602.
+doi:10.1061/(ASCE)0733-9445(1990)116:3(585)
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 22 =====\n22of23 YAHYAetal.
+4. Rosakis A. Dynamically propagating shear bands in impact-loaded prenotched plates—I. Experimental investigations of temperature
+signaturesandpropagationspeed. JMechPhysSolids .1996;44:981-1006.
+5. Papanastasiou P, Sarris E. Cohesive zone models. In: Shojaei AK, Shao J, eds.Porous Rock Fracture Mechanics. Woodhead Publishing;
+2017:119-144.
+6. YazidA,AbdelkaderN,AbdelmadjidH.Astate-of-the-artreviewoftheX-FEMforcomputationalfracturemechanics. AppMathModel .
+2009;33(12):4269-4282.doi:10.1016/j.apm.2009.02.010
+7. WuJY,NguyenVP,NguyenCT,SutulaD,SinaieS,BordasSPA.Phase-fieldmodelingoffracture.In:BordasSPA,BalintDS,eds. Advances
+inAppliedMechanics .Vol53.Elsevier;2020:1-183.
+8. HooverC,BazantZ.Cohesivecrack,sizeeffect,crackbandandwork-of-fracturemodelscomparedtocomprehensiveconcretefracture
+tests.IntJFract .2014;187:133-143.doi: 10.1007/s10704-013-9926-0
+9. RabczukT.Computationalmethodsforfractureinbrittleandquasi-brittlesolids:state-of-the-artreviewandfutureperspectives. IntSch
+ResNotices.2013;2013:1-38.doi: 10.1155/2013/849231
+10. Kuhn C, Schlüter A, Müller R. On degradation functions in phase field fracture models.Comput Mater Sci. 2015;108:374-384.
+doi:10.1016/j.commatsci.2015.05.034
+11. Cundall PA, Strack ODL. A discrete numerical model for granular assemblies. Géotechnique. 1979;29(1):47-65.
+doi:10.1680/geot.1979.29.1.47
+12. André D, Iordanoff I, Jl C, Néauport J. Discrete element method to simulate continuous material by using the cohesive beam model.
+ComputMethodsApplMechEng .2012;213–216:113-125.doi: 10.1016/j.cma.2011.12.002
+13. Ibrahimbegovic A, Delaplace A. Microscale and mesoscale discrete models for dynamic fracture of structures built of brittle material.
+ComputStruct.2003;81:1255-1265.doi: 10.1016/S0045-7949(03)00040-3
+14. Prado E, Mier J. Effect of particle structure on mode I fracture process in concrete. Eng Fract Mech. 2003;70:1793-1807.
+doi:10.1016/S0013-7944(03)00125-5
+15. Schlangen E. M&S Highlight: Schlangen and van Mier (1992), simple lattice model for numerical simulation of fracture of concrete
+materialsandstructures. MaterStruct.2022;55(3):95.doi: 10.1617/s11527-022-01932-w
+16. AndréD,GirardotJ,HubertC.AnovelDEMapproachformodelingbrittleelasticmediabasedondistinctlatticespringmodel. Comput
+MethodsApplMechEng .2019;350:100-122.doi: 10.1016/j.cma.2019.03.013
+17. Xiao S, Belytschko T. A bridging domain method for coupling continua with molecular dynamics.Comput Methods Appl Mech Eng.
+2004;193(17-20):1645-1669.doi:10.1016/j.cma.2003.12.053
+18. ZhangS,KhareR,LuQ,BelytschkoT.Abridgingdomainandstraincomputationmethodforcoupledatomistic-continuummodelling
+ofsolids. IntJNumerMethodsEng .2006;70:913-933.
+19. TuF,LingD,BuL,YangQ.Generalizedbridgingdomainmethodforcouplingfiniteelementswithdiscreteelements. ComputMethods
+ApplMechEng .2014;276:509-533.doi: 10.1016/j.cma.2014.03.023
+20. TuF,LingD,HuC,ZhangR.DEM-FEManalysisofsoilfailureprocessviatheseparateedgecouplingmethod:DEM-FEManalysisofsoil
+failureviatheseparateedgecouplingmethod. IntJNumerAnalMethodsGeomech .2017;41(9):1157-1181.doi: 10.1002/nag.2666
+21. ChenH,ZangM,ZhangY.Aghostparticle-basedcouplingapproachforthecombinedfinite-discreteelementmethod. FiniteElemAnal
+Des.2016;114:68-77.doi: 10.1016/j.finel.2016.02.005
+22. Elmekati A, Shamy UE. A practical co-simulation approach for multiscale analysis of geotechnical systems.Comput Geotech.
+2010;37(4):494-503.doi:10.1016/j.compgeo.2010.02.002
+23. MalvarLJ,WarrenGE.Mixedmodecrackpropagationinconcrete.TechnicalReportN-1807.NavalCivilEngineeringLab;1990.
+24. Xu W, Zang M. Four-point combined DE/FE algorithm for brittle fracture analysis of laminated glass. Int J Solids Struct.
+2014;51(10):1890-1900.doi:10.1016/j.ijsolstr.2014.01.026
+25. Frangin E, Marin P, Daudeville L. On the use of combined finite/discrete element method for impacted concrete structures.JPhysIV .
+2006;134:461-466.doi:10.1051/jp4:2006134071
+26. RousseauJ,FranginE,MarinP,DaudevilleL.Multidomainfiniteanddiscreteelementsmethodforimpactanalysisofaconcretestructure.
+EngStruct
+.2009;31(11):2735-2743.doi: 10.1016/j.engstruct.2009.07.001
+27. NikishkovGP. IntroductiontotheFiniteElementMethod .UniversityofAizu;2004:1-70.
+28. JebahiM,AndréD,TerrerosI,IordanoffI. DiscreteElementMethodtoModel3DContinuousMaterials .JohnWiley&Sons,Inc.;2015.
+29. CasadeiF,LeconteN.CouplingfiniteelementsandfinitevolumesbyLagrangemultipliersforexplicitdynamicfluid–structureinteraction.
+IntJNumerMethodsEng .2011;86:1-17.doi: 10.1002/nme.3042
+30. ChenZ,WangW,LévyB,LiuL,SunF.RevisitingoptimalDelaunaytriangulationfor3Dgradedmeshgeneration. SIAMJSciComput .
+2014;36(3):A930-A954.
+31. FreyPJ,BorouchakiH,GeorgePL.3DDelaunaymeshgenerationcoupledwithanadvancing-frontapproach. ComputMethodsApplMech
+Eng.1998;157(1-2):115-131.
+32. XuY,LiuK,NiJ,LiQ.3Dreconstructionmethodbasedonsecond-ordersemiglobalstereomatchingandfastpointpositioningDelaunay
+triangulation.PLoSOne.2022;17(1):e0260466.doi: 10.1371/journal.pone.0260466
+33. TheMathWorksInc.MATLABversion:23.2(R2023b);2023.
+34. KalthoffJF.Modesofdynamicshearfailureinsolids. IntJFract .2000;101(1):1-31.doi: 10.1023/A:1007647800529
+35. Meng Q, Wang Z. Numerical simulation of loading edge cracks by edge impact using the extended finite element method.Acta Mech
+SolidaSin.2015;28(2):156-167.doi: 10.1016/S0894-9166(15)30004-5
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License
+\n\n===== PAGE 23 =====\nYAHYAetal. 23of23
+36. Chamoin L, Prudhomme S, Ben Dhia H, Oden T. Ghost forces and spurious effects in atomic-to-continuum coupling methods by the
+Arlequinapproach. IntJNumerMethodsEng .2010;83(8-9):1081-1113.doi: 10.1002/nme.2879
+37. Wang X, Kulkarni SS, Tabarraei A. Concurrent coupling of peridynamics and classical elasticity for elastodynamic problems.Comput
+MethodsApplMechEng .2019;344:251-275.doi: 10.1016/j.cma.2018.09.019
+38. Jebahi M, Jl C, Dau F, Illoul L, Iordanoff I. 3D coupling approach between discrete and continuum models for dynamic simulations
+(DEM-CNEM).ComputMethodsApplMechEng .2013;255:196-209.doi: 10.1016/j.cma.2012.11.021
+39. BarrosG,PereiraA,RojekJ,ThoeniK.DEM-BEMcouplingintimedomainforone-dimensionalwavepropagation. EngAnalBoundElem .
+2022;135:26-37.doi:10.1016/j.enganabound.2021.10.017
+40. Fung TC. Numerical dissipation in time-step integration algorithms for structural dynamic analysis. Prog Struct Eng Mater.
+2003;5(3):167-180.doi:10.1002/pse.149
+41. Ramisetti S,AnciauxG,Molinari J.Spatial filtersforbridgingmolecular dynamicswithfinite elementsatfinitetemperatures. Comput
+MethodsApplMechEng .2013;253:28-38.doi: 10.1016/j.cma.2012.09.008
+42. Dhia HB, Rateau G. The Arlequin method as a flexible engineering design tool.Int J Numer Methods Eng. 2005;62(11):1442-1462.
+doi:10.1002/nme.1229
+43. FranginE,MarinP,DaudevilleL.Approchecoupléeélémentsdiscrets/finispourlasimulationd’unimpactsurouvrage. EurJComput
+Mech.2007;16(8):989-1009.doi: 10.3166/remn.16.989-1009
+44. Sadeghirad A, Tabarraei A. A damping boundary condition for coupled atomistic-continuum simulations. Comput Mech.
+2013;52(3):535-551.doi:10.1007/s00466-012-0830-7
+Howtocitethisarticle: YahyaF,HubertC,LeconteN,DubarL.AFEM/DEMadaptiveremeshingstrategyfor
+brittleelasticfailureinitiationandpropagation. IntJNumerMethodsEng .2024;125(15):e7503.doi:
+10.1002/nme.7503
+ 10970207, 2024, 15, Downloaded from https://onlinelibrary.wiley.com/doi/10.1002/nme.7503 by Calis-China University Of, Wiley Online Library on [17/11/2026]. See the Terms and Conditions (https://onlinelibrary.wiley.com/terms-and-conditions) on Wiley Online Library for rules of use; OA articles are governed by the applicable Creative Commons License

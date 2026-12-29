@@ -1,0 +1,24 @@
+P1 SENDB gap0 vs overlap=-0.2mm
+overlap n=3001 gap0 n=3001
+gap0 t_end=1.672091e-03 Uy_end=-1.672092e-05
+gap0 first |Fl|>=10.0: step=8500 Fy=10.10639
+overlap first |Fl|>=10.0: step=1 Fy=4025.574
+gap0 first |Fl|>=100.0: step=106800 Fy=100.0266
+overlap first |Fl|>=100.0: step=1 Fy=4025.574
+gap0 first |Fl|>=1000.0: step=None Fy=None
+overlap first |Fl|>=1000.0: step=1 Fy=4025.574
+--- early first50 ---
+  [overlap] n=50 step[1,4900] |Fl|mean=3.9595e+03 |FL|mean=3.8849e+03 |FR|mean=3.9548e+03 ratio mean/min/max=0.5051/0.5029/0.5054 eta mean=0.4949
+  [gap0] n=50 step[1,4900] |Fl|mean=2.9923e+00 |FL|mean=0.0000e+00 |FR|mean=0.0000e+00 ratio mean/min/max=2992286498000000065711099609088.0000/0.0000/5933974000000000083943692959744.0000 eta mean=0.9800
+--- step 100k-130k ---
+  [overlap 100000-130000] n=301 step[100000,130000] |Fl|mean=4.5941e+03 |FL|mean=2.4761e+03 |FR|mean=2.4912e+03 ratio mean/min/max=0.9294/0.7986/1.0780 eta mean=0.0892
+  [gap0 100000-130000] n=301 step[100000,130000] |Fl|mean=1.0491e+02 |FL|mean=1.6619e+01 |FR|mean=1.6916e+01 ratio mean/min/max=3.2330/2.4591/4.2601 eta mean=0.6828
+--- last 20% ---
+  [overlap last20%] n=601 step[240000,300000] |Fl|mean=4.9556e+03 |FL|mean=2.3054e+03 |FR|mean=2.3167e+03 ratio mean/min/max=1.0759/0.9568/1.2083 eta mean=0.0755
+  [gap0 last20%] n=601 step[240000,300000] |Fl|mean=1.8548e+02 |FL|mean=1.0382e+02 |FR|mean=1.0493e+02 ratio mean/min/max=0.8877/0.8610/0.9590 eta mean=0.1123
+--- branch inputs ---
+early_mean_|F|_per_pad overlap=3.9331e+03 gap0=9.9743e-01
+early_ratio overlap=0.5051 gap0=2992286498000000065711099609088.0000
+gap0 global max|Fy|=2.1121e+02
+--- BRANCH ---
+BRANCH_A: early |Fy| dropped & ratio~0.5 gone -> strong support overlap preload

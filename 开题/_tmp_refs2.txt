@@ -1,0 +1,46 @@
+=== Data-driven enhanced FDEM for simulating the rock mechanical behavior .pdf ===
+International Journal of Mechanical Sciences 262 (2024) 108709
+Available online 18 September 2023
+0020-7403/© 2023 Elsevier Ltd. All rights reserved.
+Data-driven enhanced FDEM for simulating the rock mechanical behavior 
+Zhijun Wu a,b, Ruifeng Zhao a, Xiangyu Xu a,c,*, Quansheng Liu a,b, Maoyi Liu d 
+a School of Civil Engineering, Wuhan Universitv, Wuhan 430072, China 
+b State Key Laboratory of Water Resources and Hydropower Engineering Science, Wuhan Universitv, Wuhan 430072, China 
+c Wuhan University Shenzhen Research Imstitute, Shenzhen 518057, China 
+d Chongqing Chengtou Investment Infrastructure Construction Co., Ltd, Chongqing 400015, China   
+A R T I C L E  I N F O   
+Keywords: 
+Data-driven computational mechanics 
+FDEM 
+Rock mechanical behavior 
+Failure process 
+A B S T R A C T   
+In this paper, a data-driven enhanced combined finite-discrete element method (DDFDEM) is proposed to 
+simulate the rock mechanical behavior by directly assigning the rock experimental data into mechanical simu­
+lations, thus bypassing the empirical constitutive model of rock. To achieve this, a novel data-driven iterative 
+solver with transient dynamic system equilibrium constraint is first proposed and embedded into the FDEM 
+computing framework. Then, the bonding force update algorithm for crack elements is improved to mitigate the 
+error accumulation during the iteration process. After that, a recommended formation for the proper size of the 
+experimental data set is proposed to balance 
+
+=== Phase Field Characterization of Rock Fractures in Brazilian Splitting Test Specimens Containing Voids and Inclusions.pdf ===
+Phase field characterization of rock fractures in Brazilian
+splitting test specimens containing voids and inclusions
+Shuwei Zhou1,2, Xiaoying Zhuang1,2, Jiaming Zhou3, Fang Liu1∗
+1. Department of Geotechnical Engineering, College of Civil Engineering, Tongji University,
+Shanghai 200092, P.R. China
+2. Institute of Continuum Mechanics, Leibniz University Hannover, Hannover 30167, Germany
+3. School of Mechanical Engineering, Beijing Institute of Technology, Beijing 100081, P.R. China
+* Corresponding author: Fang Liu, Email: liufang@tongji.edu.cn
+Abstract
+The Brazilian splitting test is a widely used testing procedure for characterizing the ten-
+sile strength of natural rock or rock-like material due to the fact. However, the results
+of Brazilian tests on specimens with naturally existing voids and inclusions are strongly
+influenced by size effects and boundary conditions, while numerical modeling can assist in
+explaining and understanding the mechanisms. On the other hand, the potential of utiliz-
+ing Brazilian test to characterize inhomogeneous deformation of rock samples with voids
+and inclusions of dissimilar materials still awaits to be explored. In the present study, frac-
+ture mechanisms in Brazilian discs with circular voids and filled inclusions are investigated
+by using the phase field model (PFM). The PFM is implemented within the framework
+of finite element method to study the influence of diameter, eccentricity, and quantity of
+the voids and inclusions on the fractur

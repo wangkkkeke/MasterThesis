@@ -1,0 +1,127 @@
+\n===== PAGE 1 =====\nPFC 6.0
+(1)
+W ave Propagation in a Coupled
+PFC-FLAC3D model
+Problem Statement
+The following exam ple illustrates plane wave propagation through a one-
+dim ensional “bar” using PFC-FLAC3D coupling. The bar is com posed of
+particles bonded together on the left hand side of the system , and of zones
+on the right hand side. The left-hand end is a “quiet boundary” that
+absorbs any incident waveform. The PFC and FLAC3D regions overlap over
+a speciﬁed length, where they are coupled using the Ball-Zone coupling
+schem e. An input pulse is also injected at the left-hand boundary.
+Numerical M odel
+The data ﬁles “wave_cpl.dat” sim ulate wave propagation in a bar m ade
+up of a coupled PFC-FLAC3D system . The tim e history of the input pulse is
+˙U(t) = A
+2(1−cos(2πft))
+where A is the am plitude of the pulse and f is the frequency. The duration of
+the pulse is 1/f, and U̇ (the velocity applied to the PFC m odel) is set to zero
+after the duration of the pulse. Param eters R,ρ,C,f, and A are set in the
+initial section of “wave_cpl.dat”.
+W hen the data ﬁles are executed with PFC, the tim e histories reproduced in
+Figure 1 is generated.
+Processing m ath: 100%\n\n===== PAGE 2 =====\nPFC 6.0
+Figure 1: Velocity histories.
+Data File
+wave_cpl.dat
+model newmodel new
+model configuremodel configure dynamic
+model large-strainmodel large-strain on
+[wfreq  = 1.0   ] ; pulse frequency [1/s]
+[wpeak  = 1.0   ] ; pulse peak velocity [m/s]
+[rho    = 2700.0 ]
+[emod   = 75.0e9 ]
+[nu     = 0.25]
+[kappa  = 15.0]
+[mmod   = emod*(1-nu)/((1+nu)*(1-2.0*nu))
+[cp     = math.sqrtmath.sqrt(mmod/rho)]          ; p-wave velocity [m/s]
+[cs = math.sqrtmath.sqrt(emod/(2.0*rho*(1+nu)))] ; s-wave velocity [m/s]
+[lambda = cp/(wfreq)]
+[l5     = cs/(5.0)]
+[rad    = 0.5*(l5/kappa)]
+[rhob   = 6.0/math.pimath.pi*rho ]
+[l  = 4.0*lambda]
+[nb = 5]
+[h  = nb*2.0*rad]
+[nz = 1]
+[zc = h/nz]
+[cl = 10.0*zc]
+[nx = int((0.5*(l+cl))/zc)]
+[b_pfc = (int(0.5*l/(2.0*rad))+1)*2.0*rad-rad]
+[b_f3d = b_pfc -cl]
+[l     = b_f3d + nx*zc]
+[epsilon = 1.0e-3]Processing m ath: 100%\n\n===== PAGE 3 =====\nPFC 6.0
+zone createzone create brick size [nx*nz] [nz] [nz] ...
+                  point 0  [b_f3d]  [-0.5*zc] [-0.5*zc] ...
+                  point 1      [l]  [-0.5*zc] [-0.5*zc] ...
+                  point 2  [b_f3d]  [ 0.5*zc] [-0.5*zc] ...
+                  point 3  [b_f3d]  [-0.5*zc] [ 0.5*zc]
+zone cmodelzone cmodel assign elastic
+zone propertyzone property young [emod] poisson [nu]
+zone initializezone initialize density [rho]
+model model cycle 0 ; to initialize gp masses
+model rangemodel range create 'right' position-x [l-0.1*zc] [l+0.1*zc]
+zone face groupzone face group 'right' range named-range 'right'
+zone face applyzone face apply quiet-normal range named-range 'right'
+zone face applyzone face apply quiet-dip range named-range 'right'
+zone face applyzone face apply quiet-strike range named-range 'right'
+zone gridpoint fixzone gridpoint fix velocity-y
+zone gridpoint fixzone gridpoint fix velocity-z
+model domainmodel domain extent [0.0-5.0*rad] [l+5.0*rad] ...
+                    [-nb*rad-5.0*rad] [nb*rad+5.0*rad]
+ball generateball generate cubic radius [rad] box [0.0] [b_pfc] [-(nb-1)*rad] [(nb-1)*rad]
+ball attributeball attribute density [rhob]
+contact cmat defaultcontact cmat default model linearpbond ...
+                     method pb_deformability emod [4.0/math.pimath.pi*mmod] ...
+                     kratio 1.0 ...
+                     property pb_ten 1e20 pb_coh 1e20
+model cleanmodel clean
+contact methodcontact method bond gap 0.01
+ball-zone create
+fish definefish define setMassFactors(eps)
+  looploop foreachforeach locallocal cb ball.zone.ball.listball.zone.ball.list
+    locallocal b = ball.zone.ball.ballball.zone.ball.ball(cb)
+    locallocal bxpos = ball.pos.xball.pos.x(b)
+    ball.extraball.extra(b,1) = (1.0-2.0*eps)*(b_pfc - bxpos)/(b_pfc-b_f3d) + eps
+    ball.zone.ball.mass.factorball.zone.ball.mass.factor(cb) = ball.extraball.extra(b,1)
+  endloopendloop
+  looploop foreachforeach locallocal cgp ball.zone.gp.listball.zone.gp.list
+    locallocal gp     = ball.zone.gp.gpball.zone.gp.gp(cgp)
+    locallocal gpxpos = gp.pos.xgp.pos.x(gp)
+    gp.extragp.extra(gp,1) = (1.0-2.0*eps)*(b_f3d - gpxpos)/(b_f3d - b_pfc) + eps
+    ball.zone.gp.mass.factorball.zone.gp.mass.factor(cgp) = gp.extragp.extra(gp,1)
+  endloopendloop
+endend
+[setMassFactors(epsilon)]
+ball groupball group 'left' range position-x [-0.1*rad] [0.1*rad]
+[mleft = ball.groupmapball.groupmap('left')]
+history intervalhistory interval 1
+model historymodel history name  '1' mechanical time-total
+ball  history name '11' velocity-x position 0.0,0.0,0.0
+ball  history name '12' velocity-x position [0.25*l],0.0,0.0
+ball  history name '13' velocity-x position [0.5*l],0.0,0.0
+zone  history name '14' velocity-x position [0.75*l],0,0
+zone  history name '15' velocity-x position [l],0,0
+zone  history name '16' velocity-x position [0.5*l],0,0
+ball  history name '21' displacement-x position 0.0,0.0,0.0
+ball  history name '22' displacement-x position [0.25*l],0.0,0.0
+ball  history name '23' displacement-x position [0.5*l],0.0,0.0
+Processing m ath: 100%\n\n===== PAGE 4 =====\nPFC 6.0
+zone  history name '24' displacement-x position [0.75*l],0,0
+zone  history name '25' displacement-x position [l],0,0
+zone  history name '26' displacement-x position [0.5*l],0,0
+fish definefish define pulse
+  locallocal wave = 0.0
+  ifif mech.time.totalmech.time.total <= 1.0 / wfreq
+    wave = 0.5*(1.0 - math.cosmath.cos(2.0*math.pimath.pi*wfreq*mech.time.totalmech.time.total)) * wpeak
+  endifendif
+  looploop foreachforeach locallocal b mleft
+    ball.force.appball.force.app(b,1) =  4.0*rad^2*cp*rho*wave
+  endloopendloop
+endend
+model savemodel save 'wave-cpl_ini'
+model model solve time [3.5*(l/cp)] fish-call 1.0 pulse
+model savemodel save 'wave-cpl_final'
+program program return
+Processing m ath: 100%

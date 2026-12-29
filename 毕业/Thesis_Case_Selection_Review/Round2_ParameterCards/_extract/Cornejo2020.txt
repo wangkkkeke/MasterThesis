@@ -1,0 +1,1271 @@
+\n===== PAGE 1 =====\nComputational Particle Mechanics
+https://doi.org/10.1007/s40571-019-00306-4
+Combination of an adaptive remeshing technique with a coupled
+FEM–DEM approach for analysis of crack propagation problems
+Alejandro Cornejo 1 · Vicente Mataix 1 · Francisco Zárate 1 · Eugenio Oñate 1
+Received: 23 August 2019 / Revised: 11 November 2019 / Accepted: 29 November 2019
+© OWZ 2019
+Abstract
+This paper presents an enhanced coupled approach between the ﬁnite element method (FEM) and the discrete element method
+(DEM) in which an adaptive remeshing technique has been implemented. The remeshing technique is based on the computation
+of the Hessian of a selected nodal variable, i.e. the mesh is reﬁned where the curvature of the variable ﬁeld is greater. Once
+the Hessian is known, a metric tensor is deﬁned node-wise that serves as input data for the remesher (MmgTools) that creates
+a new mesh. After remeshing, the mapping of the internal variables and the nodal values is performed and a regeneration of
+the discrete elements on the crack faces of the new mesh is carried out. Several examples of fracturing problems using the
+enhanced FEM–DEM formulation are presented. Accurate results in comparison with analytical and experimental solutions
+are obtained.
+Keywords Remeshing technique · Coupled formulation · Fracture mechanics · FEM–DEM · Finite element method · Discrete
+element method
+1 Introduction
+The modelling and simulation of the mechanical process of
+fracturing of materials and structures is one of the most chal-
+lenging topics in computational mechanics. The laboratory
+predictions of the ultimate strength of materials and the detec-
+tion/propagation of fractures are also a complex research
+topic due to their typical prompt or abrupt behaviour of crack,
+which difﬁculties the experimental analysis.
+In this paper, a novel coupled FEM–DEM formulation
+is presented. The method is based on previous works of the
+authors in coupling the FEM and DEM procedures [1,2]. The
+existing coupled FEM–DEM procedure is enhanced with an
+adaptive remeshing technique based on the Hessian of the
+distribution of a nodal variable of interest. Unlike in other
+fracture mechanics formulations [ 3–9], this methodology
+only uses the remeshing technique to improve the quality
+of the crack path. As shown in [ 1,2], the FEM–DEM for-
+mulation is capable of obtaining accurate, consistent and
+mesh-independent results [ 1,2] due to the use of the super-
+B Alejandro Cornejo
+acornejo@cimne.upc.edu
+1 International Centre for Numerical Methods in Engineering,
+Carrer del Gran Capità, S/N, 08034 Barcelona, Spain
+convergent patch recovery technique [ 10], this avoids the
+need of stabilization of the stress ﬁeld, as it is required in
+other alternatives [11–13].
+The selection of a proper nodal variable whose Hessian is
+going to be computed is crucial in order to reﬁne the mesh
+near the crack openings and not close to the Dirichlet or
+Newman boundaries.
+The enhanced coupled FEM–DEM formulation here pre-
+sented has been applied to a collection of benchmark
+problems. The numerical results presented in this paper prove
+the accuracy and correctness of the adaptive remeshing tech-
+nique implemented.
+2 State of the art
+2.1 State of the art in fracture mechanics
+In the ﬁeld of continuum mechanics, a fracture can be
+expressed mathematically as a discontinuity of the displace-
+ment ﬁeld in a certain zone of the domain. In this way one
+must separate the body in two domains ¨
++ and ¨− and deﬁne
+the boundaries between them. This approach is calledcontin-
+uum strong discontinuity. Another option is to regularize the
+strong discontinuity by imposing a ﬁnite zone in which the
+123\n\n===== PAGE 2 =====\nComputational Particle Mechanics
+Fig. 1 Discontinuities in a continuum a strong discontinuity, b contin-
+uum smeared approach. Image from [ 14]
+Fig. 2 Discontinuities in a discrete medium a strong discontinuity, b
+discrete smeared approach. Image from [ 14]
+displacement ﬁeld is continuous and the strains are discon-
+tinuous but not inﬁnite [13]. This technique is usually called
+continuum smeared approach (Fig. 1).
+If one moves on from the continuum to the discretized
+problem, i.e. to the FEM, the discrete strong discontinuity
+technique was introduced by Clough [15], Ngo and Scordelis
+[16], Nilson [ 17]. It consists in separating the elements that
+have achieved a certain stress threshold by duplicating the
+affected nodes (Fig. 2). This methodology has the drawback
+that is inherently mesh dependent due to the fact that the
+propagation directions are the element boundaries.
+In order to solve the previous limitation, aremeshed strong
+discontinuity procedure was introduced by Shephard [3] and
+Wawrzynek and Ingraffea [15] and improved by Bittencourt
+et al. [ 16]. In this case, the mesh is reﬁned in zones near
+the crack tip so the affected elements are split into smaller
+ones. This methodology overcomes part of the problems of
+the discrete strong discontinuity method but it has an addi-
+tional computational cost regarding the remeshing procedure.
+Moreover, the remeshing tool needs to know the propagation
+direction of the crack, which is difﬁcult to predict using con-
+ventional displacement-based formulations.
+After analysing those technical issues, the previous formu-
+lation lead to the extended ﬁnite element method (XFEM)
+[18–22], which uses an enriched set of shape functions to
+interpolate the displacement ﬁeld in the elements crossed by
+the crack.
+As for the remeshing techniques, the embedding of the
+crack path requires to know the directions of the evolu-
+tion of the crack and this is not accurately predicted in
+displacement-based formulations. In the XFEM, an addi-
+tional set of integration quadratures are required to properly
+integrate the split elements that, in normal conditions, have
+a singular stiffness. Additionally, these techniques usually
+require tracking techniques in order to preselect the elements
+that are going to be enriched [ 23].
+Another option is the so-called smeared crack approach.
+This model was initially proposed by Rashid [ 24] and it
+describes the crack path by a band of elements whose
+displacements ﬁeld is continuous and its strain ﬁeld discon-
+tinuous but bounded. Figure 2b shows the ﬁnite elements
+band affected by the weak discontinuities. Thesmeared crack
+approach was very popular but after some years of its adop-
+tion Pietruszczak and Mroz [ 25] and Bazant and Oh [ 26]
+noticed that the fracture process is not only dependant on the
+fracture energy, but also on the characteristic length of the
+mesh analysed. This issue provokes that the ﬁner the mesh
+is, the more brittle the behaviour is, which is an unacceptable
+inconsistency.
+Despite the many different discrete weak discontinuities
+approaches, it was seen that the standard displacement-based
+formulations appeared to be inaccurate when dealing with
+the onset and propagation of fractures. This is due to the fact
+that on the crack tip, the strains and stresses are not well
+predicted and, in general, the direction of the crack path is
+strongly dependant on the mesh orientation.
+Regarding the enhanced or enriched ﬁnite element for-
+mulations, the multidimensional generalization of the dis-
+placement jump is not straight forward and it is usually
+accompanied by ill-conditioning problems. Additionally,
+since the mentioned enhancements are applied depending
+on the stress ﬁeld of the previous time step and, taking into
+account that the standard displacement-based formulations
+do not guarantee the local convergence of the stress ﬁeld,
+these methods often require the use of auxiliary crack track-
+ing techniques.
+Subsequently, other FEM formulations were developed in
+order to provide computational enhancements, such as mixed
+formulations. Mixed formulations are computationally more
+123\n\n===== PAGE 3 =====\nComputational Particle Mechanics
+expensive than the standard ones since they require to solve
+multiple unknown ﬁelds. In addition, the ﬁnite elements have
+to satisfy the Inf-Sup condition [27,28] to ensure the stability
+of the solution. This condition is not easy to fulﬁl and sev-
+eral developments were introduced to mitigate this problem
+[29,30].
+If one moves on from the methods based on the FEM
+to the DEM [ 31,32], the kind of problematic is intrinsi-
+cally different. There are several approaches that discretize
+the continuum as a set of discrete elements (DE) (hereafter
+termed particles) attached by a bonding between them ruled
+by local or non-local constitutive laws [ 33,34]. However,
+the calibration of the local material parameters of the bonds
+between the particles is complex [35] and only under certain
+conditions behaves as a continuum. In addition, the large
+number of DE needed to solve practical problems discour-
+ages its use.
+Bearing all this information in mind and trying to combine
+the best features of the FEM and the DEM, the FEM–DEM
+methodology was developed [1,2]. The continuum is initially
+represented with FE whose material behaviour is represented
+by an isotropic damage model. A smoothing procedure is
+used by computing the stresses at the element edges. When
+damage in a certain element achieves a maximum threshold,
+the element is removed from the mesh DE are placed at its
+nodes. The new DE avoid the indentation between the crack
+faces by the contact forces among them and these forces are
+transferred to the FE nodes as equivalent nodal forces.
+2.2 State of the art in mesh refinement
+2.2.1 Mesh generation
+The early works of mesh generation by Zienkiewicz and
+Phillips [36] in the 1970s were based on the geometry bound-
+ary of the domain size and the required distribution of the
+element size. Since then many different technologies have
+been proposed, including mapping techniques and semi-
+automatic remeshing methods, where the domain has to
+be subdivided manually in a initial stage into simpler sub-
+domains [ 37]. These methodologies depend on know-how
+from the user and are generally limited to structured meshes
+(quadrilaterals and hexahedra).
+Alternatively to structured meshing algorithms, unstruc-
+tured meshing techniques have been extensively developed
+for simplex element geometries: triangles in 2D and tetra-
+hedra 3D. These techniques are mainly based on three
+algorithms [38]:
+– Delaunay triangulation methods [39].
+– The advancing front method [ 40].
+– Tree methods: quadtrees for 2D and octrees for 3D cases
+[41].
+2.2.2 Adaptive ﬁnite element reﬁnement techniques
+Mesh adaption is widely used in numerical simulations to
+improve the accuracy of the solutions, as well as to capture the
+behaviour of physical phenomena [42]. This technique allows
+to reduce considerably the computational cost, associated
+with a reduction of degrees of freedom (DoF from now on),
+while yielding an accurate solution [ 43].
+Adaptive mesh reﬁnement allows to compute complex
+problems with good results in 3D without requiring the initial
+remeshing during pre-processing step, which can be a time-
+consuming and error-prone,Zienkiewicz1task. Additionally,
+adapting the computation during the simulation avoids the
+creation of an initial mesh that ﬁts all the problem evolution,
+which can be a priori not known.
+The mesh reﬁnement process depends on the previous
+numerical results [38]. These methodologies were introduced
+originally by Babuka and Rheinboldt [ 44,45] in the late
+1970s.
+One of the most popular mesh remeshing strategies is
+based on the recovery by equilibrium of patches (REP)
+techniques. A widely used approach based on REP is the
+Superconvergent Patch Recovery (SPR) technique proposed
+by Zienkiewicz and Zhu [ 10]. The methodologies based
+on REP are not the only ones available to measure the
+error. Zienkiewicz and Zhu proposed other techniques by
+using different recovery methods,recovery. Recently, tech-
+niques based on the Hessian of a solution ﬁeld have been
+developed[46]. This requires that the variable to be used as
+error estimation has to be twice continuously differentiable.
+This methodology has the advantage of giving a proper mea-
+sure in order to create anisotropic meshes, which reduces the
+number of new elements necessary.
+3 Coupled FEM–DEM formulation
+The coupled FEM–DEM formulation was developed by
+Zárate and Oñate [1] as an effective procedure for predicting
+the onset and propagation of cracks in concrete and rocks.
+Zárate, Cornejo and Oñate [ 2] extended the formulation to
+3D problems.
+Initially, the continuum is modelled with simplex FE (3-
+noded triangles in 2D and 4-noded tetrahedra in 3D). The FE
+solution is obtained by reaching the dynamic equilibrium via
+an implicit transient dynamic solution scheme. An isotropic
+damage constitutive law is chosen in order to verify failure
+at the edges of the FE (using the SPR technique [ 10]). Once
+one of the failure modes of the FE is achieved, this FE is
+removed from the mesh and DE are placed at the nodes of
+the removed FE (see Fig. 3 and [1,2]).
+Some important aspects inherent to the FEM–DEM for-
+mulation guarantee the good results obtained, such as a
+123\n\n===== PAGE 4 =====\nComputational Particle Mechanics
+Fig. 3 DE generation after
+removing a FE
+smoothed stress ﬁeld, mass conservation and the use of a
+simple algorithm to ensure the post-fracture contact between
+the fractured edge and the adjacent FE and DE in the mesh
+[1,2].
+3.1 FEM formulation
+The predictive stress tensor ¯σ on all the elements of the mesh
+is initially computed, as:
+¯σ = C0 : ε (1)
+where C0 is the elastic constitutive tensor and ε the strain
+tensor.
+Once the predictive stresses at the integration points of
+all the elements of the mesh are computed, the smoothed
+stress ﬁeld is evaluated at the edges of the FE. The smoothing
+procedure is based on the average stress between the current
+element and the neighbour one sharing an edge, i.e.
+¯σ
+edge = 1
+2 (¯σcurrent + ¯σneighbour) (2)
+Next, the constitutive equation is integrated at the edges.
+An isotropic damage model is used if the stress state is outside
+the yield surface 8, i.e.
+/Phi1:= f (¯σ) − κ> 0( 3 )
+where f (¯σ) is the uniaxial stress that is computed according
+to different yield surfaces and κ is the mechanical threshold
+that is related to the yield strength. In the examples performed
+in this work, we have used the Rankine and Modiﬁed Mohr-
+Coulomb [ 47] yield surfaces. Once the initial threshold κ
+0
+is achieved it has to be updated according to the maximum
+historical stress state.
+The isotropic damage constitutive model is written as:
+σ = (1 − d) ¯σ = (1 − d) C0 : ε (4)
+where d is the damage parameter that takes into account
+material degradation as well as the irreversibility of the con-
+stitutive model. As far as the computation of damage is
+concerned, we have used the exponential softening law [48]:
+d(¯σ) = 1 − κ
+0
+f (¯σ) exp
+(
+A
+(
+1 − f (¯σ)
+κ0
+))
+(5)
+where the A parameter is determined from the energy dissi-
+pated in an uniaxial tension test as [ 48]
+A =
+(
+G f E
+ˆlf 2t
+− 1
+2
+) − 1
+(6)
+where ft is the tensile strength, G f is the speciﬁc fracture
+energy per unit area (taken as a material property) and ˆl is
+the characteristic length of the element. In this way one can
+compute the damage at the midpoint of the element edges.
+Next, the damage of the whole element is be evaluated. By
+analysing all the fracture modes that can occur, the damage
+of the element corresponding to the mode with less energy is
+computed (Fig. 4). In 2D problem, one can use average the
+two maximum values at the element edges, as:
+d
+FE = 1
+2
+(
+dedge,max + dedge,max− 1
+)
+(7)
+3.2 Tangent constitutive tensor approximations
+The FEM solution is obtained via an implicit transient
+dynamic solution scheme. Thus, the tangent constitutive
+matrix is required at each iteration of the loading step. For this
+purpose, several numerical techniques have been developed
+and adapted to the FEM–DEM formulation.
+The most robust but slower option is to use the secant
+constitutive tensor C
+s , computed as a function of the initial
+constitutive tensor C0 and the damage d:
+123\n\n===== PAGE 5 =====\nComputational Particle Mechanics
+Fig. 4 Different fracture modes
+in 2D and 3D element
+geometries
+Cs = (1 − d)C0 (8)
+Another alternative is based on the derivatives approxima-
+tion via ﬁnite differences, i.e. the tangent constitutive tensor
+relationship can be expressed as ˙σ = CT : ˙ε. A column of
+the tangent constitutive tensor CT is deﬁned as [ 49]:
+CT, j = δjσ
+δεj
+(9)
+An approximation of the tangent constitutive tensor can
+be obtained by deﬁning n small perturbations of the strain
+tensor δεj in order to obtain n stress tensor increments δjσ.
+This can be done in several ways, as stated below (depending
+on the ﬁnite difference scheme):
+CT, j ≃ σ(ε+ δεj ) − σ(ε)
+δεj
+;
+CT, j ≃ σ(ε+ δεj ) − σ(ε− δεj )
+2δεj
+(10)
+where δεj is a zero vector except for the jth component
+whose value is the strain perturbation δεj .
+The most general option consists in perturbing the dis-
+placement ﬁeld of the FEM solution [ 50]. This method is
+appropriate for small and large strain computations (the strain
+perturbation method is limited to small strains) and for any
+kind of constitutive model. In this way, the approximation of
+the tangent stiffness matrix can be computed as:
+K
+T, j ≃ Fint(un,i + ϵ/Delta1un) − Fint(un,i)
+ϵ/Delta1un (11)
+where KT, j is the jth column of the tangent stiffness matrix,
+/Delta1un is the displacement increment of that node in the pre-
+vious time step, Fint is the internal force vector that depends
+on the displacement ﬁeld and ϵ is a small constant computed
+as:
+ϵ = √ /kappa1
+(
+1 +
+un,i− 1
+/Delta1un,i− 1
+)
+(12)
+being /kappa1the computer precision. Note that the components of
+the vector /Delta1un are null except for the jth component whose
+value is /Delta1un .
+3.3 DEM formulation
+The DEM methodology used in the FEM–DEM formulation
+implemented in this work is based on the work of Casas et
+al. [51], Oñate et al. [ 33] and Thornton et al. [ 52].
+The motion of the DE is computed by solving the dynamic
+equilibrium of forces at the centre of each particle using an
+explicit dynamic solution scheme. A substepping procedure
+has been implemented in order to combine the DEM explicit
+calculations with the implicit solution scheme [ 1,2]f o rt h e
+FEM.
+A spring-dashpot type soft-sphere approach for the con-
+tact between spheres has been selected. Considering two
+contacting spheres, whose centres are r
+1 and r2, the nor-
+mal vector that connects the centres of the spheres can be
+computed as follows:
+n21 = r2 − r1
+∥r2 − r1∥ , n21 =− n12 (13)
+The normal indentation δn between the discrete particles is
+computed as:
+δn = R1 + R2 − ∥r21∥ (14)
+where Ri are the radii of the particles. The total contact force
+between two particles is deﬁned as the sum of a normal and
+a tangential force:
+F = F
+n n + Ft t (15)
+The normal contact force Fn is obtained as a combination
+of an elastic and a viscous contribution:
+Fn = Fn,el + Fn,damp (16)
+123\n\n===== PAGE 6 =====\nComputational Particle Mechanics
+where the elastic part can be computed as:
+Fn,el = 4
+3
+˜R
+1
+2 ˜Eδ
+3
+2
+n (17)
+where ˜R := (1/R1 + 1/R2)− 1 , ˜Ei := Ei/(1 − ν2), ˜E =(
+1/ ˜E1 + 1/ ˜E2
+) − 1
+. The corresponding viscous damping
+contribution is modelled as:
+Fn,damp = cn δ1/4
+n ˙δn (18)
+For particle–particle contact, the constantcn can be expressed
+as:
+cn = γ
+√
+8 ˜E ˜M
+√
+˜R (19)
+being ˜M := (1/m1 + 1/m2)− 1 and γ a viscous damping
+coefﬁcient.
+On the other hand, the tangential force is computed as:
+Ft = Ft,el td + Ft,damptν (20)
+where the directions td and tν are based on the kinematics
+during tangential deformation [ 35].
+The elastic tangential contribution is obtained by:
+Ft,el = δ1/2
+n
+∫
+a(t) dt (21)
+and the tangential viscous contribution as
+Ft,damp = ct δ1/4
+n ˙δt (22)
+with
+ct = 2 γ
+√
+8 ˜G ˜M
+√
+˜R (23)
+where ˜G = G/(4 − 2ν) and G = E/(2 + 2ν).
+3.4 Coupling between the FEM and the DEM
+Once the damage parameter for an individual element com-
+puted by Eq. (7) reaches a maximum threshold, the damaged
+element is removed from the FE mesh and a set of DE are
+placed at the nodes of the removed element (Fig. 3,[ 1,2]).
+Following this, the displacements and velocities of the ele-
+ment nodes are transferred to the DE. The next step is the
+integration of the dynamic equations of motion of the DE
+using an explicit scheme using a substepping procedure.
+After performing a contact search among all the DE, the
+contact forces at each DE (as deﬁned in Sect. 3.3) are com-
+puted. Once these contact forces are known, this information
+is transferred to the FEM mesh as an equivalent nodal force
+Fig. 5 Metric analogies. Images from [ 53]
+Fig. 6 Effects of the metric on a tetrahedra
+Fig. 7 Initial mesh
+(Fig. 3) whose objective is to prevent indentation between
+the crack faces. More information about the time integration
+of the dynamic equations for the DEM and the FEM is given
+in [1].
+4 Hessian-based remeshing technique
+In this section, we analyse on detail the techniques con-
+sidered for remeshing. We introduce ﬁrst the concepts of
+metrics (Sect. 4.1) and general Hessian-based error measures
+(Sect. 4.2). Then, we present the transfer operators for the
+damage parameter.
+123\n\n===== PAGE 7 =====\nComputational Particle Mechanics
+Fig. 8 Nodal values of the
+remeshed mesh for the error
+function from Eq. ( 28)
+4.1 Metric-based remeshing
+In order to understand the concept involving the Hessian
+metric [53], we ﬁrst introduce the concept of metric. Then,
+we will show the intersection operations needed in case than
+more that one metric is taken into consideration.
+4.1.1 Concept of metric
+The notion of length in a metric space is related to the notion
+of metric [ 43] and therefore to an adequate deﬁnition of the
+scalar product in the vector space considered. We deﬁne a
+metric tensor at a point P, respect an element K from a mesh
+Th , represented by a matrix M (d × d) deﬁned symmetric
+positive and not degenerated. In 3D, the following deﬁnition
+of M (24) is used, which can be assimilated to the analogy
+of an ellipsoid (Fig. 5a).
+M =
+⎡
+⎣
+abc
+bd e
+ce f
+⎤
+⎦ such that a > 0, d > 0, f > 0
+and det (M)> 0, considering a, b, c, d, e ∈ R
+(24)
+Tensor M can be diagonalized because it is symmetrical.
+Then, M can be written as M = R/Lambda1R− 1, where R and
+/Lambda1are the matrix of the eigenvectors and eigenvalues of M,
+respectively.
+Figure 6 illustrates the effect of the metric on the mesh.
+The tetrahedra presented gets sketched accordingly to the
+metric computed at each node, represented with ellipsoids
+(Fig. 5a).
+4.1.2 Metric intersection
+In the case that several metrics are speciﬁed at the same point
+of the mesh (for example if we want to use various nodal
+(a)
+(b)
+(c)
+Fig. 9 Transfer operators: a Closest point transfer, b shape function
+projection transfer, c least-square projection transfer. Image from [ 54]
+variables whose Hessians return different metrics), one have
+to deﬁne a procedure of intersection of all these metrics into
+one.
+To deﬁne the intersection of two metrics, we use the fact
+that a metric tensor is represented geometrically by an ellipse
+(in 2D) or an ellipsoid (in 3D). The metric intersection con-
+sists then in keeping the most restrictive size constraint in all
+the directions imposed by this set of metrics [ 53] (Fig. 5b).
+The simultaneous reduction enables us to ﬁnd a common
+123\n\n===== PAGE 8 =====\nComputational Particle Mechanics
+Fig. 10 Geometry and boundary
+conditions of the four-point
+bending test (units in cm)
+Fig. 11 I n i t i a lF Em e s hu s e di n
+the calculation (2912 3-noded
+triangles elements and 1573
+nodes)
+Fig. 12 FE meshes during calculationa 5388 FE, b 6276 FE, c 8985 FE,
+d 8188 FE, e 6252 FE and f Final result without remeshing technique
+basis (e1, e2, e3) such that M1 and M2 are congruent to a
+diagonal matrix. In this basis, we can deﬁne a new tensor N ,
+whose expression is:
+N = M− 1
+1 M2 (25a)
+N can be diagonalized in R because it is symmetrical in the
+metric M1. The base in question is given by the normalized
+eigenvectors of N that we denote e1, e2 and e3 (they form a
+base because N is diagonalisable) . The eigenvalues of M1
+and M2 are found in this base using the Rayleigh quotient:
+λi = et
+i M1ei and μi = et
+i M2ei (25b)
+Considering P = (e1, e2, e3) be the matrix the columns of
+which are the eigenvectors of N (common basis) one can
+obtain
+M1 = P− t
+⎡
+⎣
+λ1 00
+0 λ2 0
+00 λ3
+⎤
+⎦ P− 1 and
+M2 = P− t
+⎡
+⎣
+μ1 00
+0 μ2 0
+00 μ3
+⎤
+⎦ P− 1 (25c)
+The metric intersection can be computed as:
+M1∩2 = M1 ∩ M2
+= P− t
+⎡
+⎣
+max(λ1,μ 1) 00
+0m a x (λ2,μ 2) 0
+00 m a x (λ3,μ 3)
+⎤
+⎦ P− 1
+(25d)
+123\n\n===== PAGE 9 =====\nComputational Particle Mechanics
+4.2 Hessian-based error measure
+Before introducing the theory involving the Hessian-based
+metric, we summarize the following properties [ 43]:
+– The analysis and results obtained by this methodology
+are not asymptotic. This means that the size of the mesh
+h does not tend to zero, avoiding potential errors, like the
+collapse of the mesh at certain points.
+– The metric is based on the Hessian of the solution.
+– The metric is anisotropic.
+– It is independent of the nature of the operator, so it can
+be used with any type of equation.
+4.2.1 Theory
+We compute the Hessian,remallado10 matrix H of a scalar
+variable f as
+H =
+⎡
+⎢⎢⎢
+⎢
+⎢⎣
+∂
+2 f
+∂x2
+1
+··· ∂2 f
+∂x1 ∂xn
+... ... ...
+∂2 f
+∂xn ∂x1
+··· ∂2 f
+∂x2n
+⎤
+⎥⎥⎥
+⎥
+⎥⎦
+or just: H
+i, j = ∂2 f
+∂xi∂x j
+(26)
+Once the Hessian matrix has been computed, we compute
+the corresponding anisotropic metric by [ 53].
+M = Rt ˜/Lambda1
+t
+R where ˜/Lambda1= diag(˜λi) being
+˜λi = min
+(
+max
+( cd|λi|
+ϵ , 1
+h2max
+)
+, 1
+h2
+min
+) (27a)
+Being λi the eigenvalues of H and ϵ the error threshold
+and cd a constant ratio of a mesh constant. The interpolation
+ratio ϵ has been taken as 10− 6. On the other hand, cd can be
+taken as 2
+9 and 9
+32 for 2D and 3D cases, respectively. For an
+isotropic mesh, the metric will be,
+Miso = diag(max(˜λi)) =
+⎡
+⎣
+max(˜λi) 00
+0m a x (˜λi) 0
+00 m a x (˜λi)
+⎤
+⎦
+(27b)
+For an anisotropic mesh, we have
+Maniso = Rt ˜/Lambda1anisoR with
+˜/Lambda1aniso = diag(max(min(˜λi, ˜λmax), Rλrel)) being
+Rλrel =| ˜λmax − Rλ| where Rλ = (1 − ρ)|˜λmax − ˜λmin|
+(27c)
+Fig. 13 Zoom of the reﬁned FEM mesh in Fig. 12b
+Fig. 14 Force-displacement evolution in the four-point bending test at
+one of the inner supports
+Fig. 15 Crack paths comparison between the remeshed and non-
+remeshed solutions
+4.2.2 Example
+The objective is to remesh the structured mesh of Fig. 7
+according to the Hessian of the nodal variable (objective
+function) deﬁned in Eq. ( 28). The original mesh has 40,000
+structured elements. Our objective is to obtain an unstruc-
+123\n\n===== PAGE 10 =====\nComputational Particle Mechanics
+Fig. 16 Tensile test geometry
+(units in m)
+Fig. 17 Tensile test FE meshes
+during the remeshed
+FEM–DEM calculation using
+4-noded tetrahedra a 12,000 FE,
+b 8248 FE, c 14,092 FE and d
+70,749 FE
+Fig. 18 Force–displacement evolution for the tensile test at one of the
+ends of the sample
+tured mesh where the smaller elements will be in the vicinity
+of the objective function.
+The nodal variable values are computed according to:
+f (x, y) = tanh(− 100(y − 0.5 − 0.25 sin(2πx)))
++ tanh(100(y − x)) (28)
+Fig. 19 Tensile test fracture in the sample at the end of the calculation
+The results obtained are depicted in Fig. 8b, using a mesh
+of 15,000 elements. The smaller elements are placed around
+the χ shape displayed in Fig. 8a showing also the nodal value
+of the function deﬁned in Eq. ( 28).
+123\n\n===== PAGE 11 =====\nComputational Particle Mechanics
+Fig. 20 Tensile test comparison of the crack pattern between the solu-
+tion with ( a) or without ( b) the remeshing technique
+Fig. 21 Three-point bending skew notched beam geometry (units in m)
+Fig. 22 Three-point bending skew notched beam initial FE mesh
+(15,546 4-noded tetrahedra)
+4.3 Hessian nodal indicator
+In order to optimize the remeshing technique and reﬁne the
+elements close to the crack opening, we deﬁne a proper nodal
+variable ϒ whose Hessian is computed. Initially, the nodal
+extrapolation of the predictive Cauchy’s stress tensor was
+selected but the meshes generated with this indicator were
+suboptimal, as it reﬁnes the zones near the boundary con-
+ditions where, in general, there is no interest. In the end, a
+normalized energetic nodal variable indicator was selected.
+The expression of the mesh reﬁnement indicator is:
+ϒ = 1
+2ρ
+(
+ε: C0 : ε(1 − d)
+( r
+gt
++ 1 − r
+gc
+))
+(29)
+where ρ is the material density, d is the damage internal vari-
+able, gt and gc are the regularized fracture energies in tension
+and compression, respectively and r is a tension indicator
+computed as:
+r =
+∑3
+i=1 ⟨σi⟩
+∑3
+i=1 |σi|
+, ⟨σi⟩ = 1
+2 (σi + |σi|) (30)
+being σi the principal components of the stress tensor. The
+mesh reﬁnement indicator can be interpreted as the energy
+dissipated, normalized with the total energy available.
+4.4 Internal variables interpolation
+The internal variables information has to be recovered in the
+reﬁned mesh in order to work with constitutive models that
+depend on historical values, such as the damage model used
+in this work. Figure 9 shows graphically how each one of
+the transfer operators work [54] (all of them are available in
+Kratos,kratos).
+– CPT: Closest Point Transfer. (a). It takes the value from
+the closest point. It provides acceptable results at low
+cost.
+– SFT: Shape Function Projection transfer. (b). It interpo-
+lates the values using the standard FEM shape functions.
+It leads to an artiﬁcial damage diffusion, but preserves
+the original shape of the damage proﬁle.
+– LST: Least-Square Projection transfer . (c). It con-
+siders a least-square transfer across the closest points.
+Probably, it is the most accurate technique but also the
+most expensive from a computational point of view.
+In our simulations, we have used the CPT technique.
+5 Implemented algorithm
+The FEM–DEM formulation presented can be summarized
+in the algorithm below.
+123\n\n===== PAGE 12 =====\nComputational Particle Mechanics
+Initialization of the implicit transient dynamic scheme for the
+FEM: ti = ti + /Delta1ti , k = 0b e i n gti the current time of the
+implicit scheme.
+Apply the DE contact forces from the previous time step as
+equivalent nodal force for the FEM
+if It is time to remesh then
+Compute nodal indicator
+ϒ = 1
+2ρ
+(
+ε: C0 : ε(1 − d)
+(
+r
+gt + 1−r
+gc
+))
+Evaluate the Hessian matrix H
+Calculate the metric tensor M
+Perform the remeshing
+Mapping of the internal variables and nodal values
+end
+while /Delta1F =
+⏐⏐F
+int − Fext ⏐⏐ < to l do
+for Elements do
+Compute the effective stresses ¯σ = C0 : ε
+Smoothing of the effective stress ﬁeld at the FE edges
+Compute the damage d at the edges by Eq. ( 5)
+Obtain the elemental damage by Eq. ( 7)
+Calculate the tangent stiffness matrix K
+T
+e and the updated
+internal forces vector Fint
+e
+end
+Assemble the global expression of KT and Fint
+Calculate the displacement increments /Delta1ut
+k = K− 1/Delta1F
+Check convergence /Delta1F < to l
+k = k + 1
+end
+for Elements do
+if Damage > 0.98 then
+ERASE the FE
+Generate the Discrete Elements (DE) at the nodes of the
+damaged FE
+end
+end
+Initialization of the explicit transient dynamic scheme for the
+DEM
+Import the kinematic information (displacements and velocities)
+from the FEM nodes to the DE as an initial condition
+while t
+e = te + /Delta1te <t i do
+Compute the contact forces between the DE
+Integrate the equations of motion
+Compute the displacements, velocities and accelerations at
+the DE
+end
+Transfer the contact forces as equivalent nodal forces to the FE
+Algorithm 1: Enhanced FEM–DEM algorithm
+6 Numerical examples
+Several examples are presented in order to show the accurate
+results and good representation of the fracture paths obtained
+with the enhanced FEM–DEM formulation developed in this
+work. The ﬁrst example is the well-known four-point bend-
+ing test whose fracture path is theoretically known and the
+force-displacement evolution has been compared with the
+results from [55]. The second example is a tensile test whose
+analytical solution is trivial, so it is very useful in order to
+validate the formulation. Finally, a three-point bending test
+on skew notched beam has been performed. The FEM–DEM
+results have been compared with those obtained by Cervera
+et al. [ 56]. For the 2D examples (Sect. 6.1), we have used
+3-noded triangles. The 3D problems have been solved using
+4-noded linear tetraedra.
+6.1 Four-point bending beam
+This example is a plane stress four point supported beam with
+a double notch. In the two central supports, a vertical dis-
+placement is imposed, whereas in the exterior supports only
+the vertical displacement is enforced to be zero (one of them
+must be clamped, as depicted in Fig. 10). The dimensions of
+the beam are 134 × 30.6 × 30 cm. The yield surface used is
+the Modiﬁed Mohr-Coulomb [ 47]. The material properties
+used are: E = 30 GPa, ν = 0.2, t = 0.3m , f
+t = 2M P a ,
+G f = 100 J/m2 and the friction angle φ = 32◦. The ini-
+tial FE mesh is displayed in Fig. 11. Figure 12 shows that
+the remeshing technique and the Hessian variable indica-
+tor deﬁned in Sect. 4.2 are performing excellently as far as
+capturing the crack path is concerned. Another interesting
+feature is that the number of FE does not increase indeﬁ-
+nitely. Figure 12 shows that the number of FE in the mesh
+increases with respect to the initial coarse mesh but during
+the calculation is bounded up to a reasonable value (even
+decreasing at the end of the simulation) so the computational
+cost is balanced (Fig. 13).
+Quantitatively, the force-displacement evolution in one of
+the central supports is depicted in Fig. 14. In this ﬁgure, the
+results from [ 55] and the ones from the FEM–DEM formu-
+lation, with or without remeshing, are compared, showing a
+good agreement between them.
+Additionally, the comparison between the crack paths
+using the remeshing technique and the standard FEM–DEM
+formulation is depicted in Fig. 15. As one can see, the qual-
+ity of the crack path is improved with the inclusion of the
+remeshing technique but, as the non-remeshed solution uses a
+coarser mesh, the CPU is about 14 min, whereas the remeshed
+solution increases the CPU time up to 45 min. The main
+advantage of this methodology lies in obtaining great quality
+crack paths without the requirement of a very ﬁne original
+mesh.
+6.2 Tensile test
+In this example, a conventional 3D tensile test has been repro-
+duced. The geometry of the sample is depicted in Fig.16 with
+a thickness equal to 0.2 m. The left end is clamped and the
+right one has a monotonic imposed displacement. The Modi-
+ﬁed Mohr-Coulomb yield surface has been used. The material
+parameters are: E = 35 GPa, ν = 0.2, f
+t = 1.5M P a ,
+G f = 30 J/m2 and the friction angle φ = 32◦.
+123\n\n===== PAGE 13 =====\nComputational Particle Mechanics
+Fig. 23 Adaptive FE meshes of
+4-noded tetrahedra during
+calculation a 15,546 FE, b
+14,436 FE, c 16,707 FE, d
+25,811 FE, e 27,478 FE and f
+29,738 FE
+Figure 17 shows that the mesh reﬁnement is concentrated
+at the centre zone, where all the energy dissipation is taking
+place due to the damage in the necking zone. The force-
+displacement evolution at one of the ends of the sample is
+depicted in Fig. 18. The results are in good agreement with
+the analytical expected solution ( R
+max = Area ∗ ft).
+In Fig. 19, the ﬁnal fracture of the sample is depicted. As
+expected, fracture occurs at the centre of the necking. It is
+important to notice that the remeshing technique improves
+the quality of the cracking path (see the comparison in
+Fig. 20) but quantitatively is always consistent (Fig.18), even
+when using coarse meshes.
+6.3 Three-point bending skew notched beam
+In this section, a skew notched beam subjected to three-
+point bending is analysed. The same problem was studied by
+Cervera et al. [ 56]. The original experiment was performed
+by Buchholz et al. [ 57] using Plexiglass in order to identify
+the fracture path along the sample. The geometry of the sam-
+ple is shown in Fig.21 in which the deviation of the notch can
+be seen. The Rankine yield surface was used in this test as in
+[56]. The material parameters are: E = 28 GPa, ν = 0.38,
+f
+t = 40 MPa and G f = 3000 J/m2. The analysed problem
+is symmetric with respect to the notch and it fractures under
+a mixed Mode I and Mode III. Initially, the crack path twists
+around the vertical axis until it is oriented perpendicular to
+the longitudinal direction of the beam. The initial mesh is
+depicted in Fig. 22. The FE meshes generated during the cal-
+culation using the remeshing technique can be analysed in
+Fig. 23. As it can be seen, the remeshing technique reﬁnes the
+elements near the notch due to the high dissipation that takes
+place in these zones. As the crack propagates, the remeshing
+follows the expected path by reﬁning the front of the fracture
+at each remeshing step.
+If one compares the results obtained with the simulation
+(Fig. 24) with the experimental results (Fig.25), it is clear that
+the crack path follows the pattern obtained by the experiment
+accurately. As stated before, the solution obtained is skew-
+symmetrical. Also, the crack surface is perpendicular to the
+longitudinal axis at the end of the propagation as expected.
+The force-displacement evolution can be seen in Fig. 26.N o
+numerical results regarding the force-displacement evolution
+was provided by the authors of this experiment.
+123\n\n===== PAGE 14 =====\nComputational Particle Mechanics
+Fig. 24 3-Point bending beam test skew fracture path obtained with the
+simulation
+Fig. 25 3-Point bending skew beam experimental results with Plexi-
+glass [57]
+Fig. 26 3-Point bending skew beam force-displacement evolution at
+the centre of the beam
+7 Conclusions
+In this work, a coupled FEM–DEM formulation enhanced
+with a novel adaptive remeshing technique has been pre-
+sented. The proposed methodology has demonstrated a good
+performance: quantitatively, when comparing the force dis-
+placement curves obtained with the analytical ones, and
+qualitatively when analysing the crack paths obtained ver-
+sus the expected or experimental results.
+The standard FEM–DEM is an accurate numerical proce-
+dure due to its intrinsic mesh-independence and consistency
+features [ 1,2]. However, the adaptive remeshing technique
+here presented improves considerably the crack path geom-
+etry obtained and optimizes the calculation cost, because it
+only reﬁnes the zones of interest, where the nonlinear dissi-
+pation takes place.
+Regarding the remeshing technique, the Hessian-based
+methodology combined with the nodal variable indicator
+developed (normalized free energy) has behaved very well in
+all the examples performed, capturing the zones of interest
+where the mesh needs to be reﬁned.
+In conclusion the FEM–DEM formulation, enhanced with
+the adaptive remeshing technique presented, is suitable
+for simulating complex fracture mechanics problems at an
+affordable computational cost. For instance, the four-point
+bending test was run in 50 min, the tensile test in 9 hours
+and the three-point bending test in 4 hours. All the tests were
+carried out in a personal computer (CPU: Intel Core i7-8700,
+RAM: 16 GB DDR4) using 12 threads.
+Acknowledgements This work has been supported by the Spanish
+Government program FPU: FPU16/02697. The authors gratefully
+acknowledge the received support.
+Compliance with ethical standards
+Conﬂict of interest The authors declare that they have no conﬂict of
+interest.
+123\n\n===== PAGE 15 =====\nComputational Particle Mechanics
+8 Appendix
+8.1 Kratos multiphysics
+The FEM–DEM formulation presented has been imple-
+mented in the Kratos multiphysics framework [ 58] that has
+been specially designed for helping the development of
+multi-disciplinary ﬁnite element programs. We can summa-
+rize the following features:
+– Kernel The kernel and application approach is used to
+reduce the possible conﬂicts arising between developers
+of different ﬁelds.
+– Object oriented The modular design, hierarchy and
+abstraction of these approaches ﬁt to the generality,
+ﬂexibility and re-usability required for the current and
+future challenges in numerical methods. The main code
+is developed in C++ and the Python language is used for
+scripting
+– Open source The BSD (Berkeley Software Distribution)
+license allows to use and distribute the existing code with-
+out any restriction, but with the possibility to develop new
+parts of the code on an open or close basis depending on
+the developers. Additionally, Kratos can be freely used.
+8.2 Mmg library
+8.2.1 What is Mmg and how does it work?
+Mmg is an open source software for anisotropic automatic
+remeshing for unstructured meshes based on Delaunay tri-
+angulations. It is licensed under a LGPL license and it has
+been integrated in Kratos,kratos via the mmg_process.h
+in the MeshingApplication. It provides three applica-
+tions and four libraries (Figs. 27, 28):
+–T h e mmg2d application and the libmmg2d library:
+adaptation and optimization of a two-dimensional trian-
+gulation and generation of a triangulation from a set of
+points or from given boundary edges.
+–T h e mmgs application and the libmmgs library: adap-
+tation and optimization of a surface triangulation and
+isovalue discretization.
+–T h e mmg3d application and the libmmg3d library:
+adaptation and optimization of a tetrahedral mesh and
+implicit domain meshing.
+–T h e libmmg library gathering thelibmmg2d, libmmgs
+and libmmg3d libraries.
+The Mmg remeshing process modiﬁes the mesh [ 59,60]
+iteratively until it is in agreement with the prescribed sizes
+on the idealized (Fig. 29) contour (and directions in case
+Fig. 27 Kratos Multiphysics logo. https://github.com/
+KratosMultiphysics/Kratos
+Fig. 28 Mmg logo. Image from
+Mmg web
+of anisotropic mesh). The software reads the mesh and the
+metric; then, the mesh is modiﬁed using local mesh modiﬁca-
+tions of which an intersection procedure based on anisotropic
+Delaunay kernel.
+We can resume the remeshing algorithm in the following
+steps:
+1. Mmg tries to have a good approximation of the surface
+(with respect to the Hausdorff parameter).
+2. It remeshes according to a geometric criterion. Mmg
+scans the surface tetrahedra and splits the tetrahedra
+using predeﬁned patterns if the Hausdorff distance [61]
+between the surface triangle of the tetrahedra and its curve
+representation does not respect the Hausdorff parameter.
+3. The library scans again the surface tetrahedra and col-
+lapses all the edges at a Hausdorff distance smaller than
+a threshold deﬁned in terms of the Hausdorff parameter.
+4. Next, it intersects the provided metric and a surface met-
+ric computed at each point from theHausdorff parameter
+and the curvature tensor at the point.
+5. Then, Mmg smooths the metric to respect the gradation
+parameter. The metrics are iteratively propagated until
+the respect of the gradation everywhere.
+6. Next, it remeshes the surface tetrahedra in order to respect
+the new metric.
+7. Finally, it remeshes both the volume and surface to have
+edges between 0.6 and 1.3 (in the metric). The long edges
+are cut and short ones are deleted (collapsed).
+8.2.2 Integration between Mmg and Kratos
+In order to understand the integration between Kratos and
+Mmg is important to understand the data structure of Kratos.
+In Fig. 30 an example of the data structure of the Model
+can be analysed. The Model stores the whole model to be
+analysed and manages the different ModePart used on the
+simulation. TheModelPart holds all data related to an arbi-
+trary part of model. It stores all existing components and data
+like Nodes, Properties, Elements, Conditions
+and solution data related to a part of the Model.
+123\n\n===== PAGE 16 =====\nComputational Particle Mechanics
+Fig. 29 Mmg idealized
+geometry. Image from [60]
+(a) (b)
+Fig. 30 Model data structure
+Fig. 31 Concept of colours
+The entities stored on the ModelPart are:
+• Node It is a point with additional facilities. Stores the
+nodal data, historical nodal data, and list of DoF.
+• Condition encapsulates data and operations necessary
+for calculating the local contributions of Condition to
+the global system of equations.
+• Element encapsulates the elemental formulation in one
+object and provides an interface for calculating the local
+matrices and vectors necessary for assembling the global
+system of equations. It holds its geometry that meanwhile
+is its array of Nodes.
+• Properties encapsulate data shared by different
+Elements or Conditions. It can store any type of
+data.
+In our implementations, we used a process to set the BC
+(both Neumann and Dirichlet). In order to preserve that infor-
+mation after remeshing we need to create an identiﬁcation
+system, so we are able to create an unique ID that will allow
+us to reconstruct the submodelpart structure after remeshing,
+this methodologies are commonly called colour identiﬁca-
+tion. Figure 31 shows the concept of this idea.
+References
+1. Zárate F, Oñate E (2015) A simple FEM–DEM technique for frac-
+ture prediction in materials and structures. Comput Part Mech
+2:301–314
+2. Zárate F, Cornejo A, Oñate E (2018) A three-dimensional FEM–
+DEM technique for predicting the evolution of fracture in geoma-
+terials and concrete. Comput Part Mech 5:411–420
+3. Shephard MS, Y ehia NAB, Burd GS, Weidner TJ (1985) Automatic
+crack propagation tracking. Comput Struct 20:211–223
+4. Wawrzynek PA, Ingraffea AR (1989) An interactive approach to
+local remeshing around a propagating crack. Finite Elem Anal Des
+5:87–96
+5. Bittencourt TN, Wawrzynek PA, Ingraffea AR, Sousa JL (1996)
+Quasi-automatic simulation of crack propagation for 2D lefm prob-
+lems. Eng Fract Mech 55:321–334
+6. Trädegård A, Nilsson F, Östlund S (1998) Fem-remeshing tech-
+nique applied to crack growth problems. Comput Methods Appl
+Mech Eng 160:115–131
+7. Bouchard PO, Bay F, Chastel Y , Tovena I (2000) Crack propaga-
+tion modelling using an advanced remeshing technique. Comput
+Methods Appl Mech Eng 189:723–742
+8. Lubliner J, Oliver J, Oller S, Oñate E (1989) A plastic-damage
+model for concrete. Int J Solids Struct 25:299–326
+9. Oller S, Oñate E, Oliver J, Lubliner J (1990) Finite element nonlin-
+ear analysis of concrete structures using a plastic-damage model.
+Eng Fract Mech 35:219–231
+10. Zienkiewicz OC, Zhu JZ (1992) The superconvergent patch recov-
+ery (SPR) and adaptive ﬁnite element reﬁnement. Comput Methods
+Appl Mech Eng 101:207–224
+123\n\n===== PAGE 17 =====\nComputational Particle Mechanics
+11. Cervera M, Chiumenti M, Agelet de Saracibar C (2004) Shear band
+localization via local J2 continuum damage mechanics. Comput
+Methods Appl Mech Eng 193:849–880
+12. Cervera M, Chiumenti M, Codina R (2010) Mixed stabilized ﬁnite
+element methods in nonlinear solid mechanics part I: formulation.
+Comput Methods Appl Mech Eng 199:2559–2570
+13. Cervera M, Chiumenti M, Codina R (2010) Mixed stabilized ﬁnite
+element methods in nonlinear solid mechanics part II: strain local-
+ization. Comput Methods Appl Mech Eng 199:2571–2589
+14. Cervera M (2008) An orthotropic mesh corrected crack model.
+Comput Methods Appl Mech Eng 197:1603–1619
+15. Clough RW (1962) The stress distribution of Norfork dam. Tech-
+nical Report 19, Department of Civil Engineering, University of
+California, Berkley, California, USA
+16. Ngo D, Scordelis AC (1967) Finite element analysis of reinforced
+concrete beams. ACI J 64:152–163
+17. Nilson AH (1968) Nonlinear analysis of reinforced concrete by the
+ﬁnite element method. ACI J 65:757–766
+18. Belytschko T, Black T (1999) Elastic crack growth in ﬁnite
+elements with minimal remeshing. Int J Numer Methods Eng
+45:601–620
+19. Moës N, Dolbow J, Belytschko T (1999) A ﬁnite element method
+for crack growth without remeshing. Int J Numer Methods Eng
+46:131–150
+20. Sukumar N, Moës N, Moran B, Belytschko T (2000) Extended
+ﬁnite element method for three-dimensional crack modelling. Int J
+Numer Methods Eng 48:1549–1570
+21. Sukumar N, Chopp DL, Moës N, Belytschko T (2001) Modeling
+holes and inclusions by level sets in the extended ﬁnite-element
+method. Comput Methods Appl Mech Eng 190:813–833
+22. Moës N, Belytschko T (2002) Extended ﬁnite element method for
+cohesive crack growth. Eng Fract Mech 69:813–833
+23. Gasser TC, Holzapfel GA (2006) 3D crack propagation in unrein-
+forced concrete: a two-step algorithm for tracking 3d crack paths.
+Comput Methods Appl Mech Eng 195:5198–5219
+24. Rashid YR (1968) Ultimate strength analysis of prestressed con-
+crete pressure vessels. Nucl Eng Des 7:334–344
+25. Pietruszczak ST, Mroz Z (1981) Finite element analysis of defor-
+mation of strain-softening materials. Int J Numer Methods Eng
+17:327–334
+26. Baant ZP , Oh BH (1983) Crack band theory for fracture of concrete.
+Matériaux et construction 16:155–177
+27. Ladyzhenskaya OA (1958) Solution in the large to the boundary
+value problem for the Navier–Stokes equations in two space vari-
+ables. Sov Phys Dokl 123:1128–1131
+28. Babuka I (1973) The ﬁnite element method with lagrangian multi-
+pliers. Numer Math 20:179–192
+29. Silvester DJ (1994) Optimal low order ﬁnite element methods for
+incompressible ﬂow. Comput Methods Appl Mech Eng 111:357–
+368
+30. Mijuca D (2004) On hexahedral ﬁnite element hc8/27 in elasticity.
+Comput Mech 33:466–480
+31. Cundall PA, Strack ODL (1979) A discrete numerical model for
+granular assemblies. Geotechnique 29:47–65
+32. Labra C, Oñate E (2009) High-density sphere packing for dis-
+crete element method simulations. Commun Numer Methods Eng
+25:837–849
+33. Oñate E, Zárate F, Miquel J, Santasusana M, Celigueta MA, Arrufat
+F, Gandijota R, V aliullin K, Ring L (2015) A local constitutive
+model for the discrete element method. Application to geomaterials
+and concrete. Comput Part Mech 2:139–160
+34. Williams J, O’Connor R (1999) Discrete element simulation and
+contact problem. Arch Comput Methods Eng 6:279–304
+35. Celigueta MA, Latorre S, Arrufat F, Oñate E (2017) Accurate mod-
+elling of the elastic behavior of a continuum with the discrete
+element method. Comput Mech 60:997–1010
+36. Zienkiewicz OC, Phillips DV (1971) An automatic mesh gen-
+eration scheme for plane and curved surfaces by isoparametric
+coordinates. Int J Numer Methods Eng 3:519–528
+37. Thompson JF, Warsi ZUA (1982) Boundary-ﬁtted coordinate sys-
+tems for numerical solution of partial differential equations. J
+Comput Phys 47:1–108
+38. Zienkiewicz OC, Zhu JZ, Taylor RL (2005) The ﬁnite element
+method: its basis and fundamentals. ISBN 978-1-85617-633-0
+39. Bowyer A (1981) Computing Dirichlet tessellations. Comput J
+24(2):162–166
+40. Lo SH (1985) A new mesh generation scheme for arbitrary planar
+domains. Int J Numer Methods Eng 21:1403–1426
+41. Y erry MA, Shephard MS (1984) Automatic three-dimensional
+mesh generation by the modiﬁed octree technique. Int J Numer
+Methods Eng 20:1965–1990
+42. Frey PJ, Alauzet F (2004) Anisotropic mesh adaptation for CFD
+computations. Comput Methods Appl Mech 194:5068–5082
+43. Alauzet, Frédéric, Frey and Pascal, Estimateur d’erreur
+géométrique et métriques anisotropes pour l’adaptation de
+maillage. Partie I : aspects théoriques. INRIA RR-4759
+44. Babuka I, Rheinboldt C (1978) A-posteriori error estimates for the
+ﬁnite element method. Int J Numer Methods Eng 12:1597–1615
+45. Babuka I, Rheinboldt C (1979) Adaptive approaches and reliability
+estimates in ﬁnite element analysis. Comput Methods Appl Mech
+Eng 17(18):519–540
+46. Wessner W, Ceric H, Heitzinger C, Hössinger A, Selberherr S
+(2003) Anisotropic mesh adaption governed by a Hessian matrix
+metric
+47. Oller S (1988) Un modelo de daño continuo para materiales fric-
+cionales. Universitat Politècnica de Catalunya, Barcelona
+48. Oliver J, Cervera M, Oller S, Lubliner J (1990) Isotropic damage
+models and smeared crack analysis of concrete. In: Second inter-
+national conference on Computer Aided Analysis and Design of
+Concrete Structures
+49. Martinez X, Oller S, Barbero E (2011) Caracterización de la delam-
+inación en materiales compuestos mediante la teoría de mezclas
+serie/paralelo. Revista Internacional de Métodos Numéricos para
+Cálculo y Diseño en Ingeniería 27:189–199
+50. Lee Y , Park KC (2002) Numerically generated tangent stiffness
+matrices for nonlinear structural analysis. Comput Methods Appl
+Mech Eng 191:5833–5846
+51. Casas G, Mukherjee D, Celigueta MA, Zohdi TI, Oñate E (2017)
+A modular partitioned discrete element framework for industrial
+grain distribution systems with rotating machinery. Comput Part
+Mech 4:181–198
+52. Thornton C, Cummins SJ, Cleary PW (2013) An investigation of
+the comparative behaviour of alternative contact force models dur-
+ing inelastic collisions. Powder Technol 233:30–46
+53. Alauzet F (2007) Metric-based anisotropic mesh adaptation. CEA-
+EDF-INRIA Schools. Numerical Analysis Summer School, Course
+material
+54. Jirásek M. Chapter 8 Nonlocal damage models 8.1 basic types of
+nonlocal damage formulations
+55. Cervera M, Chiumenti M, Codina R (2011) Mesh objective mod-
+elling of cracks using continuous linear strain and displacements
+interpolations. Int J Numer Methods Eng 87:962–987
+56. Cervera M, Barbat G, Chiumenti M (2017) Finite element modeling
+of quasi-brittle cracks in 2D and 3D with enhanced strain accuracy.
+Comput Mech 60:767–796
+57. Buchholz F, Chergui A, Richard HA (2004) Analyses and experi-
+mental results of crack growth under general mixed mode loading
+conditions. Eng Fract Mech 71:455–468
+58. Dadvand P , Rossi R, Oñate E (2010) An object-oriented environ-
+ment for developing ﬁnite element codes for multi-disciplinary
+applications. Comput Methods Eng 17:253–297
+123\n\n===== PAGE 18 =====\nComputational Particle Mechanics
+59. Dobrzynski C (2012) MMG3D: user guide. [Technical Report] RT-
+0422, INRIA. hal-00681813
+60. Dapogny C, Dobrzynski C, Frey P (2013) Three-dimensional adap-
+tive domain remeshing, implicit domain meshing, and applications
+to free and moving boundary problems. J Comput Phys 262:358–
+378
+61. Rockafellar RT, Wets RJ-B (2015) V ariational analysis. Springer,
+Berlin, p 117 ISBN 3-540-62772-3
+62. Zienkiewicz OC, Zhu JZ (1987) A simple error estimator and
+adaptive procedure for practical engineering analysis. Int J Numer
+Methods Eng 24:337–357
+63. Babuka I, Rheinboldt C (1978) A-posteriori error estimates for the
+ﬁnite element method. Int J Numer Methods Eng 12:1597–1615
+64. Melenk JM, Babuka I (1996) The partition of unity ﬁnite ele-
+ment method: basic theory and applications. Comput Methods Appl
+Mech Eng 139:289–314
+65. Griebel M, Schweitzer MA (2000) A particle-partition of unity
+method for the solution of elliptic, parabolic, and hyperbolic pdes.
+SIAM J Sci Comput 22:289–314
+66. Chiaruttini V , Geoffroy D, Riolo V , Bonnet M (2012) An adaptive
+algorithm for cohesive zone model and arbitrary crack propagation.
+Revue Européenne de Mécanique Numérique/European Journal of
+Computational Mechanics 21:208–218
+67. Tremblay P (2007) 2-D, 3-D and 4-D Anisotropic mesh adapta-
+tion for the time-continuous space-time ﬁnite element method with
+applications to the incompressible Navier–Stokes equations. PhD
+thesis Ottawa-Carleton Institute for Mechanical and Aerospace
+Engineering, Department of Mechanical Engineering, University
+of Ottawa
+68. Frey PJ, Alauzet F (2003) Anisotropic mesh adaptation for transient
+ﬂows simulations
+69. Bellet M (2008) Adaptive mesh technique for thermal-
+metallurgical numerical simulation of arc welding processes. Int
+J Numer Methods Eng 73:624–641
+Publisher’s Note Springer Nature remains neutral with regard to juris-
+dictional claims in published maps and institutional afﬁliations.
+123

@@ -1,0 +1,1174 @@
+\n===== PAGE 1 =====\nINTERNATIONAL JOURNAL FOR NUMERICAL METHODS IN ENGINEERING
+Int. J. Numer. Meth. Engng 2015; 102:1–21
+Published online 28 January 2015 in Wiley Online Library (wileyonlinelibrary.com). DOI: 10.1002/nme.4771
+A multiscale coupling approach between discrete element method
+and finite difference method for dynamic analysis
+Mingguang Li1, Haitao Yu1,2,*,†, Jianhua Wang1, Xiaohe Xia1 and Jinjian Chen1
+1Department of Civil Engineering, Shanghai Jiao Tong University, Shanghai, 200240, China
+2Key Laboratory of Geotechnical and Underground Engineering of Ministry of Education, Tongji University,
+Shanghai, 200092, China
+SUMMARY
+The coupling between two distinct numerical methods presents a major challenge, especially in the case
+of discrete-continuum coupling for dynamic simulations. This paper presents a general multiscale frame-
+work for coupling the discrete element method (DEM) and the ﬁnite difference method (FDM). DEM
+has been shown to be particular suitable for capturing physical phenomena at small length scales where
+continuum mechanics description no longer applies. Its efﬁciency, however, is limited because of the com-
+putational power required. A multidomain analysis coupling DEM and FDM is thus proposed to reduce
+the computational cost. To couple overlapping DEM and FDM, a bridging scale term is introduced such
+that compatibility of dynamic behavior between the DEM-based and the FDM-based models is enforced.
+This multiscale method couples two commercial packages: the DEM-based code, particle ﬂow code, and
+the FDM-based code, fast lagrangian analysis of continua. The new method is applied to several reference
+dynamic tests. Results using the proposed method compare well with benchmark simulations from FDM
+and DEM. Copyright © 2015 John Wiley & Sons, Ltd.
+Received 26 September 2013; Revised 19 June 2014; Accepted 23 July 2014
+KEY WORDS: multiscale method; discrete element method; ﬁnite difference method; dynamic simulation;
+discrete-continuum coupling
+1. INTRODUCTION
+Existing numerical methods for modeling engineering problems can be loosely classiﬁed into
+continuum-based (e.g., ﬁnite element and ﬁnite difference methods [FDMs]) and discrete-based
+(e.g., discrete element method [DEM]). Numerical simulations of dynamic problems are generally
+performed using continuum-based methods because of their suitability for continuous formulation
+of the problem considered. However, to resolve local phenomena such as crack propagation and fast
+impact on concrete structures, a very reﬁned model is desired [1–4]. Furthermore, current constitu-
+tive models establish stress–strain relationships at the macroscopic scale but may lose the capability
+to capture the mesoscopic or microscopic characteristics of the materials [5–9]. An alternative to
+those methods is to adopt a discrete-based approach formulation to describe the mesomechanical
+or micromechanical response of materials and local failure processes [10–12]. However, because
+of the demanding computational cost of discrete methods, it is impossible to realistically model
+large-scale engineering problems with the current computational capacity. Fortunately, in many
+applications, the region of interest is localized, and complex or highly nonlinear response is lim-
+ited to well-deﬁned areas [13]. Therefore, multiscale methods coupling discrete-based approaches
+*Correspondence to: Haitao Yu, Institute of Underground Engineering, Tongji University, 1239 Siping Road, Shanghai,
+200092, China. Tel: +86 21 65982005; Fax: +86 21 65984573.
+†E-mail: yuhaitao@tongji.edu.cn
+Copyright © 2015 John Wiley & Sons, Ltd.\n\n===== PAGE 2 =====\n2 M. LI ET AL.
+and continuum-based approaches have the advantages of both techniques and provide an alternative
+solution to model problems efﬁciently.
+Recently, several multiscale coupling techniques had been developed by a number of researches
+[2, 14–17]. These multiscale techniques were widely used in engineering to model static problems,
+for example, large-scale underground excavations [18], pile–soil interaction [13], and dynamic prob-
+lems, for example, laminated glass plate under impact of an elastic sphere [19, 20], rock cutting
+process [21], and blast-induced damage zone in tunnels [22]. All the coupling approaches used in the
+examples described belong to the class of non-overlapping methods, that is, coupling is performed
+through a common interface and therefore will result in spurious reﬂections of high-frequency waves
+at the discrete/continuum interface [23]. This phenomenon has already been addressed by Adelman
+and Doll [24], Doll and Dion [25], and Celep and Bažant [26] and analyzed in detail in [27].
+Several methods have been developed, with an overlapping zone between two adjacent subdo-
+mains, to eliminate spurious wave reﬂections at the interface. Abraham et al. [28, 29], in a pioneer
+work, coupled tight-bending quantum mechanics with molecular dynamics and FEM with a ‘hand-
+shake’ domain where the two Hamiltonians were averaged and damping was used to reduce the
+spurious reﬂections at the interface between the two models. However, the selection of the damping
+coefﬁcient remains difﬁcult. Wagner [30] and Liu et al. [31] developed a multiscale method with
+‘non-reﬂecting’ boundary conditions using a form of the Langevin equation. Although it effectively
+reduced spurious wave reﬂections, the number of elements used in the analysis increased as well
+as the complexity of the formulation, which limits the application of the method for dynamic prob-
+lems. Xiao and Belytschko [32–37] developed the bridging domain method in which the total energy
+is taken as a linear combination of the molecular and continuum energies. The Lagrangian multi-
+plier method was adopted, and the Lagrange multipliers were obtained based on a dynamic explicit
+algorithm. Paralleling the evolution of the aforementioned methods, Ben Dhia and Rateau [38–42]
+developed the Arlequin method, which is similar to the bridging domain method. Both bridging
+domain and Arlequin methods were able to reduce spurious wave reﬂection without additional
+ﬁltering or damping in the overlapping zone.
+Based on the bridging domain method and the Arlequin method, several multiscale approaches
+have been recently developed for modeling dynamic problems in engineering. Rousseau et al.[ 3 ]
+developed a methodology that coupled FEM and DEM for impact on a concrete structure. The
+method took into account the rotation coupling of the discrete particles and reduced spurious wave
+reﬂection. However, the computational efﬁciency obtained was low because of the rotation coupling
+algorithm. Subsequently, based on a ‘handshake’ formulation, Chuzel-Marmot et al. [4] proposed a
+three-dimensional gluing algorithm coupling a mesh-free method and FEM. Yuet al. [1] developed
+a coupling approach in which the bridging domain was composed of coarse and ﬁne ﬁnite elements.
+It was used to simulate the dynamic response of long tunnels subjected to seismic loadings. With
+this method, both computational accuracy and efﬁciency were improved. Nevertheless, both coarse
+and ﬁne domains were modeled with a continuum-based approach, and therefore, the method may
+not be suitable for problems involving localized discontinuum.
+In this study, a multiscale method coupling between the FDM and DEM is presented for dynamic
+simulations based on the bridging domain method [32]. The resulting numerical algorithm takes
+advantage of two commercial packages: fast lagrangian analysis of continua (FLAC) and particle
+ﬂow code (PFC). The proposed method does not result in spurious wave reﬂections and does not
+need additional ﬁltering or damping in the overlapping domain between the FDM meshes and the
+DEM particles. It starts with the discretization of the entire domain with ﬁnite difference meshes
+and discrete particles. The meshes are employed to capture dynamic response characteristics of
+the system, whereas the particles describe the dynamic response at the mesoscale or microscale.
+In the overlapping domain, the constraints between mesh and particle subdomains are imposed
+to the motion equations using Lagrange multipliers, which are developed in a consistent manner
+from the energy potential. This approach ﬁlters the high-frequency components at the interface. The
+advantage of the proposed multiscale method in minimizing spurious reﬂections is validated through
+several dynamic tests. The effects of critical coupling parameters in the overlapping domain such as
+overlapping length and particle radius on the calculation results obtained from the proposed method
+are also investigated and analyzed.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 3 =====\nMULTISCALE COUPLING APPROACH BETWEEN DEM AND FDM FOR DYNAMIC ANALYSIS 3
+2. GOVERNING EQUATIONS
+In this section, the governing equations for 2D continuum and discrete models are presented. The
+complete domain in the initial conﬁguration is denoted by /DEL0. The domain is divided into two
+subdomains: the discrete subdomain, denoted by /DELP
+0 , and the continuum subdomain, denoted by
+/DELC
+0 , as shown in Figure 1. The overlap between these two domains is denoted by /DELint
+0 ,w h i c hi s
+the bridging domain [32]. /c128˛
+1 and /c128˛
+0 denote the boundaries of the continuum subdomain and the
+discrete subdomain, respectively.
+2.1. Continuum model
+In the continuum subdomain, large deformations are assumed. The equation of motion is described
+as [43]
+@P
+@X C /SUB0b D /SUB0 Ru (1)
+where X is the position of the investigated point,/SUB0 is the initial density,P is the ﬁrst Piola-Kirchhoff
+stress tensor, b is the body force per unit mass, andu and Ru are the displacement and acceleration of
+the investigated point, respectively. The ﬁrst Piola-Kirchhoff stress tensor P can be obtained from
+the potential energy of the continuum by [43]
+P D @wC.F/
+@F (2)
+where F is the deformation gradient deﬁned by F D @/RS
+@X ;/RSis the deformation mapping that maps X
+in the reference conﬁguration to x in the current conﬁguration, and wC is the potential energy per
+unit volume. The total internal potential energy is deﬁned by
+W int
+C D
+Z
+/DELCo
+wC.F/d/DELC
+o (3)
+In the continuum domain, the Hamiltonian is given by [43]
+H C D KC C W C D
+Z
+/DELC
+0
+1
+2/SUBPuT
+I PuI d/DELC
+0 C W C (4)
+W C D/NULW ext
+C C W int
+C D/NUL
+X
+I
+fext C
+I uI C
+Z
+/DELC
+0
+wC.F/d/DELC
+0 (5)
+where KC is total kinetic energy, fext C
+I is the external force, and uI and PuI are the displacement and
+velocity, respectively.
+Figure 1. Bridging domain coupling discrete and continuum regions.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 4 =====\n4 M. LI ET AL.
+The FDM is adopted to discretize the continuum domain. The FDM is based on the premise that
+the governing equations can be adequately represented by ﬁnite differences. With the FDM, the
+set of DEs is reduced to a system of linear equations, which can be solved by any of the classical
+methods [44]. In this paper, the term @P
+@X , in Equation (1), is derived by using the generalized form
+of the Gauss’ divergence theorem (Equation (6)) [45] and deﬁning the average value of the gradient
+of P over the area A (Equation (7)).
+Z
+s
+n /SOHPds D
+Z
+A
+@P
+@XdA (6)
+@P
+@X D 1
+A
+Z
+A
+@P
+@XdA (7)
+where
+R
+s is the integral around the boundary of a closed surface, n is the unit normal to the surface
+s; ds is the incremental arc length, and
+R
+A is the integral over the surface area A. Equations (6) and
+(7) can be combined to yield
+@P
+@X D 1
+A
+X
+s
+P /SOHn /SOH/c129s (8)
+where /c129sis the length of a side of the triangle and the summation occurs over the three sides of the
+triangle. The value of P is taken as the average over the side.
+For the grid point I , the motion equation can be written as [46]
+MI RuI D fext C
+I C fint C
+I (9)
+where MI is the lumped mass at node I and fint C
+I is the internal node force. Note that Equation (9)
+is a general formulation so that the speciﬁc expressions of fext C
+I and fint C
+I depend on the different
+order and type of element because there is no shape function in FDM.
+2.2. Discrete model
+For an isolated system of particles, the total energy, that is, the sum of the kinetic energy and the
+potential energy of the particles, is constant in time and is identiﬁed as the Hamiltonian H P,w h i c h
+is given by [47–49]
+H P D EP .pK; LK/ C W P .xK/ (10)
+EP .pK; LK/ D
+X
+K
+1
+2mK
+pT
+K pK C
+X
+K
+LT
+K LK
+2IK
+(11)
+where mK is the mass of the particleK; xK is the position of the particleK and xK D XK CdK.XK
+is the original position of the particle K,a n d dK is the displacement of the particle K/;I K is the
+mass moment of inertia of the particleK,a n dpK and LK are the momentum and angular momentum
+of the particle K, respectively, which are given by
+pK D mK PxK D mK PdK; LK D IK P™K (12)
+where PxK and PdK are the translational velocities and P™K is the angular velocity.
+W P .xK/ is the potential function, which is the sum of the energies due to pair-wise interaction
+of each two adjacent particles W int .xK/ and external ﬁeld W ext .xK/, for example, gravity ﬁelds. It
+can be written as
+W P .xK/ D/NULW ext .xK/ C W int .xK/ (13)
+W ext .xK/ D
+X
+K
+fext P
+K dK C
+X
+K
+Mext P
+K ™K (14)
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 5 =====\nMULTISCALE COUPLING APPROACH BETWEEN DEM AND FDM FOR DYNAMIC ANALYSIS 5
+W int .xK/ D
+X
+K;J >K
+wint .xK; xJ / (15)
+where fext P is the external force, Mext P is the external moment, dK and ™K are the translational and
+rotational displacements, respectively, andwint .xK; xJ / is the energies due to pair-wise interactions
+between each two adjacent particles K and J .
+The well-known Hamiltonian canonical equations of motion are
+PpK D/NUL@H
+@xK
+D/NUL@W P.xK/
+@xK
+; PxK D PdK D @H
+@pK
+D/NULpK
+mK
+(16)
+For particle K, the equation of motion can be written as [47–49]
+mK RdK D/NUL@W P .xK/
+@xK
+D @W ext .xK/
+@dK
+/NUL@W int .xK/
+@dK
+D fext P
+K C fint P
+K (17)
+IK R™K D @W ext .xK/
+@/DC2K
+/NUL@W int .xK/
+@™K
+D Mext P
+K C Mint P
+K (18)
+where fint P is the internal force, Mint P is the internal moment, RdK and R™K are the translational and
+rotational accelerations, respectively. Note that Equations (17) and (18) are general formulations,
+and the speciﬁc expressions of f
+ext P
+K ; fext P
+K ; Mext P
+K ,a n dMint P
+K depend on the model.
+3. MULTISCALE METHOD
+3.1. Bridging domain method
+In the bridging domain method, the total energy is taken as a linear combination of the FDM and
+DEM energies. A scaling parameter ˛ is introduced in the bridging subdomain (the overlapping
+domain). The scaling parameter ˛ is deﬁned as ˛ D D.X/
+D0
+,w h e r eD.X/ is the orthogonal projection
+of X onto /c128˛
+0 and D0 is the length of this orthogonal projection to /c128˛
+1 . Figure 2 presents variations
+of ˛ and 1 /NUL˛ in the bridging subdomain.
+Figure 2. Linear weight function ˛.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 6 =====\n6 M. LI ET AL.
+The Hamiltonian for the complete domain is taken as a linear combination of the discrete and
+continuum subdomain with particles rotation neglected (Remark 1):
+H D .1 /NUL˛/H P C ˛HC
+D
+X
+I
+.1 /NUL˛ .XI // pP
+I /SOHpP
+I
+2mI
+C .1 /NUL˛ .XI // W P C
+X
+J
+˛ .XJ / pC
+J /SOHpC
+J
+2MJ
+C ˛ .XJ / W C (19)
+where W C and W P are deﬁned in Equations (5) and (13), respectively.pP
+I and pC
+J are the momentum
+of the particle I and the node J , respectively.
+Remark 1
+The number of degrees of freedoms (DOFs) in each model is not the same. In addition to the two
+displacement DOFs, a particle also has one DOF because of rotation [3]. However, according to
+Reference [49], these quantities, that is, the angular velocities and accelerations, are coupled implic-
+itly. Indeed, the internal forces are computed accounting for particle displacements and rotations.
+These forces are later used to compute new displacements, which are corrected using the coupling
+condition (20). Therefore, the rotation DOF of the particles is regarded as coupled implicitly in
+this paper.
+To enforce the continuity of the two divided subdomains, the two models are constrained in the
+overlapping domain /DEL
+int
+0 by
+gI D ¹giI º D ¹ui .XI / /NULdiI º D 0 (20)
+where gI is the representation of the kinematic constraints in the overlapping domain. The parti-
+cle displacements in the discrete model are required to conform to the continuum displacements at
+the corresponding particle positions using a linear interpolation functionN
+IJ (Remark 2). The con-
+straints are applied to all components of the displacements. Note that the discrete domain should be
+chosen in the vicinity of the impact or crack and should be large enough such that all dissipative
+phenomena are concentrated in the discrete domain. Thus, no severe damage or large deformations
+occur in the overlapping domain.
+Remark 2
+When coupling between FEM and DEM, shape function in FEM plays a crucial role to establish the
+relation between element nodes and discrete particles [32]. However, no element and shape function
+exist in FDM; hence, interpolation function N
+JI must be deﬁned. Because the errors associated
+with ﬁrst-order space derivatives vanish in the FDM, NJI can be deﬁned as a linear interpolation
+function. For any three adjacent grid points, as shown in Figure 3, the linear interpolation function
+NJI is deﬁned using the triangular areas, as follows [43]:
+Figure 3. Deﬁnition of the interpolating function.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 7 =====\nMULTISCALE COUPLING APPROACH BETWEEN DEM AND FDM FOR DYNAMIC ANALYSIS 7
+NJI D SJI
+S (21)
+where S is the area formed by the three adjacent grid points, SJI is the area formed by point I and
+the other two adjacent grid points.
+Therefore, the displacement u .XI / at a general point I within the grid is approximated by
+Equation (22):
+u .XI / D
+X
+J
+uJ NJI (22)
+where uJ is the displacement of grid pointJ , and the summationP
+J
+is performed over grid pointJ .
+In the coupling method, Lagrange multipliers method is adopted to impose the kinematic
+constraints in the overlapping domain. In this case, the total Hamiltonian can be described as
+HL D H C /NAKTg D H C
+X
+I
+/NAKT
+I gI (23)
+where /NAKI D ¹/NAKiI º is a vector of the Lagrange multipliers and its ith component corresponds to the
+component of the displacement of particle I . Note that the Lagrange multipliers are assigned to the
+discrete position of each particle in the overlapping domain.
+The equations of motion for the Lagrange multipliers are [32]
+˛ .XJ / PpC
+J D/NUL@HL
+@uJ
+;˛ .XJ / PuJ D/NUL@HL
+@pC
+J
+; in /DELC
+0 (24)
+.1 /NUL˛ .XI // PpP
+I D/NUL@HL
+@dI
+; .1 /NUL˛ .XI // PdI D/NUL@HL
+@pP
+I
+; in /DELP
+0 (25)
+these can be combined to yield
+NMJ RuJ D f ext C
+J /NULf int C
+J /NULf LC
+J ; in /DELC
+0 (26)
+NmI RdI D f ext P
+I /NULf int P
+I /NULf LP
+I ; in /DELP
+0 (27)
+where
+NMJ D ˛ .XJ / MJ ; NmI D .1 /NUL˛ .XI // mI (28)
+The external and internal nodal forces for the continuum domain including the scaling parameter
+˛.XJ / are [32]
+fext;C
+J D ˛.XJ /Nf
+ext C
+J (29)
+f int;C
+J D ˛.XJ /Nf
+int C
+J (30)
+where Nf
+ext C
+J and Nf
+int C
+J are the external and internal forces at the gridpoint obtained using the FDM.
+Similarly, the external and internal particle forces for the discrete domain including the scaling
+parameter ˛.X
+I / are [49]
+f ext p
+I D .1 /NUL˛.XI // Nf
+ext p
+I (31)
+f int p
+I D .1 /NUL˛.XI // Nf
+int p
+I (32)
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 8 =====\n8 M. LI ET AL.
+where Nfext p
+I and Nfint p
+I are the external and internal forces of the particle obtained using the discrete
+element method.
+The forces fLC
+J and fLP
+I are caused by the constraints, enforced by Lagrange multipliers, and are
+given by [32]
+fLC
+J D
+X
+K
+/NAKK
+@gK
+@uJ
+D
+X
+K
+/NAKK GC
+KJ (33)
+fLP
+I D
+X
+K
+/NAKK
+@gK
+@uI
+D
+X
+K
+/NAKK GP
+KI (34)
+where
+GC
+KJ D
+/DC4@gK
+@uJ
+/NAK
+D ŒNJK I/c141; GP
+KI D
+/DC4@gK
+@uI
+/NAK
+D Œ/NULıIK I/c141 (35)
+and NIK D NI .XK/ is the interpolation function.
+3.2. Dynamic explicit algorithm
+In order to obtain the Lagrange multipliers, the explicit central difference method is adopted to
+solve for the motion. It should be noted that ﬁrst-order error terms vanish with the central difference
+equations [46, 47]. The algorithm, which updates the velocities and displacements at each time step,
+is given as follows:
+Pu.t C /c129t=2/D Pu.t /NUL/c129t=2/C Ru.t//c129t (36)
+u.t C /c129t/D u.t/ C Pu.t C /c129t=2//c129t (37)
+To solve the coupled dynamic system with the Lagrange multiplier method, an explicit algorithm
+is developed based on the central difference method. First, the accelerations are obtained without
+considering the forces because of the constraints
+Ru
+J.n/ D 1
+NMJ
+h
+fext C
+J.n/ /NULfint C
+J.n/
+i
+; in /DELC
+0 (38)
+RdI.n/ D 1
+NmI
+h
+fext P
+I.n/ /NULfint P
+I.n/
+i
+; in /DELP
+0 (39)
+Then, the trial velocities are obtained [43]
+Pu/ETX
+J .nC 1
+2 / D PuJ .nC 1
+2 /NULˇ / C ˇ RuJ.n/ /c129t; ˇD
+´
+1
+2 if n D 0
+1 if n>0 (40)
+Pd/ETX
+I.nC 1
+2 / D PdI.nC 1
+2 /NULˇ / C ˇ RdI.n//c129t; ˇD
+´
+1
+2 if n D 0
+1 if n>0 (41)
+The velocities at time stepn C 1
+2 can be alternatively expressed including the Lagrangian constrains
+as follows:
+PuJ .nC 1
+2 / D PuJ .nC 1
+2 /NULˇ / C ˇ
+/DLE
+RuJ.n/ /NUL NM /NUL1
+J f LC
+J.n/
+/DC1
+/c129t
+D PuJ .nC 1
+2 /NULˇ / C ˇ RuJ.n/ /c129t/NULˇ NM /NUL1
+J f LC
+J.n/ /c129t
+D Pu/ETX
+J .nC 1
+2 / /NULˇ NM /NUL1
+J /c129t
+X
+K
+GC
+KJ /NAKK
+(42)
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 9 =====\nMULTISCALE COUPLING APPROACH BETWEEN DEM AND FDM FOR DYNAMIC ANALYSIS 9
+PdI.nC 1
+2 / D PdI.nC 1
+2 /NULˇ / C ˇ
+/DLE
+RdI.n/ /NULNm/NUL1
+I f LP
+I.n/
+/DC1
+/c129t
+D PdI.nC 1
+2 /NULˇ / C ˇ PdI.n//c129t/NULˇ Nm/NUL1
+I f LP
+I.n//c129t
+D Pd/ETX
+I.nC 1
+2 / /NULˇ Nm/NUL1
+I /c129t
+X
+K
+GP
+KI /NAKK
+(43)
+Second, the velocities in Equations (42) and (43) must satisfy the constrains, Equation (20). Taking
+the time derivative of Equation (20), one obtains
+PgI.nC 1
+2 / D PuI.nC 1
+2 / /NULPdI.nC 1
+2 / D
+X
+J
+NJI PuJ .nC 1
+2 / /NULPdI.nC 1
+2 / D 0 (44)
+Substituting (42) and (43) into (44) results in
+PgI.nC 1
+2 / D
+X
+J
+NJI
+ 
+Pu/ETX
+J .nC 1
+2 / /NULˇ NM /NUL1
+J /c129t
+X
+K
+GC
+KJ /NAKK
+!
+/NUL
+ 
+Pd/ETX
+I.nC 1
+2 / /NULˇ Nm/NUL1
+I /c129t
+X
+K
+GP
+KI /NAKK
+!
+D
+X
+J
+NJI Pu/ETX
+J .nC 1
+2 //NULPd/ETX
+I.nC 1
+2 //NULˇ
+ X
+J
+NJI
+ 
+NM /NUL1
+J /c129t
+X
+K
+GC
+KJ /NAKK
+!
+/NULNm/NUL1
+I /c129t
+X
+K
+GP
+KI /NAKK
+!
+D 0
+(45)
+The following equation includes the unknown Lagrange multipliers:
+X
+K
+AIK /NAKK D g/ETX
+I (46)
+where
+g/ETX
+I D
+X
+J
+NJI Pu/ETX
+J .nC 1
+2 / /NULPd/ETX
+I.nC 1
+2 / (47)
+AIK D ˇ
+ 
+/c129tNM /NUL1
+J
+X
+J
+NJI GC
+KJ /NUL/c129tNm/NUL1
+I GP
+KI
+!
+(48)
+Therefore, the unknown Lagrange multipliers are obtained by solving Equation (46) and (Remark 3)
+Œ/NAK/c141D Œg/ETX/c141/SIŒA/c141/NUL1 (49)
+Remark 3
+To be able to integrate matrixA, the equivalent lumped mass NM and Nm at the grid points and particles
+given by Equation (28) must be invertible. Thus, ˛ cannot be 0 or 1. Therefore, ˛ is modiﬁed as
+˛ D
+8
+ˆ<
+ˆ:
+1 /NUL"1 in /DELC
+0 /NUL/DELint
+0
+Œ"2;1 /NUL"1/c141in /DEL int
+0
+"2 in /DELP
+0 /NUL/DELint
+0
+(50)
+where "1 and "2 are small strictly positive values to be chosen. Using Equations (46)–(49), the
+matrix A/NUL1 can be obtained using the well-known LU decomposition method [46, 47, 50].
+Finally, after the Lagrange multipliers are computed, the corrected velocities of particles and grid
+points at time step n C 1
+2 are obtained by substituting the Lagrange multipliers into Equations (42)
+and (43).
+The explicit algorithm for the implementation of the multiscale coupling method is summarized
+as follows:
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 10 =====\n10 M. LI ET AL.
+(i) Initialize the displacements, velocities, and accelerations in each domain.
+(ii) Calculate the nodal and particle accelerations using Equations (9) and (17), respectively.
+(iii) Calculate the nodal and particle trial velocities using Equations (40) and (41), respectively.
+(iv) Solve Equation (46) for the unknown Lagrange multipliers.
+(v) Update the velocities using Equations (42) and (43).
+3.3. Implementation
+This multiscale method couples two 2D commercial packages. The DEM computations are per-
+formed using the PFC v4.0 [47], and the FDM computations utilize the FLAC v5.0 [46]. Although
+data exchange at each time step, using different codes, is inconvenient, it should be noted that the
+two codes are developed by Itasca and share the same dynamic explicit algorithm. They have TCP/IP
+socket connection ability, which means that data can be exchanged rapidly on the same machine or
+on separate machines with a network connection [46, 47]. The data transmission between the two
+codes is invoked by FISH functions that allow large arrays of data to be exchanged with a single
+function call [46, 47].
+In this paper, the proposed multiscale method enforcing velocity continuity at the interface is
+adopted to handle FDM and DEM. The aim is to enforce the energy compatibility at the interface
+and to ensure that energy can propagate through the interface without spurious reﬂections.
+The ﬂowchart of the coupling algorithm between PFC and FLAC codes is shown in Figure 4. The
+multiscale solving process can be described as follows:
+(i) Initialize each subdomain, including displacements, velocities, and accelerations.
+(ii) Send particle information including location and masses to FLAC through the stock
+input/output connection. FLAC gets the particle information and computes the matrix A
+/NUL1
+using the LU decomposition method.
+Figure 4. Flow chart of the coupling algorithm.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 11 =====\nMULTISCALE COUPLING APPROACH BETWEEN DEM AND FDM FOR DYNAMIC ANALYSIS 11
+(iii) Both FLAC and PFC codes perform one time step simultaneously. Then trial velocities of
+the particles and grid points are obtained using Equations (40) and (41) with displacement
+constrain conditions neglected.
+(iv) PFC code sends the trial velocities of the particles to FLAC through stock input/output con-
+nection. FLAC obtains the information and computes /NAKusing Equation (46). The corrected
+velocities of the particles and grid points are obtained using Equations (42) and (43).
+(v) The corrected velocities of the particles are sent back to PFC, and then both codes update the
+velocities.
+(vi) Repeat steps (iii)–(v) until the end of the simulation.
+4. V ALIDATION
+4.1. Case 1: dynamic tensile loads
+4.1.1. Model description. A 2D beam model is used for validation (as shown in Figure 5). The
+length and height of the beam are 70 and 1 m, respectively. The model consists of two subdomains
+and an overlapping zone. In Figure 5, the left subdomain is simulated by FDM, which is 34 m
+long with a total of 70 grid points. The right subdomain is modeled by DEM using 1200 particles,
+which have a uniform radius of 0.09615 m. The overlapping domain is 4 m long and composed of
+10 grid points and 125 particles. The left end of the model is ﬁxed, and the right end is subjected
+to dynamic tensile loads in the horizontal direction. The tensile loads applied at time t are given in
+Equation (51) with a circular frequencyf D 50 Hz. The parameters used in the continuum are listed
+in Table I. For the discrete model, the parameters are obtained from numerical trial tests according
+to Reference [51] and are listed in Table II.
+V
+x D
+² 0:01 /ETXsin.2/EMf t/ t6 0:01 s
+0:0 t > 0:01 s Unit: m/s (51)
+Three observation points are placed along the model to investigate the wave propagation in the two
+subdomains, as shown in Figure 5. The ﬁrst two points, that is, points A and B, are placed inside
+the discrete domain; and the third point, that is, point C, is placed inside the continuum domain.
+Figure 5. Beam model for wave propagation.
+Table I. Parameters for the continuum
+model (FLAC).
+E/SYN /SUB
+(GPa) ./NUL/ (kg/m3)
+23.0 0.0 2500
+Table II. Parameters for the discrete model (PFC).
+r/SUB k n ks n_ bond s_bond pb_ rad pb_k n pb_ks pb_nstren pb_sstren
+(m) (kg/m 3) (N/m) (N/m) (N) (N) ( /NUL) (Pa/m) (Pa/m) (Pa) (Pa)
+0.09615 2756 2.0e10 2.0e10 2.0e10 2.0e10 1.0 1.0e10 1.0e10 1.0e10 1.0e10
+r and /SUBare the particle radius and density, respectively;kn andks are the normal and shear stiffness, respectively;
+n_bond and s_bond are the contact bond normal strength and shear strength, respectively; pb_rad is the parallel
+bond radius multiplier; pb_kn and pb_ks are the parallel bond normal stiffness and shear stiffness, respectively;
+and pb_nstren and pb_sstren are the parallel bond normal strength and shear strength, respectively.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 12 =====\n12 M. LI ET AL.
+Figure 6. Velocity responses at the three observation points of the beam.
+-30 -20 -10 0 10 20 30 40-0.010
+-0.005
+0.000
+0.005
+0.010
+Distance (m)
+ t=0.01 s
+ t=0.025 s
+ t=0.05 s
+Velocity (m/s)
+Figure 7. Wave responses at different times.
+The location of point A is at the right end. The distances from A to B and A to C are 31.7 and
+47 m, respectively.
+4.1.2. Results and analysis. Figure 6 plots the velocities at the three observation points. Because
+point A is located at the velocity boundary, it represents the imposed velocity. It can be seen from
+the ﬁgure that almost no spurious wave reﬂection is observed at point B. Furthermore, the maximum
+velocity obtained at point C is 0.01 m/s, which indicates that the velocity response has not been
+diminished while propagating through the interface between the continuum and discrete models.
+Figure 7 is the wave response in the beam at different times. It can be seen from the ﬁgure that
+only small oscillations are observed at times 0.025 and 0.05 s, and spurious wave reﬂections are
+signiﬁcantly eliminated at the interface between the continuum and discrete models.
+Figures 8 and 9 show the velocities obtained from the three methods, that is, FDM, DEM, and the
+proposed multiscale coupling method, at points B and C, respectively. As shown in these ﬁgures, the
+velocity responses at points B and C using the coupling method are in good agreement with those
+obtained from the FDM and DEM, based on the same parameters listed in Tables I and II.
+For further validation, the time history curves of total energy obtained from the discrete model of
+the proposed multiscale coupling method and the non-overlapping coupling method are illustrated
+in Figure 10. The magnitudes of the total energy at several time points are listed in Table III. It
+can be seen that the maximum energy in the discrete model is 3.076 J at time t D 0:01 s. In this
+paper, the residual energy is deﬁned as the spurious energy reﬂected by the overlapping domain
+or by the interface. Thus, the residual energies obtained by the multiscale method and by the non-
+overlapping method, at time t D 0:03 s, are 0.008 and 0.634 J, respectively. Therefore, the ratio
+between residual energy and maximum energy in the discrete model is 0.0026 for the presented
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 13 =====\nMULTISCALE COUPLING APPROACH BETWEEN DEM AND FDM FOR DYNAMIC ANALYSIS 13
+0.00 0.01 0.02 0.03 0.04 0.05
+-0.010
+-0.005
+0.000
+0.005
+0.010
+Velosity (m/s)
+Time (s)
+ FDM
+ Coupling method
+ DEM
+Figure 8. Velocity responses of point B using the three methods, that is, FDM, DEM, and the multiscale
+coupling method.
+0.00 0.01 0.02 0.03 0.04 0.05
+-0.010
+-0.005
+0.000
+0.005
+0.010
+Velosity (m/s)
+Time (s)
+ FDM
+ Coupling method
+ DEM
+Figure 9. Velocity responses of point C using the three methods, that is, FDM, DEM, and the multiscale
+coupling method.
+0.00 0.01 0.02 0.03 0.04 0.05
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+4.0
+Energy (J)
+Time (s)
+ Multi-scale with proposed method
+ Multi-scale with non-overlapping coupling
+Figure 10. Total energy responses of the discrete model.
+multiscale method and 0.2061 for the non-overlapping method. The comparison demonstrates that
+the proposed method is accurate and can effectively prevent the reﬂection of high-frequency waves
+at the continuum-discrete model interface.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 14 =====\n14 M. LI ET AL.
+Table III. Total energy in discrete model at different time.
+Time (s) 0.00 0.01 0.02 0.03 0.04 0.05
+The proposed multiscale method (J) 0.000 3.073 0.981 0.008 1.222 2.992
+The non-overlapping coupling (J) 0.000 3.079 1.474 0.634 2.375 2.328
+Figure 11. The cantilever beam model subjected to dynamic bending loads.
+0.0 5.0x10 -3 1.0x10-2 1.5x10-2 2.0x10-2 2.5x10-2 3.0x10-2
+-1.0
+-0.8
+-0.6
+-0.4
+-0.2
+0.0
+Displacement (mm)
+Time (s)
+ FDM
+ Coupling method
+ DEM
+Figure 12. The free end displacement responses obtained from the three methods.
+4.2. Case 2: dynamic bending loads
+4.2.1. Model description. A 2D beam model with dimensions 1 m in height and 10 m in length is
+simulated using three different approaches, namely, the FDM, DEM, and the multiscale coupling
+method, as shown in Figure 11. The radius for each particle is 0.09615 m, and the mesh size in both
+coupling and full continuum models is the same, that is, 0.25 m /STX0.5 m. The overlapping zone
+is 2 m long and composed of 131 particles and 30 grid points. The parameters used in this beam
+model are the same as those in Case 1 except that the applied dynamic bending load is described in
+Equation (52), where the circular frequency is f D 50 Hz.
+F
+y D
+² 5:0e4 /ETXsin.2/EMf t/ t6 0:01 s
+0:0 t > 0:01 s Unit: N (52)
+4.2.2. Results and analysis. Figure 12 is a plot of the displacement at the free end of the beam
+using the three methods. The magnitudes of displacements are listed Table IV. It can be seen from
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 15 =====\nMULTISCALE COUPLING APPROACH BETWEEN DEM AND FDM FOR DYNAMIC ANALYSIS 15
+Table IV. The free end displacements obtained with different methods.
+Time (s) 0.00 0.006 0.012 0.018 0.024 0.03
+DEM (mm) 0.000 /NUL0.180 /NUL0.540 /NUL0.770 /NUL0.800 /NUL0.880
+Coupling method (mm) 0.000 /NUL0.180 /NUL0.540 /NUL0.780 /NUL0.790 /NUL0.920
+FDM (mm) 0.000 /NUL0.192 /NUL0.549 /NUL0.777 /NUL0.776 /NUL0.904
+Figure 13. Particle force chains at time (a) t = 0.028 s by DEM, (b) t = 0.032 s by DEM, and (c) t = 0.032 s
+by the multiscale coupling method.
+the ﬁgure and table that the differences between the displacements obtained from the three methods
+are negligible. This observation can be taken as further validation of the new method.
+4.3. Case 3: Cracking
+4.3.1. Model description. To validate the proposed multiscale coupling method for cracking prob-
+lems, the same beams shown in Figure 11(b) and (c), that is, the DEM beam model and the multiscale
+beam model, are considered. All parameters are the same as those of Case 1 except that the nor-
+mal and shear bond strengths are decreased to 20 MN. The applied dynamic load is described in
+Equation (53) and has a circular frequency f D 50 Hz.
+F
+y D
+´
+5:0e6 /ETXsin.2/EMf t/ t6 0:01 s
+0:0 t > 0:01 s Unit: N (53)
+4.3.2. Results and analysis. Cracking is deﬁned in this paper following the criteria given by the
+PFC code [47]. Cracks form between bonded particles and each subsequent bond-break event results
+in a new crack. The geometry and location of each crack are determined by the size and current
+location of the two particles from which the crack originated.
+Figure 13(a) shows particle force chains calculated by DEM at time t = 0.028 s. It can be seen
+from this ﬁgure that the maximum force chain between particles is 1388 kN, and the beam does not
+crack at this time. With the time increasing, cracks are observed at the ﬁxed end of the beam, and the
+maximum particle force chain increases to 8611 kN at time t = 0.032 s, as shown in Figure 13(b).
+Figure 13(c) illustrates the results obtained from the multiscale coupling method at the same time
+t = 0.032 s. From the comparison between Figure 13(b) and (c), it can be seen that cracking is
+observed at the same location (i.e., at the ﬁxed end of the beam), and the difference of the maximum
+particle force chain is less than 1.2%.
+Figure 14(a) and (b) show the contact bonds of particles calculated by DEM and by the multiscale
+method at time t = 0.032 s. It can be seen from the ﬁgures that both the location and shape of the
+cracks are similar in the two methods.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 16 =====\n16 M. LI ET AL.
+Figure 14. Particle contact bonds at time t = 0.032 s obtained by (a) DEM and (b) the multiscale
+coupling method.
+Figure 15. Beam models with different coupling lengths.
+5. DISCUSSION
+Parametric studies, including overlapping length and particle radius, are carried out to evaluate the
+computational accuracy of the proposed multiscale method. To quantify the computational accuracy,
+an error index ı is introduced and is deﬁned as
+ı D ıE
+Etotal
+(54)
+where Etotal is the total energy of the discrete element model in the ﬁrst response period and ıE is
+the difference of the total energy between each two adjacent response periods.
+5.1. The overlapping length
+Four 2D cantilever beam models with different overlapping lengths, that is, 2, 3, 4, and 5 m, are
+shown in Figure 15. The overlapping domains of the four multiscale models are composed of 6 grid
+points and 65 particles, 8 grid points and 95 particles, 10 grid points and 125 particles, and 12 grid
+points and 155 particles, respectively. The dimensions, parameters, and loading conditions of the
+four beam models are the same as those in Case 1.
+Figure 16 illustrates the velocity responses observed at point B (Figure 15) at the four beam
+models. It can be seen that the spurious wave reﬂection at the interface is decreased with the increase
+of the overlapping length. Figure 17 shows a comparison of the total energies from the four discrete
+models. The results indicate that the total energies from the four discrete models in the ﬁrst response
+cycle are the same, that is, 3.07 J. In the second cycle, the total energies computed from the four
+discrete models are 2.85, 2.96, 3.01, and 3.04 J, respectively. Figure 18 presents the energy error
+with different overlapping lengths. It can be observed that the energy error is remarkably decreased
+with the increase of the overlapping length and is reduced to a small value, that is, 1.19%, when the
+coupling length is 5 m.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 17 =====\nMULTISCALE COUPLING APPROACH BETWEEN DEM AND FDM FOR DYNAMIC ANALYSIS 17
+0.00 0.01 0.02 0.03 0.04 0.05
+-0.010
+-0.005
+0.000
+0.005
+0.010
+Velosity (m/s)
+Time (s)
+ Overlapping length=2 m
+ Overlapping length=3 m
+ Overlapping length=4 m
+ Overlapping length=5 m
+Figure 16. Velocity responses at point B of the four beam models.
+0.00 0.01 0.02 0.03 0.04 0.05
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+4.0
+Energy (J)
+Time (s)
+ Overlapping length=2 m  Overlapping length=3 m
+ Overlapping length=4 m  Overlapping length=5 m
+Figure 17. Energy responses of the four DEM models with different coupling lengths.
+123456
+0
+1
+2
+3
+4
+5
+6
+7
+8
+Energy error (%)
+The overlapping length (m)
+Figure 18. Energy errors obtained with different coupling lengths.
+5.2. The particle radius
+Figure 19 illustrates three cantilever beam models with different particle radii but the same FDM
+grid points in the overlapping domain. The overlapping lengths of the three models are the same,
+that is, 3 m. The coarse model contains 95 particles in the overlapping zone, while the medium and
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 18 =====\n18 M. LI ET AL.
+Figure 19. Beam models with different particle radii.
+0.00 0.01 0.02 0.03 0.04 0.05-0.010
+-0.005
+0.000
+0.005
+0.010
+Velosity (m/s)
+Time (s)
+ Course model
+ Medium model
+ Fine model
+Figure 20. Velocity responses at point B of the three beam models.
+0.00 0.01 0.02 0.03 0.04 0.05
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+3.0
+3.5
+Energy (J)
+Time (s)
+ Course model
+ Medium model
+ Fine model
+Figure 21. Energy responses of the three DEM models with different particle radii.
+Table V. Energy errors obtained with the three
+different particle radii.
+Particle radii Coarse Medium Fine
+Error index ı(%) 3.58 3.77 3.34
+ﬁne models contain 132 and 150 particles, respectively. The dimensions, parameters, and loading
+conditions of the three beam models are the same as those in Case 1.
+Figure 20 shows the velocity responses observed at point B (Figure 5) of the three beam models,
+and Figure 21 plots the total energy responses of the three discrete models. It can be seen from the
+ﬁgures that similar velocity and energy responses are observed for the three models with different
+particle radii. The corresponding energy errors, as deﬁned in Equation (54), are listed in Table V.
+It shows that the errors obtained with different particle radii are close to each other. Therefore, it
+can be tentatively concluded that the inﬂuence of the particle radius on the calculation accuracy can
+be neglected.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 19 =====\nMULTISCALE COUPLING APPROACH BETWEEN DEM AND FDM FOR DYNAMIC ANALYSIS 19
+6. CONCLUSIONS
+In this paper, a novel and reliable multiscale coupling method for dynamic simulations between
+continuum and discrete models is presented. Two numerical methods, the continuum-based FDM
+and the discrete-based DEM, are coupled. An overlapping domain is created between the ﬁnite
+difference meshes and the discrete particles, and a bridging scale term is introduced to ensure
+the compatibility of energy in the overlapping domain. The bridging domain coupling method is
+implemented to minimize, or at least reduce, spurious wave reﬂections at the continuum-discrete
+interface. The multiscale coupling governing equations between the FDM and DEM are derived. A
+user-deﬁned subroutine is developed based on the two commercial packages, FLAC and PFC. The
+advantage of the multiscale continuum-discrete coupling approach is that it allows modeling of local
+physical phenomena occurring at the mesoscope or microscope scales in very large systems.
+Model tests of a 2D cantilever beam under two different dynamic loads, that is, dynamic tensile
+and bending, are carried out to validate the developed multiscale method. Results show that spurious
+wave reﬂections can be effectively eliminated at the interface between the FDM and DEM subdo-
+mains. Furthermore, the presented multiscale method is used to simulate cracking in a cantilever
+beam. The locations and shape of the cracks obtained by the proposed method are comparable with
+those obtained by DEM, which provides conﬁdence in the new method. Parametric studies indi-
+cate that the calculation errors are signiﬁcantly reduced with the increase of the overlapping length,
+while the inﬂuence of the particle radius on the accuracy of the simulation is negligible.
+ACKNOWLEDGEMENTS
+The research is mainly supported by the National Nature Science Foundation of China (51208296,
+41152271, 41272317, and 41002095). The writers received ﬁnancial resources from the Fundamental
+Research Funds for the Central Universities (2013KJ095) and Shanghai Educational Development Founda-
+tion (13CG17). We wish to give special thanks to Professor Bobet in Purdue University and Dr. Chen in
+Clemson University for their helpful advice.
+REFERENCES
+1. Yu HT, Yuan Y, Bobet A. Multiscale method for long tunnels subjected to seismic loading.International Journal for
+Numerical and Analytical Methods in Geomechanics 2013; 37:374–398.
+2. Munjiza A, Owen DRJ, Bicanic N. A combined ﬁnite-discrete element method in transient dynamics of fracturing
+solids. Engineering Computations 1995; 12:145–174.
+3. Rousseau J, Frangin E, Marin P, Daudeville L. Multidomain ﬁnite and discrete elements method for impact analysis
+of a concrete structure. Engineering Structures 2009; 31:2735–2743.
+4. Chuzel-Marmot Y, Ortiz R, Combescure A. Three dimensional SPH–FEM gluing for simulation of fast impacts on
+concrete slabs. Computers & Structures 2011; 89:2484–2494.
+5. Zheng X, Wang D. Multiscale mechanical behaviors in discrete materials: a review. Acta Mechanica Solida Sinica
+2010; 23:579–591.
+6. Chen QS, Seifried AE, Andrade JE, Baker JW. Characterization of random ﬁelds and their impact on the mechanics
+of geosystems at multiple scales. International Journal for Numerical and Analytical Methods in Geomechanics
+2012; 36:140–165.
+7. Andrade JE, Chen QS, Le PBH, Avila CF, Evans MT. On the rheology of dilative granular media: bridging solid-
+and ﬂuid-like behavior. Journal of the Mechanics and Physics of Solids 2012; 60:1122–1136.
+8. Chen QS, Andrade JE, Samaniego E. AES for multiscale localization modeling in granular media.Computer Method
+in Applied Mechanics and Engineering 2010; 200:2473–2483.
+9. Tu XX, Andrade JE, Chen QS. Return mapping for nonsmooth and multiscale elastoplasticity.Computer Methods in
+Applied Mechanics and Engineering 2009; 198:2286–2296.
+10. Yang DM, Sheng Y, Ye JQ, Tan YQ. Dynamic simulation of crack initiation and propagation in cross-ply laminates
+by DEM. Composites Science and Technology 2011; 71:1410–1418.
+11. Zhao GF, Fang JN, Zhao J. A 3D distinct lattice spring model for elasticity and dynamic failure.International Journal
+for Numerical and Analytical Methods in Geomechanics 2011; 35:859–885.
+12. Saussine G, Cholet C, Gautier PE, Dubois F, Bohatier C, Moreau JJ. Modelling ballast behaviour under dynamic
+loading. Part 1: a 2D polygonal discrete element method approach. Computer Methods in Applied Mechanics and
+Engineering 2006; 195:2841–2859.
+13. Elmekati A, Shamy UE. A practical co-simulation approach for multiscale analysis of geotechnical systems.
+Computers and Geotechnics 2010; 37:494–503.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 20 =====\n20 M. LI ET AL.
+14. Azevedo NM, Lemos JV. Hybrid discrete element/ﬁnite element method for fracture analysis. Computer Methods in
+Applied Mechanics and Engineering 2006; 195:4579–4593.
+15. Chen F, Drumm EC, Guiochon G. Coupled discrete element and ﬁnite volume solution of two classical soil
+mechanics problems. Computers and Geotechnics 2011; 38:638–647.
+16. Shaﬁpour R, Soroush A. Fluid coupled-DEM modelling of undrained behavior of granular media. Computers and
+Geotechnics 2008; 35:673–685.
+17. Villard P, Chevalier B, Hello BL, Combe G. Coupling between ﬁnite and discrete element methods for the modelling
+of earth structures reinforced by geosynthetic. Computers and Geotechnics 2009; 36:709–717.
+18. Cai M, Kaiser PK, Morioka H, Minami M, Maejima T, Tasaka Y, Kurose H. FLAC/PFC coupled numerical simu-
+lation of AE in large-scale underground excavations. International Journal of Rock Mechanics and Mining Sciences
+2007; 44:550–564.
+19. Lei Z, Zang M. An approach to combining 3D discrete and ﬁnite element methods based on penalty function method.
+Computational Mechanics 2010; 46:609–619.
+20. Zang MY, Gao W, Lei Z. A contact algorithm for 3D discrete and ﬁnite element contact problems based on penalty
+function method. Computational Mechanics 2011; 48:541–550.
+21. Oñate E, Rojek J. Combination of discrete element and ﬁnite element methods for dynamic analysis of geomechanics
+problems. Computer Methods in Applied Mechanics and Engineering 2004; 19:3087–3128.
+22. Saiang D. Stability analysis of the blast-induced damage zone by continuum and coupled continuum–discontinuum
+methods. Engineering Geology 2010; 116:1–11.
+23. Le Tallec P. Domain decomposition methods in computational mechanics. Computational Mechanics Advances
+1994; 1:121–220.
+24. Adelman S, Doll J. Generalized Langevin equation approach for atom/solid-surface scattering: general formulation
+for classical scattering off harmonic solids. The Journal of Chemical Physics 1976; 64:2375.
+25. Doll J, Dion D. Generalized Langevin equation approach for atom/solid-surface scattering: numerical techniques for
+Gaussian generalized Langevin dynamics. The Journal of Chemical Physics 1976; 65:3762.
+26. Celep Z, Bažant ZP. Spurious reﬂection of elastic waves due to gradually changing ﬁnite element size. International
+Journal for Numerical Methods in Engineering 1983; 19:631–646.
+27. Chamoin L, Prudhomme S, Dhia HB, Oden T. Ghost forces and spurious effects in atomic-to-continuum cou-
+pling methods by the Arlequin approach. International Journal for Numerical Methods in Engineering 2010; 83:
+1081–1113.
+28. Abraham FF, Broughton JQ, Bernstein N, Kaxiras E. Spanning the continuum to quantum length scales in a dynamic
+simulation of brittle fracture. EPL (Europhysics Letters) 1998; 44:783.
+29. Broughton JQ, Abraham FF, Bernstein N, Kaxiras E. Concurrent coupling of length scales: methodology and
+application. Physical Review B 1999; 60:2391–2403.
+30. Wagner GJ, Liu WK. Coupling of atomistic and continuum simulations using a bridging scale decomposition.Journal
+of Computational Physics 2003; 190:249–274.
+31. Park HS, Karpov EG, Liu WK. Non-reﬂecting boundary conditions for atomistic, continuum and coupled atomistic
+/continuum simulations. International Journal for Numerical Methods in Engineering 2005; 64:237–259.
+32. Xiao SP, Belytschko T. A bridging domain method for coupling continua with molecular dynamics. Computer
+Methods in Applied Mechanics and Engineering 2004; 193:1645–1669.
+33. Guidault PA, Belytschko T. On the L2 and the H1 couplings for an overlapping domain decomposition method using
+Lagrange multipliers. International Journal for Numerical Methods in Engineering 2007; 70:322–350.
+34. Zhang S, Khare R, Lu Q, Belytschko T. A bridging domain and strain computation method for coupled atomistic-
+continuum modeling of solids. International Journal for Numerical Methods in Engineering 2007; 70:913–933.
+35. Guidault PA, Belytschko T. Bridging domain methods for coupled atomistic-continuum models with L2 or H1
+couplings. International Journal for Numerical Methods in Engineering 2009; 77:1566–1592.
+36. Xu M, Belytschko T. Conservation properties of the bridging domain method for coupled molecular/continuum
+dynamics. International Journal for Numerical Methods in Engineering 2008; 76:278–294.
+37. Xu M, Gracie R, Belytschko T. A continuum-to-atomistic bridging domain method for composite lattices.
+International Journal for Numerical Methods in Engineering 2010; 81:1635–1658.
+38. Ben Dhia H. Multiscale mechanical problems: the Arlequin method. Comptes Rendus de l’ Académie des Sciences,
+Série II B 1998; 326:899–904.
+39. Ben Dhia H, Rateau G. Analyse mathématique de la méthode Arlequin mixte. Comptes Rendus de l’ Académie des
+Sciences, Série I 2001; 332:649–654.
+40. Ben Dhia H, Rateau G. Application of the Arlequin method to some structures with defects. Revue Européenne des
+El ément Finis 2002; 11:291–304.
+41. Rateau G. Méthode Arlequin pour les problèmes mécaniques multi-échelles-applications à des problèmes de jonction
+et de ﬁssuration de structures élancées. Ph.D. Thesis, Ecole Centrale Paris, 2003.
+42. Ben Dhia H, Rateau G. The Arlequin method as a ﬂexible engineering design tool. International Journal for
+Numerical Methods in Engineering 2005; 62:1442–1462.
+43. Belytschko T, Liu WK, Moran B. Nonlinear Finite Elements for Continua and Structures. Wiley: New York, 2000.
+44. Bobet A. Numerical methods in geomechanics. Arabian Journal for Science & Engineering 2010; 35(1B):27–48.
+45. Malvern LE. ‘Introduction, ’ in Mechanics of a Continuous Medium. Prentice Hall: Englewood Cliffs, New Jersey,
+1969.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme\n\n===== PAGE 21 =====\nMULTISCALE COUPLING APPROACH BETWEEN DEM AND FDM FOR DYNAMIC ANALYSIS 21
+46. Itasca. FLAC—fast Lagrangian Analysis of Continua, Version 4 . Itasca Consulting Group Inc: Minneapolis, MN,
+United States, 2000.
+47. Itasca. PFC2D-Particle Flow Code, Version 3.0. Itasca Consulting Group Inc: Minneapolis, MN, United States, 2002.
+48. Cundall PA, Strack OD. A discrete numerical model for granular assemblies. Geotechnique 1979; 29:47–65.
+49. Jebahi M, Charles J, Dau F, Illoul L, Iordanoff I. 3D coupling approach between discrete and continuum models
+for dynamic simulations (DEM-CNEM). Computer Methods in Applied Mechanics and Engineering 2012; 255:
+196–209.
+50. Press WH, Flannery BP, Teukolsky SA, Vetterling WT. Numerical Recipes: The Art of Scientiﬁc Computing
+(FORTRAN Version). Cambridge University Press: Cambridge, 1986.
+51. Rojek J, Oñate E. Multiscale analysis using a coupled discrete/ﬁnite element model. Interaction and Multiscale
+Mechanics 2007; 1:1–31.
+Copyright © 2015 John Wiley & Sons, Ltd. Int. J. Numer. Meth. Engng 2015; 102:1–21
+DOI: 10.1002/nme
