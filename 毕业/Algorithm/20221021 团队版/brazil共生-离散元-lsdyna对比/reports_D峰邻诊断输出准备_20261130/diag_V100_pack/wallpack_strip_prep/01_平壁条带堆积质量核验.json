@@ -1,0 +1,17 @@
+{
+  "elapsed_s": 22.22,
+  "N_particles": 6626,
+  "r_deck_m": 0.0007621092733,
+  "n_particle_overlaps": 0,
+  "max_rel_overlap_pct": 0.0,
+  "n_dem_bonds_1p05": 19871,
+  "coord_mean": 5.9979,
+  "min_gap_left_um": 2.0000000000002656,
+  "min_gap_right_um": 2.0000000000002656,
+  "min_gap_top_platen_um": 0.5001072617971669,
+  "min_gap_bot_platen_um": 2.5532186957305525,
+  "n_left_grains_within_0p05rp": 222,
+  "n_right_grains_within_0p05rp": 202,
+  "internal_plane_equiv_sum_nx": 545.7,
+  "internal_plane_equiv_sum_nx2": 408.6
+}

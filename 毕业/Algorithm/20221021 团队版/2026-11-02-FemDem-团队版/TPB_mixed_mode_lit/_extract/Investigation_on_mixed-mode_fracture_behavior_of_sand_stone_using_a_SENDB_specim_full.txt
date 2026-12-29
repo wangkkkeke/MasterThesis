@@ -1,0 +1,805 @@
+
+
+===== PAGE 1 =====
+第36卷 第12期 岩石力学与工程学报 Vol.36 No.12
+2017年12月 Chinese Journal of Rock Mechanics and Engineering Dec.，2017
+基于 SENDB 试样的砂岩复合脆性断裂行为研究
+孙 欣，朱哲明，谢凌志，任 利
+(四川大学 建筑与环境学院深地科学与工程教育部重点实验室，四川 成都 610065)
+摘要：基于岩石裂缝多为三维的事实，对不同裂缝长度和支座间距组合下的单边切槽深梁(SENDB)试样3个形状
+因子(即量纲一化的I型和II型应力强度因子、量纲一化的T应力)进行三维标定，并与已有的二维数值标定结果
+进行细致对比，相关结果为科学使用 SENDB 试样开展岩石复合断裂韧度测试，讨论试件厚度对岩石复合断裂韧
+度计算的影响等奠定了基础。结果表明，由三维模型获得的几何因子相比二维模型所得结果更大，故使用二维计
+算结果确定的断裂韧度将比实际值小，对水力压裂这类“造缝”岩石工程设计可能带来不利影响。最后，基于SENDB
+试样开展从纯I型到纯II型的砂岩复合断裂韧度测试，并利用广义最大周向应力(GMTS)准则从理论上研究SENDB
+砂岩试样裂纹尖端的三维微破裂区与载荷复合度的关系。研究表明，随着裂缝倾角的增加，由最大周向应力确
+定的微破裂区范围从中间大两头小变为中间小两头大；其次，裂纹在扩展方向上的临界微破裂区并非GMTS准则所
+采用的不变量r = (2π)－1(K /)2；更为关键的是，纯I型裂纹和纯II型裂纹对应的临界微破裂区半径并不相等，
+0 Ic t
+进而从根本上否定了GMTS准则的理论假定，相关结果为合理使用GMTS准则提供了参考并指明了GMTS准则
+的改进方向。
+关键词：岩石力学；单边切槽深梁试样；断裂韧度；复合断裂；微破裂区
+中图分类号：TU 45 文献标识码：A 文章编号：1000–6915(2017)12–2884–11
+Investigation on mixed-mode fracture behavior of sand stone
+using a SENDB specimen
+SUN Xin，ZHU Zheming，XIE Lingzhi，REN Li
+(MOE Key Laboratory of Deep Underground Science and Engineering，College of Architecture and Environment，
+Sichuan University，Chengdu，Sichuan 610065，China)
+Abstract：Based on the fact that rock fractures are usually three-dimensional，the dimensionless stress intensity
+factors(i.e. Y and Y ) of mode I and mode II and the dimensionless T-stress of the single edge notched deep
+I II
+beam(SENDB) specimen were calibrated using 3D numerical models，and compared with the results obtained
+with 2D numerical models from a reference. The 2D models usually provide the low values for SIFs and T* than
+the 3D models. Accordingly，the fracture toughness calculated with a 2D model was lower than the real fracture
+toughness value of rock，which may have an unfavorable effect in the design of fracturing-related rock
+engineering. The SENDB specimens made of sandstone were tested in a full range of mixed modes from pure
+mode I to pure mode II. The micro-crack zones(MFZ) were theoretically estimated based on the criterion of
+收稿日期：2017–04–18；修回日期：2017–06–14
+基金项目：四川省应用基础研究计划(2015JY0280)；国家重点研发计划(2016YFC0600702)
+Supported by the Basic Research Project of S&T Department of Sichuan Province(Grant No. 2015JY0280) and State Key Research Development Program of
+China(Grant No. 2016YFC0600702)
+作者简介：孙 欣(1993–)，女，2015 年毕业于淮阴工学院土木工程专业，现为硕士研究生，主要从事岩石断裂力学方面的研究工作。E-mail：
+1145395890@qq.com。通讯作者：任 利(1987–)，男，现为博士研究生、讲师。E-mail：renli-scu@hotmail.com
+DOI：10.13722/j.cnki.jrme.2017.0430
+
+
+===== PAGE 2 =====
+第36卷 第12期 孙 欣等：基于SENDB试样的砂岩复合脆性断裂行为研究 • 2885 •
+generalized maximum tangential stress (GMTS). Under the mode-I dominated loadings，the maximum MFZ was
+found in the middle of the specimen and the minimum MFZ on the sample surface. While for the mode-II
+dominated fractures，the size of the MFZ on sample surface is much larger than that in the middle of the sample.
+The critical radius of the MFZ for mode I fracture was much smaller than that for mode II fracture， indicating
+that the critical radius r of the MFZ in the crack propagation direction was not an invariant. It is obvious that the
+0
+hypothesis of a constant r adopted by the GMTS criteria is questionable.
+0
+Key words：rock mechanics；single edge notched deep beam specimen；fracture toughness；mixed-mode fracture；
+micro-crack zone
+长度实现从纯I型到纯II型整个复合断裂区间的断裂
+1 引 言 测试。罗 毅等[17]对SENDB试样的裂尖断裂参数进
+行了数值标定，然而其在计算中采用的是二维模型；
+岩石 I 型断裂问题已得到学界广泛重视与研 在实验研究前，本文首先对SENDB试样尖端断裂参
+究[1-3]，然而，实际工程中岩石裂缝却多为复合型扩 数进行了三维标定，并与罗毅等的结果进行了对比。
+展[4-7]。因此，对岩石复合断裂行为的研究具有重要 岩石复合断裂准则是分析工程岩体内在破断机
+的实践价值。 制的重要理论，最为常用的主要有最大周向应力
+岩石复合断裂韧度是利用断裂力学解决岩石工 (MTS)理论[20]、最小应变能密度(MSED)理论[21]和最
+程问题的核心参数[8]，岩石断裂韧度室内测试是将 大能量释放率(MERR)理论[22]等。它们被用来判断
+断裂力学引入岩石力学的基础；开展岩石断裂韧度 裂缝是否达到扩展条件和裂缝扩展方向。然而，上
+测试方法研究是准确获取岩石断裂韧度值的重要前 述理论较难预测II型为主的岩石复合断裂强度[23]。
+提，也是进行岩石断裂力学理论和应用探索的重要 检测断裂准则能否准确预测复合断裂的关键指标即
+途径。根据试样裂缝形态，可分为人字型(或V型)类 是断裂韧度比，即 K /K ；若该指标与测试的 I/II
+IIc Ic
+试样和直切槽类试样。人字形类试样主要有短圆棒 型断裂韧度比值一致，则能准确估计材料的复合断
+(SR)试样[9]、人字形切槽三点弯曲圆棒(CB)试样[10]、 裂强度；若理论韧度比大于实测值，则会高估材料
+人字形切槽巴西圆盘(CCNBD)试样[11-12]、人字形切 强度；若理论韧度比小于实测值，则会低估材料断
+槽半圆盘弯曲(CNSCB)试样[13]等；直切槽类试样则 裂强度。其中，MTS准则的理论断裂韧度比为0.87；
+包括了穿透直裂缝巴西圆盘(CSTBD)试样[14]、穿透直 MERR则是0.63；MSED准则在泊松比取0.25时的
+切槽半圆盘弯曲(SCB)试样[15]、平台巴西圆盘(FBD) 理论断裂韧度比为1.07。显然，当材料断裂韧度比
+试样[16]和单边切槽深梁(SENDB)试样[17]等。对于直 “碰巧”与其中某个理论预测值接近时，则该理论
+切槽类试样，国际上一般的做法是在平面模型中利 可以很好地估计其强度；反之，必定高估(低估)材
+用解析或者数值的办法对裂缝尖端的断裂参数(即 料II型及以II型为主的复合断裂强度。
+形状系数或形状因子)进行理论确定或数值标定，然 根据线弹性断裂力学的观点，当趋于裂缝尖端
+后利用获得的形状系数以及实验测试的峰值载荷计 时，拉应力(或应变能等物理量)必然会超过岩石抗
+算岩石断裂韧度。M. R. M. Aliha等[18]指出，在二维 拉强度(或应变能等物理量的临界值)，裂缝尖端必
+模型中计算得到的断裂参数仅与试样构形、载荷条 定存在微破裂区。因此，讨论岩石裂缝尖端微破裂
+件(含支座方式与距离)以及裂纹长度有关，与岩石种 区是研究岩石复合断裂行为的一个重要方面，也是
+类无关。然而，不同岩石有不同泊松比 υ，因此， 正确使用 MTS、MSED 和 MERR 等理论的前提。
+三维效应必然使得计算得到的断裂参数应与岩石力 事实上，从数学角度看，上述理论都假设了一个以
+学性质有关，进而可能导致使用二维模型确定的断 K 和 K 构成的特征参数 K 在某个以破裂区尺寸r
+I II 0
+裂参数计算岩石断裂韧度存在较大误差。同时，戴 峰 为半径的圆周上寻找其最大值来确定裂缝扩展方向
+等[19]指出传统的岩石断裂试验难以直观地反映试样 ，进一步计算在方向该参数的大小并与I型断
+0 0
+内部断裂情况，其真实破裂过程还需研究。本文采 裂时该参数的临界值作比较求得破坏载荷，且r 通
+0
+用罗 毅等[17]新近提出的 SENDB 试样对砂岩复合 常被假定为不变量与载荷复合度M 无关[24]。因此，
+e
+断裂行为进行研究，该试样长宽比为 2.0，在三点弯 参数K在扩展方向上也独立于r ，并会导出一个
+0 0
+曲加载下，可通过调整支座间距、裂缝倾角和裂缝 与岩石种类的无关的理论断裂韧度比；毫无疑问，
+
+
+===== PAGE 3 =====
+• 2886 • 岩石力学与工程学报 2017年
+不同岩石的断裂韧度比一般不同。A. Seweryn P πa  a d 
+K  Y  ， ， (1)
+等[25-27]认为没有考虑非奇异T应力也是传统断裂力  2WB W W 
+学理论不能很好预测实验结果的原因。为此，A.
+P πa  a d 
+Seweryn[25]对MTS和MERR准则进行修正，其中， K  Y  ， ， (2)
+II 2WB IIW W 
+修正的 MTS 准则表明线弹性材料中的脆性断裂由
+奇异应力场和非奇异应力场共同决定。之后，D. J. T  P T*   a ， d ，   (3)
+Smith 等[26-27]对 T 应力在复合断裂中的影响进一步 2WB W W 
+讨论，提出了广义 MTS(GMTS)准则，并得到了广 式中：Y I ，Y II 和T*分别为I型、II型量纲一化的SIFs
+泛使用。在GMTS理论中，为顺利求得裂缝扩展角 和 T 应力，亦即形状系数。为了有效地使用 SENDB
+须先假定r ；一般地，通过引入断裂过程区(FPZ) 试样开展岩石 I/II 复合脆性断裂研究，需要对不同
+0
+的尺寸作为核心区的大小，且该值与载荷复合度无 加载条件下的量纲一化的SIFs和T*进行标定。
+关，为材料常数。然而在实际应用中，GMTS理论 2.2 裂纹尖端断裂参数理论计算方法
+使用最大主应力模型求得的FPZ半径r 也往往不能 数值上，通过守恒积分计算应力强度因子对网
+0
+获得令人满意的预测结果，通常使用多个r 拟合实 格划分依赖性不大，故被广泛使用。J. F. Yau等[30]
+0
+验数据[28-29]。因此，GMTS理论中r 的取值必须得 在 J 积分基础上发展的 M 积分就可用于裂尖 SIFs
+0
+到理论与实验的证实。为此，本文利用GMTS准则 计算。对于三维问题，J积分[31]为
+从理论上研究了裂缝尖端三维微破裂区，重点分析
+ u q
+了岩石微破裂区与载荷复合度之间的关系，以此为 J    i W*  dV (4)
+V ij x 1j x
+基础探讨了现有理论在岩石复合断裂行为预测中存
+式中： 为克罗狄克符号，W*为应变能函数，q
+在的问题，为科学使用相关理论奠定了基础。 1j
+为光滑函数，V 为积分域。J 积分与应力强度因子
+还存在如下关系：
+2 SENDB 试样断裂参数三维标定
+1-2 1-2 1
+J  K2  K2  K2 (5)
+E I E II E III
+2.1 SENDB试样
+假设材料是线弹性的，则易知：
+如图1所示，SENDB试样宽为W，长为宽的2
+ (1) (2) (6)
+倍，厚度为 B，裂缝长度为 a，裂缝倾角为，支 ij ij ij
+ (1) (2) (7)
+座间距为2d。在三点弯曲试验中，可通过改变裂缝 ij ij ij
+倾角获得不同载荷复合度。当= 0°时，为纯I型 u u(1) u(2) (8)
+i i i
+加载；随着裂缝倾角的增加，II 型荷载出现并逐 K K(1) K(2) (9)
+i i i
+步增加，当增加至一定角度，纯II型加载出现。 式(6)～(9)中，上标(1)和(2)表示 2 种独立的线
+可以看出，载荷复合度与裂缝倾角、裂缝长度 a 弹性平衡状态。将式(9)代入式(5)，则有
+和支座间距2d有关。 J  J(1) J(2) M(1， 2) (10)
+其中，
+W W
+1-2 1-2 1
+P J(1)  (K(1))2  (K(1))2  (K(1))2 (11)
+E I E II E III
+1-2 1-2 1
+J(2) (K(2))2  (K(2))2  (K(2))2 (12)
+E I E II E III
+1-2 1-2
+M(1， 2) 2 K(1)K(2)  K(1)K(2) 
+ E I I E II II
+1 
+图1 SENDB试样
+E
+K
+I
+(
+I
+1
+I
+)K
+I
+(
+I
+2
+I
+)
+ 
+(13)
+Fig.1 SENDB specimen
+根据式(10)可知，为了求得3个应力强度因子，
+需要 3 个方程。可假设(1)状态就是待求的真实平
+在荷载 P 作用下，SENDB 试样 I 型和 II 型应 衡状态，状态(2)是虚拟弹性平衡状态。进一步用状
+力强度因子(SIF)K，K 和非奇异T应力可表示为 态(2a)：[K(2a) 1，K(2a) 0，K(2a) 0]；状态(2b)：
+I II I II III
+W
+B
+a 裂纹
+d d
+
+
+===== PAGE 4 =====
+第36卷 第12期 孙 欣等：基于SENDB试样的砂岩复合脆性断裂行为研究 • 2887 •
+[K(2b)0，K(2b)1，K(2b)0]；状态(2c)：[K(2c)0， 支座半间距与试样宽度之比d/W取0.5，0.6，0.7和
+I II III I
+K(2c) 0，K(2c) 1]分别代替状态(2)，进而构造 3 0.8。试样厚度为0.4倍试样长度72 mm。参考荷载
+II III
+个方程求得 P = 17 kN，弹性模量和泊松比取值均与后续研究中
+K(1)  E M(1， 2a) (14) 的砂岩一致，即E = 3.9 GPa，= 0.261。通过数值
+I 2(1-2)
+计算得到SIF和T应力后，根据式(1)～(3)反算Y，
+I
+E
+K(1)  M(1， 2b) (15) Y II 和T*。图3为SENDB试样在d/W = 0.5，a/W =
+II 2(1-2)
+0.4， = 0时沿裂纹厚度方向I型量纲一化的应力
+E
+K(1)  M(1， 2c) (16) 强度因子分布曲线。
+III 2(1)
+3.0
+可见，只要求出 M(1，2a)，M(1，2b)和 M(1，2c)即获
+2.5
+得待求的 3 个应力强度因子。为此，将式(6)～(8)
+2.0
+代入式(4)，则有
+1.5
+ u(2) u(1) q
+M(1， 2)  (1) i (2) i W*(1， 2)  dV 1.0
+V ij x ij x 1j x
+0.5
+(17)
+0.0
+0 12 24 36 48 60 72
+其中，
+裂纹前沿/mm
+W*(1， 2) (1)(2) (2)(1) (18) 图3 I型量纲一化的应力强度因子顺裂纹前沿分布曲线
+ij ij ij ij
+Fig.3 Mode I dimensionless SIF along front crack
+显然，利用M积分即可计算出来3个应力强度
+因子来。本文所使用的三维断裂分析软件FRANC3D 与M. R. M. Aliha和H. Saghafi[34]中得到的量纲
+正是利用这样一种办法求解裂尖应力强度因子。对 一化的SIFs分布图类似，本文计算得到的I型量纲
+于 T 应力，FRANC3D用的是 T 应力求解的一般办 一化的应力强度因子分布曲线同样是试件中部位置
+法，可参阅N. Toshio等[32-33]的研究。 最大，向外逐渐减小；中间80%的值变化很小，在
+2.3 SENDB试样量纲一化的SIFs和T*数值标定 接近试件表面位置由于受边界影响，SIF变化较大。
+本文中，FRANC3D 承担网格划分、SIFs 和 T M. R. M. Aliha和H. Saghafi[34]在SCB试样计算裂纹
+应力的计算工作；ANSYS 则负责划分网格后的模型 沿厚度方向量纲一化的 SIF 时，用厚度方向中间
+计算。FRANC3D对围绕在裂缝尖端的 2 个单元环进 80%的数值取平均值。与之类似，本文所有计算结
+行 M 守恒积分计算，积分域为一个 15 节点奇异楔 果均取中间80%区域的平均值，结果见图4～6。
+形单元的内环和一个20节点六面体单元的外环。同
+时，由于 FRANC3D 的自适应网格划分技术，裂纹
+尖端周围布置有第三个六面体单元环，但它不参与
+积分计算。图2为= 0°，a = 36 mm的SENDB试
+样有限元网格划分。
+(a) a/W = 0.4
+图2 SENDB试样计算模型的网格划分
+Fig.2 Typical finite-element mesh of a SENDB specimen
+本次数值计算中，试件长度L = 180 mm，试件
+宽度W = 90 mm，裂缝长度与试样宽度之比a/W取
+0.4，0.5和0.6，裂缝倾角取0°，5°，10°，15°，
+20°，25°，30°，35°，40°，45°，50°，55°和60°，
+(b) a/W = 0.5
+Y I
+9
+7
+5
+3
+1
+－1
+0 10 20 30 40 50 60
+Y I
+d/W = 0.5
+d/W = 0.6
+d/W = 0.7
+d/W = 0.8
+/(°)
+9
+7
+5
+3
+1
+－1
+0 10 20 30 40 50 60
+Y I
+P
+d/W = 0.5
+d/W = 0.6
+d/W = 0.7
+d/W = 0.8
+/(°)
+
+
+===== PAGE 5 =====
+• 2888 • 岩石力学与工程学报 2017年
+9
+7
+5
+3
+1
+－1
+0 10 20 30 40 50 60
+(a) a/W = 0.4
+(c) a/W = 0.6
+图4 I型量纲一化的应力强度因子与a/W和d/W的关系
+Fig.4 Y for different values of a/W and d/W
+I
+(b) a/W = 0.5
+(a) a/W = 0.4
+(c) a/W = 0.6
+图6 量纲一化的非奇异应力T*与a/W和d/W的关系
+Fig.6 T* for different values of a/W and d/W
+从图 4 可以看出，裂缝倾角在 0°～60°范围
+(b) a/W = 0.5
+时，SENDB 试样的 I 型量纲一化的应力强度因子 Y
+I
+随着的增大而减小。在本文的研究范围中，d/W越
+大，Y 越大，这是因为支座间距越大，裂缝尖端的
+I
+弯矩就越大，裂缝就更容易张开。同时，相对裂缝
+长度 a/W 越大，曲线越陡峭，即 Y 对越敏感。当 I
+Y = 0时，此裂缝倾角下无I型载荷，只需Y ≠ 0
+I II
+就能实现纯II型加载。图7为d/W = 0.7时，I型量
+纲一化的应力强度因子与a/W的关系，即纵向对比
+图 4(a)～(c)。可以发现存在特定的角度值，当小
+于此值时，Y 随相对裂缝长度a/W的增大而增大，
+(c) a/W = 0.6 I
+图5 II型量纲一化的应力强度因子与a/W和d/W的关系
+当大于此角度值，Y
+I
+随a/W的增大而减小并先减
+Fig.5 Y for different values of a/W and d/W 小到负值。这表明相同的支座间距比时，裂缝长度
+II
+Y I
+d/W = 0.5
+d/W = 0.6
+d/W = 0.7
+d/W = 0.8
+/(°)
+0.5
+d/W = 0.5
+0.0 d/W = 0.6
+d/W = 0.7
+－0.5 d/W = 0.8
+－1.0
+－1.5
+－2.0
+0 10 20 30 40 50 60
+/(°)
+Y II
+0.5
+d/W = 0.5
+0.0 d/W = 0.6
+d/W = 0.7
+－0.5 d/W = 0.8
+－1.0
+－1.5
+－2.0
+0 10 20 30 40 50 60
+/(°)
+Y II
+0.5
+d/W = 0.5
+0.0 d/W = 0.6
+d/W = 0.7
+－0.5 d/W = 0.8
+－1.0
+－1.5
+－2.0
+0 10 20 30 40 50 60
+/(°)
+Y II
+5
+4
+3
+2
+1
+0
+－1
+－2 0 10 20 30 40 50 60
+/(°)
+*T
+d/W = 0.5
+d/W = 0.6
+d/W = 0.7
+d/W = 0.8
+5
+4
+3
+2
+1
+0
+－1
+－2
+0 10 20 30 40 50 60
+/(°)
+*T
+d/W = 0.5
+d/W = 0.6
+d/W = 0.7
+d/W = 0.8
+5
+4
+3
+2
+1
+0
+－1
+－2
+0 10 20 30 40 50 60
+/(°)
+*T
+d/W = 0.5
+d/W = 0.6
+d/W = 0.7
+d/W = 0.8
+
+
+===== PAGE 6 =====
+第36卷 第12期 孙 欣等：基于SENDB试样的砂岩复合脆性断裂行为研究 • 2889 •
+9
+a/W = 0.4
+7 a/W = 0.5
+a/W = 0.6
+5
+3
+－1
+1
+0 10 20 30 40 50 60
+/(°)
+图7 d/W = 0.7时，I型量纲一化的应力强度因子与a/W的
+关系
+(a) 二、三维数值模型计算的YI
+Fig.7 Y for different values of a/W in the case of d/W = 0.7 I
+越长，实现纯II型加载的裂缝倾角越小。若相对裂
+缝长度a/W较小，而支座间距比d/W较大时，无论
+如何增加，Y 均大于 0，即 I 型载荷始终存在，
+I
+纯II型加载无法实现。
+从图5可以看出，当裂缝倾角为0时，由于荷
+载和试样结构的对称性，实现纯 I 型加载，II 型量
+纲一化的应力强度因子Y 始终为0。随着裂缝倾角
+II
+的增加，II 型加载开始出现并逐渐增大，并且一
+(b) 二、三维数值模型计算的YII
+般都经历了从0增大到某个值再减小的过程(“－”
+只表示方向相反)。同时，支座间距比 d/W 对 II 型
+量纲一化的应力强度因子Y 影响不大，尤其在裂缝
+II
+倾角较小时，II 型量纲一化的应力强度因子 Y
+II
+几乎与 d/W 无关。并且，当 Y 取得最大值时，相
+II
+应的对应的Y 往往大于0，也就是说纯II型加载
+I
+时的 II 型量纲一化的应力强度因子 Y 并不是它的
+II
+最大值。
+图6展现了非奇异项T应力与不同裂缝长度比
+a/W和支座间距比d/W的关系，从中可以看出，裂 (c) 二、三维数值模型计算的T*
+缝长度比a/W越大，支座间距比d/W对T应力的影 图8 d/W = 0.5时，二、三维模型的量纲一化的SIFs
+响越大。随着裂缝倾角的增加，T 应力的量纲一
+和T*对比
+Fig.8 The dimensionless SIFs and T-stress for 2D and 3D
+化的因子T*先较小后增加，逐渐从压应力变为拉应
+numerical models for typical case of d/W = 0.5
+力。
+与罗 毅等[17]对 SENDB 试样的二维标定结果 变化曲线越陡峭。从图 8(b)中看出，二、三维模型
+对比，可以发现Y，Y 和T*的变化趋势一致。但相 计算得到的结果接近，三维模型计算出的Y 普遍较
+I II II
+比二维模型，三维模型计算出结果都较之更大。例 大，随着裂纹倾角的增加，差值先增大后减小。
+如，图8展示了d/W = 0.5时，二、三维数值模型计 从图 8(c)中看出，纯 I 型加载下，三维模型计算出
+算得到的量纲一化的SIFs和T*随角度变化值，此结 的T*较大，随着裂纹倾角的增加，二、三维模型
+果与M. R. M. Aliha和H. Saghafi[34]所得趋势类似。 计算结果逐渐接近。
+从图 8(a)中看出，对于本文研究的砂岩，纯 I 型加 必须指出的是，对本文研究的砂岩而言，尽管
+载下三维模型计算出的Y 较大，随着裂纹倾角的 在某些角度下，二维与三维模型计算的结果相差不
+I
+增加，二者差值逐步减小；同时，相对裂缝长度a/W 大，但二维模型无法把握实验中的裂纹尖端真实应
+越大，纯 I 型加载下差值越大，差值随裂纹倾角的 力强度因子分布，尤其是接近试件表面的部分，这
+Y I
+5
+4
+3
+2
+1
+0
+－1
+0 10 20 30 40 50 60
+/(°)
+Y I
+3D，a/W = 0.4
+2D，a/W = 0.4[17]
+3D，a/W = 0.5
+2D，a/W = 0.5[17]
+3D，a/W = 0.6
+2D，a/W = 0.6[17]
+0.0
+－0.4
+－0.8
+－1.2
+－1.6
+0 10 20 30 40 50 60
+/(°)
+Y II
+3D，a/W = 0.4
+2D，a/W = 0.4[17]
+3D，a/W = 0.5
+2D，a/W = 0.5[17]
+3D，a/W = 0.6
+2D，a/W = 0.6[17]
+4
+3
+2
+1 3D，a/W = 0.4
+2D，a/W = 0.4[17]
+0 3D，a/W = 0.5
+2D，a/W = 0.5[17]
+3D，a/W = 0.6
+－1
+2D，a/W = 0.6[17]
+－2
+0 10 20 30 40 50 60
+/(°)
+*T
+
+
+===== PAGE 7 =====
+• 2890 • 岩石力学与工程学报 2017年
+给准确分析实验中的破坏机制带来了不便。此外，
+从该结果也可推断得知，由于试件中间部位拥有最 3 裂纹尖端微破裂区估计
+大的SIF，中间部分可能先于试件表面起裂。图3，
+9为SENDB试样在d/W = 0.5，a/W = 0.4，β = 0°时 3.1 砂岩复合断裂实验
+沿裂纹厚度方向Y 和T*分布曲线。图10为SENDB 本文选用长180 mm×宽90 mm×厚72 mm的砂
+I
+试样在d/W = 0.5，a/W = 0.4，= 45°时沿裂纹厚度 岩 SENDB 试样进行复合断裂测试。先用切割机将
+方向 Y 分布曲线。从图 3，9，10 中可知，Y，Y 大岩块切割成比所需尺寸略大的小岩块，用磨床将
+II I II
+和 T*在裂纹前沿并不是一个定值。Y 和 Y 靠近试 岩块一面磨平，将已磨平的面作基准面打磨试样背
+I II
+样表面变化较大，试样中部较为平缓；T*中间小两 面。当形成2个平行面后，用虎钳夹住岩块打磨两
+边大，变化较为陡峭。Y，Y 和T*是影响断裂的重 个侧面，重复该步骤将试样6个面打磨完成。切缝
+I II
+要参数，其中，T*随裂纹前沿变化较大，而 T应力 时在试样表面划线校核，用固定虎钳配合划线来引
+对断裂韧度和裂纹扩展路径有影响[35]，这使得试样 导进刀，如图11所示。刀片厚度0.5 mm、直径20
+内部断裂情况区别于表面，仅使用二维分析并不能 mm，每次进刀4 mm，使裂缝嘴宽小于1 mm。本
+真实说明试样断裂情况。从图8看，二维分析与三 次实验支座间距比d/W = 0.5，相对裂缝长度a/W =
+维分析差别不大，但由于文中取裂纹前沿断裂参数 0.4，裂纹倾角为0°(纯I型加载)，10°，20°，30°
+中间 80%的平均值标定，所以 Y 和 Y 波动较大的 和45.9°(纯II型加载)。纯I型和纯II型每组5个试
+I II
+边缘区域没有很好的体现；同样地，T*虽然变化较 样，其他角度每组3个试样，共制备5组19个试样。
+陡峭但均值与二维分析相差不大。本文采用的
+SENDB试样厚度是长度的0.4倍，而试样厚度与泊
+松比对断裂参数也有显著影响。M. R. M. Aliha和
+H. Saghafi[34]指出K，K 和T应力随着泊松比的增
+I II
+加而增加；T应力随着试样厚度的增加而减小。
+2.5
+2.0
+图11 裂缝切割
+1.5 Fig.11 Crack cutting process
+1.0 如图12所示，砂岩SENDB试样I/II复合断裂试
+验使用传统的三点弯夹具，并借助MTS 815 Flex test
+0.5
+GT 岩石力学系统展开实验。采用LVDT 控制加载，
+为了避免动态效应，加载速率设置为0.03 mm/min。
+0.0
+0 12 24 36 48 60 72
+图9 T*顺裂纹前沿分布曲线
+Fig.9 T* along front crack
+图12 SENDB三点弯曲试验
+Fig.12 Three point bending test of SENDB specimens
+实验前在试样表面画辅助线，分别对准夹具的
+3 根圆棒中心，并用宽度合适的直尺把试样平推至
+图10 II型无量纲应力强度因子顺裂纹前沿分布曲线
+Fig.10 Mode II dimensionless SIF along front crack
+理想位置。试样安放后，控制MTS调整微小位移，
+*T
+裂纹前沿/mm
+2.0
+1.6
+1.2
+0.8
+0.4
+0.0
+0 12 24 36 48 60 72
+裂纹前沿/mm
+Y II
+冷却水管
+铣床刀头
+SENDB试件
+0.5 mm厚的刀具
+裂缝校准线
+LVDT
+支座
+刻度尺
+
+
+===== PAGE 8 =====
+第36卷 第12期 孙 欣等：基于SENDB试样的砂岩复合脆性断裂行为研究 • 2891 •
+使上端压头与试样有轻微接触。之后再检查试样安 K ，K 。 为
+Ic IIc 
+放，确认无误后把LVDT移到所需位置并且安装完
+1 K   3
+毕。表1展示了SENDB试样复合断裂的测试结果，   = 2πr   4 I   3cos 2 cos 2   
+30–1 号试样因操作失误使试样在预加载过程中破
+K   3
+坏，其中，P 为试验中记录的峰值荷载。 II 3sin 3sin  Tsin2 (20)
+cr 4  2 2 
+裂纹扩展方向的临界半径r 可以表示为
+表1 砂岩SENDB试样复合断裂测试结果 0 0
+Table 1 Results of I/II mixed-mode fracture tests on SENDB r 2r
+c 0， c＜0；r r() (21)
+specimens made of sandstone  2 0 c 0
+试件编号 /(°) Pcr/kN 利用I型断裂韧度，当
+0
+= 0°时，MFZ的最大
+0–1 0.0 5.360 半径为
+0–2 0.0 5.845 2
+1 K 
+0–3 0.0 5.366 r 0  2π   I
+t
+c   (22)
+0–4 0.0 5.607
+式(22)在GMTS准则中应用广泛。
+0–5 0.0 5.345
+图13展示了裂纹倾角为0°，10°，20°，30°
+10–1 10.0 5.926
+和45.9°时三维MFZ。由图13可知，随着裂纹倾角
+10–2 10.0 5.688
+的增加，裂纹扩展方向的临界半径r 不断增加。
+10–3 10.0 5.990 0
+在纯 II 型加载下，试样表面最大 MFZ 半径大概是
+20–1 20.0 6.107
+纯I型的13倍；试样中部最大MFZ半径大概是纯
+20–2 20.0 6.626
+I 型的 6 倍。但是随着裂缝倾角的增加(从纯 I 型到
+20–3 20.0 6.675
+纯 II 型加载)，微破裂区临界半径从试样中部处最
+30–1 30.0 –
+大，越靠近表面越小；变为试样中部处最小，越靠
+30–2 30.0 7.616
+近表面越大。
+30–3 30.0 6.605
+45.9–1 45.9 11.304
+45.9–2 45.9 10.787
+45.9–3 45.9 10.563
+45.9–4 45.9 10.234
+45.9–5 45.9 10.172
+3.2 基于GMTS准则的砂岩微破裂区研究 裂缝
+在GMTS准则下，当半径r趋于0时，切向应
+力 趋于无穷。因此，在裂纹尖端一定存在一个
+ 裂缝
+微破裂区(MFZ)；当到达峰值荷载时，该MFZ在各
+(a)= 0°
+个方向上的半径都将达到最大。由点应力的观点可
+知，MFZ 的边界可通过 为岩石抗拉强度的点求
+
+得[36]。因此，根据 GMTS 准则，MFZ 的临界半径
+r 为
+c
+K  3K  2
+I cos (1cos) II sin (1cos)
+2 2 2 2
+r ()
+c 2π( Tsin2)2
+t
+裂缝
+(19)
+式中：K，K 为复合型加载下的临界应力强度因子， 裂缝
+I II
+是应力强度因子的组合，而不是 I，II 型断裂韧度 (b)= 10°
+
+
+===== PAGE 9 =====
+• 2892 • 岩石力学与工程学报 2017年
+持。为进一步对比进行说明，利用GMTS理论对II
+型加载下的临界载荷进行了理论预测。当r = 2.40
+0
+mm 时，由式(19)和(21)可得= 48.7°，再由式(2)
+0
+和(20)可进一步得到P = 25.991 kN，可见GMTS
+cr
+理论严重高估了砂岩的断裂强度。同样地，当 r =
+0
+14.91 mm时，= 87.0°，P = 22.280 kN，同样严
+0 cr
+重高估了砂岩的强度。若取r = 2.12 mm，= 45.9°，
+裂缝 0 0
+P = 10.355 kN，与实验结果一致。所以，利用GMTS
+cr
+裂缝
+准则时，临界半径r 的选取必须谨慎，而且没有理
+0
+论取值(因为现有理论取值并不合理)，所以现有文
+(c)= 20°
+献都是尝试多个值进而找到最符合要求r 。
+0
+4 结 论
+本文对 SENDB 试样的形状因子进行了三维标
+定，并基于 SENDB 试样开展了从纯 I型到纯 II 型
+的砂岩复合断裂测试，从理论上研究了 SENDB 砂
+裂缝
+岩试样裂纹尖端的三维微破裂区。研究表明：
+裂缝 (1) 对于SENDB 试样，三维数值计算获得的几
+何因子与二维数值计算所得结果变化趋势一致；但
+(d)= 30°
+相比二维数值计算，三维数值计算出的结果更大。
+(2) 纯I型加载前，SENDB试样微破裂区范围
+在试件中部最大，试件表面最小；纯II型加载时，
+微破裂区范围在试件中部最小，试件表面最大；可
+见，为更细致地分析岩石复合断裂行为宜采用三维
+计算模型。
+(3) 根本上否定了GMTS准则所采用的不变量
+r (2π)1(K /)2，建议在利用GMTS准则时，
+0 Ic t
+谨慎选取临界半径r 。由于本文还不能给出选取
+0
+临界半径的理论原则，将在以后的研究中继续探
+裂缝 裂缝
+索。
+(e)= 45.9°
+参考文献(References)：
+图13 裂纹尖端微破裂区的尺寸与形状
+Fig.13 The size and shape of crack tip micro-crack zone
+[1] 徐纪成，刘大安. 岩石断裂韧度的国际联合试验研究[J]. 中南工业
+GMTS准则中，如前所述，为预测断裂扩展方 大学学报，1995，26(3)：310–313.(XU Jicheng，LIU Daan.
+向和断裂强度，临界半径r 被取作定值；且起裂角 International joint experiment study for the fracture toughness of rock
+0
+随着临界半径r 的增大而增大。但用厚度方向中 materials[J]. Journal of Central South University of Technology，
+0 0
+间 80%的数值取平均值，并由式(19)和(21)计算可 1995，26(3)：310–313.(in Chinese))
+知，试样最大MFZ半径分别是2.40，2.55，2.76， [2] 张 盛，李小军，李大伟. 岩石Ⅰ型断裂韧度测试技术和理论研究
+3.19，14.91 mm，也即是 r 不是常数，因此，在 综述[J]. 河南理工大学学报：自然科学版，2009，28(1)：33–38.
+0
+GMTS 准则中，对于所有的复合载荷均取 r = (ZHANG Sheng，LI Xiaoju，LI Dawei. A review of test technique and
+0
+[1/(2π)](K /)2作为常量缺乏理论与实验的支 theory of mode I rock fracture toughness[J]. Journal of Henan
+Ic t
+
+
+===== PAGE 10 =====
+第36卷 第12期 孙 欣等：基于SENDB试样的砂岩复合脆性断裂行为研究 • 2893 •
+Polytechnicuniversity：Natural Science，2009，28(1)：33–38.(in 68(12)：C325–C327.
+Chinese)) [12] 贾学明，王启智. 标定ISRM岩石断裂韧度新型试样CCNBD的应
+[3] 崔振东，刘大安，安光明，等. 岩石Ⅰ型断裂韧度测试方法研究进 力强度因子[J]. 岩石力学与工程学报，2003，22(8)：1 227–
+展[J]. 测试技术学报，2009，23(3)：189–196.(CUI Zhengdong， 1 233.(JIA Xueming，WANG Qizhi. Calibration of stress intensity
+LIU daan，AN Guangming，et al. Research progress in mode-I fracture factor for new type of fracture toughness specimen CCNBD suggested
+toughness testing methods for rocks[J]. Journal of Test and by ISRM[J]. Chinese Journal of Rock Mechanics and Engineering，
+Measurement Technology，2009，23(3)：189–196.(in Chinese)) 2003，22(8)：1 227–1 233.(in Chinese))
+[4] 郑安兴，罗先启. 压剪应力状态下岩石复合型断裂判据的研究[J]. [13] KURUPPU M. Fracture toughness measurement using chevron
+岩土力学，2015，36(7)：1 892–1 898.(ZHENG Anxing，LUO Xianqi. notched semi-circular bend specimen[J]. International Journal of
+Research on combined fracture criterion of rock under compression- Fracture，1997，86(4)：33–38.
+shear stress[J]. Rock and Soil Mechanics，2015，36(7)：1 892– [14] AWAJI H，SATO S. Combined mode fracture toughness measurement
+1 898.(in Chinese)) by the disk test[J]. Journal of Engineering Materials and Technology，
+[5] 傅 钢，李 贺，鲜学福，等. 压剪应力状态下脆性岩石复合断裂 1978，100(2)：175–182.
+准则的研究[J]. 重庆大学学报，1990，(2)：73–78.(FU Gang，LI He， [15] CHONG K P，KURUPPU M D. New specimen for fracture toughness
+XIAN Xuefu，et al. Then mixed mode fracture criterion of brittle rock determination for rock and other materials[J]. International Journal of
+under compression-shear stress state[J]. Journal of Chongqing Fracture，1984，26(2)：59–62.
+University，1990，(2)：73–78.(in Chinese)) [16] WANG Q Z，XING L. Determination of fracture toughness KIC by
+[6] 冯 峰，王启智. 大理岩 I–II 复合型动态断裂的实验研究[J]. 岩 using the flattened Brazilian disk specimen for rocks[J]. Engineering
+石力学与工程学报，2009，28(8)：1 579–1 586.(FENG Feng，WANG Fracture Mechanics，1999，64(2)：193–201.
+Qizhi. An experimental study of mixed-mode I-II dynamic fracture of [17] 罗 毅，任 利，谢凌志，等. 岩石I/II复合断裂韧度测试的单边
+marble[J]. Chinese Journal of Rock Mechanics and Engineering， 切槽深梁试件：数值分析与标定[J]. 岩石力学与工程学报，2016，35(2)：
+2009，28(8)：1 579–1 586.(in Chinese)) 3 633–3 643.(LUO Yi，REN Li，XIE Lingzhi，et al. Single edge
+[7] 任 利，谢和平，谢凌志，等. 基于断裂力学的裂隙岩体强度分析 notched deep beam specimen to test I/II mixed-mode fracture toughness of
+初探[J]. 工程力学，2013，30(2)：156–162.(REN Li，XIE Heping， rock：numerical analysis and calibration[J]. Chinese Journal of Rock
+XIE Lingzhi，et al. Preliminary study on strength of cracked rock Mechanics and Engineering，2016，35(2)：3 633–3 643.(in Chinese))
+specimen based on fracture mechanics[J]. Engineering Mechanics， [18] ALIHA M R M，HOSSEINPOUR G R，AYATOLLAHI M R.
+2013，30(2)：156–162.(in Chinese)) Application of cracked triangular specimen subjected to three-point
+[8] 陈建国，邓金根，袁俊亮，等. 页岩储层I型和II型断裂韧性评价 bending for investigating fracture behavior of rock materials[J]. Rock
+方法研究[J]. 岩石力学与工程学报，2015，34(6)：1 101–1 105. Mechanics and Rock Engineering，2013，46(5)：1 023–1 034.
+(CHEN Jianguo，DENG Gingen，YUAN Juliang，et al. Determination [19] 戴 峰，魏明东，徐奴文，等. 岩石断裂韧度CCNSCB方法渐进
+of fracture toughness of modes I and II of shale formation[J]. Chinese 破坏机制与无量纲应力强度因子宽范围标定[J]. 岩土力学，2016，
+Journal of Rock Mechanics and Engineering，2015，34(6)：1 101– 37(11)：3 215–3 223.(DAI Feng，WEI Mingdong，XU Nuwen，et al.
+1 105.(in Chinese)) Progressive fracture mechanism of CCNSCB rock fracture toughness
+[9] BARKER L M. A simplified method for measuring plane strain specimensand calibration of wide-range dimensionless stress intensity
+fracture toughness[J]. Engineering Fracture Mechanics，1977，9(2)： factors[J]. Rock and Soil Mechanics，2016，37(11)：3 215–3 223.(in
+361–369. Chinese))
+[10] OUCHTERLONY F. Suggested methods for determining the fracture [20] ERDOGAN F，SIH G C. On the crack extension in plates under plane
+toughness of rock[J]. International Journal of Rock Mechanics and loading and transverse shear[J]. Journal of Basic Engineering，1963，
+Mining Sciences，1988，25(2)：71–96. 85(4)：519–525.
+[11] SHEITY D K，ROSENFIELD A R，DUCKWORTH W H. Fracture [21] SIH G C. Strain-energy-density factor applied to mixed mode crack
+toughness of ceramics measured by a chevron-notch diametral- problems[J]. International Journal of Fracture，1974，10(3)：305–321.
+compression test[J]. Journal of the American Ceramic Society，1985， [22] PALANISWAMY K，KNAUSS W G. Propagation of a crack under
+
+
+===== PAGE 11 =====
+• 2894 • 岩石力学与工程学报 2017年
+general，in-plane tension[J]. International Journal of Fracture Rock Mechanics and Mining Sciences，2007，44(4)：617–624.
+Mechanics，1972，8(1)：114–117. [30] YAU J F，WANG S S，CORTEN H T. A mixed-mode crack analysis of
+[23] REN L，XIE L Z，XIE H P，et al. Mixed-mode fracture behavior and isotropic solids using conservation laws of elasticity[J]. Journal of
+related surface topography feature of a typical sandstone[J]. Rock Applied Mechanics，1980，47(2)：335–341.
+Mechanics and Rock Engineering，2016，49(8)：3 137–3 153. [31] LI F Z，SHIH C F，NEEDLEMAN A. A comparison of methods for
+[24] REN L，ZHU Z，YANG Q，et al. Investigation on the applicability of calculating energy release rates[J]. Engineering Fracture Mechanics，
+several fracture criteria to the mixed mode brittle fractures[J]. 1985，21(2)：405–421.
+Advances in Mechanical Engineering，2013，(6)：1 104–1 116. [32] TOSHIO N，PARKS D M. Determination of elastic T-stress along
+[25] SEWERYN A. A non-local stress and strain energy release rate mixed three-dimensional crack fronts using an interaction integral[J]. International
+mode fracture initiation and propagation criteria[J]. Engineering Journal of Solids and Structures，1992，29(13)：1 597–1 611.
+Fracture Mechanics，1998，59(6)：737–760. [33] ZHAO L，TONG J，BYRNE J. Stress intensity factor K and the elastic
+[26] SMITH D J，AYATOLLAHI M R，PAVIER M J. The role of T-stress T-stress for corner cracks[J]. International Journal of Fracture，2001，
+in brittle fracture for linear elastic materials under mixed-mode 109(2)：209–225.
+loading[J]. Fatigue and Fracture of Engineering Materials and [34] ALIHA M R M，SAGHAFI H. The effects of thickness and Poissons
+Structures，2001，24(2)：137–150. ratio on 3D mixed-mode fracture[J]. Engineering Fracture Mechanics，
+[27] SMITH D J，AYATOLLAHI M R，PAVIER M J. On the consequences 2013，98(1)：15–28.
+of T-stress in elastic brittle fracture[J]. Proceedings of the Royal [35] 周绍青，郭少华，李显方. T应力对岩石断裂韧度及扩展路径的影
+Society a Mathematical Physical and Engineering Sciences，2006， 响[J]. 中南大学学报：自然科学版，2009，40(3)：797–802.(ZHOU
+462(2072)：2 415–2 437. Shaoqing，GUO Shaohua，LI Xianfang. T-stress's impact on rock's
+[28] AYATOLLAHI M R，ALIHA M R M，HASSANI M M. Mixed mode fracture toughness and propagation path[J]. Journal of Central South
+brittle fracture in PMMA—an experimental study using SCB University：Science and Technology，2009，40(3)：797–802.(in
+specimens[J]. Materials Science and Engineering：A，2006，417(1/2)： Chinese))
+348–356. [36] WANG J，REN L，XIE L Z，et al. Maximum mean principal stress
+[29] AYATOLLAHI M，ALIHA M. Fracture toughness study for a brittle criterion for three-dimensional brittle fracture[J]. International Journal
+rock subjected to mixed mode I/II loading[J]. International Journal of of Solids and Structures，2016，102–103：142–154.

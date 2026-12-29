@@ -1,0 +1,16 @@
+a=0.05
+H_spec=0.1
+H_plate=0.02
+overlap=0.0002
+y_plate0_design=0.0998
+s_ymin=0.0 s_ymax=0.1
+p_ymin=0.0998 p_ymax=0.1198
+E_spec=150000000.0 nu_spec=0.2
+E_plate=200000000000.0 nu_plate=0.3
+V_LOAD=0.001
+n_nodes=330 n_spec_tets=755 n_plate_tets=190
+n_plate_all=82 n_plate_contact=31 n_plate_noncontact=51
+n_spec_contact=31 n_spec_bot=31
+PRIMARY: compare plate_all vs plate_contact vs spec_contact vs spec_bot
+NOT primary: EA/H ideal uniaxial reference
+NOT Path-A; NOT empirical Fy scale

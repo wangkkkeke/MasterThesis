@@ -1,0 +1,62 @@
+{
+  "wp2b_inp": "D_trial_WP2B_xin16_E2p15G_wallpack_orf20k_stop240k_ctype11.inp",
+  "sha256": "65f9110fadedf6de1b7218bf286571e85b05ecac8ff9401d75a2d88e8f1953fa",
+  "elapsed_s": 56.02,
+  "xin_m": 0.016,
+  "elset_counts": {
+    "fem_right": 2175,
+    "fem_left": 2196,
+    "plate_bot": 1019,
+    "plate_top": 1016
+  },
+  "packing": {
+    "N": 10780,
+    "n_overlaps": 0,
+    "n_dem_bonds_1p05": 33871,
+    "coord_mean": 6.284,
+    "phi_dom": 0.620073,
+    "min_gap_left_um": 1.9999999999985307,
+    "min_gap_right_um": 1.9999999999985307,
+    "min_gap_top_um": 0.9218650751999236,
+    "min_gap_bot_um": 0.7613319993916845,
+    "n_left_within_0p05rp": 200,
+    "n_right_within_0p05rp": 185
+  },
+  "controls": {
+    "orf": 20000,
+    "step": 240000,
+    "ctype": 11
+  },
+  "materials_fem_wings": {
+    "E": "2.15e9",
+    "pn_ps": "2.0e9",
+    "K": "1.4333333e9",
+    "G": "8.6e8",
+    "ft_c": "1.0e7"
+  },
+  "material_particle": "unchanged from WP1/formal d50 card",
+  "files": {
+    "geo": "B_D50T25_xin16_symbiotic.geo",
+    "msh": "B_D50T25_xin16_symbiotic.msh",
+    "mesh_inp": "B_D50T25_xin16_continuum_mesh.inp",
+    "pos_npy": "wallpack_xin16_pos.npy"
+  },
+  "fembond_audit": {
+    "dem_bonds": 33871,
+    "fembonds": {
+      "fem_right": 383,
+      "fem_left": 386,
+      "plate_bot": 25,
+      "plate_top": 12
+    },
+    "unique": {
+      "fem_right": 185,
+      "fem_left": 200,
+      "plate_bot": 11,
+      "plate_top": 7
+    },
+    "npen": 0,
+    "min_gap_um": 0.761331999999922,
+    "N": 10780
+  }
+}

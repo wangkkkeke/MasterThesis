@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>硕士论文第四、五章算例选取方案</title>
+<style>
+:root{
+  --bg:#f4f6fa;--paper:#fff;--ink:#172033;--muted:#657089;--line:#e5e9f1;
+  --blue:#3157a4;--blue-bg:#edf3ff;--teal:#167d78;--teal-bg:#eaf7f5;
+  --amber:#9a6415;--amber-bg:#fff5df;--violet:#6d50a2;--violet-bg:#f3effb;
+  --gray-bg:#f0f2f5;--shadow:0 10px 30px rgba(29,45,75,.07);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.68 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+header{background:linear-gradient(125deg,#182d56,#3157a4 58%,#427c9b);color:#fff;padding:48px 22px 42px}
+.hero{max-width:1120px;margin:auto}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.78}
+h1{font-size:clamp(27px,4vw,42px);line-height:1.2;margin:12px 0}
+header p{max-width:800px;color:#e2eafa;margin:12px 0 0;font-size:16px}
+main{max-width:1120px;margin:28px auto 70px;padding:0 20px}
+.notice{background:#fff;border:1px solid var(--line);border-left:4px solid var(--blue);padding:17px 20px;border-radius:12px;box-shadow:var(--shadow);margin-bottom:24px}
+.notice strong{color:#244887}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0 30px}
+.metric{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:16px}
+.metric b{font-size:25px;display:block;color:var(--blue);line-height:1.2}
+.metric span{font-size:12px;color:var(--muted)}
+.chapter{margin:36px 0}
+.chapter-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+.chapter-head h2{font-size:25px;margin:0}
+.chapter-head p{color:var(--muted);margin:4px 0 0}
+.kicker{font-size:12px;color:var(--blue);font-weight:700;letter-spacing:.08em}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.case{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:19px 20px;box-shadow:var(--shadow);position:relative}
+.case h3{margin:0 0 7px;font-size:18px}
+.case p{margin:7px 0;color:#3c465b}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.tag{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;display:inline-block}
+.done{background:var(--teal-bg);color:var(--teal)}
+.candidate{background:var(--amber-bg);color:var(--amber)}
+.pending{background:var(--violet-bg);color:var(--violet)}
+.base{background:var(--gray-bg);color:#586174}
+.detail{border-top:1px solid var(--line);margin-top:12px;padding-top:11px;font-size:13px;color:var(--muted)}
+.detail b{color:#34405a}
+.full{grid-column:1/-1}
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:760px;font-size:13px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f7f9fc;color:#34415b;font-weight:700}
+tr:last-child td{border-bottom:0}
+.callout{padding:16px 18px;border-radius:12px;margin:16px 0;background:var(--blue-bg);border:1px solid #dce7ff}
+.callout h3{margin:0 0 6px;font-size:16px}
+.callout p{margin:5px 0;color:#3d4d6c}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.step{background:#fff;border:1px solid var(--line);padding:13px;border-radius:12px}
+.step b{display:block;color:var(--blue);margin-bottom:4px}
+.step span{font-size:12px;color:var(--muted)}
+.footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:18px;margin-top:36px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+button{border:1px solid var(--line);background:#fff;color:#34415b;padding:8px 13px;border-radius:20px;cursor:pointer;font:inherit;font-size:12px}
+button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.case[hidden]{display:none}
+@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}.full{grid-column:auto}.chapter-head{display:block}.flow{grid-template-columns:repeat(2,1fr)}header{padding:36px 20px}}
+@media print{body{background:#fff}.case,.metric,.notice,.table-wrap{box-shadow:none}button,.controls{display:none}header{background:#fff;color:#172033;padding:20px 0;border-bottom:2px solid #3157a4}header p{color:#46536b}main{margin:15px auto}.case{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hero">
+    <div class="eyebrow">Master Thesis · Case Selection Framework</div>
+    <h1>第四章与第五章<br>具体算例选取方案</h1>
+    <p>围绕显式动力学有限元—离散元共生耦合方法的验证目标，建立“基础响应验证—耦合传力验证—裂纹与破坏验证—工程问题验证”的算例体系。</p>
+  </div>
+</header>
+<main>
+  <div class="notice">
+    <strong>阅读说明：</strong>本页是当前候选方案与研究进度的整理，不代表全部算例已经最终冻结。第四章按“三维结构级算例、可建立理论曲线对照”筛选；第五章兼顾断裂力学依据、FEM–DEM 分区验证和工程应用。已完成、已有基础、候选及待选项目分别标注，避免把参数组误写成多个独立算例。
+  </div>
+  <div class="metrics">
+    <div class="metric"><b>5 项</b><span>第四章结构级算例目标</span></div>
+    <div class="metric"><b>5 项</b><span>第五章断裂/破坏算例目标</span></div>
+    <div class="metric"><b>3D</b><span>第四章统一建模要求</span></div>
+    <div class="metric"><b>曲线对照</b><span>优先采用解析解或可追溯理论基准</span></div>
+  </div>
+
+  <section class="chapter">
+    <div class="chapter-head">
+      <div><div class="kicker">CHAPTER 04</div><h2>连续体响应与耦合基础验证</h2><p>从结构响应、应力场到约束和扭转载荷，验证显式 FEM 求解及共生耦合框架的基础正确性。</p></div>
+    </div>
+    <div class="controls" data-group="ch4">
+      <button class="active" data-filter="all">全部显示</button><button data-filter="done">已有基础</button><button data-filter="candidate">候选/待完善</button>
+    </div>
+    <div class="cards" id="ch4">
+      <article class="case" data-status="done">
+        <h3>4.1 三维悬臂梁</h3><div class="meta"><span class="tag done">已有算例基础</span><span class="tag base">结构响应</span></div>
+        <p><b>验证目的：</b>检验梁结构在横向载荷下的位移、转角及大变形响应，作为显式结构动力学的基础验证。</p>
+        <p><b>理论对照：</b>Euler–Bernoulli 小挠度梁解用于线性区；大转角情形采用 Elastica（弹性曲线）理论。比较载荷—端部位移或位移—时间响应。</p>
+        <div class="detail"><b>后续核查：</b>明确载荷形式、几何与边界条件；区分小挠度解析解和大挠度 Elastica 解，避免跨适用范围比较。</div>
+      </article>
+      <article class="case" data-status="done">
+        <h3>4.2 三维单轴拉伸杆</h3><div class="meta"><span class="tag done">已有算例基础</span><span class="tag base">轴向响应/波动</span></div>
+        <p><b>验证目的：</b>验证轴向应力传递、位移响应以及 FEM–DEM 界面传力行为。</p>
+        <p><b>理论对照：</b>均匀杆静力轴向解 \(u(x)=Px/(EA)\)；若采用瞬态加载，可进一步使用一维弹性杆纵波解，对比应力/位移时程及传播特征。</p>
+        <div class="detail"><b>后续核查：</b>确定最终采用静力等效还是瞬态波动工况，并保证理论解与实际加载历程一致。</div>
+      </article>
+      <article class="case" data-status="candidate">
+        <h3>4.3 含圆孔三维弹性体</h3><div class="meta"><span class="tag candidate">候选</span><span class="tag base">应力集中</span></div>
+        <p><b>验证目的：</b>检验复杂几何下的应力场精度、网格表达能力，以及局部高梯度区域的响应。</p>
+        <p><b>理论对照：</b>Kirsch 圆孔板解析解，提取孔边环向应力及远场应力集中系数；输出孔边应力分布曲线，并可比较不同路径上的应力。</p>
+        <div class="detail"><b>适用性边界：</b>经典 Kirsch 解对应无限大薄板/平面应力或平面应变理想化。三维有限尺寸模型需设置足够大的外边界，或说明有限边界修正与取值路径。</div>
+      </article>
+      <article class="case" data-status="candidate">
+        <h3>4.4 三维固结压缩体</h3><div class="meta"><span class="tag candidate">候选</span><span class="tag base">受限压缩</span></div>
+        <p><b>验证目的：</b>检验多向约束下的体积/轴向变形、反力及应力响应，为岩土材料压缩工况提供连续体基准。</p>
+        <p><b>理论对照：</b>优先核对 Irazu 手册中与拟定试样、边界和本构相匹配的解析/基准曲线，比较轴向应力—应变、反力—位移关系。</p>
+        <div class="detail"><b>后续核查：</b>先确认手册公式的材料模型、排水/约束条件和几何假设；若无法对应三维实际模型，不应将其称为严格解析解。</div>
+      </article>
+      <article class="case" data-status="candidate">
+        <h3>4.5 三维圆轴扭转</h3><div class="meta"><span class="tag candidate">候选</span><span class="tag base">剪切响应</span></div>
+        <p><b>验证目的：</b>补充弯曲和拉伸之外的剪切主导工况，验证扭矩传递、剪应力分布及转角响应。</p>
+        <p><b>理论对照：</b>Saint-Venant 圆轴扭转解：\(\tau(r)=Tr/J\)，单位长度扭转角 \(\theta'=T/(GJ)\)。比较扭矩—转角、半径—剪应力曲线。</p>
+        <div class="detail"><b>后续核查：</b>采用远离端部效应的测量截面；端部加载与约束应避免引入额外局部应力集中。</div>
+      </article>
+    </div>
+    <div class="callout">
+      <h3>第四章的取舍原则</h3>
+      <p>以上五项是当前结构级候选组合，并非全部已经定案。单四面体、单 DEM 颗粒、单颗粒—单四面体传力属于基础模块/接口验证，可放在方法实现或补充验证部分，但不能替代五个结构级算例。此前提出的厚壁圆筒内压（Lamé）和球—刚性平面接触（Hertz）可作为备选，不宜在未比较工作量和理论适配性前同时扩充。</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter-head">
+      <div><div class="kicker">CHAPTER 05</div><h2>裂纹扩展与破坏过程验证</h2><p>围绕裂纹起裂、扩展路径、混合型断裂、耦合分区及工程切削破坏，验证 FEM–DEM 共生方法处理局部非连续破坏的能力。</p></div>
+    </div>
+    <div class="controls" data-group="ch5">
+      <button class="active" data-filter="all">全部显示</button><button data-filter="done">已有研究基础</button><button data-filter="candidate">候选/待选</button>
+    </div>
+    <div class="cards" id="ch5">
+      <article class="case" data-status="candidate">
+        <h3>5.1 变截面 Irazu 直接拉伸</h3><div class="meta"><span class="tag candidate">重点候选</span><span class="tag base">局部化破坏</span></div>
+        <p><b>验证目的：</b>在变截面试件最小截面布置 DEM 破坏区，远场保留 FEM，考察裂纹是否在预期薄弱截面起裂并贯通，以及耦合界面对裂纹路径的影响。</p>
+        <p><b>理论对照：</b>依据最小截面面积建立名义应力—载荷关系；结合材料拉伸强度/应力—应变基准，比较峰值载荷、峰值位移及破坏位置。具体解析曲线需按试样几何和材料本构确认。</p>
+        <div class="detail"><b>当前状态：</b>老师明确提出变截面 Irazu、最小截面布置 DEM 的方向；尚需冻结试样尺寸、缺口/过渡几何、边界条件及 DEM 分区宽度。</div>
+      </article>
+      <article class="case" data-status="done">
+        <h3>5.2 巴西劈裂圆盘</h3><div class="meta"><span class="tag done">已有研究与计算基础</span><span class="tag base">I 型主导劈裂</span></div>
+        <p><b>验证目的：</b>考察圆盘受压条件下的劈裂起裂、裂纹扩展与局部碎裂，分析 FEM–DEM 分区和颗粒键参数对破坏模式的影响。</p>
+        <p><b>理论对照：</b>Hondros 巴西劈裂理论关系用于载荷—名义抗拉强度换算；结合峰值载荷、位移、裂纹路径及破坏形态进行评价。</p>
+        <div class="detail"><b>当前研究重点：</b>新版求解器行为作为当前基准，重点审查破坏模式、几何分区和参数影响；不能仅凭峰值载荷吻合就认定裂纹机制正确。</div>
+      </article>
+      <article class="case" data-status="done">
+        <h3>5.3 滚刀破岩</h3><div class="meta"><span class="tag done">已有工程算例基础</span><span class="tag base">滚动压入/切削</span></div>
+        <p><b>验证目的：</b>验证共生耦合方法在滚刀—岩体接触、压入和切削破坏中的工程适用性，关注法向力、滚动力及破碎形态。</p>
+        <p><b>对照依据：</b>采用公开试验/工程文献的稳定切削段平均法向力等指标进行对照。该类对照属于工程基准验证，不是严格解析解。</p>
+        <div class="detail"><b>验收口径：</b>共生模型与 Pure DEM 使用相同硬件/工况；稳定切削段平均法向力误差目标不超过 30%；同时明确文献试验力与 TBM 推导力并非同一物理量。</div>
+      </article>
+      <article class="case" data-status="candidate">
+        <h3>5.4 三点弯曲断裂</h3><div class="meta"><span class="tag candidate">候选，试样方案待定</span><span class="tag base">I 型断裂</span></div>
+        <p><b>验证目的：</b>在相对标准化的缺口梁/半圆盘试样中，验证裂纹起裂位置、扩展路径、峰值载荷及断裂参数。</p>
+        <p><b>理论对照：</b>可采用 SCB（半圆盘三点弯）标准/文献中的几何因子 \(Y'\)，由峰值载荷换算 \(K_{Ic}\)。注意该几何因子通常来自二维 FEM 标定，不是完整闭式载荷—位移解析曲线。</p>
+        <div class="detail"><b>文献依据：</b>Kuruppu 等 ISRM SCB 建议方法具有较强标准化依据。需进一步确定试样尺寸、厚度、缺口比、支撑跨度及与三维模型的对应关系。</div>
+      </article>
+      <article class="case" data-status="candidate">
+        <h3>5.5 倾斜缺口深梁（NDB/SENDB）混合型断裂</h3><div class="meta"><span class="tag candidate">第五项优先候选</span><span class="tag base">I/II 混合型</span></div>
+        <p><b>验证目的：</b>补足前三类破坏/工程工况之外的混合型断裂验证，考察倾斜缺口引起的 I/II 型应力强度因子变化、裂纹偏转及三维裂纹前沿效应。</p>
+        <p><b>理论对照：</b>可参考孙欣等的三维 FRANC3D/ANSYS 标定结果，或 Luo 等的二维平面应变 FEM 标定结果，使用 \(K_I,K_{II}\) 及混合度指标。不同厚度/几何的标定系数不可直接混用。</p>
+        <div class="detail"><b>候选几何锚点：</b>孙欣研究的 \(L×W×B=180×90×72\) mm；实验锚点包括 \(a/W=0.4\)、\(d/W=0.5\) 及若干缺口倾角。当前尚无用户侧冻结的 SENDB 模型尺寸，不能写成已确定算例。</div>
+      </article>
+    </div>
+    <div class="callout">
+      <h3>第五章的理论对照边界</h3>
+      <p>断裂算例不应把“峰值载荷换算出的 \(K\)/断裂韧度”表述成“完整解析的载荷—位移全过程曲线”。SCB 与 NDB/SENDB 目前更可靠的理论路线是 LEFM 参数/几何因子对照；全过程 P–δ 或 P–CMOD 曲线可作为实验或高保真数值参考，不宜称为闭式解析解。</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter-head"><div><div class="kicker">SELECTION LOGIC</div><h2>算例组合与章节论证关系</h2></div></div>
+    <div class="flow">
+      <div class="step"><b>第4章 · 基础响应</b><span>悬臂梁、拉伸杆：验证基本结构响应与传力</span></div>
+      <div class="step"><b>第4章 · 场与约束</b><span>圆孔、固结压缩、圆轴扭转：覆盖应力集中、约束和剪切</span></div>
+      <div class="step"><b>第5章 · 材料断裂</b><span>变截面拉伸、巴西劈裂、三点弯曲、混合型断裂</span></div>
+      <div class="step"><b>第5章 · 工程破坏</b><span>滚刀破岩：验证复杂接触与工程切削场景</span></div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>章节</th><th>选取原则</th><th>必须形成的结果</th><th>主要风险/待确认点</th></tr></thead>
+        <tbody>
+          <tr><td>第四章</td><td>五个独立三维结构级算例；每项尽可能有解析理论曲线</td><td>载荷—位移、应力—应变、应力分布或扭矩—转角等可比曲线</td><td>理论假设与三维有限模型边界条件是否一致；解析解适用范围</td></tr>
+          <tr><td>第五章</td><td>五种独立破坏/断裂工况，覆盖 I 型、混合型及工程切削</td><td>峰值载荷、断裂参数、裂纹路径、破坏形态、分区敏感性或工程力指标</td><td>几何因子来源、厚度效应、裂纹前沿定义、分区位置与宽度的影响</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="chapter-head"><div><div class="kicker">NEXT DECISIONS</div><h2>下一步需要冻结的事项</h2></div></div>
+    <ol>
+      <li><b>第四章：</b>确认五个结构级算例的最终组合；逐项冻结三维几何、材料参数、边界条件、加载历程和理论曲线定义。</li>
+      <li><b>第四章：</b>优先核验固结压缩体的 Irazu 手册公式是否与拟建三维模型严格对应；若不对应，调整算例或改用明确的弹性理论解。</li>
+      <li><b>第五章：</b>先确定三点弯曲采用 SCB 还是缺口梁；SCB 的标准化优势与 SENDB 的三维混合型断裂参数优势应分开评价。</li>
+      <li><b>第五章：</b>决定第五项是否采用 NDB/SENDB；若采用，先形成纯文档尺寸卡片并核对孙欣三维标定适用范围，再决定是否建模。</li>
+      <li><b>全文：</b>明确区分解析解、LEFM 参数换算、实验基准和数值对照，避免把不同证据等级混为一谈。</li>
+    </ol>
+  </section>
+  <div class="footer">
+    版本说明：依据截至 2026-11-12 的论文算例讨论整理。状态标签表示当前讨论进度，不代表计算已完成或导师已最终批准。页面可直接浏览器打开；打印时可另存为 PDF。
+  </div>
+</main>
+<script>
+document.querySelectorAll('.controls').forEach(group=>{
+  group.querySelectorAll('button').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      group.querySelectorAll('button').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const target=document.getElementById(group.dataset.group);
+      target.querySelectorAll('.case').forEach(card=>{
+        card.hidden=btn.dataset.filter!=='all' && card.dataset.status!==btn.dataset.filter;
+      });
+    });
+  });
+});
+</script>
+</body>
+</html>

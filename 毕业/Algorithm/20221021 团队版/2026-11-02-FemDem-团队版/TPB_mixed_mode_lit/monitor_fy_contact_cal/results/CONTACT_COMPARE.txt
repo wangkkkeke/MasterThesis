@@ -1,0 +1,27 @@
+MONITOR_FY_CONTACT_CAL analysis
+n=1001 t_end=2.251108e-03 Uy_plate=-2.251108e-06 Vy=-1.000000e-03
+--- end ---
+Fy plate_all=7.286846e+02
+Fy plate_contact=7.286846e+02
+Fy plate_noncontact=6.385236e-13
+Fy spec_contact=-8.607038e+00
+Fy spec_bot=-7.192607e+02
+Fpc+Fsc=7.200776e+02 |ar|/max(|Fpc|,|Fsc|)=9.881883e-01
+Fpa-Fpc=0.000000e+00 |d|/max(|Fpa|,1)=0.000000e+00
+(Fpc+Fpn)-Fpa=6.821210e-13
+Fpa+Fsb=9.423900e+00 eta_ps=1.293276e-02
+Wy_plate_all all0=True
+--- late20% ---
+mean |Fpc+Fsc|/max(|Fpc|,|Fsc|)=9.874924e-01
+mean |Fpa-Fpc|/max(|Fpa|,1)=0.000000e+00
+mean eta_ps=1.515919e-02 max=3.021512e-02
+mean Fpa=7.293386e+02 Fpc=7.293386e+02 Fsc=-9.170419e+00 Fsb=-7.196829e+02
+--- early first50 ---
+mean Fpa=7.892934e+03 Fpc=7.892935e+03 Fsc=-1.208119e+03 Fsb=-6.568794e+02
+end-early Delta Fpa=-8.826608e+03 Delta Fpc=-8.826634e+03 Delta Fsb=-7.192607e+02
+--- acceptance facts (no Path-A) ---
+Q1: contact-face pair NOT close action-reaction at end -> NO/unclear
+Q2: plate_all ~ plate_contact at end -> YES-ish
+Q3: plate_noncontact end Fy=6.385236e-13 (contribution to full-vs-face gap)
+Q4: compare early means vs end-early Delta above for overlap preload vs incremental
+Q5: eta_ps uses plate_all+spec_bot only; inertia not reconstructed here

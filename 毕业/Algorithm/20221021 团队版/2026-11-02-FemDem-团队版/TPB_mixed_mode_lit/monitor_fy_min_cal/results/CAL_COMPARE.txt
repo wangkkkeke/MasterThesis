@@ -1,0 +1,15 @@
+MONITOR_FY_MIN_CAL analysis
+samples=801 t_end=9.738726e-02 Uy_end=-9.738726e-05 Vy=-1.000000e-03
+k_ax=3.750000e+06 F_ref_end=3.652022e+02
+end: Fy_top=3.731200e+02 Fy_bot=-3.731200e+02 bal=0.000000e+00 eta=0.000000e+00
+end ratios to F_ref: top=1.021681 bot=-1.021681 |top|/F_ref=1.021681 |bot|/F_ref=1.021681
+late20% mean |Fy_top|/F_ref=1.021682 stdev=0.000005
+late20% mean |Fy_bot|/F_ref=1.021682 stdev=0.000005
+late20% mean eta=0.000000e+00 max=0.000000e+00
+NSET sum check end: topL+topR-top=1.000000e-04 botL+botR-bot=0.000000e+00
+NSET sum check max|err| top=1.000000e-04 bot=1.000000e-04
+Wy_top all0=True max=0.0
+Wy_bot all0=True max=0.0
+elastic_work_proxy_0.5_k_d2=1.778302e-02 (NOT Monitor Wy)
+--- branch hint (not Path-A authorization) ---
+HINT: |Monitor| ~ F_ref within ~10% at end + small eta -> base channel usable on THIS simple case

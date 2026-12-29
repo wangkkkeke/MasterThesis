@@ -1,0 +1,1070 @@
+
+
+===== PAGE 1 =====
+Rock Mechanics and Rock Engineering
+https://doi.org/10.1007/s00603-019-01930-5
+ORIGINAL PAPER
+Crack Front Geometry and Stress Intensity Factor of Semi‑circular
+Bend Specimens with Straight Through and Chevron Notches
+Yuzo Obara1 · Kimiharu Nakamura2 · Singo Yoshioka3 · Atsushi Sainoki1 · Akira Kasai1
+Received: 9 November 2018 / Accepted: 28 July 2019
+© Springer-Verlag GmbH Austria, part of Springer Nature 2019
+Abstract
+The semi-circular bending (SCB) test is one of the most useful testing methods for determining the mode-I fracture tough-
+ness of rocks. An SCB specimen with an artificial notch is loaded at three points including two lower points and a single
+upper point during the test. In general, there are two types of geometries for artificial notches: straight through and chevron
+notches. The straight through notch is commonly adopted for the SCB (STNSCB) test as the suggested method for estimating
+mode-I fracture toughness of rocks in ISRM, while the cracked chevron notch SCB (CCNSCB) test using a specimen with
+a chevron notch has been performed by some researches. In this paper, by means of the commercial finite-element software
+ABAQUS, cracking behavior from the tip of an artificial notch during STNSCB and CCNSCB tests is analyzed with Extended
+Finite-Element Method (XFEM) to clarify crack front geometry in the process of cracking. The relationship between the
+crack length and the stress intensity factor can be obtained by analyzing stress intensity factors of the specimen with FEM,
+based on crack front geometries calculated with XFEM during the cracking process. Using this relationship, the minimum
+stress intensity factor at a critical crack length is determined for estimating mode-I fracture toughness of the rock for the
+CCNSCB test. Furthermore, by performing the SCB tests using Kimachi sandstone specimens with three different artificial
+notch geometries, fracture toughness of the sandstone is determined from the SCB test. Consequently, it is concluded that
+the values of fracture toughness from the test with three notch geometries are almost the same.
+Keywords SCB test · Chevron notch · Geometry of crack front · Stress intensity factor · FEM · Fracture toughness
+1 Introduction
+long-term stability needs to be achieved considering fracture
+initiation and propagation. In the fracturing process of rock,
+Extremely long-term stability of rock mass is occasionally fracture toughness, which is a microscopic mechanical prop-
+required for various engineering projects, including high- erty and represents critical resistance to the crack propaga-
+level nuclear waste disposals and caprocks for carbon cap- tion, should be considered.
+ture storage. For this purpose, it is important to consider the To measure the fracture toughness of rock, several
+strength of the bedrock around these rock mass structures. methods have been proposed by the International Society
+For the design of such rock mass structures, uniaxial com- for Rock Mechanics (ISRM): Chevron bend (CB) test and
+pressive and tensile strengths are used as a rock strength Short Rod (SR) test by Ouchterlony (1988); Cracked Chev-
+parameters. These are deemed to be macroscopic mechani- ron Notched Brazilian Disc (CCNBD) test by Fowell (1995);
+cal properties. It can become necessary to understand the Semi-circular Bend (SCB) test by Kuruppu et al. (2014),
+fracturing behavior of rock mass for the design and sta- etc. The SCB testing method, which was proposed origi-
+bility evaluation, especially in such a case that extremely nally by Chong and Kuruppu (1984), has recently received
+much attention from researchers. The specimen used for the
+SCB test is a semi-circular disk with either a straight notch
+*
+Yuzo Obara
+(Straight Through Notch SCB: STNSCB) or chevron notch
+obara@kumamoto-u.ac.jp
+(Cracked Chevron Notched SCB: CCNSCB). These experi-
+1 Kumamoto University, Kumamoto, Japan mental configurations are shown in Fig. 1.
+2 JST Co. Ltd, Kitakyushu, Japan The SCB test is convenient, because of its straightforward
+way to prepare the specimen, thus having been added to
+3 Shimizu Corporation, Tokyo, Japan
+Vol.:(0112 33456789)
+
+
+===== PAGE 2 =====
+Y. Obara et al.
+and the CCNSCB specimens of sandstone and granite were
+performed to compare the results derived from specimens
+with different notch shapes (Wei et al. 2016b). It was noted
+that the CCNSCB method is reliable for determining the
+fracture toughness of rocks in their work. Wei et al. (2017a)
+examined the fracture toughness of rock for the CCNBD
+and the CCNSCB specimens, considering the fracture pro-
+cess zone. Then, the fracture toughness obtained from each
+test was compared. Wei et al. (2017b) analyzed stress inten-
+sity factors of the STNSCB and the CCNSCB specimens,
+considering the fracture process zone. In this analysis, it
+was postulated that the crack geometry is a curved chevron
+notch, and its crack front geometry during propagation was
+assumed to be straight. Subsequently, a comparison was
+made in terms of the fracture toughness calculated based on
+the assumption. It was noted by the author that the CCNSCB
+method is less influenced by the presence of the fracture pro-
+cess zone than the STNSCB method. Mahdavi et al. (2015)
+investigated the stress intensity factor for CCNSCB speci-
+mens with a straight chevron notch using the finite-element
+method. They pointed out that the high stress concentration
+is produced at the two corners of the crack front propagat-
+Fig. 1 Three points’ loading and geometry of artificial notch in cross ing via a straight front along the notched plane. In light of
+section of specimen center; a STNSCB specimen and b CCNSCB the result, they modified the shape of rounded corners in
+specimen
+the analysis. The result was compared to that with a slice
+synthesis method (SSM). Ayatollahi et al. (2016) analyzed
+the ISRM suggested methods. Its compact shape, formed by the stress intensity factor of the STNSCB and the CCNSCB
+cutting a core into slices and duplicating half semi-circular specimens. The CCNSCB specimen has a curved chevron
+disks, is suitable for conveniently investigating the effects notch, and its front geometry of during the propagation has
+of various parameters such as strain rate, moisture content, rounded corners. Reza et al. (2017) performed the analy-
+and temperature (Karfakis et al. 1986, Funatsu et al. 2004) sis of stress intensity factor and T stress of three types of
+as well as loading rate, size, and confining pressure (Kataoka specimens, including the CCNSCB specimen with a curved
+et al. 2014a, 2017; Kataoka and Obara 2015) on the fracture chevron notch and a straight crack front.
+toughness of rocks. Using this specimen type, the anisotropy The chevron notch may have an advantage over the
+of the fracture toughness (Kataoka et al. 2014b), and mode- straight notch. By concentrating stress on the chevron notch
+II or mixed-mode fracture toughness can also be investigated tip, the crack initiates from the tip at a relatively low load.
+(Chong et al. 1987; Chong and Kuruppu 1988; Lim et al. The crack propagation during loading is considered to occur
+1993, 1994a, b). The SCB test was also used for evaluating under natural conditions rather than artificially produced.
+the dynamic fracture toughness (Zhou et al. 2012; Du et al. However, it is still quite challenging to determine the crack
+2017). Thus, the STNSCB test is used to determine fracture front geometry during crack propagation. Dai et al. (2015)
+toughness of rock. investigated the progressive failure during the fracture
+On the other hand, several studies concerning the SCB toughness test suggested by ISRM using the Rock Failure
+test were recently undertaken resulting in the creation of Process Analysis (RFPA) software. The CB and SR speci-
+the CCNSCB specimen with a curved chevron notch. When mens with a chevron notch were analyzed, showing that the
+a chevron notch is used, a sharp natural crack is created crack front geometry is an arc, which is deemed more realis-
+in the specimen and the crack resistance of the material tic. They indicated that the actual critical crack length is sig-
+should become fully developed with the initial crack growth nificantly different from that of an ideal situation. The stress
+(Ouchterlony 1988). However, Wei et al. (2016a, b) assumed intensity factor of the CCNSCB specimen has been analyzed
+that the crack initiates from the crack tip and propagates under the ideal situation, in which the crack propagates via
+via a straight crack front along the notched plane. Stress a straight crack front along the notched plane. Therefore, it
+intensity factors at any stage during the fracture propaga- is necessary that the stress intensity factor of the CCNSCB
+tion were determined by means of a finite-element analy- specimen is analyzed with a more realistic crack front geom-
+sis. At the same time, the SCB tests using the STNSCB etry during crack propagation. That is, the cracking behavior
+1 3
+
+
+===== PAGE 3 =====
+Crack Front Geometry and Stress Intensity Factor of Semi-circular Bend Specimens with Straight…
+of the chevron notch during crack initiation/propagation shown in Fig. 2c. Subsequently, a reasonable crack front
+should be analyzed to clarify and identify the geometry of geometry was determined through trial-and-error in this
+the crack front. Then, the stress intensity factor ought to be case. As described above, it is not straightforward to delin-
+calculated from the obtained geometry of the crack front, eate the crack front geometry. Therefore, it is of paramount
+whereby the minimum normalized stress intensity factor can importance that geometrical change in the crack front
+be determined to estimate the mode-I fracture toughness. during crack propagation is examined with a numerical
+This allows us to compare the fracture toughness estimated method, and the stress distribution along the crack front is
+from the CCNSCB to that of the STNSCB test. It is of great analyzed using the determined crack front geometry dur-
+interest to investigate whether those values are compara- ing the propagation.
+ble, because several studies suggest using fracture tough- In this study, the cracking behavior of the notch is first
+ness estimated from STNSCB tests based on the method by analyzed for the STNSCB and CCNSCB tests through the
+Kuruppu et al. (2014). If comparable, the STNSCB test is ABAQUS software, employing an extend finite-element
+more convenient for determining the fracture toughness of method (XFEM) to clarify the crack front geometry in the
+rock because of its simplicity of sample preparation. For the process of cracking. Next, using FEM, the stress inten-
+purpose of clarifying this problem, a detailed investigation sity factor is computed for the 3D models with different
+of the cracking behavior of both cases with different crack crack front geometries on various loading stages during
+geometries is indispensable. the XFEM analyses. Then, the relation between the crack
+There is another problem in analyzing the stress inten- length and the stress intensity factor is obtained precisely.
+sity factor of the CCNSCB specimen. To calculate the From these analyses, the critical crack front geometry
+normalized stress intensity factor of the CCNSCB, previ- at the maximum load as well as the minimum normal-
+ous studies basically employed numerical methods such ized stress intensity factor is determined for estimating
+as the finite-element method. For instance, static analyses the mode-I fracture toughness of rock specimens for the
+were performed by Ayatollahi et al. (2016) using numeri- STNSCB and CCNSCB test. Furthermore, performing the
+cal models that simulate crack propagation with a straight STNSCB and CCNSCB tests using specimens of Kimachi
+crack front, as shown in Fig. 2. As for the modeling sandstone, the values of fracture toughness are separately
+method, they indicated a problem that the stress distri- determined for specimens with three different artificial
+bution was not uniform along the straight crack front in notch geometries using the obtained minimum stress
+Fig. 2b, and high stress concentrations were induced at intensity factor by the analysis. Based on the experimen-
+both corners of the crack front. The crack can propagate at tal results, it was concluded that the STNSCB test is more
+both the corners due to the stress concentration. A modi- convenient than the CCNSCB test in terms of the estima-
+fied model was then prepared to overcome the issue, so that tion of fracture toughness because that (1) both the test
+the stress distribution becomes uniform along the crack methods produce comparable fracture toughness and (2)
+front while decreasing these high stress concentrations, as the specimen for the STNSCB test can be readily prepared,
+compared to that for the CCNSCB test.
+Fig. 2 A finite-element mesh
+and geometry of chevron notch:
+a 3D FEM model, b crack front
+with corners (red circles), and c
+modified crack front (Ayatol-
+lahi et al. 2016) (colour figure
+online)
+1 3
+
+
+===== PAGE 4 =====
+Y. Obara et al.
+2 STNSCB and CCNSCB Test software ABAQUS. The extended finite-element method
+was first introduced by Belytschko and Black (1999). It is an
+An STNSCB specimen is delineated in Fig. 1a. Its fracture extension of the conventional finite-element method based
+toughness is estimated with the following equation (Kuruppu on the concept of partition of unity proposed by Melenk and
+et al. 2014): Babuska (1996), which allows local enrichment functions to
+be easily incorporated into a finite-element approximation.
+P 𝜋a
+K IC = ma 2 x R √ t Y I , (1) The presence of discontinuities is ensured by the special
+enriched functions in conjunction with additional degrees
+where Y is a normalized stress intensity factor at the maxi- of freedom. Crack initiation and propagation can be ana-
+I
+lyzed with ABAQUS as a quasi-static problem. In the case
+mum load.
+of FEM analysis, modeling a growing crack is cumbersome,
+On the other hand, geometrical configuration and cor-
+because the mesh must be updated continuously to match
+responding parameters for the CCNSCB test are illustrated
+the geometry of the discontinuity as the crack progresses,
+in Fig. 1b. The specimen has a chevron notch with a chev-
+ron angle of θ and is loaded at three points including the whereas in the case of XFEM, it is possible to investigate
+crack propagation without re-meshing the crack front in the
+lower two points and the upper single point. Mode-I fracture
+toughness K of the CCNSCB specimen can be determined XFEM analysis. The details of the enrichment functions and
+IC
+the other features introduced in ABAQUS are described in
+with the following equation (Fowell 1995):
+the user’s manual (2018). The important theories to simulate
+P
+K = maxY∗, crack propagation with XFEM will be summarized in the
+IC t R (2) following section.
+√
+where R and t are radius and thickness of the specimen, 3.2 Cohesive Behavior of Crack Element
+respectively; P is the maximum load; and Y* is the nor-
+max
+malized stress intensity factor at the maximum load. The A crack propagation analysis uses cohesive elements with
+Y* can be obtained as the minimum value during the crack traction–separation constitutive behavior as the enriched ele-
+propagation. This equation was suggested for the CCNBD ment as follows: The available traction–separation model
+test. In this study, the same type equation was adopted. assumes initially linear elastic behavior followed by the
+In the case of the CCNSCB test, the primary crack initi- initiation and evolution of damage. The elastic behavior
+ates from the tip of the artificial chevron notch and then is described in terms of an elastic constitutive matrix that
+grows upward (refer to Fig. 1b for the geometry). However, relates the normal and shear stresses to the normal and shear
+the crack propagation from the chevron notch and the criti- separations of a cracked element.
+cal crack front geometry at the maximum load have not yet The nominal traction stress vector {t} consists of the fol-
+been accurately determined. Therefore, the process of the lowing components: t , t, and t, which represent the normal
+n s t
+crack propagation and the stress intensity factor along the and the two shear tractions, respectively. The corresponding
+crack front are examined and numerically analyzed in the separations are denoted by δ , δ, and δ. The elastic behavior
+n s t
+following chapters. can then be written as follows:
+t K 0 0 𝛿
+n nn n
+{t}=⎧t ⎫= 0 K 0 ⎧𝛿 ⎫=[K]{𝛿},
+s ⎡ ss ⎤ s
+3 N umerical Simulation of STNSCB ⎪t ⎪ ⎢ 0 0 K ⎥ ⎪𝛿 ⎪
+⎨ t ⎬ tt ⎨ t ⎬
+and CCNSCB Test with XFEM ⎢ ⎥
+⎪ ⎪ ⎣ ⎦⎪ ⎪
+⎩ ⎭ ⎩ ⎭
+3.1 Outline of XFEM where the terms K , K , and K are calculated based on the
+nn ss tt
+elastic properties for an enriched element.
+When the maximum principal stress reaches the specified
+An extend finite-element method (XFEM) analysis is
+crack initiation stress σ , the crack initiates and the newly
+employed to investigate how the crack front geometry var- cri
+introduced crack is always orthogonal to the maximum prin-
+ies during crack propagation. Then, an FEM analysis is per-
+cipal stress orientation. Then, the crack propagates as the
+formed for calculating stress intensity factor based on the
+linear traction–separation response with a failure mecha-
+geometry of the crack front obtained from the XFEM analy-
+nism shown as the damage model in Fig. 3. In the figure,
+sis. To determine crack front geometries during crack propa-
+the normal cohesive traction decreases with the increasing
+gation regarding the STNSCB and CCNSCB tests, an XFEM
+crack opening and becomes zero at δ . The crack surface
+analysis is performed with three-dimensional finite-element max
+is completely separated at that time.
+1 3
+
+
+===== PAGE 5 =====
+Crack Front Geometry and Stress Intensity Factor of Semi-circular Bend Specimens with Straight…
+passing the maximum load, meaning that unstable crack
+propagation is initiated. Importantly, the same behavior
+was observed in the experiment. Thus, both the results
+indicate that the numerical analysis result is consistent
+with the experimental result. Therefore, it is concluded
+that the parameters used are reasonable and can be applied
+to the following analyses.
+The analyzed states of crack propagation correspond
+to the numerical numbers depicted on the curve in Fig. 5,
+and analysis results at those states are shown in Fig. 6. The
+state of crack opening is represented by STATUSXFEM
+parameter, which indicates the status of the element with
+a value between 0 and 1.0. A value of 1.0 denotes “com-
+pletely fractured or separated” and δ equals to 0.02 mm.
+max
+The red color represents the area where the crack opening
+displacement is more than 0.02 mm. In state 1 (589 N), the
+Fig. 3 Typical linear traction–separation response crack initiated from the chevron tip and slightly propagated
+except at the ends of the crack. In state 2 (764 N), i.e., at the
+maximum load, the propagation progressed, and the crack
+3.3 Model of Specimen front is about 1.2 mm from the chevron tip.
+Based on these analyses, the cross-sectional geometry of
+Three types of 3D extend finite-element models representing the crack front for each crack length can be determined, as
+the SCB specimens are depicted in Fig. 4. The upper one is shown in Fig. 7. As can be seen from the figure, the central
+the numerical model for a STNSCB specimen with a straight part of the crack front progresses forward more, yielding
+notch, and the middle and lower ones are the models of the the concave curves. The distance from the bottom of the
+CNNSCB specimens with different chevron notches with specimen to the crack front on the centerline is assumed
+angles of 90° and 75°, respectively. The mechanical proper- to be the crack length a. The relations between load and
+ties of the elastic medium are set as E = 2.9 GPa and v = 0.23, normalized crack length a/R of the STNSCB model derived
+which were experimentally obtained from sandstone speci- from the XFEM analysis are shown in Fig. 8. The curve is
+mens. Then, the parameters σ and δ are assumed to be characterized as a convex approaching the maximum load.
+cri max
+15 MPa and 0.02 mm, respectively. The validity of the input The analysis was stopped when the applied load passed the
+parameters is investigated and confirmed in a later section. maximum load and the crack length of a/R reached 0.54,
+Geometric and mechanical parameters of the specimen are because the numerical analysis became unstable.
+summarized in Table 1. The number of nodes and elements Next, the load–displacement curve and crack propaga-
+used for the numerical models are listed in Table 2. tion states obtained from CCNSCB test simulations with
+chevron angles of 90° and 75° are shown in Figs. 9 and
+3.4 Load–Displacement Curve and Crack 10, respectively. The crack initiation occurs from the chev-
+Propagation ron tip, and it is confirmed that crack propagates upward at
+around the maximum load. It is noted from this analysis that
+First, to confirm the validity of the parameters used for the zero boundary of the STATUSXFEM parameter is not
+the analysis, the load–displacement curve obtained from smooth, because this depends on the finite-element mesh
+STNSCB test with sandstone was compared to that derived arrangement. Nevertheless, the crack front geometry can be
+from the XFEM analysis using the STNSCB model, as determined during the loading of the CCNSCB test whilst
+shown in Fig. 5. The experimental curve is characterized tracing the boundary smoothly.
+as a downward convex at the low load level and changes The relations between the load and the normalized crack
+to a linear curve thereafter until the maximum load. Com- length a/R of the CCNSCB models for the XFEM analysis
+pared to the experimentally derived curve, the analyzed are shown in Fig. 11. The crack length a is assumed to be the
+curve appears linear until the maximum load. Although distance from the bottom of the specimen to the crack front
+the behavior at the low load level and maximum load on the centerline. The curve is characterized as a concave
+are slightly different between the results, it is reasonable curve and approaches the maximum load. The analysis was
+to conceive that these results are almost identical. The stopped when the applied load passed the maximum load,
+analysis did not converge when the load decreases after because computational instability occurred due to abrupt
+1 3
+
+
+===== PAGE 6 =====
+Y. Obara et al.
+Fig. 4 XFEM model: a cross section on the y–z plane, b perspective view of the crack front geometry in the x–y plane, and c three-dimensional
+view
+Table 1 Geometric and
+Geometric parameter Value Mechanical parameter Value
+mechanical parameters
+Radius of specimen R 37.5 mm Young’s modulus E 7.7 GPa
+Thickness of specimen t 30.0 mm t/R = 0.8 Poisson’s ratio v 0.22
+Support distance 2 s 60.0 mm s/R = 0.8
+Initial crack length a 11.25, 18.75 mm a/R = 0.3, 0.5
+0 0
+Chevron angle θ Straight, 90°, 75°
+Table 2 Number of node and element of each model and unstable crack propagation. At that time, the ratio a/R
+reached 0.39 for the model having a chevron notch with 90°
+STNSCB CCNSCB(90) CCNSCB(75)
+and 0.38 for the model with 75°. Importantly, these crack
+Number of node 787,469 125,045 125,045 lengths are considered close to the critical crack length.
+Number of element 114,209 111,080 111,080
+1 3
+
+
+===== PAGE 7 =====
+Crack Front Geometry and Stress Intensity Factor of Semi-circular Bend Specimens with Straight…
+1000 the crack. To precisely represent the stress concentration
+at the crack tip, the crack front was discretized with wedge
+elements, and hexahedral elements are assigned to the rest
+800
+of the contour integral region.
+600 4.2 Normalized Stress Intensity Factor
+To obtain the minimum normalized stress intensity factor
+400
+during the crack propagation, four and eight different models
+are prepared for the STNSCB and the CCNSCB specimens,
+200 respectively. The crack length ratio a/R ranges from 0.5 to
+0.54 for the STNSCB specimens and from 0.3 to 0.55 for the
+CCNSCB specimens.
+0
+0 0.05 0.1 0.15 0.2 The distribution of the normalized stress intensity factor
+from the STNSCB is analyzed for each model with the crack
+front geometry obtained from the XFEM analysis, as shown
+in Fig. 13. The magnitude is smaller at both the corners
+and distributed on an arc, while in the middle part of the
+crack front, the distribution is found to be almost uniform.
+Therefore, the average value of the normalized stress inten-
+sity factors along the crack front is calculated to be in the
+4 D etermination of Stress Intensity Factor range of 5–25 mm in the x-coordinate. Figure 14 shows the
+with FEM relationship between the average normalized stress intensity
+4.1 3D Model
+The change in the crack front geometry during the STNSCB
+and CCNSCB tests was determined in the previous section.
+The stress intensity factor is then analyzed with FEM, using
+3D models with different crack front geometries at different
+loading stages during the XFEM analysis. The distribution
+of stress intensity factor along the crack front is calculated
+with the J-integral method. The mechanical properties
+and model dimensions are the same as those of the XFEM
+analysis.
+An example of the 3D FEM model is shown in Fig. 12.
+This was constructed based on the geometry of the crack
+front obtained from the XFEM analysis. It is also important
+to consider the occurrence of singularities when modeling
+1 3
+N
+,
+daoL
+Experiment
+XFEM analysis 3
+2
+1
+Displacement , mm
+Fig. 5 Comparison of load–displacement curve obtained from
+STNSCB test for sandstone with that by the XFEM analysis using
+model of STNSCB
+24
+22
+20
+18
+16
+0 5 10 15 20 25 30
+x, mm
+Fig. 6 State of crack propagation at a moment of the numbers in Fig. 5
+mm
+,y
+0.54
+a/R=0.53
+0.51
+a/R=0.50
+Fig. 7 Cross-sectional geometry of crack front during crack propaga-
+tion of STNSCB test
+
+
+===== PAGE 8 =====
+Y. Obara et al.
+800 factor and normalized crack length. The stress intensity fac-
+P =764N tor increases linearly with increasing crack length. The mini-
+max
+mum value of the normalized stress intensity factor occurs
+at an a/R of 0.5, which corresponds to the value before
+600
+the crack propagates, i.e., the original straight notch. The
+minimum value is 6.67, which approximates 6.65 shown
+in the ISRM suggested method. Therefore, the XFEM and
+FEM analyses demonstrated that the fracture toughness of
+400
+STNSCB test can be estimated using the original formula-
+tion of ISRM.
+In the case of the CNNSCB with a chevron angle of 90°,
+200 the analysis was stopped when the applied load reached the
+maximum value at an a/R of 0.39, because computational
+instability occurs. Since it is quite challenging to analyze
+the crack propagation at post-peak load, the crack front
+0 geometries after the maximum load are assumed to be
+0.5 0.52 0.54 0.56
+similar to that around the middle part of crack front at an
+a/R of 0.39. Figure 15 depicts the cross-sectional geometry
+of the crack front for each crack length. Using numerical
+models with these crack fronts, the FEM analysis was per-
+formed to calculate stress intensity factors along the crack
+1 3
+N
+,
+daoL
+Normalized crack length
+Fig. 8 Load–crack length curve of STNSCB test
+700
+600
+500
+400
+300
+200
+100
+0
+0 0.02 0.04 0.06 0.08 0.1
+N
+,
+daoL
+P = 633N 1
+max
+2
+Displacement , mm
+3
+y
+x
+Fig. 9 Load–displacement curve and states of crack propagation of CCNSCB specimen with a chevron angle of 90°. Right figures represent the
+state of crack propagation at a moment of 1: P = 90 kN, 2: 500 kN, and 3: 633 kN
+max
+
+
+===== PAGE 9 =====
+Crack Front Geometry and Stress Intensity Factor of Semi-circular Bend Specimens with Straight…
+600
+1
+500
+400
+300
+200
+2
+100
+0
+0 0.02 0.04 0.06 0.08 0.1
+3
+1 3
+N
+,
+daoL
+P = 574N
+max
+Displacement , mm
+y
+x
+Fig. 10 Load–displacement curve and states of crack propagation of CCNSCB specimen with a chevron angle of 75°. Right figures represent the
+state of crack propagation at a moment of 1: P = 90 kN, 2: 310 kN, and 3: 574 kN
+max
+Fig. 11 Relationship between 800
+load and normalized crack
+length a/R of CCNSCB models
+in the XFEM analysis
+600
+400
+200
+0
+0.3 0.35 0.4 0.45 0.5
+N
+,daoL
+800
+P = 633N
+max
+600
+400
+200
+0
+0.3 0.35 0.4 0.45 0.5
+Normalized crack length
+N
+,daoL
+P = 574N
+max
+Normalized crack length
+(a)chevron angle 90 degrees (b)chevron angle 75 degrees
+
+
+===== PAGE 10 =====
+Y. Obara et al.
+Fig. 12 An example of FEM
+model of CCNSCB specimen
+with a crack length of a/R = 0.38
+of chevron angle of 90°
+(a) cross section (b) bird eye view of (c) longitudinal
+section of the
+half of the model
+crack front
+geometry
+8
+7
+6
+5
+4
+3
+2
+1
+0
+0 5 10 15 20 25 30
+front. The distribution of the stress intensity factors in the
+range of 0.3–0.55 is shown in Fig. 16.
+In the initial state (a/R = a /R = 0.30), the normal-
+0
+ized stress intensity factor shows a high value locally at
+the central part. Therefore, high stress concentration is
+induced at the tip of the artificial chevron notch, and it
+is straightforward to imagine that the crack may initiate
+from that part. The normalized stress intensity factor at the
+crack tip becomes smaller and more uniform as the crack
+propagates. Then, its distribution changes from a higher
+concentration at the center to a more uniform shape with
+the increasing load. In this study, the average value of the
+uniform section at middle part of the crack with a width of
+11 mm is defined as the normalized stress intensity factor.
+The relationship of the normalized stress intensity fac-
+tor with respect to a/R is shown in Fig. 17. This result
+demonstrates that the normalized stress intensity factor
+first decreases and then increases with an increasing a/R
+1 3
+Y
+,rotcafytisnetnissertsdezilmroN
+I
+10
+8
+a/R=0.5 0.51 0.53 0.54
+6
+4
+2
+x , mm 0
+0.49 0.5 0.51 0.52 0.53 0.54 0.55
+Fig. 13 Distribution of normalized stress intensity factor along crack
+front shown in Fig. 7 with increasing crack length in the STNSCB
+test
+Y
+,rotcafytisnetnissertsdeziamroN
+I
+Initial crack length of
+artificail chevron notch
+Normalized crack length , a/R
+Fig. 14 Relation between normalized stress intensity factor and nor-
+malized crack length in STNSCB test
+30
+25
+20
+15
+10
+0 5 10 15 20 25 30
+x , mm
+mm
+,
+y
+a/R=0.50 0.55
+0.43
+a/R=0.39
+0.38 a/R=0.36
+Fig. 15 Cross-sectional geometry of the crack front for each crack
+length of the CCNSCB specimen with a chevron angle of 90°
+obtained from the XFEM analysis
+
+
+===== PAGE 11 =====
+Crack Front Geometry and Stress Intensity Factor of Semi-circular Bend Specimens with Straight…
+10 section of the stress intensity factors along the crack front
+occurs during stable crack propagation after its initiation
+and before the transition to unstable propagation. There-
+8
+fore, it is reasonable to calculate the average value based on
+stress intensity factors on the approximately uniform section.
+6 Using Eq. (3), it is concluded that the minimum stress inten-
+sity factor is 5.26 at an a/R of 0.438 in the case of the geo-
+metric parameters of the CCNSCB specimen in this paper.
+4 It is also found that the critical crack front geometry at the
+maximum load is similar to that when a/R is 0.43 in Fig. 15.
+Finally, in the case of the CCNSCB with a chevron angle
+2
+of 75°, a similar procedure was taken to obtain the minimum
+stress intensity factor. Since it is quite difficult to analyze the
+0 post-peak crack propagation, the crack front geometries after
+0 5 10 15 20 25 30
+the maximum load are assumed to be similar to that around
+x , mm the middle part of the crack front at an a/R of 0.38. Figure 18
+shows the cross-sectional geometry of the crack front for
+each crack length. Using numerical models with these crack
+fronts, the FEM analysis was performed to calculate stress
+intensity factors along the crack front. The distribution of
+the stress intensity factors in the range from 0.3 to 0.55 is
+shown in Fig. 19.
+Figure 19 shows that in the initial state (a/R = a /R = 0.30),
+0
+the normalized stress intensity factor shows a high value
+locally at the central part. The normalized stress intensity
+factor at the crack tip changes to be small and uniform with
+the crack propagation in the same way as the model with a
+chevron angle of 90°. The stress intensity factor distribu-
+tion changes from a higher concentration at the center to an
+approximately uniform shape with the increasing load. In
+this case, the normalized stress intensity factors are averaged
+along the approximately uniform section, which varies for
+each a/R in the range of thickness from 10 to 20 mm in the
+middle part of the crack front the distribution. The calcu-
+lated average value is defined as normalized stress intensity
+factor for the crack.
+ratio. In this case, the normalized stress intensity factor
+can be approximated as the following equation:
+a a 2
+Y∗ =17.4−55.6 +63.6 . 90 (R) (R) (3)
+Since the 11 mm width with approximately uniform stress
+intensity factors corresponds to an a/R of 0.38, the normal-
+ized stress intensity factors at a/R of less than 0.38 were
+not used for the approximation. The approximately uniform
+1 3
+*Y
+,rotcafytisnetnissertsdezilamroN
+a/R=0.50 0.55
+0.38
+0.43
+0.36
+a/R=0.30
+Fig. 16 Distributions of stress intensity factor in the range of 0.3–
+0.55
+10
+8
+6
+4
+2
+0
+0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6
+Nomalized crack length, a/R
+*Y
+,rotcafytisnetnissertsdezilamroN
+Equation (3)
+Initial crack length of
+artificail chevron notch
+30
+25
+Fig. 17 Relationship between normalized stress intensity factor with
+respect to a/R in the CCNSCB specimen with a chevron angle of 90°
+20
+15
+10
+x , mm
+mm
+,
+y
+0.55
+a/R=0.50
+0.43
+0.38 a/R=0.36
+0 5 10 15 20 25 30
+Fig. 18 Cross-sectional geometry of the crack front for each crack
+length of the CCNSCB specimen with a chevron angle of 75°
+obtained from the XFEM analysis
+
+
+===== PAGE 12 =====
+Y. Obara et al.
+10 The values at less than 0.38 were not used in the approxi-
+mation for the same reason as the model with a chevron
+angle of 90°. Using Eq. (4), it is concluded that the mini-
+8
+mum stress intensity factor is 6.58 at an a/R of 0.425 for
+the CCNSCB specimen modeled in this paper. When the
+6 normalized stress intensity factor takes the minimum value,
+the critical crack front geometry at that time is similar to the
+crack front geometry at an a/R of 0.43 in Fig. 18.
+4
+5 SCB Test
+2
+The geometry of the SCB specimen is the same as that
+0 shown in Fig. 1. As described, loads are applied at the two
+0 5 10 15 20 25 30
+points on the bottom as well as the single point on the top.
+x , mm Its compact geometry formed by cutting a core into slices
+and duplicating semi-circular disks is suitable for conveni-
+ently investigating the effect of various parameters such as
+loading rate, moisture content, and temperature on the frac-
+ture toughness of rocks. K is estimated using Eqs. (1) and
+I
+(2). In the test, the following geometric parameters were
+The relation of the normalized stress intensity factor with set: s/R = 0.8 and a/R = 0.5 for the STNSCB specimen and
+respect to a/R is shown in Fig. 20. This result demonstrates a/R = 0.3 for the CCNSCB specimen. These conditions are
+that the normalized stress intensity factor first decreases and the same as the analysis.
+then increases with an increasing a/R ratio. In this case, the The Kimachi sandstone used for this testing work is
+normalized stress intensity factor can be approximated as the tuffaceous sandstone. The grains are mainly composed of
+following equation: andesite clastics with average diameters of 0.4–0.6 mm
+(Kataoka and Obara 2013). The porosity of this rock is
+a a 2
+Y 7 ∗ 5 =18.7−57.0 (R) +67.0 (R) . (4) approximately 20% (Takahashi et al. 2011). Other material
+properties of Kimachi sandstone are summarized in Table 3.
+Examples of fractured surfaces of STNSCB and CCN-
+SCB specimens after the test are shown in Fig. 21. As can
+be seen, the straight and chevron notches are pre-formed
+geometry.
+To investigate crack initiation, the SCB tests were
+performed for STNSCB and CNNSCB specimens with a
+chevron angle of 90° whilst monitoring acoustic emission
+(AE). An AE sensor was attached to the side surface of
+the specimen, as shown in Fig. 22. The AE signals were
+amplified by 40 dB and recorded using a computer with
+appropriate software (AEwin, Physical Acoustics Corpora-
+tion). A threshold of 45 dB was selected and a band-pass
+1 3
+*Y
+,rotcafytisnetnissertsdezilamroN
+a/R=0.50 0.55
+0.38
+0.43
+0.36
+a/R=0.3
+Fig. 19 Distributions of stress intensity factor in the range of 0.3–
+0.55
+10
+8
+6
+4
+2
+0
+0.25 0.3 0.35 0.4 0.45 0.5 0.55 0.6
+Nomalized crack length, a/R
+*Y
+,rotcafytisnetnissertsdezilamroN
+Equation (4)
+Table 3 Material properties of Kimachi sandstone (Kataoka et al.
+Initial crack length of 2019)
+artificail chevron notch
+Material property Values
+Uniaxial compressive strength 59.3 MPa
+Young’s modulus 7.7 GPa
+Poisson’s ratio 0.22
+Tensile strength 6.17 MPa
+Fig. 20 Relationship between normalized stress intensity factors with
+Elastic wave velocity 2.6–2.9 km/s
+respect to a/R in the CCNSCB specimen with a chevron angle of 75°
+
+
+===== PAGE 13 =====
+Crack Front Geometry and Stress Intensity Factor of Semi-circular Bend Specimens with Straight…
+Fig. 21 Examples of frac-
+tured surface of STNSCB and
+CCNSCB specimens after test:
+a CSNSCB specimen, b CCN-
+SCB specimen with a chevron
+angle of 90°, c 75°, and d photo
+from an oblique direction
+This agrees well with those derived from the STNSCB test
+of Rustenburg granodiorite performed by Kataoka (2014).
+On the other hand, in the CCNSCB test, the load–displace-
+ment curve is almost the same as the STNSCB test. How-
+ever, the AE activity starts at 93% of P and increases
+max
+linearly, and then, the cumulative AE event rises rapidly
+until the load reaches P . This result indicates that the
+max
+crack initiates at slightly low stress level at the tip of the
+chevron notch, compared to the STNSCB test, and the
+crack propagates gradually, followed by intense fractur-
+ing around P . This behavior coincides with the results
+max
+obtained from the XFEM and FEM analyses.
+Finally, the load–displacement curves for all the speci-
+mens are summarized in Fig. 24. The fracture toughness of
+Fig. 22 Loaded specimen attached an AE sensor Kimachi sandstone was estimated from the specimens with
+different artificial notch geometries, as shown in Fig. 25.
+filter with a range of 100 kHz to 2 MHz was used. The The results are listed in Tables 4, 5, and 6. In the STNCCB
+load and cumulative AE event during the test is shown test, Y was calculated by the original formulation of ISRM.
+I
+in Fig. 23. The load–displacement curve is normalized Therefore, the values of Y are different depending on the
+I
+using the maximum load P and the displacement at size of the specimen. The maximum value of the CCNSCB
+max
+P , respectively. The load–displacement curve forms a tests with a chevron angle of 90° and the minimum value
+max
+downward convex at a low load level and changes to a lin- of the STNSCB tests are shown as the dotted lines in the
+ear curve thereafter until the specimen is fractured at the figure. The fracture toughness values obtained from the two
+maximum load in both the tests. In the STNSCB test, the types of specimens are found to be distributed between the
+AE events are rarely recorded until the load reaches 97% two dotted lines. On the other hand, the values of the CCN-
+of P , and then, the cumulative AE event drastically rises SCB specimens with a chevron angle of 75° are found to
+max
+immediately after the load reaches P . This result dem- be slightly higher than those of the STNSCB specimens.
+max
+onstrates that the crack initiates near P and propagates However, its minimum value is located at the minimum
+max
+rapidly just after the initiation, entailing microcracking. value dotted line. Allowing for variance of the measured
+1 3
+
+
+===== PAGE 14 =====
+Y. Obara et al.
+1.2 300
+1.0 250
+0.8 200
+0.6 150
+0.4 100
+0.2 50
+0.0 0
+0.0 0.2 0.4 0.6 0.8 1.0 1.2
+(a) (b)
+values, it would be reasonable to consider that the values 6 Conclusions
+obtained from the specimens with three types of artificial
+notch geometries are equivalent. Hence, it can be concluded To simulate the process of crack initiation/propagation
+that the STNSCB test is more convenient than the CCN- during the STNSCB and the CCNSCB tests, the XFEM
+SCB test when estimating the fracture toughness of rock analysis was first performed and the cracking behavior and
+using the SCB test. Both test methods produce equivalent crack front geometries identified for different load levels.
+results and the specimen preparation for STNSCB test is Then, FEM analyses were conducted using models with
+more straightforward. various crack front geometries obtained from the XFEM
+analysis results, whereby the critical crack length as well
+as the minimum normalized stress intensity factor of the
+1 3
+daol
+dezilamroN
+Load
+AE
+Normaized displacecment
+tneve
+EA
+evitalumuC
+1.2 300
+1 250
+0.8 200
+0.6 150
+0.4 100
+0.2 50
+0 0
+0 0.2 0.4 0.6 0.8 1 1.2
+daol
+dezilamroN
+tneve
+EA
+evitalumuC
+Load
+AE
+Normaized displacecment
+Fig. 23 Load and AE event rate–displacement curves: a STNSCB test and b CCNSCB test with a chevron angle of 90° during the test
+1200
+1000
+800
+600
+400
+200
+0
+0 0.05 0.1 0.15 0.2 0.25
+N
+,daoL
+1200
+1000
+800
+600
+400
+200
+0 0 0.05 0.1 0.15 0.2 0.25
+Displacement, mm
+N
+,daoL
+1200
+1000
+800
+600
+400
+200
+0 0 0.05 0.1 0.15 0.2 0.25
+Displacement, mm
+N
+,daoL
+Displacement, mm
+(a) (b) (c)
+Fig. 24 Load–displacements curves obtained SCB test: a STNSCB specimen and b CCNSCB specimen with a chevron angle of 90° and c 75°
+
+
+===== PAGE 15 =====
+Crack Front Geometry and Stress Intensity Factor of Semi-circular Bend Specimens with Straight…
+1.0 STNSCB and the CCNSCB specimens were determined
+using the critical crack front geometry.
+Furthermore, by conducting the STNSCB and CCNSCB
+0.8 tests using specimens of Kimachi sandstone, the values of
+fracture toughness were determined for three different arti-
+ficial notch geometries using the obtained minimum stress
+0.6 intensity factor from the analysis. Finally, through com-
+parison of the calculated fracture toughness for specimens
+with different notch geometries, it was concluded that the
+0.4 STNSCB test is more convenient than the CCNSCB test
+for the estimation of fracture toughness, because (1) both
+the test methods produce equivalent fracture toughness;
+and (2) the specimen for the STNSCB test can be readily
+0.2
+prepared, compared to that for the CCNSCB test.
+0.0
+STNSCB CCNSCB(90) CCNSCB(75)
+1 3
+2/3m/NM
+,ssenhguot
+erutcarF
+Fig. 25 Fracture toughness of Kimachi sandstone estimated by the
+specimen with different artificial notch shape
+Table 4 Results of STNSCB No. Radius Thickness Crack length a/R 2S/R Y Max. load Fracture
+test R, mm t, mm a, mm 0 I P , kN toughness
+0 max
+K , MN/
+IC
+m3/2
+1 37.5 30.4 19.8 0.53 0.8 7.09 0.93 0.72
+2 37.5 30.4 19.8 0.53 0.8 7.09 0.92 0.71
+3 37.5 30.9 19.7 0.53 0.8 7.04 0.89 0.67
+4 37.5 30.9 19.6 0.52 0.8 7.00 0.99 0.74
+5 37.5 31.5 19.7 0.53 0.8 7.04 0.98 0.73
+Remarks: Y was calculated by the original formulation of ISRM (Kuruppu et al. 2014)
+I
+Table 5 Results of No. Radius Thickness Crack length a/R 2S/R Y Max. load Fracture
+CCNSCB(90) test R, mm t, mm a, mm 0 I P , kN toughness
+0 max
+K , MN/
+IC
+m3/2
+1 36.4 30.6 10.7 0.29 0.8 5.26 0.77 0.69
+2 36.3 31.6 10.0 0.28 0.8 5.26 0.79 0.69
+3 36.6 31.2 11.1 0.30 0.8 5.26 0.89 0.78
+4 36.2 30.9 10.1 0.28 0.8 5.26 0.78 0.70
+5 37.1 30.0 11.1 0.30 0.8 5.26 0.79 0.72
+Table 6 Results of No. Radius Thickness Crack length a/R 2S/R Y Max. load Fracture
+CCNSCB(75) test R, mm t, mm a, mm 0 I P , kN toughness
+0 max
+K , MN/
+IC
+m3/2
+1 35.7 30.1 10.7 0.30 0.8 6.58 0.58 0.67
+2 36.0 30.4 10.8 0.30 0.8 6.58 0.72 0.82
+3 36.8 30.4 11.4 0.31 0.8 6.58 0.74 0.83
+4 36.3 30.9 11.3 0.31 0.8 6.58 0.70 0.78
+
+
+===== PAGE 16 =====
+Y. Obara et al.
+References Kuruppu MD, Obara Y, Ayatollahi MR, Chong KP, Funatsu T (2014)
+ISRM-suggested method for determining the mode I static fracture
+toughness using semicircular bend specimen. Rock Mech Rock
+Ayatollahi MR, Mahdavi E, Alborzi MJ, Obara Y (2016) Stress inten-
+Eng 47(1):267–274
+sity factors of semi-circular bend specimens with straight-through
+Lim IL, Johnston IW, Choi SK (1993) Stress intensity factors for semi-
+and chevron notches. Rock Mech Rock Eng 49:1161–1172. https
+circular specimens under three-point bending. Eng Fract Mech
+://doi.org/10.1007/s00603 -015-0830-y
+44:363–382
+Belytschko T, Black T (1999) Elastic crack growth in finite elements
+Lim IL, Johnston IW, Choi SK, Boland JN (1994a) Fracture testing of
+with minimal remeshing. Int J Numer Method Eng 45:601–620
+a soft rock with semi-circular specimens under three-point bend-
+Chong KP, Kuruppu MD (1984) New specimen for fracture toughness
+ing, part 1-mode I. Int J Rock Mech Min Sci Geomech Abstr
+determination of rock and other materials. Int J Fract 26:R59–R62
+31(3):185–197
+Chong KP, Kuruppu MD (1988) New specimens for mixed mode
+Lim IL, Johnston IW, Choi SK, Boland JN (1994b) Fracture testing of
+fracture investigations of geomaterials. Eng Fract Mech
+a soft rock with semi-circular specimens under three-point bend-
+30(5):701–712
+ing, part 2-mixed-mode. Int J Rock Mech Min Sci Geomech Abstr
+Chong KP, Kuruppu MD, Kuszmaul JS (1987) Fracture toughness
+31(3):199–212
+determination of layered materials. Eng Fract Mech 28(1):43–54
+Mahdavia E, Obara Y, Ayatollahia MR (2015) Numerical investigation
+Dai F, Wei M-D, Xu NW, Zhao T, Xu Y (2015) Numerical investiga-
+of stress intensity factor for semi-circular bend specimen with
+tion of the progressive fracture mechanisms of four ISRM-sug-
+chevron notch. Eng Solid Mech 3:235–244
+gested specimens for determining the mode I fracture toughness
+Melenk J, Babuska I (1996) The partition of unity finite element
+of rocks. Comput Geotech 69:424–441
+method: basic theory and applications. Comput Methods Appl
+Du H, Dai F, Xia K, Xu N, Xu Y (2017) Numerical investigation on
+Mech Eng 39:289–314
+the dynamic progressive fracture mechanism of cracked chevron
+Ouchterlony F (1988) ISRM commission on testing methods. Sug-
+notched semi-circular bend specimens in split Hopkinson pressure
+gested methods for determining fracture toughness of rock. Int J
+bar tests. Eng Frac Mech 184:202–217. https: //doi.org/10.1016/j.
+Rock Mech Min Sci Geomech Abst 25:71–96
+engfra cmech .2017.09.001
+Reza M, Aliha M, Mahdavi E, Ayatollahia MR (2017) The influence
+Fowell RJ (1995) ISRM commission on testing methods. Suggested
+of specimen type on tensile fracture toughness of rock materi-
+method for determining mode I fracture toughness using cracked
+als. Pure Appl Geophys. 174:1237–1253. https: //doi.org/10.1007/
+chevron notched. Brazilian disc (CCNBD) specimens. Int J Rock
+s00024 -016-1458-x
+Mech Min Sci Geomech Abstr 32(1):57–64
+Takahashi M, Fuji Y, Ahn C, Takemura T, Takahashi N, Park H (2011)
+Funatsu T, Seto M, Shimada H, Matsui K, Kuruppu M (2004) Com-
+Microstructure in Kimachi sandstone obtained with mercury
+bined effects of increasing temperature and confining pressure
+intrusion porosimetry and micro focus X ray CT structure analy-
+on the fracture toughness of clay bearing rocks. Int J Rock Mech
+sis. J Jpn Soc Eng Geol 52:184–191 (in Japanese)
+Min Sci 41:927–938
+Wei M-D, Dai F, Xu N-W, Zhao T (2016a) Stress intensity factors
+https: //www.sharcn et.ca/Softwa re/Abaqus 610/Docume ntati on/docs/
+and fracture process zones of ISRM-suggested chevron notched
+v6.10/books/ usb/defaul t.htm?starta t=pt04ch 10s06 at33. html, 2018
+specimens for mode I fracture toughness testing of rocks. Eng
+Karfakis MG, Chong KP, Kuruppu MD (1986) Critical review of frac-
+Fract Mech 168:174–189
+ture toughness testing of rocks. The 27th US Symposium on Rock
+Wei M-D, Dai F, Xu N-W, Liu J-F, Xu Y (2016b) Experimental and
+Mechanics (USRMS) American Rock Mechanics Association
+numerical study on the cracked chevron notched semi-circular
+Kataoka M, Obara Y (2013) Estimation of fracture toughness of dif-
+bend method for characterizing the mode I fracture toughness
+ferent kinds of rocks under water vapor pressure by SCB test. J
+of rocks. Rock Mech Rock Eng 49:1595–1609. https: //doi.
+MMIJ 129:425–432 (in Japanese)
+org/10.1007/s00603 -015-0855-2
+Kataoka M, Obara Y (2015) Size Effect in fracture toughness of
+Wei M-D, Dai F, Liu Y, Xu N-W, Zhao T (2017a) An experimental
+sandstone. Proc. of ISRM 13th International Congress on Rock
+and theoretical comparison of CCNBD and CCNSCB specimens
+Mechanics, Paper 140, ISBN: 978-1-926872-25-4
+for determining mode I fracture toughness of rocks. Fatigue Fract
+Kataoka M, Kang H-M, Cho S-H, Obara Y (2014a) Influence of Load-
+Eng Mater Struct. https: //doi.org/10.1111/ffe.12747
+ing rate on fracture toughness of rock by semi-circular bend (SCB)
+Wei M-D, Dai F, Xu N-W, Zhao T, Liu Y (2017b) An experimental
+test. Proceedings of 8th Asian Rock Mechanics Symposium, Sap-
+and theoretical assessment of semi-circular bend specimens with
+poro, Japan, PR-3-5
+chevron and straight-through notches for mode I fracture tough-
+Kataoka M, Obara Y, Kuruppu M (2014b) Estimation of Fracture
+ness testing of rocks. Int J Rock Mech Min Sci 99:28–38
+toughness of anisotropic rocks by Semi-circular bend (SCB) tests
+Zhou YX, Xia K, Li XB, Li HB, Ma GW, Zhao J, Zhou ZL, Dai F
+under water vapor pressure. Rock Mech Rock Eng 48(4):1353–
+(2012) Suggested methods for determining the dynamic strength
+1367. https: //doi.org/10.1007/s00603 -014-0665-y
+parameters and mode-I fracture toughness of rock materials. Int J
+Kataoka M, Mahdavi E, Funatsu T, Takehara T, Obara Y, Fukui K,
+Rock Mech Min Sci 49:105–112
+Hashiba K (2017) Estimation of mode I fracture toughness of rock
+by semi-circular bend test under confining pressure condition.
+Publisher’s Note Springer Nature remains neutral with regard to
+Procedia Engineering 19:1886–1893. https: //doi.org/10.1016/j.
+jurisdictional claims in published maps and institutional affiliations.
+proeng .2017.05.258
+Kataoka M, Obara Y, Vavro L, Soucek K, Cho S-H, Jeong S-S (2019)
+Effect of Testing Method Type and Specimen Size on Mode I
+Fracture Toughness of Kimachi Sandstone. J MMIJ 135(3):33–41
+1 3

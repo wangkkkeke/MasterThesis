@@ -1,0 +1,36 @@
+{
+  "trial_inp": "D_trial_WP1_wallpack_sigt2p55e6_tau765_ctype11.inp",
+  "trial_sha256": "3ee67a4996f3036d742649c10aa5b0880fe0606faaf1769715ecaa131bfdd1bc",
+  "diag_companion_inp": "D_trial_WP1_diag_orf20k_stop200k_ctype11.inp",
+  "diag_sha256": "64a479dd6912eb654fe20f60639a49694460e4bdfacbce882ed855a33ba6aa05",
+  "non_particle_line_diffs_vs_formal_D": 0,
+  "N_particles": 6626,
+  "r_particle_m": 0.0007621092733,
+  "n_particle_particle_overlaps": 0,
+  "n_particle_fem_penetrations": 0,
+  "min_particle_fem_gap_um": 0.5001,
+  "dem_bonds_total_1p05": 19871,
+  "dem_coord_mean": 5.9979,
+  "fembonds_total_1p05": 992,
+  "fembonds_by_elset": {
+    "fem_left": 489,
+    "fem_right": 453,
+    "plate_top": 24,
+    "plate_bot": 26
+  },
+  "fembond_unique_particles_by_elset": {
+    "fem_left": 222,
+    "fem_right": 202,
+    "plate_top": 11,
+    "plate_bot": 17
+  },
+  "lateral_fembonds_left_plus_right": 942,
+  "lateral_bonded_area_pct_left": 35.19,
+  "lateral_bonded_area_pct_right": 32.02,
+  "vs_formal_D_fembonds": {
+    "formal_D_total": 67,
+    "formal_D_fem_left": "25 bonds (14 grains, 2.22% area)",
+    "formal_D_fem_right": "21 bonds (14 grains, 2.22% area)",
+    "formal_D_platens": "21 bonds (10 top + 11 bot)"
+  }
+}

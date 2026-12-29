@@ -1,0 +1,48 @@
+{
+  "formal_inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\brazil共生-离散元-lsdyna对比\\共生\\D_d50pack_symbiotic_v2p2_ctype11.inp",
+  "trial_inp": "D:\\WK\\毕业\\Algorithm\\20221021 团队版\\brazil共生-离散元-lsdyna对比\\reports_D峰邻诊断输出准备_20261130\\diag_V100_pack\\sigt_2p805e6_prep\\D_trial_B1_sigt2p805e6_tau765_ctype11.inp",
+  "sha256_trial": "1edd4e2ace4a9fc39bae1a948f18d777c1f53f38b5499584e21a3b88fb6d056f",
+  "n_diff_lines_vs_formal_body": 1,
+  "diffs": [
+    {
+      "line": 14845,
+      "old": "3,2300,2.2,-3,0.0015242185,9.6e+06,-6,3.84e+06,0.5773502692,-9,0.3,2.55e+06,0.2,7.65e+06,0.25,0.7,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,",
+      "new": "3,2300,2.2,-3,0.0015242185,9.6e+06,-6,3.84e+06,0.5773502692,-9,0.3,2.805e+06,0.2,7.65e+06,0.25,0.7,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,"
+    }
+  ],
+  "MaterialParticle_old": {
+    "raw": "3,2300,2.2,-3,0.0015242185,9.6e+06,-6,3.84e+06,0.5773502692,-9,0.3,2.55e+06,0.2,7.65e+06,0.25,0.7,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,",
+    "v": "2.2",
+    "kn": "9.6e+06",
+    "kt": "3.84e+06",
+    "mu": "0.5773502692",
+    "zeta": "0.3",
+    "sig_t": "2.55e+06",
+    "cfl": "0.2",
+    "tau_s": "7.65e+06",
+    "n_fields": 41
+  },
+  "MaterialParticle_new": {
+    "raw": "3,2300,2.2,-3,0.0015242185,9.6e+06,-6,3.84e+06,0.5773502692,-9,0.3,2.805e+06,0.2,7.65e+06,0.25,0.7,0,-17,-18,-19,-20,-21,-22,-23,-24,-25,-26,-27,-28,-29,-30,-31,-32,-33,-34,-35,-36,-37,-38,-39,",
+    "v": "2.2",
+    "kn": "9.6e+06",
+    "kt": "3.84e+06",
+    "mu": "0.5773502692",
+    "zeta": "0.3",
+    "sig_t": "2.805e+06",
+    "cfl": "0.2",
+    "tau_s": "7.65e+06",
+    "n_fields": 41
+  },
+  "N_ParticleElement_formal": 6626,
+  "N_ParticleElement_trial": 6626,
+  "output_keywords_unchanged": true,
+  "intended_out_dir_name": "out-D_trial_B1_sigt2p805e6_tau765_ctype11",
+  "must_not_overwrite": [
+    "out-D_d50pack_symbiotic_v2p2_ctype11",
+    "out-D_diag_D0_initface_ctype11",
+    "out-D_diag_D1_peak_orf20k_ctype11",
+    "out-D_diag_D2_peak_orf2k_step140k_ctype11"
+  ],
+  "caveat": "sig_t may also affect FEM-DEM face bonds; path not closed. Do not claim DEM-DEM-only."
+}

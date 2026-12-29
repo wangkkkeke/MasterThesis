@@ -1,0 +1,10 @@
+=== S4 geometry verification ===
+specimen y=[0.000000e+00, 9.000000e-02]
+support_L y=[-8.000000e-03, 0.000000e+00]
+support_R y=[-8.000000e-03, 0.000000e+00]
+load_head y=[9.001000e-02, 9.801000e-02]
+nominal gap_head = 1.000000e-05 m
+mesh gap (head_ymin - spec_ymax) = 1.000000e-05 m
+support_L top vs spec bottom = 0.000000e+00 m
+support_R top vs spec bottom = 0.000000e+00 m
+S4 positive head gap: PASS (require > 0; design 1.000e-05)

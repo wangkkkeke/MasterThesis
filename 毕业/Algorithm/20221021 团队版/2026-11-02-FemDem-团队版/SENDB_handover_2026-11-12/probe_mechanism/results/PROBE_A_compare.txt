@@ -1,0 +1,28 @@
+seat/support_L: n=301 step_last=30000 Fy=-4.752493e-01 Uy=0.000000e+00 Vy=0.000000e+00
+seat/load_head: n=301 step_last=30000 Fy=0.000000e+00 Uy=0.000000e+00 Vy=0.000000e+00
+reload_same/support_L: n=200 step_last=50000 Fy=-3.507559e-01 Uy=0.000000e+00 Vy=0.000000e+00
+reload_same/load_head: n=200 step_last=50000 Fy=0.000000e+00 Uy=0.000000e+00 Vy=0.000000e+00
+continuous/support_L: n=501 step_last=50000 Fy=-3.552439e-01 Uy=0.000000e+00 Vy=0.000000e+00
+continuous/load_head: n=501 step_last=50000 Fy=0.000000e+00 Uy=0.000000e+00 Vy=0.000000e+00
+reload_newbc/support_L: n=200 step_last=50000 Fy=-3.507559e-01 Uy=0.000000e+00 Vy=0.000000e+00
+reload_newbc/load_head: n=200 step_last=50000 Fy=2.710505e-19 Uy=-1.114728e-06 Vy=-1.000000e-02
+
+=== A-8: segmented(reload_same @ N1+N2) vs continuous @ same step ===
+support_L Fy @ step 50000: reload=-3.507559e-01 cont=-3.552439e-01 diff=4.488000e-03 rel=1.2634e-02
+support_L Uy @ step 50000: reload=0.000000e+00 cont=0.000000e+00 diff=0.000000e+00 rel=0.0000e+00
+support_L Fy @ N1=30000: seat=-4.752493e-01 cont=-4.752493e-01 diff=0.000000e+00 rel=0.0000e+00
+support_L Uy @ N1=30000: seat=0.000000e+00 cont=0.000000e+00 diff=0.000000e+00 rel=0.0000e+00
+
+=== A-7: reload_newbc load_head velocity / force ===
+  i=0 step=30100 Vy=-1.000000e-02 Uy=-5.573638e-09 Fy=2.168404e-18
+  i=1 step=30200 Vy=-1.000000e-02 Uy=-1.114728e-08 Fy=1.626303e-19
+  i=2 step=30300 Vy=-1.000000e-02 Uy=-1.672091e-08 Fy=-1.626303e-19
+  i=197 step=49800 Vy=-1.000000e-02 Uy=-1.103580e-06 Fy=-8.131516e-19
+  i=198 step=49900 Vy=-1.000000e-02 Uy=-1.109154e-06 Fy=4.336809e-19
+  i=199 step=50000 Vy=-1.000000e-02 Uy=-1.114728e-06 Fy=2.710505e-19
+  seat end: step=30000 Vy=0.000000e+00 Fy=0.000000e+00
+
+=== restore-instant vs seat-end (support_L Fy/Uy) ===
+seat_end: step=30000 Fy=-4.752493e-01 Uy=0.000000e+00
+reload_first: step=30100 Fy=-4.755953e-01 Uy=0.000000e+00
+dFy=-3.460000e-04 dUy=0.000000e+00

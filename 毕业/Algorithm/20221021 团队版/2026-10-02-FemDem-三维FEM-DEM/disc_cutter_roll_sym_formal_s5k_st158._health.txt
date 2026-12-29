@@ -1,0 +1,16 @@
+formal 100k health
+Fn = Fy. Fx is the kinematic constraint force. CC is not the main result.
+Contact sample: Fy > 100 N. Overlap uses rim R=0.216 and |z|<0.0113.
+Broken particle = unique endpoint of a bond with broken=1.
+Groove rows are x-bins whose surface y is below 0.0745 m.
+monitor_rows=26 vtk_frames=2
+first_contact step=4400 Ux=0.00528632 Fy=104.883
+last_contact step=5000 Ux=0.00600712 Fy=252.599
+detachments=0
+adopted=empty
+step1_MN_impact=False Fx=0 Fy=0
+console_has_all_done=True
+
+step,Ux_m,Fx_N,Fy_N,Ncontact,max_overlap_mm,contact_xmin,contact_xmax,nbond,nbroken,nbroken_particle,dmg_xmin,dmg_xmax,dmg_ymin,dmg_ymax,dmg_zmin,dmg_zmax,ymax_m,n_fly,Vcm_m_s,speed_med,speed_p95,speed_max,n_fast
+1,1.201535E-06,0,0,0,0,,,15533,0,0,,,,,,,0.0722,0,5.96857E-22,3.45506727190279E-12,5.13784773948376E-12,1.18281816457499E-11,0
+5000,0.006007118,-160.4043,252.5994,5,0.0633716,0.00519940814,0.00520644825,15533,0,0,,,,,,,0.072205,0,0.0305261,0.0136744655040801,0.294126578948619,0.56897691677191,0

@@ -1,0 +1,37 @@
+=== Plan A seating acceptance ===
+out=D:\WK\毕业\Algorithm\20221021 团队版\2026-11-02-FemDem-团队版\out-SENDB_beta0_planA_seat
+n_samples=2001 step_end=200000 t_end=1.124693e-03
+window: last 54687 steps → 547 monitor points
+
+--- R1 dual support platform ---
+|FL| median=18.1296 N  CV=0.0571  (band 7.88–18.39, CV<=0.15)
+|FR| median=18.3033 N  CV=0.0552
+R1: PASS
+
+--- R2 symmetry ---
+asym mean=0.0093 max=0.0127 half_drift=0.0038
+R2: PASS
+
+--- R3 self-weight reconcile (B=0, raw F) ---
+eta_seat mean=0.3510 max=0.4171 drift=0.1202
+FL+FR mean=-35.4920  -W_spec=-26.2707
+R3: FAIL (compat only, not true dynamic balance)
+
+--- R4 head isolation ---
+|Fl| median=0.000000e+00 N (<=0.2); Uy_span=0.000e+00; |Vy|_max=0.000e+00
+R4 monitor+kinematics: PASS
+R4 geometry: see S4_geometry_verify.txt (mesh gap); runtime min gap not in CSV
+
+--- R5 material ---
+damage_volume max=0.000e+00 over 2001 zmhis samples
+R5 damage_volume series: PASS; Damage/plastic: only claim checked output frames (see report)
+
+--- R7 energy (record) ---
+Ek last=1.183928e-08 Es=1.396766e-06 Eg=-2.408197e-05 Ek/Es=8.4762e-03
+
+--- R6 stage separation ---
+sav exists: True path=D:\WK\毕业\Algorithm\20221021 团队版\2026-11-02-FemDem-团队版\SENDB_beta0_planA_seat.sav
+sav size=2453942 B
+
+OVERALL numeric (R1∧R2∧R3∧R4mon∧R5): FAIL
+Note: R6 mechanism already probed; R4 geometry S4 pre-checked; VTK plastic wording constrained.

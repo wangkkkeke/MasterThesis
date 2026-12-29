@@ -1,0 +1,24 @@
+W_pad_theory = 0.528892416 N
+
+=== B1 gravity g=-9.81 ===
+out: D:\WK\毕业\Algorithm\20221021 团队版\2026-11-02-FemDem-团队版\out-PROBE_B_pads_gravity
+support_L: col= Fy(N) n=201 first=0.000000e+00 last=0.000000e+00 tail_mean=0.000000e+00 std=0.000e+00 tail/W_pad=0.0000 CV=nan
+support_R: col= Fy(N) n=201 first=0.000000e+00 last=0.000000e+00 tail_mean=0.000000e+00 std=0.000e+00 tail/W_pad=0.0000 CV=nan
+load_head: col= Fy(N) n=201 first=0.000000e+00 last=0.000000e+00 tail_mean=0.000000e+00 std=0.000e+00 tail/W_pad=0.0000 CV=nan
+
+=== B2 no gravity ===
+out: D:\WK\毕业\Algorithm\20221021 团队版\2026-11-02-FemDem-团队版\out-PROBE_B_pads_nogravity
+support_L: col= Fy(N) n=201 first=0.000000e+00 last=0.000000e+00 tail_mean=0.000000e+00 std=0.000e+00 tail/W_pad=0.0000 CV=nan
+support_R: col= Fy(N) n=201 first=0.000000e+00 last=0.000000e+00 tail_mean=0.000000e+00 std=0.000e+00 tail/W_pad=0.0000 CV=nan
+load_head: col= Fy(N) n=201 first=0.000000e+00 last=0.000000e+00 tail_mean=0.000000e+00 std=0.000e+00 tail/W_pad=0.0000 CV=nan
+
+=== branch hint (B1 tail_mean vs ±W_pad) ===
+  support_L: vs +W abs_err=5.2889e-01 rel=1.0000
+  support_L: vs -W abs_err=5.2889e-01 rel=1.0000
+  support_L: vs 0 abs_err=0.0000e+00 rel=0.0000
+  support_R: vs +W abs_err=5.2889e-01 rel=1.0000
+  support_R: vs -W abs_err=5.2889e-01 rel=1.0000
+  support_R: vs 0 abs_err=0.0000e+00 rel=0.0000
+  load_head: vs +W abs_err=5.2889e-01 rel=1.0000
+  load_head: vs -W abs_err=5.2889e-01 rel=1.0000
+  load_head: vs 0 abs_err=0.0000e+00 rel=0.0000
